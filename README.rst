@@ -19,9 +19,7 @@ To access this repository, please contact kevin.w.shaw@intel.com. After you have
    - If you are on Windows, install Python 3 first from https://www.python.org/downloads/windows/. Be sure to check the box for “Add Python 3.x to PATH”, or you’ll have to manually edit your Windows Environment Variables (PATH settings) to include your Python application directory.  
    
 4.	Install or update LaTeX as described at https://www.latex-project.org/get/
-   - For Windows, use Miktex from https://miktex.org/download. 
-   
-5.	Install Perl from https://www.perl.org/get.html
+   - For Windows, use Miktex from https://miktex.org/download and install Perl from https://www.perl.org/get.html.
 
 6. Download and install the iASL compiler (for ASL code samples) from https://acpica.org/downloads. 
    - On Ubuntu, you can run "sudo apt install apcica-tools"; on fedora or redhat, run "sudo dnf install acpica-tools".

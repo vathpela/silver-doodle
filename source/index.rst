@@ -1,0 +1,48 @@
+.. Sphinx build tool index file for the UEFI Specification
+
+========================
+UEFI Specification 2.9
+========================
+
+.. toctree::
+   :numbered:
+   :maxdepth: 3
+
+   01_Introduction
+   02_Overview
+   03_Boot_Manager
+   04_EFI_System_Table
+   05_GUID_Partition_Table_Format
+   06_Block_Transition_Table_Layout
+   07_Services_Boot_Services
+   08_Services_Runtime_Services
+   09_Protocols_EFI_Loaded_Image
+   10_Protocols_Device_Path_Protocol
+   11_Protocols_UEFI_Driver_Model
+   12_Protocols_Console_Support
+   13_Protocols_Media_Access
+   14_Protocols_PCI_Bus_Support
+   15_Protocols_SCSI_Driver_Models_and_Bus_Support
+   16_Protocols_iSCSI_Boot
+   17_Protocols_USB_Support
+   18_Protocols_Debugger_Support
+   19_Protocols_Compression_Algorithm_Specification
+   20_Protocols_ACPI_Protocols
+   21_Protocols_String_Services
+   22_EFI_Byte_Code_Virtual_Machine.rst
+   23_Firmware_Update_and_Reporting
+   24_Network_Protocols_SNP_PXE_BIS
+   25_Network_Protocols_Managed_Network
+   26_Network_Protocols_Bluetooth
+   27_Network_Protocols_VLAN_and_EAP
+   28_Network_Protocols_TCP_IP_and_Configuration
+   29_Network_Protocols_ARP_and_DHCP
+   30_Network_Protocols_UDP_and_MTFTP
+   31_EFI_Redfish_Service_Support
+   32_Secure_Boot_and_Driver_Signing
+   33_Human_Interface_Infrastructure
+   34_HII_Protocols
+   35_HII_Configuration_Processing_and_Browser_Protocol
+   36_User_Identification
+   37_Secure_Technologies
+   38_Micellaneous_Protocols

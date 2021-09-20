@@ -1,0 +1,24 @@
+Introduction:  Kevin Shaw
+Definition of Terms:  Kevin Shaw
+ACPI Concepts:  Kevin Shaw
+ACPI Hardware Specification:  Alex Hung
+ACPI Software Programming Model:  Alex Hung
+Device Configuration: 
+Power and Performance Management: 
+Processor Configuration and Control: 
+ACPI-Defined Devices and Device-Specific Objects: 
+Power Source and Power Meter Devices: 
+Thermal Management: 
+ACPI Embedded Controller Interface Specification: 
+ACPI System Management Bus Interface Specification: 
+Platform Communications Channel: 
+System Address Map Interfaces: 
+Waking and Sleeping: 
+Non-Uniform Memory Access (NUMA) Architecture Platforms: Paul Blinzer
+ACPI Platform Error Interfaces (APEI): 
+ASL Reference:  Kevin Shaw
+AML Specification:  Kevin Shaw
+ACPI Data Tables and Table Definition Language:  Kevin Shaw
+Device Class Specifications:  Kevin Shaw
+Video Extensions:  Kevin Shaw
+Deprecated Content:  Kevin Shaw

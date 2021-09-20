@@ -1,0 +1,22 @@
+.wy-nav-content {
+    max-width: 95% !important;
+}
+
+.caption-text {
+    text-align: left;
+}
+
+.blockquote {
+	font-family: "Courier New", Courier, monospace;
+	font-size: 12px;
+}
+
+.line-block {
+	font-family: "Courier New", Courier, monospace;
+	font-size: 12px;
+}
+
+#simple{
+	font-family: "Courier New", Courier, monospace;
+	font-size: 12px;
+}

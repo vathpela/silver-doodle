@@ -1,0 +1,83 @@
+.. Sphinx build tool index file for the UEFI Specification
+
+========================
+UEFI Specification 2.9
+========================
+
+.. toctree::
+   :name: preface
+   :maxdepth: 4
+   :caption: Preface
+
+.. Frontmatter/List_of_Tables.rst
+.. Frontmatter/List_of_Figures.rst
+.. Frontmatter/Revision_History.rst
+.. Frontmatter/Overview/Overview.rst
+
+
+.. toctree::
+   :name: MainContent
+   :maxdepth: 4
+
+   Introduction
+   Overview
+   Boot_Manager
+   EFI_System_Table
+   GUID_Partition_Table_Format
+   Block_Transition_Table_Layout
+.. Services_Boot_Services
+   Services_Runtime_Services
+   Protocols_EFI_Loaded_Image
+   Protocols_Device_Path_Protocol
+   Protocols_UEFI_Driver_Model
+   Protocols_Console_Support
+   Protocols_Media_Access
+   Protocols_PCI_Bus_Support
+   Protocols_SCSI_Driver_Models_and_Bus_Support
+   Protocols_iSCSI_Boot
+   Protocols_USB_Support
+   Protocols_Debugger_Support
+   Protocols_Compression_Algorithm_Specification
+.. Protocols_ACPI_Protocols
+   Protocols_String_Services
+   EFI_Byte_Code_Virtual_Machine
+   Firmware_Update_and_Reporting
+   Network_Protocols_SNP_PXE_BIS
+   Network_Protocols_Managed_Network
+   Network_Protocols_Bluetooth
+   Network_Protocols_VLAN_and_EAP
+   Network_Protocols_TCP_IP_and_Configuration
+   Network_Protocols_ARP_and_DHCP
+   Network_Protocols_UDP_and_MTFTP
+   EFI_Redfish_Service_Support
+   Secure_Boot_and_Driver_Signing
+   HII
+   HII_Protocols
+   HII_Configuration_Processing_and_Browser_Protocol
+   User_Identification
+   Secure_Technologies
+   Micellaneous_Protocols
+
+
+.. toctree::
+   :name: appendices
+   :maxdepth: 4
+   
+   Appendix/GUID_and_Time_Formats
+   Appendix/Console
+   Appendix/Device_Path_Examples
+   Appendix/Status_Codes
+   Appendix/Universal_Network_Driver_Interfaces
+   Appendix/Using_the_Simple_Pointer_Protocol
+   Appendix/Using_the_EFI_Extended_SCSI_Pass_Thru_Protocol
+   Appendix/Compression_Source_Code
+   Appendix/Decompression_Source_Code
+   Appendix/EFI_Byte_Code_Virtual_Machine_Opcode_List
+   Appendix/Alphabetic_Function_Lists
+   Appendix/EFI_1.10_Protocol_Changes_and_Deprecation_List
+   Appendix/Formats_Language_Codes_and_Language_Code_Arrays
+   Appendix/Common_Platform_Error_Record
+   Appendix/UEFI_ACPI_Data_Table
+   Appendix/Hardware_Error_Record_Persistence_Usage
+   Appendix/References
+   Appendix/Glossary

@@ -1,6 +1,6 @@
 
 
-.. _protocols----string-services:
+.. _protocols-string-services:
 
 Protocols — String Services
 ============================
@@ -13,7 +13,7 @@ Unicode Collation Protocol
 This section defines the Unicode Collation protocol. This protocol is used to allow code running in the boot services environment to perform lexical comparison functions on Unicode strings for given languages.
 
 
-.. _efi_unicode_collation_protocol:
+.. _efi-unicode-collation-protocol-protocols-string-services:
 
 EFI_UNICODE_COLLATION_PROTOCOL
 ##############################
@@ -26,7 +26,7 @@ Is used to perform case-insensitive comparisons of strings.
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_UNICODE_COLLATION_PROTOCOL2_GUID \
      {0xa4c751fc, 0x23ae, 0x4c3e, \
@@ -35,7 +35,7 @@ Is used to perform case-insensitive comparisons of strings.
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct {
      EFI_UNICODE_COLLATION_STRICOLL         StriColl;
@@ -69,7 +69,7 @@ StrToFat
   Converts a Null-terminated string to legal characters in a FAT filename using an OEM character set. See the  `EFI_UNICODE_COLLATION_PROTOCOL.StrToFat()`_ function description.
 
 SupportedLanguages
-  A Null-terminated ASCII string array that contains one or more language codes. This array is specified in RFC 4646 format. See  TODO LINK See :ref:`formats----language-codes-and-language-code-arrays_formats_language_codes_and_language_code_arrays`  for the format of language codes and language code arrays.
+  A Null-terminated ASCII string array that contains one or more language codes. This array is specified in RFC 4646 format. See :ref:`appendix-m-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`
 
 
 **Description**
@@ -78,13 +78,12 @@ The EFI_UNICODE_COLLATION_PROTOCOL is used to perform case-insensitive compariso
 
 One or more of the EFI_UNICODE_COLLATION_PROTOCOL instances may be present at one time. Each protocol instance can support one or more language codes. The language codes supported in the EFI_UNICODE_COLLATION_PROTOCOL are declared in *SupportedLanguages* . 
 
-The *SupportedLanguages* is a Null-terminated ASCII string array that contains one or more supported language codes. This is the list of language codes that this protocol supports. See  TODO LINK See :ref:`formats----language-codes-and-language-code-arrays_formats_language_codes_and_language_code_arrays`  for the format of language codes and language code arrays. 
+The *SupportedLanguages* is a Null-terminated ASCII string array that contains one or more supported language codes. This is the list of language codes that this protocol supports. See :ref:`appendix-m-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`  for the format of language codes and language code arrays. 
 
 The main motivation for this protocol is to help support file names in a file system driver. When a file is opened, a file name needs to be compared to the file names on the disk. In some cases, this comparison needs to be performed in a case-insensitive manner. In addition, this protocol can be used to sort files from a directory or to perform a case-insensitive file search.
 
 
-.. _efi_unicode_collation_protocol.stricoll:
-
+.. _efi-unicode-collation-protocol-stricoll:
 
 EFI_UNICODE_COLLATION_PROTOCOL.StriColl()
 #########################################
@@ -97,7 +96,7 @@ Performs a case-insensitive comparison of two Null-terminated strings.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    INTN  
@@ -111,14 +110,13 @@ Performs a case-insensitive comparison of two Null-terminated strings.
 **Parameters**
 
 This
-  A pointer to the  See :ref:`efi_unicode_collation_protocol`instance. Type EFI_UNICODE_COLLATION_PROTOCOL is defined above.
+  A pointer to the `EFI_UNICODE_COLLATION_PROTOCOL`_ instance. Type EFI_UNICODE_COLLATION_PROTOCOL is defined above.
 
 s1
   A pointer to a Null-terminated string.
 
 s2
   A pointer to a Null-terminated string.
-
 
 
 **Description**
@@ -141,8 +139,7 @@ This function performs a case-insensitive comparison between the string s1 and t
      - s1 is lexically less than s2.
 
 
-.. _efi_unicode_collation_protocol.metaimatch:
-
+.. _efi-unicode-collation-protocol-metaimatch:
 
 EFI_UNICODE_COLLATION_PROTOCOL.MetaiMatch()
 ###########################################
@@ -156,7 +153,7 @@ pattern string and a Null-terminated string.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    BOOLEAN  
@@ -170,7 +167,7 @@ pattern string and a Null-terminated string.
 **Parameters**
 
 This
-  A pointer to the  See :ref:`efi_unicode_collation_protocol`  instance. Type EFI_UNICODE_COLLATION *\_* PROTOCOL is defined above.
+  A pointer to the `EFI_UNICODE_COLLATION_PROTOCOL`_  instance. Type EFI_UNICODE_COLLATION_PROTOCOL is defined above.
 
 String
   A pointer to a Null-terminated string.
@@ -183,9 +180,9 @@ Pattern
 
 The *MetaiMatch()* function performs a case-insensitive comparison of a Null-terminated pattern string and a Null-terminated string. 
 
-This function checks to see if the pattern of characters described by *Pattern* are found in *String* . The pattern check is a case-insensitive comparison using the rules for the language codes that this protocol instance supports. If the pattern match succeeds, then TRUE is returned. Otherwise FALSE is returned. The following syntax can be used to build the string Pattern:
+This function checks to see if the pattern of characters described by *Pattern* are found in *String* . The pattern check is a case-insensitive comparison using the rules for the language codes that this protocol instance supports. If the pattern match succeeds, then **TRUE** is returned. Otherwise **FALSE** is returned. The following syntax can be used to build the string Pattern:
 
-::
+.. code-block::
 
    *                             Match 0 or more characters.
    ?                             Match any one character.
@@ -195,7 +192,7 @@ This function checks to see if the pattern of characters described by *Pattern* 
 
 Following is an example pattern for English:
 
-::
+.. code-block::
 
    *.FW                          Matches all strings that end in “.FW” or .fw” or “.Fw” or “.fW.”
    [a-z]                         Match any letter in the alphabet.
@@ -211,14 +208,13 @@ Following is an example pattern for English:
 .. list-table:: 
    :widths: 15 75
 
-   * - TRUE  
+   * - **TRUE**  
      - Pattern was found in String.
-   * - FALSE 
+   * - **FALSE** 
      - Pattern was not found in String.
 
 
-.. _efi_unicode_collation_protocol.strlwr:
-
+.. _efi-unicode-collation-protocol-strlwr:
 
 EFI_UNICODE_COLLATION_PROTOCOL.StrLwr()
 #######################################
@@ -232,7 +228,7 @@ lowercase characters.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    VOID  
@@ -245,7 +241,7 @@ lowercase characters.
 **Parameters**  
 
 This
-  A pointer to the  See :ref:`efi_unicode_collation_protocol` instance. Type EFI_UNICODE_COLLATION_PROTOCOL is defined above.
+  A pointer to the `EFI_UNICODE_COLLATION_PROTOCOL`_ instance. Type EFI_UNICODE_COLLATION_PROTOCOL is defined above.
 
 String
   A pointer to a Null-terminated string.
@@ -256,7 +252,7 @@ String
 This function walks through all the characters in *String,* and converts each one to its lowercase equivalent if it has one. The converted string is returned in *String* .
 
 
-.. _efi_unicode_collation_protocol.strupr:
+.. _efi-unicode-collation-protocol-strupr:
 
 EFI_UNICODE_COLLATION_PROTOCOL.StrUpr()
 #######################################
@@ -269,7 +265,7 @@ Converts all the characters in a Null-terminated string to uppercase characters.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    VOID  
@@ -282,7 +278,7 @@ Converts all the characters in a Null-terminated string to uppercase characters.
 **Parameters**
 
 This
-  A pointer to the  See :ref:`efi_unicode_collation_protocol` instance. Type EFI_UNICODE_COLLATION *\_* PROTOCOL is defined above.
+  A pointer to the  `EFI_UNICODE_COLLATION_PROTOCOL`_ instance. Type EFI_UNICODE_COLLATION_PROTOCOL is defined above.
 
 String
   A pointer to a Null-terminated string.
@@ -293,8 +289,7 @@ String
 This functions walks through all the characters in *String,* and converts each one to its uppercase equivalent if it has one. The converted string is returned in *String* .
 
 
-.. _efi_unicode_collation_protocol.fattostr:
-
+.. _efi-unicode-collation-protocol-fattostr:
 
 EFI_UNICODE_COLLATION_PROTOCOL.FatToStr()
 #########################################
@@ -307,7 +302,7 @@ Converts an 8.3 FAT file name in an OEM character set to a Null-terminated strin
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    VOID  
@@ -322,7 +317,7 @@ Converts an 8.3 FAT file name in an OEM character set to a Null-terminated strin
 **Parameters**
 
 This
-  A pointer to the  See :ref:`efi_unicode_collation_protocol`  instance. Type *EFI_UNICODE_COLLATION_PROTOCOL* is defined above.
+  A pointer to the `EFI_UNICODE_COLLATION_PROTOCOL`_ instance. Type EFI_UNICODE_COLLATION_PROTOCOL is defined above.
 
 FatSize
   The size of the string Fat in bytes.
@@ -339,8 +334,7 @@ String
 This function converts the string specified by *Fat* with length *FatSize* to the Null-terminated string specified by *String* . The characters in *Fat* are from an OEM character set.
 
 
-.. _efi_unicode_collation_protocol.strtofat:
-
+.. _efi-unicode-collation-protocol-strtofat:
 
 EFI_UNICODE_COLLATION_PROTOCOL.StrToFat()
 #########################################
@@ -353,7 +347,7 @@ Converts a Null-terminated string to legal characters in a FAT filename using an
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    BOOLEAN  
@@ -368,7 +362,7 @@ Converts a Null-terminated string to legal characters in a FAT filename using an
 **Parameters**
 
 This
-  A pointer to the  See :ref:`efi_unicode_collation_protocol`  instance. Type *EFI_UNICODE_COLLATION_PROTOCOL* is defined above.
+  A pointer to the `EFI_UNICODE_COLLATION_PROTOCOL`_ instance. Type EFI_UNICODE_COLLATION_PROTOCOL is defined above.
 
 String
   A pointer to a Null-terminated string.
@@ -382,7 +376,7 @@ Fat
 
 **Description**
 
-This function converts the characters from *String* into legal FAT characters in an OEM character set and stores then in the string *Fat* . This conversion continues until either *FatSize* bytes are stored in *Fat,* or the end of *String* is reached. The characters ‘.’ (period) and ‘ ’ (space) are ignored for this conversion. Characters that map to an illegal FAT character are substituted with an ‘_’. If no valid mapping from a character to an OEM character is available, then it is also substituted with an ‘_’. If any of the character conversions are substituted with a ‘_’, then *TRUE* is returned. Otherwise *FALSE* is returned.
+This function converts the characters from *String* into legal FAT characters in an OEM character set and stores then in the string *Fat* . This conversion continues until either *FatSize* bytes are stored in *Fat,* or the end of *String* is reached. The characters ‘.’ (period) and ‘ ’ (space) are ignored for this conversion. Characters that map to an illegal FAT character are substituted with an ‘_’. If no valid mapping from a character to an OEM character is available, then it is also substituted with an ‘_’. If any of the character conversions are substituted with a ‘_’, then **TRUE** is returned. Otherwise **FALSE** is returned.
 
 
 **Status Codes Returned**
@@ -390,9 +384,9 @@ This function converts the characters from *String* into legal FAT characters in
 .. list-table::
    :widths: 15 75
 
-   * - TRUE
+   * - **TRUE**
      - One or more conversions failed and were substituted with ‘_’.
-   * - FALSE
+   * - **FALSE**
      - None of the conversions failed.
 
 
@@ -404,8 +398,7 @@ Regular Expression Protocol
 This section defines the Regular Expression Protocol. This protocol is used to match Unicode strings against Regular Expression patterns.
 
 
-.. _efi_regular_expression_protocol:
-
+.. _efi-regular-expression-protocol:
 
 EFI_REGULAR_EXPRESSION_PROTOCOL
 ###############################
@@ -416,7 +409,7 @@ EFI_REGULAR_EXPRESSION_PROTOCOL
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_REGULAR_EXPRESSION_PROTOCOL_GUID \
      { 0xB3F79D9A, 0x436C, 0xDC11,\
@@ -425,7 +418,7 @@ EFI_REGULAR_EXPRESSION_PROTOCOL
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct {
      EFI_REGULAR_EXPRESSION_MATCH      MatchString;
@@ -442,7 +435,7 @@ GetInfo
   Returns information about the regular expression syntax types supported by the implementation.
 
 
-.. _efi_regular_expression_protocol.matchstring:
+.. _efi-regular-expression-protocol-matchstring:
 
 EFI_REGULAR_EXPRESSION_PROTOCOL.MatchString()
 #############################################
@@ -455,7 +448,7 @@ Checks if the input string matches to the regular expression pattern.
 
 **Prototype**
 
-::
+.. code-block::
   
    typedef
    EFI_STATUS
@@ -473,7 +466,7 @@ Checks if the input string matches to the regular expression pattern.
 **Parameters**
 
 This
-  A pointer to the *EFI_REGULAR_EXPRESSION_PROTOCOL* instance. Type *EFI_REGULAR_EXPRESSION_PROTOCOL* is defined in above.
+  A pointer to the `EFI_REGULAR_EXPRESSION_PROTOCOL`_ instance. Type EFI_REGULAR_EXPRESSION_PROTOCOL is defined in above.
 
 String
   A pointer to a NULL terminated string to match against the regular expression string specified by *Pattern* .
@@ -485,7 +478,7 @@ SyntaxType
   A pointer to the *EFI_REGEX_SYNTAX_TYPE* that identifies the regular expression syntax type to use. May be NULL in which case the function will use its default regular expression syntax type.
 
 Result
-  On return, points to *TRUE* if *String* fully matches against the regular expression *Pattern* using the regular expression *SyntaxType* . Otherwise, points to *FALSE* .
+  On return, points to **TRUE** if *String* fully matches against the regular expression *Pattern* using the regular expression *SyntaxType* . Otherwise, points to **FALSE** .
 
 Captures
   A Pointer to an array of *EFI_REGEX_CAPTURE* objects to receive the captured groups in the event of a match. The full sub-string match is put in *Captures* [0], and the results of N capturing groups are put in *Captures* [1:N]. If *Captures* is NULL, then this function doesn’t allocate the memory for the array and does not build up the elements. It only returns the number of matching patterns in *CapturesCount* . If *Captures* is not NULL, this function returns a pointer to an array and builds up the elements in the array. *CapturesCount* is also updated to the number of matching patterns found. It is the caller’s responsibility to free the memory pool in *Captures* and in each *CapturePtr* in the array elements.
@@ -498,12 +491,12 @@ CapturesCount
 
 The *MatchString()* function performs a matching of a Null-terminated input string with the NULL terminated pattern string. The pattern string syntax type is optionally identified in *SyntaxType* . 
 
-This function checks to see if *String* fully matches against the regular expression described by Pattern. The pattern check is performed using regular expression rules that are supported by this implementation, as indicated in the return value of *GetInfo* function. If the pattern match succeeds, then *TRUE* is returned in *Result* . Otherwise *FALSE* is returned.
+This function checks to see if *String* fully matches against the regular expression described by Pattern. The pattern check is performed using regular expression rules that are supported by this implementation, as indicated in the return value of *GetInfo* function. If the pattern match succeeds, then *TRUE* is returned in *Result* . Otherwise **FALSE** is returned.
 
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    typedef struct {  
      CONST CHAR16       *CapturePtr;  
@@ -522,6 +515,7 @@ Length
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - EFI_SUCCESS
      - The regular expression string matching completed successfully.
@@ -533,8 +527,7 @@ Length
      - *String,* *Pattern,* *Result,* or *CapturesCount* is NULL.
 
 
-.. _efi_regular_expression_protocol.getinfo:
-
+.. _efi-regular-expression-protocol-getinfo:
 
 EFI_REGULAR_EXPRESSION_PROTOCOL.GetInfo()
 #########################################
@@ -547,7 +540,7 @@ Returns information about the regular expression syntax types supported by the i
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef
    EFI_STATUS
@@ -561,7 +554,7 @@ Returns information about the regular expression syntax types supported by the i
 **Parameters**
 
 This
-  A pointer to the *EFI_REGULAR_EXPRESSION_PROTOCOL* instance.
+  A pointer to the `EFI_REGULAR_EXPRESSION_PROTOCOL`_ instance.
 
 RegExSyntaxTypeListSize
       On input, the size in bytes of *RegExSyntaxTypeList* *. On* output with a return code of *EFI_SUCCESS* *, th* e size in bytes of the data returned in *RegExSyntaxTypeList* . On output with a return code of *EFI_BUFFER_TOO_SMALL,* the size of *RegExSyntaxTypeList* required to obtain the list.
@@ -572,12 +565,12 @@ RegExSyntaxTypeList
 
 **Description**
 
-This function returns information about supported regular expression syntax types. A driver implementing the *EFI_REGULAR_EXPRESSION_PROTOCOL* protocol need not support more than one regular expression syntax type, but shall support a minimum of one regular expression syntax type.
+This function returns information about supported regular expression syntax types. A driver implementing the `EFI_REGULAR_EXPRESSION_PROTOCOL`_ need not support more than one regular expression syntax type, but shall support a minimum of one regular expression syntax type.
 
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    typedef EFI_GUID EFI_REGEX_SYNTAX_TYPE;
 
@@ -587,6 +580,7 @@ This function returns information about supported regular expression syntax type
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - EFI_SUCCESS
      - The regular expression syntax types list was returned successfully.
@@ -613,7 +607,7 @@ This sub-section provides EFI_GUID values for a selection of EFI_REGULAR_EXPRESS
 
 For regular expression rules specified in the POSIX Extended Regular Expression (ERE) Syntax:
 
-::
+.. code-block::
 
    #define EFI_REGEX_SYNTAX_TYPE_POSIX_EXTENDED_GUID \
      {0x5F05B20F, 0x4A56, 0xC231,\
@@ -621,7 +615,7 @@ For regular expression rules specified in the POSIX Extended Regular Expression 
 
 For regular expression rules specified in the Perl standard:
 
-::
+.. code-block::
 
    #define EFI_REGEX_SYNTAX_TYPE_PERL_GUID \
      {0x63E60A51, 0x497D, 0xD427,\
@@ -630,7 +624,7 @@ For regular expression rules specified in the Perl standard:
 
 For regular expression rules specified in the ECMA 262 Specification:
 
-::
+.. code-block::
 
    #define EFI_REGEX_SYNTAX_TYPE_ECMA_262_GUID \
      { 0x9A473A4A, 0x4CEB, 0xB95A, 0x41,\
@@ -639,7 +633,7 @@ For regular expression rules specified in the ECMA 262 Specification:
 
 For regular expression rules specified in the POSIX Extended Regular Expression (ERE) Syntax, where the Pattern and String input strings need to be converted to ASCII:
 
-::
+.. code-block::
 
    #define EFI_REGEX_SYNTAX_TYPE_POSIX_EXTENDED_ASCII_GUID \
      {0x3FD32128, 0x4BB1, 0xF632, \
@@ -648,7 +642,7 @@ For regular expression rules specified in the POSIX Extended Regular Expression 
 
 For regular expression rules specified in the Perl standard, where the Pattern and String input strings nees to be converted to ASCII:
 
-::
+.. code-block::
 
    #define EFI_REGEX_SYNTAX_TYPE_PERL_ASCII_GUID \
      {0x87DFB76D, 0x4B58, 0xEF3A, \
@@ -656,11 +650,11 @@ For regular expression rules specified in the Perl standard, where the Pattern a
 
 For regular expression rules specified in the ECMA 262 Specification, where the Pattern and String input strings need to be converted to ASCII:
 
-::
+.. code-block::
 
    #define EFI_REGEX_SYNTAX_TYPE_ECMA_262_ASCII_GUID \
      { 0xB2284A2F, 0x4491, 0x6D9D, \
        { 0xEA, 0xB7, 0x11, 0xB0, 0x67, 0xD4, 0x9B, 0x9A }}
 
 
-(See References for more information.)
+(See :ref:`appendix-q-references-Apx-Q-references` for more information.)

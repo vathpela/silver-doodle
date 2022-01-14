@@ -1,6 +1,6 @@
 
 
-.. _firmware-update-and-reporting:
+.. _firmware-update-and-reporting-firmware-update-and-reporting:
 
 Firmware Update and Reporting
 =============================
@@ -19,13 +19,13 @@ When the FMP instance is intended to update internal device firmware, or a combi
 Care should be taken to ensure that the FMP instance reports current version data that accurately represents the actual contents of the firmware store of the device exposing FMP, because in some cases the device driver currently operating the device may have been loaded from another device or media.
 
 
-.. _firmware-management-protocol:
+.. _firmware-management-protocol-firmware-update-and-reporting:
 
 Firmware Management Protocol
 ----------------------------
 
 
-.. _efi-firmware-management-protocol:
+.. _efi-firmware-management-protocol-firmware-update-and-reporting:
 
 EFI_FIRMWARE_MANAGEMENT_PROTOCOL
 ################################
@@ -38,7 +38,7 @@ Firmware Management application invokes this protocol to manage device firmware.
 
 **GUID**
 
-::
+.. code-block::
 
    // {86C77A67-0B97-4633-A187-49104D0685C7}
    #define EFI_FIRMWARE_MANAGEMENT_PROTOCOL_GUID \
@@ -48,7 +48,7 @@ Firmware Management application invokes this protocol to manage device firmware.
 
 **Protocol**
 
-::
+.. code-block::
 
    typedef struct \_EFI_FIRMWARE_MANAGEMENT_PROTOCOL {
      EFI_FIRMWARE_MANAGEMENT_PROTOCOL_GET_IMAGE_INFO     GetImageInfo;
@@ -95,7 +95,7 @@ Returns information about the current firmware image(s) of the device.
 
 **Protocol**
 
-::
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -120,7 +120,7 @@ ImageInfoSize
   A pointer to the size, in bytes, of the *ImageInfo* buffer. On input, this is the size of the buffer allocated by the caller. On output, it is the size of the buffer returned by the firmware if the buffer was large enough, or the size of the buffer needed to contain the image(s) information if the buffer was too small.
 
 ImageInfo
-  A pointer to the buffer in which firmware places the current image(s) information. The information is an array of *EFI_FIRMWARE_IMAGE_DESCRIPTOR* s. See “Related Definitions”. May be NULL with a zero *ImageInfoSize* in order to determine the size of the buffer needed.
+  A pointer to the buffer in which firmware places the current image(s) information. The information is an array of *EFI_FIRMWARE_IMAGE_DESCRIPTOR* , see “Related Definitions”. May be NULL with a zero *ImageInfoSize* in order to determine the size of the buffer needed.
 
 DescriptorVersion
   A pointer to the location in which firmware returns the version number associated with the *EFI_FIRMWARE_IMAGE_DESCRIPTOR.* See “Related Definitions”.
@@ -140,7 +140,7 @@ PackageVersionName
 
 **Related Definitions**
 
-::
+.. code-block::
   
    //*************************************************************  
    // EFI_FIRMWARE_IMAGE_DESCRIPTOR  
@@ -204,7 +204,7 @@ LastAttemptVersion
   Describes the version that was last attempted to update. If no update attempted the value will be 0. If the update attempted was improperly formatted and no version number was available then the value will be zero. Only present in version 3 or higher.
 
 LastAttemptStatus
-  Describes the status that was last attempted to update. If no update has been attempted the value will be *LAST_ATTEMPT_STATUS_SUCCESS*. See "Related Definitions" in See :ref:`efi-system-resource-table` for Last Attempt Status values. Only present in version 3 or higher.
+  Describes the status that was last attempted to update. If no update has been attempted the value will be *LAST_ATTEMPT_STATUS_SUCCESS*. See "Related Definitions" in  `EFI_SYSTEM_RESOURCE_TABLE`_ for Last Attempt Status values. Only present in version 3 or higher.
 
 HardwareInstance
   An optional number to identify the unique hardware instance within the system for devices that may have multiple instances (Example: a plug in pci network card). This number must be unique within the namespace of the *ImageTypeId* GUID and *ImageIndex*. For FMP instances that have multiple descriptors for a single hardware instance, all descriptors must have the same *HardwareInstance* value. This number must be consistent between boots and should be based on some sort of hardware identified unique id (serial number, etc) whenever possible. If a hardware based number is not available the FMP provider may use some other characteristic such as device path, bus/dev/function, slot num, etc for generating the *HardwareInstance*. For implementations that will never have more than one instance a zero can be used. A zero means the FMP provider is not able to determine a unique hardware instance number or a hardware instance number is not needed. Only present in version 3 or higher. 
@@ -213,7 +213,7 @@ Dependencies
   A pointer to an array of FMP depex expression op-codes that are terminated by an *EFI_FMP_DEP_END* op-code. 
 
 
-::
+.. code-block::
 
    //*************************************************************
    // Image Attribute Definitions
@@ -229,7 +229,7 @@ Dependencies
 The attribute *IMAGE_ATTRIBUTE_DEPENDENCY* indicates that there is an *EFI_FIRMWARE_IMAGE_DEP* section associated with the image. See “Image Attribute - Dependency”.
 
 
-::
+.. code-block::
 
    //*************************************************************
    // Image Attribute - Dependency
@@ -253,7 +253,7 @@ The attribute I *MAGE_ATTRIBUTE_IN_USE* indicates the current state of the firmw
 The attribute *IMAGE_ATTRIBUTE_UEFI_IMAGE* indicates that this image is an EFI compatible image.
 
 
-::
+.. code-block::
 
    //*************************************************************
    // Image Compatibility Definitions
@@ -267,7 +267,7 @@ Values from 0x0000000000000002 thru 0x000000000000FFFF are reserved for future a
 Values from 0x0000000000010000 thru 0xFFFFFFFFFFFFFFFF are used by firmware vendor for compatibility check.
 
 
-::
+.. code-block::
 
    //*************************************************************
    // Descriptor Version exposed by GetImageInfo() function
@@ -311,31 +311,31 @@ The authentication support leverages the authentication scheme employed in varia
 If *IMAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED* is supported and clear, then authentication is not required to perform the firmware image operations. In firmware image operations, the image pointer points to the start of the firmware image and the image size is the firmware image. 
 
 
-.. figure:: Images/Firmware_Update_and_Reporting-2.gif 
+.. figure:: Images/Firmware_Update_and_Reporting-2.png 
    :width: 70%
+   :name: firmware-image-with-no-authentication-support-firmware-update-and-reporting
 
-
-**Firmware Image with no Authentication Support**
+   Firmware Image with no Authentication Support
 
 
 If *IMAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED* is supported and set, then authentication is required to perform the firmware image operations. In firmware image operations, the image pointer points to the start of the authentication data and the image size is the size of the authentication data and the size of the firmware image.
 
 
-.. figure:: Images/Firmware_Update_and_Reporting-3.gif
+.. figure:: Images/Firmware_Update_and_Reporting-3.png
    :width: 70%
+   :name:  firmware-image-with-authentication-support-firmware-update-and-reporting
+
+   Firmware Image with Authentication Support
 
 
-**Firmware Image with Authentication Support**
-
-
-If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencies associated with the image. See the See :ref:`dependency-expression-instruction-set` for details on the format of the dependency op-codes and how they are to be used.
+If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencies associated with the image. See the `Dependency Expression Instruction Set`_ for details on the format of the dependency op-codes and how they are to be used.
 
 
 .. figure:: Images/Firmware_Update_and_Reporting-4.png
-   :width: 80% 
+   :width: 100% 
+   :name: firmware-image-with-dependency-authenticationsupport-firmware-update-and-reporting
 
-
-**Firmware Image with Dependency/AuthenticationSupport**  
+   Firmware Image with Dependency/AuthenticationSupport
 
 
 **Status Codes Returned**
@@ -366,7 +366,7 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
 
 
 
-.. _efi-firmware-management-protocol-getimage:
+.. _efi-firmware-management-protocol-getimage-firmware-update-and-reporting:
 
 EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage()
 ###########################################
@@ -379,7 +379,7 @@ Retrieves a copy of the current firmware image of the device.
 
 **Protocol**
 
-::
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -437,7 +437,8 @@ This function allows a copy of the current firmware image to be created and save
      - The operation could not be performed due to an authentication failure.
 
 
-.. _efi.firmware-management-protocol-setimage:
+
+.. _efi.firmware-management-protocol-setimage-firmware-update-and-reporting:
 
 EFI_FIRMWARE_MANAGEMENT_PROTOCOL.SetImage()
 ###########################################
@@ -450,7 +451,7 @@ Updates the firmware image of the device.
 
 **Protocol**
 
-::
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -483,8 +484,7 @@ VendorCode
   This enables vendor to implement vendor-specific firmware image update policy. Null indicates the caller did not specify the policy or use the default policy.
 
 Progress
-  A function used by the driver to report the progress of the
-firmware update.
+  A function used by the driver to report the progress of the firmware update.
 
 AbortReason
   A pointer to a pointer to a null-terminated string providing more details for the aborted operation. The buffer is allocated by this function with *AllocatePool(),* and it is the caller’s responsibility to free it with a call to *FreePool()*.
@@ -492,7 +492,7 @@ AbortReason
 
 **Related Definitions**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -541,7 +541,8 @@ If the firmware image is updatable, the function should perform the following mi
      - The operation could not be performed due to an authentication failure.
 
 
-.. _efi-firmware-management-protocol-checkimage:
+
+.. _efi-firmware-management-protocol-checkimage-firmware-update-and-reporting:
 
 EFI_FIRMWARE_MANAGEMENT_PROTOCOL.CheckImage()
 #############################################
@@ -552,7 +553,7 @@ Checks if the firmware image is valid for the device.
 
 **Protocol**
 
-::
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -584,7 +585,7 @@ ImageUpdatable
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    //**************************************************************  
    // ImageUpdatable Definitions  
@@ -633,7 +634,8 @@ This function allows firmware update application to validate the firmware image 
      - The operation could not be performed due to an authentication failure.
 
 
-.. _efi-firmware-management-protocol-getpackageinfo:
+
+.. _efi-firmware-management-protocol-getpackageinfo-firmware-update-and-reporting:
 
 
 EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetPackageInfo()
@@ -646,7 +648,7 @@ Returns information about the firmware package.
 
 **Protocol**
 
-::
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -683,7 +685,7 @@ AttributesSetting
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    //**************************************************************  
    // Package Attribute Definitions  
@@ -716,7 +718,7 @@ This function returns package information.
      - The operation is not supported.
 
 
-.. _efi-firmware-management-protocol-setpackageinfo:
+.. _efi-firmware-management-protocol-setpackageinfo-firmware-update-and-reporting:
 
 EFI_FIRMWARE_MANAGEMENT_PROTOCOL.SetPackageInfo()
 #################################################
@@ -729,7 +731,7 @@ Updates information about the firmware package.
 
 **Protocol**
 
-::
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -777,6 +779,7 @@ This function returns *EFI_UNSUPPORTED* if the package information is not updata
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - EFI_SUCCESS
      - The device was successfully updated with the new package information
@@ -788,7 +791,7 @@ This function returns *EFI_UNSUPPORTED* if the package information is not updata
      - The operation could not be performed due to an authentication failure.
 
 
-.. _dependency-expression-instruction-set:
+.. _dependency-expression-instruction-set-firmware-update-and-reporting:
 
 Dependency Expression Instruction Set
 -------------------------------------
@@ -810,10 +813,10 @@ If an END opcode is not present in a dependency expression, then the entire depe
 The final evaluation of the dependency expression results in either a *TRUE* or *FALSE* result.
 
 
-**Dependency Expression Opcode Summary**
 
-.. list-table::
-   :name: dependency-expression-opcode-summary
+
+.. list-table:: Dependency Expression Opcode Summary
+   :name: dependency-expression-opcode-summary-firmware-update-and-reporting
    :widths: 5 75
    :class: longtable
 
@@ -826,32 +829,32 @@ The final evaluation of the dependency expression results in either a *TRUE* or 
    * - 0x02
      - Declare NULL-terminated string (Human-readable Version)
    * - 0x03
-     - AND – Pop 2 BOOLEAN values and Push TRUE if both are TRUE.
+     - AND – Pop 2 BOOLEAN values and Push **TRUE** if both are **TRUE**.
    * - 0x04
-     - OR – Pop 2 BOOLEAN values and Push TRUE if either are TRUE.
+     - OR – Pop 2 BOOLEAN values and Push **TRUE** if either are **TRUE**.
    * - 0x05
      - NOT – Pop BOOLEAN value Push NOT of BOOLEAN value.
    * - 0x06
-     - Push TRUE
+     - Push **TRUE**
    * - 0x07
-     - Push FALSE
+     - Push **FALSE**
    * - 0x08
-     - EQ – Pop 2 32-bit version values and push TRUE if equal.
+     - EQ – Pop 2 32-bit version values and push **TRUE** if equal.
    * - 0x09
-     - GT - Pop 2 32-bit version values and push TRUE if first value is greater than the second.
+     - GT - Pop 2 32-bit version values and push **TRUE** if first value is greater than the second.
    * - 0x0A
-     - GTE - Pop 2 32-bit version values and push TRUE if first value is greater than or equal to the second.
+     - GTE - Pop 2 32-bit version values and push **TRUE** if first value is greater than or equal to the second.
    * - 0x0B
-     - LT - Pop 2 32-bit version values and push TRUE if first value is less than the second.
+     - LT - Pop 2 32-bit version values and push **TRUE** if first value is less than the second.
    * - 0x0C
-     - LTE - Pop 2 32-bit version values and push TRUE if first value is less than or equal to the second.
+     - LTE - Pop 2 32-bit version values and push **TRUE** if first value is less than or equal to the second.
    * - 0x0D
      - END
    * - 0x0E
      - DECLARE_LENGTH - declares a 32-bit byte length of the entire dependency expression
 
 
-.. _push-guid:
+.. _push-guid-firmware-update-and-reporting:
 
 PUSH_GUID
 #########
@@ -859,7 +862,7 @@ PUSH_GUID
 
 **Syntax**
 
-::
+.. code-block::
 
    PUSH_GUID <FMP GUID>
 
@@ -875,15 +878,15 @@ Pushes the GUID value onto the stack. This GUID should be exposed by an *EFI_FIR
 
    a - In each instance, use the *GetImageInfo()* function to retrieve the ImageInfo->ImageTypeId value and ensure it matches the GUID specified in the op-code.
 
-   b - If it doesn’t match the GUID and no other instances match either, POP all values from the stack and PUSH FALSE onto the stack when evaluating a conditional operation involving the missing GUID.
+   b - If it doesn’t match the GUID and no other instances match either, POP all values from the stack and PUSH **FALSE** onto the stack when evaluating a conditional operation involving the missing GUID.
 
 #. Having found the matching *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* instance, use the GetImageInfo() function and push the ImageInfo->Version value onto the stack.
 
 
-**PUSH_GUID Instruction Encoding**
 
-.. list-table:: 
-   :name: push_guid-instruction-encoding
+
+.. list-table:: PUSH_GUID Instruction Encoding
+   :name: push_guid-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
    :class: longtable
 
@@ -900,7 +903,7 @@ Pushes the GUID value onto the stack. This GUID should be exposed by an *EFI_FIR
 None. 
 
 
-.. _push-version:
+.. _push-version-firmware-update-and-reporting:
 
 
 PUSH_VERSION
@@ -910,7 +913,7 @@ PUSH_VERSION
 **Syntax**
 
 
-::
+.. code-block::
 
    PUSH_VERSION <32-bit Version>
 
@@ -920,11 +923,11 @@ PUSH_VERSION
 Pushes the 32-bit version value to compare against onto the stack. This value will be used to compare against Version values exposed through the *GetImageInfo()* function.
 
 
-**PUSH_VERSION Instruction Encoding**
 
 
-.. list-table:: 
-   :name: push_version-instruction-encoding
+
+.. list-table:: PUSH_VERSION Instruction Encoding
+   :name: push_version-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte** 
@@ -940,7 +943,7 @@ Pushes the 32-bit version value to compare against onto the stack. This value wi
 None.
 
 
-.. _declare-version-name:
+.. _declare-version-name-firmware-update-and-reporting:
 
 DECLARE_VERSION_NAME
 ####################
@@ -948,7 +951,7 @@ DECLARE_VERSION_NAME
 
 **Syntax**
 
-::
+.. code-block::
 
    DECLARE_VERSION_NAME <NULL-terminated string>
 
@@ -957,10 +960,10 @@ DECLARE_VERSION_NAME
 
 Declares an optional null-terminated version string that is the equivalent of the VersionName in the *EFI_FIRMWARE_MANAGEMENT_DESCRIPTOR*. Due to the OEM/IHV-specific format of version strings, this null-terminated string will not be used for purposes of comparison. Only the 32-bit integer values will be used for comparisons.
 
-**DECLARE_VERSION_NAME Instruction Encoding**
 
-.. list-table::
-   :name: declare_version_name-instruction-encoding
+
+.. list-table:: DECLARE_VERSION_NAME Instruction Encoding
+   :name: declare_version_name-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte** 
@@ -976,7 +979,7 @@ Declares an optional null-terminated version string that is the equivalent of th
 None.
 
 
-.. _and:
+.. _and-firmware-update-and-reporting:
 
 
 AND
@@ -984,7 +987,7 @@ AND
 
 **Syntax**
 
-::
+.. code-block::
 
    AND
 
@@ -996,7 +999,7 @@ Pops two Boolean operands off the stack, performs a Boolean AND operation betwee
 
 **Operation**
 
-::
+.. code-block::
 
    Operand1 <= POP Boolean stack element
    Operand2 <= POP Boolean stack element
@@ -1004,10 +1007,10 @@ Pops two Boolean operands off the stack, performs a Boolean AND operation betwee
    PUSH Result
 
 
-**AND Instruction Encoding**
 
-.. list-table:: 
-   :name: and-instruction-encoding
+
+.. list-table:: AND Instruction Encoding
+   :name: and-instruction-encoding-firmware-update-and-reporting
    :widths: 5 30
 
    * - **Byte** 
@@ -1021,14 +1024,14 @@ Pops two Boolean operands off the stack, performs a Boolean AND operation betwee
 None.
 
 
-.. _or:
+.. _or-firmware-update-and-reporting:
 
 OR
 ###
 
 **Syntax**
 
-::
+.. code-block::
 
    OR
 
@@ -1040,7 +1043,7 @@ Pops two Boolean operands off the stack, performs a Boolean OR operation between
 
 **Operation**
 
-::
+.. code-block::
 
    Operand1 <= POP Boolean stack element
    Operand2 <= POP Boolean stack element
@@ -1048,10 +1051,10 @@ Pops two Boolean operands off the stack, performs a Boolean OR operation between
    PUSH Result
 
 
-**OR Instruction Encoding**
 
-.. list-table:: 
-   :name: or-instruction-encoding
+
+.. list-table:: OR Instruction Encoding
+   :name: or-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte** 
@@ -1065,14 +1068,14 @@ Pops two Boolean operands off the stack, performs a Boolean OR operation between
 None.
 
 
-.. _not:
+.. _not-firmware-update-and-reporting:
 
 NOT
 ###
 
 **Syntax**
 
-::
+.. code-block::
 
    NOT
 
@@ -1084,18 +1087,16 @@ Pops a Boolean operand off the stack, performs a Boolean NOT operation on the op
 
 **Operation**
 
-::
+.. code-block::
 
    Operand <= POP Boolean stack element
    Result <= NOT Operand PUSH Result
 
-.. _:
 
-**NOT Instruction Encoding**
 
-.. list-table::
-   :name:  not-instruction-encoding
-   :widths:15 75
+.. list-table:: NOT Instruction Encoding
+   :name: not-instruction-encoding-firmware-update-and-reporting
+   :widths: 15 75
    
    * - **Byte** 
      - **Description**
@@ -1107,16 +1108,16 @@ Pops a Boolean operand off the stack, performs a Boolean NOT operation on the op
 None.
 
 
-.. _true:
+.. _true-firmware-update-and-reporting:
 
 TRUE
 ####
 
 **Syntax**
 
-::
+.. code-block::
 
-   TRUE
+   **TRUE**
 
 
 **Description**
@@ -1126,15 +1127,15 @@ Pushes a Boolean *TRUE* onto the stack.
 
 **Operation**
 
-::
+.. code-block::
 
-   PUSH TRUE
+   PUSH **TRUE**
 
 
-**TRUE Instruction Encoding**
 
-.. list-table:: 
-   :name: true-instruction-encoding
+
+.. list-table:: TRUE Instruction Encoding
+   :name: true-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1148,7 +1149,7 @@ Pushes a Boolean *TRUE* onto the stack.
 None.
 
 
-.. _false:
+.. _false-firmware-update-and-reporting:
 
 FALSE
 #####
@@ -1156,28 +1157,25 @@ FALSE
 
 **Syntax**
 
-::
+.. code-block::
 
-   FALSE
+   **FALSE**
 
 
 **Description**
 
-Pushes a Boolean FALSE onto the stack.
+Pushes a Boolean **FALSE** onto the stack.
 
 
 **Operation**
 
-::
+.. code-block::
 
-   PUSH FALSE
+   PUSH **FALSE**
 
-.. _:
 
-**FALSE Instruction Encoding**
-
-.. list-table:: 
-   :name: false-instruction-encoding
+.. list-table:: FALSE Instruction Encoding
+   :name: false-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1191,14 +1189,14 @@ Pushes a Boolean FALSE onto the stack.
 None.
 
 
-.. _eq:
+.. _eq-firmware-update-and-reporting:
 
 EQ
 ###
 
 **Syntax**
 
-::
+.. code-block::
 
    EQ
 
@@ -1210,7 +1208,7 @@ Pops two 32-bit operands off the stack, performs a Boolean equals comparison ope
 
 **Operation**
 
-::
+.. code-block::
 
    Operand1 ? POP 32-bit stack element
    Operand2 ? POP 32-bit stack element
@@ -1219,10 +1217,10 @@ Pops two 32-bit operands off the stack, performs a Boolean equals comparison ope
 
 
 
-**EQ Instruction Encoding**
 
-.. list-table:: 
-   :name: eq-instruction-encoding
+
+.. list-table:: EQ Instruction Encoding
+   :name: eq-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1236,14 +1234,14 @@ Pops two 32-bit operands off the stack, performs a Boolean equals comparison ope
 None.
 
 
-.. _gt:
+.. _gt-firmware-update-and-reporting:
 
 GT
 ###
 
 **Syntax**
 
-::
+.. code-block::
 
    GT
 
@@ -1254,7 +1252,7 @@ Pops two 32-bit operands off the stack, performs a Boolean greater-than comparis
 
 **Operation**
 
-::
+.. code-block::
 
    Operand1 <= POP 32-bit stack element
    Operand2 <= POP 32-bit stack element
@@ -1263,10 +1261,10 @@ Pops two 32-bit operands off the stack, performs a Boolean greater-than comparis
 
 
 
-**GT Instruction Encoding**
 
-.. list-table:: 
-   :name: gt-instruction-encoding
+
+.. list-table:: GT Instruction Encoding
+   :name: gt-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1280,14 +1278,14 @@ Pops two 32-bit operands off the stack, performs a Boolean greater-than comparis
 None.
 
 
-.. _gte:
+.. _gte-firmware-update-and-reporting:
 
 GTE
 ###
 
 **Syntax**
 
-::
+.. code-block::
 
    GTE
 
@@ -1298,7 +1296,7 @@ Pops two 32-bit operands off the stack, performs a Boolean greater-than-or-equal
 
 **Operation**
 
-::
+.. code-block::
 
    Operand1 ? POP 32-bit stack element
    Operand2 ? POP 32-bit stack element
@@ -1306,10 +1304,10 @@ Pops two 32-bit operands off the stack, performs a Boolean greater-than-or-equal
    PUSH Result
 
 
-**GTE Instruction Encoding**
 
-.. list-table:: 
-   :name: gte-instruction-encoding
+
+.. list-table:: GTE Instruction Encoding
+   :name: gte-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1323,14 +1321,14 @@ Pops two 32-bit operands off the stack, performs a Boolean greater-than-or-equal
 None.
 
 
-.. _lt:
+.. _lt-firmware-update-and-reporting:
 
 LT
 ###
 
 **Syntax**
 
-::
+.. code-block::
 
    LT
 
@@ -1342,7 +1340,7 @@ Pops two 32-bit operands off the stack, performs a Boolean less-than comparison 
 
 **Operation**
 
-::
+.. code-block::
 
    Operand1 ? POP 32-bit stack element
    Operand2 ? POP 32-bit stack element
@@ -1351,10 +1349,10 @@ Pops two 32-bit operands off the stack, performs a Boolean less-than comparison 
 
 
 
-**LT Instruction Encoding**
 
-.. list-table:: 
-   :name: lt-instruction-encoding
+
+.. list-table:: LT Instruction Encoding
+   :name: lt-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1368,14 +1366,14 @@ Pops two 32-bit operands off the stack, performs a Boolean less-than comparison 
 None.
 
 
-.. _lte:
+.. _lte-firmware-update-and-reporting:
 
 LTE
 ###
 
 **Syntax**
 
-::
+.. code-block::
 
    LTE
 
@@ -1387,7 +1385,7 @@ Pops two 32-bit operands off the stack, performs a Boolean less-than-or-equal co
 
 **Operation**
 
-::
+.. code-block::
 
    Operand1 ? POP 32-bit stack element
    Operand2 ? POP 32-bit stack element
@@ -1396,10 +1394,10 @@ Pops two 32-bit operands off the stack, performs a Boolean less-than-or-equal co
 
 
 
-**LTE Instruction Encoding**
 
-.. list-table:: 
-   :name: lte-instruction-encoding
+
+.. list-table:: LTE Instruction Encoding
+   :name: lte-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1413,7 +1411,7 @@ Pops two 32-bit operands off the stack, performs a Boolean less-than-or-equal co
 None.
 
 
-.. _end:
+.. _end-firmware-update-and-reporting:
 
 END
 ###
@@ -1421,7 +1419,7 @@ END
 
 **Syntax**
 
-::
+.. code-block::
 
    END
 
@@ -1435,18 +1433,16 @@ evaluator.
 
 **Operation**
 
-::
+.. code-block::
 
    POP Result
    RETURN Result
 
 
-.. _end-instruction-encoding:
 
-**END Instruction Encoding**
 
-.. list-table:: 
-   :name: end-instruction-encoding
+.. list-table:: END Instruction Encoding 
+   :name: end-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1460,14 +1456,14 @@ evaluator.
 This opcode must be the last one in a dependency expression.
 
 
-.. _declare-length:
+.. _declare-length-firmware-update-and-reporting:
 
 DECLARE_LENGTH
 ##############
 
 **Syntax**
 
-::
+.. code-block::
 
    DECLARE_LENGTH <32-bit Length>
 
@@ -1477,10 +1473,10 @@ DECLARE_LENGTH
 Declares an 32-bit byte length of the entire dependency expression.
 
 
-**DECLARE_LENGTH Instruction Encoding**
 
-.. list-table:: 
-   :name: declare_length-instruction-encoding
+
+.. list-table:: DECLARE_LENGTH Instruction Encoding 
+   :name: declare_length-instruction-encoding-firmware-update-and-reporting
    :widths: 15 75
 
    * - **Byte**
@@ -1495,7 +1491,7 @@ Declares an 32-bit byte length of the entire dependency expression.
 This opcode must be the first one in a dependency expression.
 
 
-.. _delivering-capsules-containing-updates-to-firmware-management-protocol:
+.. _delivering-capsules-containing-updates-to-firmware-management-protocol-firmware-update-and-reporting:
 
 Delivering Capsules Containing Updates toFirmware Management Protocol
 ---------------------------------------------------------------------
@@ -1506,7 +1502,7 @@ Delivering Capsules Containing Updates toFirmware Management Protocol
 This section defines a method for delivery of a Firmware Management Protocol defined update using the UpdateCapsule runtime API.
 
 
-.. _efi-firmware-management-capsule-id-guid:
+.. _efi-firmware-management-capsule-id-guid-firmware-update-and-reporting:
 
 EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID
 #######################################
@@ -1514,7 +1510,7 @@ EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID
 
 **GUID**
 
-::
+.. code-block::
 
    // {6DCBD5ED-E82D-4C44-BDA1-7194199AD92A}
    #define EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID \
@@ -1524,16 +1520,16 @@ EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID
 
 **Description**
 
-This GUID is used in the *CapsuleGuid* field of *EFI_CAPSULE_HEADER* struct within a capsule constructed according to the definitions of section See :ref:`capsule-definition_services_runtime_services`. Use of this GUID indicates a capsule with body conforming to the additional structure defined in  See :ref:`defined-firmware-management-protocol-data-capsule-structure`. 
+This GUID is used in the *CapsuleGuid* field of *EFI_CAPSULE_HEADER* struct within a capsule constructed according to the definitions of section :ref:`capsule-definition-services-runtime-services`. Use of this GUID indicates a capsule with body conforming to the additional structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ . 
 
-When delivered to platform firmware *QueryCapsuleCapabilities()* the capsule will be examined according to the structure defined in  See :ref:`defined-firmware-management-protocol-data-capsule-structure`  and if it is possible for the platform to process *EFI_SUCCESS* will be returned. 
+When delivered to platform firmware *QueryCapsuleCapabilities()* the capsule will be examined according to the structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ .  and if it is possible for the platform to process *EFI_SUCCESS* will be returned. 
 
-When delivered to platform firmware *UpdateCapsule()* the capsule will be examined according to the structure defined in  See :ref:`defined-firmware-management-protocol-data-capsule-structure`  and if it is possible for the platform to process the update will be processed. 
+When delivered to platform firmware *UpdateCapsule()* the capsule will be examined according to the structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ . and if it is possible for the platform to process the update will be processed. 
 
 By definition Firmware Management protocol services are not available in EFI runtime and depending upon platform capabilities, EFI runtime delivery of this capsule may not be supported and may return an error when delivered in EFI runtime with *CAPSULE_FLAGS_PERSIST_ACROSS_RESET* bit defined. However any platform supporting this capability is required to accept this form of capsule in Boot Services, including optional use of *CAPSULE_FLAGS_PERSIST_ACROSS_RESET* bit.
 
 
-.. _defined-firmware-management-protocol-data-capsule-structure:
+.. _defined-firmware-management-protocol-data-capsule-structure-firmware-update-and-reporting:
 
 DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE
 ###########################################################
@@ -1541,33 +1537,33 @@ DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE
 
 **Structure of the Capsule Body**
 
-Generic EFI Capsule Body is defined in  See :ref:`capsule-definition_services_runtime_services`. When an EFI Capsule is identified by *EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID,* the internal structure of the capsule \_ *\_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* followed by optional EFI drivers to be loaded by the platform and optional binary payload items to be processed and passed to Firmware Management Protocol image update function. Each binary payload item is preceded by *EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER*. Internal capsule structure diagram follows.
+Generic EFI Capsule Body is defined in  :ref:`capsule-definition-services-runtime-services`. When an EFI Capsule is identified by *EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID,* the internal structure of the capsule \_ *\_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* followed by optional EFI drivers to be loaded by the platform and optional binary payload items to be processed and passed to Firmware Management Protocol image update function. Each binary payload item is preceded by *EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER*. Internal capsule structure diagram follows.
 
 
-.. figure:: Images/Firmware_Update_and_Reporting-5.gif
+.. figure:: Images/Firmware_Update_and_Reporting-5.png
    :width: 60% 
+   :name: Optional-Scatter-Gather-Construction-of-Capsule-Submitted-to-Update-Capsule-firmware-update-and-reporting
+
+   Optional Scatter-Gather Construction of Capsule Submitted to Update Capsule()
 
 
-**Optional Scatter-Gather Construction of Capsule Submitted to Update Capsule()**
+.. figure:: Images/Firmware_Update_and_Reporting-6.png
+   :width: 120%
+   :name: capsule-header-and-firmware-management-capsule-header-firmware-update-and-reporting
 
-
-.. figure:: Images/Firmware_Update_and_Reporting-6.gif
-  :width: 100%
-
-
-**Capsule Header and Firmware Management Capsule Header** 
+   Capsule Header and Firmware Management Capsule Header
 
 
 .. figure:: Images/Firmware_Update_and_Reporting-7.png 
-  :width: 140%
+   :width: 150%
+   :name: Firmware-Management-and-Firmware-Image-Management-headers-firmware-update-and-reporting
 
-
-**Firmware Management and Firmware Image Management headers**
+   Firmware Management and Firmware Image Management headers
 
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    #pragma pack(1)
    typedef struct {
@@ -1592,7 +1588,7 @@ ItemOffsetList
   Variable length array of dimension [ *EmbeddedDriverCount* + *PayloadItemCount* ] containing offsets of each of the drivers and payload items contained within the capsule. The offsets of the items are calculated relative to the base address of the *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* struct. Offset may indicate structure begins on any byte boundary. Offsets in the array must be sorted in ascending order with all drivers preceding all binary payload elements.
 
 
-::
+.. code-block::
 
    #pragma pack(1)
    typedef struct {
@@ -1628,7 +1624,7 @@ UpdateHardwareInstance
 ImageCapsuleSupport
   A 64-bit bitmask that determines what sections are added to the payload. 
 
-::
+.. code-block::
 
    #define CAPSULE_SUPPORT_AUTHENTICATION 0x0000000000000001 
    #define CAPSULE_SUPPORT_DEPENDENCY 0x0000000000000002
@@ -1642,12 +1638,12 @@ Each payload item contained within the capsule body is preceded by a *EFI_FIRMWA
 
 **NOTE**: *[Caution] The capsule identified by* EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID *uses packed structures and structure fields may not be naturally aligned within the capsule buffer as delivered. Drivers and binary payload elements may start on byte boundary with no padding. Processing firmware may need to copy content elements during capsule unpacking in order to achieve any required natural alignment.*
 
-.. _firmware-processing-of-the-capsule-identified-by-efi-firmware-management-capsule-id-guid:
+.. _firmware-processing-of-the-capsule-identified-by-efi-firmware-management-capsule-id-guid-firmware-update-and-reporting:
 
-Firmware Processing of the Capsule Identifiedby EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID
-#######################################################################################
+Firmware Processing of the Capsule Identified by EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID
+#########################################################################################
 
-#. Capsule is presented to system firmware via call to *UpdateCapsule()* or using mass storage delivery procedure of  See :ref:`delivery-of-capsules-via-file-on-mass-storage-device_services_runtime_services`. The capsule must be constructed to consist of a single *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* structure with the 0 or more drivers and 0 or more binary payload items. However a capsule in which driver count and payload count are both zero is not processed. 
+#. Capsule is presented to system firmware via call to *UpdateCapsule()* or using mass storage delivery procedure of  :ref:`delivery-of-capsules-via-file-on-mass-storage-device-services-runtime-services`. The capsule must be constructed to consist of a single *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* structure with the 0 or more drivers and 0 or more binary payload items. However a capsule in which driver count and payload count are both zero is not processed. 
 
 #. Capsule is recognized by *EFI_CAPSULE_HEADER* member *CapsuleGuid* equal to *EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID*. *CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE* flag must be 0. 
 
@@ -1682,23 +1678,23 @@ Firmware Processing of the Capsule Identifiedby EFI_FIRMWARE_MANAGEMENT_CAPSULE_
 #. After all items in the capsule are processed the system is restarted by the platform firmware.
 
 
-.. _efi-system-resource-table:
+.. _efi-system-resource-table-firmware-update-and-reporting:
 
 EFI System Resource Table
 -------------------------
 
 EFI_SYSTEM_RESOURCE_TABLE
-########################
+#########################
 
 
 **Summary**
 
-The EFI System Resource Table (ESRT) provides an optional mechanism for identifying device and system firmware resources for the purposes of targeting firmware updates to those resources. Each entry in the ESRT describes a device or system firmware resource that *can* be targeted by a firmware capsule update. Each entry in the ESRT will also be used to report status of the last attempted update. See  See `EFI Configuration Table & Properties Table`_ for description of how to publish ESRT using *EFI_CONFIGURATION_TABLE*. The ESRT shall be stored in memory of type *EfiBootServicesData*. See  See :ref:`update-capsule_services_runtime_services` and See :ref:`delivery-of-capsules-via-file-on-mass-storage-device_services_runtime_services` for details on delivery of updates to devices listed in ESRT.
+The EFI System Resource Table (ESRT) provides an optional mechanism for identifying device and system firmware resources for the purposes of targeting firmware updates to those resources. Each entry in the ESRT describes a device or system firmware resource that *can* be targeted by a firmware capsule update. Each entry in the ESRT will also be used to report status of the last attempted update. See :ref:`efi-configuration-table-and-properties-table-efi-system-table` for description of how to publish ESRT using *EFI_CONFIGURATION_TABLE*. The ESRT shall be stored in memory of type *EfiBootServicesData*.  See :ref:`update-capsule-services-runtime-services` and :ref:`delivery-of-capsules-via-file-on-mass-storage-device-services-runtime-services` for details on delivery of updates to devices listed in ESRT.
 
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_SYSTEM_RESOURCE_TABLE_GUID \
        { 0xb122a263, 0x3661, 0x4f68,\
@@ -1707,7 +1703,7 @@ The EFI System Resource Table (ESRT) provides an optional mechanism for identify
 
 **Table Structure**
 
-::
+.. code-block::
 
    typedef struct {
      UINT32                         FwResourceCount;
@@ -1734,7 +1730,7 @@ Entries
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    // Current Entry Version  
    #define EFI_SYSTEM_RESOURCE_TABLE_FIRMWARE_RESOURCE_VERSION 1  
@@ -1778,7 +1774,7 @@ LastAttemptStatus
   If a firmware update has never been attempted or is unknown, for example after fresh insertion of a removable device, *LastAttemptStatus* must be set to Success.
 
 
-::
+.. code-block::
 
 
    //
@@ -1808,7 +1804,7 @@ LastAttemptStatus
    #define LAST_ATTEMPT_STATUS_ERROR_UNSUCCESSFUL_VENDOR_RANGE_MAX 0x00004000
   
 
-.. _adding-and-removing-devices-from-the-esrt:
+.. _adding-and-removing-devices-from-the-esrt-firmware-update-and-reporting:
 
 Adding and Removing Devices from the ESRT
 #########################################
@@ -1822,18 +1818,18 @@ ESRT entries must be updated by System Firmware before handoff to the Operating 
 - **Optional**: all devices in the ESRT should be polled for any configuration changes any time *UpdateCapsule* is called.
 
 
-.. _esrt-and-firmware-management-protocol:
+.. _esrt-and-firmware-management-protocol-firmware-update-and-reporting:
 
 ESRT and Firmware Management Protocol
 #####################################
 
-Although the ESRT does not require firmware to use Firmware Management Protocol for updates it is designed to work with and extend the capabilities of FMP. The ESRT can be used to represent system and device firmware serviced by capsules that have an implementation specific format as well as devices that support Firmware Management Protocol and that are serviced by capsules formatted as described in  See :ref:`dependency-expression-instruction-set` , Delivering Capsules Containing Updates to Firmware Management Protocol. For system expansion devices, the task of building ESRT table entries is to be performed by the system firmware based upon FMP data published by the device.
+Although the ESRT does not require firmware to use Firmware Management Protocol for updates it is designed to work with and extend the capabilities of FMP. The ESRT can be used to represent system and device firmware serviced by capsules that have an implementation specific format as well as devices that support Firmware Management Protocol and that are serviced by capsules formatted as described in `Dependency Expression Instruction Set`_ , Delivering Capsules Containing Updates to Firmware Management Protocol. For system expansion devices, the task of building ESRT table entries is to be performed by the system firmware based upon FMP data published by the device.
 
 
-.. _mapping-firmware-management-protocol-descriptors-to-esrt-entries:
+.. _mapping-firmware-management-protocol-descriptors-to-esrt-entries-firmware-update-and-reporting:
 
 Mapping Firmware Management Protocol Descriptors to ESRT Entries
-###############################################################
+################################################################
 
 Firmware management Protocol descriptors define most of the information needed for an ESRT entry. The table below helps identify which members map to which fields. Some members are dependent on certain versions of FMP and it is left to system firmware to resolve any mappings when information is not present in the FMP instance. FMP descriptors should only be mapped to ESRT entries if the following are true:
 
@@ -1844,10 +1840,10 @@ Firmware management Protocol descriptors define most of the information needed f
 -  In the case where *DescriptorCount* returned by *GetImageInfo()* is greater than one, firmware shall populate the ESRT according to system policy, noting however that multiple ESRT entries with identical FwClass values are not permitted.
 
 
-**ESRT and FMP Fields**
 
-.. list-table:: 
-   :name: esrt-and-fmp-fields
+
+.. list-table:: ESRT and FMP Fields
+   :name: esrt-and-fmp-fields-firmware-update-and-reporting
    :widths: 15 15 30 
    :class: longtable
 
@@ -1871,7 +1867,7 @@ Firmware management Protocol descriptors define most of the information needed f
      - To be set after the completion of a firmware update attempt. In descriptor v3+ only. Default value is SUCCESS.
 
 
-.. _delivering-capsule-containing-json-payload:
+.. _delivering-capsule-containing-json-payload-firmware-update-and-reporting:
 
 Delivering Capsule Containing JSON payload
 ------------------------------------------
@@ -1882,7 +1878,7 @@ Delivering Capsule Containing JSON payload
 This section defines a method for delivery of JSON payload to perform firmware configuration or firmware update using the UpdateCapsule runtime API or using mass storage delivery.
 
 
-.. _efi-json-capsule-id-guid:
+.. _efi-json-capsule-id-guid-firmware-update-and-reporting:
 
 EFI_JSON_CAPSULE_ID_GUID
 ########################
@@ -1890,7 +1886,7 @@ EFI_JSON_CAPSULE_ID_GUID
 
 **GUID**
 
-::
+.. code-block::
 
    // {67D6F4CD-D6B8-4573-BF4A-DE5E252D61AE}
    #define EFI_JSON_CAPSULE_ID_GUID \
@@ -1900,16 +1896,16 @@ EFI_JSON_CAPSULE_ID_GUID
 
 **Description**
 
-This GUID is used in the *CapsuleGuid* field of *EFI_CAPSULE_HEADER* struct within a capsule constructed according to the definitions of  See :ref:`update-capsule_services_runtime_services`. Use of this GUID indicates a capsule with body conforming to the additional structure defined in  See :ref:`defined-json-capsule-data-structure`. 
+This GUID is used in the *CapsuleGuid* field of *EFI_CAPSULE_HEADER* struct within a capsule constructed according to the definitions of :ref:`update-capsule-services-runtime-services`. Use of this GUID indicates a capsule with body conforming to the additional structure defined in `Defined JSON Capsule Data Structure`_ . 
 
-When delivered to platform firmware *QueryCapsuleCapabilities()* the capsule will be examined according to the structure defined in  See :ref:`defined-json-capsule-data-structure` , and if it is possible for the platform to process that then *EFI_SUCCESS* will be returned. 
+When delivered to platform firmware *QueryCapsuleCapabilities()* the capsule will be examined according to the structure defined in `Defined JSON Capsule Data Structure`_  , and if it is possible for the platform to process that then *EFI_SUCCESS* will be returned. 
 
-When delivered to platform firmware *UpdateCapsule()* the capsule will be examined according to the structure defined in  See :ref:`defined-json-capsule-data-structure` , and if it is possible for the platform to process that the update will be processed. 
+When delivered to platform firmware *UpdateCapsule()* the capsule will be examined according to the structure defined in `Defined JSON Capsule Data Structure`_ , and if it is possible for the platform to process that the update will be processed. 
 
 By definition, firmware configuration and firmware update are not available in EFI runtime. Depending on platform capabilities, EFI runtime delivery of the capsule may not be supported, and may return an error when delivered in EFI runtime with *CAPSULE_FLAGS_PERSIST_ACROSS_RESET* bit defined. However, any platform supporting this capability is required to accept this form of capsule in Boot Services, including optional use of the *CAPSULE_FLAGS_PERSIST_ACROSS_RESET* bit.
 
 
-.. _defined-json-capsule-data-structure:
+.. _defined-json-capsule-data-structure-firmware-update-and-reporting:
 
 Defined JSON Capsule Data Structure
 ###################################
@@ -1917,12 +1913,12 @@ Defined JSON Capsule Data Structure
 
 **Structure of the Capsule Body**
 
-A generic EFI Capsule Body is defined in  See :ref:`update-capsule_services_runtime_services`. When an EFI Capsule is identified by *EFI_JSON_CAPSULE_ID_GUID,* the internal structure of the capsule header is defined in this section, see EFI_JSON_CAPSULE_HEADER. Note that if multiple JSON capsules are delivered together, each JSON capsule should contain one *EFI_CAPSULE_HEADER* and one *EFI_JSON_CAPSULE_HEADER* separately.
+A generic EFI Capsule Body is defined in :ref:`update-capsule-services-runtime-services`.  When an EFI Capsule is identified by *EFI_JSON_CAPSULE_ID_GUID,* the internal structure of the capsule header is defined in this section, see EFI_JSON_CAPSULE_HEADER. Note that if multiple JSON capsules are delivered together, each JSON capsule should contain one *EFI_CAPSULE_HEADER* and one *EFI_JSON_CAPSULE_HEADER* separately.
 
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    #pragma pack(1)  
    typedef struct {  
@@ -1958,7 +1954,7 @@ During the system boot, current configuration data or cached configuration data 
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    #pragma pack(1)
    typedef struct {
@@ -1973,12 +1969,12 @@ Version
   Version of the structure, initially 0x00000001.
 
 TotalLength
-  The total length of *EFI_JSON_CAPSULE_CONFIG_DATA, in bytes.
+  The total length of *EFI_JSON_CAPSULE_CONFIG_DATA*, in bytes.
 
 ConfigDataList
   Array of configuration data groups. Type *EFI_JSON_CONFIG_DATA_ITEM* is defined below.
 
-::
+.. code-block::
 
    typedef struct {
      UINT32       ConfigDataLength;
@@ -1997,12 +1993,12 @@ ConfigData
 For supporting multiple groups of configuration data, a list of *EFI_JSON_CONFIG_DATA_ITEM* are included in *EFI_JSON_CAPSULE_CONFIG_DATA* and each item indicates one group of configuration data. It is expected that particular drivers have the specific knowledge of the JSON schema used in the payload so that they can describe system configuration data in JSON then install to the EFI System Configuration Table. The drivers should check *EFI_OS_INDICATIONS_JSON_CONFIG_DATA_REFRESH* bit in *OsIndications* to understand whether they need collect current configuration firstly.
   
 
-.. _firmware-processing-of-the-capsule-identified-by-efi-json-capsule-id-guid:
+.. _firmware-processing-of-the-capsule-identified-by-efi-json-capsule-id-guid-firmware-update-and-reporting:
 
-Firmware Processing of the Capsule Identified by *EFI_JSON_CAPSULE_ID_GUID*
-##########################################################################
+Firmware Processing of the Capsule Identified by EFI_JSON_CAPSULE_ID_GUID
+#########################################################################
 
-#. Capsule is presented to system firmware via call to *UpdateCapsule()* or using mass storage delivery procedure of  See :ref:`delivery-of-capsules-via-file-on-mass-storage-device_services_runtime_services`. The capsule must be constructed to consist of a single *EFI_JSON_CAPSULE_HEADER* structure with JSON payload follows. A capsule in which *PayloadLength* is zero will not be processed.
+#. Capsule is presented to system firmware via call to *UpdateCapsule()* or using mass storage delivery procedure of :ref:`delivery-of-capsules-via-file-on-mass-storage-device-services-runtime-services`. The capsule must be constructed to consist of a single *EFI_JSON_CAPSULE_HEADER* structure with JSON payload follows. A capsule in which *PayloadLength* is zero will not be processed.
 
 #. Capsule is recognized by *EFI_CAPSULE_HEADER* member CapsuleGuid equal to *EFI_JSON_CAPSULE_ID_GUID*. *CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE* flag must be 0.
 
@@ -2018,4 +2014,4 @@ Firmware Processing of the Capsule Identified by *EFI_JSON_CAPSULE_ID_GUID*
 
 #. The system configuration driver should check EFI System Configuration Table and parse the JSON payload, to identify the configuration data type of JSON payload, and route the JSON payload to corresponding modules. The corresponding capsule pointer shall be removed from the EFI System Configuration Table and also be cleared after it is processed.
 
-#. The processing result shall be installed to EFI System Configuration Table using the format of EFI_CAPSULE_RESULT_VARIABLE_HEADER and EFI_CAPSULE_RESULT_VARIABLE_JSON defined in Section 8.5.6 with EFI_JSON_CAPSULE_RESULT_TABLE_GUID. If the capsule is delivered via mass storage device, the process result shall be recorded by using UEFI variables as described in  See :ref:`uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart_services_runtime_services`. 
+#. The processing result shall be installed to EFI System Configuration Table using the format of EFI_CAPSULE_RESULT_VARIABLE_HEADER and EFI_CAPSULE_RESULT_VARIABLE_JSON defined in Section 8.5.6 with EFI_JSON_CAPSULE_RESULT_TABLE_GUID. If the capsule is delivered via mass storage device, the process result shall be recorded by using UEFI variables as described in :ref:`uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart-services-runtime-services` . 

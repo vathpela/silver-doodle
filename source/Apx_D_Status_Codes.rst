@@ -1,41 +1,21 @@
 
-.. _status-codes_status_codes:
+.. _appendix-d-status-codes-apx-d-status-codes:
 
-Status Codes
-============
+APPENDIX D — Status Codes
+==========================
 
-
-
-.. figure:: ../Images/Status_Codes-1.png
-
-EFI interfaces return an *EFI_STATUS* code.  See `EFI_STATUS Success Codes (High Bit Clear)`_ , 
-EFI_STATUS Error Codes (High Bit Set). :ref:`TODO LINK 18318 in Status_Codes.rst`
-
-and  See `EFI_STATUS Warning Codes (High Bit Clear)`_ list these codes for success,
-errors, and warnings, respectively. The range of status codes that
-have the highest bit set and the next to highest bit clear are
-reserved for use by EFI. The range of status codes that have both the
-highest bit set and the next to highest bit set are reserved for use
-by OEMs. Success and warning codes have their highest bit clear, so
-all success and warning codes have positive values. The range of
-status codes that have both the highest bit clear and the next to
-highest bit clear are reserved for use by EFI. The range of status
-code that have the highest bit clear and the next to highest bit set
-are reserved for use by OEMs.  See :ref:`efi_status-code-ranges_status_codes` lists the status code ranges
-described above.
-
-.. _efi_status-code-ranges_status_codes:
+EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-codes-high-bit-clear-apx-d-status-codes` ,   :ref:`efi-status-error-codes-high-bit-set-apx-d-status-codes` ,   :ref:`efi-status-warning-codes-high-bit-clear-apx-d-status-codes` list these codes for success, errors, and warnings, respectively. The range of status codes that have the highest bit set and the next to highest bit clear are reserved for use by EFI. The range of status codes that have both the highest bit set and the next to highest bit set are reserved for use by OEMs. Success and warning codes have their highest bit clear, so all success and warning codes have positive values. The range of status codes that have both the highest bit clear and the next to highest bit clear are reserved for use by EFI. The range of status code that have the highest bit clear and the next to highest bit set are reserved for use by OEMs.  The Table below lists the status code ranges described above.
 
 
 
 .. list-table:: EFI_STATUS Code Ranges
-   :name: efi_status-code-ranges
-   :widths: auto
+   :name: efi-status-code-ranges-apx-d-status-codes
+   :widths: 15 30 45
+   :class: longtable
 
-
-   * - Supported 32-bit Range
-     - Supported 64-bit Architecture Ranges
-     - Description
+   * - **Supported 32-bit Range**
+     - **Supported 64-bit Architecture Ranges**
+     - **Description**
    * - 0x00000000-0x1fffffff
      - 0x00000000000000 00-0x1fffffffffffffff
      - Warning codes reserved for use by UEFI main specification.
@@ -59,34 +39,28 @@ described above.
 
 
 
-.. _efi_status-success-codes-high-bit-clear_status_codes:
+.. list-table:: EFI_STATUS Success Codes (High Bit Clear)
+   :name: efi-status-success-codes-high-bit-clear-apx-d-status-codes
+   :widths: 30 5 45
 
+   * - **Mnemonic**    
+     - **Value** 
+     - **Description**
+   * - EFI_SUCCESS 
+     - 0     
+     - The operation completed successfully.
 
-
-.. table:: EFI_STATUS Success Codes (High Bit Clear)
-   :widths: auto
-
-   =========== ===== =====================================
-   Mnemonic    Value Description
-   EFI_SUCCESS 0     The operation completed successfully.
-   =========== ===== =====================================
-
-
-
-
-
-.. _efi_status-error-codes-high-bit-set_status_codes:
 
 
 
 .. list-table:: EFI_STATUS Error Codes (High Bit Set)
-   :name: efi_status-error-codes-(high-bit-set)
-   :widths: auto
+   :name: efi-status-error-codes-high-bit-set-apx-d-status-codes
+   :widths: 45 5 45
+   :class: longtable
 
-
-   * - Mnemonic
-     - Value
-     - Description
+   * - **Mnemonic**
+     - **Value**
+     - **Description**
    * - EFI_LOAD_ERROR
      - 1
      - The image failed to load.
@@ -189,20 +163,14 @@ described above.
 
 
 
-
-
-.. _efi_status-warning-codes-high-bit-clear_status_codes:
-
-
-
 .. list-table:: EFI_STATUS Warning Codes (High Bit Clear)
-   :name: efi_status-warning-codes-(high-bit-clear)
-   :widths: auto
+   :name: efi-status-warning-codes-high-bit-clear-apx-d-status-codes
+   :widths: 45 5 45
+   :class: longtable
 
-
-   * - Mnemonic
-     - Value
-     - Description
+   * - **Mnemonic**
+     - **Value**
+     - **Description**
    * - EFI_WARN_UNKNOWN_GLYPH
      - 1
      - The string contained one or more characters that the device could not render and were skipped.

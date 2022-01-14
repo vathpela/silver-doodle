@@ -1,12 +1,9 @@
 
-.. _glossary_glossary:
+.. _appendix-r-glossary-apx-r-glossary:
 
-Glossary
-========
+APPENDIX R — Glossary
+======================
 
-
-
-.. figure:: ../Images/Glossary-1.png
 
 
 \_ADR

@@ -1,10 +1,22 @@
-.. Sphinx build tool index file for the UEFI Specification
+.. Index file used by the Sphinx documentation generator
 
 ========================
 UEFI Specification 2.9
 ========================
 
 .. toctree::
+   :name: preface
+   :maxdepth: 4
+   :caption: Preface
+
+   Frontmatter/List_of_Tables.rst
+   Frontmatter/List_of_Figures.rst
+   Frontmatter/Revision_History.rst
+   Frontmatter/Overview/Overview.rst
+
+
+.. toctree::
+   :name: MainContent
    :numbered:
    :maxdepth: 4
 
@@ -64,4 +76,3 @@ UEFI Specification 2.9
    Apx_P_Hardware_Error_Record_Persistence_Usage
    Apx_Q_References
    Apx_R_Glossary
-   index

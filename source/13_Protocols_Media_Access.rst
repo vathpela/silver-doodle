@@ -1,11 +1,12 @@
 
 
-.. _protocols-media-access:
+.. _protocols-media-access-protocols-media-access:
 
 Protocols -- Media Access
 =========================
-.. _load-file-protocol:
 
+
+.. _load-file-protocol-protocols-media-access:
 
 Load File Protocol
 ------------------
@@ -13,7 +14,7 @@ Load File Protocol
 The Load File protocol is used to obtain files, that are primarily boot options, from arbitrary devices.
 
 
-.. _efi-load-file-protocol:
+.. _efi-load-file-protocol-protocols-media-access:
 
 EFI_LOAD_FILE_PROTOCOL
 ######################
@@ -21,22 +22,25 @@ EFI_LOAD_FILE_PROTOCOL
 **Summary**
 
 Used to obtain files, that are primarily boot options, from arbitrary devices.
+
  
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_LOAD_FILE_PROTOCOL_GUID \
    {0x56EC3091,0x954C,0x11d2,\
     {0x8e,0x3f,0x00,0xa0, 0xc9,0x69,0x72,0x3b}}
 
+
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct  _EFI_LOAD_FILE_PROTOCOL {
       EFI_LOAD_FILE                       LoadFile;
    } EFI_LOAD_FILE_PROTOCOL;
+
 
 **Parameters**
 
@@ -46,21 +50,24 @@ LoadFile
 **Description**
 
 The EFI_LOAD_FILE_PROTOCOL is a simple protocol used to obtain files from arbitrary devices. 
+
 When the firmware is attempting to load a file, it first attempts to use the device’s Simple File System protocol to read the file. If the file system protocol is found, the firmware implements the policy of interpreting the File Path value of the file being loaded. If the device does not support the file system protocol, the firmware then attempts to read the file via the EFI_LOAD_FILE_PROTOCOL and the LoadFile() function. In this case the LoadFile() function implements the policy of interpreting the File Path value.
 
 
-.. _efi-load_file_protocol.loadfine:
+.. _efi-load_file_protocol.loadfine-protocols-media-access:
 
 EFI_LOAD_FILE_PROTOCOL.LoadFile()
 #################################
+
 
 **Summary**
 
 Causes the driver to load a specified file.
 
+
 **Prototype**
 
-::
+.. code-block::
 
   typedef   
   EFI_STATUS   
@@ -72,16 +79,17 @@ Causes the driver to load a specified file.
    IN VOID                                    *Buffer OPTIONAL
    );
   
+
 **Parameters**
 
 This
- Indicates a pointer to the calling context. Type  See :ref:`efi_load_file_protocol_protocols_media_access`  is defined in  See :ref:`load-file-protocol_protocols_media_access`. 
+ Indicates a pointer to the calling context. Type `EFI_LOAD_FILE_PROTOCOL`  is defined in :ref:`load-file-protocol-protocols-media-access`. 
 
 FilePath 
- The device specific path of the file to load. Type See :ref:`efi_device_path_protocol_protocols_device_path_protocol`  is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol`.
+ The device specific path of the file to load. Type EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol` .
 
 BootPolicy
- If TRUE, indicates that the request originates from the boot manager, and that the boot manager is attempting to load FilePath as a boot selection. If FALSE, then FilePath must match an exact file to be loaded. 
+ If **TRUE**, indicates that the request originates from the boot manager, and that the boot manager is attempting to load FilePath as a boot selection. If **FALSE**, then FilePath must match an exact file to be loaded. 
 
 BufferSize
  On input the size of Buffer in bytes. On output with a return code of EFI_SUCCESS, the amount of data transferred to Buffer. On output with a return code of EFI_BUFFER_TOO_SMALL, the size of Buffer required to retrieve the requested file. 
@@ -91,11 +99,11 @@ Buffer
 
 **Description**
 
-The LoadFile() function interprets the device-specific FilePath parameter, returns the entire file into Buffer, and sets BufferSize to the amount of data returned. If Buffer is NULL, then the size of the file is returned in BufferSize. If Buffer is not NULL, and BufferSize is not large enough to hold the entire file, then EFI_BUFFER_TOO_SMALL is returned, and BufferSize is updated to indicate the size of the buffer needed to obtain the file. In this case, no data is returned in Buffer.
+The LoadFile() function interprets the device-specific FilePath parameter, returns the entire file into Buffer, and sets BufferSize to the amount of data returned. If Buffer is **NULL**, then the size of the file is returned in BufferSize. If Buffer is not **NULL**, and BufferSize is not large enough to hold the entire file, then EFI_BUFFER_TOO_SMALL is returned, and BufferSize is updated to indicate the size of the buffer needed to obtain the file. In this case, no data is returned in Buffer.
 
-If BootPolicy is FALSE the FilePath must match an exact file to be loaded. If no such file exists, EFI_NOT_FOUND is returned. If BootPolicy is FALSE, and an attempt is being made to perform a network boot through the PXE Base Code protocol, EFI_UNSUPPORTED is returned. 
+If BootPolicy is **FALSE** the FilePath must match an exact file to be loaded. If no such file exists, EFI_NOT_FOUND is returned. If BootPolicy is **FALSE**, and an attempt is being made to perform a network boot through the PXE Base Code protocol, EFI_UNSUPPORTED is returned. 
 
-If BootPolicy is TRUE the firmware’s boot manager is attempting to load an EFI image that is a boot selection. In this case, FilePath contains the file path value in the boot selection option. Normally the firmware would implement the policy on how to handle an inexact boot file path; however, since in this case the firmware cannot interpret the file path, the LoadFile() function is responsible for implementing the policy. For example, in the case of a network boot through the PXE Base Code protocol, FilePath merely points to the root of the device, and the firmware interprets this as wanting to boot from the first valid loader. The following is a list of events that LoadFile() will implement for a PXE boot:
+If BootPolicy is **TRUE** the firmware’s boot manager is attempting to load an EFI image that is a boot selection. In this case, FilePath contains the file path value in the boot selection option. Normally the firmware would implement the policy on how to handle an inexact boot file path; however, since in this case the firmware cannot interpret the file path, the LoadFile() function is responsible for implementing the policy. For example, in the case of a network boot through the PXE Base Code protocol, FilePath merely points to the root of the device, and the firmware interprets this as wanting to boot from the first valid loader. The following is a list of events that LoadFile() will implement for a PXE boot:
 
 -  Perform DHCP.
 -  Optionally prompt the user with a menu of boot selections.
@@ -103,6 +111,7 @@ If BootPolicy is TRUE the firmware’s boot manager is attempting to load an EFI
 -  Download the boot file into Buffer and update BufferSize with the size of the boot file. 
 
 If the boot file downloaded from boot server is not an UEFI-formatted executable, but a binary image which contains a UEFI-compliant file system, then *EFI_WARN_FILE_SYSTEM* is returned, and a new RAM disk mapped on the returned *Buffer* is registered.
+
 
 **Status Codes Returned**
 
@@ -133,7 +142,7 @@ If the boot file downloaded from boot server is not an UEFI-formatted executable
 
 
 
-.. _load-file-2-protocol:
+.. _load-file-2-protocol-protocols-media-access:
 
 Load File 2 Protocol
 --------------------
@@ -142,51 +151,59 @@ The Load File 2 protocol is used to obtain files from arbitrary
 devices that are not boot options.
 
 
-.. _efi-load-file2-protocol:
+.. _efi-load-file2-protocol-protocols-media-access:
 
 EFI_LOAD_FILE2_PROTOCOL
 #######################
+
 
 **Summary**
 
 Used to obtain files from arbitrary devices but are not used as boot options.
 
+
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_LOAD_FILE2_PROTOCOL_GUID \
     { 0x4006c0c1, 0xfcb3, 0x403e, \
     { 0x99, 0x6d, 0x4a, 0x6c, 0x87, 0x24, 0xe0, 0x6d }}
 
+
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef EFI_LOAD_FILE_PROTOCOL EFI_LOAD_FILE2_PROTOCOL;
+
 
 **Parameters**
 
 LoadFile
  Causes the driver to load the requested file. See the *LoadFile()* functional description.
 
+
 **Description**
 
 The *EFI_LOAD_FILE2_PROTOCOL* is a simple protocol used to obtain files from arbitrary devices that are not boot options. It is used by *LoadImage()* when its *BootOption* parameter is *FALSE* and the *FilePath* does not have an instance of the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL*.
 
 
-.. _efi-load-file2-protocol-loadfile:
+.. _efi-load-file2-protocol-loadfile-protocols-media-access:
 
 EFI_LOAD_FILE2_PROTOCOL.LoadFile()
 ##################################
+
 
 **Summary**
 
 Causes the driver to load a specified file.
 
+
 **Prototype**
 
 The same prototype as *EFI_LOAD_FILE_PROTOCOL.LoadFile()*.  
+
 
 **Parameters**
 
@@ -205,11 +222,13 @@ BufferSize
 Buffer
  The memory buffer to transfer the file to. If *Buffer* is *NULL,* then no the size of the requested file is returned in *BufferSize*.
 
+
 **Description**
 
-The *LoadFile()* function interprets the device-specific *FilePath* parameter, returns the entire file into *Buffer,* and sets *BufferSize* to the amount of data returned. If *Buffer* is *NULL,* then the size of the file is returned in *BufferSize*. If *Buffer* is not *NULL,* and *BufferSize* is not large enough to hold the entire file, then *EFI_BUFFER_TOO_SMALL* is returned, and *BufferSize* is updated to indicate the size of the buffer needed to obtain the file. In this case, no data is returned in *Buffer*. 
+The *LoadFile()* function interprets the device-specific *FilePath* parameter, returns the entire file into *Buffer,* and sets *BufferSize* to the amount of data returned. If *Buffer* is **NULL,** then the size of the file is returned in *BufferSize*. If *Buffer* is not **NULL,** and *BufferSize* is not large enough to hold the entire file, then *EFI_BUFFER_TOO_SMALL* is returned, and *BufferSize* is updated to indicate the size of the buffer needed to obtain the file. In this case, no data is returned in *Buffer*. 
 
 *FilePath* contains the file path value in the boot selection option. Normally the firmware would implement the policy on how to handle an inexact boot file path; however, since in this case the firmware cannot interpret the file path, the *LoadFile()* function is responsible for implementing the policy.
+
 
 **Status Codes Returned**
 
@@ -221,7 +240,7 @@ The *LoadFile()* function interprets the device-specific *FilePath* parameter, r
    * - EFI_SUCCESS
      - The file was loaded.
    * - EFI_UNSUPPORTED
-     - BootPolicy is TRUE.
+     - BootPolicy is **TRUE**.
    * - EFI_INVALID_PARAMETER
      - FilePath is not a valid device path, or BufferSize is NULL.
    * - EFI_NO_MEDIA
@@ -238,7 +257,7 @@ The *LoadFile()* function interprets the device-specific *FilePath* parameter, r
      - The BufferSize is too small to read the current directory entry. BufferSize has been updated with the size needed to complete the request.
 
 
-.. _file-system-format:
+.. _file-system-format-protocols-media-access:
 
 File System Format
 ------------------
@@ -252,19 +271,19 @@ The definition of the EFI file system will be maintained by specification and wi
 For more information about the EFI file system and file image format, visit the web site from which this document was obtained.
 
 
-.. _system-partition:
+.. _system-partition-protocols-media-access:
 
 System Partition
 ################
 
-A System Partition is a partition in the conventional sense of a partition on a legacy system. For a hard disk, a partition is a contiguous grouping of sectors on the disk where the starting sector and size are defined by the Master Boot Record (MBR), which resides on LBA 0 (i.e., the first sector of the hard disk) (  See :ref:`lba-0-format_guid_partition_table_format` ), or the GUID Partition Table (GPT), which resides on logical block 1 (the second sector of the hard disk) (  See :ref:`gpt-overview_guid_partition_table_format` ). For a diskette (floppy) drive, a partition is defined to be the entire media. A System Partition can reside on any media that is supported by EFI Boot Services. 
+A System Partition is a partition in the conventional sense of a partition on a legacy system. For a hard disk, a partition is a contiguous grouping of sectors on the disk where the starting sector and size are defined by the Master Boot Record (MBR), which resides on LBA 0 (i.e., the first sector of the hard disk) ( :ref:`lba-0-format-guid-partition-table-format` ), or the GUID Partition Table (GPT), which resides on logical block 1 (the second sector of the hard disk) ( :ref:`gpt-overview-guid-partition-table-format` ). For a diskette (floppy) drive, a partition is defined to be the entire media. A System Partition can reside on any media that is supported by EFI Boot Services. 
 
 A System Partition supports backward compatibility with legacy systems by reserving the first block (sector) of the partition for compatibility code. On legacy systems, the first block (sector) of a partition is loaded into memory and execution is transferred to this code. EFI firmware does not execute the code in the MBR. The EFI firmware contains knowledge about the partition structure of various devices, and can understand legacy MBR, GPT, and “El Torito.” 
 
 The System Partition contains directories, data files, and UEFI Images. UEFI Images can contain a OS Loader, an driver to extend platform firmware capability, or an application that provides a transient service to the system. Applications written to this specification could include things such as a utility to create partitions or extended diagnostics. A System Partition can also support data files, such as error logs, that can be defined and used by various OS or system firmware software components.
 
 
-.. _file-system-format-1:
+.. _file-system-format-1-protocols-media-access:
 
 File System Format
 $$$$$$$$$$$$$$$$$$
@@ -273,10 +292,10 @@ The first block (sector) of a partition contains a data structure called the BIO
 
 The EFI firmware must support the FAT32, FAT16, and FAT12 variants of the EFI file system. What variant of EFI FAT to use is defined by the size of the media. The rules defining the relationship between media size and FAT variants is defined in the specification for the EFI file system.
 
-The UEFI system partition FAT32 Data region should be aligned to the physical block boundary and optimal transfer length granularity of the device(  See :ref:`gpt-overview_guid_partition_table_format` ). This is controlled by the BPB_RsvdSecCnt field and the applicable BPB_FATSz field (e.g., formatting software may set the BPB_RsvdSecCnt field to a value that results in alignment and/or may set the BPB_FATSz field to a value that ensures alignment).
+The UEFI system partition FAT32 Data region should be aligned to the physical block boundary and optimal transfer length granularity of the device ( :ref:`gpt-overview-guid-partition-table-format` ). This is controlled by the BPB_RsvdSecCnt field and the applicable BPB_FATSz field (e.g., formatting software may set the BPB_RsvdSecCnt field to a value that results in alignment and/or may set the BPB_FATSz field to a value that ensures alignment).
 
 
-.. _file-names:
+.. _file-names-protocols-media-access:
 
 File Names
 $$$$$$$$$$
@@ -293,7 +312,7 @@ FAT 8.3 file names are always stored as uppercase ASCII characters. LFN can eith
 **Note**: *Although the FAT32 specification allows file names to be encoded using UTF-16, this specification only recognizes the UCS-2 subset for the purposes of sorting or collation*.
 
 
-.. _directory-structure:
+.. _directory-structure-protocols-media-access:
 
 Directory Structure
 $$$$$$$$$$$$$$$$$$$
@@ -302,14 +321,15 @@ An EFI system partition that is present on a hard disk must contain an EFI defin
 
 This directory contains EFI images that aide in recovery if the boot selections for the software installed on the EFI system partition are ever lost. Any additional UEFI-compliant executables must be in subdirectories below the vendor subdirectory. The following is a sample directory structure for an EFI system partition present on a hard disk.
 
-::
+.. code-block::
 
    \EFI
       \<OS Vendor 1 Directory>
             <OS Loader Image>
       \<OS Vendor 2 Directory>
             <OS Loader Image>
-     ...
+     …
+
       \<OS Vendor N Directory>
             <OS Loader Image>
       \<OEM Directory>
@@ -321,21 +341,21 @@ This directory contains EFI images that aide in recovery if the boot selections 
       \BOOT
             BOOT{machine type short name}.EFI
 
-For removable media devices there must be only one UEFI-compliant system partition, and that partition must contain an UEFI-defined directory in the root directory. The directory will be named EFI. All OS loaders and applications will be stored in a subdirectory below EFI called BOOT. There must only be one executable EFI image for each supported processor architecture in the BOOT directory. For removable media to be bootable under EFI, it must be built in accordance with the rules laid out in See :ref:`removable-media-boot-behavior_boot_manager`. This guarantees that there is only one image that can be automatically loaded from a removable media device by the EFI Boot Manager. Any additional EFI executables must be in directories other than BOOT. The following is a sample directory structure for an EFI system partition present on a removable media device.
+For removable media devices there must be only one UEFI-compliant system partition, and that partition must contain an UEFI-defined directory in the root directory. The directory will be named EFI. All OS loaders and applications will be stored in a subdirectory below EFI called BOOT. There must only be one executable EFI image for each supported processor architecture in the BOOT directory. For removable media to be bootable under EFI, it must be built in accordance with the rules laid out in :ref:`removable-media-boot-behavior-boot-manager`. This guarantees that there is only one image that can be automatically loaded from a removable media device by the EFI Boot Manager. Any additional EFI executables must be in directories other than BOOT. The following is a sample directory structure for an EFI system partition present on a removable media device.
 
-::
+.. code-block::
 
    \EFI
       \BOOT
       BOOT{machine type short name}.EFI
 
 
-.. _partition-discovery:
+.. _partition-discovery-protocols-media-access:
 
 Partition Discovery
 ###################
 
-This specification requires the firmware to be able to parse the legacy master boot record(MBR) (  See `Legacy Master Boot Record (MBR)`_ ), GUID Partition Table (GPT)(  See :ref:`gpt-overview_guid_partition_table_format` ), and El Torito (  See :ref:`iso-9660-and-el-torito_protocols_media_access` ) logical device volumes. The EFI firmware produces a logical  See :ref:`efi_block_io_protocol_protocols_media_access`  device for: 
+This specification requires the firmware to be able to parse the :ref:`legacy-mbr-guid-partition-table-format` ), GUID Partition Table (GPT)( :ref:`gpt-overview-guid-partition-table-format` ), and El Torito ( :ref:`iso-9660-and-el-torito-protocols-media-access` ) logical device volumes. The EFI firmware produces a logical :ref:`efi-block-io-protocol-protocols-media-access`  device for: 
 
 -   each GUID Partition Entry (see table 16 in 5.3.3) with bit 1 set to zero; 
 
@@ -343,18 +363,15 @@ This specification requires the firmware to be able to parse the legacy master b
 
 -  if no GPT is present, each partition found in the legacy MBR partition tables.
 
-LBA zero of the *EFI_BLOCK_IO_PROTOCOL* device will
-correspond to the first logical block of the partition. See
-See :ref:`nesting-of-legacy-mbr-partition-records_protocols_media_access`. If a GPT
-Partition Entry has Attribute bit 1 set then a logical
-*EFI_BLOCK_IO_PROTOCOL* device must not be created.
+LBA zero of the *EFI_BLOCK_IO_PROTOCOL* device will correspond to the first logical block of the partition. See :ref:`nesting-of-legacy-mbr-partition-records-protocols-media-access`. If a GPT Partition Entry has Attribute bit 1 set then a logical *EFI_BLOCK_IO_PROTOCOL* device must not be created.
 
 
-.. figure:: Images/Protocols_Media_Access-2.gif 
-   :name: Nesting of Legacy MBR Partition Records
-   :width: 800px
+.. figure:: Images/Protocols_Media_Access-2.png 
+   :width: 1000px
+   :name: nesting-of-legacy-mbr-partition-records-protocols-media-access
 
-**Nesting of Legacy MBR Partition Records**      
+   Nesting of Legacy MBR Partition Records    
+
 
 The following is the order in which a block device must be scanned to determine if it contains partitions. When a check for a valid partitioning scheme succeeds, the search terminates.
 
@@ -373,7 +390,7 @@ If a disk contains a recognized RAID structure (e.g. DDF structure as defined in
 EFI supports the nesting of legacy MBR partitions, by allowing any legacy MBR partition to contain more legacy MBR partitions. This is accomplished by supporting the same partition discovery algorithm on every logical block device. It should be noted that the GUID Partition Table does not allow nesting of GUID Partition Table Headers. Nesting is not needed since a GUID Partition Table Header can support an arbitrary number of partitions (the addressability limits of a 64-bit LBA are the limiting factor).
 
 
-.. _iso-9660-and-el-torito:
+.. _iso-9660-and-el-torito-protocols-media-access:
 
 ISO-9660 and El Torito
 $$$$$$$$$$$$$$$$$$$$$$
@@ -391,17 +408,17 @@ Booting from a DVD-ROM that satisfies the above requirements is accomplished usi
 Since the EFI file system definition does not use the same Initial/Default entry as a legacy CD-ROM it is possible to boot personal computers using an EFI CD-ROM or DVD-ROM. The inclusion of boot code for personal computers is optional and not required by EFI.
 
 
-.. _number-and-location-of-system-partitions:
+.. _number-and-location-of-system-partitions-protocols-media-access:
 
 Number and Location of System Partitions
 ########################################
 
-UEFI does not impose a restriction on the number or location of System Partitions that can exist on a system. System Partitions are discovered when required by UEFI firmware by examining the partition GUID and verifying that the contents of the partition conform to the FAT file system as defined in  See :ref:`file-system-format_protocols_media_access`. Further, UEFI implementations may allow the use of conforming FAT partitions which do not use the ESP GUID. Partition creators may prevent UEFI firmware from examining and using a specific partition by setting bit 1 of the Partition Attributes (see 5.3.3) which will exclude the partition as a potential ESP.
+UEFI does not impose a restriction on the number or location of System Partitions that can exist on a system. System Partitions are discovered when required by UEFI firmware by examining the partition GUID and verifying that the contents of the partition conform to the FAT file system as defined in     :ref:`file-system-format-protocols-media-access`. Further, UEFI implementations may allow the use of conforming FAT partitions which do not use the ESP GUID. Partition creators may prevent UEFI firmware from examining and using a specific partition by setting bit 1 of the Partition Attributes (see 5.3.3) which will exclude the partition as a potential ESP.
 
 Software installation may choose to create and locate an ESP on each target OS boot disk, or may choose to create a single ESP independent of the location of OS boot disks and OS partitions. It is outside of the scope of this specification to attempt to coordinate the specification of size and location of an ESP that can be shared by multiple OS or Diagnostics installations, or to manage potential namespace collisions in directory naming in a single (central) ESP.
 
 
-.. _media-formats:
+.. _media-formats-protocols-media-access:
 
 Media Formats
 #############
@@ -409,7 +426,7 @@ Media Formats
 This section describes how booting from different types of removable media is handled. In general the rules are consistent regardless of a media’s physical type and whether it is removable or not.
 
 
-.. _removable-media:
+.. _removable-media-protocols-media-access:
 
 Removable Media
 $$$$$$$$$$$$$$$
@@ -418,95 +435,100 @@ Removable media may contain a standard FAT12, FAT16, or FAT32 file system.
 
 Booting from a removable media device can be accomplished the same way as any other boot. The boot file path provided to the boot manager can consist of a UEFI application image to load, or can merely be the path to a removable media device. In the first case, the path clearly indicates the image that is to be loaded. In the later case, the boot manager implements the policy to load the default application image from the device. 
 
-For removable media to be bootable under EFI, it must be built in accordance with the rules laid out in  See :ref:`removable-media-boot-behavior_boot_manager` 
+For removable media to be bootable under EFI, it must be built in accordance with the rules laid out in :ref:`removable-media-boot-behavior-boot-manager` 
 
 
-.. _diskette:
+.. _diskette-protocols-media-access:
 
 Diskette
 $$$$$$$$
 
-EFI bootable diskettes follow the standard formatting conventions used on personal computers. The diskette contains only a single partition that complies to the EFI file system type. For diskettes to be bootable under EFI, it must be built in accordance with the rules laid out in See :ref:`removable-media-boot-behavior_boot_manager`. 
+EFI bootable diskettes follow the standard formatting conventions used on personal computers. The diskette contains only a single partition that complies to the EFI file system type. For diskettes to be bootable under EFI, it must be built in accordance with the rules laid out in  :ref:`removable-media-boot-behavior-boot-manager`. 
 
 Since the EFI file system definition does not use the code in the first block of the diskette, it is possible to boot personal computers using a diskette that is also formatted as an EFI bootable removable media device. The inclusion of boot code for personal computers is optional and not required by EFI. 
 
 Diskettes include the legacy 3.5-inch diskette drives as well as the newer larger capacity removable media drives such as an Iomega* Zip,* Fujitsu MO, or MKE LS-120/SuperDisk*.
 
 
-.. _hard-drive:
+.. _hard-drive-protocols-media-access:
 
 Hard Drive
 $$$$$$$$$$
 
-Hard drives may contain multiple partitions as defined in See :ref:`partition-discovery_protocols_media_access` on partition discovery. Any partition on the hard drive may contain a file system that the EFI firmware recognizes. Images that are to be booted must be stored under the EFI subdirectory as defined in  See :ref:`system-partition_protocols_media_access` and See :ref:`partition-discovery_protocols_media_access`. 
+Hard drives may contain multiple partitions as defined in See :ref:`partition-discovery-protocols-media-access` on partition discovery. Any partition on the hard drive may contain a file system that the EFI firmware recognizes. Images that are to be booted must be stored under the EFI subdirectory as defined in :ref:`system-partition-protocols-media-access` and  :ref:`partition-discovery-protocols-media-access`. 
 
 EFI code does not assume a fixed block size. 
 
 Since EFI firmware does not execute the MBR code and does not depend on the BootIndicator field in the legacy MBR partition records, the hard disk can still boot and function normally.
 
 
-.. _cd-rom-and-dvd-rom:
+.. _cd-rom-and-dvd-rom-protocols-media-access:
 
 CD-ROM and DVD-ROM
 $$$$$$$$$$$$$$$$$$
 
-A CD-ROM or DVD-ROM may contain multiple partitions as defined  See :ref:`system-partition_protocols_media_access` and See :ref:`partition-discovery_protocols_media_access` and in the “El Torito” specification. 
+A CD-ROM or DVD-ROM may contain multiple partitions as defined in :ref:`system-partition-protocols-media-access` and :ref:`partition-discovery-protocols-media-access` and in the “El Torito” specification. 
 
 EFI code does not assume a fixed block size. 
 
 Since the EFI file system definition does not use the same Initial/Default entry as a legacy CD-ROM, it is possible to boot personal computers using an EFI CD-ROM or DVD-ROM. The inclusion of boot code for personal computers is optional and not required by EFI.
 
 
-.. _network:
+.. _network-protocols-media-access:
 
 Network
 $$$$$$$
 
-To boot from a network device, the Boot Manager uses the Load File Protocol to perform a  `EFI_LOAD_FILE_PROTOCOL.LoadFile()`_ on the network device. This uses the PXE Base Code Protocol to perform DHCP and Discovery. This may result in a list of possible boot servers along with the boot files available on each server. The Load File Protocol for a network boot may then optionally produce a menu of these selections for the user to choose from. If this menu is presented, it will always have a timeout, so the Load File Protocol can automatically boot the default boot selection. If there is only one possible boot file, then the Load File Protocol can automatically attempt to load the one boot file. 
+To boot from a network device, the Boot Manager uses the Load File Protocol to perform a `EFI_LOAD_FILE_PROTOCOL.LoadFile()`_ on the network device. This uses the PXE Base Code Protocol to perform DHCP and Discovery. This may result in a list of possible boot servers along with the boot files available on each server. The Load File Protocol for a network boot may then optionally produce a menu of these selections for the user to choose from. If this menu is presented, it will always have a timeout, so the Load File Protocol can automatically boot the default boot selection. If there is only one possible boot file, then the Load File Protocol can automatically attempt to load the one boot file. 
 
 The Load File Protocol will download the boot file using the MTFTP service in the PXE Base Code Protocol. The downloaded image must be an EFI image that the platform supports.
 
 
-.. _simple-file-system-protocol:
+.. _simple-file-system-protocol-protocols-media-access:
 
 Simple File System Protocol
 ---------------------------
 
-The Simple File System protocol allows code running in the EFI boot services environment to obtain file based access to a device. *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* is used to open a device volume and return an  See :ref:`efi_file_protocol_protocols_media_access`  that provides interfaces to access files on a device volume.
+The Simple File System protocol allows code running in the EFI boot services environment to obtain file based access to a device. *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* is used to open a device volume and return an :ref:`efi-file-protocol-protocols-media-access`  that provides interfaces to access files on a device volume.
 
 
-.. _efi-simple-file-system-protocol:
+.. _efi-simple-file-system-protocol-protocols-media-access:
 
 EFI_SIMPLE_FILE_SYSTEM_PROTOCOL
 ###############################
+
 
 **Summary**
 
 Provides a minimal interface for file-type access to a
 device.
 
+
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_GUID \
     {0x0964e5b22,0x6459,0x11d2,\
      {0x8e,0x39,0x00,0xa0,0xc9,0x69,0x72,0x3b}}
 
+
 **Revision Number**
 
-::
+.. code-block::
 
    #define EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_REVISION 0x00010000
 
+
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct _EFI_SIMPLE_FILE_SYSTEM_PROTOCOL {
     UINT64                                         Revision;
     EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_OPEN_VOLUME    OpenVolume;
    } EFI_SIMPLE_FILE_SYSTEM_PROTOCOL;
+
 
 **Parameters**
 
@@ -514,13 +536,14 @@ Revision
  The version of the EFI_FILE_PROTOCOL. The version specified by this specification is 0x00010000. All future revisions must be backwards compatible. If a future version is not backwards compatible, it is not the same GUID.
 
 OpenVolume 
- Opens the volume for file I/O access. See the OpenVolume() :ref:`TODO LINK EFI_SIMPLE_FILE_SYSTEM_PROTOCOL.OpenVolume() in Protocols_Media_Access.rst` function description.
+ Opens the volume for file I/O access. See the OpenVolume() `EFI_SIMPLE_FILE SYSTEM_PROTOCOL.OpenVolume()`_ function description.
+
 
 **Description**
 
 The EFI_SIMPLE_FILE_SYSTEM_PROTOCOL provides a minimal interface for file-type access to a device. This protocol is only supported on some devices. 
 
-Devices that support the Simple File System protocol return an EFI_FILE_PROTOCOL. The only function of this interface is to open a handle to the root directory of the file system on the volume. Once opened, all accesses to the volume are performed through the volume’s file handles, using the  See :ref:`efi_file_protocol_protocols_media_access`  protocol. The volume is closed by closing all the open file handles.
+Devices that support the Simple File System protocol return an EFI_FILE_PROTOCOL. The only function of this interface is to open a handle to the root directory of the file system on the volume. Once opened, all accesses to the volume are performed through the volume’s file handles, using the :ref:`efi-file-protocol-protocols-media-access`  protocol. The volume is closed by closing all the open file handles.
 
 The firmware automatically creates handles for any block device that supports the following file system formats:
 
@@ -529,18 +552,20 @@ The firmware automatically creates handles for any block device that supports th
 -  FAT32
 
 
-.. _efi-simple-file-system-protocol-openvolume:
+.. _efi-simple-file-system-protocol-openvolume-protocols-media-access:
 
 EFI_SIMPLE_FILE SYSTEM_PROTOCOL.OpenVolume()
 ############################################
+
 
 **Summary**
 
 Opens the root directory on a volume.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -548,14 +573,16 @@ Opens the root directory on a volume.
      IN EFI_SIMPLE_FILE_SYSTEM PROTOCOL                   *This,  
      OUT EFI_FILE_PROTOCOL                                **Root  
      );
+
   
 **Parameters**
 
 This
- A pointer to the volume to open the root directory of. See the type  See :ref:`efi_simple_file_system_protocol_protocols_media_access`  description. 
+ A pointer to the volume to open the root directory of. See the type  `EFI_SIMPLE_FILE_SYSTEM_PROTOCOL`_  description. 
 
 Root
- A pointer to the location to return the opened file handle for the root directory. See the type  See :ref:`efi_file_protocol_protocols_media_access`  description.
+ A pointer to the location to return the opened file handle for the root directory. See the type see `EFI_FILE_PROTOCOL`_ description.
+
 
 **Description**
 
@@ -563,10 +590,12 @@ The OpenVolume() function opens a volume, and returns a file handle to the volum
 
 If the medium is changed while there are open file handles to the volume, all file handles to the volume will return EFI_MEDIA_CHANGED. To access the files on the new medium, the volume must be reopened with OpenVolume(). If the new medium is a different file system than the one supplied in the EFI_HANDLE’s DevicePath for the EFI_SIMPLE_SYSTEM_PROTOCOL, OpenVolume() will return EFI_UNSUPPORTED.
 
+
 **Status Codes Returned**
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - EFI_SUCCESS
      - The file volume was opened.
@@ -586,7 +615,7 @@ If the medium is changed while there are open file handles to the volume, all fi
      - The device has a different medium in it or the medium is no longer supported. Any existing file handles for this volume are no longer valid. To access the files on the new medium, the volume must be reopened with OpenVolume().
 
 
-.. _file-protocol:
+.. _file-protocol-protocols-media-access:
 
 File Protocol
 -------------
@@ -594,7 +623,7 @@ File Protocol
 The protocol and functions described in this section support access to EFI-supported file systems.
 
 
-.. _efi-file-protocol:
+.. _efi-file-protocol-protocols-media-access:
 
 EFI_FILE_PROTOCOL
 #################
@@ -606,16 +635,16 @@ Provides file based access to supported file systems.
 **Revision Number**
 
 
-:: 
+.. code-block:: 
 
    #define EFI_FILE_PROTOCOL_REVISION           0x00010000
    #define EFI_FILE_PROTOCOL_REVISION2          0x00020000
    #define EFI_FILE_PROTOCOL_LATEST_REVISION EFI_FILE_PROTOCOL_REVISION2
 
+
 **Protocol Interface Structure**
 
-
-:: 
+.. code-block:: 
 
    typedef struct_EFI_FILE_PROTOCOL {
      UINT64                          Revision;
@@ -634,6 +663,7 @@ Provides file based access to supported file systems.
      EFI_FILE_WRITE_EX               WriteEx; // Added for revision 2
      EFI_FILE_FLUSH_EX               FlushEx; // Added for revision 2
    } EFI_FILE_PROTOCOL;
+
 
 **Parameters** 
 
@@ -682,31 +712,34 @@ WriteEx
 FlushEx 
  Flushes all modified data associated with a file to a device.
 
+
 **Description**
 
 The EFI_FILE_PROTOCOL provides file IO access to supported file systems.
 
 An EFI_FILE_PROTOCOL provides access to a file’s or directory’s contents, and is also a reference to a location in the directory tree of the file system in which the file resides. With any given file handle, other files may be opened relative to this file’s location, yielding new file handles.
 
-On requesting the file system protocol on a device, the caller gets the *EFI_FILE_PROTOCOL* to the volume. This interface is used to open the root directory of the file system when needed. The caller must  `EFI_FILE_PROTOCOL.Close()`_ the file handle to the root directory, and any other opened file handles before exiting. While there are open files on the device, usage of underlying device protocol(s) that the file system is abstracting must be avoided. For example, when a file system that is layered on a  See :ref:`efi_disk_io_protocol_protocols_media_access`  /  See :ref:`efi_block_io_protocol_protocols_media_access`, direct block access to the device for the blocks that comprise the file system must be avoided while there are open file handles to the same device. 
+On requesting the file system protocol on a device, the caller gets the *EFI_FILE_PROTOCOL* to the volume. This interface is used to open the root directory of the file system when needed. The caller must  `EFI_FILE_PROTOCOL.Close()`_ the file handle to the root directory, and any other opened file handles before exiting. While there are open files on the device, usage of underlying device protocol(s) that the file system is abstracting must be avoided. For example, when a file system that is layered on a `EFI_DISK_IO_PROTOCOL`_   `EFI_BLOCK_IO_PROTOCOL`_ , direct block access to the device for the blocks that comprise the file system must be avoided while there are open file handles to the same device. 
 
 A file system driver may cache data relating to an open file. A Flush() function is provided that flushes all dirty data in the file system, relative to the requested file, to the physical medium. If the underlying device may cache data, the file system must inform the device to flush as well. 
 
 Implementations must account for cases where there is pending queued asynchronous I/O when a call is received on a blocking protocol interface. In these cases the pending I/O will be processed and completed before the blocking function is executed so that operation are carried out in the order they were requested.
 
 
-.. _efi-file-protocol-open:
+.. _efi-file-protocol-open-protocols-media-access:
 
 EFI_FILE_PROTOCOL.Open()
 ########################
+
 
 **Summary**
 
 Opens a new file relative to the source file’s location.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -722,7 +755,7 @@ Opens a new file relative to the source file’s location.
 **Parameters** 
 
 This
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access`instance that is the file handle to the source location. This would typically be an open handle to a directory. See the type EFI_FILE_PROTOCOL description. 
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access` instance that is the file handle to the source location. This would typically be an open handle to a directory. See the type EFI_FILE_PROTOCOL description. 
 
 NewHandle
  A pointer to the location to return the opened handle for the new file. See the type EFI_FILE_PROTOCOL description. 
@@ -736,9 +769,10 @@ OpenMode
 Attributes
  Only valid for EFI_FILE_MODE_CREATE, in which case these are the attribute bits for the newly created file. See “Related Definitions” below.
 
+
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    //******************************************************  
    // Open Modes  
@@ -757,6 +791,7 @@ Attributes
    #define EFI_FILE_DIRECTORY       0x0000000000000010  
    #define EFI_FILE_ARCHIVE         0x0000000000000020  
    #define EFI_FILE_VALID_ATTR      0x0000000000000037  
+
 
 **Description**
 
@@ -777,6 +812,7 @@ Opens the parent directory for the current location. If the location is the root
 If EFI_FILE_MODE_CREATE is set, then the file is created in the directory. If the final location of FileName does not refer to a directory, then the operation fails. If the file does not exist in the directory, then a new file is created. If the file already exists in the directory, then the existing file is opened.
 
 If the medium of the device changes, all accesses (including the File handle) will result in EFI_MEDIA_CHANGED. To access the new medium, the volume must be reopened.
+
 
 **Status Codes Returned**
 
@@ -806,18 +842,20 @@ If the medium of the device changes, all accesses (including the File handle) wi
      - The volume is full.
 
 
-.. _efi-file-protocol-close:
+.. _efi-file-protocol-close-protocols-media-access:
 
 EFI_FILE_PROTOCOL.Close()
 #########################
+
 
 **Summary**
 
 Closes a specified file handle.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -825,14 +863,17 @@ Closes a specified file handle.
      IN EFI_FILE_PROTOCOL                     *This  
      );
   
+
 **Parameters**
 
 This
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access`  instance that is the file handle to close. See the type EFI_FILE_PROTOCOL description.
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access`  instance that is the file handle to close. See the type EFI_FILE_PROTOCOL description.
+
 
 **Description**
 
 The Close() function closes a specified file handle. All “dirty” cached file data is flushed to the device, and the file is closed. In all cases the handle is closed. The operation will wait for all pending asynchronous I/O requests to complete before completing.
+
 
 **Status Codes Returned**
 
@@ -843,18 +884,21 @@ The Close() function closes a specified file handle. All “dirty” cached file
      - The file was closed.
 
 
-.. _efi-file-protocol-delete:
+.. _efi-file-protocol-delete-protocols-media-access:
 
 EFI_FILE_PROTOCOL.Delete()
 ##########################
+
 
 **Summary**
 
 Closes and deletes a file.
 
+
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -862,10 +906,12 @@ Closes and deletes a file.
      IN EFI_FILE_PROTOCOL                     *This  
      );   
 
+
 **Parameters**
 
 This
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access` instance that is the handle to the file to delete. See the type EFI_FILE_PROTOCOL description.
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access` instance that is the handle to the file to delete. See the type EFI_FILE_PROTOCOL description.
+
 
 **Description**
 
@@ -883,18 +929,20 @@ The Delete() function closes and deletes a file. In all cases the file handle is
      - The handle was closed, but the file was not deleted.
 
 
-.. _efi-file-protocol-read:
+.. _efi-file-protocol-read-protocols-media-access:
 
 EFI_FILE_PROTOCOL.Read()
 ########################
+
 
 **Summary**
 
 Reads data from a file.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
 
    typedef  
    EFI_STATUS  
@@ -903,17 +951,19 @@ Reads data from a file.
      IN OUT UINTN                   *BufferSize,  
      OUT VOID                       *Buffer  
      ); 
-  
+ 
+
 **Parameters**
 
 This
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access` instance that is the file handle to read data from. See the type EFI_FILE_PROTOCOL description.
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access` instance that is the file handle to read data from. See the type EFI_FILE_PROTOCOL description.
 
 BufferSize
  On input, the size of the Buffer. On output, the amount of data returned in Buffer. In both cases, the size ismeasured in bytes.
 
 Buffer
  The buffer into which the data is read.
+
 
 **Description**
 
@@ -922,8 +972,9 @@ The Read() function reads data from a file.
 If This is not a directory, the function reads the requested number of bytes from the file at the file’s current position and returns them in Buffer. If the read goes beyond the end of the file, the read length is truncated to the end of the file. The file’s current position is increased by the number of bytes returned. 
 
 If This is a directory, the function reads the directory entry at the  
-file’s current position and returns the entry in Buffer. If the Buffer is not large enough to hold the current directory entry, then EFI_BUFFER_TOO_SMALL is returned and the current file position is not updated. BufferSize is set to be the size of the buffer needed to read the entry. On success, the current position is updated to the next directory entry. If there are no more directory entries, the read returns a zero-length buffer.  See :ref:`efi_file_info_protocols_media_access` is the structure returned as the directory entry.
+file’s current position and returns the entry in Buffer. If the Buffer is not large enough to hold the current directory entry, then EFI_BUFFER_TOO_SMALL is returned and the current file position is not updated. BufferSize is set to be the size of the buffer needed to read the entry. On success, the current position is updated to the next directory entry. If there are no more directory entries, the read returns a zero-length buffer.  :ref:`efi-file-info-protocols-media-access` is the structure returned as the directory entry.
  
+
 **Status Codes Returned**
 
 .. list-table::
@@ -946,18 +997,20 @@ file’s current position and returns the entry in Buffer. If the Buffer is not 
      - The BufferSize is too small to read the current directory entry. BufferSize has been updated with the size needed to complete the request.
 
 
-.. _efi-file-protocol-write:
+.. _efi-file-protocol-write-protocols-media-access:
 
 EFI_FILE_PROTOCOL.Write()
 #########################
+
 
 **Summary**
 
 Writes data to a file.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -967,16 +1020,18 @@ Writes data to a file.
      IN VOID                           *Buffer  
      ); 
   
+
 **Parameters**
 
 This
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access` instance that is the file handle to write data to. See the type EFI_FILE_PROTOCOL description.
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access` instance that is the file handle to write data to. See the type EFI_FILE_PROTOCOL description.
 
 BufferSize
  On input, the size of the Buffer. On output, the amount of data actually written. In both cases, the size is measured in bytes.
 
 Buffer
  The buffer of data to write.
+
 
 **Description**
 
@@ -1011,18 +1066,20 @@ Direct writes to opened directories are not supported.
      - The volume is full.
 
 
-.. _efi-file-protocol-openex:
+.. _efi-file-protocol-openex-protocols-media-access:
 
 EFI_FILE_PROTOCOL.OpenEx()
 ##########################
+
 
 **Summary**
 
 Opens a new file relative to the source directory’s location.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -1058,6 +1115,7 @@ Attributes
 Token 
   A pointer to the token associated with the transaction. Type *EFI_FILE_IO_TOKEN* is defined in "Related Definitions" below.
 
+
 **Description**
 
 The *OpenEx()* function opens the file or directory referred to by *FileName* relative to the location of This and returns a *NewHandle*. The *FileName* may include the path modifiers described previously in *Open()*. 
@@ -1068,9 +1126,10 @@ If the medium of the device changes, all accesses (including the *File* handle) 
 
 If an error is returned from the call to *OpenEx()* and non-blocking I/O is being requested, the Event associated with this request will not be signaled. If the call to *OpenEx()* succeeds then the *Event* will be signaled upon completion of the open or if an error occurs during the processing of the request. The status of the read request can be determined from the Status field of the Token once the event is signaled.
 
+
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    typedef struct {  
      EFI_EVENT                         Event;
@@ -1081,7 +1140,7 @@ If an error is returned from the call to *OpenEx()* and non-blocking I/O is bein
   
 
 Event
- If *Event* is NULL, then blocking I/O is performed. If *Event* is not NULL and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the read request is completed. The caller must be prepared to handle the case where the callback associated with *Event* occurs before the original asynchronous I/O request call returns. 
+ If *Event* is **NULL**, then blocking I/O is performed. If *Event* is not **NULL** and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the read request is completed. The caller must be prepared to handle the case where the callback associated with *Event* occurs before the original asynchronous I/O request call returns. 
   
 Status
  Defines whether or not the signaled event encountered an error.
@@ -1127,18 +1186,20 @@ Buffer
      - The volume is full.
 
 
-.. _efi-file-protocol-readex:
+.. _efi-file-protocol-readex-protocols-media-access:
 
 EFI_FILE_PROTOCOL.ReadEx()
 ##########################
+
 
 **Summary**
 
 Reads data from a file.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
 
   typedef
   EFI_STATUS
@@ -1146,6 +1207,7 @@ Reads data from a file.
     IN EFI_FILE_PROTOCOL                      *This,
     IN OUT EFI_FILE_IO_TOKEN                  *Token 
     );
+
   
 **Parameters**
 
@@ -1153,19 +1215,21 @@ This
  A pointer to the *EFI_FILE_PROTOCOL* instance that is the file handle to read data from. See the type *EFI_FILE_PROTOCOL* description.
 
 Token 
- A pointer to the token associated with the transaction. Type * EFI_FILE_IO_TOKEN* is defined in "Related Definitions" below.
+ A pointer to the token associated with the transaction. Type  EFI_FILE_IO_TOKEN is defined in "Related Definitions" below.
+
 
 **Description**
 
-The *ReadEx()* *function reads data from a file. 
+The *ReadEx()* function reads data from a file. 
 
-If This is not a directory, the function reads the requested number of bytes from the file at the file’s current position and returns them in* *Buffer* *. If the read goes beyond the end of the file, the read length is truncated to the end of the file. The file’s current position is increased by the number of bytes returned. 
+If This is not a directory, the function reads the requested number of bytes from the file at the file’s current position and returns them in *Buffer* . If the read goes beyond the end of the file, the read length is truncated to the end of the file. The file’s current position is increased by the number of bytes returned. 
 
 If This is a directory, the function reads the directory entry at the file’s current position and returns the entry in* *Buffer*. If the *Buffer* is not large enough to hold the current directory entry, then *EFI_BUFFER_TOO_SMALL* is returned and the current file position is not updated. *BufferSize* is set to be the size of the buffer needed to read the entry. On success, the current position is updated to the next directory entry. If there are no more directory entries, the read returns a zero-length buffer. *EFI_FILE_INFO* is the structure returned as the directory entry. 
 
 If non-blocking I/O is used the file pointer will be advanced based on the order that read requests were submitted. 
 
 If an error is returned from the call to *ReadEx()* and non-blocking I/O is being requested, the Event associated with this request will not be signaled. If the call to *ReadEx()* succeeds then the *Event* will be signaled upon completion of the read or if an error occurs during the processing of the request. The status of the read request can be determined from the *Status* field of the *Token* once the event is signaled.
+
 
 **Status Codes Returned**
 
@@ -1196,7 +1260,7 @@ If an error is returned from the call to *ReadEx()* and non-blocking I/O is bein
 
 
 
-.. _efi-file-protocol-writeex:
+.. _efi-file-protocol-writeex-protocols-media-access:
 
 EFI_FILE_PROTOCOL.WriteEx()
 ###########################
@@ -1206,8 +1270,10 @@ EFI_FILE_PROTOCOL.WriteEx()
 
 Writes data to a file.
 
+
 **Prototype**
-:: 
+
+.. code-block:: 
 
   typedef
   EFI_STATUS
@@ -1225,6 +1291,7 @@ This
 Token
  A pointer to the token associated with the transaction. Type *EFI_FILE_IO_TOKEN* is defined in "Related Definitions" above.
 
+
 **Description**
 
 The *WriteEx()* function writes the specified number of bytes to the file at the current file position. The current file position is advanced the actual number of bytes written, which is returned in *BufferSize*. Partial writes only occur when there has been a data error during the write attempt (such as “file space full”). The file is automatically grown to hold the data if required. 
@@ -1235,10 +1302,12 @@ If non-blocking I/O is used the file pointer will be advanced based on the order
 
 If an error is returned from the call to *WriteEx()* and non-blocking I/O is being requested, the *Event* associated with this request will not be signaled. If the call to *WriteEx()* succeeds then the *Event* will be signaled upon completion of the write or if an error occurs during the processing of the request. The status of the write request can be determined from the *Status* field of the *Token* once the event is signaled.
 
+
 **Status Codes Returned**
 
 .. list-table::
    :widths: 15 75
+   :class: longtable
 
    * - EFI_SUCCESS
      - | Returned from the call *WriteEx()*  
@@ -1269,19 +1338,21 @@ If an error is returned from the call to *WriteEx()* and non-blocking I/O is bei
 
 
 
-.. _efi-file-protocol-flushex:
+.. _efi-file-protocol-flushex-protocols-media-access:
 
 EFI_FILE_PROTOCOL.FlushEx()
 ###########################
 
+.. TODO please note this heading is not in the original index, though it is in the body of the text
 
 **Summary**
 
 Flushes all modified data associated with a file to a device.
 
+
 **Prototype**
 
-::
+.. code-block::
   
   typedef
   EFI_STATUS
@@ -1298,6 +1369,7 @@ This
 
 Token
  A pointer to the token associated with the transaction. Type *EFI_FILE_IO_TOKEN* is defined in "Related Definitions" above. The *BufferSize* and *Buffer* fields are not used for a *FlushEx* operation.
+
 
 **Description**
 
@@ -1338,18 +1410,20 @@ If an error is returned from the call to *FlushEx()* and non-blocking I/O is bei
      - Unable to queue the request due to lack of resources.
 
 
-.. _efi-file-protocol-setposition:
+.. _efi-file-protocol-setposition-protocols-media-access:
 
 EFI_FILE_PROTOCOL.SetPosition()
-###########################
+###############################
+
 
 **Summary**
 
 Sets a file’s current position.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -1358,19 +1432,22 @@ Sets a file’s current position.
      IN UINT64                 Position 
      ); 
   
+
 **Parameters**
 
 This
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access` instance that is the he file handle to set the requested position on. See the type EFI_FILE_PROTOCOL description.
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access` instance that is the he file handle to set the requested position on. See the type EFI_FILE_PROTOCOL description.
 
 Position
  The byte position from the start of the file to set.
+
 
 **Description**
 
 The SetPosition() function sets the current file position for the handle to the position supplied. With the exception of seeking to position 0xFFFFFFFFFFFFFFFF, only absolute positioning is supported, and seeking past the end of the file is allowed (a subsequent write would grow the file). Seeking to position 0xFFFFFFFFFFFFFFFF causes the current position to be set to the end of the file. 
 
 If This is a directory, the only position that may be set is zero. This has the effect of starting the read process of the directory entries over.
+
 
 **Status Codes Returned**
 
@@ -1386,18 +1463,20 @@ If This is a directory, the only position that may be set is zero. This has the 
      - An attempt was made to set the position of a deleted file.
 
 
-.. _efi-file-protocol-getposition:
+.. _efi-file-protocol-getposition-protocols-media-access:
 
 EFI_FILE_PROTOCOL.GetPosition()
-###########################
+###############################
+
 
 **Summary**
 
 Returns a file’s current position.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -1406,17 +1485,20 @@ Returns a file’s current position.
     OUT UINT64                          *Position  
     ); 
   
+
 **Parameters**
 
 This
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access`  instance that is the file handle to get the current position on. See the type EFI_FILE_PROTOCOL description. 
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access`  instance that is the file handle to get the current position on. See the type EFI_FILE_PROTOCOL description. 
 
 Position
  The address to return the file’s current position value.
 
+
 **Description**
 
 The GetPosition() function returns the current file position for the file handle. For directories, the current file position has no meaning outside of the file system driver and as such the operation is not supported. An error is returned if This is a directory.
+
 
 **Status Codes Returned**
 
@@ -1432,18 +1514,20 @@ The GetPosition() function returns the current file position for the file handle
      - An attempt was made to get the position from a deleted file.
 
 
-.. _efi-file-protocol-getinfo:
+.. _efi-file-protocol-getinfo-protocols-media-access:
 
 EFI_FILE_PROTOCOL.GetInfo()
 ###########################
+
 
 **Summary**
 
 Returns information about a file.
 
+
 **Prototype**
 
-::   
+.. code-block::   
 
   typedef  
   EFI_STATUS  
@@ -1454,19 +1538,23 @@ Returns information about a file.
     OUT VOID                         *Buffer  
     ); 
   
+
 **Parameters**
 
 This 
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access`instance that is the file handle the requested information is for. See the type EFI_FILE_PROTOCOL description. 
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access` instance that is the file handle the requested information is for. See the type EFI_FILE_PROTOCOL description. 
 
 InformationType 
- The type identifier for the information being requested. Type EFI_GUID :ref:`TODO LINK EFI_GUID in Protocols_Media_Access.rst` defined on //EFI_GUID :ref:`TODO LINK 95538 in Services_Boot_Services.rst` See :ref:`efi_file_info_protocols_media_access` and  See :ref:`efi_file_system_info_protocols_media_access`  descriptions for the related GUID definitions. 
+ The type identifier for the information being requested. Type EFI_GUID is defined on page 181. See the :ref:`efi-file-info-protocols-media-access` and :ref:`efi-file-system-info-protocols-media-access` descriptions for the related GUID definitions.
+
+.. TODO check paragraph above, page informatiom should be removed???
 
 BufferSize
  On input, the size of Buffer. On output, the amount of data returned in Buffer. In both cases, the size is measured in bytes. 
 
 Buffer
  A pointer to the data buffer to return. The buffer’s type is indicated by InformationType.
+
 
 **Description**
 
@@ -1496,18 +1584,20 @@ The information types defined by this specification are required information typ
        | BufferSize has been updated with the size needed to complete the request. 
 
 
-.. _efi-file-protocol-setinfo:
+.. _efi-file-protocol-setinfo-protocols-media-access:
 
 EFI_FILE_PROTOCOL.SetInfo()
 ###########################
+
 
 **Summary**
 
 Sets information about a file.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -1518,13 +1608,16 @@ Sets information about a file.
     IN VOID                             *Buffer  
     );
 
+
 **Parameters** 
 
 This 
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access`  instance that is the file handle the information is for. See the type EFI_FILE_PROTOCOL description. 
+ A pointer to the :ref:`efi-file-protocol-protocols-media-access`  instance that is the file handle the information is for. See the type EFI_FILE_PROTOCOL description. 
 
-InformationType
- The type identifier for the information being set. Type EFI_GUID :ref:`TODO LINK EFI_GUID in Protocols_Media_Access.rst` defined in //EFI_GUID :ref:`TODO LINK 95538 in Services_Boot_Services.rst` See :ref:`efi_file_info_protocols_media_access`   and  See :ref:`efi_file_system_info_protocols_media_access` descriptions in this section for the related GUID definitions.
+InformationType 
+ The type identifier for the information being set. Type EFI_GUID is defined in page 181. See the :ref:`efi-file-info-protocols-media-access`   and :ref:`efi-file-system-info-protocols-media-access` descriptions in this section for the related GUID definitions.
+
+.. TODO check paragraph above, page informatiom and links undertain
 
 BufferSize
  The size, in bytes, of Buffer
@@ -1532,11 +1625,13 @@ BufferSize
 Buffer
  A pointer to the data buffer to write. The buffer’s type is indicated by InformationType.
 
+
 **Description**
 
 The SetInfo() function sets information of type InformationType on the requested file. Because a read-only file can be opened only in read-only mode, an *InformationType* of *EFI_FILE_INFO_ID* can be used with a read-only file because this method is the only one that can be used to convert a read-only file to a read-write file. In this circumstance, only the *Attribute* field of the *EFI_FILE_INFO* structure may be modified. One or more calls to *SetInfo()* to change the *Attribute* field are permitted before it is closed. The file attributes will be valid the next time the file is opened with *Open()*. 
 
 An *InformationType* of *EFI_FILE_SYSTEM_INFO_ID* or *EFI_FILE_SYSTEM_VOLUME_LABEL_ID* may not be used on read-only media.
+
 
 **Status Codes Returned**
 
@@ -1574,18 +1669,20 @@ An *InformationType* of *EFI_FILE_SYSTEM_INFO_ID* or *EFI_FILE_SYSTEM_VOLUME_LAB
      - BufferSize is smaller than the size of the type indicated by InformationType.
 
 
-.. _efi-file-protocol-flush:
+.. _efi-file-protocol-flush-protocols-media-access:
 
 EFI_FILE_PROTOCOL.Flush()
 #########################
+
 
 **Summary**
 
 Flushes all modified data associated with a file to a device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -1597,11 +1694,13 @@ Flushes all modified data associated with a file to a device.
 **Parameters**
 
 This 
- A pointer to the  See :ref:`efi_file_protocol_protocols_media_access` instance that is the file handle to flush. See the type EFI_FILE_PROTOCOL description.
+ A pointer to the  `EFI_FILE_PROTOCOL`_  instance that is the file handle to flush. See the type EFI_FILE_PROTOCOL description.
+
 
 **Description**
 
 The Flush() function flushes all modified data associated with a file to a device.
+
 
 **Status Codes Returned**
 
@@ -1625,18 +1724,19 @@ The Flush() function flushes all modified data associated with a file to a devic
      - The volume is full.
 
 
-.. _efi-file-info:
+.. _efi-file-info-protocols-media-access:
 
 EFI_FILE_INFO
 ##############
 
-**Summary**
 
-Provides a GUID and a data structure that can be used with See :ref:`efi_file_protocol.setinfo_protocols_media_access` and  See :ref:`efi_file_protocol.getinfo_protocols_media_access` to set or get generic file information.
+**Summary**  
+
+Provides a GUID and a data structure that can be used with `EFI_FILE_PROTOCOL.SetInfo()`_ and `EFI_FILE_PROTOCOL.GetInfo()`_ to set or get generic file information.
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_FILE_INFO_ID \
     {0x09576e92,0x6d3f,0x11d2,\
@@ -1644,7 +1744,7 @@ Provides a GUID and a data structure that can be used with See :ref:`efi_file_pr
 
 **Related Definitions**
  
-:: 
+.. code-block:: 
   
   typedef struct {  
     UINT64                         Size;  
@@ -1696,6 +1796,7 @@ Attribute
 FileName
  The Null-terminated name of the file. For a root directory, the name is an empty string.
 
+
 **Description**
 
 The EFI_FILE_INFO data structure supports  `EFI_FILE_PROTOCOL.GetInfo()`_ and  `EFI_FILE_PROTOCOL.SetInfo()`_ requests. In the case of SetInfo(), the following additional rules apply: 
@@ -1708,15 +1809,19 @@ The EFI_FILE_INFO data structure supports  `EFI_FILE_PROTOCOL.GetInfo()`_ and  `
 
 -  A value of zero in CreateTime, LastAccess, or ModificationTime causes the fields to be ignored (and not updated).
 
-**EFI_FILE_SYSTEM_INFO**
+.. _efi-file-system-info-protocols-media-access:
+
+EFI_FILE_SYSTEM_INFO
+####################
+
 
 **Summary**
 
-Provides a GUID and a data structure that can be used with See :ref:`efi_file_protocol.getinfo_protocols_media_access`  to get information about the system volume,  and  See :ref:`efi_file_protocol.setinfo_protocols_media_access`  to set the system volume’s volume label.
+Provides a GUID and a data structure that can be used with :ref:`efi-file-protocol-getinfo-protocols-media-access`  to get information about the system volume,  and `EFI_FILE_PROTOCOL.SetInfo()`_  to set the system volume’s volume label.
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_FILE_SYSTEM_INFO_ID \
    {0x09576e93,0x6d3f,0x11d2,0x8e39,0x00,0xa0,0xc9,0x69,0x72,\
@@ -1724,7 +1829,7 @@ Provides a GUID and a data structure that can be used with See :ref:`efi_file_pr
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
 
   typedef struct {  
     UINT64                               Size;  
@@ -1735,43 +1840,46 @@ Provides a GUID and a data structure that can be used with See :ref:`efi_file_pr
     CHAR16                               VolumeLabel[];  
   } EFI_FILE_SYSTEM_INFO;
 
+
 **Parameters**
 
 Size
  Size of the EFI_FILE_SYSTEM_INFO structure, including he Null-terminated VolumeLabel string.
 
 ReadOnly
- TRUE if the volume only supports read access.
+ **TRUE** if the volume only supports read access.
 
 VolumeSize 
- The number of bytes managed by the file system.
+  The number of bytes managed by the file system.
 
 FreeSpace 
-The number of available bytes for use by the file system.
+  The number of available bytes for use by the file system.
 
 BlockSize 
-The nominal block size by which files are typically grown.
+  The nominal block size by which files are typically grown.
 
 VolumeLabel 
-The Null-terminated string that is the volume’s label.
+  The Null-terminated string that is the volume’s label.
+
 
 **Description**
 
-The EFI_FILE_SYSTEM_INFO data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the  TODO LINK See :ref:`efi_boot_services.handleprotocol_services_boot_services`  function to open the file system interface. All of the fields are read-only except for VolumeLabel. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
+The EFI_FILE_SYSTEM_INFO data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the :ref:`efi-boot-services-handleprotocol-services-boot-services`  function to open the file system interface. All of the fields are read-only except for VolumeLabel. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
 
 
-.. _efi-file-system-volume-label:
+.. _efi-file-system-volume-label-protocols-media-access:
 
 EFI_FILE_SYSTEM_VOLUME_LABEL
-###########################
+############################
+
 
 **Summary**
 
-Provides a GUID and a data structure that can be used with See :ref:`efi_file_protocol.getinfo_protocols_media_access`  or  See :ref:`efi_file_protocol.setinfo_protocols_media_access`  to get or set information about the system’s volume label.
+Provides a GUID and a data structure that can be used with :ref:`efi-file-protocol-getinfo-protocols-media-access`  or  :ref:`efi-file-protocol-setinfo-protocols-media-access`  to get or set information about the system’s volume label.
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_FILE_SYSTEM_VOLUME_LABEL_ID \
    {0xdb47d7d3,0xfe81,0x11d3,0x9a35,\
@@ -1779,7 +1887,7 @@ Provides a GUID and a data structure that can be used with See :ref:`efi_file_pr
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
   typedef struct {  
    CHAR16                            VolumeLabel[];  
@@ -1791,18 +1899,19 @@ Provides a GUID and a data structure that can be used with See :ref:`efi_file_pr
 VolumeLabel
  The Null-terminated string that is the volume’s label.
 
+
 **Description**
 
-The EFI_FILE_SYSTEM_VOLUME_LABEL data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the  TODO LINK See :ref:`efi_boot_services.handleprotocol_services_boot_services`  function to open the file system interface. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
+The EFI_FILE_SYSTEM_VOLUME_LABEL data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the  TODO LINK See :ref:`efi-boot-services-handleprotocol-services-boot-services`  function to open the file system interface. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
 
 
-.. _tape-boot-support:
+.. _tape-boot-support-protocols-media-access:
 
 Tape Boot Support
 -----------------
 
 
-.. _tape-io-support:
+.. _tape-io-support-protocols-media-access:
 
 Tape I/O Support
 ################
@@ -1810,7 +1919,7 @@ Tape I/O Support
 This section defines the Tape I/O Protocol and standard tape header format. These enable the support of booting from tape on UEFI systems. This protocol is used to abstract the tape drive operations to support applications written to this specification. 
 
 
-.. _tape-io-protocol:
+.. _tape-io-protocol-protocols-media-access:
 
 Tape I/O Protocol
 #################
@@ -1818,10 +1927,11 @@ Tape I/O Protocol
 This section defines the Tape I/O Protocol and its functions. This protocol is used to abstract the tape drive operations to support applications written to this specification.
 
 
-.. _efi-tape-io-protocol:
+.. _efi-tape-io-protocol-protocols-media-access:
 
 EFI_TAPE_IO_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$
+
 
 **Summary**
 
@@ -1829,7 +1939,7 @@ The EFI Tape IO protocol provides services to control and access a tape device.
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_TAPE_IO_PROTOCOL_GUID \
     {0x1e93e633,0xd65a,0x459e, \
@@ -1837,7 +1947,7 @@ The EFI Tape IO protocol provides services to control and access a tape device.
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
   typedef struct_EFI_TAPE_IO_PROTOCOL {
     EFI_TAPE_READ        TapeRead;
@@ -1847,6 +1957,7 @@ The EFI Tape IO protocol provides services to control and access a tape device.
     EFI_TAPE_WRITEFM     TapeWriteFM;
     EFI_TAPE_RESET       TapeReset;
   } EFI_TAPE_IO_PROTOCOL;  
+
 
 **Parameters**
 
@@ -1868,6 +1979,7 @@ TapeWriteFM
 TapeReset
  Reset the tape device or its parent bus. See the  `EFI_TAPE_IO_PROTOCOL.TapeReset()`_ description.
 
+
 **Description**
 
 The EFI_TAPE_IO_PROTOCOL provides basic sequential operations for tape devices. These include read, write, rewind, space, write filemarks and reset functions. Per this specification, a boot application uses the services of this protocol to load the bootloader image from tape. 
@@ -1875,18 +1987,20 @@ The EFI_TAPE_IO_PROTOCOL provides basic sequential operations for tape devices. 
 No provision is made for controlling or determining media density or compression settings. The protocol relies on devices to behave normally and select settings appropriate for the media loaded. No support is included for tape partition support, setmarks or other tapemarks such as End of Data. Boot tapes are expected to use normal variable or fixed block size formatting and filemarks.
 
 
-.. _efi-tape-io-protocol-taperead:
+.. _efi-tape-io-protocol-taperead-protocols-media-access:
 
 EFI_TAPE_IO_PROTOCOL.TapeRead()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 
 **Summary**
 
 Reads from the tape.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -1896,6 +2010,7 @@ Reads from the tape.
     OUT VOID                        *Buffer  
     ); 
   
+
 **Parameters**
 
 This
@@ -1906,6 +2021,7 @@ BufferSize
 
 Buffer
  Pointer to the buffer for data to be read into.
+
 
 **Description**
 
@@ -1919,7 +2035,8 @@ Two consecutive filemarks are normally used to indicate the end of the last file
 
 The value specified for *BufferSize* should correspond to the actual block size used on the media. If necessary, the value for *BufferSize* may be larger than the actual media block size.
 
-Specifying a *BufferSize* of 0 is valid but requests the function to provide read-related status information instead of actual media data transfer. No data will be attempted to be read from the device however this operation is classified as an access for status handling. The status code returned may be used to determine if a filemark has been encountered by the last read request with a non-zero size, and to determine if media is loaded and the device is ready for reading. A *NULL* value for *Buffer* is valid when *BufferSize* is zero.
+Specifying a *BufferSize* of 0 is valid but requests the function to provide read-related status information instead of actual media data transfer. No data will be attempted to be read from the device however this operation is classified as an access for status handling. The status code returned may be used to determine if a filemark has been encountered by the last read request with a non-zero size, and to determine if media is loaded and the device is ready for reading. A **NULL** value for *Buffer* is valid when *BufferSize* is zero.
+
 
 **Status Codes Returned**
 
@@ -1947,18 +2064,20 @@ Specifying a *BufferSize* of 0 is valid but requests the function to provide rea
      - The transfer failed to complete within the timeout specified.
 
 
-.. _efi-tape-io-protocol-tapewrite:
+.. _efi-tape-io-protocol-tapewrite-protocols-media-access:
 
 EFI_TAPE_IO_PROTOCOL.TapeWrite()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 
 **Summary**
 
 Write to the tape.
 
+
 **Prototype**
 
-::
+.. code-block::
   
   Typedef EFI_STATUS  
   (EFIAPI *EFI_TAPE_WRITE) (
@@ -1967,6 +2086,7 @@ Write to the tape.
     IN VOID                          *Buffer  
     ); 
   
+
 **Parameters**
 
 This
@@ -1977,6 +2097,7 @@ BufferSize
 
 Buffer
  Pointer to the buffer for data to be written from.
+
 
 **Description**
 
@@ -1992,7 +2113,8 @@ Although sequential devices in variable block size mode support a wide variety o
 
 When a write operation occurs beyond the logical end of media an *EFI_END_OF_MEDIA* error condition will occur. Normally data will be successfully written and *BufferSize* will be updated with the number of bytes transferred. Additional write operations will continue to fail in the same manner. Excessive writing beyond the logical end of media should be avoided since the physical end of media may be reached. 
 
-Specifying a *BufferSize* of 0 is valid but requests the function to provide write-related status information instead of actual media data transfer. No data will be attempted to be written to the device however this operation is classified as an access for status handling. The status code returned may be used to determine if media is loaded, writable and if the logical end of media point has been reached. A *NULL* value for *Buffer* is valid when *BufferSize* is zero.
+Specifying a *BufferSize* of 0 is valid but requests the function to provide write-related status information instead of actual media data transfer. No data will be attempted to be written to the device however this operation is classified as an access for status handling. The status code returned may be used to determine if media is loaded, writable and if the logical end of media point has been reached. A **NULL** value for *Buffer* is valid when *BufferSize* is zero.
+
 
 **Status Codes Returned**
 
@@ -2022,18 +2144,20 @@ Specifying a *BufferSize* of 0 is valid but requests the function to provide wri
      - The transfer failed to complete within the timeout specified.
 
 
-.. _efi-tape-io-protocol-taperewind:
+.. _efi-tape-io-protocol-taperewind-protocols-media-access:
 
 EFI_TAPE_IO_PROTOCOL.TapeRewind()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 
 **Summary**
 
 Rewinds the tape.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -2041,14 +2165,17 @@ Rewinds the tape.
     IN EFI_TAPE_IO_PROTOCOL       *This,  
     );
     
+
 **Parameters**
 
 This
  A pointer to the *EFI_TAPE_IO_PROTOCOL* instance.
 
+
 **Description**
 
 This function will rewind the media using an implementation-specific timeout. The function will check if the media was changed since the last access and reinstall the *EFI_TAPE_IO_PROTOCOL* interface for the device handle if needed.
+
 
 **Status Codes Returned**
 
@@ -2070,18 +2197,20 @@ This function will rewind the media using an implementation-specific timeout. Th
      - Repositioning of the media did not complete within the timeout specified.
 
 
-.. _efi-tape-io-protocol-tapespace():
+.. _efi-tape-io-protocol-tapespace-protocols-media-access:
 
 EFI_TAPE_IO_PROTOCOL.TapeSpace()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 
 **Summary**
 
 Positions the tape.
 
+
 **Prototype**
 
-::   
+.. code-block::   
 
   typedef  
   EFI_STATUS  
@@ -2091,6 +2220,7 @@ Positions the tape.
     IN UINTN                      Type  
     ); 
   
+
 **Parameters**
 
 This
@@ -2101,6 +2231,7 @@ Direction
 
 Type
  Type of mark to space over on media.
+
 
 **Description**
 
@@ -2126,6 +2257,7 @@ Space operations position the media past the data block or filemark. Forward spa
 
 If beginning of media is reached before a reverse space operation passes the requested number of data blocks or filemarks an *EFI_END_OF_MEDIA* error condition will occur. If end of recorded data or end of physical media is reached before a forward space operation passes the requested number of data blocks or filemarks an *EFI_END_OF_MEDIA* error condition will occur. An *EFI_END_OF_MEDIA* error condition will not occur due to spacing over data blocks or filemarks past the logical end of media point used to indicate when write operations should be limited.
 
+
 **Status Codes Returned**
 
 .. list-table:: 
@@ -2150,18 +2282,20 @@ If beginning of media is reached before a reverse space operation passes the req
      - Repositioning of the media did not complete within the timeout specified.
 
 
-.. _efi-tape-io-protocol-tapewriterfm:
+.. _efi-tape-io-protocol-tapewriterfm-protocols-media-access:
 
 EFI_TAPE_IO_PROTOCOL.TapeWriteFM()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 
 **Summary**
 
 Writes filemarks to the media.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -2170,6 +2304,7 @@ Writes filemarks to the media.
      IN UINTN                     Count
      );  
   
+
 **Parameters**
 
 This
@@ -2178,11 +2313,13 @@ This
 Count
   Number of filemarks to write to the media. 
 
+
 **Description**
 
 This function will write filemarks to the tape using an implementation-specific timeout. 
 
 Writing filemarks beyond logical end of tape does not result in an error condition unless physical end of media is reached.
+
 
 **Status Codes Returned**
 
@@ -2206,18 +2343,20 @@ Writing filemarks beyond logical end of tape does not result in an error conditi
      - The transfer failed to complete within the timeout specified.
 
 
-.. _efi-tape-io-protocol-tapereset:
+.. _efi-tape-io-protocol-tapereset-protocols-media-access:
 
 EFI_TAPE_IO_PROTOCOL.TapeReset()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 
 **Summary**
 
 Resets the tape device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -2225,6 +2364,7 @@ Resets the tape device.
     IN EFI_TAPE_IO_PROTOCOL   *This,  
     IN BOOLEAN                ExtendedVerification  
     );   
+
 
 **Parameters**
 
@@ -2234,9 +2374,11 @@ This
 ExtendedVerification
  Indicates whether the parent bus should also be reset.
 
+
 **Description**
 
-This function will reset the tape device. If *ExtendedVerification* is set to true, the function will reset the parent bus (e.g., SCSI bus). The function will check if the media was changed since the last access and reinstall the *EFI_TAPE_IO_PROTOCOL* interface for the device handle if needed. Note media needs to be loaded and device online for the reset, otherwise, *EFI_DEVICE_ERROR* is returned.
+This function will reset the tape device. If *ExtendedVerification* is set to **TRUE**, the function will reset the parent bus (e.g., SCSI bus). The function will check if the media was changed since the last access and reinstall the *EFI_TAPE_IO_PROTOCOL* interface for the device handle if needed. Note media needs to be loaded and device online for the reset, otherwise, *EFI_DEVICE_ERROR* is returned.
+
 
 **Status Codes Returned**
 
@@ -2258,17 +2400,18 @@ This function will reset the tape device. If *ExtendedVerification* is set to tr
      - The reset did not complete within the timeout allowed.
 
 
-.. _tape-header-format:
+.. _tape-header-format-protocols-media-access:
 
 Tape Header Format
 ##################
 
 The boot tape will contain a Boot Tape Header to indicate it is a valid boot tape. The Boot Tape Header must be located within the first 20 blocks on the tape. One or more tape filemarks may appear prior to the Boot Tape Header so that boot tapes may include tape label files. The Boot Tape Header must begin on a block boundary and be contained completely within a block. The Boot Tape Header will have the following format:
 
-**Tape Header Formats**
 
-.. list-table::
+
+.. list-table:: Tape Header Formats
    :widths: 15 15 75
+   :name: tape-header-formats-protocols-media-access
    :class: longtable
 
    * - Bytes (Dec)
@@ -2331,7 +2474,7 @@ All numeric values will be specified in binary format. Note that all values are 
 
 The Boot Tape Header can also be represented as the following data structure:
 
-::
+.. code-block::
 
    typedef struct EFI_TAPE_HEADER {
      UINT64           Signature;
@@ -2355,7 +2498,7 @@ The Boot Tape Header can also be represented as the following data structure:
 
 
 
-.. _disk-io-protocol:
+.. _disk-io-protocol-protocols-media-access:
 
 Disk I/O Protocol
 -----------------
@@ -2363,10 +2506,11 @@ Disk I/O Protocol
 This section defines the Disk I/O protocol. This protocol is used to abstract the block accesses of the Block I/O protocol to a more general offset-length protocol. The firmware is responsible for adding this protocol to any Block I/O interface that appears in the system that does not already have a Disk I/O protocol. File systems and other disk access code utilize the Disk I/O protocol.
 
 
-.. _efi-disk-io-protocol:
+.. _efi-disk-io-protocol-protocols-media-access:
 
 EFI_DISK_IO_PROTOCOL 
 ####################
+
 
 **Summary**
 
@@ -2374,7 +2518,7 @@ This protocol is used to abstract Block I/O interfaces.
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_DISK_IO_PROTOCOL_GUID \
    {0xCE345171,0xBA0B,0x11d2,\
@@ -2382,19 +2526,20 @@ This protocol is used to abstract Block I/O interfaces.
 
 **Revision Number**
 
-::
+.. code-block::
 
    #define EFI_DISK_IO_PROTOCOL_REVISION 0x00010000
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
   typedef struct _EFI_DISK_IO_PROTOCOL {
     UINT64                         Revision;
     EFI_DISK_READ                  ReadDisk;
     EFI_DISK_WRITE                 WriteDisk;
   } EFI_DISK_IO_PROTOCOL;
+
 
 **Parameters** 
 
@@ -2407,13 +2552,14 @@ ReadDisk
 WriteDisk
  Writes data to the disk. See the  `EFI_DISK_IO_PROTOCOL.WriteDisk()`_ function description.
 
+
 **Description**
 
 The EFI_DISK_IO_PROTOCOL is used to control block I/O interfaces. 
 
-The disk I/O functions allow I/O operations that need not be on the underlying device’s block boundaries or alignment requirements. This is done by copying the data to/from internal buffers as needed to provide the proper requests to the block I/O device. Outstanding write buffer data is flushed by using the  `EFI_BLOCK_IO_PROTOCOL.FlushBlocks()`_ function of the `See EFI_BLOCK_IO_PROTOCOL. :ref:`TODO LINK 99175 in Protocols_Media_Access.rst` on the device handle. 
+The disk I/O functions allow I/O operations that need not be on the underlying device’s block boundaries or alignment requirements. This is done by copying the data to/from internal buffers as needed to provide the proper requests to the block I/O device. Outstanding write buffer data is flushed by using the  :ref:`efi-block-io-protocol-flushblocks-protocols-media-access`  function of the `EFI_BLOCK_IO_PROTOCOL`_ on the device handle. 
 
-The firmware automatically adds an EFI_DISK_IO_PROTOCOL interface to any EFI_BLOCK_IO_PROTOCOL interface that is produced. It also adds file system, or logical block I/O, interfaces to any  See :ref:`efi_disk_io_protocol_protocols_media_access`  interface that contains any recognized file system or logical block I/O devices. The firmware must automatically support the following required formats: 
+The firmware automatically adds an EFI_DISK_IO_PROTOCOL interface to any EFI_BLOCK_IO_PROTOCOL interface that is produced. It also adds file system, or logical block I/O, interfaces to any `EFI_DISK_IO_PROTOCOL`_  interface that contains any recognized file system or logical block I/O devices. The firmware must automatically support the following required formats: 
 
 -  The EFI FAT12, FAT16, and FAT32 file system type.
 
@@ -2424,18 +2570,20 @@ The firmware automatically adds an EFI_DISK_IO_PROTOCOL interface to any EFI_BLO
 -  The El Torito logical block devices.
 
 
-.. _efi-disk-io-protocol-readdisk:
+.. _efi-disk-io-protocol-readdisk-protocols-media-access:
 
 EFI_DISK_IO_PROTOCOL.ReadDisk()
 ###############################
+
 
 **Summary**
 
 Reads a specified number of bytes from a device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
 
   typedef  
   EFI_STATUS  
@@ -2449,10 +2597,11 @@ Reads a specified number of bytes from a device.
 
 .. TODO check this code block in final- weird 4th line in browser
 
+
 **Parameters** 
 
 This
- Indicates a pointer to the calling context. Type EFI_DISK_IO_PROTOCOL is defined in the  See :ref:`efi_disk_io_protocol_protocols_media_access` description.
+ Indicates a pointer to the calling context. Type EFI_DISK_IO_PROTOCOL is defined in the :ref:`efi-disk-io-protocol-protocols-media-access` description.
 
 MediaId
  ID of the medium to be read.
@@ -2466,9 +2615,11 @@ BufferSize
 Buffer
  A pointer to the destination buffer for the data. The caller is responsible for either having implicit or explicit ownership of the buffer.
 
+
 **Description**
 
 The ReadDisk() function reads the number of bytes specified by BufferSize from the device. All the bytes are read, or an error is returned. If there is no medium in the device, the function returns EFI_NO_MEDIA. If the MediaId is not the ID of the medium currently in the device, the function returns EFI_MEDIA_CHANGED.
+
 
 **Status Codes Returned**
 
@@ -2488,18 +2639,20 @@ The ReadDisk() function reads the number of bytes specified by BufferSize from t
      - The read request contains device addresses that are not valid for the device.
 
 
-.. _efi-disk-io-protocol-writedisk:
+.. _efi-disk-io-protocol-writedisk-protocols-media-access:
 
 EFI_DISK_IO_PROTOCOL.WriteDisk()
 ################################
+
 
 **Summary**
 
 Writes a specified number of bytes to a device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
 
   typedef  
   EFI_STATUS  
@@ -2511,10 +2664,11 @@ Writes a specified number of bytes to a device.
     IN VOID                    *Buffer  
     );
   
+
 **Parameters**
 
 This
- Indicates a pointer to the calling context. Type EFI_DISK_IO_PROTOCOL is defined in the  See :ref:`efi_disk_io_protocol_protocols_media_access`  protocol description.
+ Indicates a pointer to the calling context. Type EFI_DISK_IO_PROTOCOL is defined in the :ref:`efi-disk-io-protocol-protocols-media-access`  protocol description.
 
 MediaId
  ID of the medium to be written.
@@ -2528,9 +2682,11 @@ BufferSize
 Buffer
  A pointer to the buffer containing the data to be written.
 
+
 **Description**
 
 The WriteDisk() function writes the number of bytes specified by BufferSize to the device. All bytes are written, or an error is returned. If there is no medium in the device, the function returns EFI_NO_MEDIA. If the MediaId is not the ID of the medium currently in the device, the function returns EFI_MEDIA_CHANGED. 
+
 
 **Status Codes Returned**
 
@@ -2552,7 +2708,7 @@ The WriteDisk() function writes the number of bytes specified by BufferSize to t
      - The write request contains device addresses that are not valid for the device.
 
 
-.. _disk-io-2-protocol:
+.. _disk-io-2-protocol-protocols-media-access:
 
 Disk I/O 2 Protocol
 -------------------
@@ -2560,19 +2716,19 @@ Disk I/O 2 Protocol
 The Disk I/O 2 protocol defines an extension to the Disk I/O protocol to enable non-blocking / asynchronous byte-oriented disk operation.
 
 
-.. _efi-disk-io2-protocol:
+.. _efi-disk-io2-protocol-protocols-media-access:
 
 EFI_DISK_IO2_PROTOCOL
 #####################
 
+
 **Summary**
 
-This protocol is used to abstract Block I/O interfaces in a
-non-blocking manner.
+This protocol is used to abstract Block I/O interfaces in a non-blocking manner.
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_DISK_IO2_PROTOCOL_GUID \
    { 0x151c8eae, 0x7f2c, 0x472c, \
@@ -2580,13 +2736,13 @@ non-blocking manner.
 
 **Revision Number**
 
-::
+.. code-block::
 
    #define EFI_DISK_IO2_PROTOCOL_REVISION 0x00020000
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct _EFI_DISK_IO2_PROTOCOL {
      UINT64                              Revision;
@@ -2595,6 +2751,7 @@ non-blocking manner.
      EFI_DISK_WRITE_EX                   WriteDiskEx;
      EFI_DISK_FLUSH_EX                   FlushDiskEx;
    } EFI_DISK_IO2_PROTOCOL;
+
 
 **Parameters** 
 
@@ -2613,6 +2770,7 @@ WriteDiskEx
 FlushDiskEx
  Flushes all modified data to the physical device. See the *FlushDiskEx()* function description.
 
+
 **Description**
 
 The *EFI_DISK_IO2_PROTOCOL* is used to control block I/O interfaces.
@@ -2624,18 +2782,20 @@ The firmware automatically adds an *EFI_DISK_IO2_PROTOCOL* interface to any *EFI
 Implementations must account for cases where there is pending queued asynchronous I/O when a call is received on a blocking protocol interface. In these cases the pending I/O will be processed and completed before the blocking function is executed so that operation are carried out in the order they were requested.
 
 
-.. _efi-disk-io2-protocol-cancel:
+.. _efi-disk-io2-protocol-cancel-protocols-media-access:
 
 EFI_DISK_IO2_PROTOCOL.Cancel()
-###########################
+##############################
+
 
 **Summary**
 
 Terminate outstanding asynchronous requests to a device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
 
   typedef
   EFI_STATUS
@@ -2643,14 +2803,17 @@ Terminate outstanding asynchronous requests to a device.
     IN EFI_DISK_IO2_PROTOCOL      *This
     );
     
+
 **Parameters** 
 
 This
- Indicates a pointer to the calling context. Type *EFI_DISK_IO2_PROTOCOL* is defined in the *EFI_DISK_IO2_PROTOCOL* description.
+ Indicates a pointer to the calling context. Type *EFI_DISK_IO2_PROTOCOL* is defined in the `EFI_DISK_IO2_PROTOCOL`_  description.
+
 
 **Description**
 
 The *Cancel()* function will terminate any in-flight non-blocking I/O requests by signaling the *EFI_DISK_IO2_TOKEN* Event and with *TransactionStatus* set to EFI_ABORTED. After the *Cancel()* function returns it is safe to free any *Token* or *Buffer* data structures that were allocated as part of the non-blocking I/O operation.
+
 
 **Status Codes Returned**
 
@@ -2664,18 +2827,20 @@ The *Cancel()* function will terminate any in-flight non-blocking I/O requests b
      - The device reported an error while performing the cancel operation.
 
 
-.. _efi-file-protocol-readdiskex:
+.. _efi-file-protocol-readdiskex-protocols-media-access:
 
 EFI_DISK_IO2_PROTOCOL.ReadDiskEx()
 ##################################
+
 
 **Summary**
 
 Reads a specified number of bytes from a device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef
   EFI_STATUS
@@ -2688,10 +2853,11 @@ Reads a specified number of bytes from a device.
     OUT VOID                      *Buffer 
     );
   
+
 **Parameters**
 
 This
- Indicates a pointer to the calling context. Type *EFI_DISK_IO2_PROTOCOL* is defined in the *EFI_DISK_IO2_PROTOCOL* description.
+ Indicates a pointer to the calling context. Type *EFI_DISK_IO2_PROTOCOL* is defined in the `EFI_DISK_IO2_PROTOCOL`_ description.
 
 MediaId
  ID of the medium to be read.
@@ -2708,6 +2874,7 @@ BufferSize
 Buffer
  A pointer to the destination buffer for the data. The caller is responsible either having implicit or explicit ownership of the buffer.
 
+
 **Description**
 
 The *ReadDiskEx()* function reads the number of bytes specified by *BufferSize* from the device. All the bytes are read, or an error is returned. If there is no medium in the device, the function returns *EFI_NO_MEDIA*. If the *MediaId* is not the ID of the medium currently in the device, the function returns *EFI_MEDIA_CHANGED*.
@@ -2716,7 +2883,7 @@ If an error is returned from the call to *ReadDiskEx()* and non-blocking I/O is 
 
 **Related Definitions**
 
-::
+.. code-block::
 
    typedef struct {
      EFI_EVENT               Event;
@@ -2724,10 +2891,11 @@ If an error is returned from the call to *ReadDiskEx()* and non-blocking I/O is 
      } EFI_DISK_IO2_TOKEN;
 
 Event
- If *Event* is NULL, then blocking I/O is performed. If Event is not NULL and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the I/O request is completed. The caller must be prepared to handle the case where the callback associated with *Event* occurs before the original asynchronous I/O request call returns.
+ If *Event* is **NULL**, then blocking I/O is performed. If Event is not **NULL** and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the I/O request is completed. The caller must be prepared to handle the case where the callback associated with *Event* occurs before the original asynchronous I/O request call returns.
 
 TransactionStatus 
  Defines whether or not the signaled event encountered an error.
+
 
 **Status Codes Returned**
 
@@ -2737,9 +2905,9 @@ TransactionStatus
 
    * - EFI_SUCCESS
      - | Returned from the call *ReadDiskEx()*
-       | If Event is NULL (blocking I/O):
+       | If Event is **NULL** (blocking I/O):
        | The data was read correctly from the device.
-       | If Event is not NULL (asynchronous I/O):
+       | If Event is not **NULL** (asynchronous I/O):
        | The request was successfully queued for processing.
        | Event will be signaled upon completion.  
        | Returned in the token after signaling Event  
@@ -2756,18 +2924,20 @@ TransactionStatus
      - The request could not be completed due to a lack of resources
 
 
-.. _efi-disk-io2-protocol-writediskex:
+.. _efi-disk-io2-protocol-writediskex-protocols-media-access:
 
-**EFI_DISK_IO2_PROTOCOL.WriteDiskEx()**
-#####################################
+EFI_DISK_IO2_PROTOCOL.WriteDiskEx()
+###################################
+
 
 **Summary**
 
 Writes a specified number of bytes to a device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -2780,10 +2950,11 @@ Writes a specified number of bytes to a device.
      IN VOID                           *Buffer  
      );
   
+
 **Parameters**
 
 This
- Indicates a pointer to the calling context. Type *EFI_DISK_IO2_PROTOCOL* is defined in the *EFI_DISK_IO2_PROTOCOL* description.
+ Indicates a pointer to the calling context. Type *EFI_DISK_IO2_PROTOCOL* is defined in the `EFI_DISK_IO2_PROTOCOL`_ description.
 
 MediaId
  ID of the medium to be written.
@@ -2799,6 +2970,7 @@ BufferSize
 
 Buffer
  A pointer to the source buffer for the data. The caller is responsible.
+
 
 **Description**
 
@@ -2836,18 +3008,20 @@ If an error is returned from the call to *WriteDiskEx()* and non-blocking I/O is
      - The request could not be completed due to a lack of resources
 
 
-.. _efi-disk-io2-protocol-flushdiskex:
+.. _efi-disk-io2-protocol-flushdiskex-protocols-media-access:
 
-**EFI_DISK_IO2_PROTOCOL.FlushDiskEx()**
-#####################################
+EFI_DISK_IO2_PROTOCOL.FlushDiskEx()
+###################################
+
 
 **Summary**
 
 Flushes all modified data to the physical device.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -2856,18 +3030,19 @@ Flushes all modified data to the physical device.
      IN OUT EFI_DISK_IO2_TOKEN         *Token  
      );
   
+
 **Parameters** 
 
 This
- Indicates a pointer to the calling context. Type *EFI_DISK_IO2_PROTOCOL* is defined in the *EFI_DISK_IO2_PROTOCOL* description.
+ Indicates a pointer to the calling context. Type *EFI_DISK_IO2_PROTOCOL* is defined in the `EFI_DISK_IO2_PROTOCOL`_ description.
 
 Token
- A pointer to the token associated with the transaction. Type *EFI_DISK_IO2_TOKEN* is defined in "Related Definitions" below. If this field is NULL, synchronous/blocking IO is performed.
+ A pointer to the token associated with the transaction. Type *EFI_DISK_IO2_TOKEN* is defined in "Related Definitions" below. If this field is **NULL**, synchronous/blocking IO is performed.
+
 
 **Description**
 
 The *FlushDiskEx()* function flushes all modified data to the physical device. If an error is returned from the call to *FlushDiskEx()* and non-blocking I/O is being requested, the Event associated with this request will not be signaled. If the call to *FlushDiskEx()* succeeds then the *Event* will be signaled upon completion of the flush or if an error occurs during the processing of the request. The status of the flush request can be determined from the *Status* field of the *Token* once the event is signaled.
-
 
 
 **Status Codes Returned**
@@ -2901,7 +3076,7 @@ The *FlushDiskEx()* function flushes all modified data to the physical device. I
      - The request could not be completed due to a lack of resources
 
 
-.. _block-io-protocol: 
+.. _block-io-protocol-protocols-media-access: 
 
 Block I/O Protocol 
 ------------------
@@ -2909,10 +3084,11 @@ Block I/O Protocol
 This section defines the Block I/O protocol. This protocol is used to abstract mass storage devices to allow code running in the EFI boot services environment to access them without specific knowledge of the type of device or controller that manages the device. Functions are defined to read and write data at a block level from mass storage devices as well as to manage such devices in the EFI boot services environment.
 
 
-.. _efi-block-io-protocol:
+.. _efi-block-io-protocol-protocols-media-access:
 
 EFI_BLOCK_IO_PROTOCOL
 #####################
+
 
 **Summary**
 
@@ -2920,7 +3096,7 @@ This protocol provides control over block devices.
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_BLOCK_IO_PROTOCOL_GUID \
    {0x964e5b21,0x6459,0x11d2,\
@@ -2928,14 +3104,14 @@ This protocol provides control over block devices.
 
 **Revision Number**
 
-::
+.. code-block::
 
    #define EFI_BLOCK_IO_PROTOCOL_REVISION2   0x00020001
    #define EFI_BLOCK_IO_PROTOCOL_REVISION3   ((2<<16) | (31))
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct _EFI_BLOCK_IO_PROTOCOL {
      UINT64                         Revision;
@@ -2945,6 +3121,7 @@ This protocol provides control over block devices.
      EFI_BLOCK_WRITE                WriteBlocks;
      EFI_BLOCK_FLUSH                FlushBlocks;
    } EFI _BLOCK_IO_PROTOCOL;
+
 
 **Parameters**  
 
@@ -2968,7 +3145,7 @@ FlushBlocks
 
 **Related Definitions**
 
-::
+.. code-block::
   
    //*******************************************************  
    // EFI_BLOCK_IO_MEDIA  
@@ -3003,19 +3180,19 @@ MediaId
  The current media ID. If the media changes, this value is changed.
   
 RemovableMedia 
- TRUE if the media is removable; otherwise, FALSE.
+ **TRUE** if the media is removable; otherwise, **FALSE**.
   
 MediaPresent
- TRUE if there is a media currently present in the device; otherwise, FALSE. This field shows the media present status as of the most recent  `EFI_BLOCK_IO_PROTOCOL.ReadBlocks()`_ or WriteBlocks() call.
+ **TRUE** if there is a media currently present in the device; otherwise, **FALSE**. This field shows the media present status as of the most recent  `EFI_BLOCK_IO_PROTOCOL.ReadBlocks()`_  or WriteBlocks() call.
   
 LogicalPartition
- TRUE if the EFI_BLOCK_IO_PROTOCOL was produced to abstract partition structures on the disk. FALSE if the BLOCK_IO protocol was produced to abstract the logical blocks on a hardware device.
+ **TRUE** if the EFI_BLOCK_IO_PROTOCOL was produced to abstract partition structures on the disk. **FALSE** if the BLOCK_IO protocol was produced to abstract the logical blocks on a hardware device.
   
 ReadOnly
- TRUE if the media is marked read-only otherwise, FALSE. This field shows the read-only status as of the most recent  `EFI_BLOCK_IO_PROTOCOL.WriteBlocks()`_ call.
+ **TRUE** if the media is marked read-only otherwise, **FALSE**. This field shows the read-only status as of the most recent  `EFI_BLOCK_IO_PROTOCOL.WriteBlocks()`_ call.
   
 WriteCaching
- TRUE if the WriteBlocks() function caches write data.
+ **TRUE** if the WriteBlocks() function caches write data.
   
 BlockSize
  The intrinsic block size of the device. If the media changes, then this field is updated.Returns the number of bytes per logical block. For ATA devices, this is reported in IDENTIFY DEVICE data words 117-118 (i.e., Words per Logical Sector) (see ATA8-ACS). For SCSI devices, this is reported in the READ CAPACITY (16) parameter data Logical Block Length In Bytes field (see SBC-3).
@@ -3027,33 +3204,36 @@ LastBlock
  The last LBA on the device. If the media changes, then this field is updated. For ATA devices, this is reported in IDENTIFY DEVICE data words 60-61 (i.e., Total number of user addressable logical sectors) (see ATA8-ACS) minus one. For SCSI devices, this is reported in the READ CAPACITY (16) parameter data Returned Logical Block Address field (see SBC-3) minus one.
   
 LowestAlignedLba
- Only present if *EFI_BLOCK_IO_PROTOCOL.* *Revision* is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION2*. Returns the first LBA that is aligned to a physical block boundary (  See :ref:`gpt-overview_guid_partition_table_format` ). Note that this field follows the SCSI definition, not the ATA definition. If *LogicalPartition* is *TRUE* this value will be zero.
+ Only present if *EFI_BLOCK_IO_PROTOCOL.* *Revision* is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION2*. Returns the first LBA that is aligned to a physical block boundary (  See :ref:`gpt-overview-guid-partition-table-format` ). Note that this field follows the SCSI definition, not the ATA definition. If *LogicalPartition* is *TRUE* this value will be zero.
   
 LogicalBlocksPerPhysicalBlock  
- Only present if *EFI_BLOCK_IO_PROTOCOL.* *Revision* is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION2*. Returns the number of logical blocks per physical block (see  See :ref:`gpt-overview_guid_partition_table_format` ) *.* Unlike the ATA and SCSI fields that provide the information for this field, this field does not contain an exponential value. A value of 0 means there is either one logical block per physical block, or there are more than one physical block per logical block. If *LogicalPartition* is *TRUE* this value will be zero.
+ Only present if *EFI_BLOCK_IO_PROTOCOL.* *Revision* is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION2*. Returns the number of logical blocks per physical block ( See :ref:`gpt-overview-guid-partition-table-format` ) . Unlike the ATA and SCSI fields that provide the information for this field, this field does not contain an exponential value. A value of 0 means there is either one logical block per physical block, or there are more than one physical block per logical block. If *LogicalPartition* is *TRUE* this value will be zero.
   
 OptimalTransferLengthGranularity
- Only present if *EFI_BLOCK_IO_PROTOCOL*.Revision is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION3*. Returns the optimal transfer length granularity as a number of logical blocks (  See :ref:`gpt-overview_guid_partition_table_format` ). A value of 0 means there is no reported optimal transfer length granularity. If *LogicalPartition* is *TRUE* this value will be zero.
+ Only present if *EFI_BLOCK_IO_PROTOCOL*.Revision is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION3*. Returns the optimal transfer length granularity as a number of logical blocks ( See :ref:`gpt-overview-guid-partition-table-format` ). A value of 0 means there is no reported optimal transfer length granularity. If *LogicalPartition* is *TRUE* this value will be zero.
   
+
 **Description**
 
-The LogicalPartition is TRUE if the device handle is for a partition. For media that have only one partition, the value will always be TRUE. For media that have multiple partitions, this value is FALSE for the handle that accesses the entire device. The firmware is responsible for adding device handles for each partition on such media. 
+The LogicalPartition is **TRUE** if the device handle is for a partition. For media that have only one partition, the value will always be **TRUE**. For media that have multiple partitions, this value is **FALSE** for the handle that accesses the entire device. The firmware is responsible for adding device handles for each partition on such media. 
 
-The firmware is responsible for adding an  See :ref:`efi_disk_io_protocol_protocols_media_access`  interface to every  See :ref:`efi_block_io_protocol_protocols_media_access`  interface in the system. The EFI_DISK_IO_PROTOCOL interface allows byte-level access to devices.
+The firmware is responsible for adding an :ref:`efi-disk-io-protocol-protocols-media-access`  interface to every :ref:`efi-block-io-protocol-protocols-media-access`  interface in the system. The EFI_DISK_IO_PROTOCOL interface allows byte-level access to devices.
 
 
-.. _efi-block-io-protocol-reset:
+.. _efi-block-io-protocol-reset-protocols-media-access:
 
 EFI_BLOCK_IO_PROTOCOL.Reset()
-###########################
+#############################
+
 
 **Summary**
 
 Resets the block device hardware.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -3062,19 +3242,21 @@ Resets the block device hardware.
      IN BOOLEAN                  ExtendedVerification  
      );
   
+
 **Parameters**
 
 This
- Indicates a pointer to the calling context. Type EFI_BLOCK_IO_PROTOCOL is defined in the  See :ref:`efi_block_io_protocol_protocols_media_access` description. 
+ Indicates a pointer to the calling context. Type EFI_BLOCK_IO_PROTOCOL is defined in the  `EFI_BLOCK_IO_PROTOCOL`_  description. 
 
 ExtendedVerification
  Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
+
 
 **Description**
 
 The Reset() function resets the block device hardware. 
 
-As part of the initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the ExtendedVerification flag is TRUE the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
+As part of the initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the ExtendedVerification flag is **TRUE** the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
 
 The hardware verification process is not defined by this specification and is left up to the platform firmware or driver to implement.
 
@@ -3086,15 +3268,21 @@ The hardware verification process is not defined by this specification and is le
    * - EFI_DEVICE_ERROR
      - The block device is not functioning correctly and could not be reset.
 
-**EFI_BLOCK_IO_PROTOCOL.ReadBlocks()**
+
+.. _efi-block-io-protocol-readblocks-protocols-media-access:
+
+EFI_BLOCK_IO_PROTOCOL.ReadBlocks()
+##################################
+
 
 **Summary**
 
 Reads the requested number of blocks from the device.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -3106,16 +3294,17 @@ Reads the requested number of blocks from the device.
      OUT VOID                    *Buffer  
      );
   
+
 **Parameters** 
 
 This
- Indicates a pointer to the calling context. Type EFI_BLOCK_IO_PROTOCOL is defined in the  See :ref:`efi_block_io_protocol_protocols_media_access` description.
+ Indicates a pointer to the calling context. Type EFI_BLOCK_IO_PROTOCOL is defined in the :ref:`efi-block-io-protocol-protocols-media-access` description.
 
 MediaId 
  The media ID that the read request is for.
 
 LBA 
- The starting logical block address to read from on the device. Type EFI_LBA :ref:`TODO LINK EFI_LBA in Protocols_Media_Access.rst` in the EFI_BLOCK_IO_PROTOCOL description.
+ The starting logical block address to read from on the device. Type EFI_LBA is defined in the `EFI_BLOCK_IO_PROTOCOL`_ description.
 
 BufferSize 
  The size of the Buffer in bytes. This must be a multiple of the intrinsic block size of the device.
@@ -3123,11 +3312,13 @@ BufferSize
 Buffer 
  A pointer to the destination buffer for the data. The caller is responsible for either having implicit or explicit ownership of the buffer.
 
+
 **Description**
 
 The ReadBlocks() function reads the requested number of blocks from the device. All the blocks are read, or an error is returned. 
 
 If there is no media in the device, the function returns EFI_NO_MEDIA. If the MediaId is not the ID for the current media in the device, the function returns EFI_MEDIA_CHANGED. The function must return *EFI_NO_MEDIA* or *EFI_MEDIA_CHANGED* even if *LBA,* *BufferSize,* or *Buffer* are invalid so the caller can probe for changes in media state.
+
 
 **Status Codes Returned**
 
@@ -3149,18 +3340,20 @@ If there is no media in the device, the function returns EFI_NO_MEDIA. If the Me
      - The read request contains LBAs that are not valid, or the buffer is not on proper alignment.
 
 
-.. _efi-block-io-protocol-writeblocks:
+.. _efi-block-io-protocol-writeblocks-protocols-media-access:
 
 EFI_BLOCK_IO_PROTOCOL.WriteBlocks()
-##################################
+###################################
+
 
 **Summary**
 
 Writes a specified number of blocks to the device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -3172,16 +3365,17 @@ Writes a specified number of blocks to the device.
      IN VOID                        *Buffer  
      );
   
+
 **Parameters** 
 
 This
- Indicates a pointer to the calling context. Type is defined in the  See :ref:`efi_block_io_protocol_protocols_media_access`  description.
+ Indicates a pointer to the calling context. Type is defined in the  See :ref:`efi-block-io-protocol-protocols-media-access`  description.
 
 MediaId
  The media ID that the write request is for.
 
 LBA
- The starting logical block address to be written. The caller is responsible for writing to only legitimate locations. Type EFI_LBA :ref:`TODO LINK EFI_LBA in Protocols_Media_Access.rst` defined in the `See EFI_BLOCK_IO_PROTOCOL. :ref:`TODO LINK 99175 in Protocols_Media_Access.rst` description.
+ The starting logical block address to be written. The caller is responsible for writing to only legitimate locations. Type EFI_LBA is defined in the :ref:`efi-block-io-protocol-protocols-media-access` description.
 
 BufferSize
  The size in bytes of Buffer. This must be a multiple of the intrinsic block size of the device.
@@ -3189,11 +3383,13 @@ BufferSize
 Buffer
  A pointer to the source buffer for the data.
 
+
 **Description**
 
 The WriteBlocks() function writes the requested number of blocks to the device. All blocks are written, or an error is returned. 
 
 If there is no media in the device, the function returns EFI_NO_MEDIA. If the MediaId is not the ID for the current media in the device, the function returns EFI_MEDIA_CHANGED. The function must return *EFI_NO_MEDIA* or *EFI_MEDIA_CHANGED* even if *LBA,* *BufferSize,* or *Buffer* are invalid so the caller can probe for changes in media state.
+
 
 **Status Codes Returned**
 
@@ -3217,18 +3413,20 @@ If there is no media in the device, the function returns EFI_NO_MEDIA. If the Me
      - The write request contains LBAs that are not valid, or the buffer is not on proper alignment.
 
 
-.. _efi-block-io-protocol-flushblocks:
+.. _efi-block-io-protocol-flushblocks-protocols-media-access:
 
 EFI_BLOCK_IO_PROTOCOL.FlushBlocks()
 ###################################
+
 
 **Summary**
 
 Flushes all modified data to a physical block device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -3236,10 +3434,12 @@ Flushes all modified data to a physical block device.
      IN EFI_BLOCK_IO_PROTOCOL    *This  
      );
   
+
 **Parameters**
 
 This
- Indicates a pointer to the calling context. Type EFI_BLOCK_IO_PROTOCOL is defined in the  See :ref:`efi_block_io_protocol_protocols_media_access`  protocol description.
+ Indicates a pointer to the calling context. Type EFI_BLOCK_IO_PROTOCOL is defined in the :ref:`efi-block-io-protocol-protocols-media-access`  protocol description.
+
 
 **Description**
 
@@ -3247,10 +3447,12 @@ The FlushBlocks() function flushes all modified data to the physical block devic
 
 All data written to the device prior to the flush must be physically written before returning EFI_SUCCESS from this function. This would include any cached data the driver may have cached, and cached data the device may have cached. A flush may cause a read request following the flush to force a device access.
 
+
 **Status Codes Returned**
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - EFI_SUCCESS
      - All outstanding data were written correctly to the device.
@@ -3260,7 +3462,7 @@ All data written to the device prior to the flush must be physically written bef
      - There is no media in the device.
 
 
-.. _block-io-2-protocol:
+.. _block-io-2-protocol-protocols-media-access:
 
 Block I/O 2 Protocol
 --------------------
@@ -3268,10 +3470,11 @@ Block I/O 2 Protocol
 The Block I/O 2 protocol defines an extension to the Block I/O protocol which enables the ability to read and write data at a block level in a non-blocking manner.
 
 
-.. _efi-block-io2-protocol:
+.. _efi-block-io2-protocol-protocols-media-access:
 
 EFI_BLOCK_IO2_PROTOCOL
 ######################
+
 
 **Summary**
 
@@ -3279,7 +3482,7 @@ This protocol provides control over block devices.
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_BLOCK_IO2_PROTOCOL_GUID \
    {0xa77b2472, 0xe282, 0x4e9f, \
@@ -3287,7 +3490,7 @@ This protocol provides control over block devices.
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct _EFI_BLOCK_IO2_PROTOCOL {
      EFI_BLOCK_IO_MEDIA       *Media;
@@ -3297,36 +3500,39 @@ This protocol provides control over block devices.
      EFI_BLOCK_FLUSH_EX       FlushBlocksEx;
    }  EFI_BLOCK_IO2_PROTOCOL; 
 
+
 **Parameters** 
 
 Media
- A pointer to the *EFI_BLOCK_IO_MEDIA* data for this device. Type *EFI_BLOCK_IO_MEDIA* is defined in the *EFI_BLOCK_IO_PROTOCOL* section.
+ A pointer to the *EFI_BLOCK_IO_MEDIA* data for this device. Type *EFI_BLOCK_IO_MEDIA* is defined in the `EFI_BLOCK_IO_PROTOCOL`_ section.
 
 Reset
- Resets the block device hardware. See the Reset() :ref:`TODO LINK  in Documents_and_Settings/marothma/Local_Settings/Temporary_Internet_Files/Content.IE5/PQ5U3T1C/Documents_and_Settings/marothma/Local_Settings/Temporary_Internet_Files/Content.Outlook/6H253MQU/Protocols_Media_Access.fm.rst` function description following below.
+ Resets the block device hardware. See the :ref:`efi-block-io-protocol-reset-protocols-media-access` function description following below.
 
 ReadBlocksEx
- Reads the requested number of blocks from the device. See the  See :ref:`efi_block_io2_protocol.readblocksex_protocols_media_access`  function description.
+ Reads the requested number of blocks from the device. See the  `EFI_BLOCK_IO2_PROTOCOL`_  function description.
 
 WriteBlocksEx
- Writes the requested number of blocks to the device. See the WriteBlocksEx() :ref:`TODO LINK  in Documents_and_Settings/marothma/Local_Settings/Temporary_Internet_Files/Content.IE5/PQ5U3T1C/Documents_and_Settings/marothma/Local_Settings/Temporary_Internet_Files/Content.Outlook/6H253MQU/Protocols_Media_Access.fm.rst` function description.
+ Writes the requested number of blocks to the device. See the :ref:`efi-block-io2-protocol-writeblocksex-protocols-media-access` function description.
 
 FlushBlocksEx
- Flushes any cache blocks. This function is optional and only needs to be supported on block devices that cache writes. See the FlushBlocksEx() :ref:`TODO LINK  in Documents_and_Settings/marothma/Local_Settings/Temporary_Internet_Files/Content.IE5/PQ5U3T1C/Documents_and_Settings/marothma/Local_Settings/Temporary_Internet_Files/Content.Outlook/6H253MQU/Protocols_Media_Access.fm.rst` function description.
+ Flushes any cache blocks. This function is optional and only needs to be supported on block devices that cache writes. See the :ref:`efi-block-io2-protocol-flushblocksex-protocols-media-access` function description.
 
 
-.. _efi-block-io2-protocol-reset:
+.. _efi-block-io2-protocol-reset-protocols-media-access:
 
 EFI_BLOCK_IO2_PROTOCOL.Reset()
 ##############################
+
 
 **Summary**
 
 Resets the block device hardware.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
      
    typedef  
    EFI_STATUS  
@@ -3335,23 +3541,26 @@ Resets the block device hardware.
      IN BOOLEAN                  ExtendedVerification  
      );
   
+
 **Parameters** 
 
 This
- Indicates a pointer to the calling context. Type *EFI_BLOCK_IO2_PROTOCOL* is defined in the  See :ref:`efi_block_io2_protocol_protocols_media_access`  description.
+ Indicates a pointer to the calling context. Type *EFI_BLOCK_IO2_PROTOCOL* is defined in the  :ref:`efi-block-io2-protocol-protocols-media-access`  description.
 
 ExtendedVerification
  Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
+
 
 **Description**
 
 The *Reset()* function resets the block device hardware. 
 
-As part of the initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the *ExtendedVerification* flag is *TRUE* the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
+As part of the initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the *ExtendedVerification* flag is **TRUE** the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
 
 The hardware verification process is not defined by this specification and is left up to the platform firmware or driver to implement. 
 
 The *Reset()* function will terminate any in-flight non-blocking I/O requests by signaling an *EFI_ABORTED* in the *TransactionStatus* member of the *EFI_BLOCK_IO2_TOKEN* for the non-blocking I/O. After the *Reset()* function returns it is safe to free any *Token* or *Buffer* data structures that were allocated to initiate the non-blocking I/O requests that were in-flight for this device.
+
 
 
 **Status Codes Returned**
@@ -3365,18 +3574,20 @@ The *Reset()* function will terminate any in-flight non-blocking I/O requests by
      - The block device is not functioning correctly and could not be reset.
 
 
-.. _efi-block-io2-protocol-readblocksex:
+.. _efi-block-io2-protocol-readblocksex-protocols-media-access:
 
 EFI_BLOCK_IO2_PROTOCOL.ReadBlocksEx()
 #####################################
+
 
 **Summary**
 
 Reads the requested number of blocks from the device.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -3389,16 +3600,17 @@ Reads the requested number of blocks from the device.
      OUT VOID                       *Buffer  
      );
   
+
 **Parameters**
 
 This
- Indicates a pointer to the calling context. Type *EFI_BLOCK_IO2_PROTOCOL* is defined in the  See :ref:`efi_block_io2_protocol_protocols_media_access`  description.
+ Indicates a pointer to the calling context. Type *EFI_BLOCK_IO2_PROTOCOL* is defined in the :ref:`efi-block-io2-protocol-protocols-media-access`  description.
 
 MediaId
  The media ID that the read request is for.
 
 LBA
- The starting logical block address to read from on the device. Type *EFI_LBA* is defined in the *EFI_BLOCK_IO_PROTOCOL* description.
+ The starting logical block address to read from on the device. Type *EFI_LBA* is defined in the :ref:`efi-block-io-protocol-protocols-media-access`  description.
 
 Token
  A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO2_TOKEN* is defined in "Related Definitions" below.
@@ -3408,6 +3620,7 @@ BufferSize
 
 Buffer
  A pointer to the destination buffer for the data. The caller is responsible for either having implicit or explicit ownership of the buffer.
+
 
 **Description**
 
@@ -3419,7 +3632,7 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,*_or *EFI_MEDIA_CHANGED* is returned and no
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    typedef struct {  
      EFI_EVENT          Event;  
@@ -3427,11 +3640,12 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,*_or *EFI_MEDIA_CHANGED* is returned and no
    } EFI_BLOCK_IO2_TOKEN;
      
 Event 
- If *Event* is NULL, then blocking I/O is performed. If *Event* is not NULL and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the read request is completed.
+ If *Event* is **NULL**, then blocking I/O is performed. If *Event* is not **NULL** and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the read request is completed.
   
 TransactionStatus
  Defines whether the signaled event encountered an error.
   
+
 **Status Codes Returned**
 
 .. list-table:: 
@@ -3439,7 +3653,7 @@ TransactionStatus
    :class: longtable
 
    * - EFI_SUCCESS
-     - The read request was queued if Token-> Event is not NULL. The data was read correctly from the device if theToken-> Event is NULL.
+     - The read request was queued if Token-> Event is not **NULL**. The data was read correctly from the device if theToken-> Event is **NULL**.
    * - EFI_DEVICE_ERROR
      - The device reported an error while attempting to perform the read operation.
    * - EFI_NO_MEDIA
@@ -3454,18 +3668,20 @@ TransactionStatus
      - The request could not be completed due to a lack of resources
 
 
-.. _efi-block-io2-protocol-writeblocksex:
+.. _efi-block-io2-protocol-writeblocksex-protocols-media-access:
 
 EFI_BLOCK_IO2_PROTOCOL.WriteBlocksEx()
 ######################################
+
 
 **Summary**
 
 Writes a specified number of blocks to the device.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -3478,25 +3694,27 @@ Writes a specified number of blocks to the device.
      IN VOID                     *Buffer  
      );
      
+
 **Parameters**  
 
 This
- Indicates a pointer to the calling context. Type *EFI_BLOCK_IO2_PROTOCOL* is defined in the  See :ref:`efi_block_io2_protocol_protocols_media_access`  description.
+ Indicates a pointer to the calling context. Type *EFI_BLOCK_IO2_PROTOCOL* is defined in the :ref:`efi-block-io2-protocol-protocols-media-access`  description.
 
 MediaId
  The media ID that the write request is for.
 
 LBA
- The starting logical block address to be written. The caller is responsible for writing to only legitimate locations. Type *EFI_LBA* is defined in the  See :ref:`efi_block_io2_protocol_protocols_media_access`  description.
+ The starting logical block address to be written. The caller is responsible for writing to only legitimate locations. Type *EFI_LBA* is defined in the :ref:`efi-block-io2-protocol-protocols-media-access`  description.
 
 Token
- A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO2_TOKEN* is defined in *EFI_BLOCK_IO2_PROTOCOL.ReadBlocksEx(,)* "Related Definitions".
-
+ A pointer to the token associated with the transaction. Type EFI_BLOCK_IO2_TOKEN is defined in :ref:`efi-block-io2-protocol-readblocksex-protocols-media-access`  "Related Definitions".
+ 
 BufferSize
  The size in bytes of *Buffer*. This must be a multiple of the intrinsic block size of the device.
 
 Buffer
  A pointer to the source buffer for the data.
+
 
 **Description**
 
@@ -3508,7 +3726,7 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* * _EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHA
 
 **Related Definitions**
 
-::
+.. code-block::
   
    typedef struct {  
      EFI_EVENT             Event;  
@@ -3516,10 +3734,11 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* * _EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHA
    }  EFI_BLOCK_IO2_TOKEN;
   
 Event 
- If *Event* is NULL, then blocking I/O is performed. If *Event* is not NULL and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the write request is completed.
+ If *Event* is **NULL**, then blocking I/O is performed. If *Event* is not **NULL** and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the write request is completed.
   
 TransactionStatus
  Defines whether the signaled event encountered an error.
+
 
 **Status Codes Returned**
 
@@ -3545,18 +3764,20 @@ TransactionStatus
      - The request could not be completed due to a lack of resources
 
 
-.. _efi-block-io2-protocol-flushblocksex:
+.. _efi-block-io2-protocol-flushblocksex-protocols-media-access:
 
 EFI_BLOCK_IO2_PROTOCOL.FlushBlocksEx()
 ######################################
+
 
 **Summary**
 
 Flushes all modified data to a physical block device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -3565,18 +3786,19 @@ Flushes all modified data to a physical block device.
      IN OUT EFI_BLOCK_IO2_TOKEN        *Token,  
      );
   
+
 **Parameters**
 
 This
- Indicates a pointer to the calling context. Type *EFI_BLOCK_IO2_PROTOCOL* is defined in the  See :ref:`efi_block_io2_protocol_protocols_media_access` protocol description.
+ Indicates a pointer to the calling context. Type *EFI_BLOCK_IO2_PROTOCOL* is defined in the :ref:`efi-block-io2-protocol-protocols-media-access` protocol description.
 
 Token
- A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO2_TOKEN* is defined in *EFI_BLOCK_IO2_PROTOCOL.ReadBlocksEx(),* "Related Definitions".
+ A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO2_TOKEN* is defined in  `EFI_BLOCK_IO2_PROTOCOL.ReadBlocksEx()`_ "Related Definitions".
 
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    typedef struct {  
      EFI_EVENT             Event;  
@@ -3584,11 +3806,11 @@ Token
    }  EFI_BLOCK_IO2_TOKEN;  
 
 Event  
- If *Event* is NULL, then blocking I/O is performed. If *Event* is not NULL and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the flush request is completed.
+ If *Event* is **NULL**, then blocking I/O is performed. If *Event* is not **NULL** and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the flush request is completed.
   
 TransactionStatus 
  Defines whether the signaled event encountered an error.
-  
+
 
 **Description**
 
@@ -3596,7 +3818,8 @@ The *FlushBlocksEx()* function flushes all modified data to the physical block d
 
 All data written to the device prior to the flush must be physically written before returning *EFI_SUCCESS* from this function. This would include any cached data the driver may have cached, and cached data the device may have cached. A flush may cause a read request following the flush to force a device access. 
 
-If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* * _EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHANGED* is returned and non-blocking I/O is being used, the *Event* associated with this request will not be signaled.
+If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* *EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHANGED* is returned and non-blocking I/O is being used, the *Event* associated with this request will not be signaled.
+
 
 **Status Codes Returned**
 
@@ -3605,7 +3828,7 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* * _EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHA
    :class: longtable
 
    * - EFI_SUCCESS
-     - The flush request was queued if Event is not NULL. All outstanding data was written correctly to the device if the Event is NULL.
+     - The flush request was queued if Event is not **NULL**. All outstanding data was written correctly to the device if the Event is **NULL**.
    * - EFI_DEVICE_ERROR
      - The device reported an error while attempting to write data.
    * - EFI_WRITE_PROTECTED
@@ -3618,16 +3841,17 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* * _EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHA
      - The request could not be completed due to a lack of resources
 
 
-.. _inline-cryptographic-interface-protocol:
+.. _inline-cryptographic-interface-protocol-protocols-media-access:
 
 Inline Cryptographic Interface Protocol
 ---------------------------------------
 
 
-.. _efi-block-io-crypto-protocol:
+.. _efi-block-io-crypto-protocol-protocols-media-access:
 
 EFI_BLOCK_IO_CRYPTO_PROTOCOL
 ############################
+
 
 **Summary**
 
@@ -3637,7 +3861,7 @@ The usage model of this protocol is similar to the one of the *EFI_STORAGE_SECUR
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_BLOCK_IO_CRYPTO_PROTOCOL_GUID \
    {0xa00490ba,0x3f1a,0x4b4c,\
@@ -3645,7 +3869,7 @@ The usage model of this protocol is similar to the one of the *EFI_STORAGE_SECUR
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct _EFI_BLOCK_IO_CRYPTO_PROTOCOL {
      EFI_BLOCK_IO_MEDIA                          *Media;
@@ -3658,10 +3882,11 @@ The usage model of this protocol is similar to the one of the *EFI_STORAGE_SECUR
      EFI_BLOCK_IO_CRYPTO_FLUSH                   FlushBlocks;
    } EFI_BLOCK_IO_CRYPTO_PROTOCOL;
 
+
 **Parameters** 
 
 Media
- A pointer to the *EFI_BLOCK_IO_MEDIA* data for this device. Type *EFI_BLOCK_IO_MEDIA* is defined in the *EFI_BLOCK_IO_PROTOCOL* section.
+ A pointer to the *EFI_BLOCK_IO_MEDIA* data for this device. Type *EFI_BLOCK_IO_MEDIA* is defined in the  `EFI_BLOCK_IO_PROTOCOL`_ section.
 
 Reset
  Reset the block device hardware.
@@ -3688,7 +3913,7 @@ FlushBlocks
 
 Some functions defined for this protocol require the caller to specify the device capabilities, keys and/or attributes of the keys to be used. These parameters must be consistent with the supported capabilities as reported by the device.
  
-::
+.. code-block::
 
    typedef struct {  
      EFI_GUID        Algorithm;  
@@ -3706,7 +3931,7 @@ KeySize
 CryptoBlockSizeBitMask
  Specifies bitmask of block sizes supported by this algorithm. Bit j being set means that 2^j bytes crypto block size is supported.
 
-:: 
+.. code-block:: 
   
    #define EFI_BLOCK_IO_CRYPTO_ALGO_GUID_AES_XTS \ 
     {0x2f87ba6a,\  
@@ -3714,7 +3939,7 @@ CryptoBlockSizeBitMask
   
 *EFI_BLOCK_IO_CRYPTO_ALGO_GUID_AES_XTS* GUID represents Inline Cryptographic Interface capability supporting AES XTS crypto algorithm as described in IEEE Std 1619-2007: IEEE Standard for Cryptographic Protection of Data on Block-Oriented Storage Devices.
 
-::
+.. code-block::
   
    typedef struct {  
      EFI_BLOCK_IO_CRYPTO_IV_INPUT    Header;  
@@ -3724,15 +3949,16 @@ CryptoBlockSizeBitMask
   
 *EFI_BLOCK_IO_CRYPTO_IV_INPUT_AES_XTS* structure is used as CryptoIvInput parameter to the ReadExtended and WriteExtended methods for Inline Cryptographic Interface supporting and using AES XTS algorithm with IV input as defined for AES XTS algorithm. IO operation (read or write) range should consist of one or more blocks of *CryptoBlockByteSize* size. *CryptoBlockNumber* is used as the AES XTS IV for the first crypto block and is incremented by one for each consecutive crypto block in the IO operation range. 
   
-::
+.. code-block::
 
    #define EFI_BLOCK_IO_CRYPTO_ALGO_GUID_AES_CBC_MICROSOFT_BITLOCKER \  
    {0x689e4c62,\ 
     0x70bf,0x4cf3,0x88,0xbb,0x33,0xb3,0x18,0x26,0x86,0x70}
-  
-*EFI_BLOCK_IO_CRYPTO_ALGO_GUID_AES_CBC_MICROSOFT_BITLOCKER* GUID represents Inline Cryptographic Interface capability supporting AES CBC crypto algorithm in the *non-diffuser* mode as described in following Microsoft white paper, section 4: See “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “Inline Cryptographic Interface--Bit Locker Cipher”. It is important to note that when excluding diffuser operations (A diffuser and B diffuser) described in the above document one should also exclude derivation of sector key and XOR-ing it with plaintext as that operation is part of the diffuser part of the algorithm and does not belong to the AES-CBC Microsoft BitLocker algorithm being referred to here.
 
-::
+  
+*EFI_BLOCK_IO_CRYPTO_ALGO_GUID_AES_CBC_MICROSOFT_BITLOCKER* GUID represents Inline Cryptographic Interface capability supporting AES CBC crypto algorithm in the *non-diffuser* mode as described in following Microsoft white paper, section 4: See “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the heading “Inline Cryptographic Interface--Bit Locker Cipher”. It is important to note that when excluding diffuser operations (A diffuser and B diffuser) described in the above document one should also exclude derivation of sector key and XOR-ing it with plaintext as that operation is part of the diffuser part of the algorithm and does not belong to the AES-CBC Microsoft BitLocker algorithm being referred to here.
+
+.. code-block::
 
    typedef struct {  
      EFI_BLOCK_IO_CRYPTO_IV_INPUT   Header;  
@@ -3743,25 +3969,27 @@ CryptoBlockSizeBitMask
   
 *EFI_BLOCK_IO_CRYPTO_IV_INPUT_AES_CBC_MICROSOFT_BITLOCKER* structure is used to pass as CryptoIvInput parameter to the ReadExtended and WriteExtended methods for Inline Cryptographic Interface supporting and using AES CBC algorithm with IV input as defined for Microsoft BitLocker Drive Encryption. IO operation (read or write) range should consist of one or more blocks of *CryptoBlockByteSize* size. *CryptoBlockByteOffset* is used as the AES CBC Microsoft Bitlocker algorithm IV for the first crypto block and is incremented by *CryptoBlockByteSize* for each consecutive crypto block in the IO operation range. 
 
-::
+.. code-block::
 
    typedef struct {  
      UINT64                 InputSize;  
    }  EFI_BLOCK_IO_CRYPTO_IV_INPUT;
   
+
 *EFI_BLOCK_IO_CRYPTO_IV_INPUT* structure is used as a common header in *CryptoIvInput* parameters passed to the ReadExtended and WriteExtended methods for Inline Cryptographic Interface. Its purpose is to pass size of the entire *CryptoIvInput* parameter memory buffer to the Inline Cryptographic Interface. 
 
 Further extensions of crypto algorithm support by Inline Cryptographic Interface should follow the same pattern established above for the AES XTS and AES CBC Microsoft BitLocker algorithms. In particular each added crypto algorithm should: 
 
 -  Define its crypto algorithm GUID using following pattern:
   
-::
+.. code-block::
 
    #define EFI_BLOCK_IO_CRYPTO_ALGO_GUID_<algo-name> {<algo-guid>}
   
+
 -  Define its corresponding *CryptoIvInput* parameter structure and describe how it is populated for each IO operation (read / write):
   
-::
+.. code-block::
   
    typedef struct {  
      EFI_BLOCK_IO_CRYPTO_IV_INPUT          Header;  
@@ -3790,7 +4018,7 @@ CapabilityCount
 Capabilities
  Array of supported capabilities.
   
-::
+.. code-block::
   
    typedef struct {  
      UINT64                             Index;  
@@ -3812,7 +4040,7 @@ Capability
 CryptoKey 
  Pointer to the key. The size of the key is defined by the *KeySize* field of the capability specified by the Capability parameter.
   
-::
+.. code-block::
   
    typedef struct {  
      UINT64                             Index;  
@@ -3830,6 +4058,7 @@ Capability
  The capability to be used. The *CryptoBlockSizeBitMask* field of the structure has only one bit set from the supported mask.
   
 
+
 **Description**
 
 The *EFI_BLOCK_IO_CRYPTO_PROTOCOL* defines a UEFI protocol that can be used by UEFI drivers and applications to perform block encryption on a storage device, such as UFS. 
@@ -3839,18 +4068,20 @@ The *EFI_BLOCK_IO_CRYPTO_PROTOCOL* instance will be on the same handle as the de
 While this protocol is intended to abstract the encryption process for block device access, the protocol user does not have to be aware of the specific underlying encryption hardware.
 
 
-.. _efi-block-io-crypto-protocol-reset:
+.. _efi-block-io-crypto-protocol-reset-protocols-media-access:
 
 EFI_BLOCK_IO_CRYPTO_PROTOCOL.Reset()
 ####################################
+
 
 **Summary**
 
 Resets the block device hardware.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -3859,6 +4090,7 @@ Resets the block device hardware.
    IN BOOLEAN                          ExtendedVerification  
    );
   
+
 **Parameters** 
 
 This 
@@ -3867,13 +4099,15 @@ This
 ExtendedVerification
  Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
 
+
 **Description**
 
 The *Reset()* function resets the block device hardware. 
 
-As part of the initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the *ExtendedVerification* flag is TRUE the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
+As part of the initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the *ExtendedVerification* flag is **TRUE** the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
 
 The hardware verification process is not defined by this specification and is left up to the platform firmware or driver to implement.
+
 
 **Status Codes Returned**
 
@@ -3886,22 +4120,24 @@ The hardware verification process is not defined by this specification and is le
    * - EFI_DEVICE_ERROR
      - The block device is not functioning correctly and could not be reset.
    * - EFI_INVALID_PARAMETER
-     - *This* is NULL.
+     - *This* is **NULL**.
 
 
-.. _efi-block-io-crypto-protocol-getcapabilities:
+.. _efi-block-io-crypto-protocol-getcapabilities-protocols-media-access:
 
 EFI_BLOCK_IO_CRYPTO_PROTOCOL.GetCapabilities()
 ##############################################
+
 
 **Summary**
 
 Get the capabilities of the underlying inline cryptographic
 interface.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef EFI_STATUS  
    (EFIAPI *EFI_BLOCK_IO_CRYPTO_GET_CAPABILITIES) (  
@@ -3909,6 +4145,7 @@ interface.
      OUT EFI_BLOCK_IO_CRYPTO_CAPABILITIES    *Capabilities  
      );
   
+
 
 **Parameters**
 
@@ -3918,11 +4155,13 @@ This
 Capabilities 
  Pointer to the *EFI_BLOCK_IO_CRYPTO_CAPABILITIES* structure.
 
+
 **Description**
 
 The GetCapabilities() function determines whether pre-OS controllable inline crypto is supported by the system for the current disk and, if so, returns the capabilities of the crypto engine. 
 
 The caller is responsible for providing the Capabilities structure with a sufficient number of entries. If the structure is too small, the *EFI_BUFFER_TOO_SMALL* error code is returned and the CapabilityCount field contains the number of entries needed to contain the capabilities.
+
 
 **Status Codes Returned**
 
@@ -3940,32 +4179,35 @@ The caller is responsible for providing the Capabilities structure with a suffic
    * - EFI_DEVICE_ERROR
      - An error occurred when attempting to access the ICI    
    * - EFI_INVALID_PARAMETER
-     - *This* is NULL.       
+     - *This* is **NULL**.       
    * - EFI_INVALID_PARAMETER
-     - Capabilities is NULL  
+     - Capabilities is **NULL**  
 
 
-.. _efi-block-io-crypto-protocol-setconfiguration:
+.. _efi-block-io-crypto-protocol-setconfiguration-protocols-media-access:
 
 EFI_BLOCK_IO_CRYPTO_PROTOCOL.SetConfiguration()
 ###############################################
+
 
 **Summary**
 
 Set the configuration of the underlying inline cryptographic interface.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef EFI_STATUS  
    (EFIAPI *EFI_BLOCK_IO_CRYPTO_SET_CONFIGURATION) (  
-     IN EFI_BLOCK_IO_CRYPTO_PROTOCOL               *This,  
-     IN UINT64                                     ConfigurationCount,  
+     IN EFI_BLOCK_IO_CRYPTO_PROTOCOL                    *This,  
+     IN UINT64                                          ConfigurationCount,  
      IN EFI_BLOCK_IO_CRYPTO_CONFIGURATION_TABLE_ENTRY   *ConfigurationTable,  
      OUT EFI_BLOCK_IO_CRYPTO_RESPONSE_CONFIGURATION_ENTRY  
      *ResultingTable  OPTIONAL  
      );
+
 
 **Parameters** 
 
@@ -3981,6 +4223,7 @@ ConfigurationTable
 ResultingTable
  Optional pointer to a table that receives the newly configured entries.
 
+
 **Description**
 
 The *SetConfiguration()* function allows the user to set the current configuration of the inline cryptographic interface and should be called before attempting any crypto operations. 
@@ -3989,8 +4232,9 @@ This configures the configuration table entries with algorithms, key sizes and k
 
 The configuration table index will refer to the combination of KeyOwnerGuid, Algorithm, and CryptoKey. KeyOwnerGuid identifies the component taking ownership of the entry. It helps components to identify their own entries, cooperate with other owner components, and avoid conflicts. This Guid identifier is there to help coordination between cooperating components and not a security or synchronization feature. The Nil GUID can be used by a component to release use of entry owned. It is also used to identify potentially available entries (see GetConfiguration). 
 
-CryptoKey specifies algorithm-specific key material to use within parameters of selected crypto capability. 
-   This function is called infrequently - typically once, on device start, before IO starts. It can be called at later times in cases the number of keys used on the drive is higher than what can be configured at a time or a new key has to be added. 
+CryptoKey specifies algorithm-specific key material to use within parameters of selected crypto capability.   
+
+   This function is called infrequently - typically once, on device start, before IO starts. It can be called at later times in cases the number of keys used on the drive is higher than what can be configured at a time or a new key has to be added.  
 
    Components setting or changing an entry or entries for a given index or indices must ensure that IO referencing affected indices is temporarily blocked (run-down) at the time of change. 
 
@@ -3999,6 +4243,7 @@ CryptoKey specifies algorithm-specific key material to use within parameters of 
    If corresponding table entry or entries being set are already in use by another owner the call should be failed and none of the entries should be modified. The interface implementation must enforce atomicity of this operation (should either succeed fully or fail completely without modifying state). Note that components using GetConfiguration command to discover available entries should be prepared that by the time of calling SetConfiguration the previously available entry may have become occupied. Such components should be prepared to re-try the sequence of operations. Alternatively *EFI_BLOCK_IO_CRYPTO_INDEX_ANY* can be used to have the implementation discover and allocate available, if any, indices atomically. 
 
    An optional ResultingTable pointer can be provided by the caller to receive the newly configured entries. The array provided by the caller must have at least ConfigurationCount of entries.
+
 
 **Status Codes Returned**
 
@@ -4013,28 +4258,30 @@ CryptoKey specifies algorithm-specific key material to use within parameters of 
    * - EFI_DEVICE_ERROR
      - An error occurred when attempting to access the ICI
    * - EFI_INVALID_PARAMETER
-     - This is NULL.
+     - This is **NULL**.
    * - EFI_INVALID_PARAMETER
-     - *ConfigurationTable* is NULL
+     - *ConfigurationTable* is **NULL**
    * - EFI_INVALID_PARAMETER
      - *ConfigurationCount* is 0
    * - EFI_OUT_OF_RESOURCES
      - Could not find the requested number of available entries in the configuration table.
 
 
-.. _efi-block-io-crypto-protocol-getconfiguration:
+.. _efi-block-io-crypto-protocol-getconfiguration-protocols-media-access:
 
 EFI_BLOCK_IO_CRYPTO_PROTOCOL.GetConfiguration()
 ###############################################
+
 
 **Summary**
 
 Get the configuration of the underlying inline cryptographic
 interface.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef EFI_STATUS  
    (EFIAPI *EFI_BLOCK_IO_CRYPTO_GET_CONFIGURATION) (  
@@ -4046,6 +4293,7 @@ interface.
                                          *ConfigurationTable  
    );
   
+
 **Parameters** 
 
 This
@@ -4063,6 +4311,7 @@ KeyOwnerGuid
 ConfigurationTable
  Table of configured configuration table entries (with no CryptoKey returned): configuration table index, *KeyOwnerGuid,* Capability. Should have sufficient space to store up to *ConfigurationCount* entries.
 
+
 **Description**
 
 The GetConfiguration() function allows the user to get the configuration of the inline cryptographic interface. 
@@ -4070,6 +4319,7 @@ The GetConfiguration() function allows the user to get the configuration of the 
 Retrieves, entirely or partially, the currently configured key table. Note that the keys themselves are not retrieved, but rather just indices, owner GUIDs and capabilities. 
 
 If fewer entries than specified by *ConfigurationCount* are returned, the Index field of the unused entries is set to *EFI_BLOCK_IO_CRYPTO_INDEX_ANY*.
+
 
 **Status Codes Returned**
 
@@ -4091,19 +4341,21 @@ If fewer entries than specified by *ConfigurationCount* are returned, the Index 
      - *StartIndex* is out of bounds
 
 
-.. _efi-block-io-crypto-protocol-readextended:
+.. _efi-block-io-crypto-protocol-readextended-protocols-media-access:
 
 EFI_BLOCK_IO_CRYPTO_PROTOCOL.ReadExtended()
 ###########################################
+
 
 **Summary**
 
 Reads the requested number of blocks from the device and
 optionally decrypts them inline.
 
+
 **Prototype**
 
-::
+.. code-block::
   
   typedef EFI_STATUS  
   (EFIAPI *EFI_BLOCK_IO_CRYPTO_READ_EXTENDED) (  
@@ -4117,6 +4369,7 @@ optionally decrypts them inline.
     IN VOID                            *CryptoIvInput OPTIONAL  
     );
   
+
 **Parameters** 
 
 This
@@ -4143,6 +4396,7 @@ Index
 CryptoIvInput
  A pointer to a buffer that contains additional cryptographic parameters as required by the capability referenced by the configuration table index, such as cryptographic initialization vector.
 
+
 **Description**
 
 The *ReadExtended()* function allows the caller to perform a storage device read operation. The function reads the requested number of blocks from the device and then if *Index* is specified decrypts them inline. All the blocks are read and decrypted (if decryption requested), or an error is returned. 
@@ -4155,7 +4409,7 @@ In addition to standard storage transaction parameters (LBA, IO size, and buffer
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
   typedef struct {  
     EFI_EVENT             Event;  
@@ -4169,6 +4423,7 @@ Event
 TransactionStatus 
  Defines whether or not the signaled event encountered an error. 
 
+
 **Status Codes Returned**
 
 .. list-table:: 
@@ -4176,7 +4431,7 @@ TransactionStatus
    :class: longtable
 
    * - EFI_SUCCESS
-     - The read request was queued if Token-> Event is not NULL. The data was read correctly from the device if the Token-> Event is NULL.
+     - The read request was queued if Token-> Event is not **NULL**. The data was read correctly from the device if the Token-> Event is **NULL**.
    * - EFI_DEVICE_ERROR
      - The device reported an error while attempting to perform the read operation and/or decryption operation.
    * - EFI_NO_MEDIA
@@ -4186,25 +4441,27 @@ TransactionStatus
    * - EFI_BAD_BUFFER_SIZE
      - The *BufferSize* parameter is not a multiple of the intrinsic block size of the device.
    * - EFI_INVALID_PARAMETER
-     - *This* is NULL, or the read request contains LBAs that are not valid, or the buffer is not on proper alignment
+     - *This* is **NULL**, or the read request contains LBAs that are not valid, or the buffer is not on proper alignment
    * - EFI_INVALID_PARAMETER
      - *CryptoIvInput* is incorrect.
    * - EFI_OUT_OF_RESOURCES
      - The request could not be completed due to a lack of resources.
 
 
-.. _efi-block-io-crypto-protocol-writeextended:
+.. _efi-block-io-crypto-protocol-writeextended-protocols-media-access:
 
 EFI_BLOCK_IO_CRYPTO_PROTOCOL.WriteExtended()
 ############################################
+
 
 **Summary**
 
 Optionally encrypts a specified number of blocks inline and then writes to the device.
 
+
 **Prototype**
 
-::
+.. code-block::
 
   typedef EFI_STATUS
   (EFIAPI *EFI_BLOCK_IO_CRYPTO_WRITE_EXTENDED) (
@@ -4217,6 +4474,7 @@ Optionally encrypts a specified number of blocks inline and then writes to the d
     IN UINT64                              *Index, OPTIONAL
     IN VOID                                *CryptoIvInput OPTIONAL
     );
+
 
 **Parameters**
 
@@ -4244,6 +4502,7 @@ Index
 CryptoIvInput
  A pointer to a buffer that contains additional cryptographic parameters as required by the capability referenced by the configuration table index, such as cryptographic initialization vector. 
 
+
 **Description**
 
 The *WriteExtended()* function allows the caller to perform a storage device write operation. The function encrypts the requested number of blocks inline if *Index* is specified and then writes them to the device. All the blocks are encrypted (if encryption requested) and written, or an error is returned. 
@@ -4254,6 +4513,7 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* *EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHANG
 
 In addition to standard storage transaction parameters (LBA, IO size, and buffer), this command will also specify a configuration table *Index* and a *CryptoIvInput* when data has to be encrypted inline by the controller before being written to the storage device. If no *Index* parameter is specified, no encryption is performed.
 
+
 **Status Codes Returned**
 
 .. list-table:: 
@@ -4261,7 +4521,7 @@ In addition to standard storage transaction parameters (LBA, IO size, and buffer
    :class: longtable
 
    * - EFI_SUCCESS
-     - The request to encrypt (optionally) and write was queued if Event is not NULL. The data was encrypted (optionally) and written correctly to the device if the Event is NULL.
+     - The request to encrypt (optionally) and write was queued if Event is not **NULL**. The data was encrypted (optionally) and written correctly to the device if the Event is **NULL**.
    * - EFI_WRITE_PROTECTED
      - The device cannot be written to.
    * - EFI_NO_MEDIA
@@ -4280,24 +4540,27 @@ In addition to standard storage transaction parameters (LBA, IO size, and buffer
      - The request could not be completed due to a lack of resources.
 
 
-.. _efi-block-io-crypto-protocol-flushblocks:
+.. _efi-block-io-crypto-protocol-flushblocks-protocols-media-access:
 
 EFI_BLOCK_IO_CRYPTO_PROTOCOL.FlushBlocks()
 ##########################################
+
 
 **Summary**
 
 Flushes all modified data to a physical block device.
 
+
 **Prototype**
 
-::
+.. code-block::
 
   typedef EFI_STATUS
   (EFIAPI *EFI_BLOCK_IO_CRYPTO_FLUSH) (
     IN EFI_BLOCK_IO_CRYPTO_PROTOCOL        *This,
     IN OUT EFI_BLOCK_IO_CRYPTO_TOKEN       *Token
     ); 
+
 
 **Parameters** 
 
@@ -4307,6 +4570,7 @@ This
 Token
  A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO_CRYPTO_TOKEN* is defined in “Related Definitions” section for *ReadExtended()* function above.
 
+
 **Description**
 
 The *FlushBlocks()* function flushes all modified data to the physical block device. Any modified data that has to be encrypted must have been already encrypted as a part of *WriteExtended()* operation - inline crypto operation cannot be a part of flush operation. 
@@ -4315,6 +4579,7 @@ All data written to the device prior to the flush must be physically written bef
 
 If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* *EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHANGED* is returned and non-blocking I/O is being used, the *Event* associated with this request will not be signaled.
 
+
 **Status Codes Returned**
 
 .. list-table:: 
@@ -4322,7 +4587,7 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* *EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHANG
    :class: longtable
 
    * - EFI_SUCCESS
-     - The flush request was queued if Event is not NULL. All outstanding data was written correctly to the device if the Event is NULL.
+     - The flush request was queued if Event is not **NULL**. All outstanding data was written correctly to the device if the Event is **NULL**.
    * - EFI_DEVICE_ERROR
      - The device reported an error while attempting to write data.
    * - EFI_WRITE_PROTECTED
@@ -4332,29 +4597,30 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* *EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHANG
    * - EFI_MEDIA_CHANGED
      - The MediaId is not for the current media.
    * - EFI_INVALID_PARAMETER
-     - This is NULL.
+     - This is **NULL**.
    * - EFI_OUT_OF_RESOURCES
      - The request could not be completed due to a lack of resources.
 
 
-.. _erase-block-protocol:
+.. _erase-block-protocol-protocols-media-access:
 
 Erase Block Protocol
 --------------------
 
 
-.. _efi-erase-block-protocol:
+.. _efi-erase-block-protocol-protocols-media-access:
 
 EFI_ERASE_BLOCK_PROTOCOL
 ########################
 
+
 **Summary**
 
-This protocol provides the ability for a device to expose erase functionality. This optional protocol is installed on the same handle as the* *EFI_BLOCK_IO_PROTOCOL* *or* *EFI_BLOCK_IO2_PROTOCOL*.
+This protocol provides the ability for a device to expose erase functionality. This optional protocol is installed on the same handle as the *EFI_BLOCK_IO_PROTOCOL* or *EFI_BLOCK_IO2_PROTOCOL*.
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_ERASE_BLOCK_PROTOCOL_GUID \
   {0x95A9A93E, 0x A86E, 0x4926, \
@@ -4362,19 +4628,20 @@ This protocol provides the ability for a device to expose erase functionality. T
 
 **Revision Number**
 
-::
+.. code-block::
 
    #define EFI_ERASE_BLOCK_PROTOCOL_REVISION ((2<<16) \(60))
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
   typedef struct _EFI_ERASE_BLOCK_PROTOCOL {
     UINT64                        Revision;
     UINT32                        EraseLengthGranularity;
     EFI_BLOCK_ERASE               EraseBlocks;
   }  EFI_ERASE_BLOCK_PROTOCOL;
+
 
 **Parameters** 
 
@@ -4388,18 +4655,20 @@ EraseBlocks
  Erase the requested number of blocks from the device. See the *EraseBlocks()* function description. 
 
 
-.. _efi-erase-block-protocol-eraseblocks:
+.. _efi-erase-block-protocol-eraseblocks-protocols-media-access:
 
 EFI_ERASE_BLOCK_PROTOCOL.EraseBlocks()
 ######################################
+
 
 **Summary**
 
 Erase a specified number of device blocks.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   Typedef
   EFI_STATUS*  
@@ -4411,6 +4680,7 @@ Erase a specified number of device blocks.
   IN UINTN                        Size  
   );
   
+
 **Parameters** 
 
 This
@@ -4428,6 +4698,7 @@ Token
 Size
  The size in bytes to be erased. This must be a multiple of the physical block size of the device.
 
+
 **Description**
 
 The *EraseBlocks()* function erases the requested number of device blocks. Upon the successful execution of *EraseBlocks()* with an *EFI_SUCCESS* return code, any subsequent reads of the same LBA range would return an initialized/formatted value. 
@@ -4440,7 +4711,7 @@ On some devices, the granularity of the erasable units is defined by *EraseLengt
 
 **Related Definitions**
 
-::
+.. code-block:: c
   
   typedef struct {  
     EFI_EVENT                 Event;  
@@ -4448,11 +4719,12 @@ On some devices, the granularity of the erasable units is defined by *EraseLengt
   }  EFI_ERASE_BLOCK_TOKEN;
     
 Event 
- If *Event* is *NULL,* then blocking I/O is performed. If *Event* is not *NULL* and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the erase request is completed.
+ If *Event* is **NULL,** then blocking I/O is performed. If *Event* is not **NULL** and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the erase request is completed.
   
 TransactionStatus
  Defines whether the signaled event encountered an error.
   
+
 **Status Codes Returned**
 
 .. list-table:: 
@@ -4460,7 +4732,7 @@ TransactionStatus
    :class: longtable
 
    * - EFI_SUCCESS
-     - The erase request was queued if *Event* is not NULL. The data was erased correctly to the device if the *Event* is NULL.to the device.
+     - The erase request was queued if *Event* is not **NULL**. The data was erased correctly to the device if the *Event* is **NULL** to the device.
    * - EFI_WRITE_PROTECTED
      - The device cannot be erased due to write protection.
    * - EFI_DEVICE_ERROR
@@ -4473,18 +4745,19 @@ TransactionStatus
      - The *MediaId* is not for the current media.
 
 
-.. _ata-pass-thru-protocol:
+.. _ata-pass-thru-protocol-protocols-media-access:
 
 ATA Pass Thru Protocol
 ----------------------
 
 
-.. _efi-ata-pass-thru-protocol:
+.. _efi-ata-pass-thru-protocol-protocols-media-access:
 
 EFI_ATA_PASS_THRU_PROTOCOL
 ##########################
 
 This section provides a detailed description of the *EFI_ATA_PASS_THRU_PROTOCOL*.
+
 
 **Summary**
 
@@ -4493,7 +4766,7 @@ exposing a packet-based command interface for the ATAPI devices on the same ATA 
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_ATA_PASS_THRU_PROTOCOL_GUID \
    {0x1d3de7f0,0x807,0x424f,\
@@ -4501,7 +4774,7 @@ exposing a packet-based command interface for the ATAPI devices on the same ATA 
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
   typedef struct _EFI_ATA_PASS_THRU_PROTOCOL {
     EFI_ATA_PASS_THRU_MODE                  *Mode;
@@ -4513,6 +4786,7 @@ exposing a packet-based command interface for the ATAPI devices on the same ATA 
     EFI_ATA_PASS_THRU_RESET_PORT            ResetPort;
     EFI_ATA_PASS_THRU_RESET_DEVICE          ResetDevice;
   }  EFI_ATA_PASS_THRU_PROTOCOL;
+
 
 **Parameters** 
 
@@ -4548,9 +4822,10 @@ Attributes
 IoAlign
  Supplies the alignment requirement for any buffer used in a data transfer. *IoAlign* values of 0 and 1 mean that the buffer can be placed anywhere in memory. Otherwise, *IoAlign* must be a power of 2, and the requirement is that the start address of a buffer must be evenly divisible by IoAlign with no remainder. 
 
+
 **Related Definitions**
 
-::
+.. code-block::
     
   typedef struct {  
     UINT32                   Attributes;  
@@ -4561,6 +4836,7 @@ IoAlign
   #define EFI_ATA_PASS_THRU_ATTRIBUTES_LOGICAL      0x0002  
   #define EFI_ATA_PASS_THRU_ATTRIBUTES_NONBLOCKIO   0x0004
   
+
 EFI_ATA_PASS_THRU_ATTRIBUTES_PHYSICAL  
  If this bit is set, then the *EFI_ATA_PASS_THRU_PROTOCOL* interface is for physical devices on the ATA controller. 
   
@@ -4570,6 +4846,7 @@ EFI_ATA_PASS_THRU_ATTRIBUTES_LOGICAL
 EFI_ATA_PASS_THRU_ATTRIBUTES_NONBLOCKIO  
  If this bit is set, then the *EFI_ATA_PASS_THRU_PROTOCOL* interface supports non blocking I/O. Every *EFI_ATA_PASS_THRU_PROTOCOL* must support blocking I/O. The support of non-blocking I/O is optional.
   
+
 **Description**
 
 The *EFI_ATA_PASS_THRU_PROTOCOL* provides information about an ATA controller and the ability to send ATA Command Blocks to any ATA device attached to that ATA controller. To send ATAPI command blocks to ATAPI device attached to that ATA controller, use the *EXT_SCSI_PASS_THRU_PROTOCOL* interface. 
@@ -4593,10 +4870,11 @@ Additional information about the ATA controller can be obtained from protocols a
 This protocol may also be used for PATA devices (or devices in a PATA-compatible mode). PATA devices are mapped to ports
 and port multiplier ports using the following table: 
 
-**PATA device mapping to ports and portmultiplier ports**
 
-.. list-table:: 
-   :name: pata-device-mapping-to-ports-and-portmultiplier-ports
+
+
+.. list-table:: PATA device mapping to ports and portmultiplier ports
+   :name: pata-device-mapping-to-ports-and-portmultiplier-ports-protocols-media-access
    :widths: 10 10 30
    :class: longtable
 
@@ -4617,18 +4895,20 @@ and port multiplier ports using the following table:
      - 1
 
 
-.. _efi-ata-pass-thru-protocol-passthru:
+.. _efi-ata-pass-thru-protocol-passthru-protocols-media-access:
 
 EFI_ATA_PASS_THRU_PROTOCOL.PassThru() 
 #####################################
+
 
 **Summary**
 
 Sends an ATA command to an ATA device that is attached to the ATA controller. This function supports both blocking I/O and non-blocking I/O. The blocking I/O functionality is required, and the non-blocking I/O functionality is optional.
 
+
 **Prototype**
 
-::
+.. code-block::
   
   typedef  
   EFI_STATUS  
@@ -4640,6 +4920,7 @@ Sends an ATA command to an ATA device that is attached to the ATA controller. Th
     IN EFI_EVENT Event OPTIONAL  
   );
     
+
 **Parameters**
 
 This
@@ -4655,11 +4936,11 @@ Packet
  A pointer to the ATA command to send to the ATA device specified by Port and *PortMultiplierPort*. See “Related Definitions” below for a description of *EFI_ATA_PASS_THRU_COMMAND_PACKET*.
 
 Event
- If non-blocking I/O is not supported then Event is ignored, and blocking I/O is performed. If *Event* is *NULL,* then blocking I/O is performed. If *Event* is not *NULL* and non blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the ATA command completes.
+ If non-blocking I/O is not supported then Event is ignored, and blocking I/O is performed. If *Event* is **NULL,** then blocking I/O is performed. If *Event* is not **NULL** and non blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the ATA command completes.
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
   typedef struct {  
     EFI_ATA_STATUS_BLOCK             *Asb;  
@@ -4700,7 +4981,7 @@ Protocol
 Length
  Specifies the way in which the ATA command length is encoded. Type *EFI_ATA_PASS_THRU_LENGTH* is defined below. 
 
-::
+.. code-block::
 
    typedef struct  _EFI_ATA_COMMAND_BLOCK {
      UINT8             Reserved1[2];
@@ -4768,6 +5049,7 @@ Length
 
   #define EFI_ATA_PASS_THRU_LENGTH_COUNT                  0x0F
 
+
 **Description** 
 
 The *PassThru()* function sends the ATA command specified by *Packet* to the ATA device specified by *Port* and *PortMultiplierPort*. If the driver supports non-blocking I/O and *Event* is not *NULL,* then the driver will return immediately after the command is sent to the selected device, and will later signal *Event* when the command has completed. 
@@ -4791,18 +5073,18 @@ If *EFI_NOT_READY,* *EFI_INVALID_PARAMETER* or *EFI_UNSUPPORTED* is returned, th
 This function will determine if data transfer is necessary based on the *Acb->Protocol* and *Acb->Length* fields. The *Acb->AtaCommand* field is ignored except to copy it into the ATA Command register. The following table describes special programming considerations based on the protocol specified by *Acb->Protocol*.
 
 
-**Special Programming Considerations**
 
-.. list-table:: 
-   :name: special-programming-considerations
+
+.. list-table:: Special Programming Considerations
+   :name: special-programming-considerations-protocols-media-access
    :widths: 15 75
    :class: longtable
 
    * - Protocol Value  
      - Description
-   * - EFI_ATA_PASS_ THRU_PROTOCOL_ATA_HARDWARE_RESET
+   * - EFI_ATA_PASS_THRU_PROTOCOL_ATA_HARDWARE_RESET
      - For PATA devices, then *RST-* is asserted. For SATA devices, then *COMRESET* will be issued.
-   * - EFI_ATA_PASS_ THRU_PROTOCOL_ATA_SOFTWARE_RESET
+   * - EFI_ATA_PASS_THRU_PROTOCOL_ATA_SOFTWARE_RESET
      - A software reset will be issued to the ATA device.
    * - EFI_AT A_PASS_THRU_PROTOCOL_PIO_DATA_IN - EFI_ATA_PASS_THRU_PROTOCOL_FPDMA
      - The command is sent to the ATA device. If the value is inappropriate for the command specified by *Acb->AtaCommand,* the results are undefined.
@@ -4823,6 +5105,7 @@ If *Packet->Length* is set to *EFI_ATA_PASS_THRU_LENGTH_TPSIU,* then the transfe
 -  For PIO data transfers, the number of sectors to transfer is 2 *(Packet->Length & EFI_ATA_PASS_THRU_LENGTH_COUNT)* .
 
 For all commands, the contents of the ATA status block will be returned in Asb.
+
 
 **Status Codes Returned**
 
@@ -4846,18 +5129,20 @@ For all commands, the contents of the ATA status block will be returned in Asb.
      - A timeout occurred while waiting for the ATA command to execute. See *Asb* for additional status information.
 
 
-.. _efi-ata-pass-thru-protocol-getnextport:
+.. _efi-ata-pass-thru-protocol-getnextport-protocols-media-access:
 
 EFI_ATA_PASS_THRU_PROTOCOL.GetNextPort()
-#######################################
+########################################
+
 
 **Summary**
 
 Used to retrieve the list of legal port numbers for ATA devices on an ATA controller. These can either be the list of ports where ATA devices are actually present or the list of legal port numbers for the ATA controller. Regardless, the caller of this function must probe the port number returned to see if an ATA device is actually present at that location on the ATA controller.
 
+
 **Prototype**
 
-::
+.. code-block::
   
   typedef  
   EFI_STATUS  
@@ -4866,6 +5151,7 @@ Used to retrieve the list of legal port numbers for ATA devices on an ATA contro
     IN OUT UINT16                    *Port
     );
   
+
 **Parameters**
 
 This
@@ -4873,6 +5159,7 @@ This
 
 Port
  On input, a pointer to the port number on the ATA controller. On output, a pointer to the next port number on the ATA controller. An input value of *0xFFFF* retrieves the first port number on the ATA controller.
+
 
 **Description**
 
@@ -4884,10 +5171,12 @@ If *Port* is not *0xFFFF* and *Port* was not returned on the previous call to *G
 
 If *Port* is the port number of the last port on the ATA controller, then *EFI_NOT_FOUND* is returned.
 
+
 **Status Codes Returned**
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - EFI_SUCCESS
      - The next port number on the ATA controller was returned in *Port*.
@@ -4897,18 +5186,20 @@ If *Port* is the port number of the last port on the ATA controller, then *EFI_N
      - *Port* is not *0xFFFF* and *Port* was not returned on a previous call to *GetNextPort()*.
 
 
-.. _efi-ata-pass-thru-protocol-getnextdevice:
+.. _efi-ata-pass-thru-protocol-getnextdevice-protocols-media-access:
 
 EFI_ATA_PASS_THRU_PROTOCOL.GetNextDevice()
-#########################################
+##########################################
+
 
 **Summary**
 
 Used to retrieve the list of legal port multiplier port numbers for ATA devices on a port of an ATA controller. These can either be the list of port multiplier ports where ATA devices are actually present on port or the list of legal port multiplier ports on that port. Regardless, the caller of this function must probe the port number and port multiplier port number returned to see if an ATA device is actually present.
 
+
 **Prototype**
 
-::
+.. code-block::
     
   typedef  
   EFI_STATUS  
@@ -4918,6 +5209,7 @@ Used to retrieve the list of legal port multiplier port numbers for ATA devices 
     IN OUT UINT16                    *PortMultiplierPort  
     );
   
+
 **Parameters**
 
 This
@@ -4928,6 +5220,7 @@ Port
 
 PortMultiplierPort
  On input, a pointer to the port multiplier port number of an ATA device present on the ATA controller. If on input a *PortMultiplierPort* of *0xFFFF* is specified, then the port multiplier port number of the first ATA device is returned. On output, a pointer to the port multiplier port number of the next ATA device present on an ATA controller.
+
 
 **Description**
 
@@ -4940,6 +5233,7 @@ If *PortMultiplierPort* points to *0xFFFF,* then the port multiplier port number
 If *PortMultiplierPort* is not *0xFFFF* and the value pointed to by *PortMultiplierPort* was not returned on a previous call to *GetNextDevice(),* then *EFI_INVALID_PARAMETER* is returned. 
 
 If *PortMultiplierPort* is the port multiplier port number of the last ATA device on the port of the ATA controller, then *EFI_NOT_FOUND* is returned.
+
 
 **Status Codes Returned**
 
@@ -4955,19 +5249,21 @@ If *PortMultiplierPort* is the port multiplier port number of the last ATA devic
      - *PortMultiplierPort* is not *0xFFFF,* and *PortMultiplierPort* was not returned on a previous call to *GetNextDevice()*.
 
 
-.. _efi-ata-pass-thru-protocol-builddevicepath:
+.. _efi-ata-pass-thru-protocol-builddevicepath-protocols-media-access:
 
 EFI_ATA_PASS_THRU_PROTOCOL.BuildDevicePath()
 ############################################
+
 
 **Summary**
 
 Used to allocate and build a device path node for an ATA device
 on an ATA controller.
 
+
 **Prototype**
 
-::
+.. code-block::
   
   typedef  
   EFI_STATUS  
@@ -4978,6 +5274,7 @@ on an ATA controller.
     OUT EFI_DEVICE_PATH_PROTOCOL        **DevicePath  
     );
   
+
 **Parameters** 
 
 This
@@ -4992,11 +5289,13 @@ PortMultiplierPort
 DevicePath
   A pointer to a single device path node that describes the ATA device specified by *Port* and *PortMultiplierPort*. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*. It is the caller’s responsibility to free *DevicePath* when the caller is finished with *DevicePath*.
 
+
 **Description**
  
  The *BuildDevicePath()* function allocates and builds a single device node for the ATA device specified by *Port* and *PortMultiplierPort*. If the ATA device specified by Port and *PortMultiplierPort* is not present on the ATA controller, then *EFI_NOT_FOUND* is returned. If *DevicePath* is *NULL,* then *EFI_INVALID_PARAMETER* is returned. If there are not enough resources to allocate the device path node, then *EFI_OUT_OF_RESOURCES* is returned. 
 
  Otherwise, *DevicePath* is allocated with the boot service *AllocatePool(),* the contents of *DevicePath* are initialized to describe the ATA device specified by *Port* and *PortMultiplierPort,* and *EFI_SUCCESS* is returned.
+
 
 **Status Codes Returned**
 
@@ -5014,18 +5313,20 @@ DevicePath
      - There are not enough resources to allocate *DevicePath*.
 
 
-.. _efi-ata-pass-thru-protocol-getdevice:
+.. _efi-ata-pass-thru-protocol-getdevice-protocols-media-access:
 
 EFI_ATA_PASS_THRU_PROTOCOL.GetDevice()
 ######################################
+
 
 **Summary**
 
 Used to translate a device path node to a port number and port multiplier port number.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
     
   typedef  
   EFI_STATUS  
@@ -5036,6 +5337,7 @@ Used to translate a device path node to a port number and port multiplier port n
     OUT UINT16                        *PortMultiplierPort  
     );
   
+
 **Parameters**  
 
 This
@@ -5050,6 +5352,7 @@ Port
 PortMultiplierPort
  On return, points to the port multiplier port number of an ATA device on the ATA controller.
 
+
 **Description**
 
 The *GetDevice()* function determines the port and port multiplier port number associated with the ATA device described by *DevicePath*. If *DevicePath* is a device path node type that the ATA Pass Thru driver supports, then the ATA Pass Thru driver will attempt to translate the contents *DevicePath* into a port number and port multiplier port number.
@@ -5061,6 +5364,7 @@ If *DevicePath,* *Port,* or *PortMultiplierPort* are *NULL,* then *EFI_INVALID_P
 If *DevicePath* is not a device path node type that the ATA Pass Thru driver supports, then *EFI_UNSUPPORTED* is returned. 
 
 If *DevicePath* is a device path node type that the ATA Pass Thru driver supports, but there is not a valid translation from *DevicePath* to a port number and port multiplier port number, then *EFI_NOT_FOUND* is returned.
+
 
 **Status Codes Returned**
 
@@ -5082,19 +5386,21 @@ If *DevicePath* is a device path node type that the ATA Pass Thru driver support
      - A valid translation from *DevicePath* to a port number and port multiplier port number does not exist.
 
 
-.. _efi-ata-pass-thru-protocol-resetport:
+.. _efi-ata-pass-thru-protocol-resetport-protocols-media-access:
 
 EFI_ATA_PASS_THRU_PROTOCOL.ResetPort()
 ######################################
+
 
 **Summary**
 
 Resets a specific port on the ATA controller. This operation
 also resets all the ATA devices connected to the port.
 
+
 **Prototype**
 
-::
+.. code-block::
   
   typedef  
   EFI_STATUS  
@@ -5103,6 +5409,7 @@ also resets all the ATA devices connected to the port.
     IN UINT16                           *Port  
     );
   
+
 **Parameters** 
 
 This
@@ -5110,6 +5417,7 @@ This
 
 Port
  The port number on the ATA controller.
+
 
 **Description**
 
@@ -5122,6 +5430,7 @@ If a timeout occurs during the execution of the port reset operation, then *EFI_
 If the port reset operation is completed, then *EFI_SUCCESS* is returned. 
 
 .. TODO: please note paragraph above has been rebroken. It seemed to be unbroken in error. 
+
 
 **Status Codes Returned**
 
@@ -5139,18 +5448,20 @@ If the port reset operation is completed, then *EFI_SUCCESS* is returned.
      - A timeout occurred while attempting to reset the ATA port.
 
 
-.. _efi-ata-pass-thru-protocol-resetdevice:
+.. _efi-ata-pass-thru-protocol-resetdevice-protocols-media-access:
 
 EFI_ATA_PASS_THRU_PROTOCOL.ResetDevice()
-######################################
+########################################
+
 
 **Summary**
 
 Resets an ATA device that is connected to an ATA controller.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_STATUS  
@@ -5159,6 +5470,7 @@ Resets an ATA device that is connected to an ATA controller.
     IN UINT16                        Port,  
     IN UINT16                        PortMultiplierPort  
     
+
 **Parameters** 
 
 This
@@ -5169,6 +5481,7 @@ Port
 
 PortMultiplierPort
   The port multiplier port number of the ATA device to reset. If there is no port multiplier, then specify 0xFFFF.
+
 
 **Description**
 
@@ -5181,6 +5494,7 @@ If a device error occurs while executing that device reset operation, then *EFI_
 If a timeout occurs during the execution of the device reset operation, then *EFI_TIMEOUT* is returned. 
 
 If the device reset operation is completed, then *EFI_SUCCESS* is returned.
+
 
 **Status Codes Returned**
 
@@ -5200,7 +5514,7 @@ If the device reset operation is completed, then *EFI_SUCCESS* is returned.
      - A timeout occurred while attempting to reset the ATA device specified by *Port* and *PortMultiplierPort*.
 
 
-.. _storage-security-command-protocol:
+.. _storage-security-command-protocol-protocols-media-access:
 
 Storage Security Command Protocol
 ---------------------------------
@@ -5213,10 +5527,11 @@ This section defines the storage security command protocol. This protocol is use
 If the mass storage device is part of a RAID set, the specific physical device may not support the block IO protocols directly, but they are supported by the logical device defining the RAID set. In this case the MediaId parameter may not be available and its value is undefined for this interface.
 
 
-.. _efi-storage-security-command-protocol:
+.. _efi-storage-security-command-protocol-protocols-media-access:
 
 EFI_STORAGE_SECURITY_COMMAND_PROTOCOL
 #####################################
+
 
 **Summary**
 
@@ -5224,7 +5539,7 @@ This protocol provides ability to send security protocol commands to mass storag
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_STORAGE_SECURITY_COMMAND_PROTOCOL_GUID \
     {0xc88b0b6d, 0x0dfc, 0x49a7,\
@@ -5232,12 +5547,13 @@ This protocol provides ability to send security protocol commands to mass storag
 
 **Protocol Interface Structure** 
 
-::
+.. code-block::
 
   typedef struct _EFI_STORAGE_SECURITY_COMMAND_PROTOCOL {
     EFI_STORAGE_SECURITY_RECEIVE_DATA      ReceiveData;
     EFI_STORAGE_SECURITY_SEND_DATA         SendData;
   }  EFI_STORAGE_SECURITY_COMMAND_PROTOCOL;
+
 
 **Parameters**
 
@@ -5247,7 +5563,8 @@ ReceiveData
 SendData
  Issues a security protocol command to the requested device. See the *SendData()* function description. 
 
- **Description**
+ 
+**Description**
 
 The *EFI_STORAGE_SECURITY_COMMAND_PROTOCOL* is used to send security protocol commands to a mass storage device. Two types of security protocol commands are supported. *SendData* sends a command with data to a device. *ReceiveData* sends a command that receives data and/or the result of one or more commands sent by *SendData*. 
 
@@ -5256,18 +5573,20 @@ The security protocol command formats supported shall be based on the definition
 The firmware shall automatically add an *EFI_STORAGE_SECURITY_COMMAND_PROTOCOL* for any storage devices detected during system boot that support SPC-4, ATA8-ACS or their successors.
 
 
-.. _efi-storage-security-command-protocol-receivedata:
+.. _efi-storage-security-command-protocol-receivedata-protocols-media-access:
 
 EFI_STORAGE_SECURITY_COMMAND_PROTOCOL.ReceiveData()
 ###################################################
+
 
 **Summary**
 
 Send a security protocol command to a device that receives data and/or the result of one or more commands sent by *SendData*.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -5283,6 +5602,7 @@ Send a security protocol command to a device that receives data and/or the resul
         OUT UINTN               *PayloadTransferSize 
         );
   
+
 **Parameters** 
 
 This
@@ -5308,6 +5628,7 @@ PayloadBuffer
 
 PayloadTransferSize
   A pointer to a buffer to store the size in bytes of the data written to the payload data buffer.
+
 
 **Description**
 
@@ -5352,18 +5673,20 @@ If the security protocol command completes without an error, the function shall 
      - A timeout occurred while waiting for the security protocol command to execute.
 
 
-.. _efi-storage-security-command-protocol-senddata:
+.. _efi-storage-security-command-protocol-senddata-protocols-media-access:
 
 EFI_STORAGE_SECURITY_COMMAND_PROTOCOL.SendData()
-###############################################
+################################################
+
 
 **Summary**
 
 Send a security protocol command to a device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
      EFI_STATUS  
@@ -5378,6 +5701,7 @@ Send a security protocol command to a device.
        IN VOID                       *PayloadBuffer  
          );
      
+
 **Parameters** 
 
 This
@@ -5401,6 +5725,7 @@ PayloadBufferSize
 PayloadBuffer
   A pointer to a buffer containing the security protocol command specific payload data for the security protocol command.
 
+
 **Description**
 
 The *SendData* function sends a security protocol command containing the payload *PayloadBuffer* to the given *MediaId*. The security protocol command sent is defined by *SecurityProtocolId* and contains the security protocol specific data *SecurityProtocolSpecificData*. If the underlying protocol command requires a specific padding for the command payload, the SendData function shall add padding bytes to the command payload to satisfy the padding requirements. 
@@ -5416,6 +5741,7 @@ If the given *MediaId* does not support security protocol commands, the function
 If the security protocol fails to complete within the *Timeout* period, the function shall return *EFI_TIMEOUT*. 
 
 If the security protocol command completes without an error, the function shall return *EFI_SUCCESS*. If the security protocol command completes with an error, the function shall return *EFI_DEVICE_ERROR*.
+
 
 **Status Codes Returned**
 
@@ -5439,18 +5765,19 @@ If the security protocol command completes without an error, the function shall 
      - A timeout occurred while waiting for the security protocol command to execute.
 
 
-.. _nvm-express-pass-through-protocol:
+.. _nvm-express-pass-through-protocol-protocols-media-access:
 
 NVM Express Pass Through Protocol
 ---------------------------------
 
 
-.. _efi-nvm-express-pass-thru-protocol:
+.. _efi-nvm-express-pass-thru-protocol-protocols-media-access:
 
 EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL
 ##################################
 
-This section provides a detailed description of the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* *.*
+This section provides a detailed description of the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL*.
+
 
 **Summary**
 
@@ -5458,7 +5785,7 @@ This protocol provides services that allow NVM Express commands to be sent to an
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL_GUID \
      { 0x52c78312, 0x8edc, 0x4233,\
@@ -5466,7 +5793,7 @@ This protocol provides services that allow NVM Express commands to be sent to an
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct  _EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL {
      EFI_NVM_EXPRESS_PASS_THRU_MODE                    *Mode;
@@ -5476,22 +5803,23 @@ This protocol provides services that allow NVM Express commands to be sent to an
      EFI_NVM_EXPRESS_PASS_THRU_GET_NAMESPACE           GetNamespace;
    }  EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL;
 
+
 **Parameters** 
 
 Mode
  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_MODE* *data for this NVM Express controller.* *EFI_NVM_EXPRESS_PASS_THRU_MODE* *is defined in “Related Definitions” below.*
 
 PassThru
-  Sends an NVM Express Command Packet to an NVM Express controller. See the*\  See :ref:`efi_nvm_express_pass_thru_protocol.passthru_protocols_media_access` \ *\ function description.*
+  Sends an NVM Express Command Packet to an NVM Express controller. See the  `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.PassThru()`_  function description.
 
 GetNextNamespace
-  Retrieves the next namespace ID for this NVM Express controller. See the*  See :ref:`efi_nvm_express_pass_thru_protocol.getnextnamespace_protocols_media_access` \ *\ function description.*
+  Retrieves the next namespace ID for this NVM Express controller. See the  `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()`_  function description.*
 
 BuildDevicePath
-  Allocates and builds a device path node for a namespace on an NVM Express controller. See the*\  See :ref:`efi_nvm_express_pass_thru_protocol.builddevicepath_protocols_media_access` \ *\ function description.*
+  Allocates and builds a device path node for a namespace on an NVM Express controller. See the `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.BuildDevicePath()`_  function description.*
 
 GetNamespace
-  Translates a device path node to a namespace ID. See the  See :ref:`efi_nvm_express_pass_thru_protocol.getnamespace_protocols_media_access` \ function description.
+  Translates a device path node to a namespace ID. See the `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNamespace()`_ function description.
 
 The following data values in the *EFI_NVM_EXPRESS_PASS_THRU_MODE* interface are read-only.
 
@@ -5504,9 +5832,10 @@ IoAlign
 NvmeVersion
   Indicates the version of the NVM Express specification that the controller implementation supports. The format of this field is defined in the Version field of the Controller Registers in the *NVM Express Specification.*
 
+
 **Related Definitions** 
 
-:: 
+.. code-block:: 
      
    typedef struct {  
      UINT32          Attributes;  
@@ -5531,6 +5860,7 @@ EFI_NVM_EXPRESS_PASS_THRU_ATTRIBUTES_NONBLOCKIO
 EFI_NVM_EXPRESS_PASS_THRU_ATTRIBUTES_CMD_SET_NVM
   If this bit is set, then the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* interface supports NVM command set.
   
+
 **Description**
 
 The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* provides information about an NVM Express controller and the ability to send NVM Express commands to an NVM Express controller or to a specific namespace in a NVM Express controller.  
@@ -5553,18 +5883,20 @@ The *Attributes* field also contains the *EFI_NVM_EXPRESS_PASS_THRU_ATTRIBUTES_C
 - Each *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* instance must have an associated device path. Typically this will have an *ACPI* device path node and a *PCI* device path node, although variation will exist.
 
 
-.. _efi-nvm-express-pass-thru-protocol-passthru:
+.. _efi-nvm-express-pass-thru-protocol-passthru-protocols-media-access:
 
 EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.PassThru()
 #############################################
+
 
 **Summary**
 
 Sends an NVM Express Command Packet to an NVM Express controller or namespace. This function supports both blocking I/O and non-blocking I/O. The blocking I/O functionality is required, and the non-blocking I/O functionality is optional.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef EFI_STATUS  
      (EFIAPI *EFI_NVM_EXPRESS_PASS_THRU_PASSTHRU) (  
@@ -5574,10 +5906,11 @@ Sends an NVM Express Command Packet to an NVM Express controller or namespace. T
      IN EFI_EVENT                                      Event OPTIONAL  
      );
   
+
 **Parameters** 
 
 This
-  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* instance. Type *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* is defined in  See :ref:`nvm-express-pass-through-protocol_protocols_media_access`, above.
+  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* instance. Type *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* is defined in  See :ref:`nvm-express-pass-through-protocol-protocols-media-access`, above.
 
 NamespaceId 
   A 32 bit namespace ID as defined in the NVMe specification to which the NVM Express Command Packet will be sent. A value of 0 denotes the NVM Express controller, a value of all *0xFF* ’s (all bytes are *0xFF* ) in the namespace ID specifies that the command packet should be sent to all valid namespaces.
@@ -5590,7 +5923,7 @@ Event
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    typedef struct {  
      UINT64                       CommandTimeout;  
@@ -5628,6 +5961,7 @@ NvmeCompletion
   The raw NVM Express completion queue entry as defined in the *NVM Express Specification*.
   
 
+
 **Description**
 
 *The* *PassThru()* function sends the NVM Express Command Packet specified by *Packet* to the NVM Express controller. If the driver supports non-blocking I/O and *Event* is not NULL, then the driver will return immediately after the command is sent to the selected controller, and will later signal Event when the command has completed. 
@@ -5636,23 +5970,24 @@ If the driver supports non-blocking I/O and *Event* *i* s NULL, then the driver 
 
 If the driver does not support non-blocking I/O, then the *Event* parameter is ignored, and the driver will send the command to the selected device and block until it is complete. 
 
-If *Packet* is successfully sent to the NVM Express controller, then *EFI_SUCCESS* *is returned. 
+If *Packet* is successfully sent to the NVM Express controller, then *EFI_SUCCESS* is returned. 
 
 If a device error occurs while sending the *Packet,* then *EFI_DEVICE_ERROR* is returned. 
 
 If a timeout occurs during the execution of *Packet,* then *EFI_TIMEOUT* is returned. 
 
-If *NamespaceId* is invalid for the NVM Express controller, then *EFI_INVALID_PARAMETER* *is returned.
+If *NamespaceId* is invalid for the NVM Express controller, then *EFI_INVALID_PARAMETER* is returned.
 
-* If *TransferBuffer* *or* *MetadataBuffer* do not meet the alignment requirement specified by the *IoAlign* field of the *EFI_NVM_EXPRESS_PASS_THRU_MODE* structure, then *EFI_INVALID_PARAMETER* is returned. If the *QueueType* is not 0 (Admin Submission Queue) or 1 (I/O Submission Queue), then *EFI_INVALID_PARAMETER* is returned. If any of the other fields of *Packet* are invalid, then *EFI_INVALID_PARAMETER* is returned. 
+If *TransferBuffer* *or* *MetadataBuffer* do not meet the alignment requirement specified by the *IoAlign* field of the *EFI_NVM_EXPRESS_PASS_THRU_MODE* structure, then *EFI_INVALID_PARAMETER* is returned. If the *QueueType* is not 0 (Admin Submission Queue) or 1 (I/O Submission Queue), then *EFI_INVALID_PARAMETER* is returned. If any of the other fields of *Packet* are invalid, then *EFI_INVALID_PARAMETER* is returned. 
 
 If the data buffer described by *TransferBuffer* *and* *TransferLength* is too big to be transferred in a single command, then no data is transferred and *EFI_BAD_BUFFER_SIZE* is returned. The number of bytes that can be transferred in a single command are returned in *TransferLength*.
 
-* If *EFI_SUCCESS* ,** *EFI_DEVICE_ERROR,* or *EFI_TIMEOUT* is returned, then the caller must examine the *NvmeCompletion* field in *Packet*. 
+If *EFI_SUCCESS*, *EFI_DEVICE_ERROR,* or *EFI_TIMEOUT* is returned, then the caller must examine the *NvmeCompletion* field in *Packet*. 
 
 If non-blocking I/O is being used, then the *NvmeCompletion* field in Packet will not be valid until the *Event* associated with *Packet* is signaled. 
 
-If *EFI_NOT_READY* ,** *EFI_INVALID_PARAMETER*, *EFI_BAD_BUFFER_SIZE,* or *EFI_UNSUPPORTED* is returned, then *Packet* was never sent, so the *NvmeCompletion* field in *Packet* is not valid. If non-blocking I/O is being used, the *Event* associated with *Packet* will not be signaled.
+If *EFI_NOT_READY, EFI_INVALID_PARAMETER, EFI_BAD_BUFFER_SIZE,  or EFI_UNSUPPORTED* is returned, then *Packet* was never sent, so the *NvmeCompletion* field in *Packet* is not valid. If non-blocking I/O is being used, the *Event* associated with *Packet* will not be signaled.
+
 
 **Status Codes Returned**
 
@@ -5675,9 +6010,10 @@ If *EFI_NOT_READY* ,** *EFI_INVALID_PARAMETER*, *EFI_BAD_BUFFER_SIZE,* or *EFI_U
    * - EFI_TIMEOUT
      - A timeout occurred while waiting for the NVM Express Command Packet to execute. See *NvmeCompletion* (above) for additional status information.
 
+
 **Related Definitions**
 
-::
+.. code-block::
 
    typedef struct {
      UINT32 OpCode:           8;
@@ -5729,18 +6065,20 @@ If *EFI_NOT_READY* ,** *EFI_INVALID_PARAMETER*, *EFI_BAD_BUFFER_SIZE,* or *EFI_U
    } EFI_NVM_EXPRESS_COMPLETION;
 
 
-.. _efi-nvm-express-pass-thru-protocol-getnextnamespace:
+.. _efi-nvm-express-pass-thru-protocol-getnextnamespace-protocols-media-access:
 
 EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()
 ######################################################
+
 
 **Summary**
 
 Used to retrieve the next namespace ID for this NVM Express controller.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -5749,23 +6087,26 @@ Used to retrieve the next namespace ID for this NVM Express controller.
    IN OUT UINT32                                           *NamespaceId  
    );
      
+
 **Parameters**
 
 This
-  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL*instance.
+  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* instance.
 
 NamespaceId
   On input, a pointer to a valid namespace ID onthis NVM Express controller or a pointer to the value*0xFFFFFFFF*. A pointer to the value *0xFFFFFFFF* retrievesthe first *valid namespace ID on this NVM Express controller.*
 
+
 **Description**
 
-The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()*function retrieves the next valid namespace ID on this NVMExpress controller. If on input the value pointed to by*NamespaceId* is *0xFFFFFFFF,* then the first valid namespaceID defined on the NVM Express controller is returned in thelocation pointed to by *NamespaceId* and a status of*EFI_SUCCESS* is returned.
+The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()* function retrieves the next valid namespace ID on this NVMExpress controller. If on input the value pointed to by*NamespaceId* is *0xFFFFFFFF,* then the first valid namespaceID defined on the NVM Express controller is returned in thelocation pointed to by *NamespaceId* and a status of*EFI_SUCCESS* is returned.
 
 If on input the value pointed to by *NamespaceId* is an invalidnamespace ID other than *0xFFFFFFFF,* then*EFI_INVALID_PARAMETER* is returned.
 
 If on input the value pointed to by *NamespaceId* is a validnamespace ID, then the next valid namespace ID on the NVMExpress controller is returned in the location pointed to byNamespaceId, and *EFI_SUCCESS* is returned.
 
 If the value pointed to by *NamespaceId* is the namespace ID ofthe last namespace on the NVM Express controller, then*EFI_NOT_FOUND* is returned.
+
 
 **Status Codes Returned**
 
@@ -5781,18 +6122,20 @@ If the value pointed to by *NamespaceId* is the namespace ID ofthe last namespac
      - *NamespaceId* is an invalid value other than *0xFFFFFFFF*.
 
 
-.. _efi-nvm-express-pass-thru-protocol-builddevicepath:
+.. _efi-nvm-express-pass-thru-protocol-builddevicepath-protocols-media-access:
 
 EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.BuildDevicePath()
 ####################################################
+
 
 **Summary**
 
 Used to allocate and build a device path node for an NVMExpress namespace on an NVM Express controller.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -5802,10 +6145,11 @@ Used to allocate and build a device path node for an NVMExpress namespace on an 
    OUT EFI_DEVICE_PATH_PROTOCOL                **DevicePath  
    );
   
+
 **Parameters**
 
 This
-  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL*instance. Type *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* is definedin  See :ref:`nvm-express-pass-through-protocol_protocols_media_access`.
+  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL*instance. Type *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* is defined in  :ref:`nvm-express-pass-through-protocol-protocols-media-access`.
 
 NamespaceId
   The NVM Express namespace ID for which a devicepath node is to be allocated and built.
@@ -5813,9 +6157,11 @@ NamespaceId
 DevicePath
   A pointer to a single device path node thatdescribes the NVM Express namespace specified by *NamespaceId*. This function is responsible for allocating the buffer*DevicePath* with the boot service *AllocatePool()*. It is thecaller’s responsibility to free *DevicePath* when the caller isfinished with *DevicePath*.
 
-**Description**
 
-The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.BuildDevicePath()*function allocates and builds a single device path node for theNVM Express namespace specified by *NamespaceId*. If the*NamespaceId* is not valid, then *EFI_NOT_FOUND* is returned.If *DevicePath* is NULL, then *EFI_INVALID_PARAMETER* isreturned. If there are not enough resources to allocate thedevice path node, then *EFI_OUT_OF_RESOURCES* is returned.Otherwise, *DevicePath* is allocated with the boot service*AllocatePool(),* the contents of *DevicePath* are initializedto describe the NVM Express namespace specified by*NamespaceId,* and *EFI_SUCCESS* is returned.
+**Description** 
+
+The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.BuildDevicePath()* function allocates and builds a single device path node for the NVM Express namespace specified by  *NamespaceId*. If the *NamespaceId* is not valid, then *EFI_NOT_FOUND* is returned. If *DevicePath* is **NULL**, then *EFI_INVALID_PARAMETER* is returned. If there are not enough resources to allocate the device path node, then *EFI_OUT_OF_RESOURCES* is returned. Otherwise, *DevicePath* is allocated with the boot service *AllocatePool(),* the contents of *DevicePath* are initialized to describe the NVM Express namespace specified by *NamespaceId,* and *EFI_SUCCESS* is returned.
+
 
 **Status Codes Returned**
 
@@ -5833,18 +6179,20 @@ The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.BuildDevicePath()*function allocates and
      - There are not enough resources to allocate the *DevicePath* node.
 
 
-.. _efi-nvm-express-pass-thru-protocol-getnamespace:
+.. _efi-nvm-express-pass-thru-protocol-getnamespace-protocols-media-access:
 
 EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNamespace()
 #################################################
+
 
 **Summary**
 
 Used to translate a device path node to a namespace ID.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -5854,9 +6202,11 @@ Used to translate a device path node to a namespace ID.
    OUT UINT32                                            *NamespaceId 
    );
      
+
 **Parameters**
 
-This  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL*instance. Type *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* is definedin  See :ref:`nvm-express-pass-through-protocol_protocols_media_access`.
+This
+  A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* instance. Type *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* is defined in :ref:`nvm-express-pass-through-protocol-protocols-media-access`.
 
 DevicePath
   A pointer to the device path node that describesan NVM Express namespace on the NVM Express controller.
@@ -5864,9 +6214,11 @@ DevicePath
 NamespaceId
   The NVM Express namespace ID contained in thedevice path node.
 
+
 **Description**
 
-The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNamespace()*function determines the namespace ID associated with thenamespace described by *DevicePath*. If *DevicePath* is adevice path node type that the NVM Express Pass Thru driversupports, then the NVM Express Pass Thru driver will attempt totranslate the contents *DevicePath* into a namespace ID. Ifthis translation is successful, then that namespace ID isreturned in *NamespaceId,* and *EFI_SUCCESS* is returned.
+The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNamespace()* function determines the namespace ID associated with thenamespace described by *DevicePath*. If *DevicePath* is a device path node type that the NVM Express Pass Thru driversupports, then the NVM Express Pass Thru driver will attempt totranslate the contents *DevicePath* into a namespace ID. If this translation is successful, then that namespace ID is returned in *NamespaceId,* and *EFI_SUCCESS* is returned.
+
 
 **Status Codes Returned**
 
@@ -5882,26 +6234,26 @@ The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNamespace()*function determines the n
      - If *DevicePath* is a device path node type that the NVM Express Pass Thru driver supports, but there is not a valid translation from *DevicePath* to a namespace ID, then *EFI_NOT_FOUND* is returned.
 
 
-.. _sd-mmc-pass-thru-protocol:
+.. _sd-mmc-pass-thru-protocol-protocols-media-access:
 
 SD MMC Pass Thru Protocol
 -------------------------
 
 
-.. _efi-sd-mmc-pass-thru-protocol:
+.. _efi-sd-mmc-pass-thru-protocol-protocols-media-access:
 
 EFI_SD_MMC_PASS_THRU_PROTOCOL
 #############################
 
 This section provides a detailed description of the *EFI_SD_MMC_PASS_THRU_PROTOCOL*.
 
-*The protocol provides services that allow SD/eMMC commands tobe sent to an SD/eMMC controller. All interfaces anddefinitions from this section apply equally to SD and eMMCcontrollers.*
+The protocol provides services that allow SD/eMMC commands to be sent to an SD/eMMC controller. All interfaces anddefinitions from this section apply equally to SD and eMMCcontrollers.
 
-For the sake of brevity, the rest of this section refers onlyto SD devices and controllers and does not specifically mentioneMMC devices and controllers.
+For the sake of brevity, the rest of this section refers only to SD devices and controllers and does not specifically mentioneMMC devices and controllers.
 
-**GUID**
+**GUID** 
 
-..code-block::
+.. code-block::
 
    #define EFI_SD_MMC_PASS_THRU_PROTOCOL_GUID \
      { 0x716ef0d9, 0xff83, 0x4f69, \
@@ -5909,7 +6261,7 @@ For the sake of brevity, the rest of this section refers onlyto SD devices and c
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct _EFI_SD_MMC_PASS_THRU_PROTOCOL {
      UINTN                                               IoAlign
@@ -5920,39 +6272,42 @@ For the sake of brevity, the rest of this section refers onlyto SD devices and c
      EFI_SD_MMC_PASS_THRU_RESET_DEVICE                   ResetDevice;
    } EFI_SD_MMC_PASS_THRU_PROTOCOL;
 
+
 **Parameters**
 
 IoAlign
-  Supplies the alignment requirement for any bufferused in a data transfer. *IoAlign* values of 0 and 1 meanthat the buffer can be placed anywhere in memory. Otherwise,*IoAlign* must be a power of 2, and the requirement is thatthe start address of a buffer must be evenly divisible by*IoAlign* with no remainder.
+  Supplies the alignment requirement for any buffer used in a data transfer. *IoAlign* values of 0 and 1 mean that the buffer can be placed anywhere in memory. Otherwise, *IoAlign* must be a power of 2, and the requirement is that the start address of a buffer must be evenly divisible by *IoAlign*  with no remainder.
 
 PassThru
-  Sends SD command to the SD controller. See the*PassThru()* function description.
+  Sends SD command to the SD controller. See the *PassThru()* function description.
 
 GetNextSlot
   Retrieves a next slot on an SD controller. Seethe *GetNextSlot()* function description.
 
 BuildDevicePath
-  Allocates and builds a device path nodefor an SD card on the SD controller. See the*BuildDevicePath()* function description.
+  Allocates and builds a device path nodefor an SD card on the SD controller. See the *BuildDevicePath()* function description.
 
 GetSlotNumber
-  Retrieves the SD card slot number based onthe input device path. See the *GetSlotNumber()* functiondescription.
+  Retrieves the SD card slot number based onthe input device path. See the *GetSlotNumber()* function description.
 
 ResetDevice
-  Resets an SD card connected to the SDcontroller. See the *ResetDevice()* function description.
+  Resets an SD card connected to the SDcontroller. See the *ResetDevice()*  function description.
 
 
-.. _efi-sd-mmc-pass-thru-protocol.passthru:
+.. _efi-sd-mmc-pass-thru-protocol.passthru-protocols-media-access:
 
 EFI_SD_MMC_PASS_THRU_PROTOCOL.PassThru()
-#######################################
+########################################
+
 
 **Summary**
 
 Sends SD command to an SD card that is attached to the SD controller.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -5963,6 +6318,7 @@ Sends SD command to an SD card that is attached to the SD controller.
      IN EFI_EVENT                                       Event OPTIONAL  
     );
   
+
 **Parameters**
 
 This
@@ -5979,7 +6335,7 @@ Event
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    typedef struct {  
      EFI_SD_MMC_COMMAND_BLOCK             *SdMmcCmdBlk;  
@@ -6019,7 +6375,7 @@ TransactionStatus
 
 **Related Definitions**
 
-:: 
+.. code-block:: 
   
    typedef struct {  
      UNIT16     CommandIndex;  
@@ -6056,11 +6412,13 @@ TransactionStatus
   } EFI_SD_MMC_RESPONSE_TYPE;
   
 
+
 **Description**
 
-The *PassThru()* *function sends the SD command specified by *Packet* to the SD card specified by *Slot* .
+The *PassThru()* function sends the SD command specified by *Packet* to the SD card specified by *Slot* .
 
 If *Packet* is successfully sent to the SD card, then *EFI_SUCCESS* is returned. If a device error occurs while sending the *Packet,* then *EFI_DEVICE_ERROR* is returned. If *Slot* is not in a valid range for the SD controller, then *EFI_INVALID_PARAMETER* is returned. If *Packet* defines a data command but both *InDataBuffer* and *OutDataBuffer* are *NULL* , *EFI_INVALID_PARAMETER* is returned. 
+
 
 **Status Codes Returned**
 
@@ -6086,18 +6444,20 @@ If *Packet* is successfully sent to the SD card, then *EFI_SUCCESS* is returned.
      - The command was not sent due to a device error
 
 
-.. _efi-sd-mmc-pass-thru-protocol-getnextslot:
+.. _efi-sd-mmc-pass-thru-protocol-getnextslot-protocols-media-access:
 
 EFI_SD_MMC_PASS_THRU_PROTOCOL.GetNextSlot()
-#########################################
+###########################################
+
 
 **Summary**
 
 Used to retrieve next slot numbers supported by the SD controller. The function returns information about all available slots (populated or not-populated).
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -6106,6 +6466,7 @@ Used to retrieve next slot numbers supported by the SD controller. The function 
      IN OUT UINT8                                 *Slot  
    );
   
+
 **Parameters**
 
 This
@@ -6113,6 +6474,7 @@ This
 
 Slot
   On input, a pointer to a slot number on the SD controller. On output, a pointer to the next slot number on the SD controller. An input value of *0xFF* retrieves the first slot number on the SD controller.
+
 
 **Description**
 
@@ -6123,6 +6485,7 @@ If *Slot* is a slot number that was returned on a previous call to *GetNextSlot(
 If *Slot* is not *0xFF* and *Slot* was not returned on a previous call to *GetNextSlot(),* *EFI_INVALID_PARAMETER* is returned. 
 
 If *Slot* is the slot number of the last slot on the SD controller, then *EFI_NOT_FOUND* is returned.
+
 
 **Status Codes Returned**
 
@@ -6138,18 +6501,20 @@ If *Slot* is the slot number of the last slot on the SD controller, then *EFI_NO
      - *Slot* is not *0xFF* and *Slot* was not returned on a previous call to *GetNextSlot()*.
 
 
-.. _efi-sd-mmc-pass-thru-protocol-builddevicepath:
+.. _efi-sd-mmc-pass-thru-protocol-builddevicepath-protocols-media-access:
 
 EFI_SD_MMC_PASS_THRU_PROTOCOL.BuildDevicePath()
 ###############################################
+
 
 **Summary**
 
 *Used to allocate and build a device path node for an SD card on the SD controller.*
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -6159,6 +6524,7 @@ EFI_SD_MMC_PASS_THRU_PROTOCOL.BuildDevicePath()
      OUT EFI_DEVICE_PATH_PROTOCOL                   **DevicePath  
    );
   
+
 **Parameters**
 
 This
@@ -6170,11 +6536,13 @@ Slot
 DevicePath
   A pointer to a single device path node that describes the SD card specified by *Slot*. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*. It is the caller’s responsibility to free *DevicePath* when the caller is finished with *DevicePath*.
 
+
 **Description**
 
-*The* *BuildDevicePath()* *function allocates and builds a single device node for the SD card specified by* *Slot* *. If the SD card specified by* *Slot* *is not present on the SD controller, then* *EFI_NOT_FOUND* *is returned. If* *DevicePath* *is* *NULL* ,* then* *EFI_INVALID_PARAMETER* *is returned. If there are not enough resources to allocate the device path node, then* *EFI_OUT_OF_RESOURCES* *is returned.* 
+The *BuildDevicePath()* function allocates and builds a single device node for the SD card specified by *Slot*. If the SD card specified by *Slot* is not present on the SD controller, then *EFI_NOT_FOUND* is returned. If *DevicePath* is NULL, then *EFI_INVALID_PARAMETER* is returned. If there are not enough resources to allocate the device path node, then *EFI_OUT_OF_RESOURCES* is returned.
 
-*Otherwise,* *DevicePath* *is allocated with the boot service* *AllocatePool()* ,* the contents of* *DevicePath* *are initialized to describe the SD card specified by* *Slot* ,* and* *EFI_SUCCESS* *is returned.* 
+Otherwise, *DevicePath* is allocated with the boot service *AllocatePool()*, the contents of *DevicePath* are initialized to describe the SD card specified by *Slot*, and *EFI_SUCCESS* is returned. 
+
 
 **Status Codes Returned**
 
@@ -6192,18 +6560,20 @@ DevicePath
      - There are not enough resources to allocate DevicePath
 
 
-.. _efi-sd-mmc-pass-thru-protocol-getslotnumber:
+.. _efi-sd-mmc-pass-thru-protocol-getslotnumber-protocols-media-access:
 
 EFI_SD_MMC_PASS_THRU_PROTOCOL.GetSlotNumber()
 #############################################
+
 
 **Summary**
 
 This function retrieves an SD card slot number based on the input device path.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -6213,6 +6583,7 @@ This function retrieves an SD card slot number based on the input device path.
      OUT UINT8                                    *Slot  
    );
   
+
 **Parameters**
 
 This
@@ -6224,9 +6595,11 @@ DevicePath
 Slot
   On return, points to the slot number of an SD card on the SD controller.
 
+
 **Description**
 
-*The* *GetSlotNumber()* *function retrieves slot number for the SD card specified by the* *DevicePath* *node. If* *DevicePath* *is* *NULL* ,** *EFI_INVALID_PARAMETER* *is returned.* If *DevicePath* is not a device path node type that the SD Pass Thru driver supports, *EFI_UNSUPPORTED* is returned
+The *GetSlotNumber()* function retrieves slot number for the SD card specified by the *DevicePath* node. If *DevicePath* is NULL, *EFI_INVALID_PARAMETER* is returned. If *DevicePath* is not a device path node type that the SD Pass Thru driver supports, *EFI_UNSUPPORTED* is returned.
+
 
 **Status Codes Returned**
 
@@ -6242,18 +6615,20 @@ Slot
      - *DevicePath* is not a device path node type that the SD Pass Thru driver supports.
 
 
-.. _efi-sd-mmc-pass-thru-protocol-resetdevice:
+.. _efi-sd-mmc-pass-thru-protocol-resetdevice-protocols-media-access:
 
 EFI_SD_MMC_PASS_THRU_PROTOCOL.ResetDevice()
 ###########################################
+
 
 **Summary**
 
 Resets an SD card that is connected to the SD controller.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -6262,6 +6637,7 @@ Resets an SD card that is connected to the SD controller.
      IN UINT8                                       Slot  
    );
   
+
 **Parameters**
 
 This
@@ -6270,11 +6646,13 @@ This
 Slot
   Specifies the slot number of the SD card to be reset.
 
+
 **Description**
 
-*The* *ResetDevice()* *function resets the SD card specified by* *Slot* *. If this SD controller does not support a device reset operation,* *EFI_UNSUPPORTED* *is returned. If* *Slot* *is not in a valid slot number for this SD controller,* *EFI_INVALID_PARAMETER* *is returned.* 
+The *ResetDevice()* function resets the SD card specified by *Slot*. If this SD controller does not support a device reset operation, *EFI_UNSUPPORTED* is returned. If *Slot* is not in a valid slot number for this SD controller, *EFI_INVALID_PARAMETER* is returned. 
 
-*If the device reset operation is completed,* *EFI_SUCCESS* *is returned.*
+If the device reset operation is completed, *EFI_SUCCESS* is returned.
+
 
 **Status Codes Returned**
 
@@ -6294,16 +6672,17 @@ Slot
      - The reset command failed due to a device error
 
 
-.. _ram-disk-protocol:
+.. _ram-disk-protocol-protocols-media-access:
 
 RAM Disk Protocol
 -----------------
 
 
-.. _efi-ram-disk-protocol:
+.. _efi-ram-disk-protocol-protocols-media-access:
 
 EFI_RAM_DISK_PROTOCOL
 #####################
+
 
 **Summary**
 
@@ -6311,7 +6690,7 @@ EFI_RAM_DISK_PROTOCOL
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_RAM_DISK_PROTOCOL_GUID \
         { 0xab38a0df, 0x6873, 0x44a9, \
@@ -6319,7 +6698,7 @@ EFI_RAM_DISK_PROTOCOL
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct  _EFI_RAM_DISK_PROTOCOL {
      EFI_RAM_DISK_REGISTER_RAMDISK              Register;
@@ -6334,6 +6713,7 @@ Register
 Unregister
   Unregister the RAM disk specified by a device path.
 
+
 **Description**
 
 This protocol defines a standard interface for UEFI applications, drivers and OS loaders to register/unregister a RAM disk. 
@@ -6343,18 +6723,20 @@ The key points are:
 -  The consumer of this protocol is responsible for allocating/freeing memory used by RAM Disk if needed and deciding the initial content, as in most scenarios only the consumer knows which type and how much memory should be used.
 
 
-.. _efi-ram-disk-protocol-register:
+.. _efi-ram-disk-protocol-register-protocols-media-access:
 
 EFI_RAM_DISK_PROTOCOL.Register()
-###############################
+################################
+
 
 **Summary**
 
 This function is used to register a RAM disk with specified address, size and type.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef  
    EFI_STATUS  
@@ -6366,6 +6748,7 @@ This function is used to register a RAM disk with specified address, size and ty
      OUT EFI_DEVICE_PATH_PROTOCOL           **DevicePath  
    );
   
+
 **Parameters**
 
 RamDiskBase
@@ -6375,13 +6758,14 @@ RamDiskSize
   The size of registered RAM disk.
 
 RamDiskType
-  The type of registered RAM disk. The GUID can be any of the values defined in  See :ref:`ram-disk_protocols_device_path_protocol`, or a vendor defined GUID.
+  The type of registered RAM disk. The GUID can be any of the values defined in :ref:`ram-disk-protocols-device-path-protocol`, or a vendor defined GUID.
 
 ParentDevicePath
   Pointer to the parent device path. If there is no parent device path then *ParentDevicePath* is *NULL*.
 
 DevicePath
   On return, points to a pointer to the device path of the RAM disk device. If *ParentDevicePath* is not *NULL,* the returned *DevicePath* is created by appending a RAM disk node to the parent device path. If *ParentDevicePath* is *NULL* , the returned *DevicePath* is a RAM disk device path without appending. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*.
+
 
 **Description**
 
@@ -6390,6 +6774,7 @@ The *Register* function is used to register a specified RAM Disk. The consumer o
 *RamDiskBase,* *RamDiskSize* and *RamDiskType* are used to fill RAM disk device node. If *RamDiskSize* is 0, then *EFI_INVALID_PARAMETER* is returned. If *RamDiskType* is *NULL,* then *EFI_INVALID_PARAMETER* is returned. 
 
 *DevicePath* returns the device path of the registered RAM disk. If *DevicePath* is *NULL,* then *EFI_INVALID_PARAMETER* is returned. If there are not enough resources to allocate the device path node, then *EFI_OUT_OF_RESOURCES* is returned. Otherwise, *DevicePath* is allocated with the boot service *AllocatePool()*. If *ParentDevicePath* is not *NULL* the *DevicePath* instance is created by appending a RAM disk device node to the *ParentDevicePath*. If *ParentDevicePath* is *NULL* the *DevicePath* instance is a pure RAM disk device path. If the created *DevicePath* instance is already present in the handle database, then *EFI_ALREADY_STARTED* is returned. 
+
 
 **Status Codes Returned**
 
@@ -6409,18 +6794,20 @@ The *Register* function is used to register a specified RAM Disk. The consumer o
      - The RAM disk register operation fails due to resource limitation.
 
 
-.. _efi-ram-disk-protocol-unregister:
+.. _efi-ram-disk-protocol-unregister-protocols-media-access:
 
 EFI_RAM_DISK_PROTOCOL.Unregister()
-#################################
+##################################
+
 
 **Summary**
 
 This function is used to unregister a RAM disk specified by *DevicePath*.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -6428,14 +6815,17 @@ This function is used to unregister a RAM disk specified by *DevicePath*.
      IN EFI_DEVICE_PATH_PROTOCOL              *DevicePath  
    );
   
+
 **Parameters**
 
 DevicePath
   A pointer to the device path that describes a RAM Disk device.
 
+
 **Description**
 
 The *Unregister* function is used to unregister a specified RAM Disk. The producer of this protocol is responsible for uninstalling the RAM disk device path and block I/O related protocols and freeing the RAM disk device handle. It is the consumer of this protocol’s responsibility to free the memory used by this RAM disk.
+
 
 **Status Codes Returned**
 
@@ -6453,10 +6843,11 @@ The *Unregister* function is used to unregister a specified RAM Disk. The produc
      - The RAM disk pointed by *DevicePath* doesn’t exist.
 
 
-.. _partition-information-protocol:
+.. _partition-information-protocol-protocols-media-access:
 
 Partition Information Protocol
 ------------------------------
+
 
 **Summary**
 
@@ -6468,7 +6859,7 @@ Set Type to PARTITION_TYPE_OTHER for partitions that are not GPT or MBR to indic
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_PARTITION_INFO_PROTOCOL_GUID \
      { \
@@ -6478,7 +6869,7 @@ Set Type to PARTITION_TYPE_OTHER for partitions that are not GPT or MBR to indic
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    #define EFI_PARTITION_INFO_PROTOCOL_REVISION 0x0001000
    #define PARTITION_TYPE_OTHER 0x00
@@ -6508,9 +6899,10 @@ Set Type to PARTITION_TYPE_OTHER for partitions that are not GPT or MBR to indic
 
    #pragma pack()
 
-See  See `Legacy Master Boot Record (MBR)`_ for the definition of MBR_PARTITION_RECORD.
+See the :ref:`legacy-mbr-guid-partition-table-format` for the definition of MBR_PARTITION_RECORD.
 
-See  See :ref:`gpt-partition-entry-array_guid_partition_table_format` for the definition of EFI_PARTITION_ENTRY.
+See :ref:`protective-mbr-1-guid-partition-table-format` for the definition of EFI_PARTITION_ENTRY.
+
 
 **Parameters**
 
@@ -6529,6 +6921,7 @@ Mbr
 Gpt
   GPT information, if type is GPT
 
+
 **Description**
 
 The EFI_PARTITION_INFO_PROTOCOL is a simple protocol used to cache the partition information for potential File System Drivers. 
@@ -6538,18 +6931,19 @@ Care must be taken by UEFI utilities that manipulate partitions. The utility mus
 When Type is set to PARTITION_TYPE_OTHER, data in the union Info is undefined.
 
 
-.. _nvdimm-label-protocol:
+.. _nvdimm-label-protocol-protocols-media-access:
 
 NVDIMM Label Protocol
 ---------------------
 
 
-.. _efi-nvdimm-label-protocol:
+.. _efi-nvdimm-label-protocol-protocols-media-access:
 
 EFI_NVDIMM_LABEL_PROTOCOL
 #########################
 
 This section provides a detailed description of the EFI_NVDIMM_LABEL_PROTOCOL. For a high-level overview of the NVDIMM Label protocol see the Label Storage Area Description section.
+
 
 **Summary**
 
@@ -6557,7 +6951,7 @@ Provides services that allow management of labels contained in a Label Storage A
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_NVDIMM_LABEL_PROTOCOL_GUID \
     {0xd40b6b80,0x97d5,0x4282, \
@@ -6565,13 +6959,14 @@ Provides services that allow management of labels contained in a Label Storage A
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
   typedef struct  _EFI_NVDIMM_LABEL_PROTOCOL {
     EFI_NVDIMM_LABEL_STORAGE_INFORMATION   LabelStorageInformation;
     EFI_NVDIMM_LABEL_STORAGE_READ          LabelStorageRead;
     EFI_NVDIMM_LABEL_STORAGE_WRITE         LabelStorageWrite;
   }
+
 
 **Parameters**
 
@@ -6585,18 +6980,20 @@ LabelStorageWrite
   Writes the label data stored for the NVDIMM at the requested offset and length in the Label Storage Area.
 
 
-.. _efi-nvcimm-label-protocol-labelstorageinformation:
+.. _efi-nvcimm-label-protocol-labelstorageinformation-protocols-media-access:
 
 EFI_NVDIMM_LABEL_PROTOCOL.LabelStorageInformation()
 ###################################################
+
 
 **Summary**
 
 Retrieves the Label Storage Area size and the maximum transfer size for the LabelStorageRead and LabelStorageWrite methods that are associated with a specific NVDIMM Device Path.
 
+
 **Prototype**
 
-::
+.. code-block::
   
   typedef
   EFI_STATUS
@@ -6606,6 +7003,7 @@ Retrieves the Label Storage Area size and the maximum transfer size for the Labe
     OUT UINT32                               *MaxTransferLength
   );
   
+
 **Parameters**
 
 This
@@ -6617,9 +7015,11 @@ SizeOfLabelStorageArea
 MaxTransferLength
   The maximum number of bytes that can be transferred in a single call to LabelStorageRead or LabelStorageWrite.
 
+
 **Description**
 
 Retrieves the Label Storage Area size and the maximum transfer size for the LabelStorageRead and LabelStorageWrite methods. 
+
 
 **Status Codes Returned**
 
@@ -6635,18 +7035,20 @@ Retrieves the Label Storage Area size and the maximum transfer size for the Labe
      - A physical device error occurred and the data transfer failed to complete
 
 
-.. _efi-nvdimm-label-protocol-labelstorageread:
+.. _efi-nvdimm-label-protocol-labelstorageread-protocols-media-access:
 
 EFI_NVDIMM_LABEL_PROTOCOL.LabelStorageRead()
 ############################################
+
 
 **Summary**
 
 Retrieves label data for the NVDIMM for the requested byte offset and length from within the Label Storage Area that are associated with a specific NVDIMM Device Path.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef
   EFI_STATUS
@@ -6657,6 +7059,7 @@ Retrieves label data for the NVDIMM for the requested byte offset and length fro
     OUT UINT8                                  *LabelData
   );
   
+
 **Parameters**
 
 This
@@ -6671,9 +7074,11 @@ TransferLength
 LabelData
   The return label data read at the requested offset and length from within the Label Storage Area.
 
+
 **Description**
 
 Retrieves the label data for the requested offset and length from within the Label Storage Area for the NVDIMM. See the Label Index Block and Label Definitions sections below for details on the contents of the label data. 
+
 
 **Status Codes Returned**
 
@@ -6684,25 +7089,27 @@ Retrieves the label data for the requested offset and length from within the Lab
    * - EFI_SUCCESS
      - The label data from the Label Storage Area for the NVDIMM was read successfully at the specified Offset and TransferLength and LabelData contains valid data.
    * - EFI_INVALID_PARAMETER
-     - Returned if any of the following are true: - Offset > SizeOfLabelStorageArea reported in the LabelStorageInformation return data. - Offset + TransferLength is > SizeOfLabelStorageArea reported in the LabelStorageInformation return data. - TransferLength is > MaxTransferLength reported in the LabelStorageInformation return data.
+     - Returned if any of the following are **TRUE**: - Offset > SizeOfLabelStorageArea reported in the LabelStorageInformation return data. - Offset + TransferLength is > SizeOfLabelStorageArea reported in the LabelStorageInformation return data. - TransferLength is > MaxTransferLength reported in the LabelStorageInformation return data.
    * - EFI_ACCESS_DENIED
      - The Label Storage Area for the NVDIMM device is not currently accessible and labels cannot be read at this time.
    * - EFI_DEVICE_ERROR
      - A physical device error occurred and the data transfer failed to complete
 
 
-.. _efi-nvdimm-label-protocol-labelstoragewrite:
+.. _efi-nvdimm-label-protocol-labelstoragewrite-protocols-media-access:
 
 EFI_NVDIMM_LABEL_PROTOCOL.LabelStorageWrite()
 #############################################
+
 
 **Summary**
 
 Writes label data for the NVDIMM for the requested byte offset and length to the Label Storage Area that are associated with a specific NVDIMM Device Path.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef
    EFI_STATUS
@@ -6713,6 +7120,7 @@ Writes label data for the NVDIMM for the requested byte offset and length to the
      IN UINT8                                       *LabelData
    );
   
+
 **Parameters**
 
 This
@@ -6727,9 +7135,11 @@ TransferLength
 LabelBuffer
   The label data to write at the requested offset and length from within the Label Storage Area.
 
+
 **Description**
 
 Writes the label data for the requested offset and length in to the Label Storage Area for the NVDIMM. See the Label Index Block and Label Definitions sections below for details on the contents of the label data.
+
 
 **Status Codes Returned**
 
@@ -6740,8 +7150,8 @@ Writes the label data for the requested offset and length in to the Label Storag
    * - EFI_SUCCESS
      - The LabelData for the Label Storage Area for the NVDIMM was written successfully at the specified Offset and TransferLength.
    * - EFI_INVALID_PARAMETER
-     - | Returned this status if any of the following are true: 
-       |- Offset > SizeOfLabelStorageArea reported in the LabelStorageInformation return data. 
+     - | Returned this status if any of the following are **TRUE**: 
+       | - Offset > SizeOfLabelStorageArea reported in the LabelStorageInformation return data. 
        | - Offset + LabelBufferLength is > SizeOfLabelStorageArea reported in the LabelStorageInformation return data. 
        | - TransferLength is > MaxTransferLength reported in the LabelStorageInformation return data.
    * - EFI_ACCESS_DENIED
@@ -6749,9 +7159,10 @@ Writes the label data for the requested offset and length in to the Label Storag
    * - EFI_DEVICE_ERROR
      - A physical device error occurred and the data transfer failed to complete
 
+
 **Label Index Block Definitions**
 
-::
+.. code-block::
 
   #define EFI_NVDIMM_LABEL_INDEX_SIG_LEN 16
   #define EFI_NVDIMM_LABEL_INDEX_ALIGN 256
@@ -6784,10 +7195,14 @@ LabelSize
 Seq
   Sequence number used to identify which of the two Index Blocks is current. Only the least-significant two bits of this field are used in the current definition, rotating through the values depicted in Figure Z: Cyclic Sequence Numbers in Label Index Block below. The other bits must be zero.
 
-.. figure:: Images/Protocols_Media_Access-3.gif
-  :width: 300 px  
 
-**Cyclic Sequence Numbers in Label Index Block**     
+.. figure:: Images/Protocols_Media_Access-3.png  
+   :width: 200 px
+   :name: Cyclic-Sequence-Numbers-in-Label-Index-Block-protocols-media-access
+
+   Cyclic Sequence Numbers in Label Index Block 
+
+
 
 Each time an Index Block is written, the sequence number of the current Index Block is “incremented” by moving to the next value clockwise as shown.  
 
@@ -6824,9 +7239,10 @@ Free
 
   The bitmask is organized where the label slot with the lowest offset in the Label Storage Area is tracked by the least significant bit of the first byte of the free array. Missing from the above layout is a total count of free slots. Since the common use case for the Label Storage Area is to read all labels during software initialization, it is recommended that software create a total free count (or in use count, or both), maintained at run-time. Rules for maintaining the Index Blocks are described in the Label Rules Description and Validating Index Blocks Description below. See the Initial Label Storage Area Configuration section for a more details on how the total number of slots are calculated.
 
+
 **Label Definitions**
 
-::
+.. code-block::
 
    #define EFI_NVDIMM_LABEL_NAME_LEN 64
 
@@ -6860,6 +7276,7 @@ Free
      UINT64        Checksum;
   };
 
+
 Uuid 
   Unique Label Identifier UUID per RFC 4122. This field provides two functions. First, the namespace is associated with a UUID that software can use to uniquely identify it and providing a way for the namespace to be matched up with applications using it. Second, when multiple labels are required to describe a namespace, the UUID is the mechanism used to group the labels together. See the additional descriptions below describing the process for grouping the labels together by UUID, checking for missing labels, recovering from partial label changes, etc.
 
@@ -6892,8 +7309,8 @@ SetCookie
 LbaSize
   This is the default logical block size in bytes and may be superseded by a block size that is specified in the AbstractionGuid.
 
- -A non-zero value indicates the logical block size that is being emulated. 
- -A value of zero indicates an unspecified size and its meaning is implementation specific
+  - A non-zero value indicates the logical block size that is being emulated.
+  - A value of zero indicates an unspecified size and its meaning is implementation specific
 
 Dpa
   The DPA is the Device Physical Address where the NVM contributing to this namespace begins on this NVDIMM.
@@ -6902,8 +7319,7 @@ RawSize
   The extent of the DPA contributed by this label.
 
 Slot
-  Current slot in the Label Storage Area where this label is
-stored.
+  Current slot in the Label Storage Area where this label is stored.
 
 Alignment
   Alignment hint used to advertise the preferred alignment of the data from within the namespace defined by this label.
@@ -6911,7 +7327,8 @@ Alignment
 Reserved
   Shall be 0
 
-TypeGuid   Range Type GUID that describes the access mechanism for the specified DPA range. The GUIDs utilized for the type are defined in the ACPI 6.0 specification in the NVDIMM FW Interface Table (NFIT) chapter. Those values are utilized here to describe the Type of namespace the label is describing. See the Address Range Type GUID field described in the System Physical Address (SPA) Range Structure table.
+TypeGuid   
+  Range Type GUID that describes the access mechanism for the specified DPA range. The GUIDs utilized for the type are defined in the ACPI 6.0 specification in the NVDIMM FW Interface Table (NFIT) chapter. Those values are utilized here to describe the Type of namespace the label is describing. See the Address Range Type GUID field described in the System Physical Address (SPA) Range Structure table.
 
 AddressAbstractionGuid
   Identifies the address abstraction mechanism for this namespace. A value of 0 indicates no mechanism used.
@@ -6925,9 +7342,11 @@ Reserved1
 Checksum
   64-bit Fletcher64 checksum of all fields in this Label. This field is considered zero when the checksum is computed. For references to the Fletcher64 algorithm see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "Fletcher64 Checksum Algorithm”
 
+
 **SetCookie Definition**
 
-::
+
+.. code-block::
 
   typedef struct EFI_NVDIMM_LABEL_SET_COOKIE_INFO {
     typedef struct EFI_NVDIMM_LABEL_SET_COOKIE_MAP {
@@ -6939,6 +7358,7 @@ Checksum
         UINT8 Reserved[31];
     } Mapping[NumberOfNvdimmsInInterleaveSet];
   };
+
 
 NumberOfNvdimmsInInterleaveSet
   The number of NVDIMMs in the interleave set. This is 1 if *EFI_NVDIMM_LABEL_FLAGS_LOCAL* Flags is set indicating a Local Namespaces.
@@ -6955,16 +7375,20 @@ VendorId
 ManufacturingDate
   The manufacturing date of the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Date field with byte 0 set to SPD byte 323 and byte 1 set to SPD byte 324. For references to the JEDEC SPD annex see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "JEDEC SPD Annex”
 
-ManufacturingLocation   The manufacturing location from for the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Location field (SPD byte 322). For references to the JEDEC SPD annex see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "JEDEC SPD Annex”
+ManufacturingLocation
+  The manufacturing location from for the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Location field (SPD byte 322). For references to the JEDEC SPD annex see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "JEDEC SPD Annex”
 
 Reserved
   Shall be 0
 
 SetCookie Description
-  This value is used to detect a change in the set configuration that has rendered existing data invalid and otherwise validates that the namespace belongs to a given NVDIMM. For each set create a data structure of the form EFI_NVDIMM_LABEL_SET_COOKIE_INFO. The SetCookie is then calculated by sorting the Mapping[] array by RegionOffset and then taking the Fletcher64 sum of the total EFI_NVDIMM_LABEL_SET_COOKIE_INFO structure. For references to the Fletcher64 algorithm see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "Fletcher64 Checksum Algorithm”
+  This value is used to detect a change in the set configuration that has rendered existing data invalid and otherwise validates that the namespace belongs to a given NVDIMM. For each set create a data structure of the form EFI_NVDIMM_LABEL_SET_COOKIE_INFO. The SetCookie is then calculated by sorting the Mapping[] array by RegionOffset and then taking the Fletcher64 sum of the total EFI_NVDIMM_LABEL_SET_COOKIE_INFO structure. For references to the Fletcher64 algorithm see “Links to UEFI-Related Documents” (http://uefi.org/uefi ) under the heading "Fletcher64 Checksum Algorithm”
 
 
-**Label Storage Area Description** 
+.. _label-storage-area-description-protocols-media-access:
+
+Label Storage Area Description
+###############################
 
 Namespaces are defined by Labels which are stored in the Label Storage Area(s) and accessed via means described in the Label Rules Description.
 
@@ -6972,8 +7396,14 @@ The figure below shows the organization of the Label Storage Area. A header call
 Blocks when writing (more details on this mechanism below).
 
 
-.. figure:: Images/Protocols_Media_Access-4.gif 
-   :width: 500 px 
+
+.. figure:: Images/Protocols_Media_Access-4.png   
+   :width: 500 px
+   :name: Organization-of-the-Label-Storage-Area-protocols-media-access
+
+   Organization of the Label Storage Area
+
+
 
 Following the Index Blocks, an array for storing labels takes up the remainder of the Label Storage Area. The size of the Label Storage Area is NVDIMM implementation specific. The Index Blocks contain a bitmap which indicates which label slots are currently free and which are in use. The same powerfail-safe mechanism used for updating the Index Blocks covers the update of labels in the Label Storage Area.  
 
@@ -6983,8 +7413,12 @@ The powerfail-safe update mechanism uses the principle of avoiding writes to act
 
 The size of an Index Block depends on how many label slots fit into the Label Storage Area. The minimum size of an Index Block is 256 bytes and the size must be a multiple of EFI_NVDIMM_LABEL_INDEX_ALIGN bytes. As necessary, padding with zero bytes at the end of the structure is used to meet these size requirements. The minimum size of the Label Storage Area is large enough to hold 2 index blocks and 2 labels. As an example, for Label Storage Areas of 128KB and 256KB, the corresponding Index Block size is 256 or 512 bytes:
 
-.. list-table::
+.. TODO please note title for table below taken from paragraph header above. Please check for correctness. 
+
+
+.. list-table:: Initial Label Storage Area Configuration
    :widths: 10 10 10 10
+   :name: Initial-Label-Storage-Area-Configuration-protocols-media-access
    :class: longtable
 
    * -      **Example**: <= 256 bytes
@@ -7019,80 +7453,83 @@ In the cases where multiple labels are used to describe a namespace, the label f
 
 A namespace is described by one or more labels. Local namespaces describe one or more device physical address ranges from a single NVDIMM while non-Local namespaces describe a single SPA range that may have contributions from 2 or more NVDIMMs. The number of labels needed to describe a non-Local namespace is equal to the number of NVDIMMs contributing to the SPA range, 1 per-NVDIMM. For a Local namespace any number, up to the max number of labels supported by the Index Block / Label Storage Area, of device physical address ranges in the given NVDIMM can be described.
 
-**Label Rules Description**
+**Label Rules Description**  
 
 All the algorithms related to labels in this specification assume single-threaded / non-reentrant execution. The algorithm for updating labels guarantees that at least one slot in the Label Storage Area will be free, ensuring it is always possible to update labels using this method. 
 
 Software shall maintain the following invariants to use the on-media data structures correctly and to inter-operate with other software components. 
 
-At all times, the following must be true:
+At all times, the following must be **TRUE**: 
 
--  The size of the Label Storage Area is known (this must be true
-even if no namespace metadata has been written yet). The Label
-Storage Area size is queried from the NVDIMM.
--  The Label Storage Area either contains no valid Index Blocks,
-indicating there are no labels on the NVDIMM (all slots free), or
-the validation rules below produce a single, valid, Index Block.
--  2 free slots are required in order to add a Label. Having only a
-single free slot indicates that no more labels can be added. Only
-fully written, active labels, and full-written labels with the
-EFI_NVDIMM_LABEL_FLAGS_UPDATING flag are marked in-use by the
-Index Block.
--  Write to active label slots are not allowed; all updates to labels
-must be done by writing to free slots and then updating the Index
-Block to make them active.
+-  The size of the Label Storage Area is known (this must be **TRUE** even if no namespace metadata has been written yet). The Label Storage Area size is queried from the NVDIMM.
+
+-  The Label Storage Area either contains no valid Index Blocks, indicating there are no labels on the NVDIMM (all slots free), or the validation rules below produce a single, valid, Index Block.
+
+-  2 free slots are required in order to add a Label. Having only a single free slot indicates that no more labels can be added. Only fully written, active labels, and full-written labels with the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag are marked in-use by the Index Block.
+
+-  Write to active label slots are not allowed; all updates to labels must be done by writing to free slots and then updating the Index Block to make them active.
 
 **Validating Index Blocks Description**
 
 The following tests shall pass before software considers Index Blocks
 valid:
 
--  Both Index Blocks must be read successfully from the Label Storage
-Area.
+-  Both Index Blocks must be read successfully from the Label Storage Area.
 
--  Any Index Block with an incorrect Sig field is invalid.
--  Any Index Block with an incorrect Checksum is invalid.
--  Any Index Block with an incorrect MyOff, MySize, or OtherOff field is invalid.
--  Any Index Block with a sequence number Seq of zero is invalid.
+-  Any Index Block with an incorrect **Sig** field is invalid.
+
+-  Any Index Block with an incorrect **Checksum** is invalid.
+
+-  Any Index Block with an incorrect **MyOff, MySize**, or **OtherOff** field is invalid.
+
+-  Any Index Block with a sequence number **Seq** of zero is invalid.
+
 -  If two valid Index Blocks remain, after passing all the above tests, and their sequence numbers match, the Index Block at the lower offset in the Label Storage Area is invalid.
--  If two Index Blocks remain, after passing all the above tests, their sequence numbers are compared and the block whose sequence number is the predecessor of the other (immediately counter-clockwise to it, as shown in Figure Z: Cyclic Sequence Numbers in Label Index Block in the Seq description) is invalid.
+
+-  If two Index Blocks remain, after passing all the above tests, their sequence numbers are compared and the block whose sequence number is the predecessor of the other (immediately counter-clockwise to it, as shown in **Figure Z: Cyclic Sequence Numbers in Label Index Block** in the **Seq** description) is invalid.
+
 -  If one Index Block remains, that is the current, valid block and software should make note that the next update to the Index Block will write the other Index Block. However, if no valid Index Blocks remain, all slots are considered free and the next update to the index will write to the lower-addressed block location (i.e. the start of the Label Storage Area).
 
 **Validating Labels Description**
 
 The following tests shall pass before software considers individual Labels slots valid:
 
--  The corresponding free bit for the label Slot in the Index Block Free array must be clear (i.e. label slot is active).
--  The label Checksum shall validate.
+-  The corresponding free bit for the label **Slot** in the Index Block **Free** array must be clear (i.e. label slot is active).
+-  The label **Checksum** shall validate.
 -  The Slot value in the Label shall match the logical slot location of the Label.
--  The SetCookie field in the label matches the expected value as described in SetCookie Definition.
--  The address range type GUID TypeGuid shall match the System Physical Address Range Structure that describes the access mechanism for this namespace. For Hardware Block Namespaces it shall match the GUID for the NVDIMM Block Data Window Region. For Local Namespaces:
+-  The **SetCookie** field in the label matches the expected value as described in **SetCookie Definition**.
+-  The address range type GUID **TypeGuid** shall match the System Physical Address Range Structure that describes the access mechanism for this namespace. For Hardware Block Namespaces it shall match the GUID for the NVDIMM Block Data Window Region. 
 
--  If 2 or more labels share the same Dpa value, all labels with the duplicated value are considered invalid.
--  The count of all valid labels for a given namespace Uuid shall match the NLabel value in the first label.
--  The first label, the label with the lowest Dpa value, shall have Position 0 and non-zero NLabel value.
--  All labels other than the first have Position and NLabel set to 0xff.
+**For Local Namespaces:**
+
+-  If 2 or more labels share the same **Dpa** value, all labels with the duplicated value are considered invalid.
+-  The count of all valid labels for a given namespace **Uuid** shall match the **NLabel** value in the first label.
+-  The first label, the label with the lowest **Dp** a value, shall have **Position 0** and non-zero **NLabel** value.
+-  All labels other than the first have **Position** and **NLabel** set to 0xff.
 
 **Reading Labels Description**
 
 For a given NVDIMM, the following steps are used to read one or more labels for validation and namespace assembly: 
-Pre-condition: both Index Blocks have been read and the rules in Validating Index Blocks Description have been followed to determine the current valid Index Block.
+
+Pre-condition: both Index Blocks have been read and the rules in **Validating Index Blocks Description** have been followed to determine the current valid Index Block.
 
 -  Check that the label at a given slot is active. Specifically bit N is clear in the Free bitmask field where N corresponds to the logical slot number label.
--  Read the label in that slot at the offset given by: (2 * sizeof(EFI_NVDIMM_LABEL_INDEX_BLOCK) + slot * sizeof(EFI_NVDIMM_LABEL))
+-  Read the label in that slot at the offset given by: **(2 * sizeof(EFI_NVDIMM_LABEL_INDEX_BLOCK) + slot * sizeof(EFI_NVDIMM_LABEL))**
 
 **Recovery Steps for a Non-Local Label Set Description**
 
-Given that a non-Local Label set potentially spans multiple Label Storage Areas for multiple NVDIMMs it is not possible to guarantee that the set is updated atomically with respect to unexpected system interruption. Recovery shall be performed before validating the set to roll the set forward to a consistent state or invalidate / free the label slots corresponding to an inconsistent state. Note that individual Index Block updates are safe with respect to unexpected system interruption given the sequence number mechanism for indicating the currently active Index Block. The sequence below describes how the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag is used when validating a non-Local Label Set.
+Given that a non-Local Label set potentially spans multiple Label Storage Areas for multiple NVDIMMs it is not possible to guarantee that the set is updated atomically with respect to unexpected system interruption. Recovery shall be performed before validating the set to roll the set forward to a consistent state or invalidate / free the label slots corresponding to an inconsistent state. Note that individual Index Block updates are safe with respect to unexpected system interruption given the sequence number mechanism for indicating the currently active Index Block. 
+
+The sequence below describes how the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag is used when validating a non-Local Label Set. 
 
 -  Pre-condition: The labels have been read.
--  For each set of labels with the same UUID, if no labels in the set are found with the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag set, then no recovery is required for that set.
--  For the sets where EFI_NVDIMM_LABEL_FLAGS_UPDATING appear at least once, if the set is incomplete (some NVDIMMs in the set do not contain a label in the Label Storage Area with the UUID), the recovery action is to roll back the interrupted create operation that left this state. I.e. for each NVDIMM in the set containing a label with the given UUID, delete the label.
--  For a set where EFI_NVDIMM_LABEL_FLAGS_UPDATING appears at least once and the set is otherwise complete (each NVDIMM in the Interleave Set contains a label with the UUID, some with EFI_NVDIMM_LABEL_FLAGS_UPDATING set, some with EFI_NVDIMM_LABEL_FLAGS_UPDATING clear), the recovery action is to roll forward the change that was interrupted. I.e. for each NVDIMM in the set If EFI_NVDIMM_LABEL_FLAGS_UPDATING is set, write an updated label with EFI_NVDIMM_LABEL_FLAGS_UPDATING clear and with the name field copied from the first label in the set (the label with a Position field of 0).
+-  For each set of labels with the same UUID, if no labels in the set are found with the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag set, then no recovery is required for that set.
+-  For the sets where **EFI_NVDIMM_LABEL_FLAGS_UPDATING** appear at least once, if the set is incomplete (some NVDIMMs in the set do not contain a label in the Label Storage Area with the UUID), the recovery action is to roll back the interrupted create operation that left this state. I.e. for each NVDIMM in the set containing a label with the given UUID, delete the label.
+-  For a set where **EFI_NVDIMM_LABEL_FLAGS_UPDATING** appears at least once and the set is otherwise complete (each NVDIMM in the Interleave Set contains a label with the UUID, some with **EFI_NVDIMM_LABEL_FLAGS_UPDATING** set, some with **EFI_NVDIMM_LABEL_FLAGS_UPDATING** clear), the recovery action is to roll forward the change that was interrupted. I.e. for each **NVDIMM** in the set If **EFI_NVDIMM_LABEL_FLAGS_UPDATING** is set, write an updated label with **EFI_NVDIMM_LABEL_FLAGS_UPDATING** clear and with the name field copied from the first label in the set (the label with a Position field of 0).
 
 **Recovery Steps for a Local Label Set Description**
 
-Given that a Local Label set is always contained in a single Label Storage Area for a single NVDIMM, labels are added/updated atomically, as long as there is a free Label available as outlined in Label Storage Area Description and Label Description. EFI_NVDIMM_LABEL_FLAGS_UPDATING should not be set for Local sets and no additional recovery is required.
+Given that a Local Label set is always contained in a single **Label Storage Area** for a single NVDIMM, labels are added/updated atomically, as long as there is a free Label available as outlined in **Label Storage Area Description** and **Label Description. EFI_NVDIMM_LABEL_FLAGS_UPDATING** should not be set for Local sets and no additional recovery is required.
 
 **Assembling Labels into Complete Sets Description**
 
@@ -7101,9 +7538,13 @@ After collecting a set of labels corresponding to a given UUID and performing th
 #. Precondition: Labels have been read and the recovery actions have been taken.
 #. For each set of labels with the same Uuid
 
-a. If the set describes a non-Local namespace, it is considered complete if labels with unique Position fields are found for every position from 0 to NLabel - 1.
-b. If the set describes a Local namespace, it is considered complete if a valid first label is found, according to the validation rules, and the number of labels in the set matches
-c. NLabel. The recovery action for the case where software finds incomplete namespaces is implementation specific.
+   a. If the set describes a non-Local namespace, it is considered complete if labels with unique **Position** fields are found for every position from **0** to **NLabel–1**.
+
+   b. If the set describes a Local namespace, it is considered complete if a valid first label is found, according to the validation rules, and the number of labels in the set matches
+
+   c. **NLabel**. 
+
+The recovery action for the case where software finds incomplete namespaces is implementation specific.
 
 **Updating an Existing Label Description**
 
@@ -7134,25 +7575,31 @@ Transitioning a label slot from free to active shall follow this sequence:
 
 When creating a new Non-Local Namespace, the software shall follow these steps:
 
-#. Pre-conditions: the labels to be written to each NVDIMM contributing to the namespace have been constructed, each with a unique Position field from 0 to NLabel - 1, and all labels with the same new UUID. All Index Blocks involved have at least 2 label slots free as described in the Label Rules Description and Label Description sections.
-#. For each label in the set, the label is written with the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag set, using the flow outlined in Writing New Labels Description to its corresponding NVDIMM / Label Storage Area.
-#. For each label in the set, the label is updated with the same contents as the previous step, but with the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag clear, using the flow outlined in Updating an Existing Label Description.
+#. Pre-conditions: the labels to be written to each NVDIMM contributing to the namespace have been constructed, each with a unique **Position** field from **0 to NLabel–1**, and all labels with the same new UUID. All Index Blocks involved have at least 2 label slots free as described in the **Label Rules Description** and **Label Description** sections.
+#. For each label in the set, the label is written with the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag set, using the flow outlined in **Writing New Labels** Description to its corresponding NVDIMM / Label Storage Area.
+#. For each label in the set, the label is updated with the same contents as the previous step, but with the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag clear, using the flow outlined in **Updating an Existing Label Description**.
 
-In the case of an unexpected system interruption, the above flows leave either a partial set of labels, all with the new UUID, with the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag set, or a complete set of labels is left where some of them have the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag set. The recovery steps in Recovery Steps for a Non-Local Label Set Description comprehend these two cases so that software can determine whether the set is consistent or needs to be invalidated. 
+In the case of an unexpected system interruption, the above flows leave either a partial set of labels, all with the new UUID, with the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag set, or a complete set of labels is left where some of them have the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag set. The recovery steps in Recovery Steps for a Non-Local Label Set Description comprehend these two cases so that software can determine whether the set is consistent or needs to be invalidated. 
 
 **Creating a Local Namespace** 
 
-Updating labels that are all on the same NVDIMM is atomic with respect to system interruption by nature of the Index Block update rules. Since Local namespaces reside on a single NVDIMM, the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag and multi-pass update described in the previous section are not used. Software creating new Local namespaces shall follow these steps:
+Updating labels that are all on the same NVDIMM is atomic with respect to system interruption by nature of the Index Block update rules. Since Local namespaces reside on a single NVDIMM, the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag and multi-pass update described in the previous section are not used. Software creating new Local namespaces shall follow these steps:
 
-#. Pre-conditions: the labels to be written to the NVDIMM Label Storage Area have been constructed, whereby Position, NLabel and SetCookie adhere to the validation rules described earlier, and all labels share the same UUID. The Index Blocks involved have at least NLabel + 1 label slots free, so that after the new labels are written, it will have at least 1 free label slot left. 
+#. Pre-conditions: the labels to be written to the NVDIMM Label Storage Area have been constructed, whereby Position, **NLabel** and **SetCookie** adhere to the validation rules described earlier, and all labels share the same UUID. The Index Blocks involved have at least **NLabel + 1** label slots free, so that after the new labels are written, it will have at least 1 free label slot left. 
 
 All labels are written to free slots and made active in one step using steps similar to the flow described above in Writing New Labels Description:
 
-  #. Free slots are identified using the current Index Block, the Slot field in each label is updated accordingly
-  #. All new labels are written into their free slots
-  #. The new Index Block is constructed so the new label slots are no longer marked free, the sequence number is advanced as shown in Figure Z: Cyclic Sequence Numbers in Label Index Block in the Seq description, and then the new Index Block is written over the inactive Index Block location (making this location the new active Index Block if the write succeeds) 
+  a. Free slots are identified using the current Index Block, the **Slot** field in each label is updated accordingly
 
-**Updating the Name of a Namespace Description** 
+  b. All new labels are written into their free slots
+
+  c. The new Index Block is constructed so the new label slots are no longer marked free, the sequence number is advanced as shown in **Figure Z: Cyclic Sequence Numbers in Label Index Block** in the **Seq** description, and then the new Index Block is written over the inactive Index Block location (making this location the new active Index Block if the write succeeds) 
+
+
+.. _Updating-the-Name-of-a-Namespace-Description-protocols-media-access:
+
+Updating the Name of a Namespace Description
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ 
 
 **Updating Local Labels** 
 
@@ -7169,24 +7616,23 @@ To update the Name field associated with a non-Local Namespace, the software mus
 If the above steps are interrupted unexpectedly, the recovery steps in Recovery Steps for a Non-Local Label Set Description handle the case where a Name update is incomplete and finish the update.
 
 
-.. _efi-ufs-device-config-protocol:
+.. _efi-ufs-device-config-protocol-protocols-media-access:
 
 EFI UFS Device Config Protocol
 ------------------------------
 
 
-.. _efi-ufs-device-config-protocol:
-
 EFI_UFS_DEVICE_CONFIG_PROTOCOL
 ##############################
 
+
 **Summary**
 
-User invokes this protocol to access the UFS device* *descriptors/flags/attributes and configure UFS device behavior.
+User invokes this protocol to access the UFS device descriptors/flags/attributes and configure UFS device behavior.
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_UFS_DEVICE_CONFIG_GUID \
     { 0xb81bfab0, 0xeb3, 0x4cf9, \
@@ -7194,7 +7640,7 @@ User invokes this protocol to access the UFS device* *descriptors/flags/attribut
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct  _EFI_UFS_DEVICE_CONFIG_PROTOCOL {
      EFI_UFS_DEVICE_CONFIG_RW_DESCRIPTOR        RwUfsDescriptor;
@@ -7202,9 +7648,8 @@ User invokes this protocol to access the UFS device* *descriptors/flags/attribut
      EFI_UFS_DEVICE_CONFIG_RW_ATTRIBUTE         RwUfsAttribute;
    } EFI_UFS_DEVICE_CONFIG_PROTOCOL;
 
-.. _members:
 
-Members
+**Members**
 
 RwUfsDescriptor
   Read or write specified device descriptor of a UFS device.
@@ -7215,23 +7660,26 @@ RwUfsFlag
 RwUfsAttribute
   Read or write specified attribute of a UFS device.
 
+
 **Description**
 
 This protocol aims at defining a standard interface for UEFI drivers and applications to access UFS device descriptors/flags/attributes and configure the UFS device behavior.
 
 
-.. _efi-ufs-device-config-protocol-rwufsdescriptor:
+.. _efi-ufs-device-config-protocol-rwufsdescriptor-protocols-media-access:
 
 EFI_UFS_DEVICE_CONFIG_PROTOCOL.RwUfsDescriptor()
 ################################################
+
 
 **Summary**
 
 This function is used to read or write specified device descriptor of a UFS device.
 
+
 **Prototype**
 
-::
+.. code-block::
   
    typedef   
    EFI_STATUS   
@@ -7245,6 +7693,7 @@ This function is used to read or write specified device descriptor of a UFS devi
      IN OUT UINT32                                    *DescSize,   
    );
   
+
 **Parameters**
 
 This
@@ -7268,9 +7717,11 @@ Descriptor
 DescSize
   The size of device descriptor buffer. On input, the size, in bytes, of the data buffer specified by Descriptor. On output, the number of bytes that were actually transferred.
 
+
 **Description**
 
 The RwUfsDescriptor function is used to read/write UFS device descriptors. The consumer of this API is responsible for allocating the data buffer pointed by Descriptor. 
+
 
 **Status Codes Returned**
 
@@ -7288,18 +7739,20 @@ The RwUfsDescriptor function is used to read/write UFS device descriptors. The c
      - The device descriptor is not read/written successfully.
 
 
-.. _efi-ufs-device-config-protocol-rwufsflag:
+.. _efi-ufs-device-config-protocol-rwufsflag-protocols-media-access:
 
 EFI_UFS_DEVICE_CONFIG_PROTOCOL.RwUfsFlag()
-#########################################
+##########################################
+
 
 **Summary**
 
 This function is used to read or write specified flag of a UFS device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
    EFI_STATUS  
@@ -7310,6 +7763,7 @@ This function is used to read or write specified flag of a UFS device.
      IN OUT UINT8                              *Flag,  
   );
   
+
 **Parameters**
 
 This
@@ -7324,9 +7778,11 @@ FlagId
 Flag
   The buffer to set or clear flag.
 
+
 **Description**
 
-The RwUfsFlag function is used to read/write UFS flag descriptors. The consumer of this API is responsible for allocating the buffer pointed by Flag. The buffer size is 1 byte as UFS flag descriptor is just a single Boolean value that represents a TRUE or FALSE, ‘0’ or ‘1’, ON or OFF type of value.
+The RwUfsFlag function is used to read/write UFS flag descriptors. The consumer of this API is responsible for allocating the buffer pointed by Flag. The buffer size is 1 byte as UFS flag descriptor is just a single Boolean value that represents a **TRUE** or **FALSE**, ‘0’ or ‘1’, ON or OFF type of value.
+
 
 **Status Codes Returned**
 
@@ -7344,18 +7800,20 @@ The RwUfsFlag function is used to read/write UFS flag descriptors. The consumer 
      - The flag is not set/clear successfully.
 
 
-.. _efi-ufs-device-config-protocol-rwufsattribute:
+.. _efi-ufs-device-config-protocol-rwufsattribute-protocols-media-access:
 
 EFI_UFS_DEVICE_CONFIG_PROTOCOL.RwUfsAttribute()
-##############################################
+###############################################
+
 
 **Summary**
 
 This function is used to read or write specified attribute of a UFS device.
 
+
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef  
   EFI_STATUS  
@@ -7369,6 +7827,7 @@ This function is used to read or write specified attribute of a UFS device.
     IN OUT UINT32                                *AttrSize,  
   );
   
+
 **Parameters**
 
 This
@@ -7392,9 +7851,11 @@ Attribute
 AttrSize
   The size of Attribute buffer. On input, the size, in bytes, of the data buffer specified by Attribute. On output, the number of bytes that were actually transferred.
 
+
 **Description**
 
-The RwUfsAttribute function is used to read/write UFS attributes. The consumer of this API is responsible for allocating the data buffer pointed by Attribute.
+The *RwUfsAttribute* function is used to read/write UFS attributes. The consumer of this API is responsible for allocating the data buffer pointed by *Attribute*.
+
 
 **Status Codes Returned**
 
@@ -7409,4 +7870,4 @@ The RwUfsAttribute function is used to read/write UFS attributes. The consumer o
    * - EFI_INVALID_PARAMETER
      - AttrId, Index and Selector are invalid combination to point to a type of UFS attribute.
    * - EFI_DEVICE_ERROR
-     - The attribute is not read/written successfully.
+     - The attribute is not read/written successfully. 

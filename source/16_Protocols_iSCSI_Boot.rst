@@ -1,11 +1,10 @@
 
-.. _protocols-iscsi-boot:
+.. _protocols-iscsi-boot-protocols-iscsi-boot:
 
 Protocols — iSCSI Boot 
 =======================
 
-
-.. _overview
+.. _overview-protocols-iscsi-boot
 
 Overview
 --------
@@ -15,7 +14,7 @@ The iSCSI protocol defines a transport for SCSI data over TCP/IP. It also provid
 Similar to other existing mass storage protocols like Fibre Channel and parallel SCSI, boot over iSCSI is an important functionality. This document will attempt to capture the various cases for iSCSI boot and common up with generic EFI protocol changes to address them.
 
 
-.. _iscsi-uefi-driver-layering:
+.. _iscsi-uefi-driver-layering-protocols-iscsi-boot:
 
 iSCSI UEFI Driver Layering
 ##########################
@@ -36,11 +35,10 @@ To help in detecting iSCSI UEFI Drivers and their capabilities, the iSCSI UEFI d
 EFI iSCSI Initiator Name Protocol
 ---------------------------------
 
-This protocol sets and obtains the iSCSI Initiator Name. The iSCSI Initiator Name protocol builds a default iSCSI name. The iSCSI name configures using the programming interfaces defined below. Successive configuration of the iSCSI initiator name overwrites the previously existing name. Once overwritten, the previous name will not be retrievable. Setting an iSCSI name string that is zero length is illegal. The maximum size of the iSCSI Initiator Name is 224 bytes (including the NULL terminator).
+This protocol sets and obtains the iSCSI Initiator Name. The iSCSI Initiator Name protocol builds a default iSCSI name. The iSCSI name configures using the programming interfaces defined below. Successive configuration of the iSCSI initiator name overwrites the previously existing name. Once overwritten, the previous name will not be retrievable. Setting an iSCSI name string that is zero length is illegal. The maximum size of the iSCSI Initiator Name is 224 bytes (including the **NULL** terminator).
 
 
-.. _efi_iscsi_initiator_name_protocol:
-
+.. _efi-iscsi-initiator-name-protocol-protocols-iscsi-boot:
 
 EFI_ISCSI_INITIATOR_NAME_PROTOCOL
 #################################
@@ -53,7 +51,7 @@ iSCSI Initiator Name Protocol for setting and obtaining the iSCSI Initiator Name
 
 **GUID**
 
-::
+.. code-block::
 
    #define EFI_ISCSI_INITIATOR_NAME_PROTOCOL_GUID \
      {0x59324945, 0xec44, 0x4c0d, \
@@ -62,7 +60,7 @@ iSCSI Initiator Name Protocol for setting and obtaining the iSCSI Initiator Name
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
    typedef struct _EFI_ISCSI_INITIATOR_NAME_PROTOCOL {
      EFI_ISCSI_INITIATOR_NAME_GET                    Get;
@@ -84,7 +82,7 @@ Set
 The *EFI_ISCSI_INIT_NAME_PROTOCOL* provides the ability to get and set the iSCSI Initiator Name.
 
 
-.. _efi_iscsi_initiator_name_protocol. get:
+.. _efi-iscsi-initiator-name-protocol-get-protocols-iscsi-boot:
 
 EFI_ISCSI_INITIATOR_NAME_PROTOCOL. Get()
 ########################################
@@ -97,7 +95,7 @@ Retrieves the current set value of iSCSI Initiator Name.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef EFI_STATUS
    (EFIAPI *EFI_ISCSI_INITIATOR_NAME_GET) (
@@ -135,14 +133,14 @@ This function will retrieve the iSCSI Initiator Name from Non-volatile memory.
    * - EFI_BUFFER_TOO_SMALL
      - *BufferSize* is too small for the result. *BufferSize* will be updated with the size required to complete the request. *Buffer* will not be affected.
    * - EFI_INVALID_PARAMETER
-     - *BufferSize* is *NULL* . *BufferSize* and *Buffer* will not be affected.
+     - *BufferSize* is **NULL**. *BufferSize* and *Buffer* will not be affected.
    * - EFI_INVALID_PARAMETER
-     - *Buffer* is *NULL* . *BufferSize* and *Buffer* will not be affected.
+     - *Buffer* is **NULL**. *BufferSize* and *Buffer* will not be affected.
    * - EFI_DEVICE_ERROR
      - The iSCSI initiator name could not be retrieved due to a hardware error.
 
 
-.. _efi_iscsi_initiator_name_protocol.set:
+.. _efi-iscsi-initiator-name-protocol-set-protocols-iscsi-boot:
 
 
 EFI_ISCSI_INITIATOR_NAME_PROTOCOL.Set()
@@ -156,7 +154,7 @@ Sets the iSCSI Initiator Name.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
    typedef EFI_STATUS
    (EFIAPI *EFI_ISCSI_INITIATOR_NAME_SET) (
@@ -196,9 +194,9 @@ This function will set the iSCSI Initiator Name into Non-volatile memory.
    * - EFI_INVALID_PARAMETER
      - *BufferSize* exceeds the maximum allowed limit. *BufferSize* will be updated with the maximum size required to complete the request.
    * - EFI_INVALID_PARAMETER
-     - *Buffersize* is *NULL* . *BufferSize* and *Buffer* will not be affected
+     - *Buffersize* is **NULL**. *BufferSize* and *Buffer* will not be affected
    * - EFI_INVALID_PARAMETER
-     - *Buffer* is *NULL* . *BufferSize* and *Buffer* will not be affected.
+     - *Buffer* is **NULL**. *BufferSize* and *Buffer* will not be affected.
    * - EFI_DEVICE_ERROR
      - The data could not be stored due to a hardware error.
    * - EFI_OUT_OF_RESOURCES

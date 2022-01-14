@@ -1,5 +1,5 @@
 
-.. _protocols-device-path-protocol:
+.. _protocols-device-path-protocol-protocols-device-path-protocol:
 
 Protocols -- Device Path Protocol
 =================================
@@ -7,7 +7,7 @@ Protocols -- Device Path Protocol
 This section contains the definition of the device path protocol and the information needed to construct and manage device paths in the UEFI environment. A device path is constructed and used by the firmware to convey the location of important devices, such as the boot device and console, consistent with the software-visible topology of the system.
 
 
-.. _device-path-overview:
+.. _device-path-overview-protocols-device-path-protocol:
 
 Device Path Overview
 --------------------
@@ -21,60 +21,48 @@ A Device Path is designed to make maximum leverage of the ACPI name space. One o
 The Device Path was designed so that the OS loader and the operating system could tell which devices the platform firmware was using as boot devices. This allows the operating system to maintain a view of the system that is consistent with the platform firmware. An example of this is a “headless” system that is using a network connection as the boot device and console. In such a case, the firmware will convey to the operating system the network adapter and network protocol information being used as the console and boot device in the device path for these devices.
 
 
-.. _efi-device-path-protocol:
-
+.. _efi-device-path-protocol-protocols-device-path-protocol:
 
 EFI Device Path Protocol
 ------------------------
 
 This section provides a detailed description of EFI_DEVICE_PATH_PROTOCOL.
 
-.. ProtocolTitle
-
-.. _efi_device_path_protocol:
-
-
-EFI_DEVICE_PATH_PROTOCOL
 
 **Summary**
 
 Can be used on any device handle to obtain generic path/location information concerning the physical device or logical device. If the handle does not logically map to a physical device, the handle may not necessarily support the device path protocol. The device path describes the location of the device the handle is for. The size of the Device Path can be determined from the structures that make up the Device Path.
 
-.. _guid:
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_DEVICE_PATH_PROTOCOL_GUID \
     {0x09576e91,0x6d3f,0x11d2,\
       {0x8e,0x39,0x00,0xa0,0xc9,0x69,0x72,0x3b}}
 
 
-.. _protocol-interface-structure:
-
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
   //******************************************************
   // EFI_DEVICE_PATH_PROTOCOL
   //******************************************************
-  typedef struct \_EFI_DEVICE_PATH_PROTOCOL {
+  typedef struct _EFI_DEVICE_PATH_PROTOCOL {
     UINT8           Type;
     UINT8           SubType;
     UINT8           Length[2];
    } EFI_DEVICE_PATH_PROTOCOL;
 
-.. _description:
 
 **Description**
 
-The executing UEFI Image may use the device path to match its own device drivers to the particular device. Note that the executing UEFI OS loader and UEFI application images must access all physical devices via Boot Services device handles until See :ref:`efi_boot_services.exitbootservices_../../services_boot_services`  is successfully called. A UEFI driver may access only a physical device for which it provides functionality.
+The executing UEFI Image may use the device path to match its own device drivers to the particular device. Note that the executing UEFI OS loader and UEFI application images must access all physical devices via Boot Services device handles until :ref:`efi-boot-services-exitbootservices-services-boot-services`  is successfully called. A UEFI driver may access only a physical device for which it provides functionality.
 
-..  TODO LINK above
-.. _device-path-nodes:
 
+.. _device-path-nodes-protocols-device-path-protocol:
 
 Device Path Nodes
 -----------------
@@ -85,19 +73,22 @@ There are six major types of Device Path nodes:
 -  ACPI Device Path. This Device Path is used to describe devices whose enumeration is not described in an industry-standard fashion. These devices must be described using ACPI AML in the ACPI name space; this Device Path is a linkage to the ACPI name space.
 -  Messaging Device Path. This Device Path is used to describe the connection of devices outside the resource domain of the system. This Device Path can describe physical messaging information such as a SCSI ID, or abstract information such as networking protocol IP addresses.
 -  Media Device Path. This Device Path is used to describe the portion of a medium that is being abstracted by a boot service. For example, a Media Device Path could define which partition on a hard drive was being used.
--  BIOS Boot Specification Device Path. This Device Path is used to point to boot legacy operating systems; it is based on the BIOS Boot Specification Version 1.01. Refer to  See `References`_ for details on obtaining this specification.
+-  BIOS Boot Specification Device Path. This Device Path is used to point to boot legacy operating systems; it is based on the BIOS Boot Specification Version 1.01. Refer to  Appendix Q — References` for details on obtaining this specification.
 -  End of Hardware Device Path. Depending on the Sub-Type, this Device Path node is used to indicate the end of the Device Path instance or Device Path structure.
 
-.. _generic-device-path-structures:
+.. _ TODO fix link for Appendix Q References above
 
+.. _generic-device-path-structures-protocols-device-path-protocol:
 
 Generic Device Path Structures
 ##############################
 
-A Device Path is a variable-length binary structure that is made up of variable-length generic Device Path nodes.  See :ref:`generic-device-path-node-structure_protocols_device_path_protocol`  defines the structure of a variable-length generic Device Path node and the lengths of its components. The table defines the type and sub-type values corresponding to the Device Paths described in  See :ref:` device-path-nodes_protocols_device_path_protocol`; all other type and sub-type values are Reserved.
+A Device Path is a variable-length binary structure that is made up of variable-length generic Device Path nodes. :ref:`generic-device-path-node-structure-protocols-device-path-protocol`  defines the structure of a variable-length generic Device Path node and the lengths of its components. The table (below) defines the type and sub-type values corresponding to the Device Paths described in :ref:`device-path-nodes-protocols-device-path-protocol`; all other type and sub-type values are Reserved.
 
-.. list-table:: **Generic Device Path Node Structure**
-   :name: generic-device-path-node-structure
+
+.. _generic-device-path-node-structure-protocols-device-path-protocol:
+
+.. list-table:: Generic Device Path Node Structure
    :widths: 20 5 5 30
 
    * - **Mnemonic**
@@ -116,7 +107,7 @@ A Device Path is a variable-length binary structure that is made up of variable-
    * - Sub-Type
      - 1
      - 1
-     - Sub-Type - Varies by Type. (See :ref:`device-path-end-stru-cture_protocols_device_path_protocol.htm#38737` .)
+     - Sub-Type - Varies by Type. (See table below)
    * - Length
      - 2
      - 2
@@ -126,18 +117,17 @@ A Device Path is a variable-length binary structure that is made up of variable-
      - n
      - Specific Device Path data. Type and Sub-Type define type of data. Size of data is included in Length.
 
-..  TODO LINK above TYPE Sub-type - varies by Type
 
 A Device Path is a series of generic Device Path nodes. The first Device Path node starts at byte offset zero of the Device Path. The next Device Path node starts at the end of the previous Device Path node. Therefore all nodes are byte-packed data structures that may appear on any byte boundary. All code references to device path notes must assume all fields are unaligned. Since every Device Path node contains a length field in a known place, it is possible to traverse Device Path nodes that are of an unknown type. There is no limit to the number, type, or sequence of nodes in a Device Path.
 
-A Device Path is terminated by an End of Hardware Device Path node. This type of node has two sub-types (  See :ref:`device-path-end-structure_protocols_device_path_protocol` ):
+A Device Path is terminated by an End of Hardware Device Path node. This type of node has two sub-types ( :ref:`device-path-end-structure-protocols-device-path-protocols`):
 
 -  *End This Instance of a Device Path* (sub-type 0x01). This type of node terminates one Device Path instance and denotes the start of another. This is only required when an environment variable represents multiple devices. An example of this would be the *ConsoleOut* environment variable that consists of both a VGA console and serial output console. This variable would describe a console output stream that is sent to both VGA and serial concurrently and thus has a Device Path that contains two complete Device Paths.
 
 -  *End Entire Device Path* (sub-type 0xFF). This type of node terminates an entire Device Path. Software searches for this sub-type to find the end of a Device Path. All Device Paths must end with this sub-type.
 
-.. list-table:: **Device Path End Structure**
-   :name: device-path-end-structure
+.. list-table:: Device Path End Structure
+   :name: device-path-end-structure-protocols-device-path-protocols
    :widths: 10 5 5 30 
 
    * - **Mnemonic**
@@ -157,16 +147,16 @@ A Device Path is terminated by an End of Hardware Device Path node. This type of
      - 2
      - Length of this structure in bytes. Length is 4 bytes.
 
-.. _hardware-device-path:
 
+.. _hardware-device-path-protocols-device-path-protocol:
 
 Hardware Device Path
 ####################
 
 This Device Path defines how a device is attached to the resource domain of a system, where resource domain is simply the shared memory, memory mapped I/O, and I/O space of the system. It is possible to have multiple levels of Hardware Device Path such as a PCCARD device that was attached to a PCCARD PCI controller.
 
-.. _pci-device-path:
 
+.. _pci-device-path-protocols-device-path-protocol:
 
 PCI Device Path
 $$$$$$$$$$$$$$$
@@ -179,8 +169,7 @@ The Device Path for PCI defines the path to the PCI configuration space address 
 
 The PCI Device Path entry must be preceded by an ACPI Device Path entry that uniquely identifies the PCI root bus. The programming of root PCI bridges is not defined by any PCI specification and this is why an ACPI Device Path entry is required.
 
-.. list-table:: **PCI Device Path**
-   :name: pci-device-path
+.. list-table:: PCI Device Path
    :widths: 20 5 5 30
 
    * - **Mnemonic**
@@ -208,14 +197,15 @@ The PCI Device Path entry must be preceded by an ACPI Device Path entry that uni
      - 1
      - PCI Device Number
 
-.. _pccard-device-path:
 
+.. _pccard-device-path-protocols-device-path-protocol:
 
 PCCARD Device Path
 $$$$$$$$$$$$$$$$$$
 
-.. list-table:: **PCCARD Device Path**
-   :name: pccard-device-path
+**Pccard Device Path**
+
+.. list-table:: 
    :widths: 20 5 5 30
 
 
@@ -240,15 +230,16 @@ $$$$$$$$$$$$$$$$$$
      - 1
      - Function Number (0 = First Function)
 
-.. _memory-mapped-device-path:
 
+.. _memory-mapped-device-path-protocols-device-path-protocol:
 
 Memory Mapped Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **Memory Mapped Device Path**
-   :name: memory-mapped-device-path
+
+.. list-table:: Memory Mapped Device Path
    :widths: 20 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -269,7 +260,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
    * - Memory Type
      - 4
      - 4
-     - EFI_MEMORY_TYPE. Type EFI_MEMORY_TYPE is defined in the  See :ref:`efi_boo-t_services.allo-catepages_../../services%20boot_services` function description.
+     - EFI_MEMORY_TYPE. Type EFI_MEMORY_TYPE is defined in the :ref:`efi-boot-services-allocatepages-services-boot-services` function description.
    * - Start Address
      - 8
      - 8
@@ -280,19 +271,18 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
      - Ending Memory Address.
 
 
-..  TODO LINK above EFI_MEMORY_TYPE. Type
-
-.. _vendor-device-path:
-
+.. _vendor-device-path-protocols-device-path-protocol:
 
 Vendor Device Path
 $$$$$$$$$$$$$$$$$$
 
 The Vendor Device Path allows the creation of vendor-defined Device Paths. A vendor must allocate a Vendor GUID for a Device Path. The Vendor GUID can then be used to define the contents on the n bytes that follow in the Vendor Device Path node.
 
-.. list-table:: **Vendor-Defined Device Path**
-   :name: vendor-defined-device-path
+
+
+.. list-table:: Vendor-Defined Device Path
    :widths: 20 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -319,15 +309,15 @@ The Vendor Device Path allows the creation of vendor-defined Device Paths. A ven
      - n
      - Vendor-defined variable size data.
 
-.. _controller-device-path:
 
+.. _controller-device-path-protocols-device-path-protocol:
 
 Controller Device Path
 $$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **Controller Device Path**
-   :name: controller-device-path
+.. list-table:: Controller Device Path 
    :widths: 10 10 10 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -350,17 +340,19 @@ $$$$$$$$$$$$$$$$$$$$$$
      - 4
      - Controller number.
 
-.. _bmc-device-path:
 
+.. _bmc-device-path-protocols-device-path-protocol:
 
 BMC Device Path
 $$$$$$$$$$$$$$$
 
 The Device Path for a Baseboard Management Controller (BMC) host interface.
 
-.. list-table:: **BMC Device Path**
-   :name: bmc-device-path
+
+
+.. list-table:: BMC Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -388,32 +380,30 @@ The Device Path for a Baseboard Management Controller (BMC) host interface.
      - Base address (either memory-mapped or I/O) of the BMC.  If the le ast-significant bit of the field is a 1, the address is in  I/O space; otherwise, the address is memory-mapped. Refer to the IPMI Interface Specification for usage details.
 
 
-.. _acpi-device-path:
-
+.. _acpi-device-path-protocols-device-path-protocol:
 
 ACPI Device Path
 ################
 
-This Device Path contains ACPI Device IDs that represent a device’s Plug and Play Hardware ID and its corresponding unique persistent ID. The ACPI IDs are stored in the ACPI \_HID, \_CID, and \_UID device identification objects that are associated with a device. The ACPI Device Path contains
-values that must match exactly the ACPI name space that is provided by the platform firmware to the operating system. Refer to the ACPI specification for a complete description of the \_HID, \_CID, and \_UID device identification objects.
+This Device Path contains ACPI Device IDs that represent a device’s Plug and Play Hardware ID and its corresponding unique persistent ID. The ACPI IDs are stored in the ACPI _HID, _CID, and _UID device identification objects that are associated with a device. The ACPI Device Path contains values that must match exactly the ACPI name space that is provided by the platform firmware to the operating system. Refer to the ACPI specification for a complete description of the _HID, _CID, and _UID device identification objects.
 
-The \_HID and \_CID values are optional device identification objects that appear in the ACPI name space. If only \_HID is present, the \_HID must be used to describe any device that will be enumerated by the ACPI driver. The \_CID, if present, contains information that is important for the OS to attach generic driver (e.g., PCI Bus Driver), while the \_HID contains information important for the OS to attach device-specific driver. The ACPI bus driver only enumerates a device when no standard bus enumerator exists for a device.
+The _HID and _CID values are optional device identification objects that appear in the ACPI name space. If only _HID is present, the _HID must be used to describe any device that will be enumerated by the ACPI driver. The _CID, if present, contains information that is important for the OS to attach generic driver (e.g., PCI Bus Driver), while the _HID contains information important for the OS to attach device-specific driver. The ACPI bus driver only enumerates a device when no standard bus enumerator exists for a device.
 
-The \_UID object provides the OS with a serial number-style ID for a device that does not change across reboots. The object is optional, but is required when a system contains two devices that report the same \_HID. The \_UID only needs to be unique among all device objects with the same \_HID value. If no \_UID exists in the APCI name space for a \_HID the value of zero must be stored in the \_UID field of the ACPI Device Path.
+The _UID object provides the OS with a serial number-style ID for a device that does not change across reboots. The object is optional, but is required when a system contains two devices that report the same _HID. The _UID only needs to be unique among all device objects with the same _HID value. If no _UID exists in the APCI name space for a _HID the value of zero must be stored in the _UID field of the ACPI Device Path.
 
-The ACPI Device Path is only used to describe devices that are not defined by a Hardware Device Path. An \_HID (along with \_CID if present) is required to represent a PCI root bridge, since the PCI specification does not define the programming model for a PCI root bridge. There are two subtypes of the ACPI Device Path: a simple subtype that only includes the \_HID and \_UID fields, and an extended subtype that includes the \_HID, \_CID, and \_UID fields. 
+The ACPI Device Path is only used to describe devices that are not defined by a Hardware Device Path. An _HID (along with _CID if present) is required to represent a PCI root bridge, since the PCI specification does not define the programming model for a PCI root bridge. There are two subtypes of the ACPI Device Path: a simple subtype that only includes the _HID and _UID fields, and an extended subtype that includes the _HID, _CID, and _UID fields. 
 
-The ACPI Device Path node only supports numeric 32-bit values for the \_HID and \_UID values. The Expanded ACPI Device Path node supports both numeric and string values for the \_HID, \_UID, and \_CID values. As a result, the ACPI Device Path node is smaller and should be used if possible to reduce the size of device paths that may potentially be stored in nonvolatile storage. If a string value is required for the \_HID field, or a string value is required for the \_UID field, or a \_CID field is required, then the Expanded ACPI Device Path node must be used. If a string field of the Expanded ACPI Device Path node is present, then the corresponding numeric field is ignored.
+The ACPI Device Path node only supports numeric 32-bit values for the _HID and _UID values. The Expanded ACPI Device Path node supports both numeric and string values for the _HID, _UID, and _CID values. As a result, the ACPI Device Path node is smaller and should be used if possible to reduce the size of device paths that may potentially be stored in nonvolatile storage. If a string value is required for the _HID field, or a string value is required for the _UID field, or a _CID field is required, then the Expanded ACPI Device Path node must be used. If a string field of the Expanded ACPI Device Path node is present, then the corresponding numeric field is ignored.
 
-The \_HID and \_CID fields in the ACPI Device Path node and Expanded ACPI Device Path node are stored as a 32-bit compressed EISA-type IDs. The following macro can be used to compute these EISA-type IDs from a Plug and Play Hardware ID. The Plug and Play Hardware IDs used to compute the \_HID and \_CID fields in the EFI device path nodes must match the Plug and Play Hardware IDs used to build the matching entries in the ACPI tables. The compressed EISA-type IDs produced by this macro differ from the compressed EISA-type IDs stored in ACPI tables. As a result, the compressed EISA-type IDs from the ACPI Device Path nodes cannot be directly compared to the compressed EISA-type IDs from the ACPI table. 
+The _HID and _CID fields in the ACPI Device Path node and Expanded ACPI Device Path node are stored as a 32-bit compressed EISA-type IDs. The following macro can be used to compute these EISA-type IDs from a Plug and Play Hardware ID. The Plug and Play Hardware IDs used to compute the _HID and _CID fields in the EFI device path nodes must match the Plug and Play Hardware IDs used to build the matching entries in the ACPI tables. The compressed EISA-type IDs produced by this macro differ from the compressed EISA-type IDs stored in ACPI tables. As a result, the compressed EISA-type IDs from the ACPI Device Path nodes cannot be directly compared to the compressed EISA-type IDs from the ACPI table. 
 
-::
+.. code-block::
 
   #define EFI_PNP_ID(ID) (UINT32)(((ID) << 16) | 0x41D0)
   #define EISA_PNP_ID(ID) EFI_PNP_ID(ID)
 
-.. list-table:: **ACPI Device Path**
-   :name: acpi-device-path
+
+.. list-table:: ACPI Device Path
    :widths: 10 5 5 30
    :class: longtable 
 
@@ -433,7 +423,7 @@ The \_HID and \_CID fields in the ACPI Device Path node and Expanded ACPI Device
      - 2
      - 2
      - Length of this structure in bytes. Length is 12 bytes.
-   * - \_HID
+   * - _HID
      - 4
      - 4
      - Device’s PnP hardware ID stored in a numeric 32-bit compressed EISA-type ID. This value must match the corresponding _HID in the ACPI name space.
@@ -443,8 +433,10 @@ The \_HID and \_CID fields in the ACPI Device Path node and Expanded ACPI Device
      - Unique ID that is required by ACPI if two devices have the same _HID. This value must also match the corresponding _UID/_HID pair in the ACPI name space. Only the 32-bit numeric value type of _UID is supported; thus strings must not be used for the _UID in the ACPI name space.
 
 
-.. list-table:: **Expanded ACPI Device Path**
-   :name: expanded-acpi-device-path
+
+
+.. list-table:: Expanded ACPI Device Path
+   :name: expanded-acpi-device-path-protocols-device-path-protocol
    :widths: 10 5 5 30
    :class: longtable 
 
@@ -472,7 +464,7 @@ The \_HID and \_CID fields in the ACPI Device Path node and Expanded ACPI Device
      - 8
      - 4
      - Unique ID that is required by ACPI if two devices have the same _HID. This value must also match the corresponding _UID/_HID pair in the ACPI name space.
-   * - \_CID
+   * - _CID
      - 12
      - 4
      - Device’s compatible PnP hardware ID stored in a numeric 32-bit compressed EISA-type ID. This value must match at least one of the compatible device IDs returned by the corresponding _CID in the ACPI name space.
@@ -483,23 +475,25 @@ The \_HID and \_CID fields in the ACPI Device Path node and Expanded ACPI Device
    * - _UIDSTR
      - Varies
      - >=1
-     - Unique ID that is required by ACPI if two devices have the same _HID. This value must also match the corresponding _UID/_HID pair in the ACPI name space. This value is stored as a null-terminated ASCII string. If the length of this string not including the null-terminator is 0, then the _UID field is used. If the length of this null-terminated string is greater than 0, then this field supersedes the \_UID field. The Byte Offset of this field can be computed by adding 16 to the size of the _HIDSTR field.
+     - Unique ID that is required by ACPI if two devices have the same _HID. This value must also match the corresponding _UID/_HID pair in the ACPI name space. This value is stored as a null-terminated ASCII string. If the length of this string not including the null-terminator is 0, then the _UID field is used. If the length of this null-terminated string is greater than 0, then this field supersedes the _UID field. The Byte Offset of this field can be computed by adding 16 to the size of the _HIDSTR field.
    * - _CIDSTR
      - Varies
      - >=1
      - Device’s compatible PnP hardware ID stored as a null-terminated ASCII string. This value must match at least one of the compatible device IDs returned by the corresponding _CID in the ACPI name space. If the length of this string not including the null-terminator is 0, then the _CID field is used. If the length of this null-terminated string is greater than 0, then this field supersedes the _CID field. The Byte Offset of this field can be computed by adding 16 to the sum of the sizes of the _HIDSTR and _UIDSTR fields.
 
-.. _acpi-_adr-device-path:
 
+.. _acpi-adr-device-path-protocols-device-path-protocol:
 
-ACPI \_ADR Device Path
+ACPI _ADR Device Path
 $$$$$$$$$$$$$$$$$$$$$$
 
-The \_ADR device path is used to contain video output device attributes to support the Graphics Output Protocol. The device path can contain multiple \_ADR entries if multiple video output devices are displaying the same output.
+The _ADR device path is used to contain video output device attributes to support the Graphics Output Protocol. The device path can contain multiple _ADR entries if multiple video output devices are displaying the same output.
 
-.. list-table:: **ACPI \_ADR Device Path**
-   :name: acpi-\_adr-device-path
+
+
+.. list-table:: ACPI _ADR Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -526,17 +520,19 @@ The \_ADR device path is used to contain video output device attributes to suppo
      - N
      - This device path may optionally contain more than one _ADR entry.
 
-.. _nvdimm-device-path:
 
+.. _nvdimm-device-path-protocols-device-path-protocol:
 
 NVDIMM Device Path
 $$$$$$$$$$$$$$$$$$
 
 This device path describes an NVDIMM device using the ACPI 6.0 specification defined NFIT Device Handle as the identifier.
 
-.. list-table:: **NVDIMM Device Path**
-   :name: nvdimm-device-path
+
+
+.. list-table:: NVDIMM Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -559,8 +555,8 @@ This device path describes an NVDIMM device using the ACPI 6.0 specification def
      - 4
      - NFIT Device Handle - Unique physical identifier. See ACPI Defined Devices and Device Specific Objects section, NVDIMM Devices sub-chapter for the specific definition of the fields utilized for this handle.
 
-.. _messaging-device-path:
 
+.. _messaging-device-path:
 
 Messaging Device Path
 #####################
@@ -571,15 +567,15 @@ Device Path can describe physical messaging information like
 SCSI ID, or abstract information like networking protocol IP
 addresses.
 
-.. _atapi-device-path:
 
+.. _atapi-device-path-protocols-device-path-protocol:
 
 ATAPI Device Path
 $$$$$$$$$$$$$$$$$
 
-.. list-table:: **ATAPI Device Path**
-   :name: atapi-device-path
+.. list-table:: ATAPI Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -612,15 +608,16 @@ $$$$$$$$$$$$$$$$$
 
 
 .. TODO: language in above table needs to be updated
-.. _scsi-device-path:
 
+
+.. _scsi-device-path-protocols-device-path-protocol:
 
 SCSI Device Path
 $$$$$$$$$$$$$$$$
 
-.. list-table:: **SCSI Device Path**
-   :name: scsi-device-path
+.. list-table:: SCSI Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -647,15 +644,16 @@ $$$$$$$$$$$$$$$$
      - 2
      - Logical Unit Number ( LUN)
 
-.. _fibre-channel-device-path:
 
+
+.. _fibre-channel-device-path-protocols-device-path-protocol:
 
 Fibre Channel Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **Fibre Channel Device Path**
-   :name: fibre-channel-device-path
+.. list-table:: Fibre Channel Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -687,9 +685,11 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
      - Fibre Channel Logical Unit Number
 
 
-.. list-table:: **Fibre Channel Ex Device Path**
-   :name: fibre-channel-ex-device-path
+
+
+.. list-table:: Fibre Channel Ex Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -725,12 +725,14 @@ The Fibre Channel Ex device path clarifies the definition of the Logical Unit Nu
 
 When the Fibre Channel Ex Device Path is used with the Extended SCSI Pass Thru Protocol the UINT64 LUN argument must be converted to the eight byte array Logical Unit Number field in the device path by treating the eight byte array as an EFI UINT64.For example a Logical Unit Number array of { 0,1,2,3,4,5,6,7 } becomes a UINT64 of 0x0706050403020100.
 
-When an application client displays or otherwise makes a 64-bit LUN visible to a user, it should be done in conformance with SAM-4. SAM-4 requires a LUN to be displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right) regardless of the internal representation of the LUN. UEFI defines all data structures a “little endian” and SCSI defines all data structures as “big endian”.Fibre Channel Ex Device Path Example shows an example device path for a Fibre Channel controller on a typical UEFI platform. This Fibre Channel Controller is connected to the port 0 of the root hub, and its interface number is 0. The Fibre Channel Host Controller is a PCI device whose PCI device number 0x1F and PCI function 0x00. So, the whole device path for this Fibre Channel Controller consists an ACPI Device Path Node, a PCI Device Path Node, a Fibre Channel Device Path Node and a Device Path End Structure. The \_HID and \_UID must match the ACPI table description of the PCI Root Bridge. The Fibre Channel WWN and LUN were picked to show byte order and they are not typical real world values. The shorthand notation for this device path is: 
+When an application client displays or otherwise makes a 64-bit LUN visible to a user, it should be done in conformance with SAM-4. SAM-4 requires a LUN to be displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right) regardless of the internal representation of the LUN. UEFI defines all data structures a “little endian” and SCSI defines all data structures as “big endian”.Fibre Channel Ex Device Path Example shows an example device path for a Fibre Channel controller on a typical UEFI platform. This Fibre Channel Controller is connected to the port 0 of the root hub, and its interface number is 0. The Fibre Channel Host Controller is a PCI device whose PCI device number 0x1F and PCI function 0x00. So, the whole device path for this Fibre Channel Controller consists an ACPI Device Path Node, a PCI Device Path Node, a Fibre Channel Device Path Node and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The Fibre Channel WWN and LUN were picked to show byte order and they are not typical real world values. The shorthand notation for this device path is: 
 
 PciRoot(0)/PCI(31,0)/FibreEx(0x0001020304050607, 0x0001020304050607)
 
-.. list-table:: **Fibre Channel Ex Device Path Example**
-   :name: fibre-channel-ex-device-path-example
+
+
+.. list-table:: Fibre Channel Ex Device Path Example
+   :name: fibre-channel-ex-device-path-example-protocols-device-path-protocol
    :widths: 5 5 5 30
    :class: longtable
 
@@ -867,15 +869,15 @@ PciRoot(0)/PCI(31,0)/FibreEx(0x0001020304050607, 0x0001020304050607)
      - 0x04
      - Length - 0x04 bytes
 
-.. _device-path:
 
+.. _1394-device-path-protocols-device-path-protocol:
 
 1394 Device Path
 $$$$$$$$$$$$$$$$
 
-.. list-table:: **1394 Device Path**
-   :name: 1394-device-path
+.. list-table:: 1394 Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -905,15 +907,15 @@ $$$$$$$$$$$$$$$$
 
 **Note**: :sup:`1` *The usage of the term GUID is per the 1394 specification. This is not the same as the* EFI_GUID *type defined in the EFI Specification*.
 
-.. _usb-device-paths:
 
+.. _usb-device-paths-protocols-device-path-protocol:
 
 USB Device Paths
 $$$$$$$$$$$$$$$$
 
-.. list-table:: **USB Device Path**
-   :name: usb-device-path
+.. list-table:: USB Device Paths
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -940,18 +942,19 @@ $$$$$$$$$$$$$$$$
      - 1
      - USB Interface Number
 
-.. _usb-device-path-example:
 
+.. _usb-device-path-example-protocols-device-path-protocol:
 
 USB Device Path Example
 %%%%%%%%%%%%%%%%%%%%%%%
 
-See :ref:`usb-device-path-examples_protocols_device_path_protocol`  shows an example device path for a USB controller on a desktop platform. This USB Controller is connected to the port 0 of the root hub, and its interface number is 0. The USB Host Controller is a PCI device whose PCI device number 0x1F and PCI function 0x02. So, the whole device path for this USB Controller consists an ACPI Device Path Node, a PCI Device Path Node, a USB Device Path Node and a Device Path End Structure. The \_HID and \_UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is: 
+`USB Device Path Example`_  shows an example device path for a USB controller on a desktop platform. This USB Controller is connected to the port 0 of the root hub, and its interface number is 0. The USB Host Controller is a PCI device whose PCI device number 0x1F and PCI function 0x02. So, the whole device path for this USB Controller consists an ACPI Device Path Node, a PCI Device Path Node, a USB Device Path Node and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is: 
 
 PciRoot(0)/PCI(31,2)/USB(0,0).
 
-.. list-table:: **USB Device Path Examples**
-   :name: usb-device-path-examples
+
+
+.. list-table:: USB Device Path Examples
    :widths: 5 5 5 30
    :class: longtable
 
@@ -1035,14 +1038,14 @@ PciRoot(0)/PCI(31,2)/USB(0,0).
 
 Another example is a USB Controller (interface number 0) that is connected to port 3 of a USB Hub Controller (interface number 0), and this USB Hub Controller is connected to the port 1 of the root hub. The shorthand notation for this device path is: 
 
-:: 
+.. code-block:: 
 
    PciRoot(0)/PCI(31,2)/USB(1,0)/USB(3,0). 
 
-See :ref:`usb-device-path-examples_protocols_device_path_protocol`  shows the device path for this USB Controller.
+See table (below) showing the device path for this USB Controller.
 
-.. list-table:: **Another USB Device Path Example**
-   :name: another-usb-device-path-example
+.. list-table:: Another USB Device Path Example
+   :name: another-usb-device-path-example-protocols-device-path-protocol
    :widths: 5 5 5 30
    :class: longtable
 
@@ -1143,14 +1146,13 @@ See :ref:`usb-device-path-examples_protocols_device_path_protocol`  shows the de
      - 0x04
      - Length - 0x04 bytes
 
-.. _sata-device-path:
 
+.. _sata-device-path-protocols-device-path-protocol:
 
 SATA Device Path
 $$$$$$$$$$$$$$$$
 
-.. list-table:: **SATA Device Path**
-   :name: sata-device-path
+.. list-table:: SATA Device Path
    :widths: 20 5 5 30
 
    * - **Mnemonic**
@@ -1182,8 +1184,8 @@ $$$$$$$$$$$$$$$$
      - 2
      - Logical Unit Number.
 
-.. _usb-device-paths-wwid:
 
+.. _usb-device-paths-wwid-protocols-device-path-protocol:
 
 USB Device Paths (WWID)
 $$$$$$$$$$$$$$$$$$$$$$$
@@ -1192,8 +1194,10 @@ This device path describes a USB device using its serial number.
 
 Specifications, such as the USB Mass Storage class, bulk-only transport subclass, require that some portion of the suffix of the device’s serial number be unique with respect to the vendor and product id for the device. So, in order to avoid confusion and overlap of WWID’s, the interface’s class, subclass, and protocol are included.
 
-.. list-table:: **USB WWID Device Path**
-   :name: usb-wwid-device-path
+.. _usb-wwid-device-path-protocols-device-path-protocol:
+
+
+.. list-table:: USB WWID Device Path
    :widths: 20 5 5 30
    :class: longtable
 
@@ -1231,25 +1235,26 @@ Specifications, such as the USB Mass Storage class, bulk-only transport subclass
      - Last 64-or-fewer UTF-16 characters of the USB serial number. The length of the string is determined by the Length field less the offset of the Serial Number field (10)
 
 
-Devices that do not have a serial number string must use with the USB Device Path (type 5) as described in  See :ref:`usb-device-paths_protocols_device_path_protocol` .
+Devices that do not have a serial number string must use the USB Device Path (type 5) as described in  :ref:`USB-Device-Path-Example-protocols-device-path-protocol`.
+
 
 Including the interface as part of this node allows distinction for multi-interface devices, e.g., an HID interface and a Mass Storage interface on the same device, or two Mass Storage interfaces.
 
-See :ref:`Load-Option-Processing`_ defines special rules for processing the USB WWID Device Path. These special rules enable a device location to change and still have the system boot from the device.
+:ref:`load-option-processing-boot-manager` defines special rules for processing the USB WWID Device Path. These special rules enable a device location to change and still have the system boot from the device.
 
-..  TODO LINK above Load-option-processing
 
-.. _device-logical-unit:
-
+.. _device-logical-unit-protocols-device-path-protocol:
 
 Device Logical Unit
 $$$$$$$$$$$$$$$$$$$
 
-For some classes of devices, such as USB Mass Storage, it is necessary to specify the Logical Unit Number (LUN), since a single device may have multiple logical units. In order to boot from one of these logical units of the device, the Device Logical Unit device node is appended to the device path. The EFI path node subtype is defined, as in  See :ref:`device-logical-unit_protocols_device_path_protocol` .
+For some classes of devices, such as USB Mass Storage, it is necessary to specify the Logical Unit Number (LUN), since a single device may have multiple logical units. In order to boot from one of these logical units of the device, the Device Logical Unit device node is appended to the device path. The EFI path node subtype is defined, as in the Table below.
 
-.. list-table:: **Device Logical Unit**
-   :name: device-logical-unit
+
+
+.. list-table:: Device Logical Unit
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1273,20 +1278,13 @@ For some classes of devices, such as USB Mass Storage, it is necessary to specif
      - Logical Unit Number for the interface
 
 
-See :ref:`Load-Option-Processing`_ defines special rules for processing the USB Class Device Path. These special rules enable a device location to change and still have the system recognize the device.
+:ref:`load-option-processing-boot-manager` defines special rules for processing the USB Class Device Path. These special rules enable a device location to change and still have the system recognize the device.
 
-See :ref:`Globally-Defined-Variables`_ defines how the *ConIn* , *ConOut* , and *ErrOut* variables are processed and contains special rules for processing the USB Class device path. These special rules allow all USB keyboards to be specified as valid input devices.
+:ref:`globally-defined-variables-boot-manager` defines how the *ConIn* , *ConOut* , and *ErrOut* variables are processed and contains special rules for processing the USB Class device path. These special rules allow all USB keyboards to be specified as valid input devices.
 
-..  TODO LINK above load-option-processiong and Globally-defined-variable
+.. _usb-class-device-path-protocols-device-path-protocol:
 
-.. _usb-device-path-class:
-
-
-USB Device Path (Class)
-$$$$$$$$$$$$$$$$$$$$$$$
-
-.. list-table:: **USB Class Device Path**
-   :name: usb-class-device-path
+.. list-table:: USB Class Device Path 
    :widths: 10 5 5 30
    :class: longtable
 
@@ -1327,15 +1325,15 @@ $$$$$$$$$$$$$$$$$$$$$$$
      - 1
      - The protocol code assigned by the USB-IF. A value of 0xFF will match any protocol code.
 
-.. _i2o-device-path:
 
+.. _i2o-device-path-protocols-device-path-protocol:
 
 I :sub:`2` O Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: I :sub:`2` O Device Path
-   :name: i2o-device-path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1358,14 +1356,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$
      - 4
      - Target ID (TID) for a device
 
-.. _mac-address-device-path:
 
+.. _mac-address-device-path-protocols-device-path-protocol:
 
 MAC Address Device Path
 $$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **MAC Address Device Path**
-   :name: mac-address-device-path
+.. list-table:: MAC Address Device Path
    :widths: 10 5 5 30
    :class: longtable
 
@@ -1394,16 +1391,16 @@ $$$$$$$$$$$$$$$$$$$$$$$
      - 1
      - Network interface type(i.e., 802.3, FDDI). See RFC 3232
 
-.. _ipv4-device-path:
 
+.. _ipv4-device-path-protocols-device-path-protocol:
 
 IPv4 Device Path
 $$$$$$$$$$$$$$$$
 
 Previous versions of the specification only defined a 19 byte IPv4 device path. To access fields at off-set 19 or greater, the size of the device path must be checked first.
 
-.. list-table:: **IPv4 Device Path**
-   :name: ipv4-device-path
+
+.. list-table:: IPv4 Device Path
    :widths: 10 5 5 30
    :class: longtable
 
@@ -1457,14 +1454,13 @@ Previous versions of the specification only defined a 19 byte IPv4 device path. 
      - 4
      - Subnet mask
 
-.. _ipv6-device-path:
 
+.. _ipv6-device-path-protocols-device-path-protocol:
 
 IPv6 Device Path
 $$$$$$$$$$$$$$$$
 
-.. list-table:: **IPv6 Device Path**
-   :name: ipv6-device-path
+.. list-table:: IPv6 Device Path
    :widths: 10 5 5 30
    :class: longtable
 
@@ -1519,15 +1515,15 @@ $$$$$$$$$$$$$$$$
      - 16
      - The Gateway IP Address
 
-.. _vlan-device-path-node:
 
+.. _vlan-device-path-node-protocols-device-path-protocol:
 
 2. VLAN device path node
 $$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **VLAN device path node**
-   :name: vlan-device-path-node
+.. list-table:: VLAN device path node
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1550,15 +1546,15 @@ $$$$$$$$$$$$$$$$$$$$$$$$
      - 2
      - VLAN identifier (0-4094)
 
-.. _infiniband-device-path:
 
+.. _infiniband-device-path-protocols-device-path-protocol:
 
 InfiniBand Device Path
 $$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **InfiniBand Device Path**
-   :name: infiniband-device-path
+.. list-table:: InfiniBand Device Path
    :widths: 20 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1606,15 +1602,15 @@ $$$$$$$$$$$$$$$$$$$$$$
 
 **Note**: *The usage of the terms GUID and GID is per the InfiniBand Specification. The term GUID is not the same as the* EFI_GUID *type defined in this EFI Specification*.
 
-.. _uart-device-path:
 
+.. _uart-device-path-protocols-device-path-protocol:
 
 UART Device Path
 $$$$$$$$$$$$$$$$$
 
-.. list-table:: **UART Device Path**
-   :name: uart-device-path
+.. list-table:: UART Device Path
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1664,14 +1660,13 @@ $$$$$$$$$$$$$$$$$
        | Stop Bits 0x03 - 2 Stop Bits
 
 
-.. _vendor-defined-messaging-device-path:
 
+.. _vendor-defined-messaging-device-path-protocols-device-path-protocol:
 
 Vendor-Defined Messaging Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **Vendor-Defined Messaging Device Path**
-   :name: vendor-defined-messaging-device-path
+.. list-table:: Vendor-Defined Messaging Device Path
    :widths: 20 5 5 30
    :class: longtable
 
@@ -1704,7 +1699,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 The following GUIDs are used with a Vendor-Defined Messaging Device Path to describe the transport protocol for use with PC-ANSI, VT-100, VT-100+, and VT-UTF8 terminals. Device paths can be constructed with this node as the last node in the device path. The rest of the device path describes the physical device that is being used to transmit and receive data. The PC-ANSI, VT-100, VT-100+, and VT-UTF8 GUIDs define the format of the data that is being sent though the physical device. Additional GUIDs can be generated to describe additional transport protocols.
 
 
-::
+.. code-block::
 
   #define EFI_PC_ANSI_GUID\
    {0xe0c14753,0xf9be,0x11d2,{0x9a,0x0c,0x00,0x90,0x27,0x3f,0xc1,0x4d}}
@@ -1718,22 +1713,24 @@ The following GUIDs are used with a Vendor-Defined Messaging Device Path to desc
   #define EFI_VT_UTF8_GUID\
    {0xad15a0d6,0x8bec,0x4acf,{0xa0,0x73,0xd0,0x1d,0xe7,0x7e,0x2d,0x88}}
 
-.. _uart-flow-control-messaging-path:
 
+.. _uart-flow-control-messaging-path-protocols-device-path-protocol:
 
 UART Flow Control Messaging Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The UART messaging device path defined in the EFI 1.02 specification does not contain a provision for flow control. Therefore, a new device path node is needed to declare flow control characteristics. It is a vendor-defined messaging node which may be appended to the UART node in a device path. It has the following definition: 
 
-::
+.. code-block::
 
   #define DEVICE_PATH_MESSAGING_UART_FLOW_CONTROL \
   {0x37499a9d,0x542f,0x4c89,{0xa0,0x26,0x35,0xda,0x14,0x20,0x94,0xe4}}
 
-.. list-table:: **UART Flow Control Messaging Device Path**
-   :name: uart-flow-control-messaging-device-path
+
+
+.. list-table:: UART Flow Control Messaging Device Path
    :widths: 10 5 5 40
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1766,23 +1763,23 @@ The UART messaging device path defined in the EFI 1.02 specification does not co
 
 A debugport driver that implements Xon/Xoff flow control would produce a device path similar to the following: 
 
-::
+.. code-block::
 
   PciRoot(0)/Pci(0x1f,0)/ACPI(PNP0501,0)/UART(115200,N,8,1)/UartFlowCtrl(2)/DebugPort()
 
 **Note**: *If no bits are set in the Flow_Control_Map, this indicates there is no flow control and is equivalent to leaving the flow control node out of the device path completely*.
 
-.. _serial-attached-scsi-sas-device-path:
 
+.. _serial-attached-scsi-sas-device-path-protocols-device-path-protocol:
 
 Serial Attached SCSI (SAS) Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This section defines the device node for Serial Attached SCSI (SAS) devices.
 
-.. list-table:: **Messaging Device Path Structure**
-   :name: messaging-device-path-structure
+.. list-table:: Messaging Device Path Structure
    :widths: 20 5 5 30
+   :name: messaging-device-path-structure-protocols-device-path-protocol
    :class: longtable
 
    * - **Mnemonic**
@@ -1828,13 +1825,13 @@ This section defines the device node for Serial Attached SCSI (SAS) devices.
 
 **Summary**
 
-The device node represented by the structure in  See :ref:`messaging-device-path-structure_protocols_device_path_protocol` (above) shall be appended after the Hardware Device Path node in the device path.
+The device node represented by the structure in the Table above shall be appended after the Hardware Device Path node in the device path.
 
 There are two cases for boot devices connected with SAS HBA’s. Each of the cases is described below with an example of the expected Device Path for these.
 
 -  SAS Device anywhere in an SAS domain accessed through SSP Protocol. 
 
-::
+.. code-block::
 
   PciRoot(0)/PCI(1,0)/Sas(0x31000004CF13F6BD, 0)
 
@@ -1846,17 +1843,18 @@ The third number is the Relative Target Port (RTP)
 
 -  SATA Device connected directly to a HBA port.
 
-::
+.. code-block::
 
   PciRoot(0)/PCI(1,0)/Sas(0x31000004CF13F6BD)
 
 The first number represents either a real SAS address reserved by the HBA for above connections, or a fake but unique SAS address generated by the HBA to represent the SATA device.
 
-.. _device-and-topology-information:
 
+.. _device-and-topology-information-protocols-device-path-protocol:
 
 Device and Topology Information
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 
 First Byte (At offset 40 into the structure):
 
@@ -1888,8 +1886,8 @@ Value 0x1 -> Expander Connect (Connected thru/via one or more Expanders)
 
 Value 0x2 and 0x3 > Reserved
 
-.. _device-and-topology-information-1:
 
+.. _device-and-topology-information-1-protocols-device-path-protocol:
 
 Device and Topology Information
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1900,8 +1898,8 @@ Bits 0-7: Internal Drive/Bay Id (Only applicable if Internal Drive is indicated 
 
 Value 0x0 thru 0xFF -> Drive 1 thru Drive 256
 
-.. _relative-target-port:
 
+.. _relative-target-port-protocols-device-path-protocol:
 
 Relative Target Port
 %%%%%%%%%%%%%%%%%%%%
@@ -1914,15 +1912,15 @@ This two-byte field shall contain the “Relative Target Port” of the target S
 
 **NOTE**: *Changing the values of the SAS/SATA device topology information or the RTP fields of the device path will make UEFI think this is a different device*.
 
-.. _examples-of-correct-device-path-display-format:
 
+.. _examples-of-correct-device-path-display-format-protocols-device-path-protocol:
 
 Examples Of Correct Device Path Display Format
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Case 1: When Additional Information is not Valid or Not Present (Bits 0:3 of Byte 40 have a value of 0)
 
-::
+.. code-block::
 
   PciRoot(0)/PCI(1,0)/SAS(0x31000004CF13F6BD, 0)
 
@@ -1930,26 +1928,28 @@ Case 2: When Additional Information is Valid and present (Bits 0:3 of Byte 40 ha
 
 -  If Bits 4-5 of Byte 40 (Device and Topology information) indicate an SAS device (Internal or External) i.e., has values 0x0 or 0x2, then the following format shall be used.
 
-::
+.. code-block::
 
   PciRoot(0)/PCI(1,0)/SAS(0x31000004CF13F6BD, 0, SAS)
 
 -  If Bits 4-5 of Byte 40 (Device and Topology information) indicate a SATA device (Internal or External) i.e., has a value of 0x1 or 0x3, then the following format shall be used.
 
-::
+.. code-block::
 
   ACPI(PnP)/PCI(1,0)/SAS(0x31000004CF13F6BD, SATA)
 
-.. _serial-attached-scsi-sas-ex-device-path:
 
+.. _serial-attached-scsi-sas-ex-device-path-protocols-device-path-protocol:
 
 Serial Attached SCSI (SAS) Ex Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This section defines the extended device node for Serial Attached SCSI (SAS) devices. In this device path the SAS Address and LUN are now defined as arrays to remove the need to endian swap the values.
 
-.. list-table:: **Messaging Device Path Structure**
-   :name: messaging-device-path-structure
+
+
+.. list-table:: Messaging Device Path Structure
+   :name: messaging-device-path-structure-protocols-device-path-protocol
    :widths: 20 5 5 30
    :class: longtable
 
@@ -1993,15 +1993,15 @@ When the SAS Device Path Ex is used with the Extended SCSI Pass Thru Protocol, t
 
 When an application client displays or otherwise makes a 64-bit LUN (8 byte array) visible to a user, it should be done in conformance with SAM-4. SAM-4 requires a LUN to be displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right) regardless of the internal representation of the LUN. UEFI defines all data structures a “little endian” and SCSI defines all data structures as “big endian”.
 
-.. _iscsi-device-path:
 
+.. _iscsi-device-path-protocols-device-path-protocol:
 
 iSCSI Device Path
 $$$$$$$$$$$$$$$$$
 
-.. list-table:: **iSCSI Device Path Node (Base Information)**
-   :name: iscsi-device-path-node-(base-information)
+.. list-table:: iSCSI Device Path Node (Base Information)
    :widths: 10 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2040,8 +2040,8 @@ $$$$$$$$$$$$$$$$$
      - n
      - iSCSI NodeTarget Name. The length of the name is determined by subtracting the offset of this field from Length.
 
-.. _iscsi-login-options:
 
+.. _iscsi-login-options-protocols-device-path-protocol:
 
 iSCSI Login Options
 %%%%%%%%%%%%%%%%%%%
@@ -2082,8 +2082,8 @@ For each specific login key, none, some or all of the defined values may be conf
 -  Logical Unit Number: defines the 8 byte SCSI LUN. The Logical Unit Number field must conform to the T-10 SCSI Architecture Model 4 specification. The 8 byte Logical Unit Number field in the device path must conform with a logical unit number returned by a SCSI REPORT LUNS command.
 -  iSCSI Target Name: defines the iSCSI Target Name for the iSCSI Node. The size of the iSCSI Target Name can be up to a maximum of 223 bytes.
 
-.. _device-path-examples:
 
+.. _device-path-examples-protocols-device-path-protocol:
 
 Device Path Examples
 %%%%%%%%%%%%%%%%%%%%
@@ -2092,15 +2092,17 @@ Some examples for the Device Path for the case the boot device connected to iSCS
 
 -  With IPv4 configuration:
 
-::
+.. code-block::
 
   PciRoot(0)/Pci(19|0)/Mac( 001320F5FA77,0x01)/
   IPv4(192.168.0.100,TCP,Static,192.168.0.1)/ iSCSI(iqn.1991-
   05.com.microsoft:iscsitarget-iscsidisk-target,0x1,0x0,None,None,None,TCP)/
   HD(1,GPT,15E39A00-1DD2-1000-8D7F-00A0C92408FC,0x22,0x2710000)
 
-.. list-table:: **IPv4 configuration**
-   :name: ipv4-configuration
+
+
+.. list-table:: IPv4 configuration
+   :name: ipv4-configuration-protocols-device-path-protocol
    :widths: 5 5 10 20
    :class: longtable
 
@@ -2124,11 +2126,11 @@ Some examples for the Device Path for the case the boot device connected to iSCS
      - 4
      - | 0x41D0, 
        | 0x0A03
-     - \_HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 4
      - 0x0000
-     - \_UID
+     - _UID
    * - 0x0C
      - 1
      - 0x01
@@ -2347,15 +2349,17 @@ Some examples for the Device Path for the case the boot device connected to iSCS
 
 -  With IPv6 configuration:
 
-::
+.. code-block::
 
   PciRoot(0x0)/Pci(0x1C,0x2)/Pci(0x0,0x0)/MAC(001517215593,0x0)/
   IPv6(2001:4898:000A:1005:95A6:EE6C:BED3:4859,TCPDHCP,2001:4898:000A:1005:0215
   :17FF:FE21:5593)/iSCSI(iqn.1991-05.com.microsoft:iscsiipv6-ipv6test-
   target,0x1,0x0,None,None,None,TCP)/HD(1,MBR,0xA0021243,0x800,0x2EE000)
 
-.. list-table:: **IPv6 configuration**
-   :name: ipv6-configuration
+
+
+.. list-table:: IPv6 configuration
+   :name: ipv6-configuration-protocols-device-path-protocol
    :widths: 5 5 10 30
    :class: longtable
 
@@ -2658,14 +2662,15 @@ Some examples for the Device Path for the case the boot device connected to iSCS
      - Length - 0x04 bytes
 
 
-.. _nvm-express-namespace-messaging-device-path-node:
-
+.. _nvm-express-namespace-messaging-device-path-node-protocols-device-path-protocol:
 
 NVM Express namespace messaging device path node
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **NVM Express Namespace Device Path**
-   :name: nvm-express-namespace-device-path
+
+
+
+.. list-table:: NVM Express Namespace Device Path
    :widths: 10 5 5 30
    :class: longtable
 
@@ -2695,22 +2700,21 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - This field contains the IEEE Extended Unique Identifier (EUI-64). Devices without an EUI-64 value must initialize this field with a value of 0.
 
 
-Refer to the latest NVM Express specification for descriptions of Namespace Identifier (NSID) and IEEE Extended Unique Identifier (EUI-64):See “Links to UEFI-Related Documents” <http://www.nvmexpress.org/index.php/download_file/view/102/1/>__`http://uefi.org/uefi under the headings “NVM Express Specification”.
-
-..  TODO LINK above check http:// etc.
-
-.. _uniform-resource-identifiers-uri-device-path:
+Refer to the latest NVM Express specification for descriptions of Namespace Identifier (NSID) and IEEE Extended Unique Identifier (EUI-64):See “Links to UEFI-Related Documents”  ( http://www.nvmexpress.org/index headings “NVM Express Specification” ).
 
 
+.. _uniform-resource-identifiers-uri-device-path-protocols-device-path-protocol:
 
 Uniform Resource Identifiers (URI) Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Refer to RFC 3986 for details on the URI contents.
 
-.. list-table:: **URI Device Path**
-   :name: uri-device-path
+
+.. list-table:: URI Device Path
+   :name: uri-device-path-protocols-device-path-protocol
    :widths: 10 10 10 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2733,15 +2737,18 @@ Refer to RFC 3986 for details on the URI contents.
      - n
      - Instance of the URI pursuant to RFC 3986. For an empty URI, Length is 4 bytes.
 
-.. _ufs-universal-flash-storage-device-messaging-device-path-node:
 
+.. _ufs-universal-flash-storage-device-messaging-device-path-node-protocols-device-path-protocol:
 
 UFS (Universal Flash Storage) device messaging devicepath node
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **UFS Device Path**
-   :name: ufs-device-path
+
+
+.. list-table:: UFS Device Path
+   :name: ufs-device-path-protocols-device-path-protocol
    :widths: 10 10 10 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2768,22 +2775,20 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - 1
      - Logical Unit Number (LUN).
 
-Refer to the UFS 2.0 specification for additional LUN descriptions: See “Links to UEFI-Related Documents” (*http://uefi.org/uefi)* under the heading “UFS 2.0 Specification”.
-
-..  TODO LINK above http etc
+Refer to the UFS 2.0 specification for additional LUN descriptions: See “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the heading “UFS 2.0 Specification”.
 
 -   *PUN field* : According to current available UFS 2.0 spec, the topology is one device per UFS port. A topology to support multiple devices on a single interface is planned for future revision. So suggest to reserve/introduce this field to support multiple devices per UFS port. This value should be 0 for current UFS2.0 spec compliance.
 
 -   *LUN field* : This field is used to specify up to 8 normal LUNs(0-7) and 4 well-known LUNs(81h, D0h, B0h and C4h). For those well-known LUNs, the BIT7 is set. See Figure 10.2 of UFS 2.0 spec for details.
 
-.. _sd-secure-digital-device-path:
 
+.. _sd-secure-digital-device-path-protocols-device-path-protocol:
 
 SD (Secure Digital) Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **SD Device Path**
-   :name: sd-device-path
+
+.. list-table:: SD Device Path
    :widths: 10 10 10 30
 
    * - **Mnemonic**
@@ -2807,15 +2812,15 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - 1
      - Slot Number
 
-.. _efi-bluetooth-device-path:
 
+.. _efi-bluetooth-device-path-protocols-device-path-protocol:
 
 EFI Bluetooth Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **Bluetooth Device Path**
-   :name: bluetooth-device-path
+.. list-table:: EFI Bluetooth Device Path
    :widths: 10 10 10 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2838,16 +2843,17 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
      - 6
      - 48-bit Bluetooth device address.
 
-.. _wireless-device-path:
 
+.. _wireless-device-path-protocols-device-path-protocol:
 
 Wireless Device Path
 $$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **Wi-Fi Device Path**
-   :name: wi-fi-device-path
-   :widths: 10 10 10 30
 
+
+.. list-table::Wi-Fi Device Path 
+   :name: wi-fi-device-path-protocols-device-path-protocol
+   :widths: 10 10 10 30
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2870,16 +2876,17 @@ $$$$$$$$$$$$$$$$$$$$$
      - 32
      - SSID in octet string
 
-.. _emmc-embedded-multi-media-card-device-path:
 
+.. _emmc-embedded-multi-media-card-device-path-protocols-device-path-protocol:
 
 eMMC (Embedded Multi-Media Card) Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **eMMC Device Path**
-   :name: emmc-device-path
-   :widths: 10 10 10 30
 
+
+.. list-table:: eMMC Device Path
+   :name: emmc-device-path-protocols-device-path-protocol
+   :widths: 10 10 10 30
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2902,15 +2909,16 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - 1
      - Slot Number
 
-.. _efi-bluetoothle-device-path:
 
+.. _efi-bluetoothle-device-path-protocols-device-path-protocol:
 
 EFI BluetoothLE Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **EFI BluetoothLE Device Path**
-   :name: efi-bluetoothle-device-path
+
+.. list-table:: EFI BluetoothLE Device Path
    :widths: 20 10 10 30
+   :class: longtable
 
 
    * - **Mnemonic**
@@ -2939,16 +2947,16 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$
      - | 0x00 - Public Device Address |  
        | 0x01 - Random Device Address
 
-.. _dns-device-path:
 
+
+.. _dns-device-path-protocols-device-path-protocol:
 
 DNS Device Path
-$$$$$$$$$$$$$$$$
+$$$$$$$$$$$$$$$
 
-.. list-table:: **DNS Device Path**
-   :name: dns-device-path
+.. list-table:: DNS Device Path
    :widths: 10 10 10 30
-   :class: longtable
+   :class: longtable  
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2976,17 +2984,18 @@ $$$$$$$$$$$$$$$$
      - One or more instances of the DNS server address in EFI_IP_ADDRESS.
 
 
-.. _nvdimm-namespace-path:
-
+.. _nvdimm-namespace-path-protocols-device-path-protocol:
 
 NVDIMM Namespace path
 $$$$$$$$$$$$$$$$$$$$$
 
 This device path describes a bootable NVDIMM namespace that is defined by a namespace label. The presence of this type of device path indicates that UEFI supports booting to the namespace including any address abstraction specified by the namespace label. Refer to the NVDIMM Label Protocol section to retrieve relevant details about the namespace.
 
-.. list-table:: **NVDIMM Namespace Device Path**
-   :name: nvdimm-namespace-device-path
+
+.. list-table:: NVDIMM Namespace Device Path 
+   :name: nvdimm-namespace-device-path-protocols-device-path-protocol
    :widths: 10 10 10 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3010,11 +3019,12 @@ This device path describes a bootable NVDIMM namespace that is defined by a name
      - Namespace unique label identifier UUID.  See the Uuid description in the NVDIMM Label Protocol - Label definitions section for details on this field.
 
 
+.. _rest-service-device-path-protocols-device-path-protocol:
+
 REST Service Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **REST Service Device Path**
-   :name: rest-service-device-path
+.. list-table:: REST Service Device Path
    :widths: 20 5 5 30
    :class: longtable
 
@@ -3046,15 +3056,15 @@ $$$$$$$$$$$$$$$$$$$$$$$$
 
 Device path example of Out-of-band Redfish REST Service through NIC:
 
-::
+.. code-block::
 
   PciRoot(0x2)/Pci(0x2,0x0)/Pci(0x0,0x0)/MAC(FD19FA100672,0x0)/
   IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)/RestService(1,2)
 
-Below is **vendor-specific REST Service Device Path**
 
-.. list-table:: **Vendor-specific REST Service Device Path**
-   :name: vendor-specific-rest-service-device-path
+
+.. list-table:: Vendor-Specific REST Service Device Path
+   :name: vendor-specific-rest-service-device-path-protocols-device-path-protocol
    :widths: 20 5 5 30
    :class: longtable
 
@@ -3093,21 +3103,20 @@ Below is **vendor-specific REST Service Device Path**
 
 Device path example of In-band vendor-specific REST Service through BMC:
 
-::
+.. code-block::
 
   PciRoot(0x2)/Pci(0x2,0x0)/Pci(0x0,0x0)/BMC(0,0xf0000000)/RestService(0xff, 1, 
   00000000-0000-0000-0000000000000000,0,0)
 
-.. _media-device-path:
-
+.. _media-device-path-protocols-device-path-protocol:
 
 Media Device Path
 #################
 
 This Device Path is used to describe the portion of the medium that is being abstracted by a boot service. An example of Media Device Path would be defining which partition on a hard drive was being used.
 
-.. _hard-drive:
 
+.. _hard-drive-protocols-device-path-protocol:
 
 Hard Drive
 $$$$$$$$$$
@@ -3116,10 +3125,12 @@ The Hard Drive Media Device Path is used to represent a partition on a hard driv
 
 The partition format is stored in the Device Path to allow new partition formats to be supported in the future. The Hard Drive Device Path also contains a Disk Signature and a Disk Signature Type. The disk signature is maintained by the OS and only used by EFI to partition Device Path nodes. The disk signature enables the OS to find disks even after they have been physically moved in a system.
 
-:numref:`Load-Option-Processing` defines special rules for processing the Hard Drive Media Device Path. These special rules enable a disk’s location to change and still have the system boot from the disk.
+:ref:`load-option-processing-boot-manager` defines special rules for processing the Hard Drive Media Device Path. These special rules enable a disk’s location to change and still have the system boot from the disk.
 
-.. list-table:: **Hard Drive Media Device Path**
-   :name: hard-drive-media-device-path
+
+
+.. list-table:: Hard Drive Media Device Path
+   :name: hard-drive-media-device-path-protocols-device-path-protocol
    :widths: 10 5 5 30
    :class: longtable
 
@@ -3158,25 +3169,25 @@ The partition format is stored in the Device Path to allow new partition formats
    * - Partition Format
      - 40
      - 1
-     - Partition Format: (Unused values reserved)  0x01 - PC-AT compatible legacy MBR (See :ref:`legacy-master-boot-record-(mb-r)_../../guid_partition_table_format.htm#15163` ). Partition Start and Partition Size come from Parti tionStartingLBA and Par titionSizeInLBA for the partition.0x02 - GUID Partition Table (see 
+     - Partition Format: (Unused values reserved)  0x01 - PC-AT compatible legacy MBR (:ref:`legacy-mbr-guid-partition-table-format`) . Partition Start and Partition Size come from *Parti tionStartingLBA* and *PartitionSizeInLBA* for the partition.0x02—GUID Partition Table 
    * - Signature Type
      - 41
      - 1
      - Type of Disk Signature: (Unused values reserved)  0x00 - No Disk Signature.  0x01 - 32-bit signature from address 0x1b8 of the type 0x01 MBR.  0x02 - GUID signature.
 
-..  TODO LINK above legacy-master-boot etc
 
-.. _cd-rom-media-device-path:
-
+.. _cd-rom-media-device-path-protocols-device-path-protocol:
 
 CD-ROM Media Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$
 
 The CD-ROM Media Device Path is used to define a system partition that exists on a CD-ROM. The CD-ROM is assumed to contain an ISO-9660 file system and follow the CD-ROM “El Torito” format. The Boot Entry number from the Boot Catalog is how the “El Torito” specification defines the existence of bootable entities on a CD-ROM. In EFI the bootable entity is an EFI System Partition that is pointed to by the Boot Entry.
 
-.. list-table:: **CD-ROM Media Device Path**
-   :name: cd-rom-media-device-path
+
+
+.. list-table:: CD-ROM Media Device Path
    :widths: 20 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3207,17 +3218,15 @@ The CD-ROM Media Device Path is used to define a system partition that exists on
      - 8
      - Size of the partition in units of Blocks, also called Sectors.
 
-.. _vendor-defined-media-device-path:
 
+.. _vendor-defined-media-device-path-protocols-device-path-protocol:
 
 Vendor-Defined Media Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **Vendor-Defined Media Device Path**
-   :name: vendor-defined-media-device-path
+.. list-table:: Vendor-Defined Media Device Path
    :widths: 20 5 5 30
    :class: longtable
-
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3244,13 +3253,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - n
      - Vendor-defined variable size data.
 
-.. _file-path-media-device-path:
+
+.. _file-path-media-device-path-protocols-device-path-protocol:
 
 File Path Media Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-.. list-table:: **File Path Media Device Path**
-   :name: file-path-media-device-path-table
+.. list-table:: File Path Media Device Path
    :widths: 20 5 5 30
    :class: longtable
 
@@ -3281,18 +3290,19 @@ Rules for Path Name conversion:
 -  In the case where a Path Name which has no end separator is being concatenated to a Path Name with no beginning separator, a separator will need to be inserted between the Path Names.
 -  Single file path nodes with no directory path data are presumed to have their files located in the root directory of the device.
 
-.. _media-protocol-device-path:
 
+.. _media-protocol-device-path-protocols-device-path-protocol:
 
 Media Protocol Device Path
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The Media Protocol Device Path is used to denote the protocol that is being used in a device path at the location of the path specified. Many protocols are inherent to the style of device path.
 
-.. list-table:: **Media Protocol Media Device Path**
-   :name: media-protocol-media-device-path
-   :widths: 20 5 5 30
 
+
+.. list-table:: Media Protocol Media Device Path
+   :widths: 20 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3315,17 +3325,19 @@ The Media Protocol Device Path is used to denote the protocol that is being used
      - 16
      - The ID of the protocol.
 
-.. _piwg-firmware-file:
 
+.. _piwg-firmware-file-protocols-device-path-protocol:
 
 PIWG Firmware File
 $$$$$$$$$$$$$$$$$$
 
 This type is used by systems implementing the UEFI PI Specification to describe a firmware file. The exact format and usage are defined in that specification.
 
-.. list-table:: **PIWG Firmware Volume Device Path**
-   :name: piwg-firmware-volume-device-path
+
+
+.. list-table:: PIWG Firmware Volume Device Path
    :widths: 20 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3348,17 +3360,18 @@ This type is used by systems implementing the UEFI PI Specification to describe 
      - n
      - Contents are defined in the UEFI PI Specification.
 
-.. _piwg-firmware-volume:
 
+.. _piwg-firmware-volume-protocols-device-path-protocol:
 
 PIWG Firmware Volume
 $$$$$$$$$$$$$$$$$$$$
 
 This type is used by systems implementing the UEFI PI Specification to describe a firmware volume. The exact format and usage are defined in that specification.
 
-.. list-table:: **PIWG Firmware Volume Device Path**
-   :name: piwg-firmware-volume-device-path
+
+.. list-table:: PIWG Firmware Volume Device Path
    :widths: 20 5 5 30
+   :class: longtable
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3381,18 +3394,19 @@ This type is used by systems implementing the UEFI PI Specification to describe 
      - n
      - Contents are defined in the UEFI PI Specification.
 
-.. _relative-offset-range:
 
+.. _relative-offset-range-protocols-device-path-protocol:
 
 Relative Offset Range
 $$$$$$$$$$$$$$$$$$$$$
 
 This device path node specifies a range of offsets relative to the first byte available on the device. The starting offset is the first byte of the range and the ending offset is the last byte of the range (not the last byte + 1).
 
-.. list-table:: **Relative Offset Range**
-   :name: relative-offset-range
+
+
+.. list-table:: Relative Offset Range
    :widths: 10 10 10 30
-   :class: longtable
+   :class: longtable 
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3423,14 +3437,16 @@ This device path node specifies a range of offsets relative to the first byte av
      - 8
      - Offset of the last byte, relative to the parent device node.
 
-.. _ram-disk:
 
+.. _ram-disk-protocols-device-path-protocol:
 
 RAM Disk
 $$$$$$$$
 
-.. list-table:: **RAM Disk Device Path**
-   :name: ram-disk-device-path
+
+
+.. list-table:: RAM Disk Device Path
+   :name: ram-disk-device-path-protocols-device-path-protocol
    :widths: 20 5 5 30
    :class: longtable
 
@@ -3471,7 +3487,7 @@ The following GUIDs are used with a RAM Disk Device Path to describe the RAM Dis
 
 This GUID defines a RAM Disk supporting a raw disk format in volatile memory:
 
-:: 
+.. code-block:: 
 
   #define EFI_VIRTUAL_DISK_GUID \
   { 0x77AB535A,0x45FC,0x624B,\
@@ -3480,7 +3496,7 @@ This GUID defines a RAM Disk supporting a raw disk format in volatile memory:
 
 This GUID defines a RAM Disk supporting an ISO image in volatile memory:
 
-:: 
+.. code-block:: 
 
   #define EFI_VIRTUAL_CD_GUID \
   { 0x3D5ABD30,0x4175,0x87CE,\
@@ -3489,7 +3505,7 @@ This GUID defines a RAM Disk supporting an ISO image in volatile memory:
 
 This GUID defines a RAM Disk supporting a raw disk format in persistent memory:
 
-:: 
+.. code-block:: 
 
   #define EFI_PERSISTENT_VIRTUAL_DISK_GUID \
   { 0x5CEA02C9,0x4D07,0x69D3,\
@@ -3498,24 +3514,25 @@ This GUID defines a RAM Disk supporting a raw disk format in persistent memory:
 
 This GUID defines a RAM Disk supporting an ISO image in persistent memory:
 
-:: 
+.. code-block:: 
 
   #define EFI_PERSISTENT_VIRTUAL_CD_GUID \
   { 0x08018188,0x42CD,0xBB48,\
   {0x10,0x0F,0x53,0x87,0xD5,0x3D,0xED,0x3D }}
 
-.. _bios-boot-specification-device-path:
 
+.. _bios-boot-specification-device-path-protocols-device-path-protocol:
 
 BIOS Boot Specification Device Path
 ###################################
 
 This Device Path is used to describe the booting of non-EFI-aware operating systems. This Device Path is based on the IPL and BCV table entry data structures defined in Appendix A of the *BIOS Boot Specification*. The BIOS Boot Specification Device Path defines a complete Device Path and is not used with other Device Path entries. This Device Path is only needed to enable platform firmware to select a legacy non-EFI OS as a boot option.
 
-.. list-table:: **BIOS Boot Specification Device Path**
-   :name: bios-boot-specification-device-path
+
+
+.. list-table:: BIOS Boot Specification Device Path
    :widths: 10 5 5 30
-   :class: longtable
+   :class: longtable 
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3560,17 +3577,16 @@ Example BIOS Boot Specification Device Types include:
 -  81h..FEh = Reserved
 -  FFh = Unknown
 
-**NOTE**: *When UEFI Secure Boot is enabled, attempts to boot non-UEFI OS shall fail;  See :ref:`firmware/ os-key-exchange:-passing-public-keys_../../secure_boot_and_driver_signing`*.
+**NOTE**: *When UEFI Secure Boot is enabled, attempts to boot non-UEFI OS shall fail*;  :ref:`firmware-os-key-exchange-passing-public-keys-secure-boot-and-driver-signing` .
 
-.. TODO this reference, above, seems to need adjustments
 
-.. _device-path-generation-rules:
-
+.. _device-path-generation-rules-protocols-device-path-protocol:
 
 Device Path Generation Rules
 ----------------------------
-.. _housekeeping-rules:
 
+
+.. _housekeeping-rules-protocols-device-path-protocol:
 
 Housekeeping Rules
 ##################
@@ -3581,61 +3597,60 @@ All Device Path nodes start with the generic Device Path structure. Unknown Devi
 
 Multiple hardware devices may be pointed to by a single Device Path. Each hardware device will contain a complete Device Path that is terminated by the Device Path End Structure. The Device Path End Structures that do not end the Device Path contain a sub-type of End This Instance of the Device Path. The last Device Path End Structure contains a sub-type of End Entire Device Path.
 
-.. _rules-with-acpi-_hid-and-_uid:
 
+.. _rules-with-acpi-hid-and-uid-protocols-device-path-protocol:
 
-Rules with ACPI \_HID and \_UID
+Rules with ACPI _HID and _UID
 ###############################
 
 As described in the ACPI specification, ACPI supports several different kinds of device identification objects, including _HID, _CID and _UID. The _UID device identification objects are optional in ACPI and only required if more than one _HID exists with the same ID. The ACPI Device Path structure must contain a zero in the _UID field if the ACPI name space does not implement _UID. The _UID field is a unique serial number that persists across reboots.
 
 If a device in the ACPI name space has a _HID and is described by a _CRS (Current Resource Setting) then it should be described by an ACPI Device Path structure. A _CRS implies that a device  not mapped by any other standard. A _CRS is used by ACPI to make a nonstandard device into a Plug and Play device. The configuration methods in the ACPI name space allow the ACPI driver to configure the device in a standard fashion. The presence of a _CID determines whether the ACPI Device Path node or the Expanded ACPI Device Path node should be used.
 
-See :ref:`ACPI_CRS to EFI Device Path Mapping`_ maps
-ACPI _CRS devices to EFI Device Path.
+See Table below.
 
-..  TODO LINK above ACPI etc
 
-.. list-table:: **ACPI_CRS to EFI Device Path Mapping**
-   :name: acpi-crs-to-efi-device-path-mapping
+.. list-table:: ACPI_CRS to EFI Device Path Mapping
+   :name: acpi-crs-to-efi-device-path-mapping-protocols-device-path-protocol
    :widths: 30 50
 
-   * - **ACPI \_CRS Item**
+   * - **ACPI _CRS Item**
      - **EFI Device Path**
    * - PCI Root Bus
-     - ACPI Device Path: \_HID PNP0A03, \_UID
+     - ACPI Device Path: _HID PNP0A03, _UID
    * - Floppy
-     - ACPI Device Path: \_HID PNP0604, \_UID drive select encoding 0-3
+     - ACPI Device Path: _HID PNP0604, _UID drive select encoding 0-3
    * - Keyboard
-     - ACPI Device Path: \_HID PNP0301, \_UID 0
+     - ACPI Device Path: _HID PNP0301, _UID 0
    * - Serial Port
-     - ACPI Device Path: \_HID PNP0501, \_UID Serial Port COM number 0-3
+     - ACPI Device Path: _HID PNP0501, _UID Serial Port COM number 0-3
    * - Parallel Port
-     - ACPI Device Path: \_HID PNP0401, \_UID LPT number 0-3
+     - ACPI Device Path: _HID PNP0401, _UID LPT number 0-3
 
 Support of root PCI bridges requires special rules in the EFI Device Path. A root PCI bridge is a PCI device usually contained in a chipset that consumes a proprietary bus and produces a PCI bus. In typical desktop and mobile systems there is only one root PCI bridge. On larger server systems there are typically multiple root PCI bridges. The operation of root PCI bridges is not defined in any current PCI specification. A root PCI bridge should not be confused with a PCI to PCI bridge that both consumes and produces a PCI bus. The operation and configuration of PCI to PCI bridges is fully specified in current PCI specifications.
 
-Root PCI bridges will use the plug and play ID of PNP0A03, This will be stored in the ACPI Device Path \_HID field, or in the Expanded ACPI Device Path \_CID field to match the ACPI name space. The \_UID in the ACPI Device Path structure must match the \_UID in the ACPI name space.
-
-.. _rules-with-acpi-_adr:
+Root PCI bridges will use the plug and play ID of PNP0A03, This will be stored in the ACPI Device Path _HID field, or in the Expanded ACPI Device Path _CID field to match the ACPI name space. The _UID in the ACPI Device Path structure must match the _UID in the ACPI name space.
 
 
-Rules with ACPI \_ADR
+.. _rules-with-acpi-adr-protocols-device-path-protocol:
+
+Rules with ACPI _ADR
 #####################
 
-If a device in the ACPI name space can be completely described by a \_ADR object then it will map to an EFI ACPI, Hardware, or Message Device Path structure. A \_ADR method implies a bus with a standard enumeration algorithm. If the ACPI device has a \_ADR and a \_CRS method, then it should also have a \_HID method and follow the rules for using \_HID. See `ACPI \_ADR to EFI Device Path Mapping`_  relates the ACPI \_ADR bus definition to the EFI Device Path:
+If a device in the ACPI name space can be completely described by a _ADR object then it will map to an EFI ACPI, Hardware, or Message Device Path structure. A _ADR method implies a bus with a standard enumeration algorithm. If the ACPI device has a _ADR and a _CRS method, then it should also have a _HID method and follow the rules for using _HID. See the table below as it relates the ACPI _ADR bus definition to the EFI Device Path:
 
-.. list-table:: **ACPI _ADR to EFI Device Path Mapping**
-   :name: acpi-adr-to-efi-device-path-mapping
+
+.. list-table:: ACPI _ADR to EFI Device Path Mapping
+   :name: acpi-adr-to-efi-device-path-mapping-protocols-device-path-protocol
    :widths: 20 30
    :class: longtable
 
-   * - ACPI \_ADR Bus
+   * - ACPI _ADR Bus
      - EFI Device Path
    * - EISA
      - Not supported
    * - Floppy Bus
-     - ACPI Device Path: \_HID PNP0604, \_UID drive select encoding 0-3
+     - ACPI Device Path: _HID PNP0604, _UID drive select encoding 0-3
    * - IDE Controller
      - ATAPI Message Device Path: Maser/Slave : LUN
    * - IDE Channel
@@ -3651,8 +3666,8 @@ If a device in the ACPI name space can be completely described by a \_ADR object
    * - SATA bus
      - SATA Messaging Device Path
 
-.. _hardware-vs.-messaging-device-path-rules:
 
+.. _hardware-vs.-messaging-device-path-rules-protocols-device-path-protocol:
 
 Hardware vs. Messaging Device Path Rules
 ########################################
@@ -3663,20 +3678,20 @@ Messaging Device Paths are used to define paths on buses that have a standard en
 
 Thus Hardware Device Path is used if the bus produces resources that show up in the coherency resource domain of the system. A Message Device Path is used if the bus consumes resources from the coherency domain and produces resources out side the coherency domain of the system.
 
-.. _media-device-path-rules:
 
+.. _media-device-path-rules-protocols-device-path-protocol:
 
 Media Device Path Rules
 #######################
 
 The Media Device Path is used to define the location of information on a medium. Hard Drives are subdivided into partitions by the MBR and a Media Device Path is used to define which partition is being used. A CD-ROM has boot partitions that are defined by the “El Torito” specification, and the Media Device Path is used to point to these partitions.
 
-An  See `EFI_BLOCK_IO_PROTOCOL`_ is produced for both raw devices and partitions on devices. This allows the  See `EFI_SIMPLE_FILE_SYSTEM_PROTOCOL`_  protocol to not have to understand media formats. The EFI_BLOCK_IO_PROTOCOL for a partition contains the same Device Path as the parent EFI_BLOCK_IO_PROTOCOL for the raw device with the addition of a Media Device Path that defines which partition is being abstracted.
+A :ref:`efi-block-io-protocol-protocols-media-access` is produced for both raw devices and partitions on devices. This allows the :ref:`efi-simple-file-system-protocol-protocols-media-access` protocol to not have to understand media formats. The EFI_BLOCK_IO_PROTOCOL for a partition contains the same Device Path as the parent EFI_BLOCK_IO_PROTOCOL for the raw device with the addition of a Media Device Path that defines which partition is being abstracted.
 
 The Media Device Path is also used to define the location of a file in a file system. This Device Path is used to load files and to represent what file an image was loaded from.
 
-.. _other-rules:
 
+.. _other-rules-protocols-device-path-protocol:
 
 Other Rules
 ###########
@@ -3687,105 +3702,89 @@ The EFI Device Path can be extended in a compatible fashion by assigning your ow
 
 The EFI specification reserves all undefined Device Path types and subtypes. Extension is only permitted using a Vendor GUID Device Path entry.
 
-.. _device-path-utilities-protocol:
 
+.. _device-path-utilities-protocol-protocols-device-path-protocol:
 
 Device Path Utilities Protocol
 ------------------------------
 
 This section describes the EFI_DEVICE_PATH_UTILITIES_PROTOCOL, which aids in creating and manipulating device paths.
 
-.. ProtocolTitle
 
-.. _efi_device_path_utilities_protocol:
-
+.. _efi-device-path-utilities-protocol-protocols-device-path-protocol:
 
 EFI_DEVICE_PATH_UTILITIES_PROTOCOL
-
+##################################
 
 
 **Summary**
 
 Creates and manipulates device paths and device nodes.
 
-.. _guid-1:
-
 
 **GUID**
 
-::
+.. code-block::
 
   // {0379BE4E-D706-437d-B037-EDB82FB772A4} 
   #define EFI_DEVICE_PATH_UTILITIES_PROTOCOL_GUID \
     {0x379be4e,0xd706,0x437d,\
       {0xb0,0x37,0xed,0xb8,0x2f,0xb7,0x72,0xa4 }}
 
-.. _protocol-interface-structure-1:
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
-  typedef struct \_EFI_DEVICE_PATH_UTILITIES_PROTOCOL {
-  EFI_DEVICE_PATH_UTILS_GET_DEVICE_PATH_SIZE    GetDevicePathSize;
-  EFI_DEVICE_PATH_UTILS_DUP_DEVICE_PATH         DuplicateDevicePath;
-  EFI_DEVICE_PATH_UTILS_APPEND_PATH             AppendDevicePath;
-  EFI_DEVICE_PATH_UTILS_APPEND_NODE             AppendDeviceNode;
-  EFI_DEVICE_PATH_UTILS_APPEND_INSTANCE         AppendDevicePathInstance;
-  EFI_DEVICE_PATH_UTILS_GET_NEXT_INSTANCE       GetNextDevicePathInstance;
-  EFI_DEVICE_PATH_UTILS_IS_MULTI_INSTANCE       IsDevicePathMultiInstance;
-  EFI_DEVICE_PATH_UTILS_CREATE_NODE             CreateDeviceNode;
-  } EFI_DEVICE_PATH_UTILITIES_PROTOCOL;
+  typedef struct _EFI_DEVICE_PATH_UTILITIES_PROTOCOL {
+    EFI_DEVICE_PATH_UTILS_GET_DEVICE_PATH_SIZE    GetDevicePathSize;
+    EFI_DEVICE_PATH_UTILS_DUP_DEVICE_PATH         DuplicateDevicePath;
+    EFI_DEVICE_PATH_UTILS_APPEND_PATH             AppendDevicePath;
+    EFI_DEVICE_PATH_UTILS_APPEND_NODE             AppendDeviceNode;
+    EFI_DEVICE_PATH_UTILS_APPEND_INSTANCE         AppendDevicePathInstance;
+    EFI_DEVICE_PATH_UTILS_GET_NEXT_INSTANCE       GetNextDevicePathInstance;
+    EFI_DEVICE_PATH_UTILS_IS_MULTI_INSTANCE       IsDevicePathMultiInstance;
+    EFI_DEVICE_PATH_UTILS_CREATE_NODE             CreateDeviceNode;
+  }   EFI_DEVICE_PATH_UTILITIES_PROTOCOL;
 
-.. _parameters:
 
 **Parameters**
 
 
-*GetDevicePathSize* 
+GetDevicePathSize 
+  Returns the size of the specified device path, in bytes.
 
-Returns the size of the specified device path, in bytes.
+DuplicateDevicePath 
+  Duplicates a device path structure.
 
-*DuplicateDevicePath* 
+AppendDeviceNode 
+  Appends the device node to the specified device path.
 
-Duplicates a device path structure.
+AppendDevicePath 
+  Appends the device path to the specified device path.
 
-*AppendDeviceNode* 
+AppendDevicePathInstance
+  Appends a device path instance to another device path.
 
-Appends the device node to the specified device path.
+GetNextDevicePathInstance
+  Retrieves the next device path instance from a device path data structure.
 
-*AppendDevicePath* 
+IsDevicePathMultiInstance
+  Returns **TRUE** if this is a multi-instance device path.
 
-Appends the device path to the specified device path.
-
-*AppendDevicePathInstance*
-
-Appends a device path instance to another device path.
-
-*GetNextDevicePathInstance*
-
-Retrieves the next device path instance from a device path data structure.
-
-*IsDevicePathMultiInstance*
-
-Returns TRUE if this is a multi-instance device path.
-
-*CreateDeviceNode* 
-
-Allocates memory for a device node with the specified type and sub-type.
-
+CreateDeviceNode 
+  Allocates memory for a device node with the specified type and sub-type.
 
 
 **Description**
 
 The EFI_DEVICE_PATH_UTILITIES_PROTOCOL provides common utilities for creating a manipulating device paths and device nodes.
 
-.. FunctionTitle
 
-.. _efi_device_path_utilities_protocol.getdevicepathsize:
+.. _efi-device-path-utilities-protocol-getdevicepathsize-protocols-device-path-protocol:
 
-**EFI_DEVICE_PATH_UTILITIES_PROTOCOL.GetDevicePathSize()**
-
+EFI_DEVICE_PATH_UTILITIES_PROTOCOL.GetDevicePathSize()
+######################################################
 
 
 **Summary**
@@ -3794,19 +3793,18 @@ Returns the size of the device path, in bytes.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   UINTN  
-  (EFIAPI \*EFI_DEVICE_PATH_UTILS_GET_DEVICE_PATH_SIZE) (  
-  IN CONST EFI_DEVICE_PATH_PROTOCOL           *DevicePath  
-  );  
+  (EFIAPI *EFI_DEVICE_PATH_UTILS_GET_DEVICE_PATH_SIZE) (  
+    IN CONST EFI_DEVICE_PATH_PROTOCOL           *DevicePath  
+    );  
 
 **Parameters**
 
-*DevicePath* 
-
-Points to the start of the EFI device path.
+DevicePath 
+  Points to the start of the EFI device path.
 
 **Description**
 
@@ -3814,35 +3812,32 @@ This function returns the size of the specified device path, in bytes, including
 
 **Related Definitions**
   
-EFI_DEVICE_PATH_PROTOCOL is defined in  See :ref:`efi-device-path-option-parameter-values-protocol_protocols_device_path_protocol`.
-
-.. FunctionTitle
-
-.. _efi_device_path_utilities_protocol.duplicatedevicepath:
+EFI_DEVICE_PATH_PROTOCOL is defined in  :ref:`efi-device-path-protocol-protocols-device-path-protocol`.
 
 
-**EFI_DEVICE_PATH_UTILITIES_PROTOCOL.DuplicateDevicePath()**
+.. _efi_device_path_utilities_protocol.duplicatedevicepath-protocols-device-path-protocol:
+
+EFI_DEVICE_PATH_UTILITIES_PROTOCOL.DuplicateDevicePath()
+#########################################################
 
 **Summary**
-
 
 Create a duplicate of the specified path.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef
   EFI_DEVICE_PATH_PROTOCOL*
   (EFIAPI *EFI_DEVICE_PATH_UTILS_DUP_DEVICE_PATH) (
-  IN CONST EFI_DEVICE_PATH_PROTOCOL           *DevicePath
-  );
+    IN CONST EFI_DEVICE_PATH_PROTOCOL           *DevicePath
+    );
   
 **Parameters**
 
-*DevicePath* 
-
-Points to the source device path.
+DevicePath
+  Points to the source device path.
 
 **Description**
 
@@ -3850,18 +3845,17 @@ This function creates a duplicate of the specified device path. The memory is al
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL is defined in  See :ref:` efi-device-path-protocol_protocols_device_path_protocol`.
+EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`.
   
 **Returns**
 
 This function returns a pointer to the duplicate device path or NULL if there was insufficient memory.
 
-.. FunctionTitle
 
-.. _efi_device_path_utilities_protocol.appenddevicepath:
+.. _efi_device_path_utilities_protocol.appenddevicepath-protocols-device-path-protocol:
 
-
-**EFI_DEVICE_PATH_UTILITIES_PROTOCOL.AppendDevicePath()**
+EFI_DEVICE_PATH_UTILITIES_PROTOCOL.AppendDevicePath()
+#####################################################
 
 **Summary**
 
@@ -3869,24 +3863,22 @@ Create a new path by appending the second device path to the first.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_DEVICE_PATH_PROTOCOL*  
   (EFIAPI *EFI_DEVICE_PATH_UTILS_APPEND_PATH) (  
-   IN CONST EFI_DEVICE_PATH_PROTOCOL      *Src1 ,  
-   IN CONST EFI_DEVICE_PATH_PROTOCOL      *Src2  
-   );
+    IN CONST EFI_DEVICE_PATH_PROTOCOL      *Src1 ,  
+    IN CONST EFI_DEVICE_PATH_PROTOCOL      *Src2  
+    );
 
 **Parameters**
 
-*Src1* 
+Src1 
+  Points to the first device path.
 
-Points to the first device path.
-
-*Src2* 
-
-Points to the second device path.
+Src2 
+  Points to the second device path.
 
 **Description**
 
@@ -3896,18 +3888,17 @@ The memory is allocated from EFI boot services memory. It is the responsibility 
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol`.
+EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`.
 
 **Returns**
 
 This function returns a pointer to the newly created device path or NULL if memory could not be allocate.
 
-.. FunctionTitle
 
-.. _efi_device_path_utilities_protocol.appenddevicenode:
+.. _efi_device_path_utilities_protocol.appenddevicenode-protocols-device-path-protocol:
 
-
-**EFI_DEVICE_PATH_UTILITIES_PROTOCOL.AppendDeviceNode()**
+EFI_DEVICE_PATH_UTILITIES_PROTOCOL.AppendDeviceNode()
+#####################################################
 
 **Summary**
 
@@ -3915,7 +3906,7 @@ Creates a new path by appending the device node to the device path.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_DEVICE_PATH_PROTOCOL*  
@@ -3942,17 +3933,16 @@ The memory is allocated from EFI boot services memory. It is the responsibility 
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol` .
+EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`.
   
 **Returns**
 
 This function returns a pointer to the allocated device path, or NULL if there was insufficient memory.
 
-.. FunctionTitle
+.. _efi_device_path_utilities_protocol.appenddevicepathinstance-protocols-device-path-protocol:
 
-.. _efi_device_path_utilities_protocol.appenddevicepathinstance:
-
-**EFI_DEVICE_PATH_UTILITIES_PROTOCOL.AppendDevicePathInstance()**
+EFI_DEVICE_PATH_UTILITIES_PROTOCOL.AppendDevicePathInstance()
+##############################################################
 
 **Summary**
 
@@ -3960,7 +3950,7 @@ Creates a new path by appending the specified device path instance to the specif
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_DEVICE_PATH_PROTOCOL*  
@@ -3971,13 +3961,11 @@ Creates a new path by appending the specified device path instance to the specif
   
 **Parameters**
 
-*DevicePath* 
+DevicePath 
+  Points to the device path. If NULL, then ignored.
 
-Points to the device path. If NULL, then ignored.
-
-*DevicePathInstance* 
-
-Points to the device path instance
+DevicePathInstance 
+  Points to the device path instance
 
 **Description**
 
@@ -3987,17 +3975,16 @@ The memory is allocated from EFI boot services memory. It is the responsibility 
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol`.  
+EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`. 
 
 **Returns**
 
 This function returns a pointer to the newly created device path or NULL if *DevicePathInstance* is NULL or there was insufficient memory.
 
-.. FunctionTitle
+.. _efi_device_path_utilities_protocol.getnextdevicepathinstance-protocols-device-path-protocol:
 
-.. _efi_device_path_utilities_protocol.getnextdevicepathinstance:
-
-**EFI_DEVICE_PATH_UTILITIES_PROTOCOL.GetNextDevicePathInstance()**
+EFI_DEVICE_PATH_UTILITIES_PROTOCOL.GetNextDevicePathInstance()
+##############################################################
 
 **Summary**
 
@@ -4005,24 +3992,22 @@ Creates a copy of the current device path instance and returns  pointer to the n
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_DEVICE_PATH_PROTOCOL*  
   (EFIAPI *EFI_DEVICE_PATH_UTILS_GET_NEXT_INSTANCE) (  
     IN OUT EFI_DEVICE_PATH_PROTOCOL         **DevicePathInstance,  
-    OUT UINTN               *DevicePathInstanceSize* OPTIONAL
+    OUT UINTN                               *DevicePathInstanceSize* OPTIONAL
     );
 
 **Parameters**
 
-*DevicePathInstance* 
+DevicePathInstance 
+  On input, this holds the pointer to the current device path instance. On output, this holds the pointer to the next device path instance or NULL if there are no more device path instances in the device path.
 
-On input, this holds the pointer to the current device path instance. On output, this holds the pointer to the next device path instance or NULL if there are no more device path instances in the device path.
-
-*DevicePathInstanceSize*
-
-On output, this holds the size of the device path instance, in bytes or zero, if *DevicePathInstance* is NULL. If NULL, then the instance size is not output.
+DevicePathInstanceSize
+  On output, this holds the size of the device path instance, in bytes or zero, if *DevicePathInstance* is NULL. If NULL, then the instance size is not output.
 
 **Description**
 
@@ -4032,17 +4017,16 @@ The memory is allocated from EFI boot services memory. It is the responsibility 
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol`.  
+EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`.  
 
 **Returns**
 
 This function returns a pointer to the copy of the current device path instance or NULL if *DevicePathInstance* was NULL on entry or there was insufficient memory.
 
-.. FunctionTitle
+.. _efi-device-path-utilities-protocol-createdevicenode-protocols-device-path-protocol:
 
-.. _efi_device_path_utilities_protocol.createdevicenode:
-
-**EFI_DEVICE_PATH_UTILITIES_PROTOCOL.CreateDeviceNode()**
+EFI_DEVICE_PATH_UTILITIES_PROTOCOL.CreateDeviceNode()
+#####################################################
 
 **Summary**
 
@@ -4050,7 +4034,7 @@ Creates a device node
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   EFI_DEVICE_PATH_PROTOCOL*  
@@ -4062,17 +4046,14 @@ Creates a device node
   
 **Parameters**
 
-*NodeType* 
+NodeType 
+  NodeType is the device node type (EFI_DEVICE_PATH_PROTOCOL.Type) for the new device node.
 
-NodeType is the device node type (EFI_DEVICE_PATH_PROTOCOL.Type) for the new device node.
+NodeSubType 
+  NodeSubType is the device node sub-type (EFI_DEVICE_PATH_PROTOCOL.SubType) for the new device node.
 
-*NodeSubType* 
-
-NodeSubType is the device node sub-type (EFI_DEVICE_PATH_PROTOCOL.SubType) for the new device node.
-
-*NodeLength* 
-
-NodeLength is the length of the device node (EFI_DEVICE_PATH_PROTOCOL.Length) for the new device node.
+NodeLength 
+  NodeLength is the length of the device node (EFI_DEVICE_PATH_PROTOCOL.Length) for the new device node.
 
 **Description**
 
@@ -4082,19 +4063,17 @@ The memory is allocated from EFI boot services memory. It is the responsibility 
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL* is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol`.  
+EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`.  
 
-.. _returns-5:
 
 **Returns**
 
 This function returns a pointer to the created device node or NULL if *NodeLength* is less than the size of the header or there was insufficient memory.
 
-.. FunctionTitle
+.. _efi-device-path-utilities-protocol-isdevicepathmultiinstance-protocols-device-path-protocol:
 
-.. _efi_device_path_utilities_protocol.isdevicepathmultiinstance:
-
-**EFI_DEVICE_PATH_UTILITIES_PROTOCOL.IsDevicePathMultiInstance()**
+EFI_DEVICE_PATH_UTILITIES_PROTOCOL.IsDevicePathMultiInstance()
+##############################################################
 
 **Summary**
 
@@ -4102,7 +4081,7 @@ Returns whether a device path is multi-instance.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
   typedef  
   BOOLEAN  
@@ -4113,25 +4092,25 @@ Returns whether a device path is multi-instance.
 **Parameters**
 
 
-*DevicePath* 
-
-Points to the device path. If NULL, then ignored.
+DevicePath 
+  Points to the device path. If NULL, then ignored.
 
 **Description**
 
-
 This function returns whether the specified device path has multiple path instances.
+
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL* is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol`.  
+EFI_DEVICE_PATH_PROTOCOL* is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`.  
+
 
 **Returns**
 
-This function returns TRUE if the device path has more than one instance or FALSE if it is empty or contains only a single instance.
+This function returns **TRUE** if the device path has more than one instance or **FALSE** if it is empty or contains only a single instance.
 
-.. _efi-device-path-display-format-overview:
 
+.. _efi-device-path-display-format-overview-protocols-device-path-protocol:
 
 EFI Device Path Display Format Overview
 ---------------------------------------
@@ -4143,24 +4122,23 @@ This section describes the recommended conversion between an EFI Device Path Pro
 -  Round-trip conversion from text to binary form and back to text without loss, if desired. 
 -  Ease of command-line parsing. Since device paths can appear on the command-lines of UEFI applications executed from a shell, the conversion format should not prohibit basic command-line processing, either by the application or by a shell.
 
-.. _design-discussion:
 
+.. _design-discussion-protocols-device-path-protocol:
 
 Design Discussion
 ##################
 
 The following subsections describe the design considerations for conversion to and from the EFI Device Path Protocol binary format and its corresponding text form.
 
-.. _standardized-display-format:
 
+.. _standardized-display-format-protocols-device-path-protocol:
 
 Standardized Display Format
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Before the UEFI 2.0, there was no standardized format for the conversion from the EFI Device Path protocol and text. Some de-facto standards arose, either as part of the standard implementation or in descriptive text in the EFI Device Driver Writer’s Guide, although they didn’t agree. The standardized format attempts to maintain at least the spirit of these earlier ideas.
 
-.. _readability:
-
+.. _readability-protocols-device-path-protocol:
 
 Readability
 $$$$$$$$$$$
@@ -4171,45 +4149,37 @@ Since these are conversions to text and, in many cases, users have to read and u
 
 -  Omitting the conversion of fields which have empty or default values. By doing this, the average display length is greatly shortened, which improves readability.
 
-.. _round-trip-conversion:
 
+.. _round-trip-conversion-protocols-device-path-protocol:
 
 Round-Trip Conversion
 $$$$$$$$$$$$$$$$$$$$$
 
 The conversions specified here guarantee at least that conversion to and from the binary representation of the EFI Device Path will be semantically identical.
 
-.. _text-to-binary-conversion:
 
-.. figure:: Images/Protocols_Device_Path_Protocol-1.png
+.. _text-to-binary-conversion-protocols-device-path-protocol:
+
+**Text-to-Binary-Conversion** 
 
 Text :sub:`1` ð Binary :sub:`1` ð Text :sub:`2` ð Binary :sub:`2`
 
+In  the above conversion, the process described in this section is applied to Text1, converting it to Binary1. Subsequently, Binary1 is converted to Text2. Finally, the Text2 is converted to Binary2. In these cases, Binary1 and Binary2 will always be identical. Text1 and Text2 may or may not be identical. This is the result of the fact that the text representation has, in some cases, more than one way of representing the same EFI Device Path node.
 
-.. figure:: Images/Protocols_Device_Path_Protocol-1.png
-
-**Text-to-Binary-Conversion**
-
-In  See :ref:`text-to-binary-conversion_protocols_device_path_protocol`, the process described in this section is applied to Text1, converting it to Binary1. Subsequently, Binary1 is converted to Text2. Finally, the Text2 is converted to Binary2. In these cases, Binary1 and Binary2 will always be identical. Text1 and Text2 may or may not be identical. This is the result of the fact that the text representation has, in some cases, more than one way of representing the same EFI Device Path node.
-
-.. _binary-to-text-conversion:
-
-.. figure:: Images/Protocols_Device_Path_Protocol-1.png
-
-Binary :sub:`1` ð Text :sub:`1` ð Binary :sub:`2` ðText :sub:`2`
-
-.. figure:: Images/Protocols_Device_Path_Protocol-1.png
+.. _binary-to-text-conversion-protocols-device-path-protocol:
 
 **Binary to Text Conversion**
 
-In  See :ref:`binary-to-text-conversion_protocols_device_path_protocol`  the process described in this section is applied to Binary1, converting it to Text1. Subsequently, Text1 is converted to Binary2. Finally, Binary2 is converted to Text2. In these cases, Binary1 and Binary2 will always be identical and Text1 and Text2 will always be identical. 
+Binary :sub:`1` ð Text :sub:`1` ð Binary :sub:`2` ðText :sub:`2`
+
+In  the above conversion, the process described in this section is applied to Binary1, converting it to Text1. Subsequently, Text1 is converted to Binary2. Finally, Binary2 is converted to Text2. In these cases, Binary1 and Binary2 will always be identical and Text1 and Text2 will always be identical.  
 
 Another consideration in round-trip conversion is potential ambiguity in parsing. This happens when the text representation could be converted into more than type of device node, thus requiring information beyond that contained in the text representation in order to determine the correct conversion to apply. In the case of EFI Device Paths, this causes problems primarily with literal strings in the device path, such as those found in file names, volumes or directories.
 
 For example, the file name Acpi(PNP0A03,0) might be a legal FAT32 file name. However, in parsing this, it is not clear whether it refers to an Acpi device node or a file name. Thus, it is ambiguous. In order to prevent ambiguity, certain characters may only be used for device node keywords and may not be used in file names or directories.
 
-.. _command-line-parsing:
 
+.. _command-line-parsing-protocols-device-path-protocol:
 
 Command-Line Parsing
 $$$$$$$$$$$$$$$$$$$$
@@ -4232,8 +4202,8 @@ Finally, in division, the invoker or the application startup code divides the co
 
 copy /b file1.info file2.info
 
-.. _text-representation-basics:
 
+.. _text-representation-basics-protocols-device-path-protocol:
 
 Text Representation Basics
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4247,18 +4217,20 @@ from a current working directory.
 Spaces are not allowed at any point within the device path except when quoted with double quotes (“). The ‘|” (bar), ‘<’ (less than) and ‘>’ (greater than) characters are likewise reserved for use by the shell.
 
 .. figure:: Images/Protocols_Device_Path_Protocol-2.png
-   :name: device-path-text-representation
-   :width: 600 px
+   :width: 400 px
+   :name: device-path-text-representation-protocols-device-path-protocol
 
-**Device Path Text Representation**
+   Device Path Text Representation
+
 
 There are two types of text device nodes : file-name/directory or canonical. Canonical text device nodes are prefixed by an option name consisting of only alphanumerical characters, followed by a parenthesis, followed by option-specific parameters separated by a ‘,’ (comma). File names and directories have no prefixes.
 
 .. figure:: Images/Protocols_Device_Path_Protocol-3.png
-   :name: text-device-node-names
-   :width: 200 %
+   :width: 400%
+   :name: text-device-node-names-protocols-device-path-protocol
 
-**Text Device Node Names**
+   Text Device Node Names
+
 
 The canonical device node can have zero or more option parameters between the parentheses. Multiple option parameters are separated by a comma. The meaning of the option parameters depends primarily on the option name, then the parameter-identifier (if present) and then the order of appearance in the parameter list. The parameter identifier allows the text representation to only contain the non-default option parameter value, even if it would normally appear fourth in the list of option parameters. Missing parameters do not require the comma unless needed as a placeholder to correctly increment the parameter count for a subsequent parameter.
 
@@ -4283,13 +4255,13 @@ Acpi(HWP0002)
 Since UID is an optional parameter.
 
 .. figure:: Images/Protocols_Device_Path_Protocol-4.png
-   :name: device-note-option-names
    :width: 800 px
+   :name: device-node-option-names-protocols-device-path-protocol
 
-**Device Node Option Names**
+   Device Node Option Names
 
-.. _text-device-node-reference:
 
+.. _text-device-node-reference-protocols-device-path-protocol:
 
 Text Device Node Reference
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4300,14 +4272,14 @@ In each of the following table rows, a specific device node type and sub-type ar
 
 This section describes the various types of option parameter values.
 
-.. list-table:: **EFI Device Path Option Parameter Values**
-   :name: efi-device-path-option-parameter-values
+
+.. list-table:: EFI Device Path Option Parameter Values
+   :name: efi-device-path-option-parameter-values-protocols-device-path-protocol
    :widths: 10 30
    :class: longtable
-   :header-rows: 1
 
    * - GUID
-     - An EFI GUID in standard format xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.  See `GUID and Time Formats`_ 
+     - An EFI GUID in standard format xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.  (See Appendix A) 
    * - Keyword
      - In some cases, one of a series of keywords must be listed.
    * - Integer
@@ -4323,9 +4295,11 @@ This section describes the various types of option parameter values.
    * - IPv6 Address
      - IPv6 Address is expressed in the format [address]:port. The 'address' is expressed in the way defined in RFC4291 Section 2.2. The ':port' after the [address] is optional. If present, the 'port' is an integer value between 0-65535 to represent the port number, or else, port number is zero.
 
-.. list-table:: **Device Node Table**
-   :name: device-node-table
+
+.. list-table:: Device Node Table
+   :name: device-node-table-protocols-device-path-protocol
    :widths: 10 30
+   :class: longtable
 
    * - **Device Node Type/SubType/Other**
      - **Description**
@@ -4441,42 +4415,49 @@ This section describes the various types of option parameter values.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 1 (ATAPI)
      - | **Ata** (*Controller,Drive,LUN*)  
-       | **Ata**(LUN) (Display only)
+       | **Ata** (LUN) (Display only)
        | 
        | The Controller is either an integer with a value of 0 or 1 or else the keyword Primary (0) or Secondary (1). It is required.  
        | The Drive is either an integer with the value of 0 or 1 or else the keyword Master (0) or Slave (1). It is required.  
        | The LUN is a 16-bit integer. It is required.
    * - Type: 3 (Messaging Device Path)  SubType: 2 (SCSI)
-     - | Scsi(PUN,LUN)
-       | The PUN is an integer between 0 and 65535 and is required.  
-       | The LUN is an integer between 0 and 65535 and is required.
+     - | **Scsi** (*PUN,LUN*)
+       | The*PUN* is an integer between 0 and 65535 and is required.  
+       | The *LUN* is an integer between 0 and 65535 and is required.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 3 (Fibre Channel)
-     - | Fibre(WWN,LUN)
+     - | **Fibre** (WWN,LUN)
+       |
        | The WWN is a 64-bit unsigned integer and is required.
        | The LUN is a 64-bit unsigned integer and is required.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 21 (Fibre Channel Ex)
-     - | FibreEx(WWN,LUN)
+     - | **FibreEx** (WWN,LUN)
+       | 
        | The WWN is an 8 byte array that is displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right), and is required.       
        | The LUN is an 8 byte array that is displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right), and is required.
    * - |Type: 3 (Messaging Device Path)  
        | SubType: 4 (1394)
-     - | I1394(GUID)    
-       | The GUID is a GUID and is required.
+     - | **I1394** (*GUID*)
+       |    
+       | The *GUID* is a GUID and is required.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 5 (USB)
-     - USB(Port,Interface)    The Port is an integer between 0 and 255 and is required.  The Interface is an integer between 0 and 255 and is required.
+     - | **USB** (*Port,Interface*)
+       |    
+       | The *Port* is an integer between 0 and 255 and is required.  
+       | The *Interface* is an integer between 0 and 255 and is required.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 6 (I2O)
-     - | I2O(TID)
+     - | **I2O** (*TID*)
+       |
        | The TID is an integer and is required.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 9 (Infiniband)
-     - | *Infiniband* (Flags, Guid, ServiceId, TargetId, DeviceId)    
-       | Flags is an integer.  
-       | Guid is a guid.  
-       | ServiceId, TargetId and DeviceId are 64-bit unsigned integers.  
+     - | **Infiniband** (*Flags, Guid, ServiceId, TargetId, DeviceId*)    
+       | *Flags* is an integer.  
+       | *Guid* is a guid.  
+       | *ServiceId, TargetId* and *DeviceId* are 64-bit unsigned integers.  
        | All fields are required.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 10 (Vendor)
@@ -4484,151 +4465,431 @@ This section describes the various types of option parameter values.
        | The Guid is a GUID and is required.  
        | The Data is a Hex Dump and is option. 
        | The default value is zero bytes.
-   * - Type: 3 (Messaging Device Path)  
+   * - | Type: 3 (Messaging Device Path)  
        | SubType: 10 (Vendor)  GUID=EFI_PC_ANSI_GUID
      - VenPcAnsi()
-   * - Type: 3 (Messaging Device Path)  SubType: 10 (Vendor)  GUID=EFI_VT_100_GIUD
-     - VenVt100()
-   * - Type: 3 (Messaging Device Path)  SubType: 10 (Vendor)  GUID=EFI_VT_100_PLUS_GUID
-     - VenVt100Plus()
-   * - Type: 3 (Messaging Device Path)  SubType: 10 (Vendor)  GUID=EFI_VT_UTF8_GUID
-     - VenUtf8()
-   * - Type: 3 (Messaging Device Path)  SubType: 10 (Vendor)  GUID=DEVICE _PATH_MESSAGING_UART_FLOW_CONTROL
-     - UartFlowCtrl(Value)    The Value is either an integer with the value 0, 1 or 2 or the keywords XonXoff (2) or Hardware (1) or None (0).
-   * - Type: 3 (Messaging Device Path)  SubType: 10 (Serial Attached SCSI)  Vendor GUID: d48 7ddb4-008b-11d9-afdc-001083ffca4d
-     - SAS(Address, LUN, RTP, SASSATA, Location, Connect, DriveBay, Reserved)    The Address is a 64-bit unsigned integer representing the SAS Address and is required.  The LUN is a 64-bit unsigned integer representing the Logical Unit Number and is optional. The default value is 0.  The RTP is a 16-bit unsigned integer representing the Relative Target Port and is optional. The default value is 0.  The SASSATA is a keyword SAS or SATA or NoTopology or an unsigned 16-bit integer and is optional. The default is NoTopology. If NoTopology or an integer are specified, then Location, Connect and DriveBay are prohibited. If SAS or SATA is specified, then Location and Connect are required, but DriveBay is optional. If an integer is specified, then the topology information is filled with the integer value.  The Location is an integer between 0 and 1 or else the keyword Internal (0) or External (1) and is optional. If SASSATA is an integer or NoToplogy, it is prohibited. The default value is 0.  The Connect is an integer between 0 and 3 or else the keyword Direct (0) or Expanded (1) and is optional. If SASSATA is an integer or NoTopology, it is prohibited. The default value is 0.  The DriveBay is an integer between 1 and 256 and is optional unless SASSATA is an integer or NoTopology, in which case it is prohibited.  The Reserved field is an integer and is optional. The default value is 0.
-   * - Type: 3 (Messaging Device Path)  SubType: 10 (Vendor)  GUID=EFI_DEBUGPORT\_ PROTOCOL_GUID
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 10 (Vendor)  
+       | GUID=EFI_VT_100_GIUD
+     - **VenVt100** ()
+   * - |Type: 3 (Messaging Device Path)  
+       | SubType: 10 (Vendor)  
+       | GUID=EFI_VT_100_PLUS_GUID
+     - **VenVt100Plus** ()
+   * - |Type: 3 (Messaging Device Path)  
+       | SubType: 10 (Vendor)  
+       | GUID=EFI_VT_UTF8_GUID
+     - **VenUtf8** ()
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 10 (Vendor)  
+       | GUID=DEVICE _PATH_MESSAGING_UART_FLOW_CONTROL
+     - |**UartFlowCtrl** (*Value*)    
+       |
+       | The *Value* is either an integer with the value 0, 1 or 2 or the keywords **XonXoff** (2) or **Hardware** (1) or None (0).
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 10 (Serial Attached SCSI)  
+       | Vendor GUID: d48 7ddb4-008b-11d9-afdc-001083ffca4d
+     - | **SAS** (*Address, LUN, RTP, SASSATA, Location, Connect, DriveBay, Reserved*)      
+       | The Address is a 64-bit unsigned integer representing the SAS Address and is required.  
+       | The LUN is a 64-bit unsigned integer representing the Logical Unit Number and is optional. The default value is 0.  
+       | The RTP is a 16-bit unsigned integer representing the Relative Target Port and is optional. The default value is 0.  
+       | The SASSATA is a keyword SAS or SATA or NoTopology or an unsigned 16-bit integer and is optional. The default is NoTopology. If NoTopology or an integer are specified, then Location, Connect and DriveBay are prohibited. If SAS or SATA is specified, then Location and Connect are required, but DriveBay is optional. If an integer is specified, then the topology information is filled with the integer value.  
+       | The Location is an integer between 0 and 1 or else the keyword Internal (0) or External (1) and is optional. If SASSATA is an integer or NoToplogy, it is prohibited. The default value is 0. 
+       | The Connect is an integer between 0 and 3 or else the keyword Direct (0) or Expanded (1) and is optional. If SASSATA is an integer or NoTopology, it is prohibited. The default value is 0.
+       | The DriveBay is an integer between 1 and 256 and is optional unless SASSATA is an integer or NoTopology, in which case it is prohibited.  The Reserved field is an integer and is optional. The default value is 0.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 10 (Vendor)  
+       | GUID=EFI_DEBUGPORT_ PROTOCOL_GUID
      - DebugPort()
-   * - Type: 3 (Messaging Device Path)  SubType: 11 (MAC Address)
-     - MAC(MacAddr, IfType)    The MacAddr is a Hex Dump and is required. If IfType is 0 or 1, then the MacAddr must be exactly six bytes.  The IfType is an integer from 0-255 and is optional. The default is zero.
-   * - Type: 3 (Messaging Device Path)  SubType: 12 (IPv4)
-     - IPv4(RemoteIp, Protocol, Type, LocalIp, GatewayIPAddress, SubnetMask)  IPv4(RemoteIp) (Display Only)    The RemoteIp is an IP Address and is required.  The Protocol is an integer between 0 and 255 or else the keyword UDP (17) or TCP (6). The default value is UDP.  The Type is a keyword, either Static (1) or DHCP (0). It is optional. The default value is DHCP.  The LocalIp is an IP Address and is optional. The default value is all zeroes.  The GatewayIPAddress is an IP Address and is optional. The default value is all zeroes.  The SubnetMask is an IP Address and is optional. The default value is all zeroes.
-   * - Type: 3 (Messaging Device Path)  SubType: 13 (IPv6)
-     - IPv6(RemoteIp, Protocol, IPAddressOrigin, LocalIp, GatewayIPAddress, SubnetMask)  IPv6(RemoteIp) (Display Only)    The RemoteIp is an IPv6 Address and is required.  The Protocol is an integer between 0 and 255 or else the keyword UDP (17) or TCP (6). The default  value is UDP.  The IPAddressOrigin is a keyword, could be Static (0), StatelessAutoConfigure (1), or StatefulAutoConfigure (2).  The LocalIp is the IPv6 Address and is optional. The default value is all zeroes.  The GatewayIPAddress is an IP Address. The PrefixLength is the prefix length of the Local IPv6 Address.  The GatewayIPAddress is the IPv6 Address of the Gateway.
-   * - Type: 3 (Messaging Device Path)  SubType: 14 (UART)
-     - Uart(Baud, DataBits, Parity, StopBits)  The Baud is a 64-bit integer and is optional. The default value is 115200.  The DataBits is an integer from 0 to 255 and is optional. The default value is 8.  The Parity is either an integer from 0-255 or else a keyword and should be D (0), N (1), E (2), O (3), M (4) or S (5). It is optional. The default value is 0.  The StopBits is a either an integer from 0-255 or else a keyword and should be D (0), 1 (1), 1.5 (2), 2 (3). It is optional. The default value is 0.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)
-     - UsbClass (VID,PID,Class,SubClass,Protocol)  The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The Class is an integer between 0 and 255 and is optional. The default value is 0xFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 1
-     - Us bAudio(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 2
-     - UsbCDCC ontrol(VID,PID,SubClass,Protocol)    The VID is an optional integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an optional integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an optional integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an optional integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 3
-     - UsbHID(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 6
-     - Us bImage(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 7
-     - UsbP rinter(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 8
-     - UsbMassS torage(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 9
-     - UsbHub(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 10
-     - UsbC DCData(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 11
-     - UsbSma rtCard(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 14
-     - Us bVideo(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 220
-     - UsbDiag nostic(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 224
-     - UsbWi reless(VID,PID,SubClass,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 254  SubClass: 1
-     - UsbDevic eFirmwareUpdate(VID,PID,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 254  SubClass: 2
-     - UsbIrdaBridge(VID,PID,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 15 (USB Class)  Class 254  SubClass: 3
-     - UsbTes tAndMeasurement(VID,PID,Protocol)    The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
-   * - Type: 3 (Messaging Device Path)  SubType: 16 (USB WWID Class)
-     - UsbWwi d(VID,PID,InterfaceNumber,”WWID”)    The VID is an integer between 0 and 65535 and is required.  The PID is an integer between 0 and 65535 and is required.  The InterfaceNumber is an integer between 0 and 255 and is required.  The WWID is a string and is required.
-   * - Type: 3 (Messaging Device Path)  SubType: 17 (Logical Unit Class)
-     - Unit(LUN)    The LUN is an integer and is required.
-   * - Type: 3 (Messaging Device Path)  SubType: 18 (SATA)
-     - Sata(HPN, PMPN, LUN)    The HPN is an integer between 0 and 65534 and is required.  The PMPN is an integer between 0 and 65535 and is optional. If not provided, the default is 0xFFFF, which implies no port multiplier.  The LUN is a 16-bit integer. It is required. Note that LUN is applicable to ATAPI devices only, and most ATAPI devices assume LUN=0
-   * - Type: 3 (Messaging Device Path)  SubType: 19 (iSCSI)
-     - iSCSI(TargetName, PortalGroup, LUN, HeaderDigest, DataDigest, Authentication, Protocol)    The TargetName is a string and is required.  The PortalGroup is an unsigned 16-bit integer and is required.  The LUN is an 8 byte array that is displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e, on the right), and is required.  The HeaderDigest is a keyword None or CRC32C is optional. The default is None.  The DataDigest is a keyword None or CRC32C is optional. The default is None.  The Authentication is a keyword None or CHAP_BI or CHAP_UNI and optional. The default is None.  The Protocol defines the network protocol used by iSCSI and is optional. The default is TCP.
-   * - Type: 3 (Messaging Device Path)  SubType: 20 (VLAN)
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 11 (MAC Address)
+     - | MAC(MacAddr, IfType)
+       |    
+       | The MacAddr is a Hex Dump and is required. If IfType is 0 or 1, then the MacAddr must be exactly six bytes.  
+       | The IfType is an integer from 0-255 and is optional. The default is zero.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 12 (IPv4)
+     - | IPv4(RemoteIp, Protocol, Type, LocalIp, GatewayIPAddress, SubnetMask)  
+       | IPv4(RemoteIp) (Display Only)
+       | 
+       | The RemoteIp is an IP Address and is required.  
+       | The Protocol is an integer between 0 and 255 or else the keyword UDP (17) or TCP (6). The default value is UDP.  
+       | The Type is a keyword, either Static (1) or DHCP (0). It is optional. The default value is DHCP.  
+       | The LocalIp is an IP Address and is optional. The default value is all zeroes.  
+       | The GatewayIPAddress is an IP Address and is optional. The default value is all zeroes.  
+       | The SubnetMask is an IP Address and is optional. The default value is all zeroes.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 13 (IPv6)
+     - | IPv6(RemoteIp, Protocol, IPAddressOrigin, LocalIp, GatewayIPAddress, SubnetMask)  
+       | IPv6(RemoteIp) (Display Only)    
+       | 
+       | The RemoteIp is an IPv6 Address and is required.  
+       | The Protocol is an integer between 0 and 255 or else the keyword UDP (17) or TCP (6). The default  value is UDP.  
+       | The IPAddressOrigin is a keyword, could be Static (0), StatelessAutoConfigure (1), or StatefulAutoConfigure (2).  The LocalIp is the IPv6 Address and is optional. The default value is all zeroes.  
+       | The GatewayIPAddress is an IP Address. The PrefixLength is the prefix length of the Local IPv6 Address.  
+       | The GatewayIPAddress is the IPv6 Address of the Gateway.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 14 (UART)
+     - | Uart(Baud, DataBits, Parity, StopBits)  
+       | The Baud is a 64-bit integer and is optional. The default value is 115200.  
+       | The DataBits is an integer from 0 to 255 and is optional. The default value is 8.  
+       | The Parity is either an integer from 0-255 or else a keyword and should be D (0), N (1), E (2), O (3), M (4) or S (5). It is optional. The default value is 0.  
+       | The StopBits is a either an integer from 0-255 or else a keyword and should be D (0), 1 (1), 1.5 (2), 2 (3). It is optional. The default value is 0.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)
+     - | UsbClass (VID,PID,Class,SubClass,Protocol)  
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The Class is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  Class 1
+     - | Us bAudio(VID,PID,SubClass,Protocol)    
+       |
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 2
+     - | UsbCDCC ontrol(VID,PID,SubClass,Protocol)
+       |
+       | The VID is an optional integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an optional integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an optional integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an optional integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 3
+     - | UsbHID(VID,PID,SubClass,Protocol)
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 6
+     - | Us bImage(VID,PID,SubClass,Protocol)
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 7
+     - | UsbP rinter(VID,PID,SubClass,Protocol)    
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class) 
+       | Class 8
+     - | UsbMassS torage(VID,PID,SubClass,Protocol)
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 9
+     - | UsbHub(VID,PID,SubClass,Protocol)    
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 10
+     - | UsbC DCData(VID,PID,SubClass,Protocol) 
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 11
+     - | UsbSma rtCard(VID,PID,SubClass,Protocol)
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 14
+     - | Us bVideo(VID,PID,SubClass,Protocol)    
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 220
+     - | Us bDiagnostic(VID,PID,SubClass,Protocol)    
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 224
+     - | UsbWi reless(VID,PID,SubClass,Protocol)
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The SubClass is an integer between 0 and 255 and is optional. The default value is 0xFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - |Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 254  
+       | SubClass: 1
+     - | UsbDevic eFirmwareUpdate(VID,PID,Protocol)
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 254  
+       | SubClass: 2
+     - | UsbIrdaBridge(VID,PID,Protocol)
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 15 (USB Class)  
+       | Class 254  
+       | SubClass: 3
+     - | UsbTes tAndMeasurement(VID,PID,Protocol)
+       | 
+       | The VID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The PID is an integer between 0 and 65535 and is optional. The default value is 0xFFFF.  
+       | The Protocol is an integer between 0 and 255 and is optional. The default value is 0xFF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 16 (USB WWID Class)
+     - | UsbWwi d(VID,PID,InterfaceNumber,”WWID”)
+       | 
+       | The VID is an integer between 0 and 65535 and is required.  
+       | The PID is an integer between 0 and 65535 and is required.  
+       | The InterfaceNumber is an integer between 0 and 255 and is required.  
+       | The WWID is a string and is required.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 17 (Logical Unit Class)
+     - | Unit(LUN)
+       | 
+       | The LUN is an integer and is required.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 18 (SATA)
+     - | Sata(HPN, PMPN, LUN)
+       | 
+       | The HPN is an integer between 0 and 65534 and is required.  
+       | The PMPN is an integer between 0 and 65535 and is optional. If not provided, the default is 0xFFFF, which implies no port multiplier.  
+       | The LUN is a 16-bit integer. It is required. Note that LUN is applicable to ATAPI devices only, and most ATAPI devices assume LUN=0
+   * - | Type: 3 (Messaging Device Path)  SubType: 19 (iSCSI)
+     - | iSCSI(TargetName, PortalGroup, LUN, HeaderDigest, DataDigest, Authentication, Protocol)
+       | The TargetName is a string and is required.  
+       |  PortalGroup is an unsigned 16-bit integer and is required.  
+       | The LUN is an 8 byte array that is displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e, on the right), and is required. 
+       | The HeaderDigest is a keyword None or CRC32C is optional. The default is None.  The DataDigest is a keyword None or CRC32C is optional. The default is None.  
+       | The Authentication is a keyword None or CHAP_BI or CHAP_UNI and optional. The default is None.  
+       | The Protocol defines the network protocol used by iSCSI and is optional. The default is TCP.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 20 (VLAN)
      - *Vlan* (VlanId)
-   * - Type: 3 (Messaging Device Path)  SubType: 22 (Serial Attached SCSI Ex)
-     - *SasEx* ( *Address, LUN, RTP, SASSATA, Location, Connect, DriveBay)*    The *Address* is an 8 byte array that is displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right), and is required.  The *LUN* is an 8 byte array that is displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right), and is optional. The default value is 0.  The *RTP* is a 16-bit unsigned integer representing the Relative Target Port and is optional. The default value is 0.  The *SASSATA* is a keyword *SA* S or *SATA* or *NoTopology* or an unsigned 16-bit integer and is optional. The default is NoTopology. If NoTopology or an integer are specified, then *Location* , *Connect* and *DriveBay* are prohibited. If *SAS* or *SATA* is specified, then *Location* and Connect are required, but *DriveBay* is optional. If an integer is specified, then the topology information is filled with the integer value.  The *Location* is an integer between 0 and 1 or else the keyword *Internal* (0) or *External* (1) and is optional. If *SASSATA* is an integer or *NoToplogy* , it is prohibited. The default value is 0.  The *Connect* is an integer between 0 and 3 or else the keyword Direct (0) or Expanded (1) and is optional. If *SASSATA* is an integer or *NoTopology* , it is prohibited. The default value is 0.  The *DriveBay* is an integer between 1 and 256 and is optional unless *SASSATA* is an integer or *NoTopology* , in which case it is prohibited.
-   * - Type: 3 (Messaging Device Path)  SubType: 23 (NVM Express Namespace)
-     - NVMe(NSID,EUI)    The NSID is a namespace identifier that is displayed in hexadecimal format with an integer value between 0 and 0xFFFFFFFF.  The EUI is the IEEE Extended Unique Identifier (EUI-64) that is displayed in hexadecimal format represented as a set of octets separated by dashes (hexadecimal notation), e.g., FF-FF-FF-FF-FF-FF-FF-FF.
-   * - Type: 3 (Messaging Device Path)  SubType: 24 (URI)
-     - Uri(Ur *i) *  The *Uri i* s optional.
-   * - Type: 3 (Messaging Device Path)  SubType: 25 (Universal Flash Storage)
-     - *UFS* ( *PUN,LUN* )  The *PUN* is 0 for current UFS2.0 spec. For future UFS specs which support multiple devices on a UFS port, it would reflect the device ID on the UFS port.  The *LUN* is 0-7 for common LUNs or 81h, D0h, B0h and C4h for well-known LUNs supported by UFS.
-   * - Type: 3 (Messaging Device Path)  SubType: 26 (SD)
-     - *SD* ( *Slot Number* )  *SlotNumber* is an integer. It is optional and has a default value of 0.
-   * - Type: 3 (Messaging Device Path)  SubType: 27 (Bluetooth)
-     - Bluetooth(BD_ADDR)    *BD_ADDR* is HEX dump of 48-bit Bluetooth device address.
-   * - Type: 3 (Messaging Device Path)\ SubType: 28 (Wi-Fi)
-     - Wi-Fi *(SSID)*  The *SSID* is a string and is required.
-   * - Type: 3 (Messaging Device Path)  SubType: 29 (eMMC)
-     - *eMMC* (SlotNumber)  SlotNumber is an integer. It is optional and has a default value of 0.
-   * - Type: 3 (Messaging Device Path)  SubType: 30 (BluetoothLE)
-     - BluetoothLE(BD_ADDR, AddressType)  BD_ADDR is HEX dump of 48-bit Bluetooth device address.  AddressType is an integer.
-   * - Type: 3 (Messaging Device Path)  SubType: 31 (DNS)
-     - Dns(DnsServerIp[, DnsServerIp...])  DnsServerIp is optional. It is the IP address of DNS server.
-   * - Type: 3 (Messaging Device Path)  SubType: 32 (REST Service)
-     - RestService(RestExServiceType, AccessMode)    For vendor-specific REST service:  RestService(RestExServiceType, AccessMode, VendorRestServiceGuid, VendorDefinedData)  RestExServiceType is 0xff in this case.
-   * - Type: 4 (Media Device Path)  (when subtype is not recognized)
-     - MediaPath(subtype, data)  The subtype is an integer from 0-255 and is required.  The data is a hex dump.
-   * - Type: 4 (Media Device Path)  SubType: 1 (Hard Drive)
-     - H D(Partition,Type,Signature,Start, Size)  HD(Partition,Type,Signature) (Display Only)    The Partition is an integer representing the partition number. It is optional and the default is 0. If Partition is 0, then Start and Size are prohibited.  The Type is an integer between 0-255 or else the keyword MBR (1) or GPT (2). The type is optional and the default is 2.  The Signature is an integer if Type is 1 or else GUID if Type is 2. The signature is required.  The Start is a 64-bit unsigned integer. It is prohibited if Partition is 0. Otherwise it is required.  The Size is a 64-bit unsigned integer. It is prohibited if Partition is 0. Otherwise it is required.
-   * - Type: 4 (Media Device Path)  SubType: 2 (CD-ROM)
-     - CDROM(Entry,Start,Size)  CDROM(Entry) (Display Only)    The Entry is an integer representing the Boot Entry from the Boot Catalog. It is optional and the default is 0.  The Start is a 64-bit integer and is required.  The Size is a 64-bit integer and is required.
-   * - Type: 4 (Media Device Path)  SubType: 3 (Vendor)
-     - VenMedia(GUID, Data)    The Guid is a GUID and is required.  The Data is a Hex Dump and is option. The default value is zero bytes.
-   * - Type: 4 (Media Device Path)  SubType: 4 (File Path)
-     - String    The String is the file path and is a string.
-   * - Type: 4 (Media Device Path)  SubType: 5 (Media Protocol)
-     - Media(Guid)    The Guid is a GUID and is required.
-   * - Type: 4 (Media Device Path)  SubType: 6 (PIWG Firmware File)
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 22 (Serial Attached SCSI Ex)
+     - | *SasEx* ( *Address, LUN, RTP, SASSATA, Location, Connect, DriveBay)*    
+       | 
+       | The *Address* is an 8 byte array that is displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right), and is required.  
+       | The *LUN* is an 8 byte array that is displayed in hexadecimal format with byte 0 first (i.e., on the left) and byte 7 last (i.e., on the right), and is optional. The default value is 0.  
+       | The *RTP* is a 16-bit unsigned integer representing the Relative Target Port and is optional. The default value is 0.  
+       | The *SASSATA* is a keyword *SA* S or *SATA* or *NoTopology* or an unsigned 16-bit integer and is optional. The default is NoTopology. If NoTopology or an integer are specified, then *Location* , *Connect* and *DriveBay* are prohibited. If *SAS* or *SATA* is specified, then *Location* and Connect are required, but *DriveBay* is optional. If an integer is specified, then the topology information is filled with the integer value.  
+       | The *Location* is an integer between 0 and 1 or else the keyword *Internal* (0) or *External* (1) and is optional. If *SASSATA* is an integer or *NoToplogy* , it is prohibited. The default value is 0.  
+       | The *Connect* is an integer between 0 and 3 or else the keyword Direct (0) or Expanded (1) and is optional. If *SASSATA* is an integer or *NoTopology* , it is prohibited. The default value is 0.  
+       | The *DriveBay* is an integer between 1 and 256 and is optional unless *SASSATA* is an integer or *NoTopology* , in which case it is prohibited.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 23 (NVM Express Namespace)
+     - | NVMe(NSID,EUI)
+       | 
+       | The NSID is a namespace identifier that is displayed in hexadecimal format with an integer value between 0 and 0xFFFFFFFF.  
+       | The EUI is the IEEE Extended Unique Identifier (EUI-64) that is displayed in hexadecimal format represented as a set of octets separated by dashes (hexadecimal notation), e.g., FF-FF-FF-FF-FF-FF-FF-FF.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 24 (URI)
+     - | Uri(Ur *i) *  
+       |
+       |  The *Uri i* s optional.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 25 (Universal Flash Storage)
+     - | *UFS* ( *PUN,LUN* )  
+       | The *PUN* is 0 for current UFS2.0 spec. For future UFS specs which support multiple devices on a UFS port, it would reflect the device ID on the UFS port.  
+       | The *LUN* is 0-7 for common LUNs or 81h, D0h, B0h and C4h for well-known LUNs supported by UFS.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 26 (SD)
+     - | *SD* ( *Slot Number* )  
+       | *SlotNumber* is an integer. It is optional and has a default value of 0.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 27 (Bluetooth)
+     - | Bluetooth(BD_ADDR)    
+       | 
+       | *BD_ADDR* is HEX dump of 48-bit Bluetooth device address.
+   * - | Type: 3 (Messaging Device Path) 
+       | SubType: 28 (Wi-Fi)
+     - | Wi-Fi *(SSID)*  
+       | The *SSID* is a string and is required.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 29 (eMMC)
+     - | *eMMC* (SlotNumber)  
+       | SlotNumber is an integer. It is optional and has a default value of 0.
+   * - | Type: 3 (Messaging Device Path)
+       | SubType: 30 (BluetoothLE)
+     - | BluetoothLE(BD_ADDR, AddressType)  
+       | BD_ADDR is HEX dump of 48-bit Bluetooth device address.
+       | AddressType is an integer.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 31 (DNS)
+     - | Dns(DnsServerIp[, DnsServerIp...])  
+       | DnsServerIp is optional. It is the IP address of DNS server.
+   * - | Type: 3 (Messaging Device Path)  
+       | SubType: 32 (REST Service)
+     - | RestService(RestExServiceType, AccessMode)    
+       | 
+       | For vendor-specific REST service:  
+       | RestService(RestExServiceType, AccessMode, 
+       | VendorRestServiceGuid, 
+       | VendorDefinedData)  
+       | RestExServiceType is 0xff in this case.
+   * - | Type: 4 (Media Device Path)  
+       | (when subtype is not recognized)
+     - | MediaPath(subtype, data)  
+       | The subtype is an integer from 0-255 and is required.  The data is a hex dump.
+       | 
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 1 (Hard Drive)
+     - | H D(Partition,Type,Signature,Start, Size)  
+       | HD(Partition,Type,Signature) (Display Only)    
+       | 
+       | The Partition is an integer representing the partition number. It is optional and the default is 0. If Partition is 0, then Start and Size are prohibited.  The Type is an integer between 0-255 or else the keyword MBR (1) or GPT (2). The type is optional and the default is 2.  
+       | Signature is an integer if Type is 1 or else GUID if Type is 2. The signature is required.  
+       | The Start is a 64-bit unsigned integer. It is prohibited if Partition is 0. 
+       | Otherwise it is required.  
+       | The Size is a 64-bit unsigned integer. It is prohibited if Partition is 0. 
+       | Otherwise it is required.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 2 (CD-ROM)
+     - | CDROM(Entry,Start,Size)  
+       | CDROM(Entry) (Display Only)   
+       | 
+       | The Entry is an integer representing the Boot Entry from the Boot Catalog. It is optional and the default is 0.  
+       | The Start is a 64-bit integer and is required.  
+       | The Size is a 64-bit integer and is required.
+   * - | Type: 4 (Media | Device Path)  
+       | SubType: 3 (Vendor)
+     - | VenMedia(GUID, Data)    
+       | 
+       | The Guid is a GUID and is required.  | 
+       | The Data is a Hex Dump and is option. The default value is zero bytes.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 4 (File Path)
+     - | String    
+       | 
+       | The String is the file path and is a string.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 5 (Media Protocol)
+     - | Media(Guid)    
+       | 
+       | The Guid is a GUID and is required.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 6 (PIWG Firmware File)
      - Contents are defined in the UEFI *PI Specification* .
-   * - Type: 4 (Media Device Path)  SubType: 7 (PIWG Firmware Volume)
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 7 (PIWG Firmware Volume)
      - Contents are defined in the UEFI *PI Specification* .
-   * - Type: 4 (Media Device Path)  SubType: 8 (Relative Offset Range)
-     - *Offset* ( *StartingOffset,EndingOffset* )  The *StartingOffset* is an unsigned 64-bit integer. The *EndingOffset* is an unsigned 64-bit integer.
-   * - Type: 4 (Media Device Path)  SubType: 9 (RAM Disk)
-     - *RamDisk* ( *StartingAddress* , *EndingAddress* , *DiskInstance* , *DiskTypeGuid* )    The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.  The *DiskTypeGuid* is a GUID and is required.
-   * - Type: 4 (Media Device Path)  SubType: 9 (RAM Disk)  Disk Type GUID= EFI_VIRTUAL_DISK_GUID
-     - *VirtualDisk* *StartingAddress* , *EndingAddress* , *DiskInstance* )    The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
-   * - Type: 4 (Media Device Path)  SubType: 9 (RAM Disk)  Disk Type GUID= EFI_VIRTUAL_CD_GUID
-     - *VirtualCD* ( *StartingAddress* , *EndingAddress* , *DiskInstance* )    The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
-   * - Type: 4 (Media Device Path)  SubType: 9 (RAM Disk)  Disk Type GUID= EFI_PERSISTENT_VIRTUAL_DISK_GUID
-     - *PersistentVirtualDisk* ( *StartingAddress* , *EndingAddress* , *DiskInstance* )    The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
-   * - Type: 4 (Media Device Path)  SubType: 9 (RAM Disk)  Disk Type GUID= EFI_PERSISTENT_VIRTUAL_CD_GUID
-     - *PersistentVirtualCD* ( *StartingAddress* , *EndingAddress* , *DiskInstance* )  The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
-   * - Type: 5 (Media Device Path)    (when subtype is not recognized)
-     - BbsPath(subtype, data)    The subtype is an integer from 0-255.  The data is a hex dump.
-   * - Type: 5 (BIOS Boot Specification Device Path)  SubType: 1 (BBS 1.01)
-     - BBS(Type,Id,Flags)  BBS(Type, Id) (Display Only)  The Type is an integer from 0-65535 or else one of the following keywords: Floppy (1), HD (2), CDROM (3), PCMCIA (4), USB (5), Network (6). It is required.  The Id is a string and is required.  The Flags are an integer and are optional. The default value is 0.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 8 (Relative Offset Range)
+     - | *Offset* ( *StartingOffset,EndingOffset* )  
+       | The *StartingOffset* is an unsigned 64-bit integer. The *EndingOffset* is an unsigned 64-bit integer.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 9 (RAM Disk)
+     - | *RamDisk* ( *StartingAddress* , *EndingAddress* , *DiskInstance* , *DiskTypeGuid* )    
+       | 
+       | The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  
+       | The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.  
+       | The *DiskTypeGuid* is a GUID and is required.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 9 (RAM Disk)  
+       | Disk Type GUID= EFI_VIRTUAL_DISK_GUID
+     - | *VirtualDisk* *StartingAddress* , *EndingAddress* , *DiskInstance* )    
+       | 
+       | The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  
+       | The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 9 (RAM Disk)  
+       | Disk Type GUID= EFI_VIRTUAL_CD_GUID
+     - | *VirtualCD* ( *StartingAddress* , *EndingAddress* , *DiskInstance* )    
+       | The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  
+       | The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 9 (RAM Disk)  
+       | Disk Type GUID= EFI_PERSISTENT_VIRTUAL_DISK_GUID
+     - | *PersistentVirtualDisk* ( *StartingAddress* , *EndingAddress* , *DiskInstance* )    
+       | 
+       | The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  
+       | The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
+   * - | Type: 4 (Media Device Path)  
+       | SubType: 9 (RAM Disk)  
+       | Disk Type GUID= EFI_PERSISTENT_VIRTUAL_CD_GUID
+     - | *PersistentVirtualCD* 
+       | ( *StartingAddress* , 
+       | *EndingAddress* , 
+       | *DiskInstance* )        
+       | The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  
+       | The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
+   * - | Type: 5 (Media Device Path)    
+       | 
+       | (when subtype is not recognized)
+     - | BbsPath(subtype, data)  
+       |   
+       | The subtype is an integer from 0-255.  
+       | The data is a hex dump.
+   * - | Type: 5 (BIOS Boot Specification Device Path)  
+       | SubType: 1 (BBS 1.01)
+     - | BBS(Type,Id,Flags)  
+       | BBS(Type, Id) (Display Only)  
+       | The Type is an integer from 0-65535 or else one of the following keywords: Floppy (1), HD (2), CDROM (3), PCMCIA (4), USB (5), Network (6). It is required.  
+       | The Id is a string and is required.  
+       | The Flags are an integer and are optional. The default value is 0.
 
-.. _device-path-to-text-protocol:
 
+.. _device-path-to-text-protocol-protocols-device-path-protocol:
 
 Device Path to Text Protocol
 ############################
 
 
-.. ProtocolTitle
-
-.. _efi_device_path_to_text_protocol:
-
+.. _efi-device-path-to-text-protocol-protocols-device-path-protocol:
 
 EFI_DEVICE_PATH_TO_TEXT_PROTOCOL
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-
 Convert device nodes and paths to text.
-
-.. _guid-2:
 
 
 **GUID**
 
-::
+.. code-block::
 
   #define EFI_DEVICE_PATH_TO_TEXT_PROTOCOL_GUID \
     {0x8b843e20,0x8132,0x4852,\
@@ -4636,7 +4897,7 @@ Convert device nodes and paths to text.
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
   typedef struct _EFI_DEVICE_PATH_TO_TEXT_PROTOCOL {
     EFI_DEVICE_PATH_TO_TEXT_NODE        ConvertDeviceNodeToText;
@@ -4645,24 +4906,21 @@ Convert device nodes and paths to text.
 
 **Parameters**
 
-*ConvertDeviceNodeToText* 
+ConvertDeviceNodeToText 
+  Converts a device node to text.
 
-Converts a device node to text.
-
-*ConvertDevicePathToText* 
-
-Converts a device path to text.
+ConvertDevicePathToText 
+  Converts a device path to text.
 
 **Description**
 
 The EFI_DEVICE_PATH_TO_TEXT_PROTOCOL provides common utility functions for converting device nodes and device paths to a text representation.
 
-.. FunctionTitle
 
-.. _efi_device_path_to_text_protocol.convertdevicenodetotext:
+.. _efi-device-path-to-text-protocol-convertdevicenodetotext-protocols-device-path-protocol:
 
-
-**EFI_DEVICE_PATH_TO_TEXT_PROTOCOL.ConvertDeviceNodeToText()**
+EFI_DEVICE_PATH_TO_TEXT_PROTOCOL.ConvertDeviceNodeToText()
+###########################################################
 
 **Summary**
 
@@ -4670,7 +4928,7 @@ Convert a device node to its text representation.
 
 **Prototype**
 
-:: 
+.. code-block:: 
 
   typedef  
   CHAR16*  
@@ -4682,17 +4940,14 @@ Convert a device node to its text representation.
 
 **Parameters**
 
-*DeviceNode* 
+DeviceNode 
+  Points to the device node to be converted.
 
-Points to the device node to be converted.
+DisplayOnly 
+  If *DisplayOnly* is **TRUE**, then the shorter text representation of the display node is used, where applicable. If *DisplayOnly* is **FALSE**, then the longer text representation of the display node is used.
 
-*DisplayOnly* 
-
-If *DisplayOnly* is TRUE, then the shorter text representation of the display node is used, where applicable. If *DisplayOnly* is FALSE, then the longer text representation of the display node is used.
-
-*AllowShortcuts* 
-
-If *AllowShortcuts* is TRUE, then the shortcut forms of text representation for a device node can be used, where applicable.
+AllowShortcuts 
+  If *AllowShortcuts* is **TRUE**, then the shortcut forms of text representation for a device node can be used, where applicable.
 
 **Description**
 
@@ -4700,24 +4955,24 @@ The ConvertDeviceNodeToText function converts a device node to its text represen
 
 The *DisplayOnly* parameter controls whether the longer (parseable) or shorter (display-only) form of the conversion is used.
 
-The *AllowShortcuts* is FALSE, then the shortcut forms of text representation for a device node cannot be used. A shortcut form is one which uses information other than the type or subtype. 
+The *AllowShortcuts* is **FALSE**, then the shortcut forms of text representation for a device node cannot be used. A shortcut form is one which uses information other than the type or subtype. 
 
 The memory is allocated from EFI boot services memory. It is the responsibility of the caller to free the memory allocated.
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL is defined in  See :ref:` efi-device-path-protocol_protocols_device_path_protocol`.
+EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`
+
 
 **Returns**
 
 This function returns the pointer to the allocated text representation of the device node data or else NULL if *DeviceNode* was NULL or there was insufficient memory.
 
-.. FunctionTitle
 
-.. _efi_device_path_to_text_protocol.convertdevicepathtotext:
+.. _efi-device-path-to-text-protocol-convertdevicepathtotext-protocols-device-path-protocol:
 
-
-**EFI_DEVICE_PATH_TO_TEXT_PROTOCOL.ConvertDevicePathToText()**
+EFI_DEVICE_PATH_TO_TEXT_PROTOCOL.ConvertDevicePathToText()
+##########################################################
 
 **Summary**
 
@@ -4725,105 +4980,96 @@ Convert a device path to its text representation.
 
 **Prototype**
 
-:: 
+.. code-block:: 
 
   typedef  
   CHAR16*  
-  (EFIAPI \*EFI_DEVICE_PATH_TO_TEXT_PATH) (  
+  (EFIAPI *EFI_DEVICE_PATH_TO_TEXT_PATH) (  
     IN CONST EFI_DEVICE_PATH_PROTOCOL       *DevicePath,  
-    IN BOOLEAN                      DisplayOnly,  
-    IN BOOLEAN                      AllowShortcuts  
+    IN BOOLEAN                              DisplayOnly,  
+    IN BOOLEAN                              AllowShortcuts  
     );
 
 **Parameters**
 
-*DeviceNode* 
+DeviceNode 
+  Points to the device path to be converted.
 
-Points to the device path to be converted.
+DisplayOnly 
+  If *DisplayOnly* is **TRUE**, then the shorter text representation of the display node is used, where applicable. If *DisplayOnly* is **FALSE**, then the longer text representation of the display node is used.
 
-*DisplayOnly* 
+AllowShortcuts 
+  The *AllowShortcuts* is **FALSE**, then the shortcut forms of text representation for a device node cannot be used.
 
-If *DisplayOnly* is TRUE, then the shorter text representation of the display node is used, where applicable. If *DisplayOnly* is FALSE, then the longer text representation of the display node is used.
-
-*AllowShortcuts* 
-
-The *AllowShortcuts* is FALSE, then the shortcut forms of text representation for a device node cannot be used.
 
 **Description**
-
 
 This function converts a device path into its text representation and copies it into an allocated buffer.
 
 The *DisplayOnly* parameter controls whether the longer (parseable) or shorter (display-only) form of the conversion is used.
 
-The *AllowShortcuts* is FALSE, then the shortcut forms of text representation for a device node cannot be used. A shortcut form is one which uses information other than the type or subtype.
+The *AllowShortcuts* is **FALSE**, then the shortcut forms of text representation for a device node cannot be used. A shortcut form is one which uses information other than the type or subtype.
 
 The memory is allocated from EFI boot services memory. It is the responsibility of the caller to free the memory allocated.
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL* is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol`.
+EFI_DEVICE_PATH_PROTOCOL* is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol`.
 
 **Returns**
 
 This function returns a pointer to the allocated text representation of the device node or NULL if *DevicePath* was NULL or there was insufficient memory.
 
-.. _device-path-from-text-protocol:
 
+.. _device-path-from-text-protocol-protocols-device-path-protocol:
 
 Device Path from Text Protocol
 ##############################
 
 
-.. ProtocolTitle
+.. _efi-device-path-from-text-protocol-protocols-device-path-protocol:
 
-.. _efi_device_path_from_text_protocol:
-
-
-**EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL**
+EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
-
 
 Convert text to device paths and device nodes.
 
 **GUID**
 
-::
+.. code-block::
 
-  #define EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL\_GUID \
+  #define EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL_GUID \
     {0x5c99a21,0xc70f,0x4ad2,\
       {0x8a,0x5f,0x35,0xdf,0x33,0x43,0xf5, 0x1e}}
 
 **Protocol Interface Structure**
 
-::
+.. code-block::
 
-  typedef struct \_EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL {
-  EFI_DEVICE_PATH_FROM_TEXT_NODE      ConvertTextToDevicNode;
-  EFI_DEVICE_PATH_FROM_TEXT_PATH      ConvertTextToDevicPath;
+  typedef struct _EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL {
+  EFI_DEVICE_PATH_FROM_TEXT_NODE           ConvertTextToDevicNode;
+  EFI_DEVICE_PATH_FROM_TEXT_PATH           ConvertTextToDevicPath;
   } EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL;
 
 **Parameters**
 
-*ConvertTextToDeviceNode* 
+ConvertTextToDeviceNode 
+  Converts text to a device node.
 
-Converts text to a device node.
-
-*ConvertTextToDevicePath* 
-
-Converts text to a device path.
+ConvertTextToDevicePath 
+  Converts text to a device path.
 
 **Description**
 
 The *EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL* provides common utilities for converting text to device paths and device nodes.
 
-.. FunctionTitle
 
-.. _efi_device_path_from_text_protocol.converttexttodevicenode:
+.. _efi-device-path-from-text-protocol-converttexttodevicenode-protocols-device-path-protocol:
 
-
-**EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL.ConvertTextToDeviceNode()**
+EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL.ConvertTextToDeviceNode()
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
@@ -4831,22 +5077,20 @@ Convert text to the binary representation of a device node.
 
 **Prototype**
 
-:: 
+.. code-block:: 
   
-        typedef  
-        EFI_DEVICE_PATH_PROTOCOL*  
-        (EFIAPI \*EFI_DEVICE_PATH_FROM_TEXT_NODE) (  
-        IN CONST CHAR16*          TextDeviceNode  
-        );
+  typedef  
+  EFI_DEVICE_PATH_PROTOCOL*  
+  (EFIAPI *EFI_DEVICE_PATH_FROM_TEXT_NODE) (  
+    IN CONST CHAR16*          TextDeviceNode  
+    );
   
 **Parameters**
 
-*TextDeviceNode* 
-
-*TextDeviceNode* points to the text representation of a device node. Conversion starts with the first character and continues until the first non-device node character.
+TextDeviceNode 
+  *TextDeviceNode* points to the text representation of a device node. Conversion starts with the first character and continues until the first non-device node character.
 
 **Description**
-
 
 This function converts text to its binary device node representation and copies it into an allocated buffer. 
 
@@ -4854,19 +5098,17 @@ The memory is allocated from EFI boot services memory. It is the responsibility 
 
 **Related Definitions**
 
-EFI_DEVICE_PATH_PROTOCOL* is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol` .
+EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol` .
   
 **Returns**
 
-
 This function returns a pointer to the EFI device node or NULL if *TextDeviceNode* is NULL or there was insufficient memory.
 
-.. FunctionTitle
 
-.. _efi_device_path_from_text_protocol.converttexttodevicepath:
+.. _efi-device-path-from-text-protocol-converttexttodevicepath-protocols-device-path-protocol:
 
-
-**EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL.ConvertTextToDevicePath()**
+EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL.ConvertTextToDevicePath(
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
@@ -4874,22 +5116,21 @@ Convert a text to its binary device path representation.
 
 **Prototype**
 
-:: 
+.. code-block:: 
 
   typedef  
   EFI_DEVICE_PATH_PROTOCOL*  
   (EFIAPI *EFI_DEVICE_PATH_FROM_TEXT_PATH) (  
-  IN CONST CHAR16* TextDevicePath  
-  );
+    IN CONST CHAR16*                     TextDevicePath  
+    );
 
 **Parameters**
 
-*TextDevicePath* 
+TextDevicePath 
+  *TextDevicePath* points to the text representation of a device path. Conversion starts with the first character and continues until the first non-device path character.
 
-*TextDevicePath* points to the text representation of a device path. Conversion starts with the first character and continues until the first non-device path character.
 
 **Description**
-
 
 This function converts text to its binary device path representation and copies it into an allocated buffer.
 
@@ -4897,7 +5138,7 @@ The memory is allocated from EFI boot services memory. It is the responsibility 
 
 **Related Definitions**
 
-*EFI_DEVICE_PATH_PROTOCOL* is defined in  See :ref:`efi-device-path-protocol_protocols_device_path_protocol` .
+*EFI_DEVICE_PATH_PROTOCOL* is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol` .
   
 **Returns**
 

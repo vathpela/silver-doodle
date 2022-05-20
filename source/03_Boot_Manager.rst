@@ -284,7 +284,7 @@ When launched, the platform is required to provide the application loaded by S *
 
 The Attributes option *LOAD_OPTION_FORCE_RECONNECT* is ignored for *SysPrep####* variables, and in the event that an application so launched performs some action that adds to the available hardware or drivers, the system preparation application shall itself utilize appropriate calls to *ConnectController()* or *DisconnectController()* to revise connections between drivers and hardware
 
-After all *SysPrep####* variables have been launched and exited, the platform shall notify *EFI_EVENT_GROUP_READY_TO_BOOT* and EFI_EVENT_GROUP_AFTER_READY_TO_BOOT event groups and begin to evaluate *Boot####* variables with Attributes set to *LOAD_OPTION_CATEGORY_BOOT* according to the order defined by BootOrder. The FilePathList of variables marked *LOAD_OPTION_CATEGORY_BOOT* shall not be evaluated prior to the completion of *EFI_EVENT_GROUP_AFTER_READY_TO_BOOT* event group processing.
+After all *SysPrep####* variables have been launched and exited, the platform shall notify *EFI_EVENT_GROUP_READY_TO_BOOT* and EFI_EVENT_GROUP_AFTER_READY_TO_BOOT event groups. This should happen when the Boot Manager is about to load and execute *Boot####* variables with Attributes set to *LOAD_OPTION_CATEGORY_BOOT* according to the order defined by BootOrder.
 
 
 .. _boot-manager-policy-protocol-boot-manager:
@@ -489,8 +489,6 @@ This section defines a set of variables that have architecturally defined meanin
 To prevent name collisions with possible future globally defined variables, other internal firmware data variables that are not defined here must be saved with a unique *VendorGuid* other than *EFI_GLOBAL_VARIABLE* or any other GUID defined by the UEFI Specification. Implementations must only permit the creation of variables with a UEFI Specification-defined *VendorGuid* when these variables are documented in the UEFI Specification. 
 
 
-
-
 .. list-table:: Global Variables
    :widths: 15 15 45 
    :name: global-variables-boot-manager  
@@ -645,7 +643,7 @@ The *BootOrder* variable contains an array of *UINT16* ’s that make up an orde
 
 The *BootNext* variable is a single *UINT16* that defines the *Boot####* option that is to be tried first on the next boot. After the *BootNext* boot option is tried the normal *BootOrder* list is used. To prevent loops, the boot manager deletes this variable before transferring control to the preselected boot option.
 
-The *BootCurrent* variable is a single *UINT16* that defines the *Boot####* option that was selected on the current boot.
+The *BootCurrent* variable is a single *UINT16* that defines the *Boot####* option that was selected on the current boot. The platform sets this variable before signaling EFI_EVENT_GROUP_READY_TO_BOOT. This variable is not set when attempting to launch OsRecovery### or PlatformRecovery### options.
 
 The *BootOptionSupport* variable is a *UINT32* that defines the types of boot options supported by the boot manager.
 

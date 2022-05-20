@@ -687,12 +687,12 @@ This event group is notified by the system when the memory map has changed. The 
 
 **EFI_EVENT_GROUP_READY_TO_BOOT**
 
-This event group is notified by the system right before notifying EFI_EVENT_GROUP_AFTER_READY_TO_BOOT event group when the Boot Manager is about to load and execute a boot option. The event group presents the last chance to modify device or system configuration prior to passing control to a boot option.
+This event group is notified by the system right before notifying EFI_EVENT_GROUP_AFTER_READY_TO_BOOT event group when the Boot Manager is about to load and execute a boot option or a platform or OS recovery option. The event group presents the last chance to modify device or system configuration prior to passing control to a boot option.
 
 
 **EFI_EVENT_GROUP_AFTER_READY_TO_BOOT**
 
-This event group is notified by the system immediately after notifying EFI_EVENT_GROUP_READY_TO_BOOT event group when the Boot Manager is about to load and execute a boot option. The event group presents the last chance to survey device or system configuration prior to passing control to a boot option.
+This event group is notified by the system immediately after notifying EFI_EVENT_GROUP_READY_TO_BOOT event group when the Boot Manager is about to load and execute a boot option or a platform or OS recovery option. The event group presents the last chance to survey device or system configuration prior to passing control to a boot option.
 
 
 **EFI_EVENT_GROUP_RESET_SYSTEM**

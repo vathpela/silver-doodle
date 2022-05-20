@@ -435,8 +435,8 @@ This standard uses the following conventions for representing decimal numbers:
 
 .. _binary-prefixes-introduction:
 
-Binary prefixes
-###############
+SI & Binary prefixes
+#####################
 
 This standard uses the prefixes defined in the International System of Units (SI) for values that are powers of ten. See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "SI Binary Prefixes”.
 

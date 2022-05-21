@@ -1,8 +1,8 @@
 
 .. _appendix-n-common-platform-error-record-apx-n-common-platform-error-record:
 
-APPENDIX N — Common Platform Error Record
-==========================================
+APPENDIX N - Common Platform Error Record (CPER)
+=================================================
 
 
 .. _introduction-apx-n-common-platform-error-record:
@@ -10,7 +10,8 @@ APPENDIX N — Common Platform Error Record
 Introduction
 ------------
 
-This appendix describes the common platform error record format for representing platform hardware errors.
+This appendix describes the common platform error record (CPER) format for representing platform hardware errors.
+
 
 .. _format-apx-n-common-platform-error-record:
 
@@ -20,13 +21,11 @@ Format
 The general format of the common platform error record is illustrated in  the Figure below . The record consists of a header; followed by one or more section descriptors; and for each descriptor, an associated section which may contain either error or informational data.
 
 
-
 .. figure:: ../Images/Common_Platform_Error_Record-2.png
    :width: 40%
    :name: error-record-format-apx-n-common-platform-error-record
 
    Error Record Format
-
 
 
 .. _record-header-apx-n-common-platform-error-record:

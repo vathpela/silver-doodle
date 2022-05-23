@@ -1,5 +1,4 @@
-
-.. _appendix-n-common-platform-error-record-apx-n-common-platform-error-record:
+.. _common-platform-error-record-cper:
 
 APPENDIX N - Common Platform Error Record (CPER)
 =================================================
@@ -2986,18 +2985,12 @@ Type:{0x91335EF6, 0xEBFB, 0x4478, {0xA6, 0xA6, 0x88, 0xB7, 0x28,
 Compute Express Link (CXL) Protocol Error Section
 #################################################
 
-Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78,
-0x4B, 0x77, 0x10, 0x48 } }
+Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 0x48 } }
 
-.. _table-94.-cxl-protocol-error-section:
-
-
-
-.. list-table:: Table 94. CXL Protocol Error Section
-   :name: table-94.-cxl-protocol-error-section
+.. list-table:: CXL Protocol Error Section
+   :name: cxl-protocol-error-section
    :widths: 10 5 5 45
    :class: longtable
-
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3012,55 +3005,62 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78,
        | Bit 2 - Device ID field is valid  
        | Bit 3 - Device Serial Number field is valid  
        | Bit 4 - Capability Structure field is valid  
-       | Bit 5 - CXL DVSEC field it valid  
+       | Bit 5 - CXL DVSEC field is valid
        | Bit 6 - CXL Error Log field is valid  
        | Bits 7:63 - Reserved
    * - CXL Agent Type
      - 8
      - 1
-     - | 0 - This error was detected by a CXL 1.1 device  
-       | 1 - This error was detected by a CXL 1.1 host downstream port  
-       | 2-255 - Reserved
+     - | 0 - This error was detected by a CXL 1.1 device
+       | 1 - This error was detected by a CXL 1.1 host downstream port
+       | 2 - This error was detected by CXL 2.0 device
+       | 3 - This error was detected by CXL 2.0 Logical Device
+       | 4 - This error was detected by CXL 2.0 Fabric Manager managed Logical device
+       | 5 - This error was detected by CXL 2.0 Root Port
+       | 6 - This error was detected by CXL 2.0 Downstream Switch Port
+       | 7 - This error was detected by CXL 2.0 Upstream Switch Port
+       | 8-255 - Reserved
+       | In this table, the term "CXL Device" is used to refer to CXL 1.1 Device, CXL 2.0 Device, CXL 2.0 Logical Device or a CXL 2.0 Fabric Manager Managed Logical Device.
+       | In this table, the term "CXL Port" is used to refer to CXL 1.1 host downstream port, CXL Root Port, CXL Downstream Switch Port and Upstream Switch Port.
    * - Reserved
      - 9
      - 7
-     - Must be zero
+     - | Must be zero
    * - CXL Agent Address
      - 16
      - 8
-     - | If CXL agent is a CXL 1.1 device,  
+     - | If this CXL agent is a CXL device, CXL Root Port, CXL Downstream Switch Port or CXL Upstream Switch Port, then the PCIe compatible device/function number, bus number, and segment number information are used to uniquely identify the Component:
        | Byte 0 - Function number  
        | Byte 1 - Device number  
        | Byte 2 - Bus number  
        | Bytes 3-4 - Segment number  
        | Bytes 5-7 - Reserved    
        | 
-       | If CXL agent is a CXL 1.1 host downstream port,  
+       | If CXL agent is a CXL 1.1 host downstream port:
        | Byte 0-7 - CXL Port RCRB Base address
    * - Device ID
      - 24
      - 16
-     - | If CXL agent is a CXL 1.1 device, the PCI compatible device number and bus number information to uniquely identify the device. 
-       |    
-       | Bytes 0-1: Vendor ID  
-       | Bytes 2-3: Device ID  
-       | Bytes 4-5: Subsystem Vendor ID  
-       | Bytes 6-7: Subsystem Device ID  
-       | Bytes 8-9: Class Code  
-       | Byte 10-11:  
-       |    Bits 0:2: Reserved  
-       |    Bits 3:15 Slot Number  
-       | Byte 12-15 Reserved
+     - | If this CXL agent is a CXL device, CXL Root Port, CXL Downstream Switch Port, or CXL Upstream Switch Port, then this field provides various identifiers for the device:
+       | Bytes 0-1: Vendor ID
+       | Bytes 2-3: Device ID
+       | Bytes 4-5: Subsystem Vendor ID
+       | Bytes 6-7: Subsystem Device ID
+       | Bytes 8-9: Class Code
+       | Byte 10-11:
+       |    Bits 0-2: Reserved
+       |    Bits 3-15: Slot Number
+       | Byte 12-15: Reserved
    * - Device Serial Number
      - 40
      - 8
-     - | If CXL agent is a CXL 1.1 device:  
+     - | If this CXL agent is a CXL device:
        | Byte 0-3: CXL Device Serial Number Lower DW  
        | Byte 4-7: CXL Device Serial Number Upper DW
    * - Capability Structure
      - 48
      - 60
-     - | If CXL agent is a CXL 1.1 device, PCIe Capability Structure.  
+     - | If this CXL agent is a CXL device, PCIe Capability Structure, CXL Root Port, CXL Downstream Switch Port, or CXL Upstream Switch Port, this is the PCIe Capability Structure of the agent.
        | • The 60-byte structure is used to report device capabilities. This structure is used to report the 36-byte PCIe 1.1 Capability Structure (See Figure 7-9 of the PCI Express Base Specification, Rev 1.1) with the last 24 bytes padded.  
        | • This structure is also used to report the 60-byte PCIe 2.0 Capability Structure (See Figure 7-9 of the PCI Express 2.0 Base Specification.)  
        | • The fields in the structure vary with different device types.  
@@ -3068,28 +3068,26 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78,
    * - CXL DVSEC Length
      - 108
      - 2
-     - The length in bytes of the CXL DVSEC field
+     - | The length in bytes of the CXL DVSEC field
    * - CXL Error Log Length
      - 110
      - 2
-     - The length in bytes of the CXL Error Log field
+     - | The length in bytes of the CXL Error Log field
    * - Reserved
      - 112
      - 4
-     - Must be zero
+     - | Must be zero
    * - CXL DVSEC
      - 116
-     - Varies
-     - | The length of this variable-length structure is defined by the CXL DVSEC Length field.  
-       | If the CXL agent is a CXL 1.1 device, this field contains a copy of the CXL Device DVSEC, as defined by the “CXL DVSEC for Flex Bus Device" structure in the CXL 1.1 Specification.  
-       | If the CXL agent is a CXL 1.1 host downstream port, this field contains a copy of the CXL Port DVSEC, as defined by the “CXL DVSEC for Flex Bus Port” structure in CXL 1.1 Specification.
+     - | Varies
+     - | The length of this variable-length structure is defined by the CXL DVSEC Length field.
+       | 
+       | If the CXL agent is a CXL device, this field contains a copy of the CXL Device DVSEC, as defined by the "PCIe DVSEC for Flex Bus Device" structure in the CXL Specification.  
+       | If the CXL agent is a CXL port, this field contains a copy of the CXL Port DVSEC, as defined by the "CXL DVSEC for Flex Bus Port" structure in the CXL pecification.
    * - CXL Error Log
      - Varies
      - Varies
-     - The length of this variable-length structure is defined by the CXL Error Log Length field.  For CXL 1.1 devices and host downstream ports, this field contains a copy of the “CXL RAS Capability Structure”, as defined in the CXL 1.1 Specification
-
-
-
+     - | The length of this variable-length structure is defined by the CXL Error Log Length field. For CXL devices and CXL ports, this field contains a copy of the "CXL RAS Capability Structure", as defined in the CXL Specification.
 
 
 .. _cxl-component-events-section:

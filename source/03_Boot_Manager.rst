@@ -110,6 +110,9 @@ FilePathList
 OptionalData
   The remaining bytes in the load option  descriptor are a binary data buffer that is passed  to the loaded image. If the field is zero bytes long,  a NULL pointer is passed to the loaded image. The  number of bytes in OptionalData can be computed  by subtracting the starting offset of OptionalData  from total size in bytes of the EFI_LOAD_OPTION.
 
+.. note:: Each device path in the FilePathList can be a single instance or a multi-instance device path.
+
+
 **Related Definitions**
 
 .. code-block::

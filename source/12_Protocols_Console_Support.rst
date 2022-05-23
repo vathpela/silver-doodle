@@ -1820,7 +1820,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
      - \_UID
    * - 0x1E
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x1F
      - 0x01
@@ -1966,7 +1966,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
      - _UID
    * - 0x3D
      - 0x01
-     - 0xFF
+     - 0x7F
      - **Generic Device Path Header** - Type End of Hardware Device Path
    * - 0x3E
      - 0x01
@@ -2059,7 +2059,7 @@ See :ref:`usb-mouse-device-path-protocols-console-support` shows an example devi
      - USB Endpoint Number
    * - 0x18
      - 0x01
-     - 0xFF
+     - 0x7F
      - **Generic Device Path Header** - Type End of Hardware Device Path
    * - 0x19
      - 0x01

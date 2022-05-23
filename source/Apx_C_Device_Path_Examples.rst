@@ -131,8 +131,8 @@ The EFI Device Path for the legacy floppy is defined in the Table below, :ref:`l
      - \_UID
    * - 1E
      - 1
-     - 0xFF
-     - Generic Device Path Header - Type End Device Path
+     - 0x7F
+     - Generic Device Path Header - Type End of Hardware Device Path
    * - 1F
      - 1
      - 0xFF
@@ -240,8 +240,8 @@ The EFI Device Path for the PCI IDE controller is defined in the Table :ref:`ide
      - LUN
    * - 1A
      - 1
-     - 0xFF
-     - Generic Device Path Header - Type End Device Path
+     - 0x7F
+     - Generic Device Path Header - Type End of Hardware Device Path
    * - 1B
      - 1
      - 0xFF
@@ -343,8 +343,8 @@ The EFI Device Path for the secondary root PCI bridge with a PCI to PCI bridge i
      - PCI Device for PCI Device
    * - 18
      - 1
-     - 0xFF
-     - Generic Device Path Header - Type End Device Path
+     - 0x7F
+     - Generic Device Path Header - Type End of Hardware Device Path
    * - 19
      - 1
      - 0xFF

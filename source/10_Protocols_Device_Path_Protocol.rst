@@ -858,7 +858,7 @@ PciRoot(0)/PCI(31,0)/FibreEx(0x0001020304050607, 0x0001020304050607)
      - 
    * - 37
      - 1
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 38
      - 1
@@ -1024,7 +1024,7 @@ PciRoot(0)/PCI(31,2)/USB(0,0).
      - Controller Interface Number
    * - 0x18
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x19
      - 0x01
@@ -1135,7 +1135,7 @@ See table (below) showing the device path for this USB Controller.
      - Controller Interface Number
    * - 0x1E
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x1F
      - 0x01
@@ -2336,7 +2336,7 @@ Some examples for the Device Path for the case the boot device connected to iSCS
      - Signature Type - GUID
    * - 0xC5
      - 1
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0xC6
      - 1
@@ -2650,7 +2650,7 @@ Some examples for the Device Path for the case the boot device connected to iSCS
      - Signature Type - 32bit signature
    * - 0xF1
      - 1
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0xF2
      - 1

@@ -1546,7 +1546,7 @@ Table below: :ref:`pci-root-bridge-device-path-for-a-desktop-system-protocols-pc
      -  _UID
    * - 0x0C
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x0D
      - 0x01
@@ -1592,7 +1592,7 @@ In the Tables belows, :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-s
      -  _UID
    * - 0x0C
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x0D
      - 0x01
@@ -1635,7 +1635,7 @@ In the Tables belows, :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-s
      - _UID
    * - 0x0C
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x0D
      - 0x01
@@ -1679,11 +1679,11 @@ In the Tables belows, :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-s
      -  _UID
    * - 0x0C
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x0D
      - 0x01
-     - 0xFF
+     - 0xF
      - Sub type - End of Entire Device Path
    * - 0x0E
      - 0x02
@@ -1722,7 +1722,7 @@ In the Tables belows, :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-s
      - _UID
    * - 0x0C
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x0D
      - 0x01
@@ -1772,7 +1772,7 @@ The Table below, :ref:`pci-root-bridge-device-path-using-expanded-acpi-device-pa
      - _CID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x10
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x11
      - 0x01
@@ -3649,7 +3649,7 @@ Table :ref:`pci-device-7-function-0-on-pci-root-bridge-0-protocols-pci-bus-suppo
      - PCI Device
    * - 0x12
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x13
      - 0x01
@@ -3741,7 +3741,7 @@ Table :ref:`pci-device-7-function-0-behind-pci-to-pcibridge-protocols-pci-bus-su
      - PCI Device
    * - 0x18
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x19
      - 0x01
@@ -4009,7 +4009,7 @@ If a PCI Option ROM contains one or more UEFI images, then the PCI Bus Driver mu
      - End Address - Offset into PCI Option ROM
    * - 0x2C
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x2D
      - 0x01

@@ -685,7 +685,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Logical Unit Number (LUN)
    * - 0x1A
      - 0x01
-     - 0xff
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x1B
      - 0x01
@@ -789,7 +789,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Logical Unit Number,LUN.
    * - 0x1A
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x1B
      - 0x01
@@ -890,7 +890,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Fibre Channel Logical Unit Number (LUN).
    * - 0x2A
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x2B
      - 0x01
@@ -996,7 +996,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - 64bit persistent ID of the device.
    * - 0x32
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x33
      - 0x01
@@ -1077,7 +1077,7 @@ See :ref:`single-channel-pci-scsi-controller-protocols-scsi-driver-models-and-bu
      - PCI Device
    * - 0x12
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x13
      - 0x01
@@ -1168,7 +1168,7 @@ Bridge. The shorthand notation for this device path is:
      - PCI Device
    * - 0x18
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x19
      - 0x01
@@ -1280,7 +1280,7 @@ The Table below shows an example device path for channel #3 of a four channel PC
      - Controller Number
    * - 0x20
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x21
      - 0x01

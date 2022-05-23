@@ -1463,10 +1463,7 @@ System Abstraction Layer (SAL)
 
 
 System Management BIOS (SMBIOS)
-   A table-based interface that is required by the Wired for
-   Management Baseline Specification. It is used to relate
-   platform-specific management information to the OS or to an
-   OS-based management agent.
+   A table-based interface that is used to relate platform-specific management information to the OS, or to an OS-based management agent.
 
 
 

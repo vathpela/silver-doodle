@@ -1,5 +1,4 @@
-
-.. _appendix e-universal-network-driver-interfaces-apx-e-universal-network-driver-interfaces:
+.. _appendix-e-universal-network-driver-interfaces:
 
 APPENDIX E — Universal Network Driver Interfaces
 =================================================
@@ -67,10 +66,7 @@ Definitions
        | Two variations of UNDI are defined in this specification: H/W UNDI and S/W UNDI. H/W UNDI is an architectural hardware interface to a NIC. S/W UNDI is a software implementation of the H/W UNDI.
 
 
-
-
-
-.. _referenced-specifications-apx-e-universal-network-driver-interfaces:
+.. _referenced-specifications:
 
 Referenced Specifications
 #########################
@@ -172,11 +168,6 @@ When implementing PXE services, protocols, ROMs or drivers, it is a good idea to
        | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “UDP over IPv4”.
        | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “UDP over IPv6”.  
        | Required reading for those implementing the PXE Base Code Protocol.
-   * - WfM
-     - | **Wired for Management**
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Wired for Management”.  
-       | Recommended reading for those implementing the PXE Base Code Protocol or PXE Bootservers.
-
 
 
 .. _os-network-stacks-apx-e-universal-network-driver-interfaces:

@@ -1874,7 +1874,6 @@ This section defines the types of filter operations that can be used with the  `
 The following table defines values for the PXE DHCP and Bootserver Discover packet tags that are specific to the UEFI environment. Complete definitions of all PXE tags are defined in  the Table, below,  “PXE DHCP Options (Full List),” in the PXE Specification.
 
 
-
 .. list-table:: PXE Tag Definitions for EFI
    :name: pxe-tag-definitions-for-efi-network-protocols-snp-pxe-bis
    :widths: 5 5 5 45
@@ -1891,7 +1890,7 @@ The following table defines values for the PXE DHCP and Bootserver Discover pack
        | Type  
        | UNDI (1) = 0x01  
        | Versions  
-       | WfM-1.1a 16-bit UNDI: MajorVer = 0x02. MinorVer = 0x00  
+       | 16-bit UNDI: MajorVer = 0x02. MinorVer = 0x00
        | PXE-2.0 16-bit UNDI: MajorVer = 0x02, MinorVer = 0x01  
        | 32/64-bit UNDI & H/W UNDI: MajorVer = 0x03, MinorVer = 0x00
    * - Client System Architecture

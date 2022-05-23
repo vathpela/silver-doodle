@@ -823,7 +823,7 @@ The *EFI_LOAD_FILE_PROTOCOL* is used for devices that do not directly support fi
 Network Booting
 $$$$$$$$$$$$$$$
 
-Network booting is described by the *Preboot eXecution Environment (PXE) BIOS Support Specification* that is part of the *Wired for Management Baseline specification*. PXE specifies UDP, DHCP, and TFTP network protocols that a booting platform can use to interact with an intelligent system load server. UEFI defines special interfaces that are used to implement PXE. These interfaces are contained in the :ref:`efi-pxe-base-code-protocol-network-protocols-snp-pxe-bis` .
+Network booting is described by the *Preboot eXecution Environment (PXE) BIOS Support Specification*. PXE specifies UDP, DHCP, and TFTP network protocols that a booting platform can use to interact with an intelligent system load server. UEFI defines special interfaces that are used to implement PXE. These interfaces are contained in the :ref:`efi-pxe-base-code-protocol-network-protocols-snp-pxe-bis` .
 
 .. _future-boot-media-boot-manager:
 

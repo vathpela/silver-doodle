@@ -2662,12 +2662,10 @@ Some examples for the Device Path for the case the boot device connected to iSCS
      - Length - 0x04 bytes
 
 
-.. _nvm-express-namespace-messaging-device-path-node-protocols-device-path-protocol:
+.. _nvm-express-namespace-messaging-device-path-node:
 
 NVM Express namespace messaging device path node
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-
-
 
 
 .. list-table:: NVM Express Namespace Device Path
@@ -2700,7 +2698,9 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - This field contains the IEEE Extended Unique Identifier (EUI-64). Devices without an EUI-64 value must initialize this field with a value of 0.
 
 
-Refer to the latest NVM Express specification for descriptions of Namespace Identifier (NSID) and IEEE Extended Unique Identifier (EUI-64):See “Links to UEFI-Related Documents”  ( http://www.nvmexpress.org/index headings “NVM Express Specification” ).
+Refer to the latest NVM Express specification for descriptions of Namespace Identifier (NSID) and IEEE Extended Unique Identifier (EUI-64):See "Links to UEFI-Related Documents" (http://www.nvmexpress.org/index) under the heading "NVMe Specification". 
+
+.. note:: When an application client displays or otherwise makes the EUI-64 identifiers visible to a user, the values should be displayed in hexadecimal format with byte 7 first (i.e., on the left) and byte 0 last (i.e., on the right) regardless of the internal representation of the EUI-64.
 
 
 .. _uniform-resource-identifiers-uri-device-path-protocols-device-path-protocol:

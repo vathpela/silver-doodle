@@ -3644,7 +3644,7 @@ Most UEFI images are loaded by the boot manager. When a UEFI application or UEFI
 The Image boot services have been modified to take advantage of the information that is now being tracked with the `EFI_BOOT_SERVICES.OpenProtocol()`_ and `EFI_BOOT_SERVICES.CloseProtocol()`_  boot services. Since the usage of protocol interfaces is being tracked with these new boot services, it is now possible to automatically close protocol interfaces when a UEFI application or a UEFI driver is unloaded or exited.
 
 
-.. _efi-boot-services-loadimage-services-boot-services:
+.. _efi_boot_services-loadimage:
 
 EFI_BOOT_SERVICES.LoadImage()
 ##############################
@@ -3662,7 +3662,7 @@ Loads an EFI image into memory.
    (EFIAPI *EFI_IMAGE_LOAD) (
       IN BOOLEAN                          BootPolicy,
       IN EFI_HANDLE                       ParentImageHandle,
-      IN EFI_DEVICE_PATH_PROTOCOL         *DevicePath OPTIONAL,
+      IN EFI_DEVICE_PATH_PROTOCOL         *DevicePath   OPTIONAL,
       IN VOID                             *SourceBuffer OPTIONAL
       IN UINTN                            SourceSize,
       OUT EFI_HANDLE                      *ImageHandle
@@ -3703,7 +3703,7 @@ ImageHandle
 
 The LoadImage() function loads an EFI image into memory and returns a handle to the image. The image is loaded in one of two ways.
 
--  If *SourceBuffer* is not NULL, the function is a memory-to-memory load in which *SourceBuffer* points to the image to be loaded and *SourceSize* indicates the image’s size in bytes. In this case, the caller has copied the image into *SourceBuffer* and can free the buffer once loading is complete. 
+-  If *SourceBuffer* is not NULL, the function is a memory-to-memory load in which *SourceBuffer* points to the image to be loaded and *SourceSize* indicates the image's size in bytes. In this case, the caller has copied the image into *SourceBuffer* and can free the buffer once loading is complete. The DevicePath is optional in this case. A DevicePath should still be provided since certain portions of firmware may use it to make certain security policy decisions.
 
 -   If *SourceBuffer* is NULL, the function is a file copy operation that uses the :ref:`efi-simple-file-system-protocol-protocols-media-access` .
 

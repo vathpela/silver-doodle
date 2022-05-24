@@ -211,7 +211,11 @@ An authentication node is a variable length binary structure that is made up of 
 
 All Authentication Nodes are byte-packed data structures that may appear on any byte boundary. All code references to Authentication Nodes must assume all fields are UNALIGNED. Since every Authentication Node contains a length field in a known place, it is possible to traverse Authentication Node of unknown type.
 
+
+.. _chap-using-radius-authentication-node:
+
 CHAP (using RADIUS) Authentication Node
+#######################################
 
 This Authentication Node type defines the CHAP authentication using RADIUS information.
 

@@ -1423,10 +1423,10 @@ As described above, the processor error section contains a collection of *Proces
    * - Type
      - 4
      - 1
-     - | Cache Error  
-       | TLB Error  
-       | Bus Error  
-       | Micro-architectural Error  
+     - | Bit 1 - Cache Error
+       | Bit 2 - TLB Error
+       | Bit 3 - Bus Error
+       | Bit 4 - Micro-architectural Error
        | All other values are reserved
    * - Multiple Error (Error Count)
      - 5
@@ -1444,8 +1444,7 @@ As described above, the processor error section contains a collection of *Proces
        | Bit 2 - Propagated  
        | Bit 3 - Overflow  
        | All other bits are reserved and must be zero  
-       | 
-       | **Note**: Overflow bit indicates that fi rmware/hardware error buffers had experience an overflow, and it is possible that some error information has been lost.
+       | **Note**: The overflow bit indicates when firmware/hardware error buffers experience an overflow, so it is possible that some error information has been lost.
    * - Error Information
      - 8
      - 8

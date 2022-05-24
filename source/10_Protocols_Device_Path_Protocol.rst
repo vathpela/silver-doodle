@@ -3039,7 +3039,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$
    * - Sub-Type
      - 1 
      - 1  
-     - Sub-Type 32- REST Service Device Path     
+     - Sub-Type 33- REST Service Device Path
    * - Length
      - 2 
      - 2 
@@ -3079,7 +3079,7 @@ Device path example of Out-of-band Redfish REST Service through NIC:
    * - Sub-Type
      - 1
      - 1
-     - Sub-Type 32- REST Service Device Path              
+     - Sub-Type 33- REST Service Device Path              
    * - Length 
      - 2  
      - 2 

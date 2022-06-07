@@ -1,10 +1,10 @@
-.. _guid-partition-table-gpt-disk-layout-guid-partition-table-format:
+.. _guid-partition-table-gpt-disk-layout:
 
 GUID Partition Table (GPT) Disk Layout
 ======================================
 
 
-.. _gpt-and-mbr-disk-layout-comparison-guid-partition-table-format:
+.. _gpt-and-mbr-disk-layout-comparison:
 
 GPT and MBR disk layout comparison
 ----------------------------------
@@ -28,7 +28,7 @@ This specification defines the GUID Partition table (GPT) disk layout (i.e., par
 -  Each partition contains a 36 character human readable name.
 
 
-.. _lba-0-format-guid-partition-table-format:
+.. _lba-0-format:
 
 
 LBA 0 Format
@@ -38,17 +38,17 @@ LBA 0 (i.e., the first logical block) of the hard disk contains either
 
 -  a legacy Master Boot Record (MBR) (  See `Legacy Master Boot Record (MBR)`_ )
 
--  or a protective MBR (  See :ref:`protective-mbr-guid-partition-table-format` ).
+-  or a protective MBR (  See :ref:`protective-mbr` ).
 
 
-.. _legacy-master-boot-record-mbr-guid-partition-table-format:
+.. _legacy-master-boot-record-mbr:
 
 Legacy Master Boot Record (MBR)
 ###############################
 
 A legacy MBR may be located at LBA 0 (i.e., the first logical block) of the disk if it is not using the GPT disk layout (i.e., if it is using the MBR disk layout). The boot code on the MBR is not executed by UEFI firmware.
 
-.. _legacy-mbr-guid-partition-table-format:
+.. _legacy-mbr:
 
 .. list-table:: Legacy MBR
    :widths: 15 5 5 45 
@@ -73,7 +73,7 @@ A legacy MBR may be located at LBA 0 (i.e., the first logical block) of the disk
    * - *PartitionRecord*
      - 446
      - 16*4
-     - Array of four legacy MBR partition records ( See :ref:`legacy-mbr-partition-record-guid-partition-table-format` ).
+     - Array of four legacy MBR partition records ( See :ref:`legacy-mbr-partition-record` ).
    * - *Signature*
      - 510
      - 2
@@ -90,7 +90,7 @@ The MBR contains four partition records (see Table 11) that each define the begi
 
 .. list-table:: Legacy MBR Partition Record
    :widths: 15 5 5 45  
-   :name: legacy-mbr-partition-record-guid-partition-table-format
+   :name: legacy-mbr-partition-record
    :class: longtable
 
    * - **Mnemonic**
@@ -141,7 +141,7 @@ Figure 5.1 (below) shows an example of an MBR disk layout with four partitions.
 
 .. figure:: Images/GUID_Partition_Table_Format-2.png
    :width: 150% 
-   :name: MBRDisk-Layout-with-legacy-MBR-example-guid-partition-table-format
+   :name: MBRDisk-Layout-with-legacy-MBR-example
 
    MBRDisk Layout with legacy MBR example
 
@@ -182,7 +182,7 @@ Figure 5.1 (below) shows an example of an MBR disk layout with four partitions.
    #pragma pack()
 
 
-.. _os-types-guid-partition-table-format:
+.. _os-types:
 
 OS Types
 ########
@@ -195,17 +195,17 @@ Unique types defined by this specification (other values are not defined by this
 
 Other values are used by legacy operating systems, and are allocated independently of the UEFI specification.
 
-**NOTE:**  *“Partition types” by Andries Brouwer: See “Links to UEFI-Related Documents”* (http://uefi.org/uefi) *under the heading “OS Type values used in the MBR disk layout”*.
+**NOTE:**  *"Partition types" by Andries Brouwer: See "Links to UEFI-Related Documents"* (http://uefi.org/uefi) *under the heading "OS Type values used in the MBR disk layout"*.
 
 
-.. _protective-mbr-guid-partition-table-format:
+.. _protective-mbr:
 
 Protective MBR
 ##############
 
 For a bootable disk, a Protective MBR must be located at LBA 0 (i.e., the first logical block) of the disk if it is using the GPT disk layout. The Protective MBR precedes the GUID Partition Table Header to maintain compatibility with existing tools that do not understand GPT partition structures.
 
-.. _protective-mbr-1-guid-partition-table-format:
+.. _protective-mbr-1:
 
 .. list-table:: Protective MBR
    :widths: 15 5 5 45 
@@ -249,7 +249,7 @@ One of the Partition Records shall be as defined in table 12, reserving the enti
 
 .. list-table:: Protective MBR Partition Record protecting the entire disk*
    :widths: 15 5 5 45 
-   :name: protective-mbr-partition-record-protecting-the-entire-disk-guid-partition-table-format
+   :name: protective-mbr-partition-record-protecting-the-entire-disk
    :class: longtable
 
    * - **Mnemonic**
@@ -300,7 +300,7 @@ exceeds LBA 0xFFFFFFFF.
   GPT disk layout with protective MBR on a diskwith capacity \> LBA 0xFFFFFFFF
 
 
-.. _partition-information-guid-partition-table-format:
+.. _partition-information:
 
 Partition Information
 #####################
@@ -308,25 +308,25 @@ Partition Information
 Install an EFI_PARTITION_INFO protocol on each of the device handles that logical EFI_BLOCK_IO_PROTOTOLs are installed.
 
 
-.. _guid-partition-table-gpt-disk-layout-1-guid-partition-table-format:
+.. _guid-partition-table-gpt-disk-layout-1:
 
 GUID Partition Table (GPT) Disk Layout
 --------------------------------------
 
-.. _gpt-overview-guid-partition-table-format:
+.. _gpt-overview:
 
 GPT overview
 ############
 
-The GPT partitioning scheme is depicted in the Figure  :ref:`GUID-Partition-Table-GPT-example-guid-partition-table-format` . The GPT Header ( :ref:`gpt-header-guid-partition-table-format` ) includes a signature and a revision number that specifies the format of the data bytes in the partition header. The GUID Partition Table Header contains a header size field that is used in calculating the CRC32 that confirms the integrity of the GPT Header. While the GPT Header’s size may increase in the future it cannot span more than one logical block on the device.
+The GPT partitioning scheme is depicted in the Figure  :ref:`GUID-Partition-Table-GPT-example` . The GPT Header ( :ref:`gpt-header` ) includes a signature and a revision number that specifies the format of the data bytes in the partition header. The GUID Partition Table Header contains a header size field that is used in calculating the CRC32 that confirms the integrity of the GPT Header. While the GPT Header’s size may increase in the future it cannot span more than one logical block on the device.
 
-LBA 0 (i.e., the first logical block) contains a protective MBR (  See :ref:`protective-mbr-guid-partition-table-format` ). 
+LBA 0 (i.e., the first logical block) contains a protective MBR (  See :ref:`protective-mbr` ). 
 
 Two GPT Header structures are stored on the device: the primary and the backup. The primary GPT Header must be located in LBA 1 (i.e., the second logical block), and the backup GPT Header must be located in the last LBA of the device. Within the GPT Header the *My LBA* field contains the LBA of the GPT Header itself, and the *Alternate LBA* field contains the LBA of the other GPT Header. For example, the primary GPT Header's *My LBA* value would be 1 and its *Alternate LBA* would be the value for the last LBA of the device. The backup GPT Header's fields would be reversed.
 
 The GPT Header defines the range of LBAs that are usable by GPT Partition Entries. This range is defined to be inclusive of *First Usable LBA* through *Last Usable LBA* on the logical device. All data stored on the volume must be stored between the *First Usable LBA* through *Last Usable LBA* , and only the data structures defined by UEFI to manage partitions may reside outside of the usable space. The value of *Disk GUID* is a GUID that uniquely identifies the entire GPT Header and all its associated storage. This value can be used to uniquely identify the disk. The start of the GPT Partition Entry Array is located at the LBA  indicated by the *Partition Entry LBA* field. The size of a GUID Partition Entry element is defined in the *Size Of Partition Entry* field. There is a 32-bit CRC of the GPT Partition Entry Array that is stored in the GPT Header in *Partition Entry Array CRC32* field. The size of the GPT Partition Entry Array is S *ize Of Partition Entry* multiplied by *Number Of Partition Entries* . If the size of the GUID Partition Entry Array is not an even multiple of the logical block size, then any space left over in the last logical block is Reserved and not covered by the *Partition Entry Array CRC32* field. When a GUID Partition Entry is updated, the *Partition Entry Array CRC32* must be updated. When the *Partition Entry Array CRC32* is updated, the GPT Header CRC must also be updated, since the *Partition Entry Array CRC32* is stored in the GPT Header.
 
-.. _GUID-Partition-Table-GPT-example-guid-partition-table-format:
+.. _GUID-Partition-Table-GPT-example:
 
 .. figure:: Images/GUID_Partition_Table_Format-5.png
    :width: 120% 
@@ -364,19 +364,19 @@ To avoid the need to determine the physical block size and the optimal transfer 
 
 References are as follows:
 
-ISO/IEC 24739-200 [ANSI INCITS 452-2008] AT Attachment 8 - ATA/ATAPI Command Set (ATA8-ACS). By the INCITS T13 technical committee. (See “Links to UEFI-Related Documents” ( *http://uefi.org/uefi* under the headings “InterNational Committee on Information Technology Standards (INCITS)” and “INCITs T13 technical committee”).
+ISO/IEC 24739-200 [ANSI INCITS 452-2008] AT Attachment 8 - ATA/ATAPI Command Set (ATA8-ACS). By the INCITS T13 technical committee. (See "Links to UEFI-Related Documents" ( *http://uefi.org/uefi* under the headings "InterNational Committee on Information Technology Standards (INCITS)" and "INCITs T13 technical committee").
 
-ISO/IEC 14776-323 [T10/1799-D] SCSI Block Commands - 3 (SBC-3). Available from www.incits.org. By the INCITS T10 technical committee (See “Links to UEFI-Related Documents” ( *http://uefi.org/uefi* under the headings “InterNational Committee on Information Technology Standards (INCITS)” and “SCSI Block Commands”).
+ISO/IEC 14776-323 [T10/1799-D] SCSI Block Commands - 3 (SBC-3). Available from www.incits.org. By the INCITS T10 technical committee (See "Links to UEFI-Related Documents" ( *http://uefi.org/uefi* under the headings "InterNational Committee on Information Technology Standards (INCITS)" and "SCSI Block Commands").
 
 
-.. _gpt-header-guid-partition-table-format:
+.. _gpt-header:
 
 GPT Header
 ##########
 
 See Table (below) which defines the GPT Header.
 
-.. _gpt-header-1-guid-partition-table-format:
+.. _gpt-header-1:
 
 
 .. list-table:: GPT Header
@@ -390,7 +390,7 @@ See Table (below) which defines the GPT Header.
    * - *Signature*
      - 0
      - 8
-     - Identifies EFI-compatible partition table header. This value must contain the ASCII string “EFI PART”, encoded as the 64-bit constant 0x54 52415020494645.
+     - Identifies EFI-compatible partition table header. This value must contain the ASCII string "EFI PART", encoded as the 64-bit constant 0x54 52415020494645.
    * - *Revision*
      - 8
      - 4
@@ -485,7 +485,7 @@ The GPT Partition Entry Array contains an array of GPT Partition Entries.  See T
 
 .. list-table:: GPT Partition Entry
    :widths: 15 5 5 45 
-   :name: gpt-partition-entry-guid-partition-table-format
+   :name: gpt-partition-entry
    :class: longtable
 
    * - **Mnemonic**
@@ -511,7 +511,7 @@ The GPT Partition Entry Array contains an array of GPT Partition Entries.  See T
    * - *Attributes*
      - 48
      - 8
-     - Attribute bits, all bits reserved by UEFI ( :ref:`defined-gpt-partition-entry-partition-type-guids-guid-partition-table-format`.  
+     - Attribute bits, all bits reserved by UEFI ( :ref:`defined-gpt-partition-entry-partition-type-guids`.  
    * - *PartitionName*
      - 56
      - 72
@@ -527,7 +527,7 @@ The *SizeOfPartitionEntry* variable in the GPT Header defines the size of each G
 
 The *PartitionTypeGUID* field identifies the contents of the partition. This GUID is similar to the *OS Type* field in the MBR. Each filesystem must publish its unique GUID. The *Attributes* field can be used by utilities to make broad inferences about the usage of a partition and is defined in Table (below). 
 
-The firmware must add the *PartitionTypeGuid* to the handle of every active GPT partition using :ref:`efi-boot-services-installprotocolinterface-services-boot-services` . This will allow drivers and applications, including OS loaders, to easily search for handles that represent EFI System Partitions or vendor specific partition types.
+The firmware must add the *PartitionTypeGuid* to the handle of every active GPT partition using :ref:`efi-boot-services-installprotocolinterface` . This will allow drivers and applications, including OS loaders, to easily search for handles that represent EFI System Partitions or vendor specific partition types.
 
 Software that makes copies of GPT-formatted disks and partitions must generate new *Disk GUID* values in the GPT Headers and new *Unique Partition GUID* values in each GPT Partition Entry. If GPT-cognizant software encounters two disks or partitions with identical GUIDs, results will be indeterminate. 
 
@@ -535,7 +535,7 @@ Software that makes copies of GPT-formatted disks and partitions must generate n
 
 .. list-table:: Defined GPT Partition Entry — Partition Type GUIDs 
    :widths: 30 45
-   :name: defined-gpt-partition-entry-partition-type-guids-guid-partition-table-format
+   :name: defined-gpt-partition-entry-partition-type-guids
 
    * - **Description**
      - **GUID Value**
@@ -551,7 +551,7 @@ OS vendors need to generate their own Partition Type GUIDs to identify their par
 
 .. list-table:: Defined GPT Partition Entry - Attributes
    :widths: 5 15 45  
-   :name: defined-gpt-partition-entry-attributes-guid-partition-table-format   
+   :name: defined-gpt-partition-entry-attributes   
    :class: longtable
 
    * - **Bits**

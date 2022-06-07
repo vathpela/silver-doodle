@@ -1,10 +1,9 @@
 .. _common-platform-error-record-cper:
 
-APPENDIX N - Common Platform Error Record (CPER)
+Appendix N - Common Platform Error Record (CPER)
 =================================================
 
-
-.. _introduction-apx-n-common-platform-error-record:
+.. _cper-introduction:
 
 Introduction
 ------------
@@ -12,22 +11,21 @@ Introduction
 This appendix describes the common platform error record (CPER) format for representing platform hardware errors.
 
 
-.. _format-apx-n-common-platform-error-record:
+.. _cper-format:
 
 Format
 ------
 
 The general format of the common platform error record is illustrated in  the Figure below . The record consists of a header; followed by one or more section descriptors; and for each descriptor, an associated section which may contain either error or informational data.
 
-
-.. figure:: ../Images/Common_Platform_Error_Record-2.png
+.. figure:: Images/Common_Platform_Error_Record-2.png
    :width: 40%
-   :name: error-record-format-apx-n-common-platform-error-record
+   :name: error-record-format
 
    Error Record Format
 
 
-.. _record-header-apx-n-common-platform-error-record:
+.. _record-header:
 
 Record Header
 #############
@@ -35,7 +33,7 @@ Record Header
 The record header includes information which uniquely identifies a hardware error record on a given system. The contents of the record header are described in the Table below. The header is immediately followed by an array of one or more section descriptors. Sections may be either error sections, which contain error information retrieved from hardware, or they may be informational sections, which contain contextual information relevant to the error. An error record must contain at least one section.
 
 .. list-table:: Error record header
-   :name: error-record-header-apx-n-common-platform-error-record
+   :name: error-record-header
    :widths: 10 5 5 45
    :class: longtable
    :header-rows: 1
@@ -173,17 +171,12 @@ The record header includes information which uniquely identifies a hardware erro
      - An array of SectionCount descriptors for the associated sections. The number of valid sections is equivalent to the SectionCount. The buffer size of the record may include more space to dynamically add additional Section Descriptors to the error record.
 
 
-The Table below lists the flags that may be used to qualify an error
-record in the Error Record Header’s Flags field.
-
-
-
-.. _error-record-header-flags-apx-n-common-platform-error-record:
-
 **Error Record Header Flags**
 
+The following table lists flags that can be used to qualify an error record in the Error Record Header’s Flags field.
+
 .. list-table:: Error Record Header Flags
-   :name: error-record-header-flags-apx-n-common-platform-error-record
+   :name: error-record-header-flags
    :widths: 5 75
    :class: longtable
 
@@ -197,7 +190,7 @@ record in the Error Record Header’s Flags field.
      - HW_ERROR_FLAGS_SIMULATED: Qualifies an error condition as one that was intentionally caused. This allows system software to recognize errors that are injected as a means of validating or testing error handling mechanisms.
 
 
-.. _notification-type-apx-n-common-platform-error-record:
+.. _notification-type:
 
 Notification Type
 $$$$$$$$$$$$$$$$$
@@ -234,7 +227,7 @@ Listed below are the standard notification types. Each standard notification typ
 
 -  Compute Express Link (CXL) Component: {0x69293BC9, 0x41DF, 0x49A3 {0xB4, 0xBD, 0x4F, 0xB0, 0xDB, 0x30, 0x41, 0xF6}} This Notification Type identifies errors that were reported to the system by CXL components that support error reporting via the CXL RAS Mailbox interface. See the CXL Specification, Rev 2.0 or later, for details regarding CXL Error Reporting.
 
-.. _error-status-apx-n-common-platform-error-record:
+.. _error-status:
 
 Error Status
 $$$$$$$$$$$$
@@ -243,7 +236,7 @@ The error status definition provides the capability to abstract information from
 
 
 .. list-table:: Error Status Fields
-   :name: error-status-fields-apx-n-common-platform-error-record
+   :name: error-status-fields
    :widths: 5 75
    :class: longtable
 
@@ -272,7 +265,7 @@ The error status definition provides the capability to abstract information from
 
 
 .. list-table:: Error Types
-   :name: error-types-apx-n-common-platform-error-record
+   :name: error-types
    :widths: 25 75
    :class: longtable
    :header-rows: 1
@@ -345,15 +338,13 @@ The error status definition provides the capability to abstract information from
      - *Reserved*
 
 
-.. _section-descriptor-apx-n-common-platform-error-record:
+.. _section-descriptor:
 
 Section Descriptor
 ##################
 
-
-
 .. list-table:: Section Descriptor
-   :name: section-descriptor-apx-n-common-platform-error-record
+   :name: section-descriptor-format
    :widths: 15 5 5 75
    :class: longtable
 
@@ -455,18 +446,17 @@ Section Descriptor
      - 20
      - ASCII string identifying the FRU hardware.
 
+.. note:: 1. For an IPF processor-specific error section, the GUID listed is the value from the SAL specification. The format of the data for this section is same as the Processor Device Error Info in the SAL specification.
 
-.. TODO check line 436  *note 1* reference above. Should be linked to a now missing footnote, but used text: (see note below). Not sure if this is correct, or if it is handled correctly Line 407
 
-
-.. _non-standard-section-body-apx-n-common-platform-error-record:
+.. _non-standard-section-body:
 
 Non-standard Section Body
 #########################
 
 Information that does not conform to one the standard formats (i.e., those defined in sections 2.4 through 2.9 of this document) may be recorded in the error record in a non-standard section. The type (e.g. format) of a non-standard section is identified by the GUID populated in the Section Descriptor’s Section Type field. This allows the information to be decoded by consumers if the format is externally documented. Examples of information that might be placed in a non-standard section include the IPF raw SAL error record, Error information recorded in implementation-specific PCI configuration space, and IPMI error information recorded in an IPMI SEL.
 
-.. _processor-error-sections-apx-n-common-platform-error-record:
+.. _processor-error-sections:
 
 Processor Error Sections
 ########################
@@ -477,7 +467,7 @@ The processor error sections are divided into two different components as descri
 
 #. Processor Specific Error Section: This section consists of error information, which is specific to a processor architecture. In addition, certain processor architecture state at the time of error may also be captured in this section. This section is unique to each processor architecture (Itanium Processor Family, IA32/X64, ARM).
 
-.. _generic-processor-error-section-apx-n-common-platform-error-record:
+.. _generic-processor-error-section:
 
 Generic Processor Error Section
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -486,11 +476,8 @@ The Generic Processor Error Section describes processor reported hardware errors
 
 Section Type: {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 0xF3, 0xDB}}
 
-
-.. _processor-generic-error-section-apx-n-common-platform-error-record:
-
 .. list-table:: Processor Generic Error Section
-   :name: processor-generic-error-section-apx-n-common-platform-error-record
+   :name: processor-generic-error-section
    :widths: 10 5 5 45
    :class: longtable
 
@@ -610,7 +597,7 @@ Section Type: {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 
 
 
 
-.. _ia32x64-processor-error-section-apx-n-common-platform-error-record:
+.. _ia32x64-processor-error-section:
 
 IA32/X64 Processor Error Section
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -618,12 +605,8 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Type:{0xDC3EA0B0, 0xA144, 0x4797, {0xB9, 0x5B, 0x53, 0xFA, 0x24,
 0x2B, 0x6E, 0x1D}}
 
-.. _processor-error-record:
-
-
-
 .. list-table:: Processor Error Record
-   :name: processor-error-record-apx-n-common-platform-error-record
+   :name: processor-error-record
    :widths: 15 5 5 75
    :class: longtable
 
@@ -664,7 +647,7 @@ Type:{0xDC3EA0B0, 0xA144, 0x4797, {0xB9, 0x5B, 0x53, 0xFA, 0x24,
 
 
 
-.. _ia32x64-processor-error-information-structure-apx-n-common-platform-error-record:
+.. _ia32x64-processor-error-information-structure:
 
 IA32/X64 Processor Error Information Structure
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -672,11 +655,8 @@ IA32/X64 Processor Error Information Structure
 As described above, the processor error section contains a collection of structures called Processor Error Information Structures that contain processor structure specific error information. This section details the layout of the Processor Error Information Structure and the detailed check information which is contained within. 
 
 
-.. _ia32x64-processor-error-information-structure-1:
-
-
 .. list-table:: IA32/X64 Processor Error Information Structure
-   :name: ia32x64-processor-error-information-structure-apx-n-common-platform-error-record
+   :name: ia32x64-processor-error-information-structure-1
    :widths: 15 5 5 75
    :class: longtable
 
@@ -724,55 +704,52 @@ As described above, the processor error section contains a collection of structu
      - Identifies the instruction executing when the error occurred.
 
 
+.. _ia32-x64-cache-check-structure:
+
 IA32/X64 Cache Check Structure
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Type:{0xA55701F5, 0xE3EF, 0x43de, {0xAC, 0x72, 0x24, 0x9B, 0x57, 0x3F, 0xAD, 0x2C}}
 
-
-
-.. _ia32x64-cache-check-structure:
-
-
 .. list-table:: IA32/X64 Cache Check Structure
-   :name: ia32/x64-cache-check-structure-apx-n-common-platform-error-record
+   :name: ia32-x64-cache-check-structure-1
    :widths: 10 5 45
    :class: longtable
-
 
    * - **Field Name**
      - **Bits**
      - **Description**
    * - ValidationBits
      - 15:0
-     - | Indicates which fields in the Cache Check structure are valid:  
-       | Bit 0 - Transaction Type Valid  
-       | Bit 1 - Operation Valid  
-       | Bit 2 - Level Valid  
-       | Bit 3 - Processor Context Corrupt Valid  
-       | Bit 4 - Uncorrected Valid  
-       | Bit 5 - Precise IP Valid  
-       | Bit 6 - Restartable Valid  
-       | Bit 7- Overflow Valid  
+     - | Indicates which fields in the Cache Check structure are valid:
+       | Bit 0 - Transaction Type Valid
+       | Bit 1 - Operation Valid
+       | Bit 2 - Level Valid
+       | Bit 3 - Processor Context Corrupt Valid
+       | Bit 4 - Uncorrected Valid
+       | Bit 5 - Precise IP Valid
+       | Bit 6 - Restartable Valid
+       | Bit 7- Overflow Valid
        | Bits 8 - 15 Reserved
    * - TransactionType
      - 17:16
-     - | Type of cache error:    
-       | 0 - Instruction  
-       | 1 - Data Access  
-       | 2 - Generic  
+     - | Type of cache error:
+       | 0 - Instruction
+       | 1 - Data Access
+       | 2 - Generic
        | All other values are reserved
    * - Operation
      - 21:18
-     - | Type of cache operation that caused the error: 
-       | 0 - generic error (type of error cannot be determined)  
-       | 1 - generic read (type of instruction or data request cannot be determined)  
-       | 2 - generic write (type of instruction or data request cannot be determined)  
-       | 3 - data read  
-       | 4 - data write  
-       | 5 - instruction fetch  
-       | 6 - prefetch  
-       | 7 - eviction  
-       | 8 - snoop  
+     - | Type of cache operation that caused the error:
+       | 0 - generic error (type of error cannot be determined)
+       | 1 - generic read (type of instruction or data request cannot be determined)
+       | 2 - generic write (type of instruction or data request cannot be determined)
+       | 3 - data read
+       | 4 - data write
+       | 5 - instruction fetch
+       | 6 - prefetch
+       | 7 - eviction
+       | 8 - snoop
        | All other values are reserved.
    * - Level
      - 24:22
@@ -803,18 +780,15 @@ Type:{0xA55701F5, 0xE3EF, 0x43de, {0xAC, 0x72, 0x24, 0x9B, 0x57, 0x3F, 0xAD, 0x2
      - Reserved
 
 
+.. _ia32-x64-tlb-check-structure:
+
 IA32/X64 TLB Check Structure
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Type:{0xFC06B535, 0x5E1F, 0x4562, {0x9F, 0x25, 0x0A, 0x3B, 0x9A, 0xDB, 0x63, 0xC3}}
 
-
-
-.. _ia32x64-tlb-check-structure:
-
-
-
 .. list-table:: IA32/X64 TLB Check Structure
-   :name: ia32/x64-tlb-check-structure-apx-n-common-platform-error-record
+   :name: ia32-x64-tlb-check-structure-1
    :widths: 15 5 75
    :class: longtable
 
@@ -880,15 +854,15 @@ Type:{0xFC06B535, 0x5E1F, 0x4562, {0x9F, 0x25, 0x0A, 0x3B, 0x9A, 0xDB, 0x63, 0xC
      - Reserved
 
 
+.. _ia32-x64-bus-check-structure:
+
 IA32/X64 Bus Check Structure
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 Type:{0x1CF3F8B3, 0xC5B1, 0x49a2, {0xAA, 0x59, 0x5E, 0xEF, 0x92, 0xFF, 0xA6, 0x3C}} 
 
-
-.. _ia32x64-bus-check-structure:
-
- 
 .. list-table:: IA32/X64 Bus Check Structure
-   :name: ia32/x64-bus-check-structure-apx-n-common-platform-error-record
+   :name: ia32-x64-bus-check-structure-1
    :widths: 10 5 45
    :class: longtable
 
@@ -972,17 +946,15 @@ Type:{0x1CF3F8B3, 0xC5B1, 0x49a2, {0xAA, 0x59, 0x5E, 0xEF, 0x92, 0xFF, 0xA6, 0x3
      - Reserved
 
 
+.. _ia32-x64-ms-check-field-description:
+
 IA32/X64 MS Check Field Description
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 Type: {0x48AB7F57, 0xDC34, 0x4f6c, {0xA7, 0xD3, 0xB0, 0xB5, 0xB0, 0xA7, 0x43, 0x14}}
 
-
-
-.. _ia32x64-ms-check-field-description:
-
-
-
 .. list-table:: IA32/X64 MS Check Field Description
-   :name: ia32/x64-ms-check-field-description-apx-n-common-platform-error-record
+   :name: ia32-x64-ms-check-field-description-1
    :widths: 15 5 45
    :class: longtable
 
@@ -1035,19 +1007,16 @@ Type: {0x48AB7F57, 0xDC34, 0x4f6c, {0xA7, 0xD3, 0xB0, 0xB5, 0xB0, 0xA7, 0x43, 0x
      - Reserved
 
 
-.. _ia32x64-processor-context-information-structure-apx-n-common-platform-error-record:
+.. _ia32x64-processor-context-information-structure:
 
 IA32/X64 Processor Context Information Structure
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 As described above, the processor error section contains a collection of structures called Processor Context Information that contain processor context state specific to the IA32/X64 processor architecture. This section details the layout of the Processor Context Information Structure and the detailed processor context type information.
 
-
 .. list-table:: IA32/X64 Processor Context Information
-   :name: ia32/x64-processor-context-information
+   :name: ia32-x64-processor-context-information
    :widths: 20 10 10 60
-   :class: longtable
-   :header-rows: 1
    :class: longtable
 
    * - Mnemonic
@@ -1088,7 +1057,7 @@ As described above, the processor error section contains a collection of structu
 The Table below shows the register context type 2, 32-bit mode execution context.
 
 .. list-table:: IA32 Register State
-   :name: ia32-register-state-apx-n-common-platform-error-record
+   :name: ia32-register-state
    :widths: 15 15 15
    :class: longtable
 
@@ -1176,7 +1145,7 @@ The Table below shows the register context type 2, 32-bit mode execution context
 See the Table below for the register context type 3, 64-bit mode execution context.
 
 .. list-table:: X64 Register State
-   :name: x64-register-state-apx-n-common-platform-error-record
+   :name: x64-register-state
    :widths: 15 5 15
    :class: longtable
 
@@ -1290,7 +1259,7 @@ See the Table below for the register context type 3, 64-bit mode execution conte
      - TR
 
 
-.. _ia64-processor-error-section-apx-n-common-platform-error-record:
+.. _ia64-processor-error-section:
 
 IA64 Processor Error Section
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1298,7 +1267,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Refer to the Intel Itanium Processor Family System Abstraction Layer specification for finding the IA64 specific error section body definition.
 
 
-.. _arm-processor-error-section-apx-n-common-platform-error-record:
+.. _arm-processor-error-section:
 
 ARM Processor Error Section
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1310,7 +1279,7 @@ The ARM Processor Error Section may contain multiple instances of error informat
 It is optional for vendors to capture processor context information. The specifics of capturing processor context is vendor specific. Vendors must take care when handling errors that have originated whilst a processor was executing in a secure exception level. In those cases providing processor context information to non-secure agents could be unsafe and lead to security attacks.
 
 .. list-table:: ARM Processor Error Section
-   :name: arm-processor-error-section-apx-n-common-platform-error-record
+   :name: arm-processor-error-section-format
    :widths: 15 5 5 45
    :class: longtable
 
@@ -1357,7 +1326,7 @@ It is optional for vendors to capture processor context information. The specifi
    * - MPIDR_EL1
      - 16
      - 8
-     - This field is valid for “attributable errors” that can be attributed to a specific CPU, cache, or cluster. This is the processor’s unique ID in the system.
+     - This field is valid for "attributable errors" that can be attributed to a specific CPU, cache, or cluster. This is the processor’s unique ID in the system.
    * - MIDR_EL1
      - 24
      - 8
@@ -1365,11 +1334,11 @@ It is optional for vendors to capture processor context information. The specifi
    * - Running State
      - 32
      - 4
-     - Bit 0 - Processor running. If this bit is set, “PSCI State” field must be zero.  All other bits are reserved and must be zero.
+     - Bit 0 - Processor running. If this bit is set, "PSCI State" field must be zero.  All other bits are reserved and must be zero.
    * - PSCI State
      - 36
      - 4
-     - This field provides PSCI state of the processor, as defined in ARM PSCI document. This field is valid when bit 32 of “Running State” field is zero.
+     - This field provides PSCI state of the processor, as defined in ARM PSCI document. This field is valid when bit 32 of "Running State" field is zero.
    * - Processor Error Information Structure
      - 40
      - Nx32
@@ -1385,7 +1354,7 @@ It is optional for vendors to capture processor context information. The specifi
 
 .. TODO see row head above: Processor Error Information Structure and make sure compositor maintained the meaning of the sentende in the right data cell
 
-.. _arm-processor-error-information-apx-n-common-platform-error-record:
+.. _arm-processor-error-information:
 
 ARM Processor Error Information
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1393,7 +1362,7 @@ ARM Processor Error Information
 As described above, the processor error section contains a collection of *Processor Error Information* structures that contain processor specific error information. This section details the layout of the Processor Error Information structure and the detailed information which is contained within.
 
 .. list-table:: ARM Processor Error Information Structure
-   :name: arm-processor-error-information-structure-apx-n-common-platform-error-record
+   :name: arm-processor-error-information-structure
    :widths: 15 10 10 65
    :class: longtable
    :header-rows: 1
@@ -1463,7 +1432,7 @@ See the 4 Tables directly below for more error information: *Arm Cache Error Str
 
 
 .. list-table:: ARM Cache Error Structure
-   :name: arm-cache-error-structure-apx-n-common-platform-error-record
+   :name: arm-cache-error-structure
    :widths: 20 10 70
    :class: longtable
 
@@ -1528,7 +1497,7 @@ See the 4 Tables directly below for more error information: *Arm Cache Error Str
 
 
 .. list-table:: ARM TLB Error Structure
-   :name: arm-tlb-error-structure-apx-n-common-platform-error-record
+   :name: arm-tlb-error-structure
    :widths: 20 10 70
    :class: longtable
 
@@ -1585,7 +1554,7 @@ See the 4 Tables directly below for more error information: *Arm Cache Error Str
 
 
 .. list-table:: ARM Bus Error Structure
-   :name: arm-bus-error-structure-apx-n-common-platform-error-record
+   :name: arm-bus-error-structure
    :widths: 20 10 70
    :class: longtable
 
@@ -1678,7 +1647,7 @@ See the 4 Tables directly below for more error information: *Arm Cache Error Str
      - Must be zero.
 
 
-.. _arm-vendor-specific-micro-architecture-error-structure-apx-n-common-platform-error-record:
+.. _arm-vendor-specific-micro-architecture-error-structure:
 
 ARM Vendor Specific Micro-Architecture ErrorStructure
 *****************************************************
@@ -1686,12 +1655,12 @@ ARM Vendor Specific Micro-Architecture ErrorStructure
 This is a vendor specific structure. Please refer to your hardware vendor documentation for the format of this structure.
 
 
-.. _arm-processor-context-information-apx-n-common-platform-error-record:
+.. _arm-processor-context-information:
 
 ARM Processor Context Information
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-As described above, the processor error section contains a collection of structures called Processor Context Information. These provide processor context state specific to the ARM processor architecture. This section details the layout of the Processor Error Context Information Header Structure ( See Table N-21, :ref:`arm-processor-error-context-information-headerstructure-apx-n-common-platform-error-record` ) and the detailed processor context type information structures ( See Table N-21 through Table N-30). 
+As described above, the processor error section contains a collection of structures called Processor Context Information. These provide processor context state specific to the ARM processor architecture. This section details the layout of the Processor Error Context Information Header Structure ( See Table N-21, :ref:`arm-processor-error-context-information-headerstructure` ) and the detailed processor context type information structures ( See Table N-21 through Table N-30). 
 
 .. TODD: please note reference to numbered tables above, but tables may not be numbered. What to do??
 
@@ -1708,7 +1677,7 @@ For context information on processor running in AArch64 mode, even though some r
 
 
 .. list-table:: ARM Processor Error Context Information HeaderStructure
-   :name: arm-processor-error-context-information-headerstructure-apx-n-common-platform-error-record
+   :name: arm-processor-error-context-information-headerstructure
    :widths: 10 5 5 45
    :class: longtable
 
@@ -1745,7 +1714,7 @@ For context information on processor running in AArch64 mode, even though some r
 
 
 .. table:: ARMv8 AArch32 GPRs (Type 0)
-   :name: armv8-aarch32-gprs-type-apx-n-common-platform-error-record
+   :name: armv8-aarch32-gprs-type
    :widths: 33 33 33
 
    =========== =========== ========
@@ -2006,9 +1975,6 @@ array is based on the register array size (i.e. N/10).
      - Value read from system register
 
 
-
-
-
 .. _memory-error-section:
 
 Memory Error Section
@@ -2017,15 +1983,10 @@ Memory Error Section
 Type: {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83,
 0xED, 0x7C, 0x83, 0xB1}}
 
-.. _memory-error-record:
-
-
-
 .. list-table:: Memory Error Record
    :name: memory-error-record
    :widths: 10 5 5 45
    :class: longtable
-
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2167,25 +2128,18 @@ Type: {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83,
 
 
 
-
-
 .. _memory-error-section-2:
 
-*Memory Error Section 2*
-########################
+Memory Error Section 2
+#######################
 
 *Type:* { 0x61EC04FC, 0x48E6, 0xD813, { 0x25, 0xC9, 0x8D, 0xAA,
 0x44, 0x75, 0x0B, 0x12 } };
-
-.. _memory-error-record-2:
-
-
 
 .. list-table:: Memory Error Record 2
    :name: memory-error-record-2
    :widths: 10 5 5 45
    :class: longtable
-
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2335,10 +2289,6 @@ PCI Express Error Section
 
 Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
 0xCB, 0x3C, 0x6F, 0x35}}
-
-.. _pci-express-error-record:
-
-
 
 .. list-table:: PCI Express Error Record
    :name: pci-express-error-record
@@ -2601,18 +2551,12 @@ Type: {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06,
 Firmware Error Record Reference
 ###############################
 
-Type: {0x81212A96, 0x09ED, 0x4996, {0x94, 0x71, 0x8D, 0x72,
-0x9C, 0x8E, 0x69, 0xED}}
-
-.. _firmware-error-record-reference-1:
-
-
+Type: {0x81212A96, 0x09ED, 0x4996, {0x94, 0x71, 0x8D, 0x72, 0x9C, 0x8E, 0x69, 0xED}}
 
 .. list-table:: Firmware Error Record Reference
-   :name: firmware-error-record-reference
+   :name: firmware-error-record-reference-format
    :widths: 15 5 5 45
    :class: longtable
-
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2666,17 +2610,12 @@ Architecture specific DMAr Error Section:
   This section consists of DMA remapping errors specific to the    architecture. In addition, certain state information of the    DMAr unit is captured at the time of error. This section is    unique for each DMAr architecture (VT-d, IOMMU).
 
 
-
-.. _dmar-generic-error-section-1:
+.. _dmar-generic-error-section:
 
 DMAr Generic Error Section
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Type: {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA, 0x62, 0xDE, 0x3E, 0x2C, 0x64}}
-
-.. _dmar-generic-errors:
-
-
 
 .. list-table:: DMAr Generic Errors
    :name: dmar-generic-errors
@@ -2845,14 +2784,9 @@ architecture. This error section has a fixed size.
 IOMMU Specific DMAr Error Section
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Type: {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57, 0x5F, 0xDF,
-0xAA, 0x84, 0xEC}}
-All fields in this error record are specific to AMD’s IOMMU
-specification. This error section has a fixed size.
+Type: {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57, 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}
 
-.. _iommu-specific-dmar-errors:
-
-
+All fields in this error record are specific to AMD’s IOMMU specification. This error section has a fixed size.
 
 .. list-table:: IOMMU-specific DMAr Errors
    :name: iommu-specific-dmar-errors
@@ -2921,24 +2855,17 @@ specification. This error section has a fixed size.
      - PTE entry for device virtual address in page level 1
 
 
-
-
-
 .. _ccix-per-log-error-section:
 
 CCIX PER Log Error Section
 ##########################
 
-Type:{0x91335EF6, 0xEBFB, 0x4478, {0xA6, 0xA6, 0x88, 0xB7, 0x28,
-0xCF, 0x75, 0xD7}}
-
-.. _ccix-per-log-error-record:
+Type:{0x91335EF6, 0xEBFB, 0x4478, {0xA6, 0xA6, 0x88, 0xB7, 0x28, 0xCF, 0x75, 0xD7}}
 
 .. list-table:: CCIX PER Log Error Record
    :name: ccix-per-log-error-record
    :widths: 10 5 5 45
    :class: longtable
-
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3147,13 +3074,3 @@ Refer to the Events Record Format for CXL components in the CXL Specification, R
      - 32
      - -
      - CXL Component Event Log, starting with the Common Event Record field corresponding to the Component specified by the Section Type GUID. The Length of this field may vary.
-
-
---------------
-.. TODO: not sure where this footnote came from and if there is a callout anywhere. Line 415 had a footnote 1 but I couldn't reference it, they are probably connected. Left note in the data cell pointing to this footnote. 
-
-.. container:: footnote
-1. For an IPF processor-specific error section, the GUID listed is
-the value from section B.2.3 of the SAL specification. The format
-of the data for this section is same as the Processor Device Error
-Info in the SAL specification.

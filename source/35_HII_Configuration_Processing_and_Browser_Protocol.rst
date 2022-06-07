@@ -1,5 +1,3 @@
-
-
 .. _hii-configuration-processing-and-browser-protocol-hii-configuration-processing-and-browser-protocol:
 
 HII Configuration Processing and Browser Protocol
@@ -57,7 +55,7 @@ Assumptions are typical for BNF with the following extensions
 
 Characters in single quotes, e.g. ‘a’, indicate terminals. 
 
-Square brackets immediately followed by a number n indicate that the contents are to be repeated n times, so [‘a’]4 would be “aaaa”. 
+Square brackets immediately followed by a number n indicate that the contents are to be repeated n times, so [‘a’]4 would be "aaaa". 
 
 An italicized non-terminal, e. g. <All Printable ASCII Characters> is used to indicate a set of terminals whose definition is outside the scope of this document. 
 
@@ -87,7 +85,7 @@ $$$$$
 .. code-block::
 
    <Guid> ::= <HexCh>32
-   <LabelStart> ::= <Alpha> | “_”
+   <LabelStart> ::= <Alpha> | "_"
    <LabelBody> ::= <LabelStart> | <DecCh>
    <Label> ::= <LabelStart> [<LabelBody>]*
    <Char> ::= <HexCh>4
@@ -253,11 +251,11 @@ The  *<NameSpaceId>* element is equivalent to the platform configuration languag
 
 The *<Keyword>* element uses the ‘KEYWORD=’ name to designate that immediately following the reserved name is a string value associated with a configuration namespace keyword as defined in the Configuration NameSpace Registry document ( *http://uefi.org/uefi* ). 
 
-Typically, when a Keyword is defined, the value is a solitary string such as “BIOSVendor”. However, when certain Keywords are intended to represent a setting that may have multiple instances (e.g. ChipsetSATAPortEnable), that is when a “:<DecCh>(1/4)” suffix will be appended to the keyword definition. In that case, we might see something like: “ChipsetSATAPortEnable:5” if a particular platform had at least five SATA ports and one of the questions was represented by the aforementioned string. It would also be reasonable to expect that there might also be a “ChipsetSATAPortEnable:1” and a “:2”, “:3” etc.  
+Typically, when a Keyword is defined, the value is a solitary string such as "BIOSVendor". However, when certain Keywords are intended to represent a setting that may have multiple instances (e.g. ChipsetSATAPortEnable), that is when a ":<DecCh>(1/4)" suffix will be appended to the keyword definition. In that case, we might see something like: "ChipsetSATAPortEnable:5" if a particular platform had at least five SATA ports and one of the questions was represented by the aforementioned string. It would also be reasonable to expect that there might also be a "ChipsetSATAPortEnable:1" and a ":2", ":3" etc.  
 
 If the *<PathHdr>* element within *<KeywordRequest>* is omitted, then all instances are returned. 
 
-If the Keyboard Handler protocol knows or detects that a particular Keyword is read-only, then the *<KeywordResp>* must include the “&READONLY” tag. 
+If the Keyboard Handler protocol knows or detects that a particular Keyword is read-only, then the *<KeywordResp>* must include the "&READONLY" tag. 
 
 The *<DataFilter>* element specifies the optional filter based on data type to use when a request is made. If no filtering is desired, then this element must be omitted from the *<KeywordRequest>*. Filtering is not guaranteed to work on any platform configuration language that isn’t defined in the UEFI Configuration Namespace Document.
 
@@ -267,7 +265,7 @@ HII questions with *EFI_IFR_TYPE_BUFFER* type are treated as this type. This is 
 
 **DataFilter.Numeric**
 
-A sequence of data that must be interpreted as a one, two, four, or eight-byte wide numeric value. For instance, a definition of “Numeric:2” would indicate that the keyword is a two-byte numeric value. If no byte-size designation is specified, then the value may vary in size.
+A sequence of data that must be interpreted as a one, two, four, or eight-byte wide numeric value. For instance, a definition of "Numeric:2" would indicate that the keyword is a two-byte numeric value. If no byte-size designation is specified, then the value may vary in size.
 
 **DataFilter.String**
 
@@ -346,7 +344,7 @@ A possible response might look like:
    x-UEFI-ns&KEYWORD=BIOSVendor&VALUE=AcmeBIOSCompany&x-UEFI-extension
    -ACME&KEYWORD=SpecialSettingX&VALUE=3
 
-In this case, the string returned tells us that there was one discovered keyword called “BIOSVendor” under the standard UEFI namespace and its value was “AcmeBIOS”. There was also an ACME branded namespace element which was discovered that had a keyword called “SpecialSettingX” whose value was 3.
+In this case, the string returned tells us that there was one discovered keyword called "BIOSVendor" under the standard UEFI namespace and its value was "AcmeBIOS". There was also an ACME branded namespace element which was discovered that had a keyword called "SpecialSettingX" whose value was 3.
 
 .. _an-example-to-get-more-information-of-a-keyword-hii-configuration-processing-and-browser-protocol:
 
@@ -381,7 +379,7 @@ There are six string types. As can be seen from the BNF, the syntax of all is qu
 
 *<MultiConfigAltResp>* : A string in this format is handed back to an external application which has requested the current and alternate configurations of the system’s drivers. The format of this string is a series of *<ConfigAltResp>* strings separated by ampersands. The HII creates this string by concatenating the current and alternate configuration strings provided by each driver.
 
-*<MultiConfigResp>* : A string in this format is handed to the HII in order to update the system’s configuration. Analogous to the other “Multi” string formats, its syntax is a series of ampersand separated *<ConfigResp>* strings. Upon receipt, the HII routes the *<ConfigResp>* strings to the corresponding drivers.
+*<MultiConfigResp>* : A string in this format is handed to the HII in order to update the system’s configuration. Analogous to the other "Multi" string formats, its syntax is a series of ampersand separated *<ConfigResp>* strings. Upon receipt, the HII routes the *<ConfigResp>* strings to the corresponding drivers.
 
 
 .. _efi-configuration-keyword-handler-protocol-hii-configuration-processing-and-browser-protocol:
@@ -434,7 +432,7 @@ GetData
 
 The *EFI_CONFIG_KEYWORD_HANDLER_PROTOCOL* allows other components in the platform (e.g. Browser, Manageability Software, etc.) to retrieve and set configuration settings within the system.
 
-Keywords are text elements which are associated with a particular configuration option within the platform. These keywords are intended to add semantic meaning to the configuration option they are attached to. The text associated for the keyword would be encoded in a UEFI configuration language. These languages are like French or German or Japanese, but are not designed for display purposes for an end-user. Instead each language serves as a namespace for the purposes of grouping and manipulating groups of platform configurations options. See :ref:`working-with-a-uefi-configuration-language-human-interface-infrastructure` for more information.
+Keywords are text elements which are associated with a particular configuration option within the platform. These keywords are intended to add semantic meaning to the configuration option they are attached to. The text associated for the keyword would be encoded in a UEFI configuration language. These languages are like French or German or Japanese, but are not designed for display purposes for an end-user. Instead each language serves as a namespace for the purposes of grouping and manipulating groups of platform configurations options. See :ref:`working-with-a-uefi-configuration-language` for more information.
 
 **NOTE:**  *Not all configuration options will be associated with a keyword. Associating a keyword with a configuration option is at the discretion of the platform and/or the hardware vendor. For more information about keyword definitions associated with a UEFI namespace, see the UEFI Keyword Namespace Registry link in the UEFI Link Document.*
 
@@ -476,7 +474,7 @@ Progress
   On return, points to a character in the *KeywordString*. Points to the string’s NULL terminator if the request was successful. Points to the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful.
 
 ProgressErr
-  If during the processing of the *KeywordString* there was a failure, this parameter gives additional information about the possible source of the problem. The various errors are defined in “Related Definitions” below. 
+  If during the processing of the *KeywordString* there was a failure, this parameter gives additional information about the possible source of the problem. The various errors are defined in "Related Definitions" below. 
 
 
 **Description**
@@ -576,7 +574,7 @@ This
   Pointer to the *EFI_KEYWORD_HANDLER _PROTOCOL* instance.
 
 NamespaceId
-  A null-terminated string containing the platform configuration language to search through in the system. If a NULL is passed in, then it is assumed that any platform configuration language with the prefix of “x-UEFI-” are searched.
+  A null-terminated string containing the platform configuration language to search through in the system. If a NULL is passed in, then it is assumed that any platform configuration language with the prefix of "x-UEFI-" are searched.
 
 KeywordString
   A null-terminated string in *<MultiKeywordRequest>* format. If a NULL is passed in the *KeywordString* field, all of the known keywords in the system for the *NameSpaceId* specified are returned in the Results field.
@@ -719,11 +717,11 @@ Results
 
 **Description**
 
-This function allows the caller to request the current configuration for one or more named elements from one or more drivers. The resulting string is in the standard HII configuration string format. If Successful *Results* contains an equivalent string with “=” and the values associated with all names added in. 
+This function allows the caller to request the current configuration for one or more named elements from one or more drivers. The resulting string is in the standard HII configuration string format. If Successful *Results* contains an equivalent string with "=" and the values associated with all names added in. 
 
 The expected implementation is for each *<ConfigRequest>* substring in the Request, call the HII Configuration Access Protocol *ExtractConfig* function for the driver corresponding to the *<ConfigHdr>* at the start of the *<ConfigRequest>* substring. The request fails if no driver matches the *<ConfigRequest>* substring. 
 
-**NOTE**: *Alternative configuration strings may also be appended to the end of the current configuration string. If they are, they must appear after the current configuration. They must contain the same routing (GUID, NAME, PATH) as the current configuration string. They must have an additional description indicating the type of alternative configuration the string represents*, “ALTCFG=<AltCfgId>”. *The*  <AltCfgId> *is a reference to a Default ID which stipulates the type of Default being referenced such as* EFI_HII_DEFAULT_CLASS_STANDARD.
+**NOTE**: *Alternative configuration strings may also be appended to the end of the current configuration string. If they are, they must appear after the current configuration. They must contain the same routing (GUID, NAME, PATH) as the current configuration string. They must have an additional description indicating the type of alternative configuration the string represents*, "ALTCFG=<AltCfgId>". *The*  <AltCfgId> *is a reference to a Default ID which stipulates the type of Default being referenced such as* EFI_HII_DEFAULT_CLASS_STANDARD.
 
 As an example, assume that the Request string is:
 
@@ -753,11 +751,11 @@ A result might be:
    * - EFI_OUT_OF_RESOURCES
      - Not enough memory to store the parts of the results that must be stored awaiting possible future protocols.
    * - EFI_NOT_FOUND
-     - Routing data doesn’t match any known driver. Progress set to the “G” in “GUID” of the routing header that doesn’t match. Note: There is no requirement that all routing data be validated before any configuration extraction.
+     - Routing data doesn’t match any known driver. Progress set to the "G" in "GUID" of the routing header that doesn’t match. Note: There is no requirement that all routing data be validated before any configuration extraction.
    * - EFI_INVALID_PARAMETER
-     - Illegal syntax. Progress set to most recent “&” before the error or the beginning of the string.
+     - Illegal syntax. Progress set to most recent "&" before the error or the beginning of the string.
    * - EFI_INVALID_PARAMETER
-     - The ExtractConfig function of the underlying HII Configuration Access Protocol returned EFI_INVALID_PARAMETER.  Progress set to most recent “&” before the error or the beginning of the string.
+     - The ExtractConfig function of the underlying HII Configuration Access Protocol returned EFI_INVALID_PARAMETER.  Progress set to most recent "&" before the error or the beginning of the string.
    * - EFI_ACCESS_DENIED
      - The action violated a system policy.
 
@@ -883,7 +881,7 @@ EFI_HII_CONFIG_ROUTING_PROTOCOL.BlockToConfig()
 
 **Summary**
 
-This helper function is to be called by drivers to map configuration data stored in byte array (“block”) formats such as UEFI Variables into current configuration strings.   
+This helper function is to be called by drivers to map configuration data stored in byte array ("block") formats such as UEFI Variables into current configuration strings.   
 
 
 **Prototype** 
@@ -925,7 +923,7 @@ Progress
 
 **Description**
 
-This function extracts the current configuration from a block of bytes. To do so, it requires that the *ConfigRequest* string consists of a list of *<BlockName>* formatted names. It uses the offset in the name to determine the index into the Block to start the extraction and the width of each name to determine the number of bytes to extract. These are mapped to a string using the equivalent of the C “%x” format (with optional leading spaces). 
+This function extracts the current configuration from a block of bytes. To do so, it requires that the *ConfigRequest* string consists of a list of *<BlockName>* formatted names. It uses the offset in the name to determine the index into the Block to start the extraction and the width of each name to determine the number of bytes to extract. These are mapped to a string using the equivalent of the C "%x" format (with optional leading spaces). 
 
 The call fails if, for any (offset, width) pair in *ConfigRequest,* offset+value >= *BlockSize*.
 
@@ -943,7 +941,7 @@ The call fails if, for any (offset, width) pair in *ConfigRequest,* offset+value
    * - EFI_INVALID_PARAMETERS
      - Passing in a NULL for the *ConfigRequest* or *Block* parameter would result in this type of error. Progress points to the first character of *ConfigRequest*.
    * - EFI_NOT_FOUND
-     - Target for the specified routing data was not found. *Progress* points to the “G” in “GUID” of the errant routing data.
+     - Target for the specified routing data was not found. *Progress* points to the "G" in "GUID" of the errant routing data.
    * - EFI_DEVICE_ERROR
      - Block not large enough. *Progress* undefined.
    * - EFI_INVALID_PARAMETER
@@ -958,7 +956,7 @@ EFI_HII_CONFIG_ROUTING_PROTOCOL.ConfigToBlock()
 
 **Summary**
 
-This helper function is to be called by drivers to map configuration strings to configurations stored in byte array (“block”) formats such as UEFI Variables.
+This helper function is to be called by drivers to map configuration strings to configurations stored in byte array ("block") formats such as UEFI Variables.
 
 
 **Prototype**
@@ -1032,7 +1030,7 @@ The results are
    * - EFI_INVALID_PARAMETER
      - Passing in a NULL for the *ConfigResp* or *Block* parameter would result in this type of error. Progress points to the first character of *ConfigResp*.
    * - EFI_NOT_FOUND
-     - Target for the specified routing data was not found. *Progress* points to the “G” in “GUID” of the errant routing data.
+     - Target for the specified routing data was not found. *Progress* points to the "G" in "GUID" of the errant routing data.
    * - EFI_BUFFER_TOO_SMALL
      - Block not large enough. *Progress* undefined. *BlockSize* is updated with the required buffer size.
    * - EFI_INVALID_PARAMETER
@@ -1232,7 +1230,7 @@ Results
 
 This function allows the caller to request the current configuration for one or more named elements. The resulting string is in *<ConfigAltResp>* format. 
 
-In order to support forms processors other than a Forms Browser, the configuration returned by this function must not depend on context in which the function is used. In particular, it must not depend on the current state of the Forms Browser (including any uncommitted state information) and actions performed by the driver callbacks invoked prior to the ExtractConfig call.  See `Connected forms browser/processor`_ provides additional details regarding forms browser/processor. 
+In order to support forms processors other than a Forms Browser, the configuration returned by this function must not depend on context in which the function is used. In particular, it must not depend on the current state of the Forms Browser (including any uncommitted state information) and actions performed by the driver callbacks invoked prior to the ExtractConfig call. See:numref:`Connected-forms-browser-processor` for more details. 
 
 Any and all alternative configuration strings shall also be
 appended to the end of the current configuration string. If
@@ -1262,7 +1260,7 @@ A result might be:
 
 This function allows the caller to request the current configuration for one or more named elements. The resulting string is in *<ConfigAltResp>* format. 
 
-Any and all alternative configuration strings shall also be appended to the end of the current configuration string. If they are, they must appear after the current configuration. They must contain the same routing (GUID, NAME, PATH) as the current configuration string. They must have an additional description indicating the type of alternative configuration the string represents, “ *ALTCFG=<AltCfgId>* ”. The *<AltCfgId>* is a reference to a Default ID which stipulates the type of Default being referenced such as *EFI_HII_DEFAULT_CLASS_STANDARD*.
+Any and all alternative configuration strings shall also be appended to the end of the current configuration string. If they are, they must appear after the current configuration. They must contain the same routing (GUID, NAME, PATH) as the current configuration string. They must have an additional description indicating the type of alternative configuration the string represents, " *ALTCFG=<AltCfgId>* ". The *<AltCfgId>* is a reference to a Default ID which stipulates the type of Default being referenced such as *EFI_HII_DEFAULT_CLASS_STANDARD*.
 
 As an example, assume that the *Request* string is:
 
@@ -1293,9 +1291,9 @@ A result might be:
    * - EFI_NOT_FOUND
      - A configuration element matching the routing data is not found. Progress set to the first character in the routing header.  
    * - EFI_INVALID_PARAMETER
-     - Illegal syntax. Progress set to most recent ”&” before the error or the beginning of the string.
+     - Illegal syntax. Progress set to most recent "&" before the error or the beginning of the string.
    * - EFI_INVALID_PARAMETER  
-     - Unknown name. *Progress* points to the “&” before the name in question.
+     - Unknown name. *Progress* points to the "&" before the name in question.
    * - EFI_INVALID_PARAMETER
      - If Results or Progress is **NULL**.             
    * - EFI_ACCESS_DENIED
@@ -1345,7 +1343,7 @@ Progress
 
 This function applies changes in a driver's configuration. Input is a *Configuration,* which has the routing data for this driver followed by name / value configuration pairs. The driver must apply those pairs to its configurable storage. 
 
-In order to support forms processors other than a Forms Browser, the way in which configuration data is applied must not depend on context in which the function is used. In particular, it must not depend on the current state of the Forms Browser (including any uncommitted state information) and actions performed by the driver callbacks invoked prior to the *RouteConfig* call.  :ref:`connected-forms-browser-processor-human-interface-infrastructure` provides additional details regarding forms browser/processor. 
+In order to support forms processors other than a Forms Browser, the way in which configuration data is applied must not depend on context in which the function is used. In particular, it must not depend on the current state of the Forms Browser (including any uncommitted state information) and actions performed by the driver callbacks invoked prior to the *RouteConfig* call.  :ref:`connected-forms-browser-processor` provides additional details regarding forms browser/processor. 
 
 If the driver's configuration is stored in a linear block of data and the driver's name / value pairs are in *<BlockConfig>* format, it may use the *ConfigToBlock* helper function (above) to simplify the job.   
 
@@ -1401,7 +1399,7 @@ This
   Points to the *EFI_HII_CONFIG_ACCESS_PROTOCOL*.
 
 Action
-  Specifies the type of action taken by the browser. See *EFI_BROWSER_ACTION_x* in “Related Definitions” below.
+  Specifies the type of action taken by the browser. See *EFI_BROWSER_ACTION_x* in "Related Definitions" below.
 
 QuestionId
   A unique value which is sent to the original exporting driver so that it can identify the type of data to expect. The format of the data tends to vary based on the opcode that generated the callback.
@@ -1515,9 +1513,9 @@ The value *EFI_BROWSER_ACTION_FORM_CLOSE* is called for each question on a form 
 
 The value *EFI_BROWSER_ACTION_SUBMITTED* is called after Browser submits the modified question value. *ActionRequest* is ignored. 
 
-When *Action* specifies one of the "default" actions, such as *EFI_BROWSER_ACTION_DEFAULT_STANDARD,* etc. it indicates that the Forms Processor is attempting to retrieve the default value for the specified question. The proposed default value is passed in using *Type* and *Value* and reflects the value which the Forms Processor was able to select based on the lower-priority defaulting methods (see :ref:`defaults-1-human-interface-infrastructure` ). If the function returns *EFI_SUCCESS,* then the updated value will be used. If the function does not have an updated default value for the specified question or specified default store, or does not provide any support for the actions, it should return *EFI_UNSUPPORTED,* and the returned value will be ignored. 
+When *Action* specifies one of the "default" actions, such as *EFI_BROWSER_ACTION_DEFAULT_STANDARD,* etc. it indicates that the Forms Processor is attempting to retrieve the default value for the specified question. The proposed default value is passed in using *Type* and *Value* and reflects the value which the Forms Processor was able to select based on the lower-priority defaulting methods (see :ref:`defaults-1` ). If the function returns *EFI_SUCCESS,* then the updated value will be used. If the function does not have an updated default value for the specified question or specified default store, or does not provide any support for the actions, it should return *EFI_UNSUPPORTED,* and the returned value will be ignored. 
 
-The *DEFAULT_PLATFORM,* *DEFAULT_HARDWARE* and *DEFAULT_FIRMWARE* represent ranges of 4096 (0x1000) possible default store identifiers. The *DEFAULT_STANDARD* represents the range of 4096 possible action values reserved for UEFI-defined default store identifiers. See :ref:`defaults-1-human-interface-infrastructure` for more information on defaults.
+The *DEFAULT_PLATFORM,* *DEFAULT_HARDWARE* and *DEFAULT_FIRMWARE* represent ranges of 4096 (0x1000) possible default store identifiers. The *DEFAULT_STANDARD* represents the range of 4096 possible action values reserved for UEFI-defined default store identifiers. See :ref:`defaults-1` for more information on defaults.
 
 .. code-block::
 
@@ -1658,7 +1656,7 @@ This
   A pointer to the *EFI_FORM_BROWSER2_PROTOCOL* instance.
 
 Handles
-  A pointer to an array of HII handles to display. This value should correspond to the value of the HII form package that is required to be displayed. Type *EFI_HII_HANDLE* is defined in *EFI_HII_DATABASE_PROTOCOL.NewPackageList()* in :ref:`package-lists-and-package-headers-human-interface-infrastructure`.
+  A pointer to an array of HII handles to display. This value should correspond to the value of the HII form package that is required to be displayed. Type *EFI_HII_HANDLE* is defined in *EFI_HII_DATABASE_PROTOCOL.NewPackageList()* in :ref:`package-lists-and-package-headers`.
 
 HandleCount
   The number of handles in the array specified by *Handle*.
@@ -1682,9 +1680,9 @@ This function is the primary interface to the Forms Browser. The Forms Browser d
 
 If ScreenDimensions is non-NULL, then it points to a recommended display size for the form. If browsing in text mode, then these are recommended character positions. If browsing in graphics mode, then these values are converted to pixel locations using the standard font size (8 pixels per horizontal character cell and 19 pixels per vertical character cell). If ScreenDimensions is NULL the browser may choose the size based on platform policy. The browser may choose to ignore the size based on platform policy. 
 
-If ActionRequested is non-NULL, then upon return, it points to an enumerated value (see EFI_BROWSER_ACTION_x in “Related Definitions” below) which describes the action requested by the user. If set to EFI_BROWSER_ACTION_NONE, then no specific action was requested by the form. If set to EFI_BROWSER_ACTION_RESET, then the form requested that the platform be reset. The browser may, based on platform policy, ignore such action requests. 
+If ActionRequested is non-NULL, then upon return, it points to an enumerated value (see EFI_BROWSER_ACTION_x in "Related Definitions" below) which describes the action requested by the user. If set to EFI_BROWSER_ACTION_NONE, then no specific action was requested by the form. If set to EFI_BROWSER_ACTION_RESET, then the form requested that the platform be reset. The browser may, based on platform policy, ignore such action requests. 
 
-If *FormsetGuid* is set to *EFI_HII_PLATFORM_SETUP_FORMSET_GUID,* it indicates that the form set contains forms designed to be used for platform configuration. If *FormsetGuid* is set to *EFI_HII_DRIVER_HEALTH_FORMSET_GUID,* it indicates that the form set contains forms designed to be used for support of the Driver Health Protocol ( :ref:`efi-driver-health-protocol-protocols-uefi-driver-model` ). If FormsetGuid is set to *EFI_HII_USER_CREDENTIAL_FORMSET_GUID,* it indicates that the form set contains forms designed to be used for support of the User Credential Protocol ( :ref:`credential-provider-protocols-user-identification` ) If *FormsetGuid* is set to *EFI_HII_REST_STYLE_FORMSET_GUID,* it indicates that the form set contains forms designed to be used for support configuration of REST architectural style (see Section 29.7). Other values may be used for other applications. 
+If *FormsetGuid* is set to *EFI_HII_PLATFORM_SETUP_FORMSET_GUID,* it indicates that the form set contains forms designed to be used for platform configuration. If *FormsetGuid* is set to *EFI_HII_DRIVER_HEALTH_FORMSET_GUID,* it indicates that the form set contains forms designed to be used for support of the Driver Health Protocol ( :ref:`efi-driver-health-protocol-protocols-uefi-driver-model` ). If FormsetGuid is set to *EFI_HII_USER_CREDENTIAL_FORMSET_GUID,* it indicates that the form set contains forms designed to be used for support of the User Credential Protocol ( :ref:`credential-provider-protocols` ) If *FormsetGuid* is set to *EFI_HII_REST_STYLE_FORMSET_GUID,* it indicates that the form set contains forms designed to be used for support configuration of REST architectural style (see Section 29.7). Other values may be used for other applications. 
 
 
 **Related Definitions**
@@ -1922,10 +1920,10 @@ This
   A pointer to the *EFI_HII_POPUP_PROTOCOL* instance.
 
 PopupStyle
-  Popup style to use. *EFI_HII_POPUP_STYLE* is defined in the “Related Definitions” below.
+  Popup style to use. *EFI_HII_POPUP_STYLE* is defined in the "Related Definitions" below.
 
 PopupType
-  Type of the popup to display. *EFI_HII_POPUP_TYPE* is defined in the “Related Definitions” below.
+  Type of the popup to display. *EFI_HII_POPUP_TYPE* is defined in the "Related Definitions" below.
 
 HiiHandle
   HII handle of the string pack containing *Message*
@@ -1934,12 +1932,12 @@ Message
   A message to display in the popup box.
 
 UserSelection
-  User selection. *EFI_HII_POPUP_SELECTION* is defined in the “Related Definitions” below. 
+  User selection. *EFI_HII_POPUP_SELECTION* is defined in the "Related Definitions" below. 
 
 
 **Description**
 
-The *CreatePopup()* function displays a modal message box that contains string specified by *Message*. Explicit line break characters can be used to specify a multi-line message (:ref:`common-control-codes-human-interface-infrastructure` ). A popup window may contain user selectable options. The option selected by a user is returned via an optional *UserSelection* parameter.
+The *CreatePopup()* function displays a modal message box that contains string specified by *Message*. Explicit line break characters can be used to specify a multi-line message (:ref:`common-control-codes` ). A popup window may contain user selectable options. The option selected by a user is returned via an optional *UserSelection* parameter.
 
 A list of options presented to a user is defined by the *PopupType*. 
 

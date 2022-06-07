@@ -1,4 +1,4 @@
-.. _services-boot-services-services-boot-services:
+.. _services-boot-services:
 
 
 Services — Boot Services
@@ -10,14 +10,14 @@ Two types of services apply in an compliant system:
 
 **Boot Services** 
 
-Functions that are available *before* a successful call to :ref:`efi-boot-services-exitbootservices-services-boot-services`.  These functions are described in this section.
+Functions that are available *before* a successful call to :ref:`efi-boot-services-exitbootservices`.  These functions are described in this section.
 
 
 **Runtime Services**
 
-Functions that are available *before and after* any call to ExitBootServices(). These functions are described in :ref:`services-runtime-services-services-runtime-services` .
+Functions that are available *before and after* any call to ExitBootServices(). These functions are described in :ref:`services-runtime-services` .
 
-During boot, system resources are owned by the firmware and are controlled through boot services interface functions. These functions can be characterized as “global” or “handle-based.” The term “global” simply means that a function accesses system services and is available on all platforms (since all platforms support all system services). The term “handle-based” means that the function accesses a specific device or device functionality and may not be available on some platforms (since some devices are not available on some platforms). Protocols are created dynamically. This section discusses the “global” functions and runtime functions; subsequent sections discuss the “handle-based.”
+During boot, system resources are owned by the firmware and are controlled through boot services interface functions. These functions can be characterized as "global" or "handle-based." The term "global" simply means that a function accesses system services and is available on all platforms (since all platforms support all system services). The term "handle-based" means that the function accesses a specific device or device functionality and may not be available on some platforms (since some devices are not available on some platforms). Protocols are created dynamically. This section discusses the "global" functions and runtime functions; subsequent sections discuss the "handle-based."
 
 UEFI applications (including UEFI OS loaders) must use boot services functions to access devices and allocate memory. On entry, an Image is provided a pointer to a system table which contains the Boot Services dispatch table and the default handles for accessing the console. All boot services functionality is available until a UEFI OS loader loads enough of its own environment to take control of the system’s continued operation and then terminates boot services with a call to ExitBootServices().
 
@@ -25,13 +25,13 @@ In principle, the ExitBootServices() call is intended for use by the operating s
 
 The rest of this section discusses individual functions. Global boot services functions fall into these categories:
 
--  Event, Timer, and Task Priority Services :ref:`event-timer-and-task-priority-services-services-boot-services`
--  Memory Allocation Services :ref:`memory-allocation-services-services-boot-services`
--  Protocol Handler Services :ref:`protocol-handler-services-services-boot-services`
--  Image Services :ref:`image-services-services-boot-services`
+-  Event, Timer, and Task Priority Services :ref:`event-timer-and-task-priority-services`
+-  Memory Allocation Services :ref:`memory-allocation-services`
+-  Protocol Handler Services :ref:`protocol-handler-services`
+-  Image Services :ref:`image-services`
 
 
-.. _event-timer-and-task-priority-services-services-boot-services:
+.. _event-timer-and-task-priority-services:
 
 Event, Timer, and Task Priority Services
 -----------------------------------------
@@ -40,7 +40,7 @@ The functions that make up the Event, Timer, and Task Priority Services are used
 
 
 .. list-table:: Event, Timer, and Task Priority Functions
-   :name: event-timer-and-task-priority-functions-services-boot-services
+   :name: event-timer-and-task-priority-functions
    :widths: 10 5 45  
    :class: longtable
 
@@ -76,7 +76,7 @@ The functions that make up the Event, Timer, and Task Priority Services are used
      - Restores/lowers the task priority level
 
 
-Execution in the boot services environment occurs at different task priority levels, or TPLs. The boot services environment exposes only three of these levels to UEFI applications and drivers ( see table below: :ref:`tpl-usage-services-boot-services` ) 
+Execution in the boot services environment occurs at different task priority levels, or TPLs. The boot services environment exposes only three of these levels to UEFI applications and drivers ( see table below: :ref:`tpl-usage` ) 
 
 -  **TPL_APPLICATION** — the lowest priority level
 -  **TPL_CALLBACK** — an intermediate priority level{
@@ -84,12 +84,12 @@ Execution in the boot services environment occurs at different task priority lev
 
 Tasks that execute at a higher priority level may interrupt tasks that execute at a lower priority level. For example, tasks that run at the TPL_NOTIFY level may interrupt tasks that run at the TPL_APPLICATION or TPL_CALLBACK level. While TPL_NOTIFY is the highest level exposed to the boot services applications, the firmware may have higher task priority items it deals with. For example, the firmware may have to deal with tasks of higher priority like timer ticks and internal devices. Consequently, there is a fourth TPL, TPL_HIGH_LEVEL {link needed}, designed for use exclusively by the firmware.
 
-The intended usage of the priority levels is shown in the TPL Usage table below, from the lowest level (TPL_APPLICATION) to the highest level (TPL_HIGH_LEVEL). As the level increases, the duration of the code and the amount of blocking allowed decrease. Execution generally occurs at the TPL_APPLICATION level. Execution occurs at other levels as a direct result of the triggering of an event notification function(this is typically caused by the signaling of an event). During timer interrupts, firmware signals timer events when an event’s “trigger time” has expired. This allows event notification functions to interrupt lower priority code to check devices (for example). The notification function can signal other events as required. After all pending event notification functions execute, execution continues at the TPL_APPLICATION level.
+The intended usage of the priority levels is shown in the TPL Usage table below, from the lowest level (TPL_APPLICATION) to the highest level (TPL_HIGH_LEVEL). As the level increases, the duration of the code and the amount of blocking allowed decrease. Execution generally occurs at the TPL_APPLICATION level. Execution occurs at other levels as a direct result of the triggering of an event notification function(this is typically caused by the signaling of an event). During timer interrupts, firmware signals timer events when an event’s "trigger time" has expired. This allows event notification functions to interrupt lower priority code to check devices (for example). The notification function can signal other events as required. After all pending event notification functions execute, execution continues at the TPL_APPLICATION level.
 
 
 .. list-table:: TPL Usage
    :widths: 10 30 
-   :name: tpl-usage-services-boot-services
+   :name: tpl-usage
    :class: longtable
 
    * - **Task Priority Level**
@@ -106,14 +106,14 @@ The intended usage of the priority levels is shown in the TPL Usage table below,
      - Interrupts code executing below TPL_HIGH_LEVEL This is the highest priority level. It is not interruptible (interrupts are disabled) and is used sparingly by firmware to synchronize operations that need to be accessible from any priority level. For example, it must be possible to signal events while executing at any priority level. Therefore, firmware manipulates the internal event structure while at this priority level. 
 
  
-Executing code can temporarily raise its priority level by calling the  :ref:`efi-boot-services-raisetpl-services-boot-services` function. Doing this masks event notifications from code running at equal or lower priority levels until the   :ref:`efi-boot-services-restoretpl-services-boot-services` function is called to reduce the priority to a level below that of the pending event notifications. There are restrictions on the TPL levels at which many UEFI service functions and protocol interface functions can execute.  :ref:`tpl-restrictions-services-boot-services` summarizes the restrictions.
+Executing code can temporarily raise its priority level by calling the  :ref:`efi-boot-services-raisetpl` function. Doing this masks event notifications from code running at equal or lower priority levels until the   :ref:`efi-boot-services-restoretpl` function is called to reduce the priority to a level below that of the pending event notifications. There are restrictions on the TPL levels at which many UEFI service functions and protocol interface functions can execute.  :ref:`tpl-restrictions` summarizes the restrictions.
 
 .. TODO: check to see if there is a missing reference line 2, and last line above
 
 
 
 .. list-table:: TPL Restrictions
-   :name: tpl-restrictions-services-boot-services
+   :name: tpl-restrictions
    :widths: 15 5 45 
    :class: Longtable
 
@@ -431,7 +431,7 @@ Executing code can temporarily raise its priority level by calling the  :ref:`ef
      - TPL_NOTIFY        
 
 
-.. _efi-boot-services-createevent-services-boot-services:
+.. _efi-boot-services-createevent:
 
 EFI_BOOT_SERVICES.CreateEvent()
 ################################
@@ -460,13 +460,13 @@ Creates an event.
 **Parameters**
 
 Type
-  The type of event to create and its mode and attributes. The *#define* statements in “Related Definitions” can be used to specify an event’s mode and attributes. 
+  The type of event to create and its mode and attributes. The *#define* statements in "Related Definitions" can be used to specify an event’s mode and attributes. 
 
 NotifyTpl 
-  The task priority level of event notifications, if needed.  See :ref:`efi-boot-services-raisetpl-services-boot-services` .
+  The task priority level of event notifications, if needed.  See :ref:`efi-boot-services-raisetpl` .
 
 NotifyFunction
-  Pointer to the event’s notification function, if any. See “Related Definitions.”
+  Pointer to the event’s notification function, if any. See "Related Definitions."
 
 NotifyContext 
   Pointer to the notification function’s context; corresponds to parameter *Context* in the notification function.
@@ -487,8 +487,8 @@ Event
    //******************************************************
    // Event Types
    //******************************************************
-   // These types can be “ORed” together as needed - for example,
-   // EVT_TIMER might be “Ored” with EVT_NOTIFY_WAIT or
+   // These types can be "ORed" together as needed - for example,
+   // EVT_TIMER might be "Ored" with EVT_NOTIFY_WAIT or
    // EVT_NOTIFY_SIGNAL.
    #define EVT_TIMER                            0x80000000
    #define EVT_RUNTIME                          0x40000000
@@ -504,7 +504,7 @@ EVT_TIMER
   The event is a timer event and may be passed to  `EFI_BOOT_SERVICES.SetTimer()`_ . Note that timers only function during boot services time.
 
 EVT_RUNTIME 
-  The event is allocated from runtime memory. If an event is to be signaled after the call to `EFI_BOOT_SERVICES.ExitBootServices()`_  the event’s data structure and notification function need to be allocated from runtime memory. For more information, see :ref:`setvirtualaddressmap-services-runtime-services` .
+  The event is allocated from runtime memory. If an event is to be signaled after the call to `EFI_BOOT_SERVICES.ExitBootServices()`_  the event’s data structure and notification function need to be allocated from runtime memory. For more information, see :ref:`setvirtualaddressmap` .
 
 EVT_NOTIFY_WAIT
   If an event of this type is not already in the signaled state, then the event’s *NotificationFunction* will be queued at the event’s *NotifyTpl* whenever the event is being waited on via  `EFI_BOOT_SERVICES.WaitForEvent()`_ or  `EFI_BOOT_SERVICES.CheckEvent()`_ . 
@@ -541,13 +541,13 @@ Context
 
 The *CreateEvent()* function creates a new event of type *Type* and returns it in the location referenced by *Event*. The event’s notification function, context, and task priority level are specified by *NotifyFunction*, *NotifyContext*, and *NotifyTpl*, respectively.
 
-Events exist in one of two states, “waiting” or “signaled.” When an event is created, firmware puts it in the “waiting” state. When the event is signaled, firmware changes its state to “signaled” and, if *EVT_NOTIFY_SIGNAL* is specified, places a call to its notification function in a FIFO queue. There is a queue for each of the “basic” task priority levels defined in :ref:`event-timer-and-task-priority-services-services-boot-services` ( *TPL_CALLBACK*, and *TPL_NOTIFY* ). The functions in these queues are invoked in FIFO order, starting with the highest priority level queue and proceeding to the lowest priority queue that is unmasked by the current TPL. If the current TPL is equal to or greater than the queued notification, it will wait until the TPL is lowered via :ref:`efi-boot-services-restoretpl-services-boot-services` .
+Events exist in one of two states, "waiting" or "signaled." When an event is created, firmware puts it in the "waiting" state. When the event is signaled, firmware changes its state to "signaled" and, if *EVT_NOTIFY_SIGNAL* is specified, places a call to its notification function in a FIFO queue. There is a queue for each of the "basic" task priority levels defined in :ref:`event-timer-and-task-priority-services` ( *TPL_CALLBACK*, and *TPL_NOTIFY* ). The functions in these queues are invoked in FIFO order, starting with the highest priority level queue and proceeding to the lowest priority queue that is unmasked by the current TPL. If the current TPL is equal to or greater than the queued notification, it will wait until the TPL is lowered via :ref:`efi-boot-services-restoretpl` .
 
-In a general sense, there are two “types” of events, synchronous and asynchronous. Asynchronous events are closely related to timers and are used to support periodic or timed interruption of program execution. This capability is typically used with device drivers. For example, a network device driver that needs to poll for the presence of new packets could create an event whose type includes *EVT_TIMER* and then call the :ref:` EFI_BOOT_SERVICES.SetTimer-services-boot-services` function. When the timer expires, the firmware signals the event. 
+In a general sense, there are two "types" of events, synchronous and asynchronous. Asynchronous events are closely related to timers and are used to support periodic or timed interruption of program execution. This capability is typically used with device drivers. For example, a network device driver that needs to poll for the presence of new packets could create an event whose type includes *EVT_TIMER* and then call the :ref:` EFI_BOOT_SERVICES.SetTimer` function. When the timer expires, the firmware signals the event. 
 
-Synchronous events have no particular relationship to timers. Instead, they are used to ensure that certain activities occur following a call to a specific interface function. One example of this is the cleanup that needs to be performed in response to a call to the :ref:`efi-boot-services-exitbootservices-services-boot-services` function. *ExitBootServices()* can clean up the firmware since it understands firmware internals, but it cannot clean up on behalf of drivers that have been loaded into the system. The drivers have to do that themselves by creating an event whose type is EVT_SIGNAL_EXIT_BOOT_SERVICES and whose notification function is a function within the driver itself. Then, when  ExitBootServices() has finished its cleanup, it signals each event of type EVT_SIGNAL_EXIT_BOOT_SERVICES.
+Synchronous events have no particular relationship to timers. Instead, they are used to ensure that certain activities occur following a call to a specific interface function. One example of this is the cleanup that needs to be performed in response to a call to the :ref:`efi-boot-services-exitbootservices` function. *ExitBootServices()* can clean up the firmware since it understands firmware internals, but it cannot clean up on behalf of drivers that have been loaded into the system. The drivers have to do that themselves by creating an event whose type is EVT_SIGNAL_EXIT_BOOT_SERVICES and whose notification function is a function within the driver itself. Then, when  ExitBootServices() has finished its cleanup, it signals each event of type EVT_SIGNAL_EXIT_BOOT_SERVICES.
 
-Another example of the use of synchronous events occurs when an event of type EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE is used in conjunction with the  :ref:`setvirtualaddressmap-services-runtime-services` .
+Another example of the use of synchronous events occurs when an event of type EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE is used in conjunction with the  :ref:`setvirtualaddressmap` .
 
 The EVT_NOTIFY_WAIT and EVT_NOTIFY_SIGNAL flags are exclusive. If neither flag is specified, the caller does not require any notification concerning the event and the *NotifyTpl*, *NotifyFunction*, and *NotifyContext* parameters are ignored. If EVT_NOTIFY_WAIT is specified and the event is not in the signaled state, then the EVT_NOTIFY_WAIT notify function is queued whenever a consumer of the event is waiting for the event (via EFI_BOOT_SERVICES.WaitForEvent()  or EFI_BOOT_SERVICES.CheckEvent() ). If the EVT_NOTIFY_SIGNAL flag is specified then the event’s notify function is queued whenever the event is signaled.
 
@@ -578,7 +578,7 @@ The EVT_NOTIFY_WAIT and EVT_NOTIFY_SIGNAL flags are exclusive. If neither flag i
      - The event could not be allocated. 
 
 
-.. _efi-boot-services-createeventex-services-boot-services:
+.. _efi-boot-services-createeventex:
 
 EFI_BOOT_SERVICES.CreateEventEx()
 ##################################
@@ -610,7 +610,7 @@ Type
   The type of event to create and its mode and attributes.
 
 NotifyTpl 
-  The task priority level of event notifications, if needed. See :ref:`efi-boot-services-raisetpl-services-boot-services` .
+  The task priority level of event notifications, if needed. See :ref:`efi-boot-services-raisetpl` .
 
 NotifyFunction
   Pointer to the event’s notification function, if any.
@@ -760,7 +760,7 @@ This event group is notified by the system when ResetSystem() is invoked and the
      - The event could not be allocated.
 
 
-.. _efi-boot-services-closeevent-services-boot-services:
+.. _efi-boot-services-closeevent:
 
 EFI_BOOT_SERVICES.CloseEvent()
 ###############################
@@ -798,7 +798,7 @@ The CloseEvent() function removes the caller’s reference to the event, removes
      - The event has been closed.
 
 
-.. _efi-boot-services-signalevent-services-boot-services:
+.. _efi-boot-services-signalevent:
 
 EFI_BOOT_SERVICES.SignalEvent()
 ################################
@@ -822,7 +822,7 @@ Signals an event.
 **Parameters**
 
 Event
-  The event to signal. Type EFI_EVENT is defined in the :ref:`efi-boot-services-checkevent-services-boot-services` function description.
+  The event to signal. Type EFI_EVENT is defined in the :ref:`efi-boot-services-checkevent` function description.
 
 **Description**
 
@@ -858,7 +858,7 @@ When signaling an event group, it is possible to create an event in the group, s
      - The event was signaled.
 
 
-.. _efi-boot-services-waitforevent-services-boot-services:
+.. _efi-boot-services-waitforevent:
 
 EFI_BOOT_SERVICES.WaitForEvent()
 #################################
@@ -888,7 +888,7 @@ NumberOfEvents
   The number of events in the *Event* array.
 
 Event 
-  An array of EFI_EVENT. Type EFI_EVENT is defined in UEFI Forum, Inc. March 2021 148 :ref:`efi-boot-services-createevent-services-boot-services` function description.
+  An array of EFI_EVENT. Type EFI_EVENT is defined in UEFI Forum, Inc. March 2021 148 :ref:`efi-boot-services-createevent` function description.
 
 Index 
   Pointer to the index of the event which satisfied the wait condition.
@@ -925,7 +925,7 @@ To check if an event is signaled without waiting, an already signaled event can 
      - The current TPL is not TPL_APPLICATION.
 
 
-.. _efi-boot-services-checkevent-services-boot-services:
+.. _efi-boot-services-checkevent:
 
 EFI_BOOT_SERVICES.CheckEvent()
 ###############################
@@ -974,7 +974,7 @@ The CheckEvent() function checks to see whether *Event* is in the signaled state
      - *Event* is of type EVT_NOTIFY_SIGNAL.
 
 
-.. _efi-boot-services-settimer-services-boot-services:
+.. _efi-boot-services-settimer:
 
 EFI_BOOT_SERVICES.SetTimer()
 #############################
@@ -1003,7 +1003,7 @@ Event
   The timer event that is to be signaled at the specified time. Type EFI_EVENT is defined in the CreateEvent() function description.
 
 Type 
-  The type of time that is specified in *TriggerTime*. See the timer delay types in “Related Definitions.”
+  The type of time that is specified in *TriggerTime*. See the timer delay types in "Related Definitions."
 
 TriggerTime 
   The number of 100ns units until the timer expires. A *TriggerTime* of 0 is legal. If *Type* is *TimerRelative* and *TriggerTime* is 0, then the timer event will be signaled on the next timer tick. If *Type* is TimerPeriodic and *TriggerTime* is 0, then the timer event will be signaled on every timer tick.
@@ -1027,7 +1027,7 @@ TimerCancel
   The event’s timer setting is to be cancelled and no timer trigger is to be set. *TriggerTime* is ignored when canceling a timer.
 
 TimerPeriodic 
-  The event is to be signaled periodically at *TriggerTime* intervals from the current time. This is the only timer trigger *Type* for which the event timer does not need to be reset for each notification. All other timer trigger types are “one shot.”
+  The event is to be signaled periodically at *TriggerTime* intervals from the current time. This is the only timer trigger *Type* for which the event timer does not need to be reset for each notification. All other timer trigger types are "one shot."
 
 TimerRelative 
   The event is to be signaled in *TriggerTime* 100ns units.
@@ -1048,7 +1048,7 @@ The SetTimer() function cancels any previous time trigger setting for the event,
      - *Event* or *Type* is not valid. 
 
 
-.. _efi-boot-services-raisetpl-services-boot-services:
+.. _efi-boot-services-raisetpl:
 
 EFI_BOOT_SERVICES.RaiseTPL()
 ##############################
@@ -1071,7 +1071,7 @@ Raises a task’s priority level and returns its previous level.
 **Parameters**
 
 NewTpl
-  The new task priority level. It must be greater than or equal to the  current task priority level. See “Related Definitions.”
+  The new task priority level. It must be greater than or equal to the  current task priority level. See "Related Definitions."
 
 
 **Related Definitions**
@@ -1096,21 +1096,21 @@ NewTpl
 
 This function raises the priority of the currently executing task and returns its previous priority level.
 
-.. TODO all the bad links below are in Table TPL Usage. If text is added to link to the table use the link: tpl-usage-services-boot-services
+.. TODO all the bad links below are in Table TPL Usage. If text is added to link to the table use the link: tpl-usage
 
 Only three task priority levels are exposed outside of the firmware during boot services execution. The first is TPL_APPLICATION where all normal execution occurs. That level may be interrupted to perform various asynchronous interrupt style notifications, which occur at the TPL_CALLBACK or TPL_NOTIFY level. By raising the task priority level to TPL_NOTIFY  such notifications are masked until the task priority level is restored, thereby synchronizing execution with such notifications. Synchronous blocking I/O functions execute at TPL_NOTIFY . TPL_CALLBACK is the typically used for application level notification functions. Device drivers will typically use TPL_CALLBACK or TPL_NOTIFY for their notification functions. Applications and drivers may also use TPL_NOTIFY to protect data structures in critical sections of code.
 
-The caller must restore the task priority level with :ref:`efi-boot-services-restoretpl-services-boot-services`  to the previous level before returning.
+The caller must restore the task priority level with :ref:`efi-boot-services-restoretpl`  to the previous level before returning.
 
 **NOTE**: *If* NewTpl *is below the current TPL level, then the system behavior is indeterminate*. *Additionally, only TPL_APPLICATION, TPL_CALLBACK, `TPL_NOTIFY <Services%20Boot%20Services.htm#TPL_NOTIFY>`__, and TPL_HIGH_LEVEL may be used*. *All other values are reserved for use by the firmware; using them will result in unpredictable behavior*. *Good coding practice dictates that all code should execute at its lowest possible TPL level, and the use of TPL levels above TPL_APPLICATION must be minimized*. *Executing at TPL levels above TPL_APPLICATION for extended periods of time may also result in unpredictable behavior*.
 
 
 **Status Codes Returned**
 
-Unlike other UEFI interface functions, :ref:`efi-boot-services-raisetpl-services-boot-services` does not return a status code. Instead, it returns the previous task priority level, which is to be restored later with a matching call to RestoreTPL().
+Unlike other UEFI interface functions, :ref:`efi-boot-services-raisetpl` does not return a status code. Instead, it returns the previous task priority level, which is to be restored later with a matching call to RestoreTPL().
 
 
-.. _efi-boot-services-restoretpl-services-boot-services:
+.. _efi-boot-services-restoretpl:
 
 EFI_BOOT_SERVICES.RestoreTPL()
 ###############################
@@ -1132,13 +1132,13 @@ Restores a task’s priority level to its previous value.
 **Parameters**
 
 OldTpl 
-  The previous task priority level to restore (the value from a previous, matching call to :ref:`efi-boot-services-raisetpl-services-boot-services` . Type *EFI_TPL* is defined in the *RaiseTPL()* function description.
+  The previous task priority level to restore (the value from a previous, matching call to :ref:`efi-boot-services-raisetpl` . Type *EFI_TPL* is defined in the *RaiseTPL()* function description.
 
 **Description**
 
 The *RestoreTPL()* function restores a task’s priority level to its previous value. Calls to RestoreTPL() are matched with calls to RaiseTPL().
 
-.. TODO all the bad links below are in Table TPL Usage. If text is added to link to the table use the link: tpl-usage-services-boot-services
+.. TODO all the bad links below are in Table TPL Usage. If text is added to link to the table use the link: tpl-usage
 
 **NOTE**: *If* OldTpl *is above the current TPL level, then the system behavior is indeterminate*. *Additionally, only* TPL_APPLICATION, TPL_CALLBACK, TPL_NOTIFY, and TPL_HIGH_LEVEL*may be used*. *All other values are reserved for use by the firmware; using them will result in unpredictable behavior*. *Good coding practice dictates that all code should execute at its lowest possible TPL level, and the use of TPL levels above* TPL_APPLICATION *must be minimized*. *Executing at TPL levels above TPL_APPLICATION for extended periods of time may also result in unpredictable behavior*.
 
@@ -1147,17 +1147,17 @@ The *RestoreTPL()* function restores a task’s priority level to its previous v
 
 None.
 
-.. _memory-allocation-services-services-boot-services:
+.. _memory-allocation-services:
 
 Memory Allocation Services
 ---------------------------
 
-The functions that make up Memory Allocation Services are used during preboot to allocate and free memory, and to obtain the system’s memory map, below,  :ref:`memory-allocation-functions-services-boot-services` .
+The functions that make up Memory Allocation Services are used during preboot to allocate and free memory, and to obtain the system’s memory map, below,  :ref:`memory-allocation-functions` .
 
 
 
 .. list-table:: Memory Allocation Functions 
-   :name: memory-allocation-functions-services-boot-services
+   :name: memory-allocation-functions
    :widths: 10 10 20
 
    * - **Name**
@@ -1181,7 +1181,7 @@ The functions that make up Memory Allocation Services are used during preboot to
 
 The way in which these functions are used is directly related to an important feature of UEFI memory design. This feature, which stipulates that EFI firmware owns the system’s memory map during preboot, has three major consequences:
 
--  During preboot, all components (including executing EFI images) must cooperate with the firmware by allocating and freeing memory from the system with the functions :ref:`efi-boot-services-allocatepages-services-boot-services` , `EFI_BOOT_SERVICES.AllocatePool()`_ , `EFI_BOOT_SERVICES.FreePages()`_ , and `EFI_BOOT_SERVICES.FreePool()`_ . The firmware dynamically maintains the memory map as these functions are called. 
+-  During preboot, all components (including executing EFI images) must cooperate with the firmware by allocating and freeing memory from the system with the functions :ref:`efi-boot-services-allocatepages` , `EFI_BOOT_SERVICES.AllocatePool()`_ , `EFI_BOOT_SERVICES.FreePages()`_ , and `EFI_BOOT_SERVICES.FreePool()`_ . The firmware dynamically maintains the memory map as these functions are called. 
 
 -  During preboot, an executing EFI Image must only use the memory it has allocated.
 
@@ -1189,13 +1189,13 @@ The way in which these functions are used is directly related to an important fe
 
 This specification describes numerous memory buffers that are allocated by a service, where it is the caller’s responsibility to free the allocated memory. Unless stated otherwise in this specification, it is assumed that such memory buffers are allocated with AllocatePool() and freed with FreePool().
 
-When memory is allocated, it is “typed” according to the values in *EFI_MEMORY_TYPE* (see the description for :ref:`efi-boot-services-allocatepages-services-boot-services` . Some of the types have a different usage *before* `EFI_BOOT_SERVICES.ExitBootServices()`_ is called than they do *afterwards*.  See Table, below, :ref:`memory-type-usage-before-exitbootservices-services-boot-services` lists each type and its usage before the call; See Table  :ref:`memory-type-usage-after-exitbootservices-services-boot-services` lists each type and its usage after the call. The system firmware must follow the processor-specific rules outlined in IA-32 Platforms and x64 Platforms in the layout of the EFI memory map to enable the OS to make the required virtual mappings.
+When memory is allocated, it is "typed" according to the values in *EFI_MEMORY_TYPE* (see the description for :ref:`efi-boot-services-allocatepages` . Some of the types have a different usage *before* `EFI_BOOT_SERVICES.ExitBootServices()`_ is called than they do *afterwards*.  See Table, below, :ref:`memory-type-usage-before-exitbootservices` lists each type and its usage before the call; See Table  :ref:`memory-type-usage-after-exitbootservices` lists each type and its usage after the call. The system firmware must follow the processor-specific rules outlined in IA-32 Platforms and x64 Platforms in the layout of the EFI memory map to enable the OS to make the required virtual mappings.
 
 
 
 
 .. list-table:: Memory Type Usage before ExitBootServices()
-   :name: memory-type-usage-before-exitbootservices-services-boot-services
+   :name: memory-type-usage-before-exitbootservices
    :class: Longtable
    :widths: 20 40
 
@@ -1239,7 +1239,7 @@ When memory is allocated, it is “typed” according to the values in *EFI_MEMO
 
    
 .. list-table:: Memory Type Usage after ExitBootServices()
-   :name: memory-type-usage-after-exitbootservices-services-boot-services
+   :name: memory-type-usage-after-exitbootservices
    :class: Longtable
    :widths: 20 40
 
@@ -1248,7 +1248,7 @@ When memory is allocated, it is “typed” according to the values in *EFI_MEMO
    * - EfiReservedMemoryType
      - Not usable. 
    * - EfiLoaderCode
-     -  The UEFI OS Loader and/or OS may use this memory as they see fit. Note: the UEFI OS loader that called :ref:`efi-boot-services-exitbootservices-services-boot-services`  is utilizing one or more EfiLoaderCode ranges. 
+     -  The UEFI OS Loader and/or OS may use this memory as they see fit. Note: the UEFI OS loader that called :ref:`efi-boot-services-exitbootservices`  is utilizing one or more EfiLoaderCode ranges. 
    * - EfiLoaderData
      - The Loader and/or OS may use this memory as they see fit. Note: the OS loader that called ExitBootServices() is utilizing one or more EfiLoaderData ranges. 
    * - EfiBootServicesCode
@@ -1281,7 +1281,7 @@ When memory is allocated, it is “typed” according to the values in *EFI_MEMO
 **NOTE**: *An image that calls* ExitBootServices() (i.e., a UEFI OS Loader) first calls `EFI_BOOT_SERVICES.GetMemoryMap()`_  *to obtain the current memory map. Following the* ExitBootServices() *call, the image implicitly owns all unused memory in the map. This includes memory types* EfiLoaderCode, EfiLoaderData, EfiBootServicesCode, EfiBootServicesData, and EfiConventionalMemory. *A UEFI OS Loader and OS must preserve the memory marked as* EfiRuntimeServicesCode *and* EfiRuntimeServicesData.
 
 
-.. _efi-boot-services-allocatepages-services-boot-services:
+.. _efi-boot-services-allocatepages:
 
 EFI_BOOT_SERVICES.AllocatePages()
 ##################################
@@ -1309,16 +1309,16 @@ Allocates memory pages from the system.
 **Parameters**
 
 Type
-  The type of allocation to perform. See “Related Definitions.”
+  The type of allocation to perform. See "Related Definitions."
 
 MemoryType 
-  The type of memory to allocate. The type EFI_MEMORY_TYPE is defined in “Related Definitions” below. These memory types are also described in more detail in :ref:`Memory-Type-Usage-before-ExitBootServices-services-boot-services`, and  :ref:`Memory-Type-Usage-after-ExitBootServices-services-boot-services` . Normal allocations (that is, allocations by any UEFI application) are of type EfiLoaderData. *MemoryType* values in the range 0x70000000..0x7FFFFFFF are reserved for OEM use. *MemoryType* values in the range 0x80000000..0xFFFFFFFF are reserved for use by UEFI OS loaders that are provided by operating system vendors.
+  The type of memory to allocate. The type EFI_MEMORY_TYPE is defined in "Related Definitions" below. These memory types are also described in more detail in :ref:`Memory-Type-Usage-before-ExitBootServices`, and  :ref:`Memory-Type-Usage-after-ExitBootServices` . Normal allocations (that is, allocations by any UEFI application) are of type EfiLoaderData. *MemoryType* values in the range 0x70000000..0x7FFFFFFF are reserved for OEM use. *MemoryType* values in the range 0x80000000..0xFFFFFFFF are reserved for use by UEFI OS loaders that are provided by operating system vendors.
 
 Pages 
   The number of contiguous 4 KiB pages to allocate.
 
 Memory 
-  Pointer to a physical address. On input, the way in which the address is used depends on the value of *Type*. See “Description” for more information. On output the address is set to the base of the page range that was allocated. See “Related Definitions.”
+  Pointer to a physical address. On input, the way in which the address is used depends on the value of *Type*. See "Description" for more information. On output the address is set to the base of the page range that was allocated. See "Related Definitions."
 
 **NOTE**: UEFI Applications, UEFI Drivers, and UEFI OS Loaders *must not allocate memory of types* EfiReservedMemoryType, EfiMemoryMappedIO, *and* EfiUnacceptedMemoryType.
 
@@ -1330,7 +1330,7 @@ Memory
    //******************************************************
    //EFI_ALLOCATE_TYPE
    //******************************************************
-   // These types are discussed in the “Description” section below.   
+   // These types are discussed in the "Description" section below.   
    typedef enum {
       AllocateAnyPages,
       AllocateMaxAddress,
@@ -1415,7 +1415,7 @@ Allocation requests of *Type* AllocateAddress allocate pages at the address poin
      - The requested pages could not be found. 
 
 
-.. _efi-boot-services-freepages-services-boot-services:
+.. _efi-boot-services-freepages:
 
 EFI_BOOT_SERVICES.FreePages()
 ##############################
@@ -1441,7 +1441,7 @@ Frees memory pages.
 
 
 Memory
-  The base physical address of the pages to be freed. Type *EFI_PHYSICAL_ADDRESS* is defined in the :ref:`efi-boot-services-allocatepages-services-boot-services` function description.
+  The base physical address of the pages to be freed. Type *EFI_PHYSICAL_ADDRESS* is defined in the :ref:`efi-boot-services-allocatepages` function description.
 
 Pages
   The number of contiguous 4 KiB pages to free.
@@ -1464,7 +1464,7 @@ The FreePages() function returns memory allocated by AllocatePages() to the firm
      - *Memory* is not a page-aligned address or *Pages* is invalid. 
 
 
-.. _efi-boot-services-getmemorymap-services-boot-services:
+.. _efi-boot-services-getmemorymap:
 
 EFI_BOOT_SERVICES.GetMemoryMap()
 #################################
@@ -1496,7 +1496,7 @@ MemoryMapSize
   A pointer to the size, in bytes, of the MemoryMap buffer. On input, this is the size of the buffer allocated by the caller. On output, it is the size of the buffer returned by the firmware if the buffer was large enough, or the size of the buffer needed to contain the map if the buffer was too small.
 
 MemoryMap 
-  A pointer to the buffer in which firmware places the current memory map. The map is an array of EFI_MEMORY_DESCRIPTORs. See “Related Definitions.”
+  A pointer to the buffer in which firmware places the current memory map. The map is an array of EFI_MEMORY_DESCRIPTORs. See "Related Definitions."
 
 MapKey 
   A pointer to the location in which firmware returns the key for the current memory map.
@@ -1505,7 +1505,7 @@ DescriptorSize
   A pointer to the location in which firmware returns the size, in bytes, of an individual EFI_MEMORY_DESCRIPTOR.
 
 DescriptorVersion 
-  A pointer to the location in which firmware returns the version number associated with the EFI_MEMORY_DESCRIPTOR. See “Related Definitions.”
+  A pointer to the location in which firmware returns the version number associated with the EFI_MEMORY_DESCRIPTOR. See "Related Definitions."
 
 
 **Related Definitions**
@@ -1525,7 +1525,7 @@ DescriptorVersion
 
 
 Type 
-  Type of the memory region. Type *EFI_MEMORY_TYPE* is defined in the :ref:`efi-boot-services-allocatepages-services-boot-services` function description.
+  Type of the memory region. Type *EFI_MEMORY_TYPE* is defined in the :ref:`efi-boot-services-allocatepages` function description.
 
   .. TODO is the link above correct, it was not defined in the original
 
@@ -1533,20 +1533,20 @@ PhysicalStart
   Physical address of the first byte in the memory region. *PhysicalStart* must be aligned on a 4 KiB boundary, and must not be above 0xfffffffffffff000. Type *EFI_PHYSICAL_ADDRESS* is defined in the *AllocatePages()* function description.
 
 VirtualStart 
-  Virtual address of the first byte in the memory region. *VirtualStart* must be aligned on a 4 KiB boundary, and must not be above 0xfffffffffffff000. Type *EFI_VIRTUAL_ADDRESS* is defined in “Related Definitions.”
+  Virtual address of the first byte in the memory region. *VirtualStart* must be aligned on a 4 KiB boundary, and must not be above 0xfffffffffffff000. Type *EFI_VIRTUAL_ADDRESS* is defined in "Related Definitions."
 
 NumberOfPages 
   Number of 4 KiB pages in the memory region. NumberOfPages must not be 0, and must not be any value that would represent a memory page with a start address, either physical or virtual, above 0xfffffffffffff000
 
 Attribute 
-  Attributes of the memory region that describe the bit mask of capabilities for that memory region, and not necessarily the current settings for that memory region. See the following “Memory Attribute Definitions.”
+  Attributes of the memory region that describe the bit mask of capabilities for that memory region, and not necessarily the current settings for that memory region. See the following "Memory Attribute Definitions."
 
 .. code-block::
 
    //******************************************************
    // Memory Attribute Definitions
    //******************************************************
-   // These types can be “ORed” together as needed.
+   // These types can be "ORed" together as needed.
    #define EFI_MEMORY_UC 0x0000000000000001
    #define EFI_MEMORY_WC 0x0000000000000002
    #define EFI_MEMORY_WT 0x0000000000000004
@@ -1571,13 +1571,13 @@ EFI_MEMORY_WC
   Memory cacheability attribute: The memory region supports being configured as write combining.
 
 EFI_MEMORY_WT 
-  Memory cacheability attribute: The memory region supports being configured as cacheable with a “write through” policy. Writes that hit in the cache will also be written to main memory.
+  Memory cacheability attribute: The memory region supports being configured as cacheable with a "write through" policy. Writes that hit in the cache will also be written to main memory.
 
 EFI_MEMORY_WB 
-  Memory cacheability attribute: The memory region supports being configured as cacheable with a “write back” policy. Reads and writes that hit in the cache do not propagate to main memory. Dirty data is written back to main memory when a new cache line is allocated.
+  Memory cacheability attribute: The memory region supports being configured as cacheable with a "write back" policy. Reads and writes that hit in the cache do not propagate to main memory. Dirty data is written back to main memory when a new cache line is allocated.
 
 EFI_MEMORY_UCE 
-  Memory cacheability attribute: The memory region supports being configured as not cacheable, exported, and supports the “fetch and add” semaphore mechanism.
+  Memory cacheability attribute: The memory region supports being configured as not cacheable, exported, and supports the "fetch and add" semaphore mechanism.
 
 EFI_MEMORY_WP 
   Physical memory protection attribute: The memory region supports being configured as write-protected by system hardware. This is typically used as a cacheability attribute today. The memory region supports being configured as cacheable with a "write protected" policy. Reads come from cache lines when possible, and read misses cause cache fills. Writes are propagated to the system bus and cause corresponding cache lines on all processors on the bus to be invalidated.
@@ -1606,7 +1606,7 @@ EFI_MEMORY_RO
   Physical memory protection attribute: The memory region supports making this memory range read-only by system hardware.
 
 EFI_MEMORY_RUNTIME 
-  Runtime memory attribute: The memory region needs to be given a virtual mapping by the operating system when :ref:`setvirtualaddressmap-services-runtime-services`   is called (described in  :ref:`Virtual-Memory-Services-Services-Runtime-Services` .
+  Runtime memory attribute: The memory region needs to be given a virtual mapping by the operating system when :ref:`setvirtualaddressmap`   is called (described in  :ref:`Virtual-Memory-Services` .
 
 
 .. code-block::
@@ -1624,7 +1624,7 @@ EFI_MEMORY_RUNTIME
 
 **Description**
 
-The GetMemoryMap() function returns a copy of the current memory map. The map is an array of memory descriptors, each of which describes a contiguous block of memory. The map describes all of memory, no matter how it is being used. That is, it includes blocks allocated by :ref:`efi-boot-services-allocatepages-services-boot-services`  and :ref:`efi-boot-services-allocatepool-services-boot-services`, as well as blocks that the firmware is using for its own purposes. The memory map is only used to describe memory that is present in the system. The firmware does not return a range description for address space regions that are not backed by physical hardware. Regions that are backed by physical hardware, but are not supposed to be accessed by the OS, must be returned as EfiReservedMemoryType. The OS may use addresses of memory ranges that are not described in the memory map at its own discretion.
+The GetMemoryMap() function returns a copy of the current memory map. The map is an array of memory descriptors, each of which describes a contiguous block of memory. The map describes all of memory, no matter how it is being used. That is, it includes blocks allocated by :ref:`efi-boot-services-allocatepages`  and :ref:`efi-boot-services-allocatepool`, as well as blocks that the firmware is using for its own purposes. The memory map is only used to describe memory that is present in the system. The firmware does not return a range description for address space regions that are not backed by physical hardware. Regions that are backed by physical hardware, but are not supposed to be accessed by the OS, must be returned as EfiReservedMemoryType. The OS may use addresses of memory ranges that are not described in the memory map at its own discretion.
 
 Until `EFI_BOOT_SERVICES.ExitBootServices()`_  is called, the memory map is owned by the firmware and the currently executing UEFI Image should only use memory pages it has explicitly allocated.
 
@@ -1651,7 +1651,7 @@ The GetMemoryMap() function also returns the size and revision number of the EFI
      - The *MemoryMap* buffer is not too small and *MemoryMap* is NULL.
 
 
-.. _efi-boot-services-allocatepool-services-boot-services:
+.. _efi-boot-services-allocatepool:
 
 EFI_BOOT_SERVICES.AllocatePool()
 #################################
@@ -1676,7 +1676,7 @@ Allocates pool memory.
 **Parameters**
 
 PoolType 
-  The type of pool to allocate. Type EFI_MEMORY_TYPE is defined in the  :ref:`efi-boot-services-allocatepages-services-boot-services` function description. *PoolType* values in the range 0x70000000..0x7FFFFFFF are reserved for OEM use. *PoolType* values in the range 0x80000000..0xFFFFFFFF are reserved for use by UEFI OS loaders that are provided by operating system vendors.
+  The type of pool to allocate. Type EFI_MEMORY_TYPE is defined in the  :ref:`efi-boot-services-allocatepages` function description. *PoolType* values in the range 0x70000000..0x7FFFFFFF are reserved for OEM use. *PoolType* values in the range 0x80000000..0xFFFFFFFF are reserved for use by UEFI OS loaders that are provided by operating system vendors.
 
 Size 
   The number of bytes to allocate from the pool.
@@ -1711,7 +1711,7 @@ The allocated pool memory is returned to the available pool with the `EFI_BOOT_S
      - *Buffer* is NULL. 
 
 
-.. _efi-boot-services-freepool-services-boot-services:
+.. _efi-boot-services-freepool:
 
 EFI_BOOT_SERVICES.FreePool()
 #############################
@@ -1753,7 +1753,7 @@ The FreePool() function returns the memory specified by *Buffer* to the system. 
      - *Buffer* was invalid.
 
 
-.. _protocol-handler-services-services-boot-services:
+.. _protocol-handler-services:
 
 Protocol Handler Services
 --------------------------
@@ -1763,7 +1763,7 @@ In the abstract, a protocol consists of a 128-bit globally unique identifier (GU
 
 
 .. list-table:: Protocol Interface Functions
-   :name: protocol-interface-functions-services-boot-services
+   :name: protocol-interface-functions
    :widths: 10 10 30
    :class: longtable
 
@@ -1823,34 +1823,34 @@ In the abstract, a protocol consists of a 128-bit globally unique identifier (GU
      - Uninstalls one or more protocol interfaces from a handle. 
 
 
-The Protocol Handler boot services have been modified to take advantage of the information that is now being tracked with the :ref:`efi-boot-services-openprotocol-services-boot-services` and :ref:`efi-boot-services-closeprotocol-services-boot-services` . Since the usage of protocol interfaces is being tracked with these new boot services, it is now possible to safely uninstall and reinstall protocol interfaces that are being consumed by UEFI drivers.
+The Protocol Handler boot services have been modified to take advantage of the information that is now being tracked with the :ref:`efi-boot-services-openprotocol` and :ref:`efi-boot-services-closeprotocol` . Since the usage of protocol interfaces is being tracked with these new boot services, it is now possible to safely uninstall and reinstall protocol interfaces that are being consumed by UEFI drivers.
 
-As depicted in Figure 7-1 (below) the firmware is responsible for maintaining a “data base” that shows which protocols are attached to each device handle. (The figure depicts the “data base” as a linked list, but the choice of data structure is implementation-dependent.) The “data base” is built dynamically by calling the :ref:`efi-boot-services-installProtocolInterface-services-boot-services` function. Protocols can only be installed by UEFI drivers or the firmware itself. In the figure, a device handle ( EFI_HANDLE) refers to a list of one or more registered protocol interfaces for that handle. The first handle in the system has four attached protocols, and the second handle has two attached protocols. Each attached protocol is represented as a GUID/Interface pointer pair. The GUID is the name of the protocol, and Interface points to a protocol instance. This data structure will typically contain a list of interface functions, and some amount of instance data.
+As depicted in Figure 7-1 (below) the firmware is responsible for maintaining a "data base" that shows which protocols are attached to each device handle. (The figure depicts the "data base" as a linked list, but the choice of data structure is implementation-dependent.) The "data base" is built dynamically by calling the :ref:`efi-boot-services-installProtocolInterface` function. Protocols can only be installed by UEFI drivers or the firmware itself. In the figure, a device handle ( EFI_HANDLE) refers to a list of one or more registered protocol interfaces for that handle. The first handle in the system has four attached protocols, and the second handle has two attached protocols. Each attached protocol is represented as a GUID/Interface pointer pair. The GUID is the name of the protocol, and Interface points to a protocol instance. This data structure will typically contain a list of interface functions, and some amount of instance data.
 
-Access to devices is initiated by calling the :ref:`efi-boot-services-handleprotocol-services-boot-services` function, which determines whether a handle supports a given protocol. If it does, a pointer to the matching Protocol Interface structure is returned.
+Access to devices is initiated by calling the :ref:`efi-boot-services-handleprotocol` function, which determines whether a handle supports a given protocol. If it does, a pointer to the matching Protocol Interface structure is returned.
 
 When a protocol is added to the system, it may either be added to an existing device handle or it may be added to create a new device handle. See Figure 7-1 (below) shows that protocol handlers are listed for each device handle and that each protocol handler is logically a UEFI driver.
 
 
 .. figure:: Images/Services_Boot_Services-2.png
    :width: 800 px
-   :name: device-handle-to-protocol-handler-mapping-services-boot-services
+   :name: device-handle-to-protocol-handler-mapping
 
    Device Handle to Protocol Handler Mapping
 
 
-The ability to add new protocol interfaces as new handles or to layer them on existing interfaces provides great flexibility. Layering makes it possible to add a new protocol that builds on a device’s basic protocols. An example of this might be to layer on a :ref:`efi-simple-text-output-protocol-protocols-console-support`  support that would build on the handle’s underlyin :ref:`efi-serial-io-protocol-protocols-console-Support` .
+The ability to add new protocol interfaces as new handles or to layer them on existing interfaces provides great flexibility. Layering makes it possible to add a new protocol that builds on a device’s basic protocols. An example of this might be to layer on a :ref:`efi-simple-text-output-protocol`  support that would build on the handle’s underlyin :ref:`efi-serial-io-protocol` .
 
 The ability to add new handles can be used to generate new devices as they are found, or even to generate abstract devices. An example of this might be to add a multiplexing device that replaces ConsoleOut with a virtual device that multiplexes the *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* protocol onto multiple underlying device handles.
 
-.. _driver-model-boot-services-services-boot-services:
+.. _driver-model-boot-services:
 
 Driver Model Boot Services
 ###########################
 
 Following is a detailed description of the new UEFI boot services that are required by the UEFI *Driver Model*. These boot services are being added to reduce the size and complexity of the bus drivers and device drivers. This, in turn, will reduce the amount of ROM space required by drivers that are programmed into ROMs on adapters or into system FLASH, and reduce the development and testing time required by driver writers.
 
-These new services fall into two categories. The first group is used to track the usage of protocol interfaces by different agents in the system. Protocol interfaces are stored in a handle database. The handle database consists of a list of handles, and on each handle there is a list of one or more protocol interfaces. The boot services :ref:`efi-boot-services-installprotocolinterface-services-boot-services` ,  :ref:`efi-boot-services-uninstallprotocolinterface-services-boot-services` and  :ref:`efi-boot-services-reinstallprotocolinterface-services-boot-services` are used to add, remove, and replace protocol interfaces in the handle database. The boot service :ref:`efi-boot-services-handleprotocol-services-boot-services` is used to look up a protocol interface in the handle database. However, agents that call *HandleProtocol()* are not tracked,
+These new services fall into two categories. The first group is used to track the usage of protocol interfaces by different agents in the system. Protocol interfaces are stored in a handle database. The handle database consists of a list of handles, and on each handle there is a list of one or more protocol interfaces. The boot services :ref:`efi-boot-services-installprotocolinterface` ,  :ref:`efi-boot-services-uninstallprotocolinterface` and  :ref:`efi-boot-services-reinstallprotocolinterface` are used to add, remove, and replace protocol interfaces in the handle database. The boot service :ref:`efi-boot-services-handleprotocol` is used to look up a protocol interface in the handle database. However, agents that call *HandleProtocol()* are not tracked,
 so it is not safe to call *UninstallProtocolInterface()* or
 *ReinstallProtocolInterface()* because an agent may be using
 the protocol interface that is being removed or replaced.
@@ -1860,19 +1860,19 @@ The solution is to track the usage of protocol interfaces in the handle database
 
 .. figure:: Images/Services_Boot_Services-3.png
    :width: 800 px
-   :name: handle-database-services-boot-services
+   :name: handle-database
 
    Handle Database
 
 
-In order to maintain these agent lists in the handle database, some new boot services are required. These are :ref:`efi-boot-services-openprotocol-services-boot-services` , :ref:`efi-boot-services-closeprotocol-services-boot-services` , and :ref:`efi-boot-services-openprotocolinformation-services-boot-services` . *OpenProtocol()* adds elements to the list of agents consuming a protocol interface. *CloseProtocol()* removes elements from the list of agents consuming a protocol interface, and :ref:`efi-boot-services-openprotocolinformation-services-boot-services` retrieves the entire list of agents that are currently using a protocol interface.
+In order to maintain these agent lists in the handle database, some new boot services are required. These are :ref:`efi-boot-services-openprotocol` , :ref:`efi-boot-services-closeprotocol` , and :ref:`efi-boot-services-openprotocolinformation` . *OpenProtocol()* adds elements to the list of agents consuming a protocol interface. *CloseProtocol()* removes elements from the list of agents consuming a protocol interface, and :ref:`efi-boot-services-openprotocolinformation` retrieves the entire list of agents that are currently using a protocol interface.
 
-The second group of boot services is used to deterministically connect and disconnect drivers to controllers. The boot services in this group are :ref:`efi-boot-services-connectcontroller-services-boot-services`  and :ref:`efi-boot-services-disconnectcontroller-services-boot-services` . These services take advantage of the new features of the handle database along with the new protocols described in this document to manage the drivers and controllers present in the system. ConnectController() uses a set of strict precedence rules to find the best set of drivers for a controller. This provides a deterministic matching of drivers to controllers with extensibility mechanisms for OEMs, IBVs, and IHVs. DisconnectController() allows drivers to be disconnected from controllers in a controlled manner, and by using the new features of the handle database it is possible to fail a disconnect request because a protocol interface cannot be released at the time of the disconnect request.
+The second group of boot services is used to deterministically connect and disconnect drivers to controllers. The boot services in this group are :ref:`efi-boot-services-connectcontroller`  and :ref:`efi-boot-services-disconnectcontroller` . These services take advantage of the new features of the handle database along with the new protocols described in this document to manage the drivers and controllers present in the system. ConnectController() uses a set of strict precedence rules to find the best set of drivers for a controller. This provides a deterministic matching of drivers to controllers with extensibility mechanisms for OEMs, IBVs, and IHVs. DisconnectController() allows drivers to be disconnected from controllers in a controlled manner, and by using the new features of the handle database it is possible to fail a disconnect request because a protocol interface cannot be released at the time of the disconnect request.
 
-The third group of boot services is designed to help simplify the implementation of drivers, and produce drivers with smaller executable footprints. The  :ref:`efi-boot-services-locatehandlebuffer-services-boot-services` is a new version of   `EFI_BOOT_SERVICES.LocateHandle()`_ that allocates the required buffer for the caller. This eliminates two calls to *LocateHandle()* and a call to :ref:`efi-boot-services-allocatepool-services-boot-services` from the caller's code. :ref:`efi-boot-services-locateprotocol-services-boot-services` searches the handle database for the first protocol instance that matches the search criteria. The :ref:`efi-boot-services-InstallMultipleProtocolInterfaces-services-boot-services` and :ref:`efi-boot-services-UninstallMultipleProtocolInterfaces-services-boot-services` are very useful to driver writers. These boot services allow one or more protocol interfaces to be added or removed from a handle. In addition, InstallMultipleProtocolInterfaces() guarantees that a duplicate device path is never added to the handle database. This is very useful to bus drivers that can create one child handle at a time, because it guarantees that the bus driver will not inadvertently create two instances of the same child handle.
+The third group of boot services is designed to help simplify the implementation of drivers, and produce drivers with smaller executable footprints. The  :ref:`efi-boot-services-locatehandlebuffer` is a new version of   `EFI_BOOT_SERVICES.LocateHandle()`_ that allocates the required buffer for the caller. This eliminates two calls to *LocateHandle()* and a call to :ref:`efi-boot-services-allocatepool` from the caller's code. :ref:`efi-boot-services-locateprotocol` searches the handle database for the first protocol instance that matches the search criteria. The :ref:`efi-boot-services-InstallMultipleProtocolInterfaces` and :ref:`efi-boot-services-UninstallMultipleProtocolInterfaces` are very useful to driver writers. These boot services allow one or more protocol interfaces to be added or removed from a handle. In addition, InstallMultipleProtocolInterfaces() guarantees that a duplicate device path is never added to the handle database. This is very useful to bus drivers that can create one child handle at a time, because it guarantees that the bus driver will not inadvertently create two instances of the same child handle.
 
 
-.. _efi-boot-services-installprotocolinterface-services-boot-services: 
+.. _efi-boot-services-installprotocolinterface: 
 
 EFI_BOOT_SERVICES.InstallProtocolInterface()
 #############################################
@@ -1897,13 +1897,13 @@ Installs a protocol interface on a device handle. If the handle does not exist, 
 **Parameters**
 
 Handle 
-  A pointer to the EFI_HANDLE on which the interface is to be installed. If * *Handle* is NULL on input, a new handle is created and returned on output. If * *Handle* is not NULL on input, the protocol is added to the handle, and the handle is returned unmodified. The type EFI_HANDLE is defined in “Related Definitions.” If * *Handle* is not a valid handle, then EFI_INVALID_PARAMETER is returned.
+  A pointer to the EFI_HANDLE on which the interface is to be installed. If * *Handle* is NULL on input, a new handle is created and returned on output. If * *Handle* is not NULL on input, the protocol is added to the handle, and the handle is returned unmodified. The type EFI_HANDLE is defined in "Related Definitions." If * *Handle* is not a valid handle, then EFI_INVALID_PARAMETER is returned.
 
 Protocol
-  The numeric ID of the protocol interface. The type EFI_GUID is defined in “Related Definitions.” It is the caller’s responsibility to pass in a valid GUID. For a description of valid GUID values, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "RFC 4122".
+  The numeric ID of the protocol interface. The type EFI_GUID is defined in "Related Definitions." It is the caller’s responsibility to pass in a valid GUID. For a description of valid GUID values, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "RFC 4122".
 
 InterfaceType
-  Indicates whether *Interface* is supplied in native form. This value indicates the original execution environment of the request. See “Related Definitions.”
+  Indicates whether *Interface* is supplied in native form. This value indicates the original execution environment of the request. See "Related Definitions."
 
 Interface 
   A pointer to the protocol interface. The Interface must adhere to the structure defined by *Protocol*. NULL can be used if a structure is not associated with *Protocol*.
@@ -1966,7 +1966,7 @@ When a protocol interface is installed, the firmware calls all notification func
      - *ProtocoL* is already installed on the handle specified by *HandLe*.
 
 
-.. _efi-boot-services-uninstallprotocolinterface-services-boot-services: 
+.. _efi-boot-services-uninstallprotocolinterface: 
 
 EFI_BOOT_SERVICES.UninstallProtocolInterface()
 ###############################################
@@ -2035,7 +2035,7 @@ If the disconnect succeeds, then those agents will have called the boot service 
      - *ProtocoL* is NULL.
 
 
-.. _efi-boot-services-reinstallprotocolinterface-services-boot-services:
+.. _efi-boot-services-reinstallprotocolinterface:
 
 EFI_BOOT_SERVICES.ReinstallProtocolInterface()
 ###############################################
@@ -2112,7 +2112,7 @@ Finally, the boot service  `EFI_BOOT_SERVICES.ConnectController()`_  is called s
      - *ProtocoL* is NULL. 
 
 
-.. _efi-boot-services-registrationprotocolnotify-services-boot-services: 
+.. _efi-boot-services-registrationprotocolnotify: 
 
 EFI_BOOT_SERVICES.RegisterProtocolNotify()
 ###########################################
@@ -2172,7 +2172,7 @@ Events that have been registered for protocol interface notification can be unre
      - *Registration* is NULL. 
 
 
-.. _efi-boot-services-locatehandle-services-boot-services: 
+.. _efi-boot-services-locatehandle: 
 
 EFI_BOOT_SERVICES.LocateHandle()
 #################################
@@ -2199,7 +2199,7 @@ Returns an array of handles that support a specified protocol.
 **Parameters**
 
 SearchType 
-  Specifies which handle(s) are to be returned. Type EFI_LOCATE_SEARCH_TYPE is defined in “Related Definitions.”
+  Specifies which handle(s) are to be returned. Type EFI_LOCATE_SEARCH_TYPE is defined in "Related Definitions."
 
 Protocol 
   Specifies the protocol to search by. This parameter is only valid if SearchType is *ByProtocol*. Type EFI_GUID is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_ function description.
@@ -2267,7 +2267,7 @@ The LocateHandle() function returns an array of handles that match the SearchTyp
      - *BufferSize* is large enough for the result and *Buffer* is NULL.
 
 
-.. _efi-boot-services-handleprotocol-services-boot-services:
+.. _efi-boot-services-handleprotocol:
 
 EFI_BOOT_SERVICES.HandleProtocol()
 ###################################
@@ -2348,7 +2348,7 @@ The HandleProtocol() function is still available for use by old EFI applications
      - *Interface* is NULL.  
 
 
-.. _efi-boot-services-locatedevicepath-services-boot-services:
+.. _efi-boot-services-locatedevicepath:
 
 EFI_BOOT_SERVICES.LocateDevicePath()
 ######################################
@@ -2377,7 +2377,7 @@ Protocol
   The protocol to search for. Type EFI_GUID is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_ function description.
 
 DevicePath 
-  On input, a pointer to a pointer to the device path. On output, the device path pointer is modified to point to the remaining part of the device path--that is, when the function finds the closest handle, it splits the device path into two parts, stripping off the front part, and returning the remaining portion. EFI_DEVICE_PATH_PROTOCOL is defined in  :ref:`EFI-Device-Path-Protocol-protocols-device-path-protocol` .
+  On input, a pointer to a pointer to the device path. On output, the device path pointer is modified to point to the remaining part of the device path--that is, when the function finds the closest handle, it splits the device path into two parts, stripping off the front part, and returning the remaining portion. EFI_DEVICE_PATH_PROTOCOL is defined in  :ref:`EFI-Device-Path-Protocol` .
 
 Device
   A pointer to the returned device handle. Type EFI_HANDLE is defined in the InstallProtocolInterface() function description.
@@ -2409,7 +2409,7 @@ If the handle for *DevicePath* supports the protocol (a direct match), the resul
      - A handle matched the search and *Device* is NULL.
 
 
-.. _efi-boot-services-openprotocol-services-boot-services:
+.. _efi-boot-services-openprotocol:
 
 EFI_BOOT_SERVICES.OpenProtocol()
 #################################
@@ -2469,7 +2469,7 @@ The following is the list of conditions that must be checked before this functio
 -  If *Interface* is NULL and *Attributes* is not TEST_PROTOCOL, then EFI_INVALID_PARAMETER is returned.
 -  If *Handle* is NULL, then EFI_INVALID_PARAMETER is returned.
 -  If *Handle* does not support Protocol, then EFI_UNSUPPORTED is returned.
--  If *Attributes* is not a legal value, then EFI_INVALID_PARAMETER is returned. The legal values are listed in “Related Definitions.”
+-  If *Attributes* is not a legal value, then EFI_INVALID_PARAMETER is returned. The legal values are listed in "Related Definitions."
 -  If *Attributes* is BY_CHILD_CONTROLLER, BY_DRIVER, EXCLUSIVE, or BY_DRIVER|EXCULSIVE, and *AgentHandle* is NULL, then EFI_INVALID_PARAMETER is returned.
 -  If *Attributes* is BY_CHILD_CONTROLLER, BY_DRIVER, or BY_DRIVER|EXCULSIVE, and *ControllerHandle* is NULL, then EFI_INVALID_PARAMETER is returned.
 -  If *Attributes* is BY_CHILD_CONTROLLER and *Handle* is identical to *ControllerHandle*, then EFI_INVALID_PARAMETER is returned.
@@ -2678,7 +2678,7 @@ The following is the list of legal values for the Attributes parameter, and how 
             );
 
 
-.. _efi-boot-services-closeprotocol-services-boot-services:
+.. _efi-boot-services-closeprotocol:
 
 EFI_BOOT_SERVICES.CloseProtocol()
 ##################################
@@ -2782,7 +2782,7 @@ If the interface specified by *Protocol* is supported by the handle specified by
             NULL
             );
 
-.. _efi-boot-services-openprotocolinformation-services-boot-services:
+.. _efi-boot-services-openprotocolinformation:
 
 EFI_BOOT_SERVICES.OpenProtocolInformation()
 ############################################
@@ -2862,7 +2862,7 @@ If there are not enough resources available to allocate *EntryBuffer*, then EFI_
 See example in the  `EFI_BOOT_SERVICES.LocateHandleBuffer()`_  function description for an example on how LocateHandleBuffer(), OpenProtocol(), and  `EFI_BOOT_SERVICES.OpenProtocolInformation()`_  can be used to traverse the entire handle database.
 
 
-.. _efi-boot-services-connectcontroller-services-boot-services:
+.. _efi-boot-services-connectcontroller:
 
 EFI_BOOT_SERVICES.ConnectController()
 ######################################
@@ -2906,7 +2906,7 @@ Recursive
 
 This function connects one or more drivers to the controller specified by *ControllerHandle*. If *ControllerHandle* is NULL, then EFI_INVALID_PARAMETER is returned. If there are no EFI_DRIVER_BINDING_PROTOCOL instances present in the system, then return EFI_NOT_FOUND. If there are not enough resources available to complete this function, then EFI_OUT_OF_RESOURCES is returned.
 
-If the platform supports user authentication, as specified in   :ref:`user-identification-overview-user-identification` the device path associated with *ControllerHandle* is checked against the connect permissions in the current user profile. If forbidden, then EFI_SECURITY_VIOLATION is returned. Then, before connecting any of the *DriverImageHandles*, the device path associated with the handle is checked against the connect permissions in the current user profile.
+If the platform supports user authentication, as specified in   :ref:`user-identification` the device path associated with *ControllerHandle* is checked against the connect permissions in the current user profile. If forbidden, then EFI_SECURITY_VIOLATION is returned. Then, before connecting any of the *DriverImageHandles*, the device path associated with the handle is checked against the connect permissions in the current user profile.
 
 If *Recursive* is **FALSE**, then this function returns after all drivers have been connected to *ControllerHandle*. If *Recursive* is **TRUE**, then ConnectController() is called recursively on all of the child controllers of *ControllerHandle*. The child controllers can be identified by searching the handle database for all the controllers that have opened ControllerHandle with an attribute of  EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER.
 
@@ -2916,7 +2916,7 @@ This functions uses five precedence rules when deciding the order that drivers a
 
 #. *Platform Driver Override*: If an *EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL* instance is present in the system, then the :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model` service of this protocol is used to retrieve an ordered list of image handles for *ControllerHandle*. From this list, the image handles found in rule (1) above are removed. The first image handle returned from GetDriver() has the highest precedence, and the last image handle returned from GetDriver() has the lowest precedence. The ordered list is terminated when GetDriver() returns EFI_NOT_FOUND. It is legal for no image handles to be returned by GetDriver(). There can be at most a single instance in the system of the EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL. If there is more than one, then the system behavior is not deterministic.
 
-#.  *Driver Family Override Search* : The list of available driver image handles can be found by using the boot service :ref:`efi-boot-services-LocateHandle-Services-Boot-Services` with a  *SearchType* of *ByProtocol* for the GUID of the EFI_DRIVER_FAMILY_OVERRIDE_PROTOCOL. From this list, the image handles found in rules (1), and (2) above are removed. The remaining image handles are sorted from highest to lowest based on the value returned from the GetVersion() function of the EFI_DRIVER_FAMILY_OVERRIDE_PROTOCOL associated with each image handle.
+#.  *Driver Family Override Search* : The list of available driver image handles can be found by using the boot service :ref:`efi-boot-services-LocateHandle` with a  *SearchType* of *ByProtocol* for the GUID of the EFI_DRIVER_FAMILY_OVERRIDE_PROTOCOL. From this list, the image handles found in rules (1), and (2) above are removed. The remaining image handles are sorted from highest to lowest based on the value returned from the GetVersion() function of the EFI_DRIVER_FAMILY_OVERRIDE_PROTOCOL associated with each image handle.
 
 #. *Bus Specific Driver Override*: If there is an instance of the EFI_BUS_SPECIFIC_DRIVER_OVERRIDE_PROTOCOL attached to *ControllerHandle*, then the :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model` service of this protocol is used to retrieve an ordered list of image handle for *ControllerHandle*. From this list, the image handles found in rules (1), (2), and (3) above are removed. The first image handle returned from GetDriver() has the highest precedence, and the last image handle returned from GetDriver() has the lowest precedence. The ordered list is terminated when GetDriver() returns EFI_NOT_FOUND. It is legal for no image handles to be returned by GetDriver().
 
@@ -3043,7 +3043,7 @@ If no image handles returned EFI_SUCCESS from their `Start() <Protocols%20UEFI%2
    return EFI_SUCCESS;
 
 
-.. _efi-boot-services-disconnectcontroller-services-boot-services:
+.. _efi-boot-services-disconnectcontroller:
 
 EFI_BOOT_SERVICES.DisconnectController()
 #########################################
@@ -3152,7 +3152,7 @@ If *ControllerHandle* is NULL, then EFI_INVALID_PARAMETER is returned. If no dri
     gBS->FreePool(HandleBuffer);
 
 
-.. _efi-boot-services-protocolsperhandle-services-boot-services:
+.. _efi-boot-services-protocolsperhandle:
 
 EFI_BOOT_SERVICES.ProtocolsPerHandle()
 #######################################
@@ -3225,7 +3225,7 @@ If there are not enough resources available to allocate *ProtocolBuffer*, then E
 See example in the `EFI_BOOT_SERVICES.LocateHandleBuffer()`_ function description for an example on how LocateHandleBuffer(), `EFI_BOOT_SERVICES.ProtocolsPerHandle()`_ , `EFI_BOOT_SERVICES.OpenProtocol()`_ .  and `EFI_BOOT_SERVICES.OpenProtocolInformation()`_ can be used to traverse the entire handle database.
 
 
-.. _efi-boot-services-locatehandlebuffer-services-boot-services:
+.. _efi-boot-services-locatehandlebuffer:
 
 EFI_BOOT_SERVICES.LocateHandleBuffer()
 #######################################
@@ -3408,7 +3408,7 @@ If there are not enough resources available to allocate *Buffer*, then EFI_OUT_O
    }
 
 
-.. _efi-boot-services-locateprotocol-services-boot-services:
+.. _efi-boot-services-locateprotocol:
 
 EFI_BOOT_SERVICES.LocateProtocol()
 ###################################
@@ -3468,7 +3468,7 @@ If *Registration* is not NULL, and there are no new handles for *Registration*, 
      - No protocol instances were found that match Protocol and *Registration*.                  
 
 
-.. _efi-boot-services-installmultipleprotocolinterfaces-services-boot-services:
+.. _efi-boot-services-installmultipleprotocolinterfaces:
 
 EFI_BOOT_SERVICES.InstallMultipleProtocolInterfaces()
 ######################################################
@@ -3522,7 +3522,7 @@ It is illegal to have two handles in the handle database with identical device p
      - *Protocol* is already installed on the handle specified by *Handle*.
 
 
-.. _efi-boot-services-uninstallmultipleprotocolinterfaces-services-boot-services:
+.. _efi-boot-services-uninstallmultipleprotocolinterfaces:
 
 EFI_BOOT_SERVICES.UninstallMultipleProtocolInterfaces()
 ########################################################
@@ -3567,14 +3567,14 @@ This function removes a set of protocol interfaces from the boot services enviro
      - One of the protocol interfaces was not previously installed on Handle.
 
 
-.. _image-services-services-boot-services:
+.. _image-services:
 
 Image Services 
 --------------
 
-Three types of images can be loaded: UEFI applications written (:ref:`uefi-applications-overview` , UEFI boot services drivers (:ref:`uefi-drivers-overview`), and EFI runtime drivers (:ref:`uefi-drivers-overview`) . A UEFI OS Loader (:ref:`uefi-os-loaders-overview` ) is a type of UEFI application. The most significant difference between these image types is the type of memory into which they are loaded by the firmware’s loader. See the Table, below, :ref:`image-type-differences-summary-services-boot-services` summarizes the differences between images.
+Three types of images can be loaded: UEFI applications written (:ref:`uefi-applications` , UEFI boot services drivers (:ref:`uefi-drivers`), and EFI runtime drivers (:ref:`uefi-drivers`) . A UEFI OS Loader (:ref:`uefi-os-loaders` ) is a type of UEFI application. The most significant difference between these image types is the type of memory into which they are loaded by the firmware’s loader. See the Table, below, :ref:`image-type-differences-summary` summarizes the differences between images.
 
-.. _image-type-differences-summary-services-boot-services:
+.. _image-type-differences-summary:
 
 .. list-table:: Image Type Differences Summary
    :widths: 10 20 20 30
@@ -3585,9 +3585,9 @@ Three types of images can be loaded: UEFI applications written (:ref:`uefi-appli
      - **UEFI Boot Service Driver**
      - **UEFI Runtime Driver**
    * - Description
-     - A transient application that is loaded during boot services time. UEFI applications are either unloaded when they complete (see  :ref:`UEFI-Applications-Overview` , or they take responsibility for the continued operation of the system via ExitBootServices() (see :ref:`UEFI-OS-Loaders-Overview` . The UEFI applications are loaded in sequential order by the boot manager, but one UEFI application may dynamically load another.
-     - A program that is loaded into boot services memory and stays resident until boot services terminate. See :ref:`UEFI-Drivers-Overview` . 
-     - A program that is loaded into runtime services memory and stays resident during runtime. The memory required for a UEFI runtime services driver must be performed in a single memory allocation, and marked as EfiRuntimeServicesData. (Note that the memory only stays resident when booting an EFI-compatible operating system. Legacy operating systems will reuse the memory.)  See :ref:`UEFI-Drivers-Overview` . 
+     - A transient application that is loaded during boot services time. UEFI applications are either unloaded when they complete (see  :ref:`UEFI-Applications` , or they take responsibility for the continued operation of the system via ExitBootServices() (see :ref:`UEFI-OS-Loaders` . The UEFI applications are loaded in sequential order by the boot manager, but one UEFI application may dynamically load another.
+     - A program that is loaded into boot services memory and stays resident until boot services terminate. See :ref:`UEFI-Drivers` . 
+     - A program that is loaded into runtime services memory and stays resident during runtime. The memory required for a UEFI runtime services driver must be performed in a single memory allocation, and marked as EfiRuntimeServicesData. (Note that the memory only stays resident when booting an EFI-compatible operating system. Legacy operating systems will reuse the memory.)  See :ref:`UEFI-Drivers` . 
    * - Loaded into memory type
      - EfiLoaderCode, EfiLoaderData
      - EfiBootServicesCode, EfiBootServicesData
@@ -3608,10 +3608,10 @@ Three types of images can be loaded: UEFI applications written (:ref:`uefi-appli
 
 
 
-Most UEFI images are loaded by the boot manager. When a UEFI application or UEFI driver is installed, the installation procedure registers itself with the boot manager for loading. However, in some cases a UEFI application or UEFI driver may want to programmatically load and start another UEFI image. This can be done with the `EFI_BOOT_SERVICES.LoadImage()`_ and `EFI_BOOT_SERVICES.StartImage()`_ interfaces. UEFI drivers may only load UEFI applications during the UEFI driver’s initialization entry point. The Table, below,  :ref:`image-functions-services-boot-services` lists the functions that make up Image Services.
+Most UEFI images are loaded by the boot manager. When a UEFI application or UEFI driver is installed, the installation procedure registers itself with the boot manager for loading. However, in some cases a UEFI application or UEFI driver may want to programmatically load and start another UEFI image. This can be done with the `EFI_BOOT_SERVICES.LoadImage()`_ and `EFI_BOOT_SERVICES.StartImage()`_ interfaces. UEFI drivers may only load UEFI applications during the UEFI driver’s initialization entry point. The Table, below,  :ref:`image-functions` lists the functions that make up Image Services.
 
 
-.. _image-functions-services-boot-services:
+.. _image-functions:
 
 .. list-table:: Image Functions
    :widths: 10 10 30
@@ -3674,10 +3674,10 @@ BootPolicy
   If **TRUE**, indicates that the request originates from the boot manager, and that the boot manager is attempting to load *DevicePath* as a boot selection. Ignored if *SourceBuffer* is not NULL.
 
 ParentImageHandle 
-  The caller’s image handle. Type EFI_HANDLE is defined in the `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  function description. This field is used to initialize the *ParentHandle* field of the  :ref:`efi-loaded-image-protocol-protocols-efi-loaded-image` for the image that is being loaded.
+  The caller’s image handle. Type EFI_HANDLE is defined in the `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  function description. This field is used to initialize the *ParentHandle* field of the  :ref:`efi-loaded-image-protocol` for the image that is being loaded.
 
 DevicePath 
-  The *DeviceHandle* specific file path from which the image is loaded. EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`EFI-Device-Path-Protocol-Protocols-Device-Path-Protocol` .
+  The *DeviceHandle* specific file path from which the image is loaded. EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`EFI-Device-Path-Protocol` .
 
 SourceBuffer 
   If not NULL, a pointer to the memory location containing a copy of the image to be loaded.
@@ -3717,13 +3717,13 @@ In all cases, this function will use the instance of these protocols associated 
 
 -  In the case of EFI_LOAD_FILE2_PROTOCOL, the behavior is the same as above, except that it is only used if *BootOption* is **FALSE**. For more information, see the discussion of the EFI_LOAD_FILE2_PROTOCOL.
 
--  If the platform supports driver signing, as specified in :ref:`image-execution-information-table-secure-boot-and-driver-signing`  and the image signature is not valid, then information about the image is recorded in the EFI_IMAGE_EXECUTION_INFO_TABLE (see Using the Image Execution Information Table in section 32.4.2. {cross-reference needed} and EFI_SECURITY_VIOLATION is returned.
+-  If the platform supports driver signing, as specified in :ref:`image-execution-information-table`  and the image signature is not valid, then information about the image is recorded in the EFI_IMAGE_EXECUTION_INFO_TABLE (see Using the Image Execution Information Table in section 32.4.2. {cross-reference needed} and EFI_SECURITY_VIOLATION is returned.
 
--  If the platform supports user authentication, as described in :ref:`user-identification-overview-user-identification` and loading of images on the specified *FilePath* is forbidden in the current user profile, then the information about the image is recorded (see Deferred Execution in  :ref:`Image-Execution-Information-Table-secure-boot-and-driver-signing` and EFI_SECURITY_VIOLATION is returned.
+-  If the platform supports user authentication, as described in :ref:`user-identification` and loading of images on the specified *FilePath* is forbidden in the current user profile, then the information about the image is recorded (see Deferred Execution in  :ref:`Image-Execution-Information-Table` and EFI_SECURITY_VIOLATION is returned.
 
-Once the image is loaded, firmware creates and returns an EFI_HANDLE that identifies the image and supports :ref:`efi-loaded-image-protocol-protocols-efi-loaded-image` and the EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL. The caller may fill in the image’s “load options” data, or add additional protocol support to the handle before passing control to the newly loaded image by calling `EFI_BOOT_SERVICES.StartImage()`_ . Also, once the image is loaded, the caller either starts it by calling StartImage() or unloads it by calling  `EFI_BOOT_SERVICES.UnloadImage()`_ .
+Once the image is loaded, firmware creates and returns an EFI_HANDLE that identifies the image and supports :ref:`efi-loaded-image-protocol` and the EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL. The caller may fill in the image’s "load options" data, or add additional protocol support to the handle before passing control to the newly loaded image by calling `EFI_BOOT_SERVICES.StartImage()`_ . Also, once the image is loaded, the caller either starts it by calling StartImage() or unloads it by calling  `EFI_BOOT_SERVICES.UnloadImage()`_ .
 
-Once the image is loaded, LoadImage() installs EFI_HII_PACKAGE_LIST_PROTOCOL on the handle if the image contains a custom PE/COFF resource with the type 'HII'. The protocol's interface pointer points to the HII package list which is contained in the resource's data. The format of this is in  :ref:`efi-hii-package-header-human-interface-infrastructure` .
+Once the image is loaded, LoadImage() installs EFI_HII_PACKAGE_LIST_PROTOCOL on the handle if the image contains a custom PE/COFF resource with the type 'HII'. The protocol's interface pointer points to the HII package list which is contained in the resource's data. The format of this is in  :ref:`efi-hii-package-header` .
 
 
 **Status Codes Returned**
@@ -3758,7 +3758,7 @@ Once the image is loaded, LoadImage() installs EFI_HII_PACKAGE_LIST_PROTOCOL on 
      - Image was loaded and an *ImageHandle* was created with a valid EFI_LOADED_IMAGE_PROTOCOL. However, the current platform policy specifies that the image should not be started.              
 
 
-.. _efi-boot-services-startimage-services-boot-services:
+.. _efi-boot-services-startimage:
 
 EFI_BOOT_SERVICES.StartImage()
 ###############################
@@ -3819,7 +3819,7 @@ To maintain compatibility with UEFI drivers that are written to the *EFI 1.02 Sp
      - The current platform policy specifies that the image should not be started.     
 
 
-.. _efi-boot-services-unloadimage-services-boot-services:
+.. _efi-boot-services-unloadimage:
 
 EFI_BOOT_SERVICES.UnloadImage()
 ################################
@@ -3877,7 +3877,7 @@ All of the protocols that were opened by ImageHandle using the boot service  `EF
      - Exit code from the image’s unload function.  
 
 
-.. _efi-image-entry-point-services-boot-services:
+.. _boot-services-efi-image-entry-point:
 
 EFI_IMAGE_ENTRY_POINT
 ######################
@@ -3905,14 +3905,14 @@ ImageHandle
   Handle that identifies the loaded image. Type EFI_HANDLE is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  function description.
 
 SystemTable 
-  System Table for this image. Type EFI_SYSTEM_TABLE is defined in :ref:`EFI-System-Table-EFI-System-Table` 
+  System Table for this image. Type EFI_SYSTEM_TABLE is defined in :ref:`EFI-System-Table` 
 
 
 **Description**
 
 An image’s entry point is of type EFI_IMAGE_ENTRY_POINT. After firmware loads an image into memory, control is passed to the image’s entry point. The entry point is responsible for initializing the image. The image’s *ImageHandle* is passed to the image. The *ImageHandle* provides the image with all the binding and data information it needs. This information is available through protocol interfaces. However, to access the protocol interfaces on *ImageHandle* requires access to boot services functions. Therefore,  `EFI_BOOT_SERVICES.LoadImage()`_ passes to the EFI_IMAGE_ENTRY_POINT a *SystemTable* that is inherited from the current scope of LoadImage().
 
-All image handles support the  :ref:`efi-loaded-image-protocol-protocols-efi-loaded-image`  and the EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL. These protocol can be used to obtain information about the loaded image’s state--for example, the device from which the image was loaded and the image’s load options. In addition, the ImageHandle may support other protocols provided by the parent image.
+All image handles support the  :ref:`efi-loaded-image-protocol`  and the EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL. These protocol can be used to obtain information about the loaded image’s state--for example, the device from which the image was loaded and the image’s load options. In addition, the ImageHandle may support other protocols provided by the parent image.
 
 If the image supports dynamic unloading, it must supply an unload function in the EFI_LOADED_IMAGE_PROTOCOL structure before returning control from its entry point.
 
@@ -3921,7 +3921,7 @@ In general, an image returns control from its initialization entry point by call
 See Exit() below for entry point exit conditions.
 
 
-.. _efi-boot-services-exit-services-boot-services:
+.. _efi-boot-services-exit:
 
 EFI_BOOT_SERVICES.Exit()
 #########################
@@ -3992,7 +3992,7 @@ If *ImageHandle* is a UEFI application, then all of the protocols that were open
      - The image specified by *ImageHandle* has been loaded and started with LoadImage() and StartImage(), but the image is not the currently executing image.
 
 
-.. _efi-boot-services-exitbootservices-services-boot-services:
+.. _efi-boot-services-exitbootservices:
 
 EFI_BOOT_SERVICES.ExitBootServices()
 #####################################
@@ -4017,7 +4017,7 @@ Terminates all boot services.
 **Parameters**
 
 ImageHandle 
-  Handle that identifies the exiting image. Type *EFI_HANDLE* is defined in the  :ref:`Image-Execution-Information-Table-secure-boot-and-driver-signing` function description.
+  Handle that identifies the exiting image. Type *EFI_HANDLE* is defined in the  :ref:`Image-Execution-Information-Table` function description.
 
 MapKey 
   Key to the latest memory map.
@@ -4064,7 +4064,7 @@ This section contains the remaining function definitions for boot services not d
 
 
 .. list-table:: Miscellaneous Boot Services Functions
-   :name: miscellaneous-boot-services-functions-services-boot-services
+   :name: miscellaneous-boot-services-functions
    :widths: 10 10 30
    :class: longtable
 
@@ -4097,7 +4097,7 @@ This section contains the remaining function definitions for boot services not d
 The `EFI_BOOT_SERVICES.CalculateCrc32()`_ service was added because there are several places in EFI that 32-bit CRCs are used. These include the EFI System Table, the EFI Boot Services Table, the EFI Runtime Services Table, and the GUID Partition Table (GPT) structures. The CalculateCrc32() service allows new 32-bit CRCs to be computed, and existing 32-bit CRCs to be validated.
 
 
-.. _efi-boot-services-setwatchdogtimer-services-boot-services:
+.. _efi-boot-services-setwatchdogtimer:
 
 EFI_BOOT_SERVICES.SetWatchdogTimer()
 #####################################
@@ -4140,7 +4140,7 @@ WatchdogData
 
 The SetWatchdogTimer() function sets the system’s watchdog timer.
 
-If the watchdog timer expires, the event is logged by the firmware. The system may then either reset with the Runtime Service :ref:`ResetSystem-Services-Runtime-Services` or perform a platform specific action that must eventually cause the platform to be reset. The watchdog timer is armed before the firmware's boot manager invokes an EFI boot option. The watchdog must be set to a period of 5 minutes. The EFI Image may reset or disable the watchdog timer as needed. If control is returned to the firmware's boot manager, the watchdog timer must be disabled.
+If the watchdog timer expires, the event is logged by the firmware. The system may then either reset with the Runtime Service :ref:`ResetSystem` or perform a platform specific action that must eventually cause the platform to be reset. The watchdog timer is armed before the firmware's boot manager invokes an EFI boot option. The watchdog must be set to a period of 5 minutes. The EFI Image may reset or disable the watchdog timer as needed. If control is returned to the firmware's boot manager, the watchdog timer must be disabled.
 
 The watchdog timer is only used during boot services. On successful completion of `EFI_BOOT_SERVICES.ExitBootServices()`_  the watchdog timer is disabled. 
 
@@ -4163,7 +4163,7 @@ The accuracy of the watchdog timer is +/- 1 second from the requested Timeout.
      - The watch dog timer could not be programmed due to a hardware error.
 
 
-.. _efi-boot-services-stall-services-boot-services:
+.. _efi-boot-services-stall:
 
 EFI_BOOT_SERVICES.Stall()
 ##########################
@@ -4203,7 +4203,7 @@ The Stall() function stalls execution on the processor for at least the requeste
      - Execution was stalled at least the requested number of *Microseconds*. 
 
 
-.. _efi-boot-services-copymem-services-boot-services:
+.. _efi-boot-services-copymem:
 
 EFI_BOOT_SERVICES.CopyMem()
 ############################
@@ -4259,7 +4259,7 @@ The contents of the *Destination* buffer on exit from this service must match th
 None.
 
 
-.. _efi-boot-services-setmem-services-boot-services:
+.. _efi-boot-services-setmem:
 
 EFI_BOOT_SERVICES.SetMem()
 ###########################
@@ -4302,7 +4302,7 @@ This function fills Size bytes of*Buffer*with *Value*. The implementation of Set
 None.
 
 
-.. _efi-boot-services-getnextmonotoniccount-services-boot-services:
+.. _efi-boot-services-getnextmonotoniccount:
 
 EFI_BOOT_SERVICES.GetNextMonotonicCount()
 ##########################################
@@ -4350,7 +4350,7 @@ The platform’s monotonic counter is comprised of two parts: the high 32 bits a
      - *Count* is NULL.
 
 
-.. _efi-boot-services-installconfigurationtable-services-boot-services:
+.. _efi-boot-services-installconfigurationtable:
 
 EFI_BOOT_SERVICES.InstallConfigurationTable()
 ##############################################
@@ -4415,7 +4415,7 @@ If an add, modify, or remove operation is completed, then EFI_SUCCESS is returne
      - There is not enough memory available to complete the operation.                    
 
 
-.. _efi-boot-services-calculatecrc32-services-boot-services:
+.. _efi-boot-services-calculatecrc32:
 
 EFI_BOOT_SERVICES.CalculateCrc32()
 ###################################

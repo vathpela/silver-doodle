@@ -1,7 +1,7 @@
 
 .. _appendix-d-status-codes-apx-d-status-codes:
 
-APPENDIX D — Status Codes
+Appendix D — Status Codes
 ==========================
 
 EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-codes-high-bit-clear-apx-d-status-codes` ,   :ref:`efi-status-error-codes-high-bit-set-apx-d-status-codes` ,   :ref:`efi-status-warning-codes-high-bit-clear-apx-d-status-codes` list these codes for success, errors, and warnings, respectively. The range of status codes that have the highest bit set and the next to highest bit clear are reserved for use by EFI. The range of status codes that have both the highest bit set and the next to highest bit set are reserved for use by OEMs. Success and warning codes have their highest bit clear, so all success and warning codes have positive values. The range of status codes that have both the highest bit clear and the next to highest bit clear are reserved for use by EFI. The range of status code that have the highest bit clear and the next to highest bit set are reserved for use by OEMs.  The Table below lists the status code ranges described above.

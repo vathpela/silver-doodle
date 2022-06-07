@@ -4,19 +4,16 @@
 UEFI Specification 2.9
 ========================
 
+.. include:: Frontmatter/Acknowledgments.rst
+
 .. toctree::
-   :name: preface
    :maxdepth: 4
-   :caption: Preface
 
    Frontmatter/List_of_Tables.rst
    Frontmatter/List_of_Figures.rst
    Frontmatter/Revision_History.rst
-   Frontmatter/Overview/Overview.rst
-
 
 .. toctree::
-   :name: MainContent
    :numbered:
    :maxdepth: 4
 
@@ -58,9 +55,14 @@ UEFI Specification 2.9
    36_User_Identification
    37_Secure_Technologies
    38_Micellaneous_Protocols
+
+.. toctree::
+   :name: appendices
+   :maxdepth: 4
+
    Apx_A_GUID_and_Time_Formats
    Apx_B_Console
-   APX_C_Device_Path_Examples
+   Apx_C_Device_Path_Examples
    Apx_D_Status_Codes
    Apx_E_Universal_Network_Driver_Interfaces
    Apx_F_Using_the_Simple_Pointer_Protocol

@@ -1,5 +1,5 @@
 
-.. _services-runtime-services-services-runtime-services:
+.. _services-runtime-services:
 
 Services — Runtime Services
 ============================
@@ -8,11 +8,11 @@ This section discusses the fundamental services that are present in a compliant 
 
 Two types of services are described here:
 
--  **Boot Services**. Functions that are available *before* a successful call to EFI_BOOT_SERVICES.ExitBootServices(), described in :ref:`efi-boot-services-exitbootservices-services-boot-services` .
+-  **Boot Services**. Functions that are available *before* a successful call to EFI_BOOT_SERVICES.ExitBootServices(), described in :ref:`efi-boot-services-exitbootservices` .
 
 -  **Runtime Services**. Functions that are available before and after any call to *ExitBootServices()*. These functions are described in this section.
 
-During boot, system resources are owned by the firmware and are controlled through boot services interface functions. These functions can be characterized as “global” or “handle-based.” The term “global” simply means that a function accesses system services and is available on all platforms (since all platforms support all system services). The term “handle-based” means that the function accesses a specific device or device functionality and may not be available on some platforms (since some devices are not available on some platforms). Protocols are created dynamically. This section discusses the “global” functions and runtime functions; subsequent sections discuss the “handle-based.”
+During boot, system resources are owned by the firmware and are controlled through boot services interface functions. These functions can be characterized as "global" or "handle-based." The term "global" simply means that a function accesses system services and is available on all platforms (since all platforms support all system services). The term "handle-based" means that the function accesses a specific device or device functionality and may not be available on some platforms (since some devices are not available on some platforms). Protocols are created dynamically. This section discusses the "global" functions and runtime functions; subsequent sections discuss the "handle-based."
 
 UEFI applications (including UEFI OS loaders) must use boot services functions to access devices and allocate memory. On entry, an image is provided a pointer to a system table which contains the Boot Services dispatch table and the default handles for accessing the console. All  boot services functionality is available until a UEFI OS loader loads enough of its own environment to take control of the system’s continued operation and then terminates boot services with a call to ExitBootServices().
 
@@ -20,18 +20,18 @@ In principle, the ExitBootServices() call is intended for use by the operating s
 
 The rest of this section discusses individual functions. Runtime Services fall into these categories:
 
--  Runtime Rules and Restrictions ( :ref:`runtime-services-rules-and-restrictions-services-runtime-services`)
+-  Runtime Rules and Restrictions ( :ref:`runtime-services-rules-and-restrictions`)
 
--  Variable Services ( :ref:`exception-for-machine-check-init-and-nmi-services-runtime-services`)
+-  Variable Services ( :ref:`exception-for-machine-check-init-and-nmi`)
 
--  Time Services ( :ref:`time-services-services-runtime-services`)
+-  Time Services ( :ref:`time-services`)
 
--  Virtual Memory Services ( :ref:`virtual-memory-services-services-runtime-services`)
+-  Virtual Memory Services ( :ref:`virtual-memory-services`)
 
--  Miscellaneous Services ( :ref:`miscellaneous-runtime-services-services-runtime-services`)
+-  Miscellaneous Services ( :ref:`miscellaneous-runtime-services`)
 
 
-.. _runtime-services-rules-and-restrictions-services-runtime-services:
+.. _runtime-services-rules-and-restrictions:
 
 Runtime Services Rules and Restrictions
 ---------------------------------------
@@ -44,14 +44,14 @@ All callers of Runtime Services are restricted from calling the same or certain 
 
 -  Runtime Services that are active on another processor.
 
-Callers are prohibited from using certain other services from another processor or on the same processor following an interrupt as specified in  :ref:`rules-for-reentry-into-runtime-services-services-runtime-services`. For this table ‘Busy’ is defined as the state when a Runtime Service has been entered and has not returned to the caller. 
+Callers are prohibited from using certain other services from another processor or on the same processor following an interrupt as specified in  :ref:`rules-for-reentry-into-runtime-services`. For this table ‘Busy’ is defined as the state when a Runtime Service has been entered and has not returned to the caller. 
 
 The consequence of a caller violating these restrictions is undefined except for certain special cases described below.
 
 
 
 .. list-table:: Rules for Reentry Into Runtime Services
-   :name: rules-for-reentry-into-runtime-services-services-runtime-services
+   :name: rules-for-reentry-into-runtime-services
    :widths: 15 75 
    :class: longtable 
 
@@ -91,10 +91,10 @@ The consequence of a caller violating these restrictions is undefined except for
        | SetWakeupTime() 
 
 
-If any EFI_RUNTIME_SERVICES* calls are not supported for use by the OS at runtime, an EFI_RT_PROPERTIES_TABLE configuration table should be published describing which runtime services are supported at runtime (:ref:`efi-configuration-table-and-properties-table-efi-system-table`). Note that this is merely a hint to the OS, which it is free to ignore, and so the platform is still required to provide callable implementations of unsupported runtime services that simply return EFI_UNSUPPORTED.
+If any EFI_RUNTIME_SERVICES* calls are not supported for use by the OS at runtime, an EFI_RT_PROPERTIES_TABLE configuration table should be published describing which runtime services are supported at runtime (:ref:`efi-configuration-table-and-properties-table`). Note that this is merely a hint to the OS, which it is free to ignore, and so the platform is still required to provide callable implementations of unsupported runtime services that simply return EFI_UNSUPPORTED.
 
 
-.. _exception-for-machine-check-init-and-nmi-services-runtime-services:
+.. _exception-for-machine-check-init-and-nmi:
 
 Exception for Machine Check, INIT, and NMI
 ##########################################
@@ -103,9 +103,9 @@ Certain asynchronous events (e.g., NMI on IA-32 and x64 systems, Machine Check a
 
 If SetVirtualAddressMap() has been called, all calls to runtime services after Machine Check, INIT, or NMI, must be made using the virtual address map set by that call. 
 
-A Machine Check may have interrupted a runtime service (see below). If the OS determines that the Machine Check is recoverable, the OS level handler must follow the normal restrictions in the Table :ref:`rules-for-reentry-into-runtime-services-services-runtime-services`.
+A Machine Check may have interrupted a runtime service (see below). If the OS determines that the Machine Check is recoverable, the OS level handler must follow the normal restrictions in the Table :ref:`rules-for-reentry-into-runtime-services`.
 
-If the OS determines that the Machine Check is non-recoverable, the OS level handler may ignore the normal restrictions and may invoke the runtime services described in the Table  :ref:`functions-that-may-be-called-after-machine-check-init-and-nmi-services-runtime-services` even in the case where a previous call was busy. The system firmware will honor the new runtime service call(s) and the operation of the previous interrupted call is not guaranteed. Any interrupted runtime functions will not be restarted.
+If the OS determines that the Machine Check is non-recoverable, the OS level handler may ignore the normal restrictions and may invoke the runtime services described in the Table  :ref:`functions-that-may-be-called-after-machine-check-init-and-nmi` even in the case where a previous call was busy. The system firmware will honor the new runtime service call(s) and the operation of the previous interrupted call is not guaranteed. Any interrupted runtime functions will not be restarted.
 
 The INIT and NMI events follow the same restrictions.
 
@@ -116,7 +116,7 @@ The platform implementations are required to clear any runtime services in progr
 
 
 .. list-table:: Functions that may be called after Machine Check, INIT and NMI
-   :name: functions-that-may-be-called-after-machine-check-init-and-nmi-services-runtime-services
+   :name: functions-that-may-be-called-after-machine-check-init-and-nmi
    :widths: 15 75 
    :class: longtable
 
@@ -140,7 +140,7 @@ The platform implementations are required to clear any runtime services in progr
      - Yes, even if previously busy
 
 
-.. _variable-services-services-runtime-services:
+.. _variable-services:
 
 Variable Services
 -----------------
@@ -174,7 +174,7 @@ The Table below lists the variable services functions described in this section:
      - Runtime 
      - Returns information about the EFI variables
 
-.. _getvariable-services-runtime-services:
+.. _getvariable:
 
 GetVariable()
 #############
@@ -204,12 +204,12 @@ VariableName
   A Null-terminated string that is the name of the vendor’s variable.
 
 VendorGuid 
-  A unique identifier for the vendor. Type EFI_GUID is defined in the  :ref:` efi-boot-services-installprotocolinterface-services-boot-services` function description.
+  A unique identifier for the vendor. Type EFI_GUID is defined in the  :ref:` efi-boot-services-installprotocolinterface` function description.
 
 .. TODO: check link above
 
 Attributes 
-  If not NULL, a pointer to the memory location to return the attributes bitmask for the variable. See “Related Definitions.” If not NULL, then *Attributes* is set on output both when *EFI_SUCCESS* and when EFI_BUFFER_TOO_SMALL is returned.
+  If not NULL, a pointer to the memory location to return the attributes bitmask for the variable. See "Related Definitions." If not NULL, then *Attributes* is set on output both when *EFI_SUCCESS* and when EFI_BUFFER_TOO_SMALL is returned.
 
 DataSize
   On input, the size in bytes of the return Data buffer. On output the size of data returned in Data.
@@ -281,7 +281,7 @@ Id (Not a formal structure member)
 
 When the attribute EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS is set, the Data buffer shall be interpreted as follows:
 
-// NOTE: “||” indicates concatenation.
+// NOTE: "||" indicates concatenation.
 
 // Example: EFI_VARIABLE_AUTHENTICATION_3_TIMESTAMP_TYPE
 
@@ -322,7 +322,7 @@ EFI_VARIABLE_AUTHENTICATION_3_CERT_ID || Data
      - After *ExitBootServices()* has been called, this return code may be returned if no variable storage is supported. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table.  
 
  
-.. _get-nextvariablename-services-runtime-services:
+.. _get-nextvariablename:
 
 GetNextVariableName()
 #####################
@@ -353,7 +353,7 @@ VariableName
   On input, supplies the last *VariableName* that was returned by * GetNextVariableName(). On output, returns the Null-terminated string of the current variable.
 
 VendorGuid
-  On input, supplies the last *VendorGuid* that was returned by GetNextVariableName(). On output, returns the *VendorGuid* of the current variable. Type EFI_GUID is defined in the   :ref:`efi-boot-services-installprotocolinterface-services-boot-services` function description.
+  On input, supplies the last *VendorGuid* that was returned by GetNextVariableName(). On output, returns the *VendorGuid* of the current variable. Type EFI_GUID is defined in the   :ref:`efi-boot-services-installprotocolinterface` function description.
 
   .. TODO: check line above
 
@@ -365,7 +365,7 @@ Note that if EFI_BUFFER_TOO_SMALL is returned, the VariableName buffer was too s
 
 To start the search, a Null-terminated string is passed in VariableName; that is, *VariableName* is a pointer to a Null character. This is always done on the initial call to GetNextVariableName(). When *VariableName* is a pointer to a Null character, *VendorGuid* is ignored. GetNextVariableName() cannot be used as a filter to return variable names with a specific GUID. Instead, the entire list of variables must be retrieved, and the caller may act as a filter if it chooses. Calls to `SetVariable()`_ between calls to GetNextVariableName() may produce unpredictable results. If a *VariableName* buffer on input is not a Null-terminated string, EFI_INVALID_PARAMETER is returned. If input values of *VariableName* and *VendorGuid* are not a name and GUID of an existing variable, EFI_INVALID_PARAMETER is returned.
 
-Once  :ref:`efi-boot-services-exitbootservices-services-boot-services`  is performed, variables that are only visible during boot services will no longer be returned. To obtain the data contents or attribute for a variable returned by GetNextVariableName(), the   :ref:`getvariable-services-runtime-services` interface is used.
+Once  :ref:`efi-boot-services-exitbootservices`  is performed, variables that are only visible during boot services will no longer be returned. To obtain the data contents or attribute for a variable returned by GetNextVariableName(), the   :ref:`getvariable` interface is used.
 
 
 **Status Codes Returned**
@@ -396,7 +396,7 @@ Once  :ref:`efi-boot-services-exitbootservices-services-boot-services`  is perfo
      - After ExitBootServices() has been called, this return code may be returned if no variable storage is supported. The platform should describe this runtime service as unsupported at runtime via an EFI_RT_PROPERTIES_TABLE configuration table.
 
 
-.. _setvariable-services-runtime-services:
+.. _setvariable:
 
 SetVariable()
 #############
@@ -425,10 +425,10 @@ VariableName
   A Null-terminated string that is the name of the vendor’s variable. Each *VariableName* is unique for each *VendorGuid*. *VariableName* must contain 1 or more characters. If *VariableName* is an empty string, then EFI_INVALID_PARAMETER is returned.
 
 VendorGuid 
-  A unique identifier for the vendor. Type EFI_GUID is defined in the :ref:`efi-boot-services-installprotocolinterface-services-boot-services` function description.
+  A unique identifier for the vendor. Type EFI_GUID is defined in the :ref:`efi-boot-services-installprotocolinterface` function description.
 
 Attributes 
-  Attributes bitmask to set for the variable. Refer to the :ref:`getvariable-services-runtime-services` function description.
+  Attributes bitmask to set for the variable. Refer to the :ref:`getvariable` function description.
 
 DataSize 
   The size in bytes of the *Data* buffer. Unless the EFI_VARIABLE_APPEND_WRITE, EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS, EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS, or EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS attribute is set, a size of zero causes the variable to be deleted. When the EFI_VARIABLE_APPEND_WRITE attribute is set, then a SetVariable() call with a *DataSize* of zero will not cause any change to the variable value (the timestamp associated with the variable may be updated however, even if no new data value is provided;see the description of the EFI_VARIABLE_AUTHENTICATION_2 descriptor below). In this case the DataSize will not be zero since the EFI_VARIABLE_AUTHENTICATION_2 descriptor will be populated).
@@ -504,10 +504,10 @@ AuthInfo
    } EFI_VARIABLE_AUTHENTICATION_3;
 
 Version
-  This field is used in case the EFI_VARIABLE_AUTHENTICATION_3 structure itself ever requires updating. For now, it is hardcoded to “0x1”.
+  This field is used in case the EFI_VARIABLE_AUTHENTICATION_3 structure itself ever requires updating. For now, it is hardcoded to "0x1".
 
 Type
-  Declares what structure immediately follows this structure in the Variable Data payload. For EFI_VARIABLE_AUTHENTICATION_3_TIMESTAMP_TYPE, it will be an instance of EFI_TIME (for the TimeStamp). For EFI_VARIABLE_AUTHENTICATION_3_NONCE_TYPE the structure will be an instance of EFI_VARIABLE_AUTHENTICATION_3_NONCE. This structure is defined below. Note that none of these structures contains a WIN_CERTIFICATE_UEFI_GUID structure. See   :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services` for an explanation of structure sequencing.
+  Declares what structure immediately follows this structure in the Variable Data payload. For EFI_VARIABLE_AUTHENTICATION_3_TIMESTAMP_TYPE, it will be an instance of EFI_TIME (for the TimeStamp). For EFI_VARIABLE_AUTHENTICATION_3_NONCE_TYPE the structure will be an instance of EFI_VARIABLE_AUTHENTICATION_3_NONCE. This structure is defined below. Note that none of these structures contains a WIN_CERTIFICATE_UEFI_GUID structure. See   :ref:`using-the-efi-variable-authentication-3-descriptor` for an explanation of structure sequencing.
 
 MetadataSize
   Declares the size of all variable authentication metadata (data related to the authentication of the variable that is not variable data itself), including this header structure, and type-specific structures (eg. EFI_VARIABLE_AUTHENTICATION_3_NONCE), and any WIN_CERTIFICATE_UEFI_GUID structures.
@@ -568,7 +568,7 @@ The Attributes have the following usage rules:
 
 -  Runtime access to a data variable implies boot service access. Attributes that have EFI_VARIABLE_RUNTIME_ACCESS set must also have EFI_VARIABLE_BOOTSERVICE_ACCESS set. The caller is responsible for following this rule.
 
--  Once  :ref:`efi-boot-services-exitbootservices-services-boot-services` is performed, data variables that did not have *EFI_VARIABLE_RUNTIME_ACCESS*set are no longer visible to :ref:`getvariable-services-runtime-services`.
+-  Once  :ref:`efi-boot-services-exitbootservices` is performed, data variables that did not have EFI_VARIABLE_RUNTIME_ACCESS set are no longer visible to :ref:`getvariable`.
 
 -  Once ExitBootServices() is performed, only variables that have EFI_VARIABLE_RUNTIME_ACCESS and EFI_VARIABLE_NON_VOLATILE set can be set with SetVariable(). Variables that have runtime access but that are not nonvolatile are read-only data variables once ExitBootServices() is performed. When the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS attribute is set in a SetVariable() call, the authentication shall use the EFI_VARIABLE_AUTHENTICATION_3 descriptor, which will be followed by any descriptors indicated in the Type and Flags fields.
 
@@ -580,7 +580,7 @@ The Attributes have the following usage rules:
 
 -  If the EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS attribute is set in a SetVariable() call, and firmware does not support signature type of the certificate included in the EFI_VARIABLE_AUTHENTICATION_2 descriptor, then the SetVariable() call shall return EFI_INVALID_PARAMETER. The list of signature types supported by the firmware is defined by the SignatureSupport variable. Signature type of the certificate is defined by its digest and encryption algorithms.
 
--  If the EFI_VARIABLE_HARDWARE_ERROR_RECORD attribute is set, *VariableName* and *VendorGuid* must comply with the rules stated in :ref:`hardware-error-record-variables-services-runtime-services` and :ref:`appendix-p-hardware-error-record-persistence-usage-apx-p-hardware-error-record-persistence-usage`. Otherwise, the SetVariable() call shall return EFI_INVALID_PARAMETER.
+-  If the EFI_VARIABLE_HARDWARE_ERROR_RECORD attribute is set, *VariableName* and *VendorGuid* must comply with the rules stated in :ref:`hardware-error-record-variables` and :ref:`appendix-p-hardware-error-record-persistence-usage-apx-p-hardware-error-record-persistence-usage`. Otherwise, the SetVariable() call shall return EFI_INVALID_PARAMETER.
 
 -  :ref:`globally-defined-variables-boot-manager` must be created with the attributes defined in the Table :ref:`global-variables-boot-manager` . If a globally defined variable is created with the wrong attributes, the result is indeterminate and may vary between implementations.
 
@@ -593,7 +593,7 @@ The only rules the firmware must implement when saving a nonvolatile variable is
 
 To delete a variable created with the EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS attribute, *SetVariable* must be used with attributes matching the existing variable and the *DataSize* set to the size of the *AuthInfo* descriptor. The *Data* buffer must contain an instance of the *AuthInfo* descriptor which will be validated according to the steps in the appropriate section above referring to updates of Authenticated variables. An attempt to delete a variable created with the EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS attribute for which the prescribed *AuthInfo* validation fails or when called using *DataSize* of zero will fail with an EFI_SECURITY_VIOLATION status. 
 
-To delete a variable created with the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS attribute, *SetVariable* must be used with attributes matching the existing variable and the *DataSize* set to the size of the entire payload including all descriptors and certificates. The *Data* buffer must contain an instance of the EFI_VARIABLE_AUTHENTICATION_3 descriptor which will indicate how to validate the payload according to the description in :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services`. An attempt to delete a variable created with the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS attribute for which the prescribed validation fails or when called using *DataSize* of zero will fail with an EFI_SECURITY_VIOLATION status.
+To delete a variable created with the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS attribute, *SetVariable* must be used with attributes matching the existing variable and the *DataSize* set to the size of the entire payload including all descriptors and certificates. The *Data* buffer must contain an instance of the EFI_VARIABLE_AUTHENTICATION_3 descriptor which will indicate how to validate the payload according to the description in :ref:`using-the-efi-variable-authentication-3-descriptor`. An attempt to delete a variable created with the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS attribute for which the prescribed validation fails or when called using *DataSize* of zero will fail with an EFI_SECURITY_VIOLATION status.
 
 **Status Codes Returned**
 
@@ -625,7 +625,7 @@ To delete a variable created with the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an EFI_RT_PROPERTIES_TABLE configuration table. 
 
 
-.. _queryvariableinfo-services-runtime-services:
+.. _queryvariableinfo:
 
 QueryVariableInfo()
 ###################
@@ -649,7 +649,7 @@ Returns information about the EFI variables.
      );
   
 Attributes
-  Attributes bitmask to specify the type of variables on which to return information. Refer to the :ref:`getvariable-services-runtime-services` function description. The EFI_VARIABLE_APPEND_WRITE attribute, if set in the attributes bitmask, will be ignored.
+  Attributes bitmask to specify the type of variables on which to return information. Refer to the :ref:`getvariable` function description. The EFI_VARIABLE_APPEND_WRITE attribute, if set in the attributes bitmask, will be ignored.
  
 MaximumVariableStorageSize
   On output the maximum size of the storage space available for the EFI variables associated with the attributes specified.
@@ -688,15 +688,15 @@ After the system has transitioned into runtime (after ExitBootServices() is call
        | *MaximumVariableSize* are undefined.
 
 
-.. _using-the-efi-variable-authentication-3-descriptor-services-runtime-services:
+.. _using-the-efi-variable-authentication-3-descriptor:
 
 Using the EFI_VARIABLE_AUTHENTICATION_3 descriptor
 ##################################################
 
-When the attribute EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS is set, the payload buffer (passed into SetVariable() as “Data”) shall be constructed as follows:
+When the attribute EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS is set, the payload buffer (passed into SetVariable() as "Data") shall be constructed as follows:
 
-| // NOTE: “||” indicates concatenation.
-| // NOTE: “[ ]” indicates an optional element.
+| // NOTE: "||" indicates concatenation.
+| // NOTE: "[ ]" indicates an optional element.
 |
 | // Example: EFI_VARIABLE_AUTHENTICATION_3_TIMESTAMP_TYPE EFI_VARIABLE_AUTHENTICATION_3 || EFI_TIME || [ NewCert ] || SigningCert || Data
 | 
@@ -780,10 +780,10 @@ A caller to SetVariable() attempting to create, update, or delete a variable wit
 
    a - SignedData.contentInfo.content shall beabsent (the content is provided in the Data parameterto the SetVariable() call)
 
-#. Construct the final payload for SetVariable() according to the  descriptions for “payload buffer” at the beginning of this section.
+#. Construct the final payload for SetVariable() according to the  descriptions for "payload buffer" at the beginning of this section.
 
 #. Update the EFI_VARIABLE_AUTHENTICATION_3.MetadataSize field to
-   include all parts of the final payload except “Data”.
+   include all parts of the final payload except "Data".
 
 Firmware that implements the SetVariable() services and supports the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS attribute shall do the following in response to being called:
 
@@ -828,7 +828,7 @@ Firmware that implements the SetVariable() services and supports the EFI_VARIABL
    c - If this fails, return EFI_SECURITY_VIOLATION.
 
 
-.. _using-the-efi-variable-authentication-2-descriptor-services-runtime-services:
+.. _using-the-efi-variable-authentication-2-descriptor:
 
 
 Using the EFI_VARIABLE_AUTHENTICATION_2 descriptor
@@ -901,7 +901,7 @@ Firmware that implements the SetVariable() service and supports the EFI_VARIABLE
 
 5. If the variable is the global PK variable or the global KEK variable, verify that the signature has been made with the current Platform Key.
 
-   - If the variable is the “db”, “dbt”, “dbr”, or “dbx” variable mentioned in step 3, verify that the signer’s certificate chains to a certificate in the Key Exchange Key database (or that the signature was made with the current Platform Key).
+   - If the variable is the "db", "dbt", "dbr", or "dbx" variable mentioned in step 3, verify that the signer’s certificate chains to a certificate in the Key Exchange Key database (or that the signature was made with the current Platform Key).
 
    - If the variable is the "OsRecoveryOrder" or "OsRecovery####" variable mentioned in step 3, verify that the signer's certificate chains to a certificate in the "dbr" database or the Key Exchange Key database, or that the signature was made with the current Platform Key.
 
@@ -920,7 +920,7 @@ The firmware shall associate the new timestamp with the updated value (in the ca
 If the variable did not previously exist, and is not one of the variables listed in step 3 above, then firmware shall associate the signer's public key with the variable for future verification purposes.
 
 
-.. _using-the-efi-variable-authentication-descriptor-services-runtime-services:
+.. _using-the-efi-variable-authentication-descriptor:
 
 
 Using the EFI_VARIABLE_AUTHENTICATION descriptor
@@ -930,7 +930,7 @@ Using the EFI_VARIABLE_AUTHENTICATION descriptor
 
 When the attribute EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is set, but the EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS is not set (i.e. when the EFI_VARIABLE_AUTHENTICATION descriptor s used), then the* *Data* buffer shall begin with an instance of the authentication descriptor *AuthInfo* prior to the data payload and *DataSize* should reflect the data and descriptor size. The authentication descriptor is not part of the variable data and is not returned by the subsequent calls to *GetVariable*. The caller shall digest the Monotonic Count value and the associated data for the variable update using the SHA-256 1-way hash algorithm. The ensuing the 32-byte digest will be signed using the private key associated w/ the public 2048-bit RSA key *PublicKey* described in the EFI_CERT_BLOCK_RSA_2048_SHA256 structure.
 
-The WIN_CERTIFICATE shall be used to describe the signature of the Variable data **Data*. In addition, the signature will also include the *MonotonicCount* value to guard against replay attacks. The *MonotonicCount* value must be increased by the caller prior to an update of the **Data* when the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is set.
+The WIN_CERTIFICATE shall be used to describe the signature of the variable \*Data. In addition, the signature will also include the MonotonicCount value to guard against replay attacks. The MonotonicCount value must be increased by the caller prior to an update of the \*Data* when the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is set.
 
 From the EFI_CERT_BLOCK_RSA_2048_SHA256, the *HashType* will be EFI_SHA256_HASH* and the ANYSIZE_ARRAY of *Signature* will be 256.The WIN_CERTIFICATE_PKCS1_15 could have been used but was not for the following reason: There are possibly various different principals to create authenticated variables, so the public key corresponding to a given principal is added to the *EFI_CERT_BLOCK_RSA_2048_SHA256* within the WIN_CERTIFICATE. This does not lend cryptographic value so much as it provides something akin to a handle for the platform firmware to use during its verification operation.
 
@@ -964,10 +964,10 @@ The responsibility of the firmware that implements the SetVariable() service and
 
 -  If new monotonic count is not strictly greater, then return EFI_SECURITY_VIOLATION.
 
-**NOTE**: *Special processing by SetVariable() for Secure Boot variables and the Platform Key is defined in* :ref:`firmware-os-key-exchange-creating-trust-relationships-secure-boot-and-driver-signing`.
+**NOTE**: *Special processing by SetVariable() for Secure Boot variables and the Platform Key is defined in* :ref:`firmware-os-key-exchange-creating-trust-relationships`.
 
 
-.. _hardware-error-record-persistence-services-runtime-services:
+.. _hardware-error-record-persistence:
 
 Hardware Error Record Persistence
 #################################
@@ -975,7 +975,7 @@ Hardware Error Record Persistence
 This section defines how Hardware Error Record Persistence is to be implemented. By implementing support for Hardware Error Record Persistence, the platform enables the OS to utilize the EFI Variable Services to save hardware error records so they are persistent and remain available across OS sessions until they are explicitly cleared or overwritten by their creator.
 
 
-.. _hardware-error-record-non-volatile-store-services-runtime-services:
+.. _hardware-error-record-non-volatile-store:
 
 Hardware Error Record Non-Volatile Store
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -984,7 +984,7 @@ A platform which implements support hardware error record persistence is require
 
 .. TODO fix appendix reference with link, above
 
-.. _hardware-error-record-variables-services-runtime-services:
+.. _hardware-error-record-variables:
 
 
 Hardware Error Record Variables
@@ -1000,7 +1000,7 @@ This section defines a set of Hardware Error Record variables that have architec
 
 
 .. list-table:: Hardware Error Record Persistence Variables
-   :name: hardware-error-record-persistence-variables-services-runtime-services
+   :name: hardware-error-record-persistence-variables
    :widths: 15 15 45   
 
    * - **Variable Name**
@@ -1013,7 +1013,7 @@ This section defines a set of Hardware Error Record variables that have architec
 The HwErrRec#### variable contains a hardware error record. Each HwErrRec#### variable is the name "HwErrRec" appended with a unique 4-digit hexadecimal number. For example, HwErrRec0001, HwErrRec0002, HwErrRecF31A, etc. The HR attribute indicates that this variable is to be stored in the portion of NVR allocated for error records.
 
 
-.. _common-platform-error-record-format-services-runtime-services:
+.. _common-platform-error-record-format:
 
 Common Platform Error Record Format
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1021,17 +1021,17 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Error record variables persisted using this interface are encoded in the Common Platform Error Record format, which is described in appendix N of the *UEFI Specification*. Because error records persisted using this interface conform to this standardized format, the error information may be used by entities other than the OS.
 
 
-.. _time-services-services-runtime-services:
+.. _time-services:
 
 Time Services
 -------------
 
-This section contains function definitions for time-related functions that are typically needed by operating systems at runtime to access underlying hardware that manages time information and services. The purpose of these interfaces is to provide operating system writers with an abstraction for hardware time devices, thereby relieving the need to access legacy hardware devices directly. There is also a stalling function for use in the preboot environment.  :ref:`time-services-functions-services-runtime-services` lists the time services functions described in this section:
+This section contains function definitions for time-related functions that are typically needed by operating systems at runtime to access underlying hardware that manages time information and services. The purpose of these interfaces is to provide operating system writers with an abstraction for hardware time devices, thereby relieving the need to access legacy hardware devices directly. There is also a stalling function for use in the preboot environment.  :ref:`time-services-functions` lists the time services functions described in this section:
 
 
 
 .. list-table:: Time Services Functions
-   :name: time-services-functions-services-runtime-services
+   :name: time-services-functions
    :widths: 20 20 60
 
    * - Name
@@ -1051,7 +1051,7 @@ This section contains function definitions for time-related functions that are t
      - Sets the system wakeup alarm clock time
 
 
-.. _gettime-services-runtime-services:
+.. _gettime:
 
 GetTime()
 #########
@@ -1075,10 +1075,10 @@ Returns the current time and date information, and the time-keeping capabilities
 **Parameters**
 
 Time
-  A pointer to storage to receive a snapshot of the current time. Type EFI_TIME is defined in “Related Definitions.”
+  A pointer to storage to receive a snapshot of the current time. Type EFI_TIME is defined in "Related Definitions."
 
 Capabilities
-  An optional pointer to a buffer to receive the real time clock device’s capabilities. Type EFI_TIME_CAPABILITIES is defined in “Related Definitions.”
+  An optional pointer to a buffer to receive the real time clock device’s capabilities. Type EFI_TIME_CAPABILITIES is defined in "Related Definitions."
 
 
 **Related Definitions**
@@ -1181,7 +1181,7 @@ SetsToZero
 
 **Description**
 
-The GetTime() function returns a time that was valid sometime during the call to the function. While the returned EFI_TIME structure contains TimeZone and Daylight savings time information, the actual clock does not maintain these values. The current time zone and daylight saving time information returned by GetTime() are the values that were last set via :ref:`settime-services-runtime-services`.
+The GetTime() function returns a time that was valid sometime during the call to the function. While the returned EFI_TIME structure contains TimeZone and Daylight savings time information, the actual clock does not maintain these values. The current time zone and daylight saving time information returned by GetTime() are the values that were last set via :ref:`settime`.
 
 The GetTime() function should take approximately the same amount of time to read the time each time it is called. All reported device capabilities are to be rounded up.
 
@@ -1204,7 +1204,7 @@ During runtime, if a PC-AT CMOS device is present in the platform the caller mus
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table.
 
 
-.. _settime-services-runtime-services:
+.. _settime:
 
 SetTime()
 #########
@@ -1226,7 +1226,7 @@ Sets the current local time and date information.
 **Parameters**
 
 Time
-  A pointer to the current time. Type EFI_TIME is defined in the :ref:`gettime-services-runtime-services` function description. Full error checking is performed on the different fields of the EFI_TIME structure (refer to the EFI_TIME definition in the GetTime() function description for full details), and EFI_INVALID_PARAMETER is returned if any field is out of range.
+  A pointer to the current time. Type EFI_TIME is defined in the :ref:`gettime` function description. Full error checking is performed on the different fields of the EFI_TIME structure (refer to the EFI_TIME definition in the GetTime() function description for full details), and EFI_INVALID_PARAMETER is returned if any field is out of range.
 
 **Description**
 
@@ -1251,7 +1251,7 @@ During runtime, if a PC-AT CMOS device is present in the platform the caller mus
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table.
 
 
-.. _getwakeuptime-services-runtime-services:
+.. _getwakeuptime:
 
 GetWakeupTime()
 ###############
@@ -1284,7 +1284,7 @@ Pending
   Indicates if the alarm signal is pending and requires acknowledgement.
 
 Time
-  The current alarm setting. Type *EFI_TIME* is defined in the :ref:`gettime-services-runtime-services` function description.
+  The current alarm setting. Type *EFI_TIME* is defined in the :ref:`gettime` function description.
 
 **Description**
 
@@ -1313,7 +1313,7 @@ During runtime, if a PC-AT CMOS device is present in the platform the caller mus
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table. 
 
 
-.. _setwakeuptime-services-runtime-services:
+.. _setwakeuptime:
 
 SetWakeupTime()
 ###############
@@ -1343,7 +1343,7 @@ Enable
   Enable or disable the wakeup alarm.
 
 Time
-  If Enable is **TRUE**, the time to set the wakeup alarm for. Type EFI_TIME is defined in the :ref:`gettime-services-runtime-services`  function description. If Enable is **FALSE**, then this parameter is optional, and may be NULL.
+  If Enable is **TRUE**, the time to set the wakeup alarm for. Type EFI_TIME is defined in the :ref:`gettime`  function description. If Enable is **FALSE**, then this parameter is optional, and may be NULL.
 
 
 **Description**
@@ -1373,16 +1373,16 @@ During runtime, if a PC-AT CMOS device is present in the platform the caller mus
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table.
 
 
-.. _virtual-memory-services-services-runtime-services: 
+.. _virtual-memory-services: 
 
 Virtual Memory Services
 -----------------------
 
-This section contains function definitions for the virtual memory support that may be optionally used by an operating system at runtime. If an operating system chooses to make EFI runtime service calls in a virtual addressing mode instead of the flat physical mode, then the operating system must use the services in this section to switch the EFI runtime services from flat physical addressing to virtual addressing.  :ref:`virtual-memory-functions-services-runtime-services` lists the virtual memory service functions described in this section. The system firmware must follow the processor-specific rules outlined in :ref:`IA-32-Platforms-overview` through :ref:`AArch64-Platforms-overview`  in the layout of the EFI memory map to enable the OS to make the required virtual mappings.
+This section contains function definitions for the virtual memory support that may be optionally used by an operating system at runtime. If an operating system chooses to make EFI runtime service calls in a virtual addressing mode instead of the flat physical mode, then the operating system must use the services in this section to switch the EFI runtime services from flat physical addressing to virtual addressing.  :ref:`virtual-memory-functions` lists the virtual memory service functions described in this section. The system firmware must follow the processor-specific rules outlined in :ref:`IA-32-Platforms` through :ref:`AArch64-Platforms`  in the layout of the EFI memory map to enable the OS to make the required virtual mappings.
 
 
 .. list-table:: Virtual Memory Functions
-   :name: virtual-memory-functions-services-runtime-services
+   :name: virtual-memory-functions
    :widths: 10 10 75 
    
    * - **Name**
@@ -1396,7 +1396,7 @@ This section contains function definitions for the virtual memory support that m
      - Used by EFI components to convert internal pointers when switching to virtual addressing.
 
 
-.. _setvirtualaddressmap-services-runtime-services:
+.. _setvirtualaddressmap:
 
 SetVirtualAddressMap()
 ######################
@@ -1434,18 +1434,18 @@ DescriptorVersion
   The version of the structure entries in VirtualMap.
 
 VirtualMap
-  An array of memory descriptors which contain new virtual address mapping information for all runtime ranges. Type EFI_MEMORY_DESCRIPTOR is defined in the :ref:`efi-boot-services-getmemorymap-services-boot-services`  function description.
+  An array of memory descriptors which contain new virtual address mapping information for all runtime ranges. Type EFI_MEMORY_DESCRIPTOR is defined in the :ref:`efi-boot-services-getmemorymap`  function description.
 
 
 **Description**
 
-The SetVirtualAddressMap() function is used by the OS loader. The function can only be called at runtime, and is called by the owner of the system’s memory map: i.e., the component which called :ref:`efi-boot-services-exitbootservices-services-boot-services`. All events of type EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE must be signaled before SetVirtualAddressMap() returns.
+The SetVirtualAddressMap() function is used by the OS loader. The function can only be called at runtime, and is called by the owner of the system’s memory map: i.e., the component which called :ref:`efi-boot-services-exitbootservices`. All events of type EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE must be signaled before SetVirtualAddressMap() returns.
 
 This call changes the addresses of the runtime components of the EFI firmware to the new virtual addresses supplied in the VirtualMap. The supplied VirtualMap must provide a new virtual address for every entry in the memory map at ExitBootServices() that is marked as being needed for runtime usage. All of the virtual address fields in the VirtualMap must be aligned on 4 KiB boundaries.
 
 The call to SetVirtualAddressMap() must be done with the physical mappings. On successful return from this function, the system must then make any future calls with the newly assigned virtual mappings. All address space mappings must be done in accordance to the cacheability flags as specified in the original address map.
 
-When this function is called, all events that were registered to be signaled on an address map change are notified. Each component that is notified must update any internal pointers for their new addresses. This can be done with the :ref:`convertpointer-services-runtime-services` function. Once all events have been notified, the EFI firmware reapplies image “fix-up” information to virtually relocate all runtime images to their new addresses. In addition, all of the fields of the EFI Runtime Services Table except SetVirtualAddressMap and ConvertPointer must be converted from physical pointers to virtual pointers using the ConvertPointer() service. The SetVirtualAddressMap() and ConvertPointer() services are only callable in physical mode, so they do not need to be converted from physical pointers to virtual pointers. Several fields of the EFI System Table must be converted from physical pointers to virtual pointers using the ConvertPointer() service. These fields include FirmwareVendor, RuntimeServices, and ConfigurationTable. Because contents of both the EFI Runtime Services Table and the EFI System Table are modified by this service, the 32-bit CRC for the EFI Runtime Services Table and the EFI System Table must be recomputed.
+When this function is called, all events that were registered to be signaled on an address map change are notified. Each component that is notified must update any internal pointers for their new addresses. This can be done with the :ref:`convertpointer` function. Once all events have been notified, the EFI firmware reapplies image "fix-up" information to virtually relocate all runtime images to their new addresses. In addition, all of the fields of the EFI Runtime Services Table except SetVirtualAddressMap and ConvertPointer must be converted from physical pointers to virtual pointers using the ConvertPointer() service. The SetVirtualAddressMap() and ConvertPointer() services are only callable in physical mode, so they do not need to be converted from physical pointers to virtual pointers. Several fields of the EFI System Table must be converted from physical pointers to virtual pointers using the ConvertPointer() service. These fields include FirmwareVendor, RuntimeServices, and ConfigurationTable. Because contents of both the EFI Runtime Services Table and the EFI System Table are modified by this service, the 32-bit CRC for the EFI Runtime Services Table and the EFI System Table must be recomputed.
 
 A virtual address map may only be applied one time. Once the runtime system is in virtual mode, calls to this function return EFI_UNSUPPORTED.
 
@@ -1469,7 +1469,7 @@ A virtual address map may only be applied one time. Once the runtime system is i
    * - EFI_UNSUPPORTED
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table.
 
-.. _convertpointer-services-runtime-services:
+.. _convertpointer:
 
 ConvertPointer()
 ################
@@ -1496,7 +1496,7 @@ Determines the new virtual address that is to be used on subsequent memory acces
 **Parameters**
 
 DebugDisposition
-  Supplies type information for the pointer being converted. See “Related Definitions.”
+  Supplies type information for the pointer being converted. See "Related Definitions."
 
 Address
   A pointer to a pointer that is to be fixed to be the value needed for the new virtual address mappings being applied. 
@@ -1515,9 +1515,9 @@ Address
 
 **Description**
 
-The ConvertPointer() function is used by an EFI component during the :ref:`setvirtualaddressmap-services-runtime-services`  operation. ConvertPointer() must be called using physical address pointers during the execution of SetVirtualAddressMap().
+The ConvertPointer() function is used by an EFI component during the :ref:`setvirtualaddressmap`  operation. ConvertPointer() must be called using physical address pointers during the execution of SetVirtualAddressMap().
 
-The ConvertPointer() function updates the current pointer pointed to by Address to be the proper value for the new address map. Only runtime components need to perform this operation. The :ref:`efi-boot-services-createevent-services-boot-services`  function is used to create an event that is to be notified when the address map is changing. All pointers the component has allocated or assigned must be updated.
+The ConvertPointer() function updates the current pointer pointed to by Address to be the proper value for the new address map. Only runtime components need to perform this operation. The :ref:`efi-boot-services-createevent`  function is used to create an event that is to be notified when the address map is changing. All pointers the component has allocated or assigned must be updated.
 
 If the EFI_OPTIONAL_PTR flag is specified, the pointer being converted is allowed to be NULL.
 
@@ -1543,12 +1543,12 @@ Once all components have been notified of the address map change, firmware fixes
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table.
 
 
-.. _miscellaneous-runtime-services-services-runtime-services:
+.. _miscellaneous-runtime-services:
 
 Miscellaneous Runtime Services
 ------------------------------
 
-This section contains the remaining function definitions for runtime services not defined elsewhere but which are required to complete the definition of the EFI environment.  The Table, below, lists the :ref:`miscellaneous-runtime-services-services-runtime-services` .
+This section contains the remaining function definitions for runtime services not defined elsewhere but which are required to complete the definition of the EFI environment.  The Table, below, lists the :ref:`miscellaneous-runtime-services` .
 
 
 **Miscellaneous Runtime Services**
@@ -1568,20 +1568,20 @@ This section contains the remaining function definitions for runtime services no
      - Resets the entire platform.
    * - UpdateCapsule
      - Runtime
-     - Pass capsules to the firmware. The firmware may process the capsules immediately or return a value to be passed into :ref:`reset-system-services-runtime-services` that will cause the capsule to be processed by the firmware as part of the reset process.
+     - Pass capsules to the firmware. The firmware may process the capsules immediately or return a value to be passed into :ref:`reset-system` that will cause the capsule to be processed by the firmware as part of the reset process.
    * - QueryCapsuleCapabilities
      - Runtime
      - Returns if the capsule can be supported via UpdateCapsule()
 
 
-.. _reset-system-services-runtime-services:
+.. _reset-system:
 
 Reset System
 ############
 
 This section describes the reset system runtime service and its associated data structures.
 
-.. _resetsystem-services-runtime-services:
+.. _resetsystem:
 
 ResetSystem()
 $$$$$$$$$$$$$  
@@ -1610,7 +1610,7 @@ Resets the entire platform. If the platform supports  See `ref:EFI_RESET_NOTIFIC
 **Parameters**
 
 ResetType
-  The type of reset to perform. Type EFI_RESET_TYPE is defined in “Related Definitions” below.
+  The type of reset to perform. Type EFI_RESET_TYPE is defined in "Related Definitions" below.
 
 ResetStatus
   The status code for the reset. If the system reset is part of a normal operation, the status code would be EFI_SUCCESS. If the system reset is due to some type of failure the most appropriate EFI Status code would be used.
@@ -1654,7 +1654,7 @@ Calling this interface with *ResetType* of EfiResetPlatformSpecific causes a sys
 The ResetSystem() function does not return.
 
 
-.. _get-next-high-monotonic-count-services-runtime-services:
+.. _get-next-high-monotonic-count:
 
 Get Next High Monotonic Count
 #############################
@@ -1663,7 +1663,7 @@ This section describes the GetNextHighMonotonicCount runtime
 service and its associated data structures.
 
 
-.. _getnexthighmonotoniccount-services-runtime-services:
+.. _getnexthighmonotoniccount:
 
 GetNextHighMonotonicCount()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1698,7 +1698,7 @@ The GetNextHighMonotonicCount() function returns the next high 32 bits of the pl
 
 The platform’s monotonic counter is comprised of two 32-bit quantities: the high 32 bits and the low 32 bits. During boot service time the low 32-bit value is volatile: it is reset to zero on every system reset and is increased by 1 on every call to GetNextMonotonicCount(). The high 32-bit value is nonvolatile and is increased by 1 whenever the system resets, whenever GetNextHighMonotonicCount() is called, or whenever the low 32-bit count (returned by GetNextMonoticCount()) overflows.
 
-The :ref:`efi-boot-services-getnextmonotoniccount-services-boot-services` function is only available at boot services time. If the operating system wishes to extend the platform monotonic counter to runtime, it may do so by utilizing GetNextHighMonotonicCount(). To do this, before calling :ref:`efi-boot-services-exitbootservices-services-boot-services`  the operating system would call GetNextMonotonicCount() to obtain the current platform monotonic count. The operating system would then provide an interface that returns the next count by:
+The :ref:`efi-boot-services-getnextmonotoniccount` function is only available at boot services time. If the operating system wishes to extend the platform monotonic counter to runtime, it may do so by utilizing GetNextHighMonotonicCount(). To do this, before calling :ref:`efi-boot-services-exitbootservices`  the operating system would call GetNextMonotonicCount() to obtain the current platform monotonic count. The operating system would then provide an interface that returns the next count by:
 
 -  Adding 1 to the last count.
 
@@ -1722,14 +1722,14 @@ This function may only be called at Runtime.
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table.
 
 
-.. _update-capsule-services-runtime-services:
+.. _update-capsule:
 
 Update Capsule
 ##############
 
 This runtime function allows a caller to pass information to the firmware. Update Capsule is commonly used to update the firmware FLASH or for an operating system to have information persist across a system reset.
 
-.. _updatecapsule-services-runtime-services:
+.. _updatecapsule:
 
 UpdateCapsule()
 $$$$$$$$$$$$$$$ 
@@ -1737,7 +1737,7 @@ $$$$$$$$$$$$$$$
 
 **Summary**
 
-Passes capsules to the firmware with both virtual and physical mapping. Depending on the intended consumption, the firmware may process the capsule immediately. If the payload should persist across a system reset, the reset value returned from *EFI_QueryCapsuleCapabilities* must be passed into :ref:`reset-system-services-runtime-services` and will cause the capsule to be processed by the firmware as part of the reset process.
+Passes capsules to the firmware with both virtual and physical mapping. Depending on the intended consumption, the firmware may process the capsule immediately. If the payload should persist across a system reset, the reset value returned from *EFI_QueryCapsuleCapabilities* must be passed into :ref:`reset-system` and will cause the capsule to be processed by the firmware as part of the reset process.
 
 
 **Prototype**
@@ -1788,7 +1788,7 @@ DataBlock
 ContinuationPointer
   Physical address of another block of EFI_CAPSULE_BLOCK_DESCRIPTOR structures. This member of the union is used if Length is equal to zero. If ContinuationPointer is zero this entry represents the end of the list.
 
-This data structure defines the *ScatterGatherList* list the OS passes to the firmware. *ScatterGatherList* represents an array of structures and is terminated with a structure member whose *Length* is 0 and *DataBlock* physical address is 0. If Length is 0 and *DataBlock* physical address is not 0, the specified physical address is known as a “continuation pointer” and it points to a further list of EFI_CAPSULE_BLOCK_DESCRIPTOR structures. A continuation pointer is used to allow the scatter gather list to be contained in physical memory that is not contiguous. It also is used to allow more than a single capsule to be passed at one time.
+This data structure defines the *ScatterGatherList* list the OS passes to the firmware. *ScatterGatherList* represents an array of structures and is terminated with a structure member whose *Length* is 0 and *DataBlock* physical address is 0. If Length is 0 and *DataBlock* physical address is not 0, the specified physical address is known as a "continuation pointer" and it points to a further list of EFI_CAPSULE_BLOCK_DESCRIPTOR structures. A continuation pointer is used to allow the scatter gather list to be contained in physical memory that is not contiguous. It also is used to allow more than a single capsule to be passed at one time.
 
 .. code-block::
 
@@ -1902,7 +1902,7 @@ If any of the capsules that are passed into this function encounter an error, th
    * - EFI_UNSUPPORTED
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an EFI_RT_PROPERTIES_TABLE configuration table.
 
-.. _capsule-definition-services-runtime-services:
+.. _capsule-definition:
 
 Capsule Definition
 $$$$$$$$$$$$$$$$$$
@@ -1911,7 +1911,7 @@ A capsule is simply a contiguous set of data that starts with an EFI_CAPSULE_HEA
 
 The capsule contents are designed to be communicated from an OS-present environment to the system firmware. To allow capsules to persist across system reset, a level of indirection is required for the description of a capsule, since the OS primarily uses virtual memory and the firmware at boot time uses physical memory. This level of abstraction is accomplished via the EFI_CAPSULE_BLOCK_DESCRIPTOR. The EFI_CAPSULE_BLOCK_DESCRIPTOR allows the OS to allocatecontiguous virtual address space and describe this address space to the firmware as a discontinuous set of physical address ranges. The firmware is passed both physical and virtual addresses and pointers to describe the capsule so the firmware can process the capsule immediately or defer processing of the capsule until after a system reset.
 
-In most instruction sets and OS architecture, allocation of physical memory is possible only on a “page” granularity (which can range for 4 KiB to at least 1 MiB). The EFI_CAPSULE_BLOCK_DESCRIPTOR must have the following properties to ensure the safe and well defined transition of the data:
+In most instruction sets and OS architecture, allocation of physical memory is possible only on a "page" granularity (which can range for 4 KiB to at least 1 MiB). The EFI_CAPSULE_BLOCK_DESCRIPTOR must have the following properties to ensure the safe and well defined transition of the data:
 
 -  Each new capsule must start on a new page of memory.
 
@@ -1944,12 +1944,12 @@ The following algorithm must be used to find multiple capsules in a single scatt
 
 .. figure:: Images/Services_Runtime_Services-2.png
    :width: 100% 
-   :name: scatter-gather-list-of-efi-capsule-block-descriptor-structures-services-runtime-services:
+   :name: scatter-gather-list-of-efi-capsule-block-descriptor-structures:
 
    Scatter-Gather List of EFI_CAPSULE_BLOCK_DESCRIPTOR Structures
 
 
-.. _efi-memory-range-capsule-guid-services-runtime-services:
+.. _efi-memory-range-capsule-guid:
 
 EFI_MEMORY_RANGE_CAPSULE_GUID
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2025,7 +2025,7 @@ NumberofMemoryRanges
   Will be 0 if no EFI_MEMORY_RANGE_CAPSULE has been processed. If a EFI_MEMORY_RANGE_CAPSULE was processed, this number will be identical to the EFI_MEMORY_RANGE_CAPSULE.NumberOfMemoryRanges value.
 
 
-.. _querycapsulecapabilities-services-runtime-services:
+.. _querycapsulecapabilities:
 
 QueryCapsuleCapabilities()
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2091,7 +2091,7 @@ If the caller needs to query for generic capsule capability a fake EFI_CAPSULE_H
      - This call is not supported by this platform at the time the call is made. The platform should describe this runtime service as unsupported at runtime via an *EFI_RT_PROPERTIES_TABLE* configuration table.
 
 
-.. _exchanging-information-between-the-os-and-firmware-services-runtime-services:
+.. _exchanging-information-between-the-os-and-firmware:
 
 Exchanging information between the OS and Firmware
 ##################################################
@@ -2106,13 +2106,13 @@ The EFI_OS_INDICATIONS_BOOT_TO_FW_UI bit can be set in the *OsIndicationsSupport
 
 The EFI_OS_INDICATIONS_TIMESTAMP_REVOCATION bit can be set in the *OSIndicationsSupported* variable by the firmware, if the firmware supports timestamp based revocation and the " *dbt* " uthorized timestamp database variable. 
 
-The EFI_OS_INDICATIONS_FMP_CAPSULE_SUPPORTED bit is set in *OsIndicationsSupported* variable if platform supports processing of Firmware Management Protocol update capsule as defined in :ref:`dependency-expression-instruction-set-firmware-update-and-reporting`. If set in *OsIndications* variable, the EFI_OS_INDICATIONS_FMP_CAPSULE_SUPPORTED bit has no function and is cleared on the next reboot. 
+The EFI_OS_INDICATIONS_FMP_CAPSULE_SUPPORTED bit is set in *OsIndicationsSupported* variable if platform supports processing of Firmware Management Protocol update capsule as defined in :ref:`dependency-expression-instruction-set`. If set in *OsIndications* variable, the EFI_OS_INDICATIONS_FMP_CAPSULE_SUPPORTED bit has no function and is cleared on the next reboot. 
 
-The EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED bit in *OsIndicationsSupported* variable is set if platform supports processing of file capsules per :ref:`delivery-of-capsules-via-file-on-mass-storage-device-services-runtime-services`. 
+The EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED bit in *OsIndicationsSupported* variable is set if platform supports processing of file capsules per :ref:`delivery-of-capsules-via-file-on-mass-storage-device`. 
 
-When submitting capsule via the Mass Storage Device method of :ref:`delivery-of-capsules-via-file-on-mass-storage-device-services-runtime-services`, the bit EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED in *OsIndications* variable must be set by submitter to trigger processing of submitted capsule on next reboot. This bit will be cleared from *OsIndications* by system firmware in all cases during processing following reboot.
+When submitting capsule via the Mass Storage Device method of :ref:`delivery-of-capsules-via-file-on-mass-storage-device`, the bit EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED in *OsIndications* variable must be set by submitter to trigger processing of submitted capsule on next reboot. This bit will be cleared from *OsIndications* by system firmware in all cases during processing following reboot.
 
-The EFI_OS_INDICATIONS_CAPSULE_RESULT_VAR_SUPPORTED bit is set in *OsIndicationsSupported* variable if platform supports reporting of deferred capsule processing by creation of result variable as defined in :ref:`uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart-services-runtime-services`. This bit has no function if set in *OsIndications*.
+The EFI_OS_INDICATIONS_CAPSULE_RESULT_VAR_SUPPORTED bit is set in *OsIndicationsSupported* variable if platform supports reporting of deferred capsule processing by creation of result variable as defined in :ref:`uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart`. This bit has no function if set in *OsIndications*.
 
 The EFI_OS_INDICATIONS_START_OS_RECOVERY bit is set in the *OsIndicationsSupported* variable if the platform supports both the ability for an OS to indicate that OS-defined recovery should commence upon reboot, as well as support for the short-form File Path Media Device Path (See :ref:`load-option-processing-boot-manager`). If this bit is set in *OsIndications*, the platform firmware must bypass processing of the *BootOrder* variable during boot, and skip directly to OS-defined recovery ( :ref:`os-defined-boot-option-recovery-boot-manager`) followed by Platform-defined recovery (:ref:`platform-defined-boot-option-recovery-boot-manager` ). System firmware must clear this bit in *OsIndications* when it starts OS-defined recovery.
 
@@ -2120,7 +2120,7 @@ The EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY bit is set in the *OsIndicationsS
 
 In all cases, if either of EFI_OS_INDICATIONS_START_OS_RECOVERY or EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY is set in  *OsIndicationsSupported*, both must be set and supported.
 
-The EFI_OS_INDICATIONS_JSON_CONFIG_DATA_REFRESH bit is set in the *OsIndications* variable by submitter to trigger collecting current configuration and reporting the refreshed data to EFI System Configuration Table on next boot. If not set, platform will not collect current configuration but report the cached configuration data to EFI System Configuration Table. The configuration data shall be installed to EFI System Configuration Table using the format of EFI_JSON_CAPSULE_CONFIG_DATA defined in  :ref:`defined-json-capsule-data-structure-firmware-update-and-reporting`. This bit will be cleared from *OsIndications* by system
+The EFI_OS_INDICATIONS_JSON_CONFIG_DATA_REFRESH bit is set in the *OsIndications* variable by submitter to trigger collecting current configuration and reporting the refreshed data to EFI System Configuration Table on next boot. If not set, platform will not collect current configuration but report the cached configuration data to EFI System Configuration Table. The configuration data shall be installed to EFI System Configuration Table using the format of EFI_JSON_CAPSULE_CONFIG_DATA defined in  :ref:`defined-json-capsule-data-structure`. This bit will be cleared from *OsIndications* by system
 firmware once the refreshed data is reported.
 
 If set in the *OsIndicationsSupported* variable, the EFI_OS_INDICATIONS_JSON_CONFIG_DATA_REFRESH bit has no function and is cleared on the next reboot.
@@ -2146,14 +2146,14 @@ If set in the *OsIndicationsSupported* variable, the EFI_OS_INDICATIONS_JSON_CON
    #define EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY \               0x0000000000000040   #define EFI_OS_INDICATIONS_JSON_CONFIG_DATA_REFRESH \              0x0000000000000080
   
 
-.. _delivery-of-capsules-via-file-on-mass-storage-device-services-runtime-services:
+.. _delivery-of-capsules-via-file-on-mass-storage-device:
 
 Delivery of Capsules via file on Mass Storage Device
 ####################################################
 
-As an alternative to the UpdateCapsule() runtime API, capsules of any type supported by platform may also be delivered to firmware via a file within the EFI system partition on the mass storage device targeted for boot. Capsules staged using this method are processed on the next system restart. This method is only available when booting from mass storage devices which are formatted with GPT and contain an EFI System Partition in the device image. System firmware will search for capsule when EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED bit in *OsIndications* is set as described in :ref:`exchanging-information-between-the-os-and-firmware-services-runtime-services`.
+As an alternative to the UpdateCapsule() runtime API, capsules of any type supported by platform may also be delivered to firmware via a file within the EFI system partition on the mass storage device targeted for boot. Capsules staged using this method are processed on the next system restart. This method is only available when booting from mass storage devices which are formatted with GPT and contain an EFI System Partition in the device image. System firmware will search for capsule when EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED bit in *OsIndications* is set as described in :ref:`exchanging-information-between-the-os-and-firmware`.
 
-.. TODO this reference, which comes after GPT (above) needs fixing: ( :ref:`guid-partition-table-gpt-disk-layout-guid-partition-table-format`) 
+.. TODO this reference, which comes after GPT (above) needs fixing: ( :ref:`guid-partition-table-gpt-disk-layout`) 
 
 The directory \EFI\UpdateCapsule (letter case ignored) within the active EFI System Partition is defined for delivery of capsule to firmware. The binary structure of a capsule file on mass storage device is identical to the contents of capsule delivered via the EFI RunTime API except that fragmentation using EFI_CAPSULE_BLOCK_DESCRIPTOR is not supported and the single capsule must be stored in contiguous bytes within the file starting with EFI_CAPSULE_HEADER. The size of the file must equal EFI_CAPSULE_HEADER. *CapsuleImageSize* or error will be generated and the capsule ignored. Only a single capsule with a single EFI_CAPSULE_HEADER may be submitted within a file but more than one file each containing a capsule may be submitted during a single restart.
 
@@ -2170,12 +2170,12 @@ The device to be checked for \EFI\UpdateCapsule is identified by reference to *F
 In all cases that a capsule is identified for processing the system is restarted after capsule processing is completed. In case where *BootNext* variable was set, this variable is cleared when capsule processing is performed without actual boot of the variable indicated.
 
 
-.. _uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart-services-runtime-services:
+.. _uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart:
 
 UEFI variable reporting on the Success or any Errors encountered in processing of capsules after restart
 #########################################################################################################
 
-In cases where the processing of capsules is (1) delivered by call to UpdateCapsule() API but deferred to next restart, or (2) when capsules are delivered via mass storage device, a UEFI variable is created by firmware to indicate to capsule provider the status of the capsule processing. In the case were multiple capsules are delivered in calls to UpdateCapsule(), or multiple files on disk as described in :ref:`delivery-of-capsules-via-file-on-mass-storage-device-services-runtime-services`, or when a capsule contains multiple payloads as described in  :ref:`dependency-expression-instruction-set-firmware-update-and-reporting`, a separate result variable will be created for each capsule payload processed. The firmware will over-write result variables when calculated variable name already exists. However, to avoid unnecessarily consuming system variable store the result variable should be deleted by capsule provider after result status is examined.
+In cases where the processing of capsules is (1) delivered by call to UpdateCapsule() API but deferred to next restart, or (2) when capsules are delivered via mass storage device, a UEFI variable is created by firmware to indicate to capsule provider the status of the capsule processing. In the case were multiple capsules are delivered in calls to UpdateCapsule(), or multiple files on disk as described in :ref:`delivery-of-capsules-via-file-on-mass-storage-device`, or when a capsule contains multiple payloads as described in  :ref:`dependency-expression-instruction-set`, a separate result variable will be created for each capsule payload processed. The firmware will over-write result variables when calculated variable name already exists. However, to avoid unnecessarily consuming system variable store the result variable should be deleted by capsule provider after result status is examined.
 
 UEFI variable reports will not be used when the entirety of capsule processing occurs within the call to UpdateCapsule() function.
 
@@ -2191,7 +2191,7 @@ When creating a new result variable, any previous variable with the same name wi
 
 
 .. list-table:: Variables Using EFI_CAPSULE_REPORT_GUID
-   :name: variables-using-efi-capsule-report-guid-services-runtime-services
+   :name: variables-using-efi-capsule-report-guid
    :widths: 30 30 40
    :class: longtable 
 
@@ -2209,7 +2209,7 @@ When creating a new result variable, any previous variable with the same name wi
      - CHAR16[11]  (no zero terminator)
 
 
-.. _efi-capsule-report-guid-services-runtime-services:
+.. _efi-capsule-report-guid:
 
 EFI_CAPSULE_REPORT_GUID
 $$$$$$$$$$$$$$$$$$$$$$$
@@ -2222,7 +2222,7 @@ $$$$$$$$$$$$$$$$$$$$$$$
       {0xb6, 0xec, 0x16, 0xb0, 0xf6, 0x98, 0x21, 0xf3 }};
 
 
-.. _structure-of-the-capsule-processing-result-variable-services-runtime-services:
+.. _structure-of-the-capsule-processing-result-variable:
 
 Structure of the Capsule Processing ResultVariable
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2255,7 +2255,7 @@ CapsuleProcessed
 CapsuleStatus
   Result of the capsule processing. Exact interpretation of any error code may depend upon type of capsule processed.
 
-.. _additional-structure-when-capsuleguid-is-efi_firmware_management_capsule_id_guid-services-runtime-services:
+.. _additional-structure-when-capsuleguid-is-efi_firmware_management_capsule_id_guid:
 
 Additional Structure When CapsuleGuid is EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   
@@ -2294,7 +2294,7 @@ CapsuleTarget
   This field will contain a zero-terminated CHAR16 string containing the text representation of the device path of device publishing Firmware Management Protocol (if present). In case where device path is not present and the target is not otherwise known to firmware, or when payload was blocked by policy, or skipped, this field is required to contain a single 16-bit zero character which is included in *VariableTotalSize*.
 
 
-.. _additional-structure-when-capsuleguid-is-efi_json_capsule_id_guid-services-runtime-services:
+.. _additional-structure-when-capsuleguid-is-efi_json_capsule_id_guid:
 
 Additional Structure When CapsuleGuid is EFI_JSON_CAPSULE_ID_GUID
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2333,7 +2333,7 @@ Resp
 
 
 .. list-table:: Status Codes Returned in CapsuleStatus
-   :name: variables-using-efi_capsule_report_guid-services-runtime-services
+   :name: variables-using-efi_capsule_report_guid
    :widths: 15 45
    :class: longtable 
 

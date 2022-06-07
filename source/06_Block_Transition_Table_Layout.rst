@@ -1,13 +1,13 @@
 
 
-.. _block-translation-table-btt-layout-block-transition-table-layout:
+.. _block-translation-table-btt-layout:
 
 Block Translation Table (BTT) Layout
 ====================================
 
 This specification defines the Block Translation Table (BTT) metadata layout. The following sub-sections outline the BTT format that is utilized on the media, the data structures involved, and a detailed description of how SW is to interpret the BTT layout. 
 
-.. _block-translation-table-btt-background-block-transition-table-layout:
+.. _block-translation-table-btt-background:
 
 Block Translation Table (BTT) Background
 ----------------------------------------
@@ -19,7 +19,7 @@ Any namespace being utilized for block storage may contain a Block Translation T
 
 .. figure:: Images/Block_Transition_Table_Layout-2.png
    :width: 85%   
-   :name: btt-layout-in-a-btt-arena-block-transition-table-layout
+   :name: btt-layout-in-a-btt-arena
 
    The BTT Layout in a BTT Arena
 
@@ -29,12 +29,12 @@ Each arena contains the layout shown in Figure 6-1 (above), the primary info blo
 
 .. figure:: Images/Block_Transition_Table_Layout-3.png
    :width: 85% 
-   :name:  btt-with-multiple-arenas-in-a-large-namespace-block-transition-table-layout
+   :name:  btt-with-multiple-arenas-in-a-large-namespace
 
    A BTT With Multiple Arenas in a Large Namespace
 
 
-.. _block-translation-table-btt-data-structures-block-transition-table-layout:
+.. _block-translation-table-btt-data-structures:
 
 Block Translation Table (BTT) Data Structures
 ---------------------------------------------
@@ -86,7 +86,7 @@ BTT Info Block
 
 
 Sig
-  Signature of the BTT Index Block data structure. Shall be   “BTT_ARENA_INFO\0\0”.
+  Signature of the BTT Index Block data structure. Shall be   "BTT_ARENA_INFO\0\0".
 
 UUID
   UUID identifying this BTT instance. A new UUID is created each time the initial BTT Arenas are written. This value shall be identical across all BTT Info Blocks within all arenas within a namespace.
@@ -152,10 +152,10 @@ The existence of a valid BTT Info Block is used to determine whether a namespace
 Each BTT Arena contains two BTT Info Blocks, a primary copy at the beginning of the BTT Arena, at address offset 0 , and ends with an identical backup BTT Info Block, in the highest block available in the arena aligned on a EFI_BTT_ALIGNMENT boundary. When writing the BTT layout, implementations shall write out the info blocks from the highest arena to the lowest, writing the backup info block and other BTT data structures before writing the primary info block. Writing the layout in this manner shall ensure that a valid BTT layout is only detected after the entire layout has been written.
 
 
-.. _btt-map-entry-block-transition-table-layout:
+.. _btt-map-entry:
 
 BTT Map Entry
-############
+##############
 
 .. code-block::
 
@@ -184,7 +184,7 @@ The BTT Map area is indexed by the pre-map LBA and each entry in the map contain
 The **Error** and **Zero** bits indicate conditions that cannot both be true at the same time, so that combination is used to indicate a *normal* map entry, where no error or zeroed block is indicated. The error condition is indicated only when the **Error** bit is set and the **Zero** bit is clear, with similar logic for the zero block condition. When neither condition is indicated, both **Error** and **Zero** are set to indicate a map entry in its normal, non-error state. This leaves the case where both **Error** and **Zero** are bits are zero, which is the initial state of all map entries when the BTT layout is first written. Both bits zero means that the map entry contains the initial *identity* mapping where the pre-map LBA is mapped to the same post-map LBA. Defining the map this way allows an implementation to leverage the case where the initial contents of the namespace is known to be zero, requiring no writes to the map when writing the layout. This can greatly improve the layout time since the map is the largest BTT data structure written during layout.
 
 
-.. _btt-flog-block-transition-table-layout:
+.. _btt-flog:
 
 BTT Flog
 ########
@@ -220,12 +220,12 @@ Seq0
 
 .. figure:: Images/Block_Transition_Table_Layout-4.png
    :width: 50%
-   :name: cyclic-sequence-numbers-for-flog-entries-block-transition-table-layout
-   
-   Cyclic Sequence Numbers for Flog Entries
+   :name: cyclic-sequence-numbers-for-flog-entries
 
-|
-Lba1  
+
+   **Cyclic Sequence Numbers for Flog Entries**
+
+Lba1
   Alternate lba entry
 
 OldMap1
@@ -243,7 +243,7 @@ Seq1
 The BTT Flog is so named to illustrate that it is both a free list and a log, rolled into one data structure. The Flog size is determined by the **NFree** field in the BTT Info Block which determines how many of these flog entries there are. The flog location is the highest address in the arena after space for the backup info block and alignment requirements have been taken in account.
 
 
-.. _btt-data-area-block-transition-table-layout:
+.. _btt-data-area:
 
 BTT Data Area 
 #############
@@ -251,7 +251,7 @@ BTT Data Area
 Starting from the low address to high, the BTT Data Area starts immediately after the BTT Info Block and extends to the beginning of the BTT Map data structure. The number of internal data blocks that can be stored in an arena is calculated by first calculating the necessary space required for the BTT Info Blocks, map, and flog (plus any alignment required), subtracting that amount from the total arena size, and then calculating how many blocks fit into the resulting space.
 
 
-.. _nvdimm-label-protocol-address-abstraction-guid-block-transition-table-layout:
+.. _nvdimm-label-protocol-address-abstraction-guid:
 
 NVDIMM Label Protocol Address Abstraction Guid
 ##############################################
@@ -266,7 +266,7 @@ This version of the BTT layout and behavior is collectively described by the Add
        {0x8a,0xc9,0x17,0x23,0x92,0x82,0xd3,0xf8}
 
 
-.. _btt-theory-of-operation-block-transition-table-layout:
+.. _btt-theory-of-operation:
 
 BTT Theory of Operation
 -----------------------
@@ -284,7 +284,7 @@ The BTT data structures do not support an **InternalLbaSize** smaller than 512 b
 Once these administrative choices above are determined, the namespace is divided up into *arenas*, as described in the **BTT Arenas** section, where each arena uses the same values for **ExternalLbaSize**, **InternalLbaSize**, and **Nfree**. 
 
 
-.. _btt-arenas-block-transition-table-layout:
+.. _btt-arenas:
 
 BTT Arenas
 ##########
@@ -329,19 +329,19 @@ Within an arena, the number of bytes required for the BTT Map is one entry for e
 The number of concurrent writes allowed for an arena is based on the **NFree** value chosen at BTT layout time. For example, choosing **NFree** of 256 means the BTT Arena shall have 256 free blocks to use for in-flight write operations. Since BTT Arenas each have **NFree** free blocks, the number of concurrent writes allowed in a namespace may be larger when there are multiple arenas and the writes are spread out between multiple arenas.
 
 
-.. _atomicity-of-data-blocks-in-an-arena-block-transition-table-layout:
+.. _atomicity-of-data-blocks-in-an-arena:
 
 Atomicity of Data Blocks in an Arena
 ####################################
 
 The primary reason for the BTT is to provide failure atomicity when writing data blocks, so that any write of a single block cannot be torn by interruptions such as power loss. The BTT provides this by maintaining a pool of free blocks which are not part of the capacity advertised to software layers above the BTT software. The BTT Data Area is large enough to hold the advertised capacity as well as the pool of free blocks. The BTT software manages the blocks in the BTT Data Area as a list of *internal* LBAs, which are block numbers only visible internally to the BTT software. The block numbers that make up the advertised capacity are known as *external* LBAs, and at any given point in time, each one of those external LBAs is mapped by the BTT Map to one of the blocks in the BTT Data Area. Each block write done by the BTT software starts by allocating one of the free blocks, writing the data to it, and only when that block is fully persistent (including any flushes required), are steps taken to make that block active, as outlined in the **BTT Theory of Operations - Write Path** section.
 
-The BTT Flog (a combination of a free list and a log) is at the heart of the atomic updates when writing blocks. The “quiet” state of a BTT Flog, when no in-flight writes are happening and no recovery steps are outstanding, is that the **NFree** free blocks currently available for writes are contained in the OldMap fields in the Flog entries. A write shall use one of those Flog entries to find a free block to write to, and then the Lba and NewMap fields in the Flog are used as a *write-ahead-log* for the BTT Map update when the data portion of the write is complete, as described in the **Validating the Flog at start-up** section.
+The BTT Flog (a combination of a free list and a log) is at the heart of the atomic updates when writing blocks. The "quiet" state of a BTT Flog, when no in-flight writes are happening and no recovery steps are outstanding, is that the **NFree** free blocks currently available for writes are contained in the OldMap fields in the Flog entries. A write shall use one of those Flog entries to find a free block to write to, and then the Lba and NewMap fields in the Flog are used as a *write-ahead-log* for the BTT Map update when the data portion of the write is complete, as described in the **Validating the Flog at start-up** section.
 
 It is up to run-time logic in the BTT software to ensure that only one Flog entry is in use at a time, and that any reads still executing on the block indicated by the OldMap entry have finished before starting a write using that block.
 
 
-.. _atomicity-of-btt-data-structures-block-transition-table-layout:
+.. _atomicity-of-btt-data-structures:
 
 Atomicity of BTT Data Structures
 ################################
@@ -364,7 +364,7 @@ For the BTT Flog, each entry is double-sized, with two complete copies of every 
 For the BTT Data Area, all block writes can be thought of as *allocating writes*, where an inactive block is chosen from the free list maintained by the Flog, and only after the new data written to that block is fully persistent, that block is made active atomically by updating the Flog and Map entries as described in the **Write Path** section.
 
 
-.. _writing-the-initial-btt-layout-block-transition-table-layout:
+.. _writing-the-initial-btt-layout:
 
 Writing the Initial BTT layout
 ##############################
@@ -382,7 +382,7 @@ The BTT Map in each arena is initialized to zeros. Zero entries in the map indic
 The BTT Flog in each arena is initialized by starting with all zeros for the entire flog area, setting the **Lba0** field in each flog entry to unique pre-map LBAs, zero through **NFree - 1**, and both **OldMap0** and **NewMap0** fields in each flog entry are set to one of the remaining internal LBAs. For example, flog entry zero would have Lba0 set to 0, and **OldMap0** and **NewMap0** both set to the first internal LBA not represented in the map (since there are **ExternalNLba** entries in the map, the next available internal LBA is equal to **ExternalNLba**).
 
 
-.. _validating-btt-arenas-at-start-up-block-transition-table-layout:
+.. _validating-btt-arenas-at-start-up:
 
 Validating BTT Arenas at start-up
 #################################
@@ -424,7 +424,7 @@ The following tests shall pass before software considers the BTT layout to be va
     * The backup BTT Info Block is valid. Since the primary copy      is bad, software shall copy the contents of the valid backup      BTT Info Block down to the primary BTT Info Block before      validation of all of the BTT Info Blocks in all of the arenas can complete successfully.
 
 
-.. _validating-the-flog-entries-at-start-up-block-transition-table-layout:
+.. _validating-the-flog-entries-at-start-up:
 
 Validating the Flog entries at start-up
 #######################################
@@ -446,7 +446,7 @@ The following steps are executed for each flog entry in each arena, to recover a
 #.  If the adjusted map entry from the previous step does not   match the NewMap field in the Flog entry, and it matches the  OldMap field, then an interrupted BTT Map update has been detected. The recovery step is to write the NewMap field to   the BTT Map entry indexed by the Flog entry Lba field.
 
 
-.. _read-path-block-transition-table-layout:
+.. _read-path:
 
 Read Path
 #########
@@ -472,12 +472,12 @@ in the **Figure: BTT Read Path Overview** below:
 
 .. figure:: Images/Block_Transition_Table_Layout-5.png
    :width: 85%
-   :name:  btt-read-path-overview-block-transition-table-layout
+   :name:  btt-read-path-overview
   
    BTT Read Path Overview
 
 
-.. _write-path-block-transition-table-layout:
+.. _write-path:
 
 Write Path
 ##########
@@ -504,6 +504,6 @@ a single block of data while utilizing the BTT as is illustrated in the **Figure
 
 .. figure:: Images/Block_Transition_Table_Layout-6.png
    :width: 120% 
-   :name: btt-write-path-overview-block-transition-table-layout
+   :name: btt-write-path-overview
 
    BTT Write Path Overview

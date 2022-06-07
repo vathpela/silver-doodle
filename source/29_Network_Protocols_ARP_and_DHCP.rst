@@ -1,12 +1,12 @@
 
 
-.. _network-protocols-arp-dhcp-dns-http-and-rest-network-protocols-arp-and-dhcp:
+.. _network-protocols-arp-dhcp-dns-http-and-rest:
 
 Network Protocols — ARP, DHCP, DNS, HTTP and REST
 ==================================================
 
 
-.. _arp-protocol-network-protocols-arp-and-dhcp:
+.. _arp-protocol:
 
 ARP Protocol
 ------------
@@ -16,10 +16,10 @@ This section defines the EFI Address Resolution Protocol (ARP) Protocol interfac
 -  ARP Service Binding Protocol (ARPSBP)
 -  ARP Protocol (ARP)
 
-ARP provides a generic implementation of the Address Resolution Protocol that is described in RFCs 826 and 1122. For RFCs can be found see “Links to UEFI-Related Documents” (*uefi.org/uefi*) under the heading “IETF” (RFCs 826 and 1122) for details for code of ICMP message.
+ARP provides a generic implementation of the Address Resolution Protocol that is described in RFCs 826 and 1122. For RFCs can be found see "Links to UEFI-Related Documents" (*uefi.org/uefi*) under the heading "IETF" (RFCs 826 and 1122) for details for code of ICMP message.
 
 
-.. _efi-arp-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _efi-arp-service-binding-protocol:
 
 EFI_ARP_SERVICE_BINDING_PROTOCOL
 #################################
@@ -29,7 +29,7 @@ EFI_ARP_SERVICE_BINDING_PROTOCOL
 
 The ARPSBP is used to locate communication devices that are supported by an ARP driver and to create and destroy instances of the ARP child protocol driver.
 
-The EFI Service Binding Protocol in  :ref:`efi-services-binding-overview` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the ARP.
+The EFI Service Binding Protocol in  :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the ARP.
 
 
 **GUID**
@@ -58,7 +58,7 @@ Before a network application terminates execution, every successful call to the
 **NOTE**: *All the network addresses that are described in* EFI_ARP_PROTOCOL *are stored in network byte order. Both incoming and outgoing ARP packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*. 
 
 
-.. _efi-arp-protocol-network-protocols-arp-and-dhcp:
+.. _efi-arp-protocol:
 
 EFI_ARP_PROTOCOL
 #################
@@ -125,7 +125,7 @@ The *EFI_ARP* *_PROTOCOL* defines a set of generic ARP services that can be used
 **NOTE**: Add() *and* Delete() *are typically used for administrative purposes, such as denying traffic to and from a specific remote machine, preventing ARP requests from coming too fast, and providing static address pairs to save time*. Find() *is also used to update an existing ARP cache entry*.
 
 
-.. _efi-arp-protocol-configure-network-protocols-arp-and-dhcp:
+.. _efi-arp-protocol-configure:
 
 EFI_ARP_PROTOCOL.Configure()
 #############################
@@ -154,7 +154,7 @@ This
  A pointer to the *EFI_ARP* *_PROTOCOL* instance.
 
 ConfigData
- A pointer to the *EFI_ARP* *_CONFIG_DATA* structure. Type *EFI_ARP* *_CONFIG_DATA* is defined in “Related Definitions” below.
+ A pointer to the *EFI_ARP* *_CONFIG_DATA* structure. Type *EFI_ARP* *_CONFIG_DATA* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -181,7 +181,7 @@ Once a protocol type and station address have been assigned to this ARP instance
    }   EFI_ARP_CONFIG_DATA;
 
 SwAddressType
- 16-bit protocol type number in host byte order. For more information see “Links to UEFI-Related Documents” (*uefi.org/uefi*) under the heading “16-bit protocol type numbers”.
+ 16-bit protocol type number in host byte order. For more information see "Links to UEFI-Related Documents" (*uefi.org/uefi*) under the heading "16-bit protocol type numbers".
 
 SwAddressLength
  Length in bytes of the station’s protocol address to register.
@@ -218,7 +218,7 @@ RetryTimeOut
      - Storage for the new *StationAddress* could not be allocated.
 
 
-.. _efi-arp-protocol-add-network-protocols-arp-and-dhcp:
+.. _efi-arp-protocol-add:
 
 EFI_ARP_PROTOCOL.Add()
 #######################
@@ -251,8 +251,8 @@ This
  A pointer to the *EFI_ARP* *_PROTOCOL* instance..
 
 DenyFlag
- | Set to **TRUE** if this entry is a “deny” entry. 
- | Set to **FALSE** if this entry is a “normal” entry.
+ | Set to **TRUE** if this entry is a "deny" entry. 
+ | Set to **FALSE** if this entry is a "normal" entry.
 
 TargetSwAddress
  Pointer to a protocol address to add (or deny). May be set to **NULL** if *DenyFlag* is **TRUE**.
@@ -277,12 +277,12 @@ Default ARP cache timeout values are not covered in most network protocol specif
 
 The *Add()* function can insert the following two types of entries into the ARP cache:
 
--  “Normal” entries
--  “Deny” entries
+-  "Normal" entries
+-  "Deny" entries
 
-“Normal” entries must have both a *TargetSwAddress* and *TargetHwAddress* and are used to resolve network protocol addresses into network hardware addresses. Entries are keyed by *TargetSwAddress.* Each *TargetSwAddress* can have only one *TargetHwAddress.* A *TargetHwAddress* may be referenced by multiple *TargetSwAddress* entries. 
+"Normal" entries must have both a *TargetSwAddress* and *TargetHwAddress* and are used to resolve network protocol addresses into network hardware addresses. Entries are keyed by *TargetSwAddress.* Each *TargetSwAddress* can have only one *TargetHwAddress.* A *TargetHwAddress* may be referenced by multiple *TargetSwAddress* entries. 
 
-“Deny” entries may have a *TargetSwAddress* or a *TargetHwAddress,* but not both. These entries tell the ARP driver to ignore any traffic to and from (and to) these addresses. If a request comes in from an address that is being denied, then the request is ignored. 
+"Deny" entries may have a *TargetSwAddress* or a *TargetHwAddress,* but not both. These entries tell the ARP driver to ignore any traffic to and from (and to) these addresses. If a request comes in from an address that is being denied, then the request is ignored. 
 
 If a normal entry to be added matches a deny entry of this driver, *Overwrite* decides whether to remove the matching deny entry. On the other hand, an existing normal entry can be removed based on the value of *Overwrite* if a deny entry to be added matches the existing normal entry. Two entries are matched only when they have the same addresses or when one of the normal entry addresses is the same as the address of a deny entry.
 
@@ -311,7 +311,7 @@ If a normal entry to be added matches a deny entry of this driver, *Overwrite* d
 
 
 
-.. efi-arp-protocol-find-network-protocols-arp-and-dhcp:
+.. efi-arp-protocol-find:
 
 EFI_ARP_PROTOCOL.Find()
 ########################
@@ -358,7 +358,7 @@ EntryCount
  The number of ARP cache entries that are found by the specified criteria.
 
 Entries
- Pointer to the buffer that will receive the ARP cache entries. Type *EFI_ARP* *_FIND_DATA* is defined in “Related Definitions” below.
+ Pointer to the buffer that will receive the ARP cache entries. Type *EFI_ARP* *_FIND_DATA* is defined in "Related Definitions" below.
 
 Refresh
  Set to **TRUE** to refresh the timeout value of the matching ARP cache entry.
@@ -393,8 +393,8 @@ Size
  Length in bytes of this entry.
 
 DenyFlag
- | Set to **TRUE** if this entry is a “deny” entry.
- | Set to **FALSE** if this entry is a “normal” entry. 
+ | Set to **TRUE** if this entry is a "deny" entry.
+ | Set to **FALSE** if this entry is a "normal" entry. 
 
 StaticFlag
  | Set to **TRUE** if this entry will not time out.
@@ -431,7 +431,7 @@ SwAddressLength
      - The ARP driver instance has not been configured.
 
 
-.. _efi-arp-protocol-delete-network-protocols-arp-and-dhcp:
+.. _efi-arp-protocol-delete:
 
 EFI_ARP_PROTOCOL.Delete()
 ##########################
@@ -489,7 +489,7 @@ The Delete() function removes specified ARP cache entries.
      - The ARP driver instance has not been configured.
 
 
-.. _efi-arp-protocol-flush-network-protocols-arp-and-dhcp:
+.. _efi-arp-protocol-flush:
 
 EFI_ARP_PROTOCOL.Flush()
 ########################
@@ -539,7 +539,7 @@ The *Flush()* function deletes all dynamic entries from the ARP cache that match
      - The ARP driver instance has not been configured.
 
 
-.. _efi-arp-protocol-request-network-protocols-arp-and-dhcp:
+.. _efi-arp-protocol-request:
 
 EFI_ARP_PROTOCOL.Request()
 ##########################
@@ -614,7 +614,7 @@ If the address to be resolved is already in the ARP cache and resolved, then the
      - The requested conversion is not supported in this implementation or configuration.
 
 
-.. _efi-arp-protocol-cancel-network-protocols-arp-and-dhcp:
+.. _efi-arp-protocol-cancel:
 
 EFI_ARP_PROTOCOL.Cancel()
 #########################
@@ -674,7 +674,7 @@ The *Cancel()* function aborts the previous ARP request (identified by *This,* *
      - The request is not issued by *EFI_ARP* *_PROTOCOL.Request().*
  
 
-.. _efi-dhcpv4-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dhcpv4-protocol:
 
 EFI DHCPv4 Protocol
 -------------------
@@ -682,7 +682,7 @@ EFI DHCPv4 Protocol
 This section provides a detailed description of the *EFI_DHCP4_PROTOCOL* and the *EFI_DHCP4_SERVICE_BINDING_PROTOCOL.* The EFI DHCPv4 Protocol is used to collect configuration information for the EFI IPv4 Protocol drivers and to provide DHCPv4 server and PXE boot server discovery services.
 
 
-.. _efi-dhcp4-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-service-binding-protocol:
 
 EFI_DHCP4_SERVICE_BINDING_PROTOCOL
 ##################################
@@ -711,7 +711,7 @@ After a successful call to the *EFI_DHCP4_SERVICE_BINDING_PROTOCOL* *.CreateChil
 Before a network application or driver terminates execution, every successful call to the *EFI_DHCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function must be matched with a call to the *EFI_DHCP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
-.. _efi-dhcp4-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol:
 
 EFI_DHCP4_PROTOCOL
 ##################
@@ -789,7 +789,7 @@ The EFI_DHCP4_PROTOCOL is used to collect configuration information for the EFI 
 All the IPv4 addresses that are described in *EFI_DHCP4_PROTOCOL* are stored in network byte order. Both incoming and outgoing DHCP packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order 
 
 
-.. _efi-dhcp4-protocol-getmodedata-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-getmodedata:
 
 EFI_DHCP4_PROTOCOL.GetModeData()
 ################################
@@ -818,7 +818,7 @@ This
  Pointer to the *EFI_DHCP4_PROTOCOL* instance.
 
 Dhcp4ModeData
- Pointer to storage for the *EFI_DHCP4_MODE_DATA* structure. Type *EFI_DHCP4_MODE_DATA* is defined in “Related Definitions” below.
+ Pointer to storage for the *EFI_DHCP4_MODE_DATA* structure. Type *EFI_DHCP4_MODE_DATA* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -859,22 +859,21 @@ ClientMacAddress
  The local hardware address.
 
 ServerAddress
- The server IP address that is providing the DHCP service to this client.
+  The server IP address that is providing the DHCP service to this client.
 
 RouterAddress
- The router IP address that was acquired from the DHCP server. May be zero if the server does not offer this address.
+  The router IP address that was acquired from the DHCP server. May be zero if the server does not offer this address.
 
 SubnetMask
- The subnet mask of the connected network that was acquired from the DHCP server.
+  The subnet mask of the connected network that was acquired from the DHCP server.
 
 LeaseTime
- The lease time (in 1-second units) of the configured IP address. The value 0xFFFFFFFF means that the lease time is infinite. A default lease of 7 days is used if the DHCP server does not provide a value.
+  The lease time (in 1-second units) of the configured IP address. The value 0xFFFFFFFF means that the lease time is infinite. A default lease of 7 days is used if the DHCP server does not provide a value.
 
 ReplyPacket
- The cached latest DHCPACK or DHCPNAK or BOOTP REPLY packet. May be **NULL** if no packet is cached.
+  The cached latest DHCPACK or DHCPNAK or BOOTP REPLY packet. May be NULL if no packet is cached.
 
-| 
-The *EFI_DHCP4_MODE_DATA* structure describes the operational data of the current DHCP procedure.
+The EFI_DHCP4_MODE_DATA structure describes the operational data of the current DHCP procedure.
 
 
 .. code-block::
@@ -899,32 +898,32 @@ The *EFI_DHCP4_MODE_DATA* structure describes the operational data of the curren
 
 .. list-table:: DHCP4 Enumerations
    :widths: 15 45
-   :name: dhcp4-enumerations-network-protocols-arp-and-dhcp
+   :name: dhcp4-enumerations
    :class: longtable 
 
    * - Field
      - Description
-   * - *Dhcp4Stopped*
-     - The EFI DHCPv4 Protocol driver is stopped and *EFI_DHCP4_PROTOCOL* *.Configure()* needs to be called. The rest of the *EFI_DHCP4_MODE_DATA* structure is undefined in this state.
-   * - *Dhcp4Init*
-     - The EFI DHCPv4 Protocol driver is inactive and *EFI_DHCP4_PROTOCOL* *.Start()* needs to be called. The rest of the *EFI_DHCP4_MODE_DATA* structure is undefined in this state.
-   * - *Dhcp4Selecting*
-     - The EFI DHCPv4 Protocol driver is collecting DHCP offer packets from DHCP servers. The rest of the *EFI_DHCP4_MODE_DATA* structure is undefined in this state.
-   * - *Dhcp4Requesting*
-     - The EFI DHCPv4 Protocol driver has sent the request to the DHCP server and is waiting for a response. The rest of the *EFI_DHCP4_MODE_DATA* structure is undefined in this state.
-   * - *Dhcp4Bound*
-     - The DHCP configuration has completed. All of the fields in the *EFI_DHCP4_MODE_DATA* structure are defined.
-   * - *Dhcp4Renewing*
-     - The DHCP configuration is being renewed and another request has been sent out, but it has not received a response from the server yet. All of the fields in the *EFI_DHCP4_MODE_DATA* structure are available but may change soon.
-   * - *Dhcp4Rebinding*
-     - The DHCP configuration has timed out and the EFI DHCPv4 Protocol driver is trying to extend the lease time. The rest of the *EFI_DHCP4_MODE* structure is undefined in this state.
-   * - *Dhcp4InitReboot*
-     - The EFI DHCPv4 Protocol driver is initialized with a previously allocated or known IP address. *EFI_DHCP4_PROTOCOL* *.Start()* needs to be called to start the configuration process. The rest of the *EFI_DHCP4_MODE_DATA* structure is undefined in this state.
-   * - *Dhcp4Rebooting*
-     - The EFI DHCPv4 Protocol driver is seeking to reuse the previously allocated IP address by sending a request to the DHCP server. The rest of the *EFI_DHCP4_MODE_DATA* structure is undefined in this state.
+   * - Dhcp4Stopped
+     - The EFI DHCPv4 Protocol driver is stopped and EFI_DHCP4_PROTOCOL.Configure() needs to be called. The rest of the EFI_DHCP4_MODE_DATA structure is undefined in this state.
+   * - Dhcp4Init
+     - The EFI DHCPv4 Protocol driver is inactive and EFI_DHCP4_PROTOCOL.Start() needs to be called. The rest of the EFI_DHCP4_MODE_DATA structure is undefined in this state.
+   * - Dhcp4Selecting
+     - The EFI DHCPv4 Protocol driver is collecting DHCP offer packets from DHCP servers. The rest of the EFI_DHCP4_MODE_DATA structure is undefined in this state.
+   * - Dhcp4Requesting
+     - The EFI DHCPv4 Protocol driver has sent the request to the DHCP server and is waiting for a response. The rest of the EFI_DHCP4_MODE_DATA structure is undefined in this state.
+   * - Dhcp4Bound
+     - The DHCP configuration has completed. All of the fields in the EFI_DHCP4_MODE_DATA structure are defined.
+   * - Dhcp4Renewing
+     - The DHCP configuration is being renewed and another request has been sent out, but it has not received a response from the server yet. All of the fields in the EFI_DHCP4_MODE_DATA structure are available but may change soon.
+   * - Dhcp4Rebinding
+     - The DHCP configuration has timed out and the EFI DHCPv4 Protocol driver is trying to extend the lease time. The rest of the EFI_DHCP4_MODE structure is undefined in this state.
+   * - Dhcp4InitReboot
+     - The EFI DHCPv4 Protocol driver is initialized with a previously allocated or known IP address. EFI_DHCP4_PROTOCOL.Start() needs to be called to start the configuration process. The rest of the EFI_DHCP4_MODE_DATA structure is undefined in this state.
+   * - Dhcp4Rebooting
+     - The EFI DHCPv4 Protocol driver is seeking to reuse the previously allocated IP address by sending a request to the DHCP server. The rest of the EFI_DHCP4_MODE_DATA structure is undefined in this state.
 
 
-*EFI_DHCP4_STATE* defines the DHCP operational states that are described in RFC 2131, which can be obtained at “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “RFC 2131”. 
+EFI_DHCP4_STATE defines the DHCP operational states that are described in RFC 2131, which can be obtained at "Links to UEFI-Related Documents" ( http://uefi.org/uefi) under the heading "RFC 2131". 
 
 A variable number of EFI DHCPv4 Protocol driver instances can coexist but they share the same state machine. More precisely, each communication device has a separate DHCP state machine if there are multiple communication devices. Each EFI DHCPv4 Protocol driver instance that is created by the same EFI DHCPv4 Service Binding Protocol driver instance shares the same state machine. In this document, when we refer to the state of EFI DHCPv4 Protocol driver, we actually refer to the state of the communication device from which the current EFI DHCPv4 Protocol Driver instance is created.
 
@@ -975,7 +974,7 @@ Option
      - *This* is **NULL**.
 
 
-.. _efi-dhcp4-protocol-configure-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-configure:
 
 EFI_DHCP4_PROTOCOL.Configure()
 ##############################
@@ -1004,7 +1003,7 @@ This
  Pointer to the *EFI_DHCP4_PROTOCOL* instance.
 
 Dhcp4CfgData
- Pointer to the *EFI_DHCP4_CONFIG_DATA.* Type *EFI_DHCP4_CONFIG_DATA* is defined in “Related Definitions” below.
+ Pointer to the *EFI_DHCP4_CONFIG_DATA.* Type *EFI_DHCP4_CONFIG_DATA* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -1301,7 +1300,7 @@ The DHCP packet option data structure is used to reference option data that is p
      - An unexpected system or network error occurred. 
 
 
-.. _efi-dhcp4-protocol-start-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-start:
 
 EFI_DHCP4_PROTOCOL.Start()
 ##########################
@@ -1370,7 +1369,7 @@ Refer to RFC 2131 for precise state transitions during this process. At the time
      - There was a media error.
 
 
-.. _efi-dhcp4-protocol-renewrebind-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-renewrebind:
 
 EFI_DHCP4_PROTOCOL.RenewRebind()
 ################################
@@ -1433,7 +1432,7 @@ If no response is received before the try count is exceeded (the *RequestTryCoun
      - An unexpected network or system error occurred.
 
 
-.. _efi-dhcp4-protocol-release-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-release:
 
 EFI_DHCP4_PROTOCOL.Release()
 ############################
@@ -1487,7 +1486,7 @@ After a successful call to this function, the EFI DHCPv4 Protocol driver returns
      - An unexpected network or system error occurred.
 
 
-.. _efi-dhcp4-protocol-stop-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-stop:
 
 EFI_DHCP4_PROTOCOL.Stop()
 #########################
@@ -1534,7 +1533,7 @@ The *Stop()* function is used to stop the DHCP configuration process. After this
      - There was a media error.
 
 
-.. _efi-dhcp4-protocol-build-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-build:
 
 EFI_DHCP4_PROTOCOL.Build()
 ##########################
@@ -1613,7 +1612,7 @@ The *Build()* function is used to assemble a new packet from the original packet
        | • Both *DeleteCount* and *AppendCount* are zero and *NewPacket* is not **NULL**.
 
 
-.. _efi-dhcp4-protocol-transmitreceive-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-transmitreceive:
 
 EFI_DHCP4_PROTOCOL.TransmitReceive()
 ####################################
@@ -1642,7 +1641,7 @@ This
  Pointer to the *EFI_DHCP4_PROTOCOL* instance.
 
 Token
- Pointer to the *EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN* structure. Type *EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN* is defined in “Related Definitions” below.
+ Pointer to the *EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN* structure. Type *EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -1673,7 +1672,7 @@ The *TransmitReceive()* function is used to transmit a DHCP packet and optionall
 
   
 Status
- The completion status of transmitting and receiving. Possible values are described in the “Status Codes Returned” table below. When *CompletionEvent* is *NULL,* this status is the same as the one returned by the *TransmitReceive()* function.
+ The completion status of transmitting and receiving. Possible values are described in the "Status Codes Returned" table below. When *CompletionEvent* is *NULL,* this status is the same as the one returned by the *TransmitReceive()* function.
 
 CompletionEvent
  If not *NULL,* the event that will be signaled when the collection process completes. If *NULL,* this function will busy-wait until the collection process competes.
@@ -1758,7 +1757,7 @@ ListenPort
      - Some other unexpected error occurred.
 
 
-.. _efi-dhcp4-protocol-parse-network-protocols-arp-and-dhcp:
+.. _efi-dhcp4-protocol-parse:
 
 EFI_DHCP4_PROTOCOL.Parse()
 ##########################
@@ -1800,7 +1799,7 @@ PacketOptionList
 
 **Description**
 
-The *Parse()* function is used to retrieve the option list from a DHCP packet. If **OptionCount* isn’t zero, and there is enough space for all the DHCP options in the *Packet,* each element of *PacketOptionList* is set to point to somewhere in the *Packet->Dhcp4.Option* where a new DHCP option begins. If RFC3396 is supported, the caller should reassemble the parsed DHCP options to get the finial result. If **OptionCount* is zero or there isn’t enough space for all of them, the number of DHCP options in the *Packet* is returned in OptionCount.
+The Parse() function is used to retrieve the option list from a DHCP packet. If \*OptionCount isn’t zero, and there is enough space for all the DHCP options in the Packet, each element of PacketOptionList is set to point to somewhere in the Packet->Dhcp4.Option where a new DHCP option begins. If RFC3396 is supported, the caller should reassemble the parsed DHCP options to get the finial result. If \*OptionCount is zero or there isn’t enough space for all of them, the number of DHCP options in the Packet is returned in OptionCount.
 
 
 **Status Codes Returned**
@@ -1812,20 +1811,20 @@ The *Parse()* function is used to retrieve the option list from a DHCP packet. I
    * - EFI_SUCCESS
      - The packet was successfully parsed.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:
-       | • *This* is **NULL**.
-       | • *Packet* is **NULL**.
-       | • *Packet* is not a well-formed DHCP packet.
-       | • *OptionCount* is **NULL**.
+     - | One or more of the following conditions is TRUE:
+       | • This is NULL.
+       | • Packet is NULL.
+       | • Packet is not a well-formed DHCP packet.
+       | • OptionCount is NULL.
    * - EFI_BUFFER_TOO_SMALL
-     - | One or more of the following conditions is **TRUE**:
-       | • * *OptionCount* is smaller than the number of options that were found in the *Packet.* 
-       | • *PacketOptionList* is **NULL**.
+     - | One or more of the following conditions is TRUE:
+       | • \*OptionCount is smaller than the number of options that were found in the Packet. 
+       | • PacketOptionList is NULL.
    * - EFI_OUT_OF_RESOURCE
      - The packet is failed to parse because of resource shortage. 
 
 
-.. _efi-dhcp6-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol:
 
 EFI DHCP6 Protocol
 ------------------
@@ -1833,13 +1832,13 @@ EFI DHCP6 Protocol
 This section provides a detailed description of the *EFI_DHCP6_PROTOCOL* and the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.*
 
 
-.. _dhcp6-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _dhcp6-service-binding-protocol:
 
 DHCP6 Service Binding Protocol
 ##############################
 
 
-.. _efi-dhcp6-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-service-binding-protocol:
 
 EFI_DHCP6_SERVICE_BINDING_PROTOCOL
 ##################################
@@ -1868,13 +1867,13 @@ After a successful call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.CreateChild()
 Before a network application or driver terminates execution, every successful call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
 
 
-.. _dhcp6-protocol-network-protocols-arp-and-dhcp:
+.. _dhcp6-protocol:
 
 DHCP6 Protocol
 ##############
 
 
-.. _efi-dhcp6-protocol:
+.. _efi_dhcp6_protocol:
 
 EFI_DHCP6_PROTOCOL
 ##################
@@ -1949,7 +1948,7 @@ The EFI DHCPv6 Protocol is used to get IPv6 addresses and other configuration pa
 **NOTE:** *Byte Order: All the IPv6 addresses that are described in* EFI_DHCP6_PROTOCOL *are stored in network byte order. Both incoming and outgoing DHCPv6 packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order* 
 
 
-.. _efi-dhcp6-protocol-getmodedata-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-getmodedata:
 
 EFI_DHCP6_PROTOCOL.GetModeData ()
 #################################
@@ -1979,7 +1978,7 @@ This
   Pointer to the *EFI_DHCP6_PROTOCOL* instance.
 
 Dhcp6ModeData
-  Pointer to the DHCPv6 mode data structure. The caller is responsible for freeing this structure and each reference buffer. Type *EFI_DHCP6_MODE_DATA* is defined in “Related Definitions” below.
+  Pointer to the DHCPv6 mode data structure. The caller is responsible for freeing this structure and each reference buffer. Type *EFI_DHCP6_MODE_DATA* is defined in "Related Definitions" below.
 
 Dhcp6ConfigData
   Pointer to the DHCPv6 configuration data structure. The caller is responsible for freeing this structure and each reference buffer. Type *EFI_DHCP6_CONFIG_DATA* is defined in *EFI_DHCP6_PROTOCOL.Configure().*
@@ -2109,11 +2108,11 @@ An IA which carries assigned temporary address.
    }  EFI_DHCP6_STATE;
 
 
-The Table below, :ref:`field-descriptions-network-protocols-arp-and-dhcp` , describes the fields in the above enumeration.
+The Table below, :ref:`field-descriptions` , describes the fields in the above enumeration.
 
 .. list-table:: Field Descriptions
    :widths: 15 45
-   :name: field-descriptions-network-protocols-arp-and-dhcp
+   :name: field-descriptions
    :class: longtable
 
    * - *Dhcp6Init*
@@ -2231,7 +2230,7 @@ MessageType
        | • Both *Dhcp6ConfigData* and *Dhcp6ModeData* are **NULL**.
 
 
-.. _efi-dhcp6-protocol-configure-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-configure:
 
 EFI_DHCP6_PROTOCOL.Configure ()
 ###############################
@@ -2259,7 +2258,7 @@ This
   Pointer to the *EFI_DHCP6_PROTOCOL* instance.
 
 Dhcp6CfgData
-  Pointer to the DHCPv6 configuration data structure. Type *EFI_DHCP6_CONFIG_DATA* is defined in “Related Definitions” below.
+  Pointer to the DHCPv6 configuration data structure. Type *EFI_DHCP6_CONFIG_DATA* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -2317,7 +2316,7 @@ RapidCommit
   If *TRUE,* the EFI DHCPv6 Protocol instance will send Solicit packet with Rapid Commit option. Otherwise, Rapid Commit option will not be included in Solicit packet. Rapid Commit option can not be specified through OptionList parameter.
 
 SolicitRetransmission
-  Parameter to control Solicit packet retransmission behavior. Type *EFI_DHCP6_RETRANSMISSION* is defined in “Related Definition” below. The buffer can be freed after *EFI_DHCP6_PROTOCOL.* *Configure()* returns.
+  Parameter to control Solicit packet retransmission behavior. Type *EFI_DHCP6_RETRANSMISSION* is defined in "Related Definition" below. The buffer can be freed after *EFI_DHCP6_PROTOCOL.* *Configure()* returns.
 
 .. code-block::
 
@@ -2358,7 +2357,7 @@ NewPacket
 
 .. list-table:: Callback Return Values
    :widths: 15 45 
-   :name: callback-return-values-network-protocols-arp-and-dhcp
+   :name: callback-return-values
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -2499,7 +2498,7 @@ Mrd
      - An unexpected system or network error occurred.                   
 
 
-.. _efi-dhcp6-protocol-start-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-start:
 
 EFI_DHCP6_PROTOCOL.Start ()
 ###########################
@@ -2560,7 +2559,7 @@ The *Start()* function starts the DHCPv6 S.A.R.R process. This function can be c
      - There was a media error.
 
 
-.. _efi-dhcp6-protocol-inforequest-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-inforequest:
 
 EFI_DHCP6_PROTOCOL.InfoRequest ()
 #################################
@@ -2609,7 +2608,7 @@ OptionList
   List of other DHCPv6 options. These options will be appended to the Option Request option. The caller is responsible for freeing this buffer. Type is defined in *EFI_DHCP6_PROTOCOL.GetModeData().*
 
 Retransmission
-  Parameter to control Information Request packet retransmission behavior. Type *EFI_DHCP6_RETRANSMISSION* is defined in “Related Definition” below. The buffer can be freed after *EFI_DHCP6_PROTOCOL.InfoRequest()* returns.
+  Parameter to control Information Request packet retransmission behavior. Type *EFI_DHCP6_RETRANSMISSION* is defined in "Related Definition" below. The buffer can be freed after *EFI_DHCP6_PROTOCOL.InfoRequest()* returns.
 
 TimeoutEvent
   If not *NULL,* this event is signaled when the information request exchange aborted because of no response. If *NULL,* the function call is a blocking operation; and it will return after the information-request exchange process finish or aborted by users.
@@ -2689,7 +2688,7 @@ Packet
      - The DHCPv6 information request exchange process aborted by user.
 
 
-.. _efi-dhcp6-protocol-renewrebind-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-renewrebind:
 
 EFI_DHCP6_PROTOCOL.RenewRebind ()
 #################################
@@ -2755,7 +2754,7 @@ The *RenewRebind* () function is used to manually extend the valid and preferred
      - The DHCPv6 renew/rebind exchange process aborted by user. 
 
 
-.. _efi-dhcp6-protocol-decline-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-decline:
 
 EFI_DHCP6_PROTOCOL.Decline ()
 #############################
@@ -2818,7 +2817,7 @@ The *Decline* () function is used to manually decline the assignment of IPv6 add
      - The DHCPv6 decline exchange process aborted by user.
 
 
-.. _efi-dhcp6-protocol-release-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-release:
 
 EFI_DHCP6_PROTOCOL.Release ()
 #############################
@@ -2882,7 +2881,7 @@ The *Release* () function is used to manually release the one or more IPv6 addre
      - The DHCPv6 release exchange process aborted by user. 
 
 
-.. _efi-dhcp6-protocol-stop-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-stop:
 
 EFI_DHCP6_PROTOCOL.Stop ()
 ##########################
@@ -2929,7 +2928,7 @@ The *Stop* () function is used to stop the DHCPv6 S.A.R.R process. If this funct
      - There was a media error.
 
 
-.. _efi-dhcp6-protocol-parse-network-protocols-arp-and-dhcp:
+.. _efi-dhcp6-protocol-parse:
 
 EFI_DHCP6_PROTOCOL.Parse ()
 ###########################
@@ -2993,7 +2992,7 @@ The *Parse()* function is used to retrieve the option list in the DHCPv6 packet.
      - \* *OptionCount* is smaller than the number of options that were found in the *Packet.*
 
 
-.. _efi-dnsv4-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dnsv4-protocol:
 
 EFI DNSv4 Protocol
 ------------------
@@ -3004,7 +3003,7 @@ This section defines the EFI Domain Name Service Binding Protocol interface. It 
 -  DNSv4 Protocol (DNSv4)
 
 
-.. _efi-dns4-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dns4-service-binding-protocol:
 
 EFI_DNS4_SERVICE_BINDING_PROTOCOL
 #################################
@@ -3014,7 +3013,7 @@ EFI_DNS4_SERVICE_BINDING_PROTOCOL
 
 The DNSv4SB is used to locate communication devices that are supported by a DNS driver and to create and destroy instances of the DNS child protocol driver.
 
-The EFI Service Binding Protocol in :ref:`efi-services-binding-overview` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the DNSv4.
+The EFI Service Binding Protocol in :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the DNSv4.
 
 
 **GUID**
@@ -3037,7 +3036,7 @@ Before a network application terminates execution, every successful call to the 
 **NOTE**: *All the network addresses that are described in* EFI_DNS4_PROTOCOL *are stored in network byte order. Both incoming and outgoing DNS packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*.
 
 
-.. _efi-dns4-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol:
 
 EFI_DNS4_PROTOCOL
 #################
@@ -3078,7 +3077,7 @@ As stated above, all instances of EFI_DNS4_Protocol will utilize a common DNS ca
    }  EFI_DNS4_PROTOCOL;
 
 
-.. _efi-dns4-protocol-getmodedata-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol-getmodedata:
 
 EFI_DNS4_PROTOCOL.GetModeData()
 ###############################
@@ -3180,7 +3179,7 @@ EnableDnsCache
   If *TRUE,* enable DNS cache function for this DNS instance. If *FALSE,* all DNS query will not lookup local DNS cache.
 
 Protocol
-  Use the protocol number defined in “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “ IANA Protocol Numbers”. Only TCP or UDP are supported, and other protocol values are invalid. An implementation can choose to support only UDP, or both TCP and UDP.
+  Use the protocol number defined in "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading " IANA Protocol Numbers". Only TCP or UDP are supported, and other protocol values are invalid. An implementation can choose to support only UDP, or both TCP and UDP.
 
 StationIp
   If *UseDefaultSetting* is **FALSE** indicates the station address to use.
@@ -3236,7 +3235,7 @@ Timeout
      - Failed to allocate needed resources.
 
 
-.. _efi-dns4-protocol-configure-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol-configure:
 
 EFI_DNS4_PROTOCOL.Configure()
 #############################
@@ -3296,7 +3295,7 @@ DnsConfigData
      - Second call to *Configure()* with *DnsConfigData.* To reconfigure the instance the caller must call *Configure()* with NULL first to return driver to unconfigured state. 
 
 
-.. _efi-dns4-protocol-hostnametoip-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol-hostnametoip:
 
 EFI_DNS4_PROTOCOL.HostNameToIp()
 ################################
@@ -3491,7 +3490,7 @@ The *HostNameToIp ()* function is used to translate the host name to host IP add
      - This instance has not been started.
 
 
-.. _efi-dns4-protocol-iptohostname-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol-iptohostname:
 
 EFI_DNS4_PROTOCOL.IpToHostName()
 ################################
@@ -3557,7 +3556,7 @@ The *IpToHostName ()* function is used to translate the host address to host nam
      - Failed to allocate needed resources. 
 
 
-.. _efi-dns4-protocol-generallookup-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol-generallookup:
 
 EFI_DNS4_PROTOCOL.GeneralLookUp()
 #################################
@@ -3630,7 +3629,7 @@ Token
      - Failed to allocate needed resources.
 
 
-.. _efi-dns4-protocol-updatednscache-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol-updatednscache:
 
 EFI_DNS4_PROTOCOL.UpdateDnsCache()
 ##################################
@@ -3693,7 +3692,7 @@ The *UpdateDnsCache()* function is used to add/delete/modify DNS cache entry. DN
      - The DNS cache entry already exists and Override is not **TRUE**.
 
 
-.. _efi-dns4-protocol-poll-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol-poll:
 
 EFI_DNS4_PROTOCOL.Poll()
 ########################
@@ -3746,7 +3745,7 @@ In some systems, the periodic timer event in the managed network driver may not 
      - Data was dropped out of the transmit and/or receive queue. Consider increasing the polling rate.
 
 
-.. _efi-dns4-protocol-cancel-network-protocols-arp-and-dhcp:
+.. _efi-dns4-protocol-cancel:
 
 EFI_DNS4_PROTOCOL.Cancel()
 ##########################
@@ -3816,22 +3815,22 @@ This section defines the EFI DNSv6 (Domain Name Service version 6) Protocol. It 
 -  DNSv6 Protocol (DNSv6)
 
 
-.. _dns6-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _dns6-service-binding-protocol:
 
 DNS6 Service Binding Protocol
 #############################
 
-.. _efi-dns6-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dns6-service-binding-protocol:
+
 
 EFI_DNS6_SERVICE_BINDING_PROTOCOL
-################################
-
+#################################
 
 **Summary**
 
 The DNSv6SB is used to locate communication devices that are supported by a DNS driver and to create and destroy instances of the DNS child protocol driver. 
 
-The EFI Service Binding Protocol in  :ref:`efi-services-binding-overview` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the DNSv6.
+The EFI Service Binding Protocol in  :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the DNSv6.
 
 
 **GUID**
@@ -3854,13 +3853,13 @@ Before a network application terminates execution, every successful call to the 
 **NOTE**: *All the network addresses that are described in* EFI_DNS6_PROTOCOL *are stored in network byte order. Both incoming and outgoing DNS packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*.
 
 
-.. _dns6-protocol-network-protocols-arp-and-dhcp:
+.. _dns6-protocol:
 
 DNS6 Protocol
 #############
 
 
-.. _efi-dns6-protocol-network-protocols-arp-and-dhcp:
+.. _efi-dns6-protocol:
 
 EFI_DNS6_PROTOCOL
 #################
@@ -3902,7 +3901,7 @@ As stated above, all instances of EFI_DNS6_Protocol will utilize a common DNS ca
    }  EFI_DNS6_PROTOCOL;
 
 
-.. _efi-dns6-protocol-getmodedata-network-protocols-arp-and-dhcp:
+.. _efi-dns6-protocol-getmodedata:
 
 EFI_DNS6_PROTOCOL.GetModeData()
 ###############################
@@ -3997,7 +3996,7 @@ EnableDnsCache
   If *TRUE,* enable DNS cache function for this DNS instance. If *FALSE,* all DNS query will not lookup local DNS cache.
 
 Protocol
-  Use the protocol number defined in Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “IANA Protocol Numbers”. Only TCP or UDP are supported, and other protocol values are invalid. An implementation can choose to support only UDP, or both TCP and UDP.
+  Use the protocol number defined in Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "IANA Protocol Numbers". Only TCP or UDP are supported, and other protocol values are invalid. An implementation can choose to support only UDP, or both TCP and UDP.
 
 StationIp
   The local IP address to use. Set to zero to let the underlying IPv6 driver choose a source address. If not zero it must be one of the configured IP addresses in the underlying IPv6 driver.
@@ -4057,7 +4056,7 @@ Timeout
      - Failed to allocate needed resources.
 
 
-.. _efi-dns6-protocol-configure-network-protocols-arp-and-dhcp:
+.. _efi-dns6-protocol-configure:
 
 EFI_DNS6_PROTOCOL.Configure()
 #############################
@@ -4119,7 +4118,7 @@ DnsConfigData
      - Second call to *Configure()* with *DnsConfigData.* To reconfigure the instance the caller must call *Configure()* with **NULL** first to return driver to unconfigured state. 
 
 
-.. _efi-dns6-protocol-hostnametoip-network-protocols-arp-and-dhcp: 
+.. _efi-dns6-protocol-hostnametoip: 
 
 EFI_DNS6_PROTOCOL.HostNameToIp()
 ################################
@@ -4316,7 +4315,7 @@ The *HostNameToIp ()* function is used to translate the host name to host IP add
      - Failed to allocate needed resources.
 
 
-.. _efi-dns6-protocol-iptohostname-network-protocols-arp-and-dhcp:
+.. _efi-dns6-protocol-iptohostname:
 
 EFI_DNS6_PROTOCOL.IpToHostName()
 ################################
@@ -4382,7 +4381,7 @@ The *IpToHostName ()* function is used to translate the host address to host nam
      - Failed to allocate needed resources.
 
 
-.. _efi-dns6-protocol-generallookup-network-protocols-arp-and-dhcp:
+.. _efi-dns6-protocol-generallookup:
 
 EFI_DNS6_PROTOCOL.GeneralLookUp()
 #################################
@@ -4455,7 +4454,7 @@ Token
      - Failed to allocate needed resources.
 
 
-.. _efi-dns6-protocol-updatednscache-network-protocols-arp-and-dhcp:
+.. _efi-dns6-protocol-updatednscache:
 
 EFI_DNS6_PROTOCOL.UpdateDnsCache()
 ##################################
@@ -4520,7 +4519,7 @@ The *UpdateDnsCache()* function is used to add/delete/modify DNS cache entry. DN
      - Failed to allocate needed resources. 
 
 
-.. _efi-dns6-protocol-poll-network-protocols-arp-and-dhcp:
+.. _efi-dns6-protocol-poll:
 
 EFI_DNS6_PROTOCOL.POLL()
 ########################
@@ -4575,7 +4574,7 @@ In some systems, the periodic timer event in the managed network driver may not 
      - Data was dropped out of the transmit and/or receive queue. Consider increasing the polling rate.
 
 
-.. _efi-dns6-protocol-cancel-network-protocols-arp-and-dhcp:
+.. _efi-dns6-protocol-cancel:
 
 EFI_DNS6_PROTOCOL.Cancel()
 ##########################
@@ -4644,13 +4643,13 @@ This section defines the EFI HTTP Protocol interface. It is split into the follo
 -  HTTP Protocol (HTTP)
 
 
-.. _http-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _http-service-binding-protocol:
 
 HTTP Service Binding Protocol
 #############################
 
 
-.. _efi-http-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _efi-http-service-binding-protocol:
 
 EFI_HTTP_SERVICE_BINDING_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4660,7 +4659,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The HTTPSB is used to locate communication devices that are supported by a HTTP driver and to create and destroy instances of the HTTP child protocol driver.
 
-The EFI Service Binding Protocol in  :ref:`efi-services-binding-overview` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the HTTP.
+The EFI Service Binding Protocol in  :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the HTTP.
 
 
 **GUID**
@@ -4681,13 +4680,13 @@ After a successful call to the *EFI_HTTP_SERVICE_BINDING_PROTOCOL.CreateChild()*
 Before a network application terminates execution, every successful call to the *EFI_HTTP_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the E *FI_HTTP_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
 
 
-.. _efi-http-protocol-specific-definitions-network-protocols-arp-and-dhcp:
+.. _efi-http-protocol-specific-definitions:
 
 EFI HTTP Protocol Specific Definitions
 ######################################
 
 
-.. _efi-http-protocol-network-protocols-arp-and-dhcp:
+.. _efi-http-protocol:
 
 EFI_HTTP_PROTOCOL
 #################
@@ -4746,7 +4745,7 @@ Poll
 The EFI HTTP protocol is designed to be used by EFI drivers and applications to create and transmit HTTP Requests, as well as handle HTTP responses that are returned by a remote host. This EFI protocol uses and relies on an underlying EFI TCP protocol.
 
 
-.. _efi-http-protocol-getmodedata-network-protocols-arp-and-dhcp:
+.. _efi-http-protocol-getmodedata:
 
 EFI_HTTP_PROTOCOL.GetModeData()
 ###############################
@@ -4776,7 +4775,7 @@ This
   Pointer to *EFI_HTTP_PROTOCOL* instance.
 
 HttpConfigData
-  Pointer to the buffer for operational parameters of this HTTP instance. Type *EFI_HTTP_CONFIG_DATA* is defined in “Related Definitions” below. It is the responsibility of the caller to allocate the memory for HttpConfigData and *HttpConfigData->AccessPoint.IPv6Node/IPv4Node.* In fact, it is recommended to allocate sufficient memory to record IPv6Node since it is big enough for all possibilities.
+  Pointer to the buffer for operational parameters of this HTTP instance. Type *EFI_HTTP_CONFIG_DATA* is defined in "Related Definitions" below. It is the responsibility of the caller to allocate the memory for HttpConfigData and *HttpConfigData->AccessPoint.IPv6Node/IPv4Node.* In fact, it is recommended to allocate sufficient memory to record IPv6Node since it is big enough for all possibilities.
 
 
 **Description**
@@ -4886,7 +4885,7 @@ LocalPort
   Local port to be used in every TCP connection opened by this instance.
 
 
-.. _efi-http-protocol-configure-network-protocols-arp-and-dhcp:
+.. _efi-http-protocol-configure:
 
 EFI_HTTP_PROTOCOL.Configure()
 #############################
@@ -4954,7 +4953,7 @@ No other EFI HTTP function can be executed by this instance until the *Configure
      - One or more options in *ConfigData* are not supported in the implementation. 
 
 
-.. _efi-http-protocol-request-network-protocols-arp-and-dhcp:
+.. _efi-http-protocol-request:
 
 EFI_HTTP_PROTOCOL.Request()
 ###########################
@@ -5194,7 +5193,7 @@ FieldValue
      - The HTTP method is not supported in current implementation.
 
 
-.. _efi-http-protocol-cancel-network-protocols-arp-and-dhcp:
+.. _efi-http-protocol-cancel:
 
 EFI_HTTP_PROTOCOL.Cancel()
 ##########################
@@ -5250,7 +5249,7 @@ The *Cancel()* function aborts a pending HTTP request or response transaction. I
      - The implementation does not support this function.
 
 
-.. _efi-http-protocol-response-network-protocols-arp-and-dhcp:
+.. _efi-http-protocol-response:
 
 EFI_HTTP_PROTOCOL.Response()
 ############################
@@ -5314,7 +5313,7 @@ If the HTTP driver does not have an open underlying TCP connection with the host
      - An open TCP connection is not present with the host specified by response URL.
  
 
-.. _efi-http-protocol-poll-network-protocols-arp-and-dhcp:
+.. _efi-http-protocol-poll:
 
 EFI_HTTP_PROTOCOL.Poll()
 ########################
@@ -5359,7 +5358,7 @@ The *Poll()* function can be used by network drivers and applications to increas
      - This EFI HTTP Protocol instance has not been started.
 
 
-.. _usage-examples-network-protocols-arp-and-dhcp:
+.. _usage-examples:
 
 Usage Examples
 $$$$$$$$$$$$$$
@@ -5681,7 +5680,7 @@ Here is an example of a client making a HTTP Request to download a driver bundle
    return EFI_SUCCESS;
  }
 
-.. _http_utilities-protocol-network-protocols-arp-and-dhcp:
+.. _http_utilities-protocol:
 
 HTTP Utilities Protocol
 ########################
@@ -5692,7 +5691,7 @@ HTTP Utilities Protocol
 This section defines the EFI HTTP Utilities Protocol interface.
 
 
-.. _efi_http_utilities-protocol-network-protocols-arp-and-dhcp:
+.. _efi_http_utilities-protocol:
 
 EFI_HTTP_UTILITIES_PROTOCOL
 ###########################
@@ -5733,7 +5732,7 @@ Parse
 The EFI HTTP utility protocol is designed to be used by EFI drivers and applications to parse HTTP headers from a byte stream. This driver is neither dependent on network connectivity, nor the existence of an underlying network infrastructure.
 
 
-.. _efi-http-utilities-protocol-build-network-protocols-arp-and-dhcp:
+.. _efi-http-utilities-protocol-build:
 
 EFI_HTTP_UTILITIES_PROTOCOL.Build()
 ###################################
@@ -5814,7 +5813,7 @@ The *Build()* function is used to manage the headers portion of an HTTP message 
        | *This* is **NULL**
 
 
-.. _efi-http-utilities-protocol-parse-network-protocols-arp-and-dhcp:
+.. _efi-http-utilities-protocol-parse:
 
 EFI_HTTP_UTILITIES_PROTOCOL.Parse()
 ###################################
@@ -5881,7 +5880,7 @@ The *Parse()* function is used to transform data stored in *HttpHeader* into a l
        | • *FieldCount* is **NULL** 
 
 
-.. _efi-rest-support-overview-network-protocols-arp-and-dhcp:
+.. _efi-rest-support-overview:
 
 EFI REST Support Overview
 -------------------------
@@ -5895,7 +5894,7 @@ EFI REST and EFI REST EX protocols are not required to coexist on a platform, sy
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-2.png
    :width: 600 px 
-   :name: efi-rest-support-single-protocol-network-protocols-arp-and-dhcp
+   :name: efi-rest-support-single-protocol
 
    EFI REST Support, Single Protocol  
 
@@ -5907,12 +5906,12 @@ Multiple EFI REST(EX) driver instances can be installed on a platform to communi
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-3.png
    :width: 800 px  
-   :name: efi-rest-support-multiple-protocols-network-protocols-arp-and-dhcp 
+   :name: efi-rest-support-multiple-protocols 
 
    EFI REST Support, Multiple Protocols
 
 
-.. _efi-rest-support-scenario-1-platform-management-network-protocols-arp-and-dhcp:
+.. _efi-rest-support-scenario-1-platform-management:
 
 EFI REST Support Scenario 1 (PlatformManagement)
 ################################################
@@ -5923,12 +5922,12 @@ The following figure represents a platform which has BMC on board, with the REST
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-4.png
    :width: 140%   
-   :name: efi-rest-support-bmc-on-board-network-protocols-arp-and-dhcp
+   :name: efi-rest-support-bmc-on-board
 
    EFI REST Support, BMC on Board
 
 
-.. _efi-rest-support-scenario-2-platform-management-network-protocols-arp-and-dhcp:
+.. _efi-rest-support-scenario-2-platform-management:
 
 EFI REST Support Scenario 2 (PlatformManagement)
 ################################################
@@ -5938,7 +5937,7 @@ The following figure represents a platform which uses remote Redfish service for
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-5.png
    :width: 160% 
-   :name: efi-rest-support-redfish-service-network-protocols-arp-and-dhcp
+   :name: efi-rest-support-redfish-service
 
    EFI REST Support, Redfish Service
 
@@ -5948,12 +5947,12 @@ A variety of possible EFI REST(EX) protocol usages are delineated as below. The 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-6.png
    :width: 180% 
-   :name: efi-rest-support-protocol-usages-network-protocols-arp-and-dhcp
+   :name: efi-rest-support-protocol-usages
 
    EFI REST Support, Protocol Usages
 
 
-.. _efi-rest-protocol-network-protocols-arp-and-dhcp:
+.. _efi-rest-protocol:
 
 EFI REST Protocol
 #################
@@ -5961,7 +5960,7 @@ EFI REST Protocol
 This section defines the EFI REST Protocol interface.
 
 
-.. _efi-rest-protocol-definitions-network-protocols-arp-and-dhcp:
+.. _efi-rest-protocol-definitions:
 
 EFI REST Protocol Definitions
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -6005,7 +6004,7 @@ GetServiceTime
 The EFI REST protocol is designed to be used by EFI drivers and applications to send and receive resources from a RESTful service. This protocol abstracts REST (Representational State Transfer) client functionality. This EFI protocol could be implemented to use an underlying EFI HTTP protocol, or it could rely on other interfaces that abstract HTTP access to the resources.
 
 
-.. _efi-rest-protocol-sendreceive-network-protocols-arp-and-dhcp:
+.. _efi-rest-protocol-sendreceive:
 
 EFI_REST_PROTOCOL.SendReceive()
 ###############################
@@ -6067,7 +6066,7 @@ It’s the REST protocol’s responsibility to handle HTTP layer details and ret
 
 
 
-.. _efi-rest-protocol-getservicetime-network-protocols-arp-and-dhcp:
+.. _efi-rest-protocol-getservicetime:
 
 EFI_REST_PROTOCOL.GetServiceTime()
 ##################################
@@ -6112,7 +6111,7 @@ The *GetServiceTime()* function is an optional interface to obtain the current t
      - An unexpected system or network error occurred.
 
 
-.. _efi-rest-ex-protocol-network-protocols-arp-and-dhcp:
+.. _efi-rest-ex-protocol:
 
 EFI REST EX Protocol
 ####################
@@ -6123,13 +6122,13 @@ This section defines the EFI REST EX Protocol interfaces. It is split into the f
 -  REST EX Protocol (REST EX) 
 
 
-.. _rest-ex-service-binding-protocol-network-protocols-arp-and-dhcp:
+.. _rest-ex-service-binding-protocol:
 
 REST EX Service Binding Protocol
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-.. _efi_rest_ex_service_binding-protocol-network-protocols-arp-and-dhcp:
+.. _efi_rest_ex_service_binding-protocol:
 
 EFI_REST_EX_SERVICE_BINDING_PROTOCOL
 ####################################
@@ -6160,13 +6159,13 @@ After a successful call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.CreateChild
 Before a REST service client application terminates execution, every successful call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
-.. _rest-ex-protocol-specific-definitions-network-protocols-arp-and-dhcp:
+.. _rest-ex-protocol-specific-definitions:
 
 REST EX Protocol Specific Definitions
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-.. _efi-rest-ex-protocol-network-protocols-arp-and-dhcp:
+.. _efi_rest_ex_protocol:
 
 EFI_REST_EX_PROTOCOL
 ####################
@@ -6226,7 +6225,7 @@ EventService
 The REST EX protocol is designed to use by REST service client applications or drivers to communicate with REST service. REST EX protocol enhances the REST protocol and provides comprehensive interfaces to REST service clients. Akin to REST protocol, REST EX driver instance uses HTTP message for the REST request and response. However, the underlying mechanism of REST EX is not necessary to be HTTP-aware. The underlying mechanism could be any protocols according to the REST service mechanism respectively. REST EX protocol could be used to communicate with In-band or Out-of-band REST service depends on the platform-specific implementation.
 
 
-.. _efi-rest-ex-protocol-sendreceive-network-protocols-arp-and-dhcp:
+.. _efi-rest-ex-protocol-sendreceive:
 
 EFI_REST_EX_PROTOCOL.SendReceive()
 ##################################
@@ -6276,7 +6275,7 @@ Refer to `EFI REST Protocol Definitions`_  for the details.
      - Receiving response message fail due to timeout.
 
 
-.. _efi-rest-ex-protocol-getservice-network-protocols-arp-and-dhcp:
+.. _efi-rest-ex-protocol-getservice:
 
 EFI_REST_EX_PROTOCOL.GetService()
 #################################
@@ -6312,7 +6311,7 @@ RestExServiceInfo
 
 This function returns the information of REST service provided by this REST EX driver instance. The information such as the type of REST service and the access mode of REST EX driver instance (In-band or Out-of-band) are described in *EFI_REST_EX_SERVICE_INFO* structure. For the vendor-specific REST service, vendor-specific REST service information is returned in VendorSpecifcData. Besides the REST service information provided by REST EX driver instance, *EFI_DEVICE_PATH_PROTOCOL* of the REST service is also provided on the handle of REST EX driver instance. 
 
-EFI REST client can get the information of REST service from REST service EFI device path node in *EFI_DEVICE_PATH_PROTOCOL* . *EFI_DEVICE_PATH_PROTOCOL* which installed on REST EX driver instance indicates where the REST service is located, such as BMC Device Path, IPV4, IPV6 or others. Refer to :ref:`rest-service-device-path-protocols-device-path-protocol` for details of the REST service device path node, which is the sub-type (Sub-type = 32) of Messaging Device Path (type 3). 
+EFI REST client can get the information of REST service from REST service EFI device path node in *EFI_DEVICE_PATH_PROTOCOL* . *EFI_DEVICE_PATH_PROTOCOL* which installed on REST EX driver instance indicates where the REST service is located, such as BMC Device Path, IPV4, IPV6 or others. Refer to :ref:`rest-service-device-path` for details of the REST service device path node, which is the sub-type (Sub-type = 32) of Messaging Device Path (type 3). 
 
 REST EX driver designer is well know what REST service this REST EX driver instance intends to communicate with. The designer also well know this driver instance is used to talk to BMC through specific platform mechanism or talk to REST server through UEFI HTTP protocol. REST EX driver is responsible to fill up the correct information in *EFI_REST_EX_SERVICE_INFO. EFI_REST_EX_SERVICE_INFO* is referred by EFI REST clients to pickup the proper EFI REST EX driver instance to get and set resource. GetService() is a basic and mandatory function which must be able to use even Configure() is not invoked in previously.
 
@@ -6504,7 +6503,7 @@ SendReceiveTimeout
      - This function is not supported in this REST EX Protocol driver instance.
 
 
-.. _efi-rest-ex-protocol-getmodedata-network-protocols-arp-and-dhcp:
+.. _efi-rest-ex-protocol-getmodedata:
 
 EFI_REST_EX_PROTOCOL.GetModeData()
 ##################################
@@ -6566,7 +6565,7 @@ This function returns the current configuration of EFI REST EX child instance. T
      - The configuration of this instance is not set yet. *Configure()* must be executed and return successfully prior to invoke this function        
 
 
-.. _efi-rest-ex-protocol-configure-network-protocols-arp-and-dhcp:
+.. _efi-rest-ex-protocol-configure:
 
 EFI_REST_EX_PROTOCOL.Configure()
 ################################
@@ -6628,7 +6627,7 @@ Below illustrations show the usage cases of using different EFI REST EX child in
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-7.png
    :width: 220%
-   :name: -network-protocols-arp-and-dhcp
+   :name: 
 
 | 
 
@@ -6637,7 +6636,7 @@ In the above case, EFI REST Client A and B use HTTP-aware EFI REST EX driver ins
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-8.png
    :width: 120% 
-   :name:    -network-protocols-arp-and-dhcp
+   :name:    
 
 .. TODO: in the two figures above there is no caption with a name, hence no reference. 
 
@@ -6645,7 +6644,7 @@ In the above case, EFI REST Client A and B use HTTP-aware EFI REST EX driver ins
 In the above case, EFI REST Client A creates two EFI REST EX child instances and configures those child instances to connect to two BMCs respectively.
 
 
-.. _efi-rest-ex-protocol-asyncsendreceive-network-protocols-arp-and-dhcp:
+.. _efi-rest-ex-protocol-asyncsendreceive:
 
 EFI_REST_EX_PROTOCOL.AsyncSendReceive()
 #######################################
@@ -6749,7 +6748,7 @@ ResponseMessage
      - The configuration of this instance is not set yet. *Configure()* must be executed and returns successfully prior to invoke this function.             
 
 
-.. _efi-rest-ex-protocol-eventservice-network-protocols-arp-and-dhcp:
+.. _efi_rest_ex_protocol-eventservice:
 
 EFI_REST_EX_PROTOCOL.EventService()
 ###################################
@@ -6815,7 +6814,7 @@ REST EX Protocol driver instance must has capability to remove event subscriptio
 
 .. TODO: the phrase, above: "or event subscription has been delete from service" is not even very good English. (3rd row, right oclumn) ??
 
-.. _usage-example-http-aware-rest-ex-protocol-driver-instance-network-protocols-arp-and-dhcp:
+.. _usage-example-http-aware-rest-ex-protocol-driver-instance:
 
 Usage Example (HTTP-aware REST EX Protocol DriverInstance)
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -6959,12 +6958,12 @@ The following code example shows how a consumer of REST EX driver would use EFI 
      RestExService->DestroyChild (RestExService, RestExChild);
      return Status;
 
-.. _efi_rest_ex_protocol.asyncsendreceive-1-network-protocols-arp-and-dhcp:
+.. _efi_rest_ex_protocol.asyncsendreceive-1:
 
 EFI_REST_EX_PROTOCOL.AsyncSendReceive()
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-To those HTTP-aware underlying mechanisms of the REST EX Protocol driver instance and “respond-async” prefer header aware REST service, REST EX Protocol driver instance adds additional HTTP Prefer header field (Refer to IEFT RFC7240) which is set to “respond-async” in the *RequestMessage.* HTTP 202 Accepted Status Code is returned from REST service which indicates the REST request is accepted by REST service, however, the final result is left unknown. The way how REST service returns final response to REST EX Protocol driver instance is REST service implementation-specific and transparent to the REST client. Whether or not the REST service has a proper response to “respond-async” is REST service implementation-specific. AsyncSendReceive() must returns *EFI_UNSUPPORTED* if the REST service that the REST EX instance communicates with is incapable of asynchronous response.
+To those HTTP-aware underlying mechanisms of the REST EX Protocol driver instance and "respond-async" prefer header aware REST service, REST EX Protocol driver instance adds additional HTTP Prefer header field (Refer to IEFT RFC7240) which is set to "respond-async" in the *RequestMessage.* HTTP 202 Accepted Status Code is returned from REST service which indicates the REST request is accepted by REST service, however, the final result is left unknown. The way how REST service returns final response to REST EX Protocol driver instance is REST service implementation-specific and transparent to the REST client. Whether or not the REST service has a proper response to "respond-async" is REST service implementation-specific. AsyncSendReceive() must returns *EFI_UNSUPPORTED* if the REST service that the REST EX instance communicates with is incapable of asynchronous response.
 
 REST EX Protocol driver instance must returns *EFI_SUCCESS* to caller once it gets HTTP 202 Accepted Status Code from REST service. The HTTP Location header field can be returned in HTTP 202 Accepted Status Code. REST EX Protocol driver instance may create an EFI timer to poll the status of URI returned in HTTP Location header field. The content of URI which pointed by HTTP Location header is REST service implementation-specific and not defined in REST EX Protocol specification. REST EX Protocol driver instance provider should have knowledge about how to poll the status of returning resource from given HTTP Location header. 
 
@@ -6973,14 +6972,14 @@ The following flowchart describes the flow of establishing asynchronous REST req
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-9.png
    :width: 800 px
-   :name:     -network-protocols-arp-and-dhcp  
+   :name:       
 
 
 
 
 Once the asynchronous REST request is established, REST EX Protocol driver instance starts to poll the status of final response on the URI returned in HTTP Location header in HTTP 202 Accepted Status code.
 
-.. _efi_rest_ex_protocol.eventservice-1-network-protocols-arp-and-dhcp:
+.. _efi_rest_ex_protocol.eventservice-1:
 
 EFI_REST_EX_PROTOCOL.EventService()
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -6992,14 +6991,14 @@ The following flowchart describes the flow of subscribing to a REST Event servic
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-10.png
    :width: 300%   
-   :name:     -network-protocols-arp-and-dhcp
+   :name:     
 
 
 
 Once the REST request is submitted successfully and REST EX Protocol driver instance gets the HTTP 201, REST EX Protocol driver instance starts to monitor whether resource event change is pushed to REST EX Protocol driver instance from REST service.
 
 
-.. _efi-rest-ex-protocol-eventservice-network-protocols-arp-and-dhcp:
+.. _efi-rest-ex-protocol-eventservice:
 
 EFI_REST_EX_PROTOCOL.EventService()
 ###################################
@@ -7011,7 +7010,7 @@ The following flowchart describes the flow of subscribing to a REST Event servic
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-11.png
    :width: 1000 px
-   :name:     -network-protocols-arp-and-dhcp
+   :name:     
 
 
 Once the REST request is submitted successfully and REST EX Protocol driver instance gets the HTTP 201, REST EX Protocol driver instance starts to monitor whether resource event change is pushed to REST EX Protocol driver instance from REST service.
@@ -7019,16 +7018,16 @@ Once the REST request is submitted successfully and REST EX Protocol driver inst
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-12.png
    :width: 300%
-   :name:    -network-protocols-arp-and-dhcp 
+   :name:     
 
 
-.. _efi-rest-json-resource-to-c-structure-converter-network-protocols-arp-and-dhcp:
+.. _efi-rest-json-resource-to-c-structure-converter:
 
 EFI REST JSON Resource to C Structure Converter
 ###############################################
 
 
-.. -overview-network-protocols-arp-and-dhcp:
+.. -overview:
 
 Overview
 $$$$$$$$
@@ -7038,10 +7037,10 @@ EFI REST JSON Structure Protocol is designed as the centralized REST JSON Resour
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-13.png
    :width: 400%
-   :name:     -network-protocols-arp-and-dhcp
+   :name:     
 
 
-.. _efi-rest-json-structure-protocol-network-protocols-arp-and-dhcp:
+.. _efi-rest-json-structure-protocol:
 
 EFI REST JSON Structure Protocol 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -7093,7 +7092,7 @@ DestoryStructure
 *Each plug-in JSON resource to structure converter is required to register itself into* *EFI_REST_JSON_STRUCTURE_PROTOCOL.* The plug-in JSON resource to structure converter has to provide corresponding functions for *ToStructure(),* *ToJson()* and *DestoryStructure()* for the specific REST JSON resource. *EFI_REST_JSON_STRUCTURE_PROTOCOL* *maintains converter producer using the JSON resource type and version information when registration. The* *ToStructure(),* *ToJson()* and *DestoryStructure()* provided by *EFI_REST_JSON_STRUCTURE_PROTOCOL* is published to converter consumer for JSON-IN Structure-OUT and vice versa conversion. *EFI_REST_JSON_STRUCTURE_PROTOCOL* is responsible for dispatching consumer request to the proper converter producer.
 
 
-.. _efi-rest-json-structure-register-network-protocols-arp-and-dhcp:
+.. _efi-rest-json-structure-register:
 
 EFI_REST_JSON_STRUCTURE.Register ()
 ###################################
@@ -7236,7 +7235,7 @@ JsonResourceType
      - Not enough resource for the converter registration
 
 
-.. _efi-rest-json-structure-tostructure-network-protocols-arp-and-dhcp:
+.. _efi-rest-json-structure-tostructure:
 
 EFI_REST_JSON_STRUCTURE.ToStructure ()
 ######################################
@@ -7331,7 +7330,7 @@ JsonStructurePointer
      - No proper JSON resource to structure convert found. 
 
 
-.. _efi-rest-json-structure-tojson-network-protocols-arp-and-dhcp:
+.. _efi-rest-json-structure-tojson:
 
 EFI_REST_JSON_STRUCTURE.ToJson ()
 #################################
@@ -7389,7 +7388,7 @@ This functions converts the given REST JSON structure into REST JSON text format
      - No proper JSON structure convert found to convert JSON structure to JSON text format.
 
 
-.. _efi-rest-json-structure-destroystructure-network-protocols-arp-and-dhcp:
+.. _efi-rest-json-structure-destroystructure:
 
 EFI_REST_JSON_STRUCTURE.DestroyStructure ()
 ###########################################
@@ -7433,11 +7432,7 @@ This function destroys the JSON structure generated by *ToStructure()* function.
      - No proper JSON structure converter found to destroy JSON structure.
 
 
-.. _efi-redfish-json-structure-converter-network-protocols-arp-and-dhcp:
-
 EFI Redfish JSON Structure Converter
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-*For writing and using an EFI Redfish JSON Structure Converter, refer to*  :ref:`efi-redfish-json-structure-converter-efi-redfish-service-support` , *using the* EFI_REST_JSON_STRUCTURE_PROTOCOL *protocol*.
-
-  
+For writing and using an EFI Redfish JSON Structure Converter, see :numref:`efi-redfish-json-structure-converter`, using the EFI_REST_JSON_STRUCTURE_PROTOCOL protocol.

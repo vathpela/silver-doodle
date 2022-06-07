@@ -1,18 +1,14 @@
 
-.. _appendix-r-glossary-apx-r-glossary:
+.. _appendix-r-glossary:
 
-APPENDIX R — Glossary
+Appendix R — Glossary
 ======================
-
-
 
 \_ADR
    A reserved name in  See :ref:`acpi_glossary` name space.
    It refers to an address on a bus that has standard enumeration. An
    example would be PCI, where the enumeration method is described in
    the PCI Local Bus specification.
-
-
 
 \_CRS
    A reserved name in  See :ref:`acpi_glossary` name space.
@@ -21,8 +17,6 @@ APPENDIX R — Glossary
    fashion. \_CRS is how ACPI converts nonstandard devices into Plug
    and Play devices.
 
-
-
 \_HID
    A reserved name in  See :ref:`acpi_glossary` name space.
    It represents a device’s plug and play hardware ID and is stored
@@ -30,8 +24,6 @@ APPENDIX R — Glossary
    ACPI. However, a \_HID object must be used to describe any device
    that will be enumerated by the ACPI driver in the OS. This is how
    ACPI deals with non-Plug and Play devices.
-
-
 
 \_UID
    A reserved name in  See :ref:`acpi_glossary` name space.
@@ -42,8 +34,6 @@ APPENDIX R — Glossary
    that have the exact same  See `\_HID`_ 
    value.
 
-
-
 ACPI Device Path
    A  See :ref:`device-path_glossary` that is used to
    describe devices whose enumeration is not described in an
@@ -51,16 +41,12 @@ ACPI Device Path
    ACPI AML in the  See :ref:`acpi_glossary` name space;
    this type of node provides linkage to the ACPI name space.
 
-
-
 ACPI
    Refers to the Advanced Configuration and Power Interface
    Specification and to the concepts and technology it discusses. The
    specification defines a new interface to the system board that
    enables the operating system to implement operating
    system-directed power management and system configuration.
-
-
 
 Alt-GR Unicode
    Represents the character code of a key when the Alt-GR modifier
@@ -74,8 +60,6 @@ Alt-GR Unicode
    of key C1, , the value on the same keyboard often produces an á,
    which is a character code 0x00E1.
 
-
-
 Base Code (BC)
    The  See :ref:`pxe_glossary` Base Code, included as a
    core protocol in  See :ref:`efi_glossary` , is comprised
@@ -84,59 +68,41 @@ Base Code (BC)
    Discovery,  See :ref:`tftp_glossary` ) that are useful for
    remote booting machines.
 
-
-
 BC
    See  See `Base Code (BC)`_ 
-
-
 
 Big Endian
    A memory architecture in which the low-order byte of a multibyte
    datum is at the highest address, while the high-order byte is at
    the lowest address. See  TODO LINK See :ref:`littleendian_glossary` .
 
-
-
 BIOS Boot Specification Device Path
    A  See :ref:`device-path_glossary` that is used to point
    to boot legacy operating systems; it is based on the BIOS Boot
    Specification, Version 1.01.
-
-
 
 BIOS Parameter Block (BPB)
    The first block (sector) of a partition. It defines the type and
    location of the  See :ref:`fat-file-system_glossary` on a
    drive.
 
-
-
 BIOS
    Basic Input/Output System. A collection of low-level I/O service
    routines.
-
-
 
 Block I/O Protocol
    A protocol that is used during boot services to abstract mass
    storage devices. It allows boot services code to perform block I/O
    without knowing the type of a device or its controller.
 
-
-
 Block Size
    The fundamental allocation unit for devices that support the  See `Block I/O Protocol`_ . Not less than 512
    bytes. This is commonly referred to as sector size on hard disk
    drives.
 
-
-
 Boot Device
    The  See :ref:`device-handle_glossary` that corresponds
    to the device from which the currently executing image was loaded.
-
-
 
 Boot Manager
    The part of the firmware implementation that is responsible for
@@ -151,14 +117,10 @@ Boot Manager
    would determine what to load and, if multiple items are to be
    loaded, what the sequencing of such loads would be.
 
-
-
 Block Size
    The fundamental allocation unit for devices that support the Block
    I/O Protocol. Not less than 512 bytes. This is commonly referred
    to as sector size on disk drives.
-
-
 
 Boot Services Table
    A table that contains the firmware entry points for accessing boot
@@ -166,15 +128,11 @@ Boot Services Table
 and  TODO LINK See :ref:`memory-allocationservices_glossary` . The table is accessed through a
    pointer in the  See :ref:`system-table_glossary` .
 
-
-
 Boot Services Time
    The period of time between platform initialization and the call to
    *ExitBootServices()* . During this time,  TODO LINK See :ref:`uefidriver_glossary` and applications are loaded
    iteratively and the system boots from an ordered list of EFI OS
    loaders.
-
-
 
 Boot Services
    The collection of interfaces and protocols that are present in the
@@ -184,12 +142,8 @@ Boot Services
    access to platform capability. Boot services are terminated once
    the operating system takes control of the platform.
 
-
-
 BPB
    See  See `BIOS Parameter Block (BPB)`_ .
-
-
 
 BTT
    Block Translation Table: A software mechanism for adding single
@@ -201,105 +155,61 @@ BTT
    available when the Forms Processor is operating in a Disconnected
    state.*
 
-
-
 CIM
    See  See `Common Information Model (CIM)`_ .
-
-
 
 Cluster
    A collection of disk sectors. Clusters are the basic storage units
    for disk files. See  TODO LINK See :ref:`file-allocation-table(fat)_glossary` .
 
-
-
 COFF
    Common Object File Format, a standard file format for binary
    images.
 
-
-
 Coherency Domain
-   | (1) The global set of resources that is visible to at least one
-   processor in a platform.
-   | (2) The address resources of a system as seen by a processor. It
-   consists of both system memory and I/O space.
-
-
+   1. The global set of resources that is visible to at least one processor in a platform.
+   2. The address resources of a system as seen by a processor. It consists of both system memory and I/O space.
 
 Common Information Model (CIM)
    An object-oriented schema defined by the  See :ref:`dmtf_glossary` . CIM is an information model that
    provides a common way to describe and share management information
    enterprise-wide.
 
-
-
 Console I/O Protocol
-   A protocol that is used during  TODO LINK See :ref:`bootservices_glossary` to handle input and output of
-   text-based information intended for the system administrator. It
-   has two parts, a  TODO LINK See :ref:`simple-inputprotocol_glossary` that is used to obtain input
-   from the  See :ref:`consolein_glossary` device and a 
-   Simple Text Output Protocol. :ref:`TODO LINK 90431 in Glossary.rst`
-   to control text-based output devices. The `See Console I/O
-   Protocol. :ref:`TODO LINK 37656 in Glossary.rst`
-   I/O Protocol.
+   A protocol that is used during Boot Services to handle input and output of text-based information intended for the system administrator. It has two parts, a Simple Input Protocol that is used to obtain input from the ConsoleIn device and a Simple Text Output Protocol that is used to control text-based output devices. The Console I/O Protocol is also known as the EFI Console I/O Protocol.
 
-
+.. todo: need links above to match UEFI 2.9 source spec
 
 ConsoleIn
    The device handle that corresponds to the device used for user
    input in the boot services environment. Typically the system
    keyboard.
 
-
-
 ConsoleOut
    The device handle that corresponds to the device used to display
    messages to the user from the boot services environment. Typically
    a display screen.
 
-
-
 DBCS
    Double Byte Character Set.
 
-
-
 Desktop Management Interface (DMI)
-   | A platform management information framework, built by the `See
-   DMTF. :ref:`TODO LINK 49699 in Glossary.rst`
-   manageability for desktop and server computing platforms by
-   providing an interface that is:
-   | (1) independent of any specific desktop operating system,
-   network operating system, network protocol, management protocol,
-   processor, or hardware platform;
-   | (2) easy for vendors to implement; and
-   | (3) easily mapped to higher-level protocols.
-
-
+   | A platform management information framework, built by the DMTF and designed to provide manageability for desktop and server computing platforms by providing an interface that is:
+   | 1. independent of any specific desktop operating system, network operating system, network protocol, management protocol, processor, or hardware platform;
+   | 2. easy for vendors to implement; and
+   | 3. easily mapped to higher-level protocols.
 
 DMTF (formerly Desktop Management Task Force)
-   The DMTF is a standards organization comprised of companies from
-   all areas of the computer industry. DMTF creates open
-   manageability standards spanning diverse emerging and traditional
-   IT infrastructures including cloud, virtualization, network,
-   servers and storage.
-
-
+   The DMTF is a standards organization comprised of companies from all areas of the computer industry. DMTF creates open manageability standards spanning diverse emerging and traditional IT infrastructures including cloud, virtualization, network,servers and storage.
 
 Device Handle
    A handle points to a list of one or more protocols that can
    respond to requests for services for a given device referred to by
    the handle.
 
-
-
 Device I/O Protocol
    A protocol that is used during boot services to access memory and
    I/O. Also called the EFI Device I/O Protocol.
-
-
 
 Device Path Instance
    When an environment variable represents multiple devices, it is
@@ -311,35 +221,20 @@ Device Path Instance
    that consists of two complete device paths. Each of these paths is
    a device path instance.
 
-
-
 Device Path Node
    A variable-length generic data structure that is used to build a
    device path. Nodes are distinguished by type, subtype, length, and
    path-specific data. See  See :ref:`device-path_glossary` .
-
-
 
 Device Path Protocol
    A protocol that is used during boot services to provide the
    information needed to construct and manage Device Paths. Also
    called the EFI Device Path Protocol.
 
-
-
 Device Path
-   A variable-length binary data structure that is composed of
-   variable-length generic device path nodes and is used to define
-   the programmatic path to a logical or physical device. There are
-   six major types of device paths:  TODO LINK See :ref:`hardware-devicepath_glossary` , 
-   Path. <Glossary.htm#53792>`__, `See Messaging Device
-   Path. <Glossary.htm#81992>`__, `See Media Device
-   Path. <Glossary.htm#50659>`__, `See BIOS Boot Specification Device
-   Path. :ref:`TODO LINK 73060 in Glossary.rst`
-and `See End of Hardware Device
-   Path. :ref:`TODO LINK 28743 in Glossary.rst`
+   When an environment variable represents multiple devices, it is possible for a device path to contain multiple device paths. An example of this would be the ConsoleOut environment variable that consists of both a VGA console and a serial output console. This environment variable would describe a console output stream that would send output to both devices and therefore has a Device Path that consists of two complete device paths. Each of these paths is a device path instance.
 
-
+.. todo: need link above for the ConsoleOut reference
 
 DHCP
    See  TODO LINK See :ref:`dynamic-host-configuration-protocol(dhcp)_glossary` .
@@ -469,7 +364,7 @@ and  TODO LINK See :ref:`efi_boot_services.waitforevent_services_boot_services`
 
 
 Event
-   An EFI data structure that describes an “event”--for example, the
+   An EFI data structure that describes an "event"--for example, the
    expiration of a timer.
 
 
@@ -1198,7 +1093,7 @@ PCI Segment
 
 Pool Memory
    A set of contiguous bytes. A pool begins on, but need not end on,
-   an “8-byte” boundary. Pool memory is allocated in pages--that is,
+   an "8-byte" boundary. Pool memory is allocated in pages--that is,
    firmware allocates enough contiguous pages to contain the number
    of bytes specified in the allocation request. Hence, a pool can be
    contained within a single page or extend across multiple pages.
@@ -1224,7 +1119,7 @@ Preboot Execution Environment (PXE)
    Network
    -  Uses existing technology:  See :ref:`dhcp_glossary` ,
     See :ref:`tftp_glossary` , etc.
-   -  Adds “vendor-specific” tags to DHCP to define PXE-specific
+   -  Adds "vendor-specific" tags to DHCP to define PXE-specific
    operation within DHCP.
    -  Adds multicast TFTP for high bandwidth remote boot
    applications.
@@ -1402,8 +1297,8 @@ Simple Text Output Protocol
 
 SKU
    Stock keeping unit. An acronym commonly used to reference a
-   “version” of a particular platform. An example might be “We have
-   three different SKUs of this platform.”
+   "version" of a particular platform. An example might be "We have
+   three different SKUs of this platform."
 
 
 
@@ -1486,7 +1381,7 @@ and  See :ref:`sal_glossary` System tables. A loaded image
 
 Task Priority Level (TPL)
    The boot services environment exposes three task priority levels:
-   “normal,” “callback,” and “notify.”
+   "normal," "callback," and "notify."
 
 
 

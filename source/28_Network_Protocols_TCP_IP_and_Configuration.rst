@@ -1,24 +1,23 @@
-
-.. _network-protocols-tcp-ip-ipsec-ftp-tls-and-configuration:
+.. _network-protocols:
 
 Network Protocols — TCP, IP, IPsec, FTP, TLS and Configurations
-==============================================================
+================================================================
 
 
-.. _efi-tcpv4-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcpv4-protocol:
 
 EFI TCPv4 Protocol
 ------------------
 
 This section defines the EFI TCPv4 (Transmission Control Protocol version 4) Protocol.
 
-.. _tcp4-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _tcp4-service-binding-protocol:
 
 TCP4 Service Binding Protocol
 #############################
 
 
-.. _efi-tcp4-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-service-binding-protocol:
 
 
 EFI_TCP4_SERVICE_BINDING_PROTOCOL
@@ -47,13 +46,13 @@ After a successful call to the *EFI_TCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild
 
 Every successful call to the *EFI_TCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function must be matched with a call to the *EFI_TCP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function to release the protocol driver.
 
-.. _tcp4-protocol-network-protocols-tcp-ip-and-configuration:
+.. _tcp4-protocol:
 
 TCP4 Protocol
 #############
 
 
-.. _efi-tcp4-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol:
 
 EFI_TCP4_PROTOCOL
 ##################
@@ -131,11 +130,11 @@ The *EFI_TCP4_PROTOCOL* defines the EFI TCPv4 Protocol child to be used by any n
 **Note**: *In this document, all IPv4 addresses and incoming/outgoing packets are stored in network byte order. All other parameters in the functions and data structures that are defined in this document are stored in host byte order unless explicitly specified*.
 
 
-.. _efi-tcp4-protocol-getmodedata-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-getmodedata:
 
 
 EFI_TCP4_PROTOCOL.GetModeData()
-###############################  
+###############################
 
 **Summary**
 
@@ -164,10 +163,10 @@ This
  Pointer to the *EFI_TCP4_PROTOCOL* instance.
 
 Tcp4State
- Pointer to the buffer to receive the current TCP state. Type *EFI_TCP4_CONNECTION_STATE* is defined in “Related Definitions” below.
+ Pointer to the buffer to receive the current TCP state. Type *EFI_TCP4_CONNECTION_STATE* is defined in "Related Definitions" below.
 
 Tcp4ConfigData
- Pointer to the buffer to receive the current TCP configuration. Type *EFI_TCP4_CONFIG_DATA* is defined in “Related Definitions” below.
+ Pointer to the buffer to receive the current TCP configuration. Type *EFI_TCP4_CONFIG_DATA* is defined in "Related Definitions" below.
 
 Ip4ModeData
  Pointer to the buffer to receive the current IPv4 configuration data used by the TCPv4 instance. Type *EFI_IP4_MODE_DATA* is defined in *EFI_IP4_PROTOCOL* *.GetModeData()*.
@@ -354,7 +353,7 @@ ControlOption
      - *This* is **NULL**.
 
 
-.. _efi-tcp4-protocol-configure-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-configure:
 
 EFI_TCP4_PROTOCOL.Configure()
 #############################
@@ -408,20 +407,20 @@ No other TCPv4 Protocol operation can be executed by this instance until it is c
    * - EFI_NO_MAPPING
      - When using a default address, configuration (through DHCP, BOOTP, RARP, etc.) is not finished yet.
    * - EFI_INVALID_PARAMETER
-     - | One or more following conditions are **TRUE**:
-       | • *This* is **NULL**.
-       | • *TcpConfigData*
-       |   -> *AccessPoint.StationAddress* isn’t a valid unicast IPv4 address when *TcpConfigData  
-       |   -> *AccessPoint.UseDefaultAddress* is **FALSE**.
-       | • *TcpConfigData* 
-       |   -> *AccessPoint.SubnetMask* isn’t a valid IPv4 address mask when *TcpConfigData*  
-       |   -> *AccessPoint.UseDefaultAddress* is **FALSE**. The subnet mask must be contiguous. 
-       | • *TcpConfigData* 
-       |   -> *AccessPoint.RemoteAddress* isn’t a valid unicast IPv4 address.
-       | • *TcpConfigData* 
-       |   -> *AccessPoint.RemoteAddress* is zero or *TcpConfigData  
-       |   -> *AccessPoint*.*RemotePort* is zero when  *TcpConfigData 
-       |   -> *AccessPoint.ActiveFlag* is **TRUE**. 
+     - | One or more following conditions are TRUE:
+       | • This is NULL.
+       | • TcpConfigData
+       |   -\> AccessPoint.StationAddress isn’t a valid unicast IPv4 address when TcpConfigData  
+       |   -\> AccessPoint.UseDefaultAddress is FALSE.
+       | • TcpConfigData 
+       |   -\> AccessPoint.SubnetMask isn’t a valid IPv4 address mask when TcpConfigData  
+       |   -\> AccessPoint.UseDefaultAddress is FALSE. The subnet mask must be contiguous. 
+       | • TcpConfigData 
+       |   -\> AccessPoint.RemoteAddress isn’t a valid unicast IPv4 address.
+       | • TcpConfigData 
+       |   -\> AccessPoint.RemoteAddress is zero or TcpConfigData  
+       |   -\> AccessPoint.RemotePort is zero when  TcpConfigData 
+       |   -\> AccessPoint.ActiveFlag is TRUE. 
        | • A same access point has been configured in other TCP instance properly. 
    * - EFI_ACCESS_DENIED
      - Configuring TCP instance when it is configured without calling *Configure()* with **NULL** to reset it.
@@ -433,10 +432,10 @@ No other TCPv4 Protocol operation can be executed by this instance until it is c
      - Could not allocate enough system resources when executing *Configure()*.
 
 
-.. _efi_tcp4_protocol-routes-network-protocols-tcp-ip-and-configuration:
+.. _efi_tcp4_protocol-routes:
 
 EFI_TCP4_PROTOCOL.Routes()
-##########################   
+##########################
 
 
 **Summary**
@@ -525,7 +524,7 @@ The priority of checking the route table is specific with IP implementation and 
      - The TCP driver does not support this operation.
 
 
-.. _efi-tcp4-protocol-connect-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-connect:
 
 EFI_TCP4_PROTOCOL.Connect()
 ###########################
@@ -554,7 +553,7 @@ This
  Pointer to the *EFI_TCP4_PROTOCOL* instance.
 
 ConnectionToken
- Pointer to the connection token to return when the TCP three way handshake finishes. Type *EFI_TCP4_CONNECTION_TOKEN* is defined in “Related Definition” below.
+ Pointer to the connection token to return when the TCP three way handshake finishes. Type *EFI_TCP4_CONNECTION_TOKEN* is defined in "Related Definition" below.
 
 
 **Description**
@@ -645,7 +644,7 @@ Status
      - An unexpected system or network error occurred.
 
 
-.. _efi-tcp4-protocol-accept-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-accept:
 
 EFI_TCP4_PROTOCOL.Accept()
 ##########################
@@ -674,7 +673,7 @@ This
  Pointer to the *EFI_TCP4_PROTOCOL* instance.
 
 ListenToken
- Pointer to the listen token to return when operation finishes. Type *EFI_TCP4_LISTEN_TOKEN* is defined in “Related Definition” below.
+ Pointer to the listen token to return when operation finishes. Type *EFI_TCP4_LISTEN_TOKEN* is defined in "Related Definition" below.
 
 
 **Related Definition**
@@ -737,7 +736,7 @@ This function only can be called when current TCP instance is in Tcp4StateListen
      - Any unexpected and not belonged to above category error.
 
 
-.. _efi-tcp4-protocol-transmit-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-transmit:
 
 EFI_TCP4_PROTOCOL.Transmit()
 ############################
@@ -766,7 +765,7 @@ This
  Pointer to the *EFI_TCP4_PROTOCOL* instance.
 
 Token
- Pointer to the completion token to queue to the transmit queue. Type *EFI_TCP4_IO_TOKEN* is defined in “Related Definitions” below.
+ Pointer to the completion token to queue to the transmit queue. Type *EFI_TCP4_IO_TOKEN* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -957,10 +956,10 @@ The EFI TCPv4 Protocol user must fill this data structure before sending a packe
      - There was a media error.
 
 
-.. _efi-tcp4-protocol-receive-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-receive:
 
 EFI_TCP4_PROTOCOL.Receive()
-***************************
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$
   
 
 **Summary**
@@ -1032,7 +1031,7 @@ The *Receive()* function places a completion token into the receive packet queue
      - There was a media error.
 
 
-.. _efi-tcp4-protocol-close-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-close:
 
 EFI_TCP4_PROTOCOL.Close()
 #########################
@@ -1061,7 +1060,7 @@ This
  Pointer to the *EFI_TCP4_PROTOCOL* instance.
 
 CloseToken
- Pointer to the close token to return when operation finishes. Type *EFI_TCP4_CLOSE_TOKEN* is defined in “Related Definition” below.
+ Pointer to the close token to return when operation finishes. Type *EFI_TCP4_CLOSE_TOKEN* is defined in "Related Definition" below.
 
 
 **Related Definition**
@@ -1116,7 +1115,7 @@ Initiate an asynchronous close token to TCP driver. After *Close()* is called, a
      - Any unexpected and not belonged to above category error.
 
 
-.. _efi-tcp4-protocol-cancel-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-cancel:
 
 EFI_TCP4_PROTOCOL.Cancel()
 ##########################
@@ -1180,7 +1179,7 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
      - The implementation does not support this function.
 
 
-.. _efi-tcp4-protocol-poll-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp4-protocol-poll:
 
 EFI_TCP4_PROTOCOL.Poll()
 #########################
@@ -1233,20 +1232,20 @@ In some implementations, the periodical timer in the MNP driver may not poll the
      - Data was dropped out of the transmission or receive queue.  Consider increasing the polling rate.
 
 
-.. _efi-tcpv6-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcpv6-protocol:
 
 EFI TCPv6 Protocol
 ------------------
 
 This section defines the EFI TCPv6 (Transmission Control Protocol version 6) Protocol.
 
-.. _tcpv6-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _tcpv6-service-binding-protocol:
 
 TCPv6 Service Binding Protocol
 ##############################
 
 
-.. _efi-tcp6-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-service-binding-protocol:
 
 EFI_TCP6_SERVICE_BINDING_PROTOCOL
 #################################
@@ -1275,13 +1274,13 @@ After a successful call to the **EFI_TCP6_SERVICE_BINDING_PROTOCOL.CreateChild()
 Every successful call to the **EFI_TCP6_SERVICE_BINDING_PROTOCOL.CreateChild()** function must be matched with a call to the **EFI_TCP6_SERVICE_BINDING_PROTOCOL.DestroyChild()** function to release the protocol driver.   
 
 
-.. _tcpv6-protocol-network-protocols-tcp-ip-and-configuration:
+.. _tcpv6-protocol:
 
 TCPv6 Protocol
 ##############
 
 
-.. _efi-tcp6-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol:
 
 EFI_TCP6_PROTOCOL
 #################
@@ -1359,7 +1358,7 @@ Each instance has its own independent settings.
 **Note**: *Byte Order: In this document, all IPv6 addresses and incoming/outgoing packets are stored in network byte order. All other parameters in the functions and data structures that are defined in this document are stored in host byte order unless explicitly specified*.
 
 
-.. _efi-tcp6-protocol-getmodedata-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-getmodedata:
 
 EFI_TCP6_PROTOCOL.GetModeData()
 ###############################
@@ -1574,7 +1573,7 @@ ControlOption
      - *This* is **NULL**. 
 
 
-.. _efi-tcp6-protocol-configure-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-configure:
 
 EFI_TCP6_PROTOCOL.Configure()
 #############################
@@ -1644,7 +1643,7 @@ No other TCPv6 Protocol operation except *Poll()* can be executed by this instan
      - An unexpected network or system error occurred.
 
 
-.. _efi-tcp6-protocol-connect-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-connect:
 
 EFI_TCP6_PROTOCOL.Connect()
 ###########################
@@ -1767,7 +1766,7 @@ Status
      - An unexpected system or network error occurred.
 
 
-.. _efi-tcp6-protocol-accept-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-accept:
 
 EFI_TCP6_PROTOCOL.Accept()
 ###########################
@@ -1862,7 +1861,7 @@ This function only can be called when current TCP instance is in *Tcp6StateListe
      - Any unexpected and not belonged to above category error.
 
 
-.. _efi-tcp6-protocol-transmit-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-transmit:
 
 EFI_TCP6_PROTOCOL.Transmit()
 #############################
@@ -2060,7 +2059,7 @@ The EFI TCPv6 Protocol user must fill this data structure before sending a packe
      - There was a media error.
 
 
-.. _efi-tcp6-protocol-receive-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-receive:
 
 EFI_TCP6_PROTOCOL.Receive()
 ###########################
@@ -2135,7 +2134,7 @@ The *Receive* () function places a completion token into the receive packet queu
      - There was a media error.
 
 
-.. _efi-tcp6-protocol-close-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-close:
 
 EFI_TCP6_PROTOCOL.Close()
 #########################
@@ -2223,7 +2222,7 @@ Initiate an asynchronous close token to TCP driver. After *Close()* is called, a
      - Any unexpected and not belonged to above category error.
 
 
-.. _efi-tcp6-protocol-cancel-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-cancel:
 
 EFI_TCP6_PROTOCOL.Cancel()
 ##########################
@@ -2285,7 +2284,7 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
      - The implementation does not support this function.
 
 
-.. _efi-tcp6-protocol-poll-network-protocols-tcp-ip-and-configuration:
+.. _efi-tcp6-protocol-poll:
 
 EFI_TCP6_PROTOCOL.Poll()
 ########################
@@ -2339,7 +2338,7 @@ function in a high frequency.
      - Data was dropped out of the transmission or receive queue.  Consider increasing the polling rate.
 
 
-.. _efi-ipv4-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipv4-protocol:
 
 EFI IPv4 Protocol
 -----------------
@@ -2354,20 +2353,20 @@ The EFI IPv4 Protocol provides basic network IPv4 packet I/O services, which inc
 
 The EFI IPv4 Protocol supports IPv4 classless IP addressing, and deprecates the original IPv4 classful IP addressing. Please see links to the following RFC documents at http://uefi.org/uefi :
 
-#. RFC 1122 — “Requirements for Internet Hosts --Communication Layers”,**
+#. RFC 1122 — "Requirements for Internet Hosts --Communication Layers",**
 
-#. RFC 4632 — “Classless Inter-domain Routing (CIDR): The    Internet Address Assignment and Aggregation Plan”,
+#. RFC 4632 — "Classless Inter-domain Routing (CIDR): The    Internet Address Assignment and Aggregation Plan",
 
-#. RFC 3021 — “Using 31-Bit Prefixes on IPv4 Point-to-Point    Links”  
+#. RFC 3021 — "Using 31-Bit Prefixes on IPv4 Point-to-Point    Links"  
 
 
-.. _ip4-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _ip4-service-binding-protocol:
 
 IP4 Service Binding Protocol
 ############################
 
 
-.. _efi-ip4-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-service-binding-protocol:
 
 EFI_IP4_SERVICE_BINDING_PROTOCOL
 ################################
@@ -2396,13 +2395,13 @@ After a successful call to the *EFI_IP4_SERVICE_BINDING_PROTOCOL* *.CreateChild(
 Before a network application terminates execution, every successful call to the *EFI_IP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function must be matched with a call to the *EFI_IP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
-.. _ip4-protocol-network-protocols-tcp-ip-and-configuration:
+.. _ip4-protocol:
 
 IP4 Protocol
 ############
 
 
-.. _efi-ip4-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol:
 
 EFI_IP4_PROTOCOL
 ################
@@ -2472,7 +2471,7 @@ The *EFI_IP4_PROTOCOL* defines a set of simple IPv4, ICMPv4, and IGMPv4 services
 **NOTE:** *All the IPv4 addresses that are described in*  EFI_IP4_PROTOCOL *are stored in network byte order. Both incoming and outgoing IP packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*.
 
 
-.. _efi-ip4-protocol-getmodedata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol-getmodedata:
 
 EFI_IP4_PROTOCOL.GetModeData()
 ##############################
@@ -2503,7 +2502,7 @@ This
  Pointer to the *EFI_IP4_PROTOCOL* instance.
 
 Ip4ModeData
- Pointer to the EFI IPv4 Protocol mode data structure. Type *EFI_IP4_MODE_DATA* is defined in “Related Definitions” below.
+ Pointer to the EFI IPv4 Protocol mode data structure. Type *EFI_IP4_MODE_DATA* is defined in "Related Definitions" below.
 
 MnpConfigData
  Pointer to the managed network configuration data structure. Type *EFI_MANAGED_NETWORK_CONFIG_DATA* is defined in *EFI_MANAGED_NETWORK_PROTOCOL.GetModeData()*.
@@ -2597,7 +2596,7 @@ The *EFI_IP4_MODE_DATA* structure describes the operational state of this IPv4 i
    } EFI_IP4_CONFIG_DATA;
 
 DefaultProtocol
- The default IPv4 protocol packets to send and receive. Ignored when *AcceptPromiscuous* is **TRUE**. An updated list of protocol numbers can be found at “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “IANA Assigned Internet Protocol Numbers list”.
+ The default IPv4 protocol packets to send and receive. Ignored when *AcceptPromiscuous* is **TRUE**. An updated list of protocol numbers can be found at "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "IANA Assigned Internet Protocol Numbers list".
 
 AcceptAnyProtocol
  Set to **TRUE** to receive all IPv4  packets that get through the receive filters. Set to **FALSE** to receive only the *DefaultProtocol* IPv4  packets that get through the receive filters. Ignored when  *AcceptPromiscuous* is **TRUE**.
@@ -2700,7 +2699,7 @@ EFI_IP4_ICMP_TYPE is used to describe those ICMP messages that are supported by 
      - The required mode data could not be allocated.
 
 
-.. _efi-ip4-protocol-configure-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol-configure:
 
 EFI_IP4_PROTOCOL.Configure()
 ############################
@@ -2770,7 +2769,7 @@ If operational parameters are reset or changed, any pending transmit and receive
      - An unexpected system or network error occurred. The EFI IPv4 Protocol driver instance is not opened. 
 
 
-.. _efi-ip4-protocol-groups-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol-groups:
 
 EFI_IP4_PROTOCOL.Groups()
 #########################
@@ -2842,7 +2841,7 @@ If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups wil
      - An unexpected system or network error occurred.
 
 
-.. _efi-ip4-protocol-routes-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol-routes:
 
 EFI_IP4_PROTOCOL.Routes()
 #########################
@@ -2929,7 +2928,7 @@ Each EFI IPv4 Protocol instance has its own independent routing table. Those EFI
      - The route is already defined in the routing table (when *DeleteRoute* is **FALSE**).
 
 
-.. _efi-ip4-protocol-transmit-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol-transmit:
 
 EFI_IP4_PROTOCOL.Transmit()
 ###########################
@@ -2958,7 +2957,7 @@ This
  Pointer to the *EFI_IP4_PROTOCOL* instance.
 
 Token
- Pointer to the transmit token. Type *EFI_IP4_COMPLETION_TOKEN* is defined in “Related Definitions” below.
+ Pointer to the transmit token. Type *EFI_IP4_COMPLETION_TOKEN* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -3082,7 +3081,7 @@ The *FragmentTable* contains a sorted list of zero or more packet fragment descr
    }   EFI_IP4_HEADER;
    #pragma pack()
 
-The fields in the IPv4 header structure are defined in the Internet Protocol version 4 specification, which can be found at “Links to UEFI-Related Documents” (*http://uefi.org/uefi*) under the heading “Internet Protocol version 4 Specification”.
+The fields in the IPv4 header structure are defined in the Internet Protocol version 4 specification, which can be found at "Links to UEFI-Related Documents" (*http://uefi.org/uefi*) under the heading "Internet Protocol version 4 Specification".
 
 
 .. code-block:: 
@@ -3221,7 +3220,7 @@ The information and flags in the override data structure will override default p
      - There was a media error.
 
 
-.. _efi-ip4-protocol-receive-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol-receive:
 
 EFI_IP4_PROTOCOL.Receive()
 ###########################
@@ -3250,7 +3249,7 @@ This
  Pointer to the *EFI_IP4_PROTOCOL* instance.
 
 Token
- Pointer to a token that is associated with the receive data descriptor. Type *EFI_IP4_COMPLETION_TOKEN* is defined in “Related Definitions” of above *Transmit()*.
+ Pointer to a token that is associated with the receive data descriptor. Type *EFI_IP4_COMPLETION_TOKEN* is defined in "Related Definitions" of above *Transmit()*.
 
 
 **Description**
@@ -3291,7 +3290,7 @@ The *Token.Event* field in the completion token must be filled in by the caller 
      - There was a media error.
 
 
-.. _efi-ip4-protocol-cancel-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol-cancel:
 
 EFI_IP4_PROTOCOL.Cancel()
 #########################
@@ -3346,7 +3345,7 @@ The Cancel() function is used to abort a pending transmit or receive request. If
      - When *Token* is not **NULL,** the asynchronous I/O request was not found in the transmit or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*. 
 
 
-.. _efi-ip4-protocol-poll-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-protocol-poll:
 
 EFI_IP4_PROTOCOL.Poll()
 #######################
@@ -3401,7 +3400,7 @@ In some systems the periodic timer event may not poll the underlying communicati
      - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate.
 
 
-.. _efi-ipv4-configuration-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipv4-configuration-protocol:
 
 EFI IPv4 Configuration Protocol
 -------------------------------
@@ -3414,7 +3413,7 @@ This section provides a detailed description of the EFI IPv4 Configuration Proto
 -  The *EFI_IP4_CONFIG_PROTOCOL* will be removed in the next revision of this specification.
 
 
-.. _efi-ip4-config-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config-protocol:
 
 
 EFI_IP4_CONFIG_PROTOCOL
@@ -3474,7 +3473,7 @@ An EFI IPv4 Configuration Protocol interface will be installed on each communica
 An example of a configuration policy decision for the EFI IPv4 Protocol driver would be to use a static IP address/subnet mask pair on the platform management network interface and then use dynamic IP addresses that are configured by DHCP on the remaining network interfaces. 
 
 
-.. _efi-ip4-config-protocol-start-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config-protocol-start:
 
 EFI_IP4_CONFIG_PROTOCOL.Start()
 ###############################
@@ -3551,7 +3550,7 @@ Once the configuration is complete, the EFI IPv4 Configuration Protocol driver s
      - This interface does not support the EFI IPv4 Protocol driver configuration.
 
 
-.. _efi-ip4-config-protocol-stop-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config-protocol-stop:
 
 EFI_IP4_CONFIG_PROTOCOL.Stop()
 ##############################
@@ -3605,7 +3604,7 @@ The *Stop* () function stops the configuration policy for the EFI IPv4 Protocol 
      - The configuration policy for the EFI IPv4 Protocol driver was not started.
 
 
-.. _efi-ip4-config-protocol-getdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config-protocol-getdata:
 
 EFI_IP4_CONFIG_PROTOCOL.GetData()
 #################################
@@ -3645,7 +3644,7 @@ IpConfigDataSize
  On input, the size of the *IpConfigData* buffer. On output, the count of bytes that were written into the *IpConfigData* buffer.
 
 IpConfigData
- Pointer to the EFI IPv4 Configuration Protocol driver configuration data structure. Type *EFI_IP4_IPCONFIG_DATA* is defined in “Related Definitions” below.
+ Pointer to the EFI IPv4 Configuration Protocol driver configuration data structure. Type *EFI_IP4_IPCONFIG_DATA* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -3705,7 +3704,7 @@ If *RouteTableSize* is not zero, then *RouteTable* contains a properly formatted
      - | * *IpConfigDataSize* is smaller than the configuration data buffer or *IpConfigData* is **NULL**.
 
 
-.. _efi-ipv4-configuration-ii-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipv4-configuration-ii-protocol:
 
 EFI IPv4 Configuration II Protocol
 ----------------------------------
@@ -3713,7 +3712,7 @@ EFI IPv4 Configuration II Protocol
 This section provides a detailed description of the EFI IPv4 Configuration II Protocol.
 
 
-.. _efi-ip4-config2-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config2-protocol:
 
 EFI_IP4_CONFIG2_PROTOCOL
 #########################
@@ -3769,10 +3768,10 @@ An EFI IPv4 Configuration II Protocol instance will be installed on each communi
 **NOTE:** *All the network addresses described in* EFI_IP4_CONFIG2_PROTOCOL *are stored in network byte order. All other parameters defined in functions or data structures are stored in host byte order*.
 
 
-.. _efi-ip4-config2-protocol-setdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config2-protocol-setdata:
 
 EFI_IP4_CONFIG2_PROTOCOL.SetData()
-#################################
+###################################
   
 
 **Summary**
@@ -3800,13 +3799,13 @@ This
  Pointer to the *EFI_IP4_CONFIG2_PROTOCOL* instance.
 
 DataType
- The type of data to set. Type *EFI_IP4_CONFIG2_DATA_TYPE* is defined in “Related Definitions” below.
+ The type of data to set. Type *EFI_IP4_CONFIG2_DATA_TYPE* is defined in "Related Definitions" below.
 
 DataSize
  Size of the buffer pointed to by *Data* in bytes.
 
 Data
- The data buffer to set. The type of the data buffer is associated with the *DataType*. The various types are defined in “Related Definitions” below.
+ The data buffer to set. The type of the data buffer is associated with the *DataType*. The various types are defined in "Related Definitions" below.
 
 
 **Description**
@@ -3879,7 +3878,7 @@ Name
  The name of the interface. It is a NULL-terminated Unicode string.
 
 IfType
- The interface type of the network interface. See RFC 1700, section “Number Hardware Type”.
+ The interface type of the network interface. See RFC 1700, section "Number Hardware Type".
 
 HwAddressSize
  The size, in bytes, of the network interface’s hardware address.
@@ -3974,7 +3973,7 @@ The *EFI_IP4_CONFIG2_DATA_TYPE* includes current supported data types; this spec
      - An unexpected system error or network error occurred.
 
 
-.. _efi-ip4-config2-protocol-getdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config2-protocol-getdata:
 
 EFI_IP4_CONFIG2_PROTOCOL.GetData()
 ##################################
@@ -4044,7 +4043,7 @@ The caller is responsible for allocating the buffer used to return the specified
      - The specified configuration data is not found. 
 
 
-.. _efi-ip4-config2-protocol-registerdatanotify-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config2-protocol-registerdatanotify:
 
 EFI_IP4_CONFIG2_PROTOCOL.RegisterDataNotify ()
 ##############################################
@@ -4103,7 +4102,7 @@ This function registers an event that is to be signaled whenever a configuration
      - The *Event* is already registered for the *DataType*. 
 
 
-.. _efi-ip4-config2-protocol-unregisterdatanotify-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip4-config2-protocol-unregisterdatanotify:
 
 EFI_IP4_CONFIG2_PROTOCOL.UnregisterDataNotify ()
 ################################################
@@ -4158,7 +4157,7 @@ This function removes a previously registered event for the specified configurat
      - The *Event* has not been registered for the specified *DataType*.
 
 
-.. _efi-ipv6-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipv6-protocol:
 
 EFI IPv6 Protocol
 -----------------
@@ -4172,13 +4171,13 @@ This section defines the EFI IPv6 (Internet Protocol version 6) Protocol interfa
 The EFI IPv6 Protocol provides basic network IPv6 packet I/O services, which includes support for Neighbor Discovery Protocol (ND), Multicast Listener Discovery Protocol (MLD), and a subset of the Internet Control Message Protocol (ICMPv6).
 
 
-.. _ipv6-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _ipv6-service-binding-protocol:
 
 IPv6 Service Binding Protocol
 #############################
 
 
-.. _efi-ip6-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-service-binding-protocol:
 
 EFI_IP6_SERVICE_BINDING_PROTOCOL
 ################################
@@ -4207,13 +4206,13 @@ After a successful call to the *EFI_IP6_SERVICE_BINDING_PROTOCOL.CreateChild()* 
 Before a network application terminates execution, every successful call to the *EFI_IP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_IP6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
-.. _ipv6-protocol-network-protocols-tcp-ip-and-configuration:
+.. _ipv6-protocol:
 
 IPv6 Protocol
 #############
 
 
-.. _efi-ip6-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol:
 
 EFI_IP6_PROTOCOL
 ################
@@ -4286,7 +4285,7 @@ The *EFI_IP6_PROTOCOL* defines a set of simple IPv6, and ICMPv6 services that ca
 **NOTE:** *Byte Order: All the IPv6 addresses that are described in* EFI_IP6_PROTOCOL *are stored in network byte order. Both incoming and outgoing IP packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*.
 
 
-.. _efi-ip6-protocol-getmodedata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-getmodedata:
 
 EFI_IP6_PROTOCOL.GetModeData()
 ##############################
@@ -4426,7 +4425,7 @@ IcmpTypeList
 
 
 DefaultProtocol 
- For the IPv6 packet to send and receive, this is the default value of the ‘Next Header’ field in the last IPv6 extension header or in the IPv6 header if there are no extension headers. Ignored when *AcceptPromiscuous* is **TRUE**. An updated list of protocol numbers can be found at “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “IANA Assigned Internet Protocol Numbers”. The following values are illegal: 0 (IPv6 Hop-by-Hop Option), 1(ICMP), 2(IGMP), 41(IPv6), 43(Routing Header for IPv6), 44(Fragment Header for IPv6), 59(No Next Header for IPv6), 60(Destination Options for IPv6), 124(ISIS over IPv4).
+ For the IPv6 packet to send and receive, this is the default value of the ‘Next Header’ field in the last IPv6 extension header or in the IPv6 header if there are no extension headers. Ignored when *AcceptPromiscuous* is **TRUE**. An updated list of protocol numbers can be found at "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "IANA Assigned Internet Protocol Numbers". The following values are illegal: 0 (IPv6 Hop-by-Hop Option), 1(ICMP), 2(IGMP), 41(IPv6), 43(Routing Header for IPv6), 44(Fragment Header for IPv6), 59(No Next Header for IPv6), 60(Destination Options for IPv6), 124(ISIS over IPv4).
 
 AcceptAnyProtocol
  Set to **TRUE** to receive all IPv6 packets that get through the receive filters. Set to **FALSE** to receive only the *DefaultProtocol* IPv6 packets that get through the receive filters. Ignored when *AcceptPromiscuous* is **TRUE**.
@@ -4570,10 +4569,10 @@ EfiNeighborProbe
 
 
 Type
- The type of ICMP message. See “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “Internet Control Message Protocol Version 6 (ICMPv6) Parameters” for the complete list of ICMP message type.
+ The type of ICMP message. See "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Internet Control Message Protocol Version 6 (ICMPv6) Parameters" for the complete list of ICMP message type.
 
 Code
- The code of the ICMP message, which further describes the different ICMP message formats under the same Type. See “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “Internet Control Message Protocol Version 6 (ICMPv6) Parameters” for details for code of ICMP message.
+ The code of the ICMP message, which further describes the different ICMP message formats under the same Type. See "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Internet Control Message Protocol Version 6 (ICMPv6) Parameters" for details for code of ICMP message.
 
 
 *EFI_IP6_ICMP_TYPE* is used to describe those ICMP messages that are supported by this EFI IPv6 Protocol driver.
@@ -4659,7 +4658,7 @@ Code
      - The required mode data could not be allocated.
 
 
-.. _efi-ip6-protocol-configure-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-configure:
 
 EFI_IP6_PROTOCOL.Configure()
 #############################
@@ -4727,7 +4726,7 @@ If operational parameters are reset or changed, any pending transmit and receive
        | *Ip6ConfigData.DefaulProtocol* isn’t supported.
 
 
-.. _efi-ip6-protocol-groups-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-groups:
 
 EFI_IP6_PROTOCOL.Groups()
 #########################
@@ -4798,7 +4797,7 @@ If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups wil
      - An unexpected system or network error occurred.
 
 
-.. _efi-ip6-protocol-routes-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-routes:
 
 EFI_IP6_PROTOCOL.Routes()
 #########################
@@ -4880,7 +4879,7 @@ All EFI IPv6 Protocol instances share a routing table.
      - The route is already defined in the routing table (when *DeleteRoute* is **FALSE** ).
 
 
-.. _efi-ip6-protocol-neighbors-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-neighbors:
 
 EFI_IP6_PROTOCOL.Neighbors()
 ############################
@@ -4962,7 +4961,7 @@ The implementation should follow the neighbor cache timeout mechanism which is d
      - The to-be-added entry is already defined in the neighbor cache, and that entry is tagged as un-overridden (when *DeleteFlag* is **FALSE**). 
 
 
-.. _efi-ip6-protocol-transmit-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-transmit:
 
 EFI_IP6_PROTOCOL.Transmit()
 ###########################
@@ -5108,7 +5107,7 @@ The *FragmentTable* contains a sorted list of zero or more packet fragment descr
    #pragma pack
   
 
-The fields in the IPv6 header structure are defined in the Internet Protocol version6 specification, which can be found at “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “Internet Protocol version 6 Specification”.
+The fields in the IPv6 header structure are defined in the Internet Protocol version6 specification, which can be found at "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Internet Protocol version 6 Specification".
 
 .. code-block::
 
@@ -5242,7 +5241,7 @@ The information and flags in the override data structure will override default p
      - There was a media error.
 
 
-.. _efi-ip6-protocol-receive-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-receive:
 
 EFI_IP6_PROTOCOL.Receive()
 ##########################
@@ -5312,7 +5311,7 @@ The *Token.Event* field in the completion token must be filled in by the caller 
      - There was a media error.
 
 
-.. _efi-ip6-protocol-cancel-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-cancel:
 
 EFI_IP6_PROTOCOL.Cancel()
 ##########################
@@ -5367,7 +5366,7 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
      - An unexpected system or network error occurred.
 
 
-.. _efi-ip6-protocol-poll-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-protocol-poll:
 
 EFI_IP6_PROTOCOL.Poll()
 #######################
@@ -5420,7 +5419,7 @@ In some systems the periodic timer event may not poll the underlying communicati
      - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate.
 
 
-.. _efi-ipv6-configuration-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipv6-configuration-protocol:
 
 EFI IPv6 Configuration Protocol
 -------------------------------
@@ -5429,7 +5428,7 @@ This section provides a detailed description of the EFI IPv6
 Configuration Protocol.
 
 
-.. _efi-ip6-config-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-config-protocol:
 
 EFI_IP6_CONFIG_PROTOCOL
 #######################
@@ -5483,7 +5482,7 @@ The *EFI_IP6_CONFIG_PROTOCOL* is designed to be the central repository for the c
 An EFI IPv6 Configuration Protocol instance will be installed on each communication device that the EFI IPv6 network stack runs on.
 
 
-.. _efi-ip6-config-protocol-setdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-config-protocol-setdata:
 
 EFI_IP6_CONFIG_PROTOCOL.SetData()
 #################################
@@ -5596,7 +5595,7 @@ Name
  The name of the interface. It is a NULL-terminated string.
 
 IfType
- The interface type of the network interface. See RFC 3232, section “Number Hardware Type”. 
+ The interface type of the network interface. See RFC 3232, section "Number Hardware Type". 
 
 HwAddressSize
  The size, in bytes, of the network interface’s hardware address.
@@ -5717,7 +5716,7 @@ The EFI_IP6_CONFIG_MANUAL_ADDRESS structure is used to set the station address i
      - An unexpected system error or network error occurred.
 
 
-.. _efi-ip6-config-protocol-getdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-config-protocol-getdata:
 
 EFI_IP6_CONFIG_PROTOCOL.GetData()
 #################################
@@ -5787,7 +5786,7 @@ The caller is responsible for allocating the buffer used to return the specified
      - The specified configuration data is not found. 
 
 
-.. _efi-ip6-config-protocol-registerdatanotify-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-config-protocol-registerdatanotify:
 
 EFI_IP6_CONFIG_PROTOCOL.RegisterDataNotify ()
 #############################################
@@ -5846,7 +5845,7 @@ This function registers an event that is to be signaled whenever a configuration
      - The Event is already registered for the DataType.
 
 
-.. _efi-ip6-config-protocol-unregisterdatanotify-network-protocols-tcp-ip-and-configuration:
+.. _efi-ip6-config-protocol-unregisterdatanotify:
 
 EFI_IP6_CONFIG_PROTOCOL.UnregisterDataNotify()
 ###############################################
@@ -5901,27 +5900,27 @@ This function removes a previously registered event for the specified configurat
      - The event has not been registered for the specified DataType.
 
 
-.. _ipsec-network-protocols-tcp-ip-and-configuration:
+.. _ipsec:
 
 IPsec
 -----
 
 
-.. _ipsec-overview-network-protocols-tcp-ip-and-configuration:
+.. _ipsec-overview:
 
 IPsec Overview
 ##############
 
 IPsec is a framework of open standards that provides data confidentiality, data integrity, data authentication and replay protection between participating peers. A set of security services is provided by IPsec for traffic at the IP layer, in both the IPv4 and IPv6 environment. To the stronger, IPV6 requires IPSec support.
 
-IPsec is documented in a series of Internet RFCs. The overall IPsec architecture and implementation are guided by “Security Architecture for the Internet Protocol”, RFC 4301.
+IPsec is documented in a series of Internet RFCs. The overall IPsec architecture and implementation are guided by "Security Architecture for the Internet Protocol", RFC 4301.
 
 Two different security protocols - Authentication Header (AH, described in RFC 4302) and Encapsulated Security Payload (ESP, described in RFC 4303) - are used to provide package-level security for IP datagram.
 
 This section attempts to capture the generic configuration for an IPsec implementation in an EFI environment.
 
 
-.. _efi-ipsec-configuration-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-configuration-protocol:
 
 EFI IPsec Configuration Protocol
 ################################
@@ -5929,7 +5928,7 @@ EFI IPsec Configuration Protocol
 This section provides a detailed description of the EFI IPsec Configuration Protocol. This protocol sets and obtains the IPsec configuration information.
 
 
-.. _efi-ipsec-config-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-config-protocol:
 
 EFI_IPSEC_CONFIG_PROTOCOL
 #########################
@@ -5986,7 +5985,7 @@ The *EFI_IPSEC_CONFIG_PROTOCOL* provides the ability to set and lookup the IPsec
 *EFI_IPSEC_CONFIG_PROTOCOL* can be bound to both IPv4 and IPv6 stack. User can use this protocol for IPsec configuration in both IPv4 and IPv6 environment.
 
 
-.. _efi-ipsec-config-protocol-setdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-config-protocol-setdata:
 
 EFI_IPSEC_CONFIG_PROTOCOL.SetData()
 ###################################
@@ -6639,7 +6638,7 @@ EfiIPsecAuthMethodCertificates
      - The required system resource could not be allocated.
 
 
-.. _efi-ipsec-config-protocol-getdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-config-protocol-getdata:
 
 EFI_IPSEC_CONFIG_PROTOCOL.GetData()
 ###################################
@@ -6715,7 +6714,7 @@ This function lookup the data entry from IPsec database or IKEv2 configuration i
      - The *DataSize* is too small for the result. *DataSize* has been updated with the size needed to complete the request.
 
 
-.. _efi-ipsec-config-protocol-getnextselector-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-config-protocol-getnextselector:
 
 EFI_IPSEC_CONFIG_PROTOCOL.GetNextSelector()
 ###########################################
@@ -6783,7 +6782,7 @@ On the initial call to *GetNextSelector()* to start the IPsec configuration data
      - The *SelectorSize* is too small for the result. This parameter has been updated with the size needed to complete the search request.
 
 
-.. _efi-ipsec-config-protocol-registerdatanotify-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-config-protocol-registerdatanotify:
 
 EFI_IPSEC_CONFIG_PROTOCOL.RegisterDataNotify ()
 ###############################################
@@ -6840,7 +6839,7 @@ This function registers an event that is to be signaled whenever a configuration
      - The notify registration unsupported or the specified *DataType* is not supported.
 
 
-.. _efi-ipsec-config-protocol-unregisterdatanotify-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-config-protocol-unregisterdatanotify:
 
 EFI_IPSEC_CONFIG_PROTOCOL.UnregisterDataNotify ()
 #################################################
@@ -6897,7 +6896,7 @@ This function removes a previously registered event for the specified configurat
      - The notify registration unsupported or the specified *DataType* is not supported.
 
 
-.. _efi-ipsec-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-protocol:
 
 EFI IPsec Protocol
 ##################
@@ -6905,7 +6904,7 @@ EFI IPsec Protocol
 This section provides a detailed description of the *EFI_IPSEC_PROTOCOL*. This protocol handles IPsec-protected traffic.*
 
 
-.. _efi_ipsec-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi_ipsec-protocol:
 
 EFI_IPSEC_PROTOCOL
 ##################
@@ -6954,7 +6953,7 @@ The EFI_IPSEC_PROTOCOL provides the ability for securing IP communications by au
 EFI_IPSEC_PROTOCOL can be consumed by both the IPv4 and IPv6 stack. A user can employ this protocol for IPsec package handling in both IPv4 and IPv6 environment.
 
 
-.. _efi-ipsec-protocol-process-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec-protocol-process:
 
 EFI_IPSEC_PROTOCOL.Process()
 ############################
@@ -7053,7 +7052,7 @@ The *EFI_IPSEC_PROCESS* process routine handles each inbound or outbound packet.
      - The packet was discarded.
 
 
-.. _efi-ipsec2-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec2-protocol:
 
 EFI IPsec2 Protocol
 ###################
@@ -7061,7 +7060,7 @@ EFI IPsec2 Protocol
 This section provides a detailed description of the *EFI_IPSEC2_PROTOCOL*. This protocol handles IPsec-protected traffic.
 
 
-.. _efi_ipsec2-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi_ipsec2-protocol:
 
 EFI_IPSEC2_PROTOCOL
 ###################
@@ -7110,7 +7109,7 @@ The *EFI_IPSEC2_PROTOCOL* provides the ability for securing IP communications by
 *EFI_IPSEC2_PROTOCOL* can be consumed by both the IPv4 and IPv6 stack. A user can employ this protocol for IPsec package handling in both IPv4 and IPv6 environment.
 
 
-.. _efi-ipsec2-protocol-processext-network-protocols-tcp-ip-and-configuration:
+.. _efi-ipsec2-protocol-processext:
 
 EFI_IPSEC2_PROTOCOL.ProcessExt()
 ################################
@@ -7220,7 +7219,7 @@ The *EFI_IPSEC_PROCESSEXT* process routine handles each inbound or outbound pack
        | If *FragmentCount* is **NULL;**
 
 
-.. _network-protocol-efi-ftp-protocol-network-protocols-tcp-ip-and-configuration:
+.. _network-protocol-efi-ftp-protocol:
 
 Network Protocol - EFI FTP Protocol
 -----------------------------------
@@ -7228,7 +7227,7 @@ Network Protocol - EFI FTP Protocol
 This section defines the EFI FTPv4 (File Transfer Protocol version 4) Protocol that interfaces over EFI FTPv4 Protocol
 
 
-.. _efi_ftp4_service_binding_protocol-summary-network-protocols-tcp-ip-and-configuration:
+.. _efi_ftp4_service_binding_protocol-summary:
 
 EFI_FTP4_SERVICE_BINDING_PROTOCOL Summary
 #########################################
@@ -7261,7 +7260,7 @@ Each instance of the EFI FTPv4 Protocol driver can support one file transfer ope
 **NOTE**: *Byte Order: f not specifically specified, the IP addresses used in the* EFI_FTP4_PROTOCOL *are in network byte order and the ports are in host byte order*.
 
 
-.. _efi_ftp4-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi_ftp4-protocol:
 
 EFI_FTP4_PROTOCOL
 #################
@@ -7324,7 +7323,7 @@ Poll
  Polls for incoming data packets and processes outgoing data packets. See the *Poll()* function description.
 
 
-.. _efi-ftp4-protocol-getmodedata-network-protocols-tcp-ip-and-configuration:
+.. _efi-ftp4-protocol-getmodedata:
 
 EFI_FTP4_PROTOCOL.GetModeData()
 ###############################
@@ -7384,7 +7383,7 @@ settings of this EFI FTPv4 Protocol driver instance.
      - An unexpected system or network error occurred.
 
 
-.. _efi-ftp4-protocol-connect-network-protocols-tcp-ip-and-configuration:
+.. _efi-ftp4-protocol-connect:
 
 EFI_FTP4_PROTOCOL.Connect()
 ###########################
@@ -7499,7 +7498,7 @@ The Connect() function will initiate a connection request to the remote FTP serv
      - An unexpected system or network error occurred.
 
 
-.. _efi-ftp4-protocol-close-network-protocols-tcp-ip-and-configuration:
+.. _efi-ftp4-protocol-close:
 
 EFI_FTP4_PROTOCOL.Close()
 #########################
@@ -7559,7 +7558,7 @@ The *Close()* function will initiate a close request to the remote FTP server wi
      - An unexpected system or network error occurred.
 
 
-.. _efi-ftp4-protocol-configure-network-protocols-tcp-ip-and-configuration:
+.. _efi-ftp4-protocol-configure:
 
 EFI_FTP4_PROTOCOL.Configure()
 #############################
@@ -7690,7 +7689,7 @@ The *Configure()* function will configure the connected FTP session with the con
      - An unexpected system or network error occurred. The EFI FTPv4 Protocol driver instance is not configured.                        
 
 
-.. _efi-ftp4-protocol-readfile-network-protocols-tcp-ip-and-configuration:
+.. _efi-ftp4-protocol-readfile:
 
 EFI_FTP4_PROTOCOL.ReadFile()
 ############################
@@ -7798,20 +7797,17 @@ Status
      );
 
 This
- Pointer to the *EFI_FTP4_PROTOCOL* instance.
+  Pointer to the EFI_FTP4_PROTOCOL instance.
 
 Token
- Pointer to the token structure to provide the
-parameters that are used in this operation. Type
-*EFI_FTP4_COMMAND_TOKEN* is defined in "Related Definitions"
-above.
+  Pointer to the token structure to provide the parameters that are used in this operation. Type EFI_FTP4_COMMAND_TOKEN is defined in "Related Definitions" above.
 
 
 **Description**
 
-The *ReadFile()* function is used to initialize and start an FTPv4 download process and optionally wait for completion. When the download operation completes, whether successfully or not, the *Token.Status* field is updated by the EFI FTPv4 Protocol driver and then *Token.Event* is signaled (if it is not **NULL** ).
+The ReadFile() function is used to initialize and start an FTPv4 download process and optionally wait for completion. When the download operation completes, whether successfully or not, the Token.Status field is updated by the EFI FTPv4 Protocol driver and then Token.Event is signaled (if it is not NULL).
 
-Data will be downloaded from the FTPv4 server into *Token.DataBuffer*. If the file size is larger than *Token.DataBufferSize,* *Token.DataCallback* will be called to allow for processing data and then new data will be placed at the beginning of *Token.DataBuffer*.
+Data will be downloaded from the FTPv4 server into Token.DataBuffer. If the file size is larger than Token.DataBufferSize, Token.DataCallback will be called to allow for processing data and then new data will be placed at the beginning of Token.DataBuffer.
 
 
 **Status Codes Returned**
@@ -7839,7 +7835,7 @@ Data will be downloaded from the FTPv4 server into *Token.DataBuffer*. If the fi
      - An unexpected network error or system error occurred.
 
 
-.. _efi-ftp4-protocol-writefile-network-protocols-tcp-ip-and-configuration:
+.. _efi-ftp4-protocol-writefile:
 
 EFI_FTP4_PROTOCOL.WriteFile()
 #############################
@@ -7905,7 +7901,7 @@ Data to be uploaded to server is stored into *Token.DataBuffer* . *Token.DataBuf
      - An unexpected network error or system error occurred.
 
 
-.. _efi-ftp4-protocol-readdirectory-network-protocols-tcp-ip-and-configuration:
+.. _efi-ftp4-protocol-readdirectory:
 
 EFI_FTP4_PROTOCOL.ReadDirectory()
 #################################
@@ -7970,7 +7966,7 @@ Data will be downloaded from the FTPv4 server into *Token.DataBuffer*. If the fi
      - An unexpected network error or system error occurred.
 
 
-.. _efi-ftp4-protocol-poll-network-protocols-tcp-ip-and-configuration:
+.. _efi-ftp4-protocol-poll:
 
 EFI_FTP4_PROTOCOL.Poll()
 ########################
@@ -8024,13 +8020,13 @@ In some systems, the periodic timer event in the managed network driver may not 
      - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate. 
 
 
-.. _efi-tls-protocols-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-protocols:
 
 EFI TLS Protocols
 -----------------
 
 
-.. _efi-tls-service-binding-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-service-binding-protocol:
 
 EFI TLS Service Binding Protocol
 ################################
@@ -8057,10 +8053,10 @@ The EFI TLS Service Binding Protocol is used to locate EFI TLS Protocol drivers 
 
 **Description**
 
-The TLS consumer need locate *EFI_TLS_SERVICE_BINDING_PROTOCOL* and call *CreateChild()* to create a new child of *EFI_TLS_PROTOCOL* anD *EFI_TLS_CONFIGURATION_PROTOCOL* instance. Then usE *EFI_TLS_CONFIGURATION_PROTOCOL* to set TLS configuration data, and use *EFI_TLS_PROTOCOL* to start TLS session. After use, the TLS consumer needs to call* *DestroyChild()* to destroy it. 
+The TLS consumer need locate EFI_TLS_SERVICE_BINDING_PROTOCOL and call CreateChild() to create a new child of EFI_TLS_PROTOCOL and EFI_TLS_CONFIGURATION_PROTOCOL instance. Then usE EFI_TLS_CONFIGURATION_PROTOCOL to set TLS configuration data, and use EFI_TLS_PROTOCOL to start TLS session. After use, the TLS consumer needs to call DestroyChild() to destroy it. 
 
 
-.. _efi-tls-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-protocol:
 
 EFI TLS Protocol
 ################
@@ -8116,7 +8112,7 @@ ProcessPacket
 The *EFI_TLS_PROTOCOL* is used to create, destroy and manage TLS session. For detail of TLS, please refer to TLS related RFC.
 
 
-.. _efi-tls-protocol-setsessiondata-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-protocol-setsessiondata:
 
 EFI_TLS_PROTOCOL.SetSessionData ()
 ##################################
@@ -8344,7 +8340,7 @@ HostName
 
 **EFI_TLS_VERIFY_FLAG_NO_WILDCARDS** means to disable the match of all wildcards.
 
-**EFI_TLS_VERIFY_FLAG_NO_PARTIAL_WILDCARDS** means to disable the "*" as wildcard in labels that have a prefix or suffix (e.g. "www*" or "*www").
+**EFI_TLS_VERIFY_FLAG_NO_PARTIAL_WILDCARDS** means to disable the "\*" as wildcard in labels that have a prefix or suffix (e.g. "www\*" or "\*www").
 
 **EFI_TLS_VERIFY_FLAG_MULTI_LABEL_WILDCARDS** allows the "*" to match more than one labels. Otherwise, only matches a single label.
 
@@ -8446,7 +8442,7 @@ If any error happen during parsing ApplicationData content type, EFI_ABORT will 
      - Required system resources could not be allocated.
 
 
-.. _efi-tls-protocol-getsessiondata-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-protocol-getsessiondata:
 
 EFI_TLS_PROTOCOL.GetSessionData ()
 ##################################
@@ -8490,7 +8486,7 @@ DataSize
 
 **Description**
 
-The *GetSessionData()* function return the TLS session information.
+The GetSessionData() function return the TLS session information.
 
 
 **Status Codes Returned**
@@ -8502,16 +8498,16 @@ The *GetSessionData()* function return the TLS session information.
    * - EFI_SUCCESS
      - The TLS session data is got successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:
-       | • *This* is **NULL**.
-       | • *DataSize* is** NULL**.
-       | • *Data* is **NULL** if **DataSize* is not zero.
+     - | One or more of the following conditions is TRUE:
+       | • This is NULL.
+       | • DataSize is NULL.
+       | • Data is NULL if \*DataSize is not zero.
    * - EFI_UNSUPPORTED
-     - The *DataType* is unsupported.
+     - The DataType is unsupported.
    * - EFI_NOT_FOUND
      - The TLS session data is not found.
    * - EFI_NOT_READY
-     - The *DataType* is not ready in current session state.
+     - The DataType is not ready in current session state.
    * - EFI_BUFFER_TOO_SMALL
      - The buffer is too small to hold the data.
 
@@ -8520,7 +8516,6 @@ The *GetSessionData()* function return the TLS session information.
 
 EFI_TLS_PROTOCOL.BuildResponsePacket ()
 #######################################
-  
 
 **Summary**
 
@@ -8589,7 +8584,7 @@ The *BuildResponsePacket()* function builds TLS response packet in response to t
      - Something wrong build response packet. 
 
 
-.. _efi-tls-protocol-processpacket-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-protocol-processpacket:
 
 EFI_TLS_PROTOCOL.ProcessPacket ()
 #################################
@@ -8694,7 +8689,7 @@ EfiTlsDecrypt
      - No enough resource to finish the operation. 
 
 
-.. _efi-tls-configuration-protocol-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-configuration-protocol:
 
 EFI TLS Configuration Protocol
 ##############################
@@ -8742,7 +8737,7 @@ GetData
 The *EFI_TLS_CONFIGURATION_PROTOCOL* is designed to provide a way to set and get TLS configuration, such as Certificate, private key file.
 
 
-.. _efi-tls-configuration-protocol-setdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-configuration-protocol-setdata:
 
 EFI_TLS_CONFIGURATION_PROTOCOL.SetData()
 ########################################
@@ -8839,7 +8834,7 @@ EfiTlsConfigDataTypeCertRevocationList
      - Required system resources could not be allocated.
 
 
-.. _efi-tls-configuration-protocol-getdata-network-protocols-tcp-ip-and-configuration:
+.. _efi-tls-configuration-protocol-getdata:
 
 EFI_TLS_CONFIGURATION_PROTOCOL.GetData()
 ########################################

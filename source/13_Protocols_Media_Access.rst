@@ -86,7 +86,7 @@ This
  Indicates a pointer to the calling context. Type `EFI_LOAD_FILE_PROTOCOL`  is defined in :ref:`load-file-protocol-protocols-media-access`. 
 
 FilePath 
- The device specific path of the file to load. Type EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol-protocols-device-path-protocol` .
+ The device specific path of the file to load. Type EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`efi-device-path-protocol` .
 
 BootPolicy
  If **TRUE**, indicates that the request originates from the boot manager, and that the boot manager is attempting to load FilePath as a boot selection. If **FALSE**, then FilePath must match an exact file to be loaded. 
@@ -276,9 +276,9 @@ For more information about the EFI file system and file image format, visit the 
 System Partition
 ################
 
-A System Partition is a partition in the conventional sense of a partition on a legacy system. For a hard disk, a partition is a contiguous grouping of sectors on the disk where the starting sector and size are defined by the Master Boot Record (MBR), which resides on LBA 0 (i.e., the first sector of the hard disk) ( :ref:`lba-0-format-guid-partition-table-format` ), or the GUID Partition Table (GPT), which resides on logical block 1 (the second sector of the hard disk) ( :ref:`gpt-overview-guid-partition-table-format` ). For a diskette (floppy) drive, a partition is defined to be the entire media. A System Partition can reside on any media that is supported by EFI Boot Services. 
+A System Partition is a partition in the conventional sense of a partition on a legacy system. For a hard disk, a partition is a contiguous grouping of sectors on the disk where the starting sector and size are defined by the Master Boot Record (MBR), which resides on LBA 0 (i.e., the first sector of the hard disk) ( :ref:`lba-0-format` ), or the GUID Partition Table (GPT), which resides on logical block 1 (the second sector of the hard disk) ( :ref:`gpt-overview` ). For a diskette (floppy) drive, a partition is defined to be the entire media. A System Partition can reside on any media that is supported by EFI Boot Services. 
 
-A System Partition supports backward compatibility with legacy systems by reserving the first block (sector) of the partition for compatibility code. On legacy systems, the first block (sector) of a partition is loaded into memory and execution is transferred to this code. EFI firmware does not execute the code in the MBR. The EFI firmware contains knowledge about the partition structure of various devices, and can understand legacy MBR, GPT, and “El Torito.” 
+A System Partition supports backward compatibility with legacy systems by reserving the first block (sector) of the partition for compatibility code. On legacy systems, the first block (sector) of a partition is loaded into memory and execution is transferred to this code. EFI firmware does not execute the code in the MBR. The EFI firmware contains knowledge about the partition structure of various devices, and can understand legacy MBR, GPT, and "El Torito." 
 
 The System Partition contains directories, data files, and UEFI Images. UEFI Images can contain a OS Loader, an driver to extend platform firmware capability, or an application that provides a transient service to the system. Applications written to this specification could include things such as a utility to create partitions or extended diagnostics. A System Partition can also support data files, such as error logs, that can be defined and used by various OS or system firmware software components.
 
@@ -292,7 +292,7 @@ The first block (sector) of a partition contains a data structure called the BIO
 
 The EFI firmware must support the FAT32, FAT16, and FAT12 variants of the EFI file system. What variant of EFI FAT to use is defined by the size of the media. The rules defining the relationship between media size and FAT variants is defined in the specification for the EFI file system.
 
-The UEFI system partition FAT32 Data region should be aligned to the physical block boundary and optimal transfer length granularity of the device ( :ref:`gpt-overview-guid-partition-table-format` ). This is controlled by the BPB_RsvdSecCnt field and the applicable BPB_FATSz field (e.g., formatting software may set the BPB_RsvdSecCnt field to a value that results in alignment and/or may set the BPB_FATSz field to a value that ensures alignment).
+The UEFI system partition FAT32 Data region should be aligned to the physical block boundary and optimal transfer length granularity of the device ( :ref:`gpt-overview` ). This is controlled by the BPB_RsvdSecCnt field and the applicable BPB_FATSz field (e.g., formatting software may set the BPB_RsvdSecCnt field to a value that results in alignment and/or may set the BPB_FATSz field to a value that ensures alignment).
 
 
 .. _file-names-protocols-media-access:
@@ -304,8 +304,8 @@ FAT stores file names in two formats. The original FAT format limited file names
 
 FAT 8.3 file names are always stored as uppercase ASCII characters. LFN can either be stored as ASCII or UCS-2 characters and are stored case sensitive. The string that was used to open or create the file is stored directly into LFN. FAT defines that all files in a directory must have a unique name, and unique is defined as a case insensitive match. The following are examples of names that are considered to be the same and cannot exist in a single directory:
 
--  “ThisIsAnExampleDirectory.Dir”
--  “thisisanexamppledirectory.dir”
+-  "ThisIsAnExampleDirectory.Dir"
+-  "thisisanexamppledirectory.dir"
 -  THISISANEXAMPLEDIRECTORY.DIR
 -  ThisIsAnExampleDirectory.DIR
 
@@ -355,7 +355,7 @@ For removable media devices there must be only one UEFI-compliant system partiti
 Partition Discovery
 ###################
 
-This specification requires the firmware to be able to parse the :ref:`legacy-mbr-guid-partition-table-format` ), GUID Partition Table (GPT)( :ref:`gpt-overview-guid-partition-table-format` ), and El Torito ( :ref:`iso-9660-and-el-torito-protocols-media-access` ) logical device volumes. The EFI firmware produces a logical :ref:`efi-block-io-protocol-protocols-media-access`  device for: 
+This specification requires the firmware to be able to parse the :ref:`legacy-mbr` ), GUID Partition Table (GPT)( :ref:`gpt-overview` ), and El Torito ( :ref:`iso-9660-and-el-torito-protocols-media-access` ) logical device volumes. The EFI firmware produces a logical :ref:`efi-block-io-protocol-protocols-media-access`  device for: 
 
 -   each GUID Partition Entry (see table 16 in 5.3.3) with bit 1 set to zero; 
 
@@ -379,7 +379,7 @@ The following is the order in which a block device must be scanned to determine 
 
 #. Follow ISO-9660 specification to search for ISO-9660 volume structures on the magic LBA.
 
-#. Check for an “El Torito” volume extension and follow the “El Torito” CD-ROM specification.
+#. Check for an "El Torito" volume extension and follow the "El Torito" CD-ROM specification.
 
 #. If none of the above, check LBA 0 for a legacy MBR partition table.
 
@@ -395,7 +395,7 @@ EFI supports the nesting of legacy MBR partitions, by allowing any legacy MBR pa
 ISO-9660 and El Torito
 $$$$$$$$$$$$$$$$$$$$$$
 
-IS0-9660 is the industry standard low level format used on CD-ROM and DVD-ROM. The CD-ROM format is completely described by the “El Torito” Bootable CD-ROM Format Specification Version 1.0. To boot from a CD-ROM or DVD-ROM in the boot services environment, an EFI System partition is stored in a “no emulation” mode as defined by the “El Torito” specification. A Platform ID of 0xEF indicates an EFI System Partition. The Platform ID is in either the Section Header Entry or the Validation Entry of the Booting Catalog as defined by the “El Torito” specification. EFI differs from “El Torito” “no emulation” mode in that it does not load the “no emulation” image into memory and jump to it. EFI interprets the “no emulation” image as an EFI system partition. EFI interprets the Sector Count in the Initial/Default Entry or the Section Header Entry to be the size of the EFI system partition. If the value of Sector Count is set to 0 or 1, EFI will assume the system partition consumes the space from the beginning of the “no emulation” image to the end of the CD-ROM.
+IS0-9660 is the industry standard low level format used on CD-ROM and DVD-ROM. The CD-ROM format is completely described by the "El Torito" Bootable CD-ROM Format Specification Version 1.0. To boot from a CD-ROM or DVD-ROM in the boot services environment, an EFI System partition is stored in a "no emulation" mode as defined by the "El Torito" specification. A Platform ID of 0xEF indicates an EFI System Partition. The Platform ID is in either the Section Header Entry or the Validation Entry of the Booting Catalog as defined by the "El Torito" specification. EFI differs from "El Torito" "no emulation" mode in that it does not load the "no emulation" image into memory and jump to it. EFI interprets the "no emulation" image as an EFI system partition. EFI interprets the Sector Count in the Initial/Default Entry or the Section Header Entry to be the size of the EFI system partition. If the value of Sector Count is set to 0 or 1, EFI will assume the system partition consumes the space from the beginning of the "no emulation" image to the end of the CD-ROM.
 
 A DVD-ROM image formatted as required by the UDF 2.0 specification (OSTA Universal Disk Format Specification, Revision 2.0) shall be booted by UEFI if: 
 
@@ -467,7 +467,7 @@ Since EFI firmware does not execute the MBR code and does not depend on the Boot
 CD-ROM and DVD-ROM
 $$$$$$$$$$$$$$$$$$
 
-A CD-ROM or DVD-ROM may contain multiple partitions as defined in :ref:`system-partition-protocols-media-access` and :ref:`partition-discovery-protocols-media-access` and in the “El Torito” specification. 
+A CD-ROM or DVD-ROM may contain multiple partitions as defined in :ref:`system-partition-protocols-media-access` and :ref:`partition-discovery-protocols-media-access` and in the "El Torito" specification. 
 
 EFI code does not assume a fixed block size. 
 
@@ -761,13 +761,13 @@ NewHandle
  A pointer to the location to return the opened handle for the new file. See the type EFI_FILE_PROTOCOL description. 
 
 FileName
- The Null-terminated string of the name of the file to be opened. The file name may contain the following path modifiers: “\”, “.”, and “..”. 
+ The Null-terminated string of the name of the file to be opened. The file name may contain the following path modifiers: "\", ".", and "..". 
 
 OpenMode
- The mode to open the file. The only valid combinations that the file may be opened with are: Read, Read/Write, or Create/Read/Write. See “Related Definitions” below.
+ The mode to open the file. The only valid combinations that the file may be opened with are: Read, Read/Write, or Create/Read/Write. See "Related Definitions" below.
 
 Attributes
- Only valid for EFI_FILE_MODE_CREATE, in which case these are the attribute bits for the newly created file. See “Related Definitions” below.
+ Only valid for EFI_FILE_MODE_CREATE, in which case these are the attribute bits for the newly created file. See "Related Definitions" below.
 
 
 **Related Definitions**
@@ -797,15 +797,15 @@ Attributes
 
 The Open()function opens the file or directory referred to by FileName relative to the location of This and returns a NewHandle. The FileName may include the following path modifiers: 
 
-“\\” 
+"\\" 
 
-If the filename starts with a “\\” the relative location is the root directory that This resides on; otherwise “\” separates name components. Each name component is opened in turn, and the handle to the last file opened is returned.  
+If the filename starts with a "\\" the relative location is the root directory that This resides on; otherwise "\" separates name components. Each name component is opened in turn, and the handle to the last file opened is returned.  
 
-“.” 
+"." 
 
 Opens the current location. 
 
-“..” 
+".." 
 
 Opens the parent directory for the current location. If the location is the root directory the request will return an error, as there is no parent directory for the root directory. 
 
@@ -872,7 +872,7 @@ This
 
 **Description**
 
-The Close() function closes a specified file handle. All “dirty” cached file data is flushed to the device, and the file is closed. In all cases the handle is closed. The operation will wait for all pending asynchronous I/O requests to complete before completing.
+The Close() function closes a specified file handle. All "dirty" cached file data is flushed to the device, and the file is closed. In all cases the handle is closed. The operation will wait for all pending asynchronous I/O requests to complete before completing.
 
 
 **Status Codes Returned**
@@ -1035,7 +1035,7 @@ Buffer
 
 **Description**
 
-The Write() function writes the specified number of bytes to the file at the current file position. The current file position is advanced the actual number of bytes written, which is returned in BufferSize. Partial writes only occur when there has been a data error during the write attempt (such as “file space full”). The file is automatically grown to hold the data if required. 
+The Write() function writes the specified number of bytes to the file at the current file position. The current file position is advanced the actual number of bytes written, which is returned in BufferSize. Partial writes only occur when there has been a data error during the write attempt (such as "file space full"). The file is automatically grown to hold the data if required. 
 
 Direct writes to opened directories are not supported.
 
@@ -1102,10 +1102,10 @@ NewHandle
  A pointer to the location to return the opened handle for the new file. See the type *EFI_FILE_PROTOCOL* description. For asynchronous I/O, this pointer must remain valid for the duration of the asynchronous operation.
 
 FileName
- The Null-terminated string of the name of the file to be opened. The file name may contain the following path modifiers: “\”, “.”, and “..”.
+ The Null-terminated string of the name of the file to be opened. The file name may contain the following path modifiers: "\", ".", and "..".
 
 OpenMode
- The mode to open the file. The only valid combinations that the file may be opened with are: Read, Read/Write, or Create/Read/Write. See “Related Definitions” below.
+ The mode to open the file. The only valid combinations that the file may be opened with are: Read, Read/Write, or Create/Read/Write. See "Related Definitions" below.
 
 Attributes
  Only valid for *EFI_FILE_MODE_CREATE,* in which case these are the attribute bits for the 
@@ -1294,7 +1294,7 @@ Token
 
 **Description**
 
-The *WriteEx()* function writes the specified number of bytes to the file at the current file position. The current file position is advanced the actual number of bytes written, which is returned in *BufferSize*. Partial writes only occur when there has been a data error during the write attempt (such as “file space full”). The file is automatically grown to hold the data if required. 
+The *WriteEx()* function writes the specified number of bytes to the file at the current file position. The current file position is advanced the actual number of bytes written, which is returned in *BufferSize*. Partial writes only occur when there has been a data error during the write attempt (such as "file space full"). The file is automatically grown to hold the data if required. 
 
 Direct writes to opened directories are not supported. 
 
@@ -1791,7 +1791,7 @@ ModificationTime
  The time when the file’s contents were last modified.
 
 Attribute 
- The attribute bits for the file. See “Related Definitions” above.
+ The attribute bits for the file. See "Related Definitions" above.
 
 FileName
  The Null-terminated name of the file. For a root directory, the name is an empty string.
@@ -1864,7 +1864,7 @@ VolumeLabel
 
 **Description**
 
-The EFI_FILE_SYSTEM_INFO data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the :ref:`efi-boot-services-handleprotocol-services-boot-services`  function to open the file system interface. All of the fields are read-only except for VolumeLabel. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
+The EFI_FILE_SYSTEM_INFO data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the :ref:`efi-boot-services-handleprotocol`  function to open the file system interface. All of the fields are read-only except for VolumeLabel. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
 
 
 .. _efi-file-system-volume-label-protocols-media-access:
@@ -1902,7 +1902,7 @@ VolumeLabel
 
 **Description**
 
-The EFI_FILE_SYSTEM_VOLUME_LABEL data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the  TODO LINK See :ref:`efi-boot-services-handleprotocol-services-boot-services`  function to open the file system interface. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
+The EFI_FILE_SYSTEM_VOLUME_LABEL data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the  TODO LINK See :ref:`efi-boot-services-handleprotocol`  function to open the file system interface. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
 
 
 .. _tape-boot-support-protocols-media-access:
@@ -3129,7 +3129,7 @@ Revision
  The revision to which the block IO interface adheres. All future revisions must be backwards compatible. If a future version is not back wards compatible it is not the same GUID.
 
 Media
- A pointer to the EFI_BLOCK_IO_MEDIA data for this device. Type EFI_BLOCK_IO_MEDIA is defined in “Related Definitions” below.
+ A pointer to the EFI_BLOCK_IO_MEDIA data for this device. Type EFI_BLOCK_IO_MEDIA is defined in "Related Definitions" below.
 
 Reset
  Resets the block device hardware. See the  `EFI_BLOCK_IO_PROTOCOL.Reset()`_ function description.
@@ -3204,13 +3204,13 @@ LastBlock
  The last LBA on the device. If the media changes, then this field is updated. For ATA devices, this is reported in IDENTIFY DEVICE data words 60-61 (i.e., Total number of user addressable logical sectors) (see ATA8-ACS) minus one. For SCSI devices, this is reported in the READ CAPACITY (16) parameter data Returned Logical Block Address field (see SBC-3) minus one.
   
 LowestAlignedLba
- Only present if *EFI_BLOCK_IO_PROTOCOL.* *Revision* is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION2*. Returns the first LBA that is aligned to a physical block boundary (  See :ref:`gpt-overview-guid-partition-table-format` ). Note that this field follows the SCSI definition, not the ATA definition. If *LogicalPartition* is *TRUE* this value will be zero.
+ Only present if *EFI_BLOCK_IO_PROTOCOL.* *Revision* is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION2*. Returns the first LBA that is aligned to a physical block boundary (  See :ref:`gpt-overview` ). Note that this field follows the SCSI definition, not the ATA definition. If *LogicalPartition* is *TRUE* this value will be zero.
   
 LogicalBlocksPerPhysicalBlock  
- Only present if *EFI_BLOCK_IO_PROTOCOL.* *Revision* is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION2*. Returns the number of logical blocks per physical block ( See :ref:`gpt-overview-guid-partition-table-format` ) . Unlike the ATA and SCSI fields that provide the information for this field, this field does not contain an exponential value. A value of 0 means there is either one logical block per physical block, or there are more than one physical block per logical block. If *LogicalPartition* is *TRUE* this value will be zero.
+ Only present if *EFI_BLOCK_IO_PROTOCOL.* *Revision* is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION2*. Returns the number of logical blocks per physical block ( See :ref:`gpt-overview` ) . Unlike the ATA and SCSI fields that provide the information for this field, this field does not contain an exponential value. A value of 0 means there is either one logical block per physical block, or there are more than one physical block per logical block. If *LogicalPartition* is *TRUE* this value will be zero.
   
 OptimalTransferLengthGranularity
- Only present if *EFI_BLOCK_IO_PROTOCOL*.Revision is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION3*. Returns the optimal transfer length granularity as a number of logical blocks ( See :ref:`gpt-overview-guid-partition-table-format` ). A value of 0 means there is no reported optimal transfer length granularity. If *LogicalPartition* is *TRUE* this value will be zero.
+ Only present if *EFI_BLOCK_IO_PROTOCOL*.Revision is greater than or equal to *EFI_BLOCK_IO_PROTOCOL_REVISION3*. Returns the optimal transfer length granularity as a number of logical blocks ( See :ref:`gpt-overview` ). A value of 0 means there is no reported optimal transfer length granularity. If *LogicalPartition* is *TRUE* this value will be zero.
   
 
 **Description**
@@ -3956,7 +3956,7 @@ CryptoBlockSizeBitMask
     0x70bf,0x4cf3,0x88,0xbb,0x33,0xb3,0x18,0x26,0x86,0x70}
 
   
-*EFI_BLOCK_IO_CRYPTO_ALGO_GUID_AES_CBC_MICROSOFT_BITLOCKER* GUID represents Inline Cryptographic Interface capability supporting AES CBC crypto algorithm in the *non-diffuser* mode as described in following Microsoft white paper, section 4: See “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the heading “Inline Cryptographic Interface--Bit Locker Cipher”. It is important to note that when excluding diffuser operations (A diffuser and B diffuser) described in the above document one should also exclude derivation of sector key and XOR-ing it with plaintext as that operation is part of the diffuser part of the algorithm and does not belong to the AES-CBC Microsoft BitLocker algorithm being referred to here.
+*EFI_BLOCK_IO_CRYPTO_ALGO_GUID_AES_CBC_MICROSOFT_BITLOCKER* GUID represents Inline Cryptographic Interface capability supporting AES CBC crypto algorithm in the *non-diffuser* mode as described in following Microsoft white paper, section 4: See "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the heading "Inline Cryptographic Interface--Bit Locker Cipher". It is important to note that when excluding diffuser operations (A diffuser and B diffuser) described in the above document one should also exclude derivation of sector key and XOR-ing it with plaintext as that operation is part of the diffuser part of the algorithm and does not belong to the AES-CBC Microsoft BitLocker algorithm being referred to here.
 
 .. code-block::
 
@@ -4382,7 +4382,7 @@ LBA
  The starting logical block address to read from on the device. Type *EFI_LBA* is defined in the *EFI_BLOCK_IO_PROTOCOL* description.
 
 Token
- A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO_CRYPTO_TOKEN* is defined in “Related Definitions” below.
+ A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO_CRYPTO_TOKEN* is defined in "Related Definitions" below.
 
 BufferSize
  The size of the *Buffer* in bytes. This must be a multiple of the intrinsic block size of the device.
@@ -4488,7 +4488,7 @@ LBA
  The starting logical block address to read from on the device. Type *EFI_LBA* is defined in the *EFI_BLOCK_IO_PROTOCOL* description.
 
 Token
- A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO_CRYPTO_TOKEN* is defined in “Related Definitions” section for *ReadExtended()* function above.
+ A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO_CRYPTO_TOKEN* is defined in "Related Definitions" section for *ReadExtended()* function above.
 
 BufferSize
  The size of the *Buffer* in bytes. This must be a multiple of the intrinsic block size of the device.
@@ -4568,7 +4568,7 @@ This
  Pointer to the *EFI_BLOCK_IO_CRYPTO_PROTOCOL* instance.
 
 Token
- A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO_CRYPTO_TOKEN* is defined in “Related Definitions” section for *ReadExtended()* function above.
+ A pointer to the token associated with the transaction. Type *EFI_BLOCK_IO_CRYPTO_TOKEN* is defined in "Related Definitions" section for *ReadExtended()* function above.
 
 
 **Description**
@@ -4791,7 +4791,7 @@ exposing a packet-based command interface for the ATAPI devices on the same ATA 
 **Parameters** 
 
 Mode
- A pointer to the *EFI_ATA_PASS_THRU_MODE* data for this ATA controller. *EFI_ATA_PASS_THRU_MODE* is defined in “Related Definitions” below.
+ A pointer to the *EFI_ATA_PASS_THRU_MODE* data for this ATA controller. *EFI_ATA_PASS_THRU_MODE* is defined in "Related Definitions" below.
 
 PassThru
  Sends an ATA command to an ATA device that is connected to the ATA controller. See the *PassThru()* function description.
@@ -4817,7 +4817,7 @@ ResetDevice
 **Note**: *The following data values in the EFI_ATA_PASS_THRU_MODE interface are read-only*.
 
 Attributes 
- Additional information on the attributes of the ATA controller. See “Related Definitions” below for the list of possible attributes.
+ Additional information on the attributes of the ATA controller. See "Related Definitions" below for the list of possible attributes.
 
 IoAlign
  Supplies the alignment requirement for any buffer used in a data transfer. *IoAlign* values of 0 and 1 mean that the buffer can be placed anywhere in memory. Otherwise, *IoAlign* must be a power of 2, and the requirement is that the start address of a buffer must be evenly divisible by IoAlign with no remainder. 
@@ -4933,7 +4933,7 @@ PortMultiplierPort
  The port multiplier port number of the ATA device to send the command. If there is no port multiplier, then specify 0xFFFF.
 
 Packet
- A pointer to the ATA command to send to the ATA device specified by Port and *PortMultiplierPort*. See “Related Definitions” below for a description of *EFI_ATA_PASS_THRU_COMMAND_PACKET*.
+ A pointer to the ATA command to send to the ATA device specified by Port and *PortMultiplierPort*. See "Related Definitions" below for a description of *EFI_ATA_PASS_THRU_COMMAND_PACKET*.
 
 Event
  If non-blocking I/O is not supported then Event is ignored, and blocking I/O is performed. If *Event* is **NULL,** then blocking I/O is performed. If *Event* is not **NULL** and non blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the ATA command completes.
@@ -5615,10 +5615,10 @@ Timeout
   The timeout, in 100ns units, to use for the execution of the security protocol command. A *Timeout* value of 0 means that this function will wait indefinitely for the security protocol command to execute. If *Timeout* is greater than zero, then this function will return *EFI_TIMEOUT* if the time required to execute the receive data command is greater than *Timeout*.
 
 SecurityProtocolId
-  The value of the “Security Protocol” parameter of the security protocol command to be sent.
+  The value of the "Security Protocol" parameter of the security protocol command to be sent.
 
 SecurityProtocolSpecificData
-  The value of the “Security Protocol Specific” parameter of the security protocol command to be sent. This value is in big-endian format.
+  The value of the "Security Protocol Specific" parameter of the security protocol command to be sent. This value is in big-endian format.
 
 PayloadBufferSize
   Size in bytes of the payload data buffer.
@@ -5714,10 +5714,10 @@ Timeout
   The timeout, in 100ns units, to use for the execution of the security protocol command. A *Timeout* value of 0 means that this function will wait indefinitely for the security protocol command to execute. If *Timeout* is greater than zero, then this function will return *EFI_TIMEOUT* if the time required to execute the receive data command is greater than *Timeout*.
 
 SecurityProtocolId
-  The value of the “Security Protocol” parameter of the security protocol command to be sent.
+  The value of the "Security Protocol" parameter of the security protocol command to be sent.
 
 SecurityProtocolSpecificData
-  The value of the “Security Protocol Specific” parameter of the security protocol command to be sent.
+  The value of the "Security Protocol Specific" parameter of the security protocol command to be sent.
 
 PayloadBufferSize
   Size in bytes of the payload data buffer.
@@ -5807,7 +5807,7 @@ This protocol provides services that allow NVM Express commands to be sent to an
 **Parameters** 
 
 Mode
- A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_MODE* *data for this NVM Express controller.* *EFI_NVM_EXPRESS_PASS_THRU_MODE* *is defined in “Related Definitions” below.*
+ A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_MODE* *data for this NVM Express controller.* *EFI_NVM_EXPRESS_PASS_THRU_MODE* *is defined in "Related Definitions" below.*
 
 PassThru
   Sends an NVM Express Command Packet to an NVM Express controller. See the  `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.PassThru()`_  function description.
@@ -5824,7 +5824,7 @@ GetNamespace
 The following data values in the *EFI_NVM_EXPRESS_PASS_THRU_MODE* interface are read-only.
 
 Attributes
-  Additional information on the attributes of the NVM Express controller. See “Related Definitions” below for the list of possible attributes.
+  Additional information on the attributes of the NVM Express controller. See "Related Definitions" below for the list of possible attributes.
 
 IoAlign
   Supplies the alignment requirement for any buffer used in a data transfer. *IoAlign* values of 0 and 1 mean that the buffer can be placed anywhere in memory. Otherwise, *IoAlign* must be a power of 2, and the requirement is that the start address of a buffer must be evenly divisible by *IoAlign* with no remainder.
@@ -5916,7 +5916,7 @@ NamespaceId
   A 32 bit namespace ID as defined in the NVMe specification to which the NVM Express Command Packet will be sent. A value of 0 denotes the NVM Express controller, a value of all *0xFF* ’s (all bytes are *0xFF* ) in the namespace ID specifies that the command packet should be sent to all valid namespaces.
 
 Packet
-  A pointer to the NVM Express Command Packet. See “Related Definitions” below for a description of *EFI_NVM_EXPRESS_PASS_THRU_COMMAND_PACKET* . 
+  A pointer to the NVM Express Command Packet. See "Related Definitions" below for a description of *EFI_NVM_EXPRESS_PASS_THRU_COMMAND_PACKET* . 
 
 Event
   If non-blocking I/O is not supported then *Event* is ignored, and blocking I/O is performed. If *Event* is NULL, then blocking I/O is performed. If *Event* is not NULL and non-blocking I/O is supported, then non-blocking I/O is performed, and *Event* will be signaled when the NVM Express Command Packet completes.
@@ -6328,7 +6328,7 @@ Slot
   The slot number of the SD card to send the command to.
 
 Packet
-  A pointer to the SD command data structure. See “Related Definitions” below for a description of *EFI_SD_MMC_PASS_THRU_COMMAND_PACKET*.
+  A pointer to the SD command data structure. See "Related Definitions" below for a description of *EFI_SD_MMC_PASS_THRU_COMMAND_PACKET*.
 
 Event
   If non-blockingI/O is not supported then *Event* is ignored, and blocking I/O is performed. If *Event* is *NULL,* then blockingI/O is performed. If *Event* is not *NULL* and non-blockingI/O is supported, then non-blockingI/O is performed, and *Event* will be signaled when the SDcommand completes
@@ -6349,10 +6349,10 @@ Event
    } EFI_SD_MMC_PASS_THRU_COMMAND_PACKET;
   
 SdMmcCmdBlk
-  A pointer to a command specific data buffer allocated and filled by the caller. See “Related Definitions” below for a description of *EFI_SD_MMC_COMMAND_BLOCK*.
+  A pointer to a command specific data buffer allocated and filled by the caller. See "Related Definitions" below for a description of *EFI_SD_MMC_COMMAND_BLOCK*.
   
 SdMmcStatusBlk
-  A pointer to a command specific response data buffer allocated by the caller and filled by the PassThru function. See “Related Definitions” below for a description of *EFI_SD_MMC_STATUS_BLOCK*.
+  A pointer to a command specific response data buffer allocated by the caller and filled by the PassThru function. See "Related Definitions" below for a description of *EFI_SD_MMC_STATUS_BLOCK*.
   
 Timeout
   The timeout, in 100 ns units, to use for the execution of this SDcommand. A *Timeout* value of 0 means that this function will wait indefinitely for the SDcommand to execute. If *Timeout* is greater than zero, then this function will return *EFI_TIMEOUT* if the time required to execute the SDcommand is greater than *Timeout*.
@@ -6758,7 +6758,7 @@ RamDiskSize
   The size of registered RAM disk.
 
 RamDiskType
-  The type of registered RAM disk. The GUID can be any of the values defined in :ref:`ram-disk-protocols-device-path-protocol`, or a vendor defined GUID.
+  The type of registered RAM disk. The GUID can be any of the values defined in :ref:`ram-disk`, or a vendor defined GUID.
 
 ParentDevicePath
   Pointer to the parent device path. If there is no parent device path then *ParentDevicePath* is *NULL*.
@@ -6899,9 +6899,9 @@ Set Type to PARTITION_TYPE_OTHER for partitions that are not GPT or MBR to indic
 
    #pragma pack()
 
-See the :ref:`legacy-mbr-guid-partition-table-format` for the definition of MBR_PARTITION_RECORD.
+See the :ref:`legacy-mbr` for the definition of MBR_PARTITION_RECORD.
 
-See :ref:`protective-mbr-1-guid-partition-table-format` for the definition of EFI_PARTITION_ENTRY.
+See :ref:`protective-mbr-1` for the definition of EFI_PARTITION_ENTRY.
 
 
 **Parameters**
@@ -7184,7 +7184,7 @@ Writes the label data for the requested offset and length in to the Label Storag
   };
 
 Sig
-  Signature of the Index Block data structure. Must be “NAMESPACE_INDEX\0”.
+  Signature of the Index Block data structure. Must be "NAMESPACE_INDEX\0".
 
 Flags
   Boolean attributes of this Label Storage Area. There are no flag bits defined at this time, so this field must be zero.
@@ -7204,7 +7204,7 @@ Seq
 
 
 
-Each time an Index Block is written, the sequence number of the current Index Block is “incremented” by moving to the next value clockwise as shown.  
+Each time an Index Block is written, the sequence number of the current Index Block is "incremented" by moving to the next value clockwise as shown.  
 
 Since there are two Index Blocks, written alternatively with successive sequence numbers, the older Index Block’s sequence number will be immediately behind (counter-clockwise to) the current Index Block’s sequence number. This property is used during software initialization to identify the current Index Block. 
 
@@ -7232,7 +7232,7 @@ Minor
   Minor version number. Value shall be 2.
 
 Checksum
-  64-bit Fletcher64 checksum of all fields in this Index Block. This field is considered zero when the checksum is computed. For references to the Fletcher64 algorithm see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "Fletcher64 Checksum Algorithm”
+  64-bit Fletcher64 checksum of all fields in this Index Block. This field is considered zero when the checksum is computed. For references to the Fletcher64 algorithm see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Fletcher64 Checksum Algorithm"
 
 Free
   Array of unsigned bytes implementing a bitmask that tracks which label slots are free. A bit value of 0 indicates in use, 1 indicates free. The size of this field is the number of bytes required to hold the bitmask with NSlot bits, padded with additional zero bytes to make the Index Block size a multiple of EFI_NVDIMM_LABEL_INDEX_ALIGN. Any bits allocated beyond NSlot bits must be zero. 
@@ -7304,7 +7304,7 @@ Position
   Position of this label in list of labels for this namespace. See NLabel description above. In the non-local case, each label is numbered as to its position in the list of labels using the Position field. For example, the common case where a namespace requires exactly one label, NLabel will be 1 and Position will be 0. If a namespace is built on an Interleave Set that spans multiple Label Storage Areas, each Label Storage Area will contain a label with increasing Position values to show each labels position in the set. For Local Namespaces, NLabel is valid only for the first label (lowest DPA) and position shall be 0 for that label. As part of organizing and validating the labels, SW shall have organized the labels from lowest to highest DPA so the first label in that ordered list of labels will have the lowest DPA. Position and NLabel for all subsequent labels in that namespace shall be set to 0xFF. See the Local Namespace description in the Validating Labels Description section for details.
 
 SetCookie
-  Interleave Sets and the NVDIMMs they contain are defined in the NFIT and the Uuid in the label is used to uniquely identify each interleave set. The SetCookie is utilized by SW to perform consistency checks on the Interleave Set to verify the current physical device configuration matches the original physical configuration when the labels were created for the set. The label is considered invalid if the actual label set cookie doesn’t match the cookie stored here. The SetCookie field in each label for that namespace is derived from data in the NVDIMM’s Serial Presence Detect (SPD). See the SetCookie Description section below for SetCookie details. For references to the JEDEC SPD annex see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "JEDEC SPD Annex”
+  Interleave Sets and the NVDIMMs they contain are defined in the NFIT and the Uuid in the label is used to uniquely identify each interleave set. The SetCookie is utilized by SW to perform consistency checks on the Interleave Set to verify the current physical device configuration matches the original physical configuration when the labels were created for the set. The label is considered invalid if the actual label set cookie doesn’t match the cookie stored here. The SetCookie field in each label for that namespace is derived from data in the NVDIMM’s Serial Presence Detect (SPD). See the SetCookie Description section below for SetCookie details. For references to the JEDEC SPD annex see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "JEDEC SPD Annex"
 
 LbaSize
   This is the default logical block size in bytes and may be superseded by a block size that is specified in the AbstractionGuid.
@@ -7340,7 +7340,7 @@ Reserved1
   Shall be 0
 
 Checksum
-  64-bit Fletcher64 checksum of all fields in this Label. This field is considered zero when the checksum is computed. For references to the Fletcher64 algorithm see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "Fletcher64 Checksum Algorithm”
+  64-bit Fletcher64 checksum of all fields in this Label. This field is considered zero when the checksum is computed. For references to the Fletcher64 algorithm see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Fletcher64 Checksum Algorithm"
 
 
 **SetCookie Definition**
@@ -7367,22 +7367,22 @@ RegionOffset
   The Region Offset field from the ACPI NFIT NVDIMM Region Mapping Structure for a given entry. This determines the entry’s position in the set. Region offset is 0 for Local Namespaces.
 
 SerialNumber
-  The serial number of the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM Serial Presence Detect (SPD) Module Serial Number field defined by JEDEC with byte 0 set to SPD byte 325, byte 1 set to SPD byte 326, byte 2 set to SPD byte 327, and byte 3 set to SPD byte 328. For references to the JEDEC SPD annex see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "JEDEC SPD Annex”
+  The serial number of the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM Serial Presence Detect (SPD) Module Serial Number field defined by JEDEC with byte 0 set to SPD byte 325, byte 1 set to SPD byte 326, byte 2 set to SPD byte 327, and byte 3 set to SPD byte 328. For references to the JEDEC SPD annex see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "JEDEC SPD Annex"
 
 VendorId
-  The identifier indicating the vendor of the NVDIMM. This field shall be set to the value of the NVDIMM SPD Module Manufacturer ID Code field with byte 0 set to DDR4 SPD byte 320 and byte 1 set to DDR4 SPD byte 321. For references to the JEDEC SPD annex see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "JEDEC SPD Annex”
+  The identifier indicating the vendor of the NVDIMM. This field shall be set to the value of the NVDIMM SPD Module Manufacturer ID Code field with byte 0 set to DDR4 SPD byte 320 and byte 1 set to DDR4 SPD byte 321. For references to the JEDEC SPD annex see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "JEDEC SPD Annex"
 
 ManufacturingDate
-  The manufacturing date of the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Date field with byte 0 set to SPD byte 323 and byte 1 set to SPD byte 324. For references to the JEDEC SPD annex see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "JEDEC SPD Annex”
+  The manufacturing date of the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Date field with byte 0 set to SPD byte 323 and byte 1 set to SPD byte 324. For references to the JEDEC SPD annex see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "JEDEC SPD Annex"
 
 ManufacturingLocation
-  The manufacturing location from for the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Location field (SPD byte 322). For references to the JEDEC SPD annex see “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "JEDEC SPD Annex”
+  The manufacturing location from for the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Location field (SPD byte 322). For references to the JEDEC SPD annex see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "JEDEC SPD Annex"
 
 Reserved
   Shall be 0
 
 SetCookie Description
-  This value is used to detect a change in the set configuration that has rendered existing data invalid and otherwise validates that the namespace belongs to a given NVDIMM. For each set create a data structure of the form EFI_NVDIMM_LABEL_SET_COOKIE_INFO. The SetCookie is then calculated by sorting the Mapping[] array by RegionOffset and then taking the Fletcher64 sum of the total EFI_NVDIMM_LABEL_SET_COOKIE_INFO structure. For references to the Fletcher64 algorithm see “Links to UEFI-Related Documents” (http://uefi.org/uefi ) under the heading "Fletcher64 Checksum Algorithm”
+  This value is used to detect a change in the set configuration that has rendered existing data invalid and otherwise validates that the namespace belongs to a given NVDIMM. For each set create a data structure of the form EFI_NVDIMM_LABEL_SET_COOKIE_INFO. The SetCookie is then calculated by sorting the Mapping[] array by RegionOffset and then taking the Fletcher64 sum of the total EFI_NVDIMM_LABEL_SET_COOKIE_INFO structure. For references to the Fletcher64 algorithm see "Links to UEFI-Related Documents" (http://uefi.org/uefi ) under the heading "Fletcher64 Checksum Algorithm"
 
 
 .. _label-storage-area-description-protocols-media-access:
@@ -7449,7 +7449,7 @@ Before Index Blocks and labels can be utilized, the software managing the Label 
 
 Each slot in the Label Storage Area is either free or contains an active label. 
 
-In the cases where multiple labels are used to describe a namespace, the label fields NLabel and Position provide an ordering (“label one of two, label two of two”) so that incomplete label sets can be detected. 
+In the cases where multiple labels are used to describe a namespace, the label fields NLabel and Position provide an ordering ("label one of two, label two of two") so that incomplete label sets can be detected. 
 
 A namespace is described by one or more labels. Local namespaces describe one or more device physical address ranges from a single NVDIMM while non-Local namespaces describe a single SPA range that may have contributions from 2 or more NVDIMMs. The number of labels needed to describe a non-Local namespace is equal to the number of NVDIMMs contributing to the SPA range, 1 per-NVDIMM. For a Local namespace any number, up to the max number of labels supported by the Index Block / Label Storage Area, of device physical address ranges in the given NVDIMM can be described.
 
@@ -7610,7 +7610,7 @@ When updating the name on a Local set the sequence outlined in Writing New Label
 To update the Name field associated with a non-Local Namespace, the software must follow these steps:
 
 #. Pre-conditions: the namespace must already exist. Each NVDIMM in the namespace must have at least 1 free slot.
-#. For each NVDIMM in the namespace, the label on that NVDIMM is updated with a label with the new Name field and the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag set. The “for each NVDIMM ” operation in this step must start with the NVDIMM containing the label whose Position field is zero.
+#. For each NVDIMM in the namespace, the label on that NVDIMM is updated with a label with the new Name field and the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag set. The "for each NVDIMM " operation in this step must start with the NVDIMM containing the label whose Position field is zero.
 #. For each NVDIMM in the namespace, the label is updated with the same contents as the previous step, but with the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag clear, using the updating an existing label flow described above in Updating an Existing Label Description.
 
 If the above steps are interrupted unexpectedly, the recovery steps in Recovery Steps for a Non-Local Label Set Description handle the case where a Name update is incomplete and finish the update.

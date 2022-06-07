@@ -1,21 +1,19 @@
-
-.. _efi-redfish-service-support-efi-redfish-service-support:
+.. _efi-redfish-service-support:
 
 EFI Redfish Service Support
 ===========================
 
-
-.. _efi-redfish-discover-protocol-efi-redfish-service-support:
+.. _efi-redfish-discover-protocol:
 
 EFI Redfish Discover Protocol
 -----------------------------
 
-.. _overview-efi-redfish-service-support:
+.. _efi-redfish-discover-protocol-overview:
 
 Overview
 ########
 
-The purpose of the EFI Redfish Discover is to provide a mechanism for EFI Redfish clients to acquire the DMTF Redfish® services provided on the platform or network. See the Redfish Developer Hub at https://redfish.dmtf.org/ for official Redfish schema and specifications. Redfish services can be discovered according to Redfish Host Interface (SMBIOS type 42) reported on platform, or optionally using Simple Service Discovery Protocol (SSDP) message over UDP port 1900 to search Redfish services which were joined well-known multicast group addresses. EFI Redfish Discover driver discovers Redfish services and creates EFI REST EX protocol instance for each Redfish service it found. It also configures EFI REST EX protocol instance according to the Redfish service information described in Redfish Host Interface or the response of UPnP M-SEARCH request (defined in UPnP Device Architecture, which can be obtained at “Links to UEFI-Related Documents” http://uefi.org/uefi).
+The purpose of the EFI Redfish Discover is to provide a mechanism for EFI Redfish clients to acquire the DMTF Redfish® services provided on the platform or network. See the Redfish Developer Hub at https://redfish.dmtf.org/ for official Redfish schema and specifications. Redfish services can be discovered according to Redfish Host Interface (SMBIOS type 42) reported on platform, or optionally using Simple Service Discovery Protocol (SSDP) message over UDP port 1900 to search Redfish services which were joined well-known multicast group addresses. EFI Redfish Discover driver discovers Redfish services and creates EFI REST EX protocol instance for each Redfish service it found. It also configures EFI REST EX protocol instance according to the Redfish service information described in Redfish Host Interface or the response of UPnP M-SEARCH request (defined in UPnP Device Architecture, which can be obtained at "Links to UEFI-Related Documents" http://uefi.org/uefi).
 
 .. TODO fix links above
 
@@ -32,7 +30,7 @@ Multicast across internetworks is handled by multicast router and is not in the 
 -  EFI Redfish Discovery Protocol is the helper driver to discover Redfish services on platform or network. The upper level EFI Redfish client could provide its own implementation of how to utilize information returned from this protocol. Such as network interface selection UI, create Redfish host interface (SMBIOS type 42h) according to Redfish services information, configure system BIOS setting using Redfish service or etc.
 
 
-.. _efi-redfish-discover-driver-efi-redfish-service-support:
+.. _efi-redfish-discover-driver:
 
 EFI Redfish Discover Driver
 ###########################
@@ -55,7 +53,7 @@ The *Start()* function tells the Redfish Discover Driver to start managing a dev
 The *Stop()* function tells the Redfish Discover Driver to stop managing a device driver. The *Stop()* function can destroy one or more of the device handles (or its child handles) that being managed by Redfish Discover Driver. A Redfish Discover Driver should stop the in-process discovery and destroy corresponding child handle which was created in a previous call to *Start()*, or in *AcquireRedfishService()*.
 
 
-.. _efi-redfish-discover-client-efi-redfish-service-support:
+.. _efi-redfish-discover-client:
 
 EFI Redfish Discover Client
 ###########################
@@ -100,7 +98,7 @@ The second scenario is optionally provided by EFI Redfish Discover Protocol, whi
 EFI Redfish client passes *EFI_REDFISH_DISCOVERED_TOKEN* and the discovery options to EFI Redfish Discover Protocol. *EFI_EVENT* is created by EFI Redfish client for retrieving *EFI_REDFISH_DISCOVERED_LIST* when any time EFI Redfish Discover Protocol discovers new Redfish service. EFI Redfish client can listen to the notification of new found Redfish service in asynchronous or synchronous according to the setting of options indicated in *EFI_REDFISH_DISCOVER_FLAG*. Setting *Timeout* to zero in *EFI_REDFISH_DISCOVERED_TOKEN* to waiting for the new discovered Redfish service in synchronously, otherwise asynchronous notification happens when new Redfish service is discovered by EFI Redfish Discover Protocol.
 
 
-.. _efi-redfish-discover-protocol-1-efi-redfish-service-support:
+.. _efi-redfish-discover-protocol-1:
 
 EFI Redfish Discover Protocol
 #############################
@@ -152,7 +150,7 @@ ReleaseRedfishService
 EFI Redfish Discover Protocol provides a mechanism for EFI Redfish clients to acquire the Redfish services provided on the platform or network as described before.
 
 
-.. _efi_redfish_discover_protocol-getnetworkinterfacelist-efi-redfish-service-support:
+.. _efi_redfish_discover_protocol-getnetworkinterfacelist:
 
 EFI_REDFISH_DISCOVER_PROTOCOL.GetNetworkInterfaceList()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -249,7 +247,7 @@ VlanId
      - Not enough resources to return network interfaces to caller.
 
 
-.. _efi-redfish-discover-protocol-acquireredfishservice-efi-redfish-service-support:
+.. _efi-redfish-discover-protocol-acquireredfishservice:
 
 EFI_REDFISH_DISCOVER_PROTOCOL.AcquireRedfishService()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -445,22 +443,22 @@ RedfishHostIpAddress
   Redfish service host IP address.
 
 RedfishVersion
-  Redfish service version. The high byte of RedfishVersion is the major Redfish service version, low byte is the minor Redfish version. For example 0x100 is Redfish service. Redfish service version is acquired from “ST” header in the response of M-SEARCH request.
+  Redfish service version. The high byte of RedfishVersion is the major Redfish service version, low byte is the minor Redfish version. For example 0x100 is Redfish service. Redfish service version is acquired from "ST" header in the response of M-SEARCH request.
 
 Location
-  Redfish service host location, this information is acquired from “Server” header returned in the response of M-SEARCH request.
+  Redfish service host location, this information is acquired from "Server" header returned in the response of M-SEARCH request.
 
 Uuid
-  The UUID of Redfish service, this information is acquired from “USN” header defined in UPnP Device Architecture specification.
+  The UUID of Redfish service, this information is acquired from "USN" header defined in UPnP Device Architecture specification.
 
 Os
-  The OS provides Redfish service, this information is acquired from “Server” header returned in the response of M-SEARCH request. Below is the response in “Server” header defined in UPnP Device Architecture specification. SERVER:OS/version UPnP/1.1 product/version *OsVersion* Redfish service OS version, this information is acquired from “Server” header returned in the response of M-SEARCH request. Below is the response in “Server” header defined in UPnP Device Architecture specification. SERVER:OS/version UPnP/1.1 product/version
+  The OS provides Redfish service, this information is acquired from "Server" header returned in the response of M-SEARCH request. Below is the response in "Server" header defined in UPnP Device Architecture specification. SERVER:OS/version UPnP/1.1 product/version *OsVersion* Redfish service OS version, this information is acquired from "Server" header returned in the response of M-SEARCH request. Below is the response in "Server" header defined in UPnP Device Architecture specification. SERVER:OS/version UPnP/1.1 product/version
 
 Product
-  Product name, this information is extracted from “Server” header returned in the response of M-SEARCH request. Below is the response in “Server” header defined in UPnP Architecture Device specification. SERVER:OS/version UPnP/1.1 product/version
+  Product name, this information is extracted from "Server" header returned in the response of M-SEARCH request. Below is the response in "Server" header defined in UPnP Architecture Device specification. SERVER:OS/version UPnP/1.1 product/version
 
 ProductVersion
-  Product version, this information is acquired from “Server” header returned in the response of M-SEARCH request. Below is the response in “Server” header defined in UPnP Device Architecture specification. | SERVER:OS/version UPnP/1.1 product/version *UseHttps* Indicates the Redfish service is reached via HTTPS protocol.   
+  Product version, this information is acquired from "Server" header returned in the response of M-SEARCH request. Below is the response in "Server" header defined in UPnP Device Architecture specification. | SERVER:OS/version UPnP/1.1 product/version *UseHttps* Indicates the Redfish service is reached via HTTPS protocol.   
 
 
 **Status Codes Returned**
@@ -486,7 +484,7 @@ ProductVersion
      - Fail to acquire the list of Redfish service.
 
 
-.. _efi-redfish-discover-protocol-abortacquireredfishservice-efi-redfish-service-support:
+.. _efi-redfish-discover-protocol-abortacquireredfishservice:
 
 EFI_REDFISH_DISCOVER_PROTOCOL.AbortAcquireRedfishService()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -536,7 +534,7 @@ In *AbortAcquireRedfishService()*, to abort the in-process Redfish service, disc
        | - *This* is **NULL**.
 
 
-.. _efi-redfish-discover-protocol-releaseredfishservice-efi-redfish-service-support:
+.. _efi-redfish-discover-protocol-releaseredfishservice:
 
 EFI_REDFISH_DISCOVER_PROTOCOL.ReleaseRedfishService()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -571,7 +569,7 @@ List
 
 **Description**
 
-The Redfish services which listed in List will be released in *ReleaseRedfishService()*. All memory blocks which were allocated for Redfish service information will be freed in this function. EFI REST EX protocol instance which was created in *AcquireRedfishService()* will be also destroyed in *ReleaseRedfishService()*. The Redfish service listed in **List* is not required to be identical or in the same order with *EFI_REDFISH_DISCOVERED_LIST* retuned from *AcquireRedfishService()*. List is flexible to list any Redfish services which were discovered by *AcquireRedfishService()* earlier. In ReleaseRedfishService(), free the resource allocated for the discovered Redfish service indicated in *EFI_REDFISH_DISCOVERED_LIST*.   
+The Redfish services which listed in List will be released in *ReleaseRedfishService()*. All memory blocks which were allocated for Redfish service information will be freed in this function. EFI REST EX protocol instance which was created in *AcquireRedfishService()* will be also destroyed in *ReleaseRedfishService()*. The Redfish service listed in \**List* is not required to be identical or in the same order with *EFI_REDFISH_DISCOVERED_LIST* retuned from *AcquireRedfishService()*. List is flexible to list any Redfish services which were discovered by *AcquireRedfishService()* earlier. In ReleaseRedfishService(), free the resource allocated for the discovered Redfish service indicated in *EFI_REDFISH_DISCOVERED_LIST*.   
 
 
 **Status Codes Returned**    
@@ -580,21 +578,21 @@ The Redfish services which listed in List will be released in *ReleaseRedfishSer
    :widths: 15 75
 
    * - EFI_SUCCESS
-     - The Redfish services listed in **List* are released successfully.
+     - The Redfish services listed in \**List* are released successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following is **TRUE**:  
        | - *This* is **NULL**.  
        | - *List* is **NULL**.  
-       | - Invalid settings in *List.
+       | - Invalid settings in \*List.
 
 
-.. _implementation-examples-efi-redfish-service-support:
+.. _implementation-examples:
 
 Implementation Examples
 #######################
 
 
-.. _processes-to-discover-redfish-services-efi-redfish-service-support:
+.. _processes-to-discover-redfish-services:
 
 Processes to Discover Redfish Services
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -607,7 +605,7 @@ The following flowchart delineates the EFI Redfish client processes of utilizing
 
 
 
-.. _network-interface-configuration-efi-redfish-service-support:
+.. _network-interface-configuration:
 
 Network Interface Configuration 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -623,17 +621,15 @@ The alternative of configuring network stack is system boots to EFI Shell and ex
    :width: 250% 
 
 
-
 Once EFI Redfish Client is launched, it gets network interface information using EFI Redfish Discover protocol. EFI Redfish Client may provide selection UI of network interfaces for Redfish service discovery. EFI Redfish Client could manipulate Redfish properties such as BIOS Attributes on the discovered Redfish services for system management or deployment. EFI Redfish Client can also optionally maintain the information, location and other properties of discovered Redfish services in non-volatile storage for next system boots afterward. 
 
 
-.. _efi-redfish-json-structure-converter-efi-redfish-service-support:
+.. _efi-redfish-json-structure-converter:
 
 EFI Redfish JSON Structure Converter
 ------------------------------------
 
-
-.. _the-guidance-of-writing-efi-redfish-json-structure-converter-efi-redfish-service-support:
+.. _the-guidance-of-writing-efi-redfish-json-structure-converter:
 
 The Guidance of Writing EFI Redfish JSONStructure Converter
 ###########################################################
@@ -691,42 +687,42 @@ String to data type defined in Redfish schema
 
 AccountService.v1_0_0.json
 
-| **Namespace**
-| ResourceTypeName:”AccountService”
-| MajorVersion:“1”
-| MinorVersion:”0”
-| ErrataVErsion:”0”
-| **Datatype:** ”AccountService”
-|
-| **Namespace**
-| ResourceTypeName:”ComputerSystemCollection”
-| MajorVersion:NULL
-| MinorVersion:NULL
-| ErrataVErsion:NULL
-**Datatype:** ”ComputerSystemCollection”
+**Namespace**
 
-• Determine Redfish resource type according to the given JsonRsrcIdentifier. If the given JsonRsrcIdentifier is non-NULL, the Redfish resource structure converter must convert the JSON resource to the Redfish JSON structure according to the resource type and revision specified in JsonRsrcIdentifier. The converter should not refer to the resource type and revision according to Redfish namespace and datatype indicated in “odata.type” in JSON text resource. This prevents from the returned structure format is different with what consumer expects.
+ResourceTypeName: "AccountService"
+MajorVersion:"1"
+MinorVersion:"0"
+ErrataVErsion:"0"
 
+**Datatype:** "AccountService"
 
-• Automatically determine the Redfish resource type. If the given JsonRsrcIdentifier is NULL, the EFI Redfish JSON structure converter should check the namespace and datatype indicated in “odata.type” in the JSON text resource. Parse this identifier property to retrieve the corresponding Redfish schema name space and data type, then decode the JSON text resource into the corresponding structure. EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER in JsonStructure returned to consumer should be filled with the correct Redfish schema resource type information following the guidance mentioned above.
+**Namespace**
 
+ResourceTypeName: "ComputerSystemCollection"
+MajorVersion:NULL
+MinorVersion:NULL
+ErrataVErsion:NULL
+
+**Datatype:** "ComputerSystemCollection"
+
+• Determine Redfish resource type according to the given JsonRsrcIdentifier. If the given JsonRsrcIdentifier is non-NULL, the Redfish resource structure converter must convert the JSON resource to the Redfish JSON structure according to the resource type and revision specified in JsonRsrcIdentifier. The converter should not refer to the resource type and revision according to Redfish namespace and datatype indicated in "odata.type" in JSON text resource. This prevents from the returned structure format is different with what consumer expects.
+
+• Automatically determine the Redfish resource type. If the given JsonRsrcIdentifier is NULL, the EFI Redfish JSON structure converter should check the namespace and datatype indicated in "odata.type" in the JSON text resource. Parse this identifier property to retrieve the corresponding Redfish schema name space and data type, then decode the JSON text resource into the corresponding structure. EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER in JsonStructure returned to consumer should be filled with the correct Redfish schema resource type information following the guidance mentioned above.
 
 • All structure members for Redfish schema must be declared as C pointers. With this, the converter consumer can get the partial Redfish JSON properties from the converter. The consumer just initializes certain structure members, and the converter producer only converts non-NULL pointers in the given structure into corresponding Redfish JSON properties in text format.
 
 
-.. _the-guidance-of-using-efi-redfish-json-structure-converter-efi-redfish-service-support
+.. _the-guidance-of-using-efi-redfish-json-structure-converter:
 
 The Guidance of Using EFI Redfish JSON Structure Converter
 ##########################################################
 
-
 The consumer of EFI Redfish JSON structure converter utilizes EFI_REST_JSON_STRUCTURE_PROTOCOL for converting Redfish JSON resource to Redfish JSON structure and vice versa.
-
 
 Refer to the converter document to include the C header file of the Redfish JSON structure converter into the build process. For example, include the converter’s EDKII package into an EFI module INF file for the C header file reference, or follow the build rule of other EFI implementations.
 
 There are two ways for a consumer to convert JSON resources using the EFI_REST_JSON_STRUCTURE_PROTOCOL: 
 
-• Setup the crorect Redfish namespace and datatype in EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER. This makes sure the EFI REST JSON Structure Protocol uses the exact converter that the consumer prefers for the conversion. In this case, the Redfish namespace and datatype indicated in “odata.type” in the EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER is set to NULL. This means the converter may recognize the Redfish namespace and datatype indicated in “odata.type” in the JSON text resource, and converts it to the C structure it supports. In this case, the consumer has to be careful when using a C structure pointer to refer to the Redfish JSON structure.
+• Setup the crorect Redfish namespace and datatype in EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER. This makes sure the EFI REST JSON Structure Protocol uses the exact converter that the consumer prefers for the conversion. In this case, the Redfish namespace and datatype indicated in "odata.type" in the EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER is set to NULL. This means the converter may recognize the Redfish namespace and datatype indicated in "odata.type" in the JSON text resource, and converts it to the C structure it supports. In this case, the consumer has to be careful when using a C structure pointer to refer to the Redfish JSON structure.
 
 • EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER set to NULL means the returned structure format may not be in the same form as the consumer’s expectation. The consumer then has to check the EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER for the Redfish namespace and datatype, and use the correct prototype for structure reference.

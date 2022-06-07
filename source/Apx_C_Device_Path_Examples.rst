@@ -1,48 +1,45 @@
-.. _appendix-c-device-path-examples-apx-c-device-path-examples:
+.. _device-path-examples-appendix:
 
-APPENDIX C — Device Path Examples
+Appendix C — Device Path Examples
 =================================
 
 This appendix presents an example EFI Device Path and explains its relationship to the ACPI name space. An example system design is presented along with its corresponding ACPI name space. These physical examples are mapped back to EFI Device Paths.
 
 
-.. _c1_example-computer-system-apx-c-device-path-examples:
+.. _c1_example-computer-system:
 
 C.1 Example Computer System
 -----------------------------
 
-The Figure below, :ref:`example-computer-system-device-path-examples` , represents a hypothetical computer system architecture that will be used to discuss the construction of EFI Device Paths. The system consists of a memory controller that connects directly to the processors’ front side bus. The memory controller is only part of a larger chipset, and it connects to a root PCI host bridge chip, and a secondary root PCI host bridge chip. The secondary PCI host bridge chip produces a PCI bus that contains a PCI to PCI bridge. The root PCI host bridge produces a PCI bus, and also contains USB, ATA66, and AC ’97 controllers. The root PCI host bridge also contains an LPC bus that is used to connect a SIO (Super IO) device. The SIO contains a PC-AT-compatible floppy disk controller, and other PC-AT-compatible devices like a keyboard controller.
+The Figure below, :ref:`example-computer-system`, represents a hypothetical computer system architecture that will be used to discuss the construction of EFI Device Paths. The system consists of a memory controller that connects directly to the processors’ front side bus. The memory controller is only part of a larger chipset, and it connects to a root PCI host bridge chip, and a secondary root PCI host bridge chip. The secondary PCI host bridge chip produces a PCI bus that contains a PCI to PCI bridge. The root PCI host bridge produces a PCI bus, and also contains USB, ATA66, and AC ’97 controllers. The root PCI host bridge also contains an LPC bus that is used to connect a SIO (Super IO) device. The SIO contains a PC-AT-compatible floppy disk controller, and other PC-AT-compatible devices like a keyboard controller.
 
 
-
-.. figure:: ../Images/Device_Path_Examples-2.png
-   :name: example-computer-system-device-path-examples-apx-c-device-path-examples
+.. figure:: Images/Device_Path_Examples-2.png
+   :name: example-computer-system
    :width: 100%
 
-   Example Computer System
+   **Example Computer System**
 
 
-
-The remainder of this appendix describes how to construct a device path for three example devices from the system in :ref:`example-computer-system-device-path-examples-apx-c-device-path-examples` . The following is a list of the examples used:
+The remainder of this appendix describes how to construct a device path for three example devices from the system in :ref:`example-computer-system` . The following is a list of the examples used:
 
 -  Legacy floppy
 -  IDE Disk
 -  Secondary root PCI bus with PCI to PCI bridge
 
 
-The Figure below is a partial ACPI name space for the system in the Figure :ref:`example-computer-system-device-path-examples` .  Figure :ref:`partial-acpi-name-space-for-example-system-apx-c-device-path-examples` is based on Figure 5-3 in the *Advanced Configuration and Power Interface Specification*.
+The Figure below is a partial ACPI name space for the system in the Figure :ref:`example-computer-system` .  Figure :ref:`partial-acpi-name-space-for-example-system` is based on Figure 5-3 in the *Advanced Configuration and Power Interface Specification*.
 
 
 
-.. figure:: ../Images/Device_Path_Examples-4.png
-   :name: partial-acpi-name-space-for-example-system-apx-c-device-path-examples
+.. figure:: Images/Device_Path_Examples-4.png
+   :name: partial-acpi-name-space-for-example-system
    :width: 100%
 
    Partial ACPI Name Space for Example System
 
 
-
-.. _legacy-floppy-apx-c-device-path-examples:
+.. _legacy-floppy:
 
 Legacy Floppy
 -------------
@@ -51,7 +48,7 @@ The legacy floppy controller is contained in the SIO chip that is connected root
 
 In ACPI this configuration is represented in the \_SB, system bus tree, of the ACPI name space. PCI0 is a child of \_SB and it represents the root PCI host bridge. The SIO appears to the system to be a set of ISA devices, so it is represented as a child of PCI0 with the name ISA0. The floppy controller is represented by FLPY as a child of the ISA0 bus. 
 
-The EFI Device Path for the legacy floppy is defined in the Table below, :ref:`legacy-floppy-device-path-device-path-examples` . It would contain entries for the following things: 
+The EFI Device Path for the legacy floppy is defined in the Table below, :ref:`legacy-floppy-device-path` . It would contain entries for the following things: 
 
 -  Root PCI Bridge. ACPI Device Path _HID PNP0A03, _UID 0. ACPI name space \\_SB\\PCI0
 -  PCI to ISA Bridge. PCI Device Path with device and function of the PCI to ISA bridge. ACPI name space \\_SB\\PCI0\\ISA0
@@ -60,7 +57,7 @@ The EFI Device Path for the legacy floppy is defined in the Table below, :ref:`l
 
 
 .. list-table:: Legacy Floppy Device Path
-   :name: legacy-floppy-device-path-apx-c-device-path-examples
+   :name: legacy-floppy-device-path
    :widths: 5 5 5 45
    :class: longtable
 
@@ -143,10 +140,7 @@ The EFI Device Path for the legacy floppy is defined in the Table below, :ref:`l
      - Length
 
 
-
-
-
-.. _ide-disk-apx-c-device-path-examples:
+.. _ide-disk:
 
 IDE Disk
 --------
@@ -155,7 +149,7 @@ The IDE Disk controller is a PCI device that is contained in a function of the r
 
 In ACPI this configuration is represented in the \_SB, system bus tree, of the ACPI name space. PCI0 is a child of \_SB and it represents the root PCI host bridge. The IDE controller appears to the system to be a PCI device with some legacy properties, so it is represented as a child of PCI0 with the name IDE0. PRIM is a child of IDE0 and it represents the primary ATA bus of the IDE controller. MAST is a child of PRIM and it represents that this device is the ATA master device on this primary ATA bus. 
 
-The EFI Device Path for the PCI IDE controller is defined in the Table :ref:`ide-disk-device-path-device-path-examples` . It would contain entries for the following things: 
+The EFI Device Path for the PCI IDE controller is defined in the Table :ref:`ide-disk-device-path` . It would contain entries for the following things: 
 
 -  Root PCI Bridge. ACPI Device Path _HID PNP0A03, _UID 0. ACPI name space \\_SB\\PCI0
 -  PCI IDE controller. PCI Device Path with device and function of the IDE controller. ACPI name space \\_SB\\PCI0\\IDE0
@@ -166,7 +160,7 @@ The EFI Device Path for the PCI IDE controller is defined in the Table :ref:`ide
 
 
 .. list-table:: IDE Disk Device Path
-   :name: ide-disk-device-path-apx-c-device-path-examples
+   :name: ide-disk-device-path
    :widths: 5 5 5 45
 
 
@@ -253,7 +247,7 @@ The EFI Device Path for the PCI IDE controller is defined in the Table :ref:`ide
 
 
 
-.. _secondary-root-pci-bus-with-pci-to-pci-bridge-apx-c-device-path-examples:
+.. _secondary-root-pci-bus-with-pci-to-pci-bridge:
 
 Secondary Root PCI Bus with PCI to PCI Bridge
 ---------------------------------------------
@@ -262,7 +256,7 @@ The secondary PCI host bridge materializes a second set of PCI buses into the sy
 
 In ACPI this configuration is represented in the \_SB, system bus tree, of the ACPI name space. PCI1 is a child of \_SB and it represents the secondary PCI host bridge. The PCI to PCI bridge and the device plugged into the slot on its primary bus are not described in the ACPI name space. These devices can be fully configured by following the applicable PCI specification. 
 
-The EFI Device Path for the secondary root PCI bridge with a PCI to PCI bridge is defined in the Table :ref:`secondary-root-pci-bus-with-pci-to-pci-bridge-device-path-device-path-examples` . It would contain entries for the following things: 
+The EFI Device Path for the secondary root PCI bridge with a PCI to PCI bridge is defined in the Table :ref:`secondary-root-pci-bus-with-pci-to-pci-bridge-device-path` . It would contain entries for the following things: 
 
 -  Root PCI Bridge. ACPI Device Path _HID PNP0A03, _UID 1. ACPI name space \\_SB\\PCI1
 -  PCI to PCI Bridge. PCI Device Path with device and function of the PCI Bridge. ACPI name space \\_SB\\PCI1, PCI to PCI bridges are defined by PCI specification and not ACPI.
@@ -273,7 +267,7 @@ The EFI Device Path for the secondary root PCI bridge with a PCI to PCI bridge i
 
 
 .. list-table:: Secondary Root PCI Bus with PCI to PCI Bridge Device Path
-   :name: secondary-root-pci-bus-with-pci-to-pci-bridge-device-path-apx-c-device-path-examples
+   :name: secondary-root-pci-bus-with-pci-to-pci-bridge-device-path
    :widths: 5 5 5 45
 
 
@@ -355,15 +349,12 @@ The EFI Device Path for the secondary root PCI bridge with a PCI to PCI bridge i
      - Length
 
 
-
-
-
-.. _acpi-terms-apx-c-device-path-examples:
+.. _acpi-terms:
 
 ACPI Terms
 ----------
 
-Names in the ACPI name space that start with an underscore (“_”) are reserved by the ACPI specification and have architectural meaning. All ACPI names in the name space are four characters in length. The following four ACPI names are used in this specification. 
+Names in the ACPI name space that start with an underscore ("_") are reserved by the ACPI specification and have architectural meaning. All ACPI names in the name space are four characters in length. The following four ACPI names are used in this specification. 
 
 **_ADR**. The Address on a bus that has standard enumeration. An example would be PCI, where the enumeration method is described in the PCI Local Bus specification. 
 
@@ -374,16 +365,15 @@ Names in the ACPI name space that start with an underscore (“_”) are reserve
 **_UID**. Is a serial number style ID that does not change across reboots. If a system contains more than one device that reports the same _HID, each device must have a unique _UID. The _UID only needs to be unique for device that have the exact same _HID value.
 
 
-.. _efi-device-path-as-a-name-space-apx-c-device-path-examples:
+.. _efi-device-path-as-a-name-space:
 
 EFI Device Path as a Name Space
 -------------------------------
 
-The Figure below, :ref:`efi-device-path-displayed-as-a-name-space-device-path-examples` , shows the EFI Device Path for the example system represented as a name space. The Device Path can be represented as a name space, but EFI does support manipulating the Device Path as a name space. You can only access Device Path information by locating the *DEVICE_PATH_INTERFACE* from a handle. Not all the nodes in a Device Path will have a handle.
+The Figure below shows the EFI Device Path for the example system represented as a name space. The Device Path can be represented as a name space, but EFI does support manipulating the Device Path as a name space. You can only access Device Path information by locating the *DEVICE_PATH_INTERFACE* from a handle. Not all the nodes in a Device Path will have a handle.
 
-
-.. figure:: ../Images/Device_Path_Examples-5.png
+.. figure:: Images/Device_Path_Examples-5.png
    :width: 110%
-   :name: efi-device-path-displayed-as-a-name-space--apx-c-device-path-examples
+   :name: efi-device-path-displayed-as-a-name-space
 
    EFI Device Path Displayed As a Name Space

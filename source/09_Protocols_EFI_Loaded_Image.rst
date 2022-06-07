@@ -1,5 +1,5 @@
 
-.. _protocols-efi-loaded-image-protocols-efi-loaded-image:
+.. _protocols-efi-loaded-image:
 
 Protocols - EFI Loaded Image
 =============================
@@ -7,7 +7,7 @@ Protocols - EFI Loaded Image
 This section defines EFI_LOADED_IMAGE_PROTOCOL and the EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL. Respectively, these protocols describe an Image that has been loaded into memory and specifies the device path used when a PE/COFF image was loaded through the EFI Boot Service LoadImage(). These descriptions include the source from which the image was loaded, the current location of the image in memory, the type of memory allocated for the image, and the parameters passed to the image when it was invoked.
 
 
-.. _efi-loaded-image-protocol-protocols-efi-loaded-image:
+.. _efi-loaded-image-protocol:
 
 EFI Loaded Image Protocol
 -------------------------
@@ -68,16 +68,14 @@ Revision
 ParentHandle 
   Parent image’s image handle. NULL if the image is loaded directly from the firmware’s boot manager. Type EFI_HANDLE is defined in Services – Boot Services.
 
-  .. TODO LINK fix links for Chpt Services Boot Services above and 2 below
-
 SystemTable 
-  The image’s EFI system table pointer. Type EFI_SYSTEM_TABLE defined in  :ref:`efi-system-table-efi-system-table` .
+  The image’s EFI system table pointer. Type EFI_SYSTEM_TABLE defined in :ref:`efi-system-table`.
 
 DeviceHandle 
-  The device handle that the EFI Image was loaded from. Type *EFI_HANDLE* is defined in Services – Boot Services. 
+  The device handle that the EFI Image was loaded from. Type EFI_HANDLE is defined in Services – Boot Services. 
 
 FilePath 
-  A pointer to the file path portion specific to DeviceHandle that the EFI Image was loaded from. EFI_DEVICE_PATH_PROTOCOL  is defined in   :ref:`efi-device-path-protocol-protocols-device-path-protocol` .
+  A pointer to the file path portion specific to DeviceHandle that the EFI Image was loaded from. EFI_DEVICE_PATH_PROTOCOL  is defined in  :ref:`efi-device-path-protocol` .
 
 Reserved 
   Reserved. DO NOT USE.
@@ -86,7 +84,7 @@ LoadOptionsSize
   The size in bytes of LoadOptions.
 
 LoadOptions 
-  A pointer to the image’s binary load options. See the OptionalData parameter in the  :ref:`load-options-boot-manager` section of the Boot Manager chapter for information on the source of the LoadOptions data.
+  A pointer to the image’s binary load options. See the OptionalData parameter in the :ref:`load-options-boot-manager` section of the Boot Manager chapter for information on the source of the LoadOptions data.
 
 ImageBase 
   The base address at which the image was loaded.
@@ -97,20 +95,18 @@ ImageSize
 ImageCodeType 
   The memory type that the code sections were loaded as. Type EFI_MEMORY_TYPE is defined in Services – Boot Services.
 
-.. _TODO fix links above and below  for Services – Boot Services.
-
 ImageDataType 
   The memory type that the data sections were loaded as. Type *EFI_MEMORY_TYPE* is defined in in Services – Boot Services. 
 
 Unload 
-  Function that unloads the image, see `EFI_LOADED_IMAGE_PROTOCOL.Unload()`_ .
+  Function that unloads the image - see :numref:`efi-loaded-image-protocol-unload`.
 
 **Description**
 
 Each loaded image has an image handle that supports EFI_LOADED_IMAGE_PROTOCOL. When an image is started, it is passed the image handle for itself. The image can use the handle to obtain its relevant image data stored in the EFI_LOADED_IMAGE_PROTOCOL structure, such as its load options.
 
 
-.. _efi-loaded-image-protocol-unload-protocols-efi-loaded-image:
+.. _efi-loaded-image-protocol-unload:
 
 EFI_LOADED_IMAGE_PROTOCOL.Unload()
 ##################################
@@ -132,7 +128,7 @@ Unloads an image from memory.
 **Parameters**
 
 ImageHandle 
-  The handle to the image to unload. Type EFI_HANDLE  :ref:`driver-model-boot-services-services-boot-services`
+  The handle to the image to unload. Type EFI_HANDLE  :ref:`driver-model-boot-services`
 
 **Description**
 
@@ -150,7 +146,7 @@ The Unload() function is a callback that a driver registers to do cleanup when t
      - The *ImageHandle* was not valid.
 
 
-.. _efi-loaded-image-device-path-protocol-protocols-efi-loaded-image:
+.. _efi-loaded-image-device-path-protocol:
 
 EFI Loaded Image Device Path Protocol
 -------------------------------------

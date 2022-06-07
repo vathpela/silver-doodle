@@ -1,30 +1,30 @@
-.. _protocols-usb-support-protocols-usb-support:
+.. _protocols-usb-support:
 
 Protocols — USB Support
 ========================
 
-.. _usb2-host-controller-protocol-protocols-usb-support:
+.. _usb2-host-controller-protocol:
 
 USB2 Host Controller Protocol
 -----------------------------
 
 `USB2 Host Controller Protocol`_   and `USB Host Controller Protocol Overview`_ describe the USB2 Host Controller Protocol.  This protocol provides an I/O abstraction for a USB2 Host Controller. The USB2 Host Controller is a hardware component that interfaces to a Universal Serial Bus (USB). It moves data between system memory and devices on the USB by processing data structures and generating transactions on the USB. This protocol is used by a USB Bus Driver to perform all data transaction over the Universal Serial Bus. It also provides services to manage the USB root hub that is integrated into the USB Host Controller. USB device drivers do not use this protocol directly. Instead, they use the I/O abstraction produced by the USB Bus Driver. This protocol should only be used by drivers that require direct access to the USB bus.
 
-.. _usb-host-controller-protocol-overview-protocols-usb-support:
+.. _usb-host-controller-protocol-overview:
 
 USB Host Controller Protocol Overview
 #####################################
 
 The USB Host Controller Protocol is used by code, typically USB bus drivers, running in the EFI boot services environment, to perform data transactions over a USB bus. In addition, it provides an abstraction for the root hub of the USB bus. 
 
-The interfaces provided in the `EFI_USB2_HC_PROTOCOL`_  are used to manage data transactions on a USB bus. It also provides control methods for the USB root hub. The *EFI_USB2_HC_PROTOCOL* is designed to support both USB 1.1 and USB 2.0 - compliant host controllers. 
+The interfaces provided in the :ref:`efi-usb2-hc-protocol`  are used to manage data transactions on a USB bus. It also provides control methods for the USB root hub. The *EFI_USB2_HC_PROTOCOL* is designed to support both USB 1.1 and USB 2.0 - compliant host controllers. 
 
 The *EFI_USB2_HC_PROTOCOL* abstracts basic functionality that is designed to operate with the EHCI, UHCI and OHCI standards. By using this protocol, a single USB bus driver can be implemented without knowing if the underlying USB host controller conforms to the XHCI, EHCI, OHCI or the UHCI standards. 
 
 Each instance of the *EFI_USB2_HC_PROTOCOL* corresponds to a USB host controller in a platform. The protocol is attached to the device handle of a USB host controller that is created by a device driver for the USB host controller’s parent bus type. For example, a USB host controller that is implemented as a PCI device would require a PCI device driver to produce an instance of the *EFI_USB2_HC_PROTOCOL*.
 
 
-.. _efi-usb2-hc-protocol-protocols-usb-support:
+.. _efi-usb2-hc-protocol:
 
 EFI_USB2_HC_PROTOCOL
 ####################
@@ -118,10 +118,10 @@ MinorRevision
 
 **Description**
 
-The *EFI_USB2_HC_PROTOCOL* provides USB host controller management, basic data transactions over a USB bus, and USB root hub access. A device driver that wishes to manage a USB bus in a system retrieves the *EFI_USB2_HC_PROTOCOL* instance that is associated with the USB bus to be managed. A device handle for a USB host controller will minimally contain an  :ref:`efi-device-path-protocol-protocols-device-path-protocol`  instance, and an *EFI_USB2_HC_PROTOCOL* instance.
+The *EFI_USB2_HC_PROTOCOL* provides USB host controller management, basic data transactions over a USB bus, and USB root hub access. A device driver that wishes to manage a USB bus in a system retrieves the *EFI_USB2_HC_PROTOCOL* instance that is associated with the USB bus to be managed. A device handle for a USB host controller will minimally contain an  :ref:`efi-device-path-protocol`  instance, and an *EFI_USB2_HC_PROTOCOL* instance.
 
 
-.. _efi-usb2-hc-protocol-getcapability-protocols-usb-support:
+.. _efi-usb2-hc-protocol-getcapability:
 
 
 EFI_USB2_HC_PROTOCOL.GetCapability()
@@ -150,7 +150,7 @@ Retrieves the Host Controller capabilities.
 **Parameters**
 
 This 
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 MaxSpeed 
   Host controller data transfer speed; see **Related Definitions** below for a list of supported transfer speed values.
@@ -204,7 +204,7 @@ This function is used to retrieve the host controller capabilities. *MaxSpeed* i
      - An error was encountered while attempting to retrieve the capabilities.
 
 
-.. _efi-usb2-hc-protocol-reset-protocols-usb-support:
+.. _efi-usb2-hc-protocol-reset:
 
 EFI_USB2_HC_PROTOCOL.Reset()
 ############################
@@ -230,7 +230,7 @@ Provides software reset for the USB host controller.
 **Parameters**
 
 This 
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 Attributes 
   A bit mask of the reset operation to perform. See **Related Definitions** below for a list of the supported bit mask values.
@@ -284,7 +284,7 @@ This function provides a software mechanism to reset a USB host controller. The 
      - An error was encountered while attempting to perform the reset operation.
 
 
-.. _efi-usb2-hc-protocol-getstate-protocols-usb-support:
+.. _efi-usb2-hc-protocol-getstate:
 
 EFI_USB2_HC_PROTOCOL.GetState()
 ###############################
@@ -310,7 +310,7 @@ Retrieves current state of the USB host controller.
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 State
   A pointer to the *EFI_USB_HC_STATE* data structure that indicates current state of the USB host controller. Type EFI_USB_HC_STATE is defined in **Related Definitions.**
@@ -363,7 +363,7 @@ This function is used to retrieve the USB host controller’s current state. The
      - An error was encountered while attempting to retrieve the host controller’s current state.
 
 
-.. _efi-usb2-hc-protocol-setstate-protocols-usb-support:
+.. _efi-usb2-hc-protocol-setstate:
 
 EFI_USB2_HC_PROTOCOL.SetState()
 ###############################
@@ -389,7 +389,7 @@ Sets the USB host controller to a specific state.
 **Parameters**
 
 This 
- A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+ A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 State 
   Indicates the state of the host controller that will be set. See the definition and description of the type EFI_USB_HC_STATE in the  `EFI_USB2_HC_PROTOCOL.GetState()`_ function description.
@@ -397,12 +397,12 @@ State
 
 **Description**
 
-This function is used to explicitly set a USB host controller’s state. There are three states defined for the USB host controller. These are the halt state, the operational state and the suspend state. The Figure below, :ref:`Software-Triggered-State-Transitions-of-a-USB-Host-Controller-protocols-usb-support`,  illustrates the possible state transitions: 
+This function is used to explicitly set a USB host controller’s state. There are three states defined for the USB host controller. These are the halt state, the operational state and the suspend state. The Figure below, :ref:`Software-Triggered-State-Transitions-of-a-USB-Host-Controller`,  illustrates the possible state transitions: 
 
 
 .. figure:: Images/Protocols_USB_Support-2.png
    :width: 50% 
-   :name: Software-Triggered-State-Transitions-of-a-USB-Host-Controller-protocols-usb-support
+   :name: Software-Triggered-State-Transitions-of-a-USB-Host-Controller
 
    Software Triggered State Transitions of a USB Host Controller
 
@@ -423,7 +423,7 @@ If the state specified by *State* is not valid, then *EFI_INVALID_PARAMETER* is 
      - Failed to set the state specified by State due to device error.
 
 
-.. _efi-usb2-hc-protocol-controltransfer-protocols-usb-support:
+.. _efi-usb2-hc-protocol-controltransfer:
 
 EFI_USB2_HC_PROTOCOL.ControlTransfer()
 ######################################
@@ -468,7 +468,7 @@ Submits control transfer to a target USB device.
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
@@ -493,7 +493,7 @@ DataLength
   On input, indicates the size, in bytes, of the data buffer specified by Data. On output, indicates the amount of data actually transferred.
 
 Translator
-  A pointer to the transaction translator data. See “Description” for the detailed information of this data structure.
+  A pointer to the transaction translator data. See "Description" for the detailed information of this data structure.
 
 TimeOut
   Indicates the maximum time, in milliseconds, which the transfer is allowed to complete.
@@ -519,7 +519,7 @@ If the control transfer has completed successfully, then *EFI_SUCCESS* is return
 -   *Request* pointer is **NULL**.
 -   *MaximumPacketLength* is not valid. If *DeviceSpeed* is *EFI_USB_SPEED_LOW*, then *MaximumPacketLength* must be 8. If *DeviceSpeed* is *EFI_USB_SPEED_FULL* or *EFI_USB_SPEED_HIGH*, then *MaximumPacketLength* must be 8, 16, 32, or 64. If *DeviceSpeed* is *EFI_USB_SPEED_SUPER*, then *MaximumPacketLength* must be 512.
 -   *TransferResult* pointer is **NULL**.
--   *Translator* is **NULL** while the requested transfer requires split transaction. The conditions of the split transactions are described above in “Description” section.
+-   *Translator* is **NULL** while the requested transfer requires split transaction. The conditions of the split transactions are described above in "Description" section.
 
 
 **Status Codes Returned**
@@ -533,14 +533,14 @@ If the control transfer has completed successfully, then *EFI_SUCCESS* is return
    * - EFI_OUT_OF_RESOURCES
      - The control transfer could not be completed due to a lack of resources.
    * - EFI_INVALID_PARAMETER
-     - Some parameters are invalid. The possible invalid parameters are described in “Description” above.
+     - Some parameters are invalid. The possible invalid parameters are described in "Description" above.
    * - EFI_TIMEOUT
      - The control transfer failed due to timeout.
    * - EFI_DEVICE_ERROR
      - The control transfer failed due to host controller or device error. Caller should check TransferResult for detailed error information.
 
 
-.. _efi-usb2-hc-protocol-bulktransfer-protocols-usb-support:
+.. _efi-usb2-hc-protocol-bulktransfer:
 
 EFI_USB2_HC_PROTOCOL.BulkTransfer()
 ###################################
@@ -576,7 +576,7 @@ Submits bulk transfer to a bulk endpoint of a USB device.
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
@@ -603,7 +603,7 @@ DataToggle
   A pointer to the data toggle value. On input, it indicates the initial data toggle value the bulk transfer should adopt; on output, it is updated to indicate the data toggle value of the subsequent bulk transfer.
 
 Translator
-  A pointer to the transaction translator data. See ControlTransfer() “Description” for the detailed information of this data structure.
+  A pointer to the transaction translator data. See ControlTransfer() "Description" for the detailed information of this data structure.
 
 TimeOut
   Indicates the maximum time, in milliseconds, which the transfer is allowed to complete.
@@ -646,14 +646,14 @@ If the bulk transfer is successful, then *EFI_SUCCESS* is returned. If USB trans
    * - EFI_OUT_OF_RESOURCES
      - The bulk transfer could not be submitted due to lack of resource.
    * - EFI_INVALID_PARAMETER
-     - Some parameters are invalid. The possible invalid parameters are described in “Description” above.
+     - Some parameters are invalid. The possible invalid parameters are described in "Description" above.
    * - EFI_TIMEOUT
      - The bulk transfer failed due to timeout.
    * - EFI_DEVICE_ERROR
      - The bulk transfer failed due to host controller or device error. Caller should check TransferResult for detailed error information.
 
 
-.. _efi-usb2-hc-protocol-asyncinterrupttransfer-protocols-usb-support:
+.. _efi-usb2-hc-protocol-asyncinterrupttransfer:
 
 
 EFI_USB2_HC_PROTOCOL.AsyncInterruptTransfer()
@@ -690,7 +690,7 @@ Submits an asynchronous interrupt transfer to an interrupt endpoint of a USB dev
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 DeviceAddress 
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
@@ -728,9 +728,9 @@ Context
 
 **Description**
 
-This function is used to submit asynchronous interrupt transfer to a target endpoint of a USB device. The target endpoint is specified by *DeviceAddress* and *EndpointAddress*. In the USB Specification, Revision 2.0, interrupt transfer is one of the four USB transfer types. In the :ref:`efi-usb2-hc-protocol-protocols-usb-support`, interrupt transfer is divided further into synchronous interrupt transfer and asynchronous interrupt transfer. 
+This function is used to submit asynchronous interrupt transfer to a target endpoint of a USB device. The target endpoint is specified by *DeviceAddress* and *EndpointAddress*. In the USB Specification, Revision 2.0, interrupt transfer is one of the four USB transfer types. In the :ref:`efi-usb2-hc-protocol`, interrupt transfer is divided further into synchronous interrupt transfer and asynchronous interrupt transfer. 
 
-An asynchronous interrupt transfer is typically used to query a device’s status at a fixed rate. For example, keyboard, mouse, and hub devices use this type of transfer to query their interrupt endpoints at a fixed rate. The asynchronous interrupt transfer is intended to support the interrupt transfer type of “submit once, execute periodically.” Unless an explicit request is made, the asynchronous transfer will never retire. 
+An asynchronous interrupt transfer is typically used to query a device’s status at a fixed rate. For example, keyboard, mouse, and hub devices use this type of transfer to query their interrupt endpoints at a fixed rate. The asynchronous interrupt transfer is intended to support the interrupt transfer type of "submit once, execute periodically." Unless an explicit request is made, the asynchronous transfer will never retire. 
 
 If *IsNewTransfer* is **TRUE**, then an interrupt transfer is started at a fixed rate. The rate is specified by *PollingInterval*, the size of the receive buffer is specified by *DataLength*, and the callback function is specified by *CallBackFunction*. *Context* specifies an optional context that is passed to the *CallBackFunction* each time it is called. The *CallBackFunction* is intended to provide a means for the host to periodically process interrupt transfer data. 
 
@@ -755,12 +755,12 @@ If *IsNewTransfer* is **FALSE**, then the interrupt transfer is canceled.
    * - EFI_SUCCESS
      - The asynchronous interrupt transfer request has been successfully submitted or canceled.
    * - EFI_INVALID_PARAMETER
-     - Some parameters are invalid. The possible invalid parameters are described in “Description” above. When an interrupt transfer exists for the target end point and a new transfer is requested, EFI_INVALID_PARAMETER is returned.
+     - Some parameters are invalid. The possible invalid parameters are described in "Description" above. When an interrupt transfer exists for the target end point and a new transfer is requested, EFI_INVALID_PARAMETER is returned.
    * - EFI_OUT_OF_RESOURCES
      - The request could not be completed due to a lack of resources.
 
 
-.. _efi-usb2-hc-protocol-syncinterrupttransfer-protocols-usb-support:
+.. _efi-usb2-hc-protocol-syncinterrupttransfer:
 
 
 EFI_USB2_HC_PROTOCOL.SyncInterruptTransfer()
@@ -797,7 +797,7 @@ of a USB device.
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
@@ -831,7 +831,7 @@ TransferResult
 
 **Description**
 
-This function is used to submit a synchronous interrupt transfer to a target endpoint of a USB device. The target endpoint is specified by *DeviceAddress* and *EndpointAddress*. In the USB Specification, Revision2.0, interrupt transfer is one of the four USB transfer types. In the `EFI_USB2_HC_PROTOCOL`_ , interrupt transfer is divided further into synchronous interrupt transfer and asynchronous interrupt transfer. 
+This function is used to submit a synchronous interrupt transfer to a target endpoint of a USB device. The target endpoint is specified by *DeviceAddress* and *EndpointAddress*. In the USB Specification, Revision2.0, interrupt transfer is one of the four USB transfer types. In the :ref:`efi-usb2-hc-protocol` , interrupt transfer is divided further into synchronous interrupt transfer and asynchronous interrupt transfer. 
 
 The synchronous interrupt transfer is designed to retrieve small amounts of data from a USB device through an interrupt endpoint. A synchronous interrupt transfer is only executed once for each request. This is the most significant difference from the asynchronous interrupt transfer.  
 
@@ -857,14 +857,14 @@ If the synchronous interrupt transfer is successful, then *EFI_SUCCESS* is retur
    * - EFI_OUT_OF_RESOURCES
      - The synchronous interrupt transfer could not be submitted due to lack of resource.
    * - EFI_INVALID_PARAMETER
-     - Some parameters are invalid. The possible invalid parameters are described in “Description” above.
+     - Some parameters are invalid. The possible invalid parameters are described in "Description" above.
    * - EFI_TIMEOUT
      - The synchronous interrupt transfer failed due to timeout.
    * - EFI_DEVICE_ERROR
      - The synchronous interrupt transfer failed due to host controller or device error. Caller should check TransferResult for detailed error information.
 
 
-.. _efi-usb2-hc-protocol-isochronoustransfer-protocols-usb-support:
+.. _efi-usb2-hc-protocol-isochronoustransfer:
 
 
 EFI_USB2_HC_PROTOCOL.IsochronousTransfer()
@@ -908,7 +908,7 @@ USB device.
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
@@ -932,7 +932,7 @@ DataLength
   Specifies the length, in bytes, of the data to be sent to or received from the USB device.
 
 Translator
-  A pointer to the transaction translator data. See ControlTransfer() “Description” for the detailed information of this data structure.
+  A pointer to the transaction translator data. See ControlTransfer() "Description" for the detailed information of this data structure.
 
 TransferResult
   A pointer to the detail result information of the isochronous transfer. Refer to *UsbControlTransfer()* in `USB I/O Protocol`_ for transfer result types (*EFI_USB_ERR_x*).
@@ -968,7 +968,7 @@ If the isochronous transfer is successful, then *EFI_SUCCESS* is returned. The i
    * - EFI_OUT_OF_RESOURCES
      - The isochronous transfer could not be submitted due to lack of resource.
    * - EFI_INVALID_PARAMETER
-     - Some parameters are invalid. The possible invalid parameters are described in “Description” above.
+     - Some parameters are invalid. The possible invalid parameters are described in "Description" above.
    * - EFI_TIMEOUT
      - The isochronous transfer cannot be completed within the one USB frame time.
    * - EFI_DEVICE_ERROR
@@ -977,7 +977,7 @@ If the isochronous transfer is successful, then *EFI_SUCCESS* is returned. The i
      - The implementation doesn’t support an Isochronous transfer function.
 
 
-.. _efi-usb2-hc-protocol-asyncisochronoustransfer-protocols-usb-support:
+.. _efi-usb2-hc-protocol-asyncisochronoustransfer:
 
 EFI_USB2_HC_PROTOCOL.AsyncIsochronousTransfer()
 ###############################################
@@ -1013,7 +1013,7 @@ endpoint of a USB device.
 **Parameters** 
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
@@ -1037,7 +1037,7 @@ DataLength
   Specifies the length, in bytes, of the data to be sent to or received from the USB device.
 
 Translator
-  A pointer to the transaction translator data. See ControlTransfer() “Description” for the detailed information of this data structure.
+  A pointer to the transaction translator data. See ControlTransfer() "Description" for the detailed information of this data structure.
 
 IsochronousCallback
   The Callback function. This function is called if the requested isochronous transfer is completed. Refer to *UsbAsyncInterruptTransfer()* in  `USB I/O Protocol`_ for the definition of this function type.
@@ -1075,12 +1075,12 @@ Data represents a list of pointers to the data buffers. For full-speed isochrono
    * - EFI_OUT_OF_RESOURCES
      - The asynchronous isochronous transfer could not be submitted due to lack of resource.
    * - EFI_INVALID_PARAMETER
-     - Some parameters are invalid. The possible invalid parameters are described in “Description” above.
+     - Some parameters are invalid. The possible invalid parameters are described in "Description" above.
    * - EFI_UNSUPPORTED
      - The implementation doesn’t support Isochronous transfer function
 
 
-.. _efi-usb2-hc-protocol-getroothubportstatus-protocols-usb-support:
+.. _efi-usb2-hc-protocol-getroothubportstatus:
 
 EFI_USB2_HC_PROTOCOL.GetRootHubPortStatus()
 ###########################################
@@ -1107,7 +1107,7 @@ Retrieves the current status of a USB root hub port.
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 PortNumber
   Specifies the root hub port from which the status is to be retrieved. This value is zero based. For example, if a root hub has two ports, then the first port is numbered 0, and the second port is numbered 1.
@@ -1151,15 +1151,15 @@ PortStatus
 
 
 PortStatus
-  Contains current port status bitmap. The root hub port status bitmap is unified with the USB hub port status bitmap. See Table below, :ref:`usb-hub-port-status-bitmap-protocols-usb-support`, for a reference, which is borrowed from Chapter 11, Hub Specification, of USB Specification, Revision 1.1.
+  Contains current port status bitmap. The root hub port status bitmap is unified with the USB hub port status bitmap. See Table below, :ref:`usb-hub-port-status-bitmap`, for a reference, which is borrowed from Chapter 11, Hub Specification, of USB Specification, Revision 1.1.
 
 PortChangeStatus
-  Contains current port status change bitmap. The root hub port change status bitmap is unified with the USB hub port status bitmap. See Table below, :ref:`hub-port-change-status-bitmap-protocols-usb-support` for a reference, which is borrowed from Chapter 11, Hub Specification, of USB Specification, Revision 1.1.
+  Contains current port status change bitmap. The root hub port change status bitmap is unified with the USB hub port status bitmap. See Table below, :ref:`hub-port-change-status-bitmap` for a reference, which is borrowed from Chapter 11, Hub Specification, of USB Specification, Revision 1.1.
 
 
 
 .. list-table:: USB Hub Port Status Bitmap
-   :name: usb-hub-port-status-bitmap-protocols-usb-support
+   :name: usb-hub-port-status-bitmap
    :widths: 5 30
    :class: longtable
 
@@ -1217,7 +1217,7 @@ PortChangeStatus
 
 
 .. list-table:: Hub Port Change Status Bitmap
-   :name: hub-port-change-status-bitmap-protocols-usb-support
+   :name: hub-port-change-status-bitmap
    :widths: 5 30
    :class: longtable
 
@@ -1272,7 +1272,7 @@ The number of root hub ports attached to the USB host controller can be determin
      - PortNumber is invalid.
 
 
-.. _efi-usb2-hc-protocol-setroothubportfeature-protocols-usb-support:
+.. _efi-usb2-hc-protocol-setroothubportfeature:
 
 EFI_USB2_HC_PROTOCOL.SetRootHubPortFeature()
 ############################################
@@ -1299,13 +1299,13 @@ Sets a feature for the specified root hub port.
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol`  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
 
 PortNumber
   Specifies the root hub port whose feature is requested to be set. This value is zero based. For example, if a root hub has two ports, then the first port is number 0, and the second port is numbered 1.
 
 PortFeature
-  Indicates the feature selector associated with the feature set request. The port feature indicator is defined in **Related Definitions**  and The Table below, :ref:`usb-port-features-protocols-usb-support`.
+  Indicates the feature selector associated with the feature set request. The port feature indicator is defined in **Related Definitions**  and The Table below, :ref:`usb-port-features`.
 
 
 **Related Definitions**
@@ -1327,12 +1327,12 @@ PortFeature
 
 
 
-The feature values specified in the enumeration variable have special meaning. Each value indicates its bit index in the port status and status change bitmaps, if combines these two bitmaps into a 32-bit bitmap. The meaning of each port feature is listed in Table below, :ref:`usb-port-features-protocols-usb-support`.
+The feature values specified in the enumeration variable have special meaning. Each value indicates its bit index in the port status and status change bitmaps, if combines these two bitmaps into a 32-bit bitmap. The meaning of each port feature is listed in Table below, :ref:`usb-port-features`.
 
 
 
 .. list-table:: USB Port Features
-   :name: usb-port-features-protocols-usb-support
+   :name: usb-port-features
    :widths: 20 20 20
    :class: longtable 
 
@@ -1373,7 +1373,7 @@ The feature values specified in the enumeration variable have special meaning. E
 
 **Description**
 
-This function sets the feature specified by *PortFeature* for the USB root hub port specified by *PortNumber*. Setting a feature enables that feature or starts a process associated with that feature. For the meanings about the defined features, refer to Table :ref:`usb-hub-port-status-bitmap-protocols-usb-support`  and  Table :ref:`hub-port-change-status-bitmap-protocols-usb-support`. 
+This function sets the feature specified by *PortFeature* for the USB root hub port specified by *PortNumber*. Setting a feature enables that feature or starts a process associated with that feature. For the meanings about the defined features, refer to Table :ref:`usb-hub-port-status-bitmap`  and  Table :ref:`hub-port-change-status-bitmap`. 
 
 The number of root hub ports attached to the USB host controller can be determined with the function  `EFI_USB2_HC_PROTOCOL.GetRootHubPortStatus()`_. If *PortNumber* is greater than or equal to the number of ports returned by *GetRootHubPortNumber()*, then *EFI_INVALID_PARAMETER* is returned. If *PortFeature* is not *EfiUsbPortEnable*, *EfiUsbPortSuspend*, *EfiUsbPortReset* nor *EfiUsbPortPower*, then *EFI_INVALID_PARAMETER* is returned.
 
@@ -1389,7 +1389,7 @@ The number of root hub ports attached to the USB host controller can be determin
      - PortNumber is invalid or PortFeature is invalid for this function.
 
 
-.. _efi-usb2-hc-protocol-clearroothubportfeature-protocols-usb-support:
+.. _efi-usb2-hc-protocol-clearroothubportfeature:
 
 EFI_USB2_HC_PROTOCOL.ClearRootHubPortFeature()
 ##############################################
@@ -1416,20 +1416,20 @@ Clears a feature for the specified root hub port.
 **Parameters**
 
 This
-  A pointer to the `EFI_USB2_HC_PROTOCOL`_  instance. Type EFI_USB2_HC_PROTOCOL is defined in `USB2 Host Controller Protocol`_ .
+  A pointer to the :ref:`efi-usb2-hc-protocol` instance, which is defined in :ref:`usb2-host-controller-protocol`. 
 
 PortNumber
   Specifies the root hub port whose feature is requested to be cleared. This value is zero-based. For example, if a root hub has two ports, then the first port is number 0, and the second port is numbered 1.
 
 PortFeature
-  Indicates the feature selector associated with the feature clear request. The port feature indicator EFI_USB_PORT_FEATURE  is defined in the **Related Definitions** section of the  `EFI_USB2_HC_PROTOCOL.SetRootHubPortFeature()`_ function description and in Table :ref:`usb-port-features-protocols-usb-support`
+  Indicates the feature selector associated with the feature clear request. The port feature indicator EFI_USB_PORT_FEATURE is defined in :numref:`EFI-USB2-HC-PROTOCOL-SetRootHubPortFeature` in the "Related Definitions" section, and in :numref:`usb-port-features`.
 
 
 **Description**
 
-This function clears the feature specified by *PortFeature* for the USB root hub port specified by *PortNumber*. Clearing a feature disables that feature or stops a process associated with that feature. For the meanings about the defined features, refer to Table :ref:`usb-hub-port-status-bitmap-protocols-usb-support`  and Table :ref:`hub-port-change-status-bitmap-protocols-usb-support`. 
+This function clears the feature specified by PortFeature for the USB root hub port specified by PortNumber. Clearing a feature disables that feature or stops a process associated with that feature. For the meanings about the defined features, refer to Table :ref:`usb-hub-port-status-bitmap`  and Table :ref:`hub-port-change-status-bitmap`.
 
-The number of root hub ports attached to the USB host controller can be determined with the function  `EFI_USB2_HC_PROTOCOL.GetRootHubPortStatus()`_. If *PortNumber* is greater than or equal to the number of ports returned by *GetRootHubPortNumber()*, then *EFI_INVALID_PARAMETER* is returned. If *PortFeature* is not *EfiUsbPortEnable*, *EfiUsbPortSuspend*, *EfiUsbPortPower*, *EfiUsbPortConnectChange*, *EfiUsbPortResetChange*, *EfiUsbPortEnableChange*, *EfiUsbPortSuspendChange*, or *EfiUsbPortOverCurrentChange*, then *EFI_INVALID_PARAMETER* is returned.
+The number of root hub ports attached to the USB host controller can be determined with the function :ref:`efi-usb2-hc-protocol-GetRootHubPortStatus`. If PortNumber is greater than or equal to the number of ports returned by GetRootHubPortNumber(), then EFI_INVALID_PARAMETER is returned. If PortFeature is not EfiUsbPortEnable, EfiUsbPortSuspend, EfiUsbPortPower, EfiUsbPortConnectChange, EfiUsbPortResetChange, EfiUsbPortEnableChange, EfiUsbPortSuspendChange, or EfiUsbPortOverCurrentChange, then EFI_INVALID_PARAMETER is returned.
 
 
 **Status Codes Returned**
@@ -1443,18 +1443,17 @@ The number of root hub ports attached to the USB host controller can be determin
      - PortNumber is invalid or PortFeature is invalid.
 
 
-.. _usb-driver-model-protocols-usb-support:
+.. _usb-driver-model:
 
 USB Driver Model
 ----------------
 
-
-.. _scope-protocols-usb-support:-protocols-usb-support
+.. _scope:
 
 Scope
 #####
 
-Section `Usb Driver Model`_ describes the USB Driver Model. This includes the behavior of USB Bus Drivers, the behavior of a USB Device Drivers, and a detailed description of the EFI USB I/O Protocol. This document provides enough material to implement a USB Bus Driver, and the tools required to design and implement USB Device Drivers. It does not provide any information on specific USB devices.
+Section :ref:`Usb-Driver-Model` describes the USB Driver Model. This includes the behavior of USB Bus Drivers, the behavior of a USB Device Drivers, and a detailed description of the EFI USB I/O Protocol. This document provides enough material to implement a USB Bus Driver, and the tools required to design and implement USB Device Drivers. It does not provide any information on specific USB devices.
 
 
 The material contained in this section is designed to extend this specification and the UEFI Driver Model in a way that supports USB device drivers and USB bus drivers. These extensions are provided in the form of USB specific protocols. This document provides the information required to implement a USB Bus Driver in system firmware. The document also contains the information required by driver writers to design and implement USB Device Drivers that a platform may need to boot a UEFI-compliant OS.
@@ -1466,14 +1465,14 @@ The USB Driver Stack includes the USB Bus Driver, USB Host Controller Driver, an
 
 .. figure:: Images/Protocols_USB_Support-3.png
    :width: 50%
-   :name: USB-Bus-Controller-Handle-protocols-usb-support
+   :name: USB-Bus-Controller-Handle
 
    USB Bus Controller Handle
 
 
-In the USB Bus Driver Design, the USB Bus Controller is managed by two drivers. One is USB Host Controller Driver, which consumes its parent bus *EFI_XYZ_IO_PROTOCOL*, and produces EFI_USB2_HC_PROTOCOL, and attaches it to the Bus Controller Handle. The other one is USB Bus Driver, which consumes *EFI_USB2_HC_PROTOCOL*, and performs bus enumeration. Figure :ref:`USB-Bus-Controller-Handle-protocols-usb-support` shows protocols that are attached to the USB Bus Controller Handle. Detailed descriptions are presented in the following sections.
+In the USB Bus Driver Design, the USB Bus Controller is managed by two drivers. One is USB Host Controller Driver, which consumes its parent bus *EFI_XYZ_IO_PROTOCOL*, and produces EFI_USB2_HC_PROTOCOL, and attaches it to the Bus Controller Handle. The other one is USB Bus Driver, which consumes *EFI_USB2_HC_PROTOCOL*, and performs bus enumeration. Figure :ref:`USB-Bus-Controller-Handle` shows protocols that are attached to the USB Bus Controller Handle. Detailed descriptions are presented in the following sections.
 
-.. _usb-bus-driver-protocols-usb-support:
+.. _usb-bus-driver:
 
 USB Bus Driver
 ##############
@@ -1481,7 +1480,7 @@ USB Bus Driver
 USB Bus Driver performs periodic Enumeration on the USB Bus. In USB bus enumeration, when a new USB controller is found, the bus driver does some standard configuration for that new controller, and creates a device handle for it. The EFI_USB_IO_PROTOCOL and EFI_DEVICE_PATH_PROTOCOL  are attached to the device handle so that the USB controller can be accessed. The USB Bus Driver is also responsible for connecting USB device drivers to USB controllers. When a USB device is detached from a USB bus, the USB bus driver will stop that USB controller, and uninstall the *EFI_USB_IO_PROTOCOL* and the *EFI_DEVICE_PATH_PROTOCOL* from that handle. A detailed description is given in  `USB Hot-Plug Event`_.
 
 
-.. _usb-bus-driver-entry-point-protocols-usb-support:
+.. _usb-bus-driver-entry-point:
 
 USB Bus Driver Entry Point
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1489,7 +1488,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$
 Like all other device drivers, the entry point for a USB Bus Driver attaches the :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` to image handle of the USB Bus Driver.
 
 
-.. _driver-binding-protocol-for-usb-bus-drivers-protocols-usb-support:
+.. _driver-binding-protocol-for-usb-bus-drivers:
 
 Driver Binding Protocol for USB Bus Drivers
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1509,7 +1508,7 @@ The *Start()* function tells the USB Bus Driver to start managing the USB Bus. I
 The *Stop()* function tells the USB Bus Driver to stop managing a USB Host Bus Controller. The *Stop()* function simply deconfigures the devices attached to the root hub. The deconfiguration is a recursive process. If the device to be deconfigured is a USB hub, then all USB devices attached to its downstream ports will be deconfigured first, then itself. If all of the child devices handles have been destroyed then the *EFI_USB2_HC_PROTOCOL* is closed. Finally, the *Stop()* unction will then place the USB Host Bus Controller in a quiescent state.
 
 
-.. _usb-hot-plug-event-protocols-usb-support:
+.. _usb-hot-plug-event:
 
 USB Hot-Plug Event
 $$$$$$$$$$$$$$$$$$
@@ -1517,9 +1516,9 @@ $$$$$$$$$$$$$$$$$$
 Hot-Plug is one of the most important features provided by USB. A USB bus driver implements this feature through two methods. There are two types of hubs defined in the USB specification. One is the USB root hub, which is implemented in the USB Host controller. A timer event is created for the root hub. The other one is a USB Hub. An event is created for each hub that is correctly configured. All these events are associated with the same trigger which is USB bus numerator. 
 
 When USB bus enumeration is triggered, the USB Bus Driver checks the source of the event. This is required because the root hub differs from standard USB hub in checking the hub status. The status of a root hub is retrieved through the 
-`EFI_USB2_HC_PROTOCOL`_, and that status of a standard USB hub is retrieved through a USB control transfer. A detailed description of the enumeration process is presented in the next section. 
+:ref:`efi-usb2-hc-protocol`, and that status of a standard USB hub is retrieved through a USB control transfer. A detailed description of the enumeration process is presented in the next section. 
 
-.. _usb-bus-enumeration-protocols-usb-support:
+.. _usb-bus-enumeration:
 
 USB Bus Enumeration
 $$$$$$$$$$$$$$$$$$$
@@ -1543,27 +1542,27 @@ When the periodic timer or the hubs notify event is signaled, the USB Bus Driver
 
    c –  Parse the device configuration descriptors; get all    of its interface descriptors (i.e., all USB controllers), and configure each interface.  
 
-   d –  Create a new handle for each interface (USB Controller) within the USB device. Attach the :ref:`efi-device-path-protocol-protocols-device-path-protocol`, and  `EFI_USB_IO_PROTOCOL`_ to each handle.   
+   d –  Create a new handle for each interface (USB Controller) within the USB device. Attach the :ref:`efi-device-path-protocol`, and  `EFI_USB_IO_PROTOCOL`_ to each handle.   
 
-   e –  Connect the USB Controller to a USB device driver with the Boot Service :ref:`efi-boot-services-connectcontroller-services-boot-services` if applicable.
+   e –  Connect the USB Controller to a USB device driver with the Boot Service :ref:`efi-boot-services-connectcontroller` if applicable.
 
-   f –  If the USB Controller is a USB hub, create a Hub notify event which is associated with the USB Bus Enumerator, and submit an Asynchronous Interrupt Transfer Request (:ref:`usb-io-protocol-protocols-usb-support`). 
+   f –  If the USB Controller is a USB hub, create a Hub notify event which is associated with the USB Bus Enumerator, and submit an Asynchronous Interrupt Transfer Request (:ref:`usb-io-protocol`). 
 
 5. If a disconnect change, then a device has been    detached from the USB Bus. Perform the following: 
 
-   a –  If the device is not a USB Hub, then find and deconfigure the USB Controllers within the device. Then, stop each USB controller with :ref:`efi-boot-services-disconnectcontroller-services-boot-services`,    and uninstall the *EFI_DEVICE_PATH_PROTOCOL* and the *EFI_USB_IO_PROTOCOL* from the controller’s handle. If the :ref:`efi-boot-services-disconnectcontroller-services-boot-services` call fails this process must be retried on a subsequent timer tick.  
+   a –  If the device is not a USB Hub, then find and deconfigure the USB Controllers within the device. Then, stop each USB controller with :ref:`efi-boot-services-disconnectcontroller`,    and uninstall the *EFI_DEVICE_PATH_PROTOCOL* and the *EFI_USB_IO_PROTOCOL* from the controller’s handle. If the :ref:`efi-boot-services-disconnectcontroller` call fails this process must be retried on a subsequent timer tick.  
 
    b –  If the USB controller is USB hub controller, first find and deconfigure all its downstream USB devices (this is a recursive process, since there may be additional USB hub controllers on the downstream ports), then deconfigure USB hub controller itself.
 
 
-.. _usb-device-driver-protocols-usb-support:
+.. _usb-device-driver:
 
 USB Device Driver
 #################
 
 A USB Device Driver manages a USB Controller and produces a device abstraction for use by a preboot application.
 
-.. _usb-device-driver-entry-point-protocols-usb-support:
+.. _usb-device-driver-entry-point:
 
 USB Device Driver Entry Point
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1571,7 +1570,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Like all other device drivers, the entry point for a USB Device Driver attaches  :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` to image handle of the USB Device Driver.
 
 
-.. _driver-binding-protocol-for-usb-device-drivers-protocols-usb-support:
+.. _driver-binding-protocol-for-usb-device-drivers:
 
 Driver Binding Protocol for USB DeviceDrivers
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1581,14 +1580,14 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 | :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model` and 
 | :ref:`efi-driver-binding-protocol-Stop-protocols-uefi-driver-model`
 
-The *Supported()* tests to see if the USB Device Driver can manage a device handle. This function checks to see if a controller can be managed by the USB Device Driver. This is done by opening the  See :ref:`efi-usb-io-protocol-protocols-usb-support`  bus abstraction on the USB Controller handle, and using the *EFI_USB_IO_PROTOCOL* services to determine if this USB Controller matches the profile that the USB Device Driver is capable of managing.
+The *Supported()* tests to see if the USB Device Driver can manage a device handle. This function checks to see if a controller can be managed by the USB Device Driver. This is done by opening the  See :ref:`efi-usb-io-protocol`  bus abstraction on the USB Controller handle, and using the *EFI_USB_IO_PROTOCOL* services to determine if this USB Controller matches the profile that the USB Device Driver is capable of managing.
 
-The *Start()* function tells the USB Device Driver to start managing a USB Controller. It opens the *EFI_USB_IO_PROTOCOL* instance from the handle for the USB Controller. This protocol instance is used to perform USB packet transmission over the USB bus. For example, if the USB controller is USB keyboard, then the USB keyboard driver would produce and install the :ref:`efi-simple-text-input-protocol-protocols-console-support`  to the USB controller handle.
+The *Start()* function tells the USB Device Driver to start managing a USB Controller. It opens the *EFI_USB_IO_PROTOCOL* instance from the handle for the USB Controller. This protocol instance is used to perform USB packet transmission over the USB bus. For example, if the USB controller is USB keyboard, then the USB keyboard driver would produce and install the :ref:`efi-simple-text-input-protocol`  to the USB controller handle.
 
 The *Stop()* function tells the USB Device Driver to stop managing a USB Controller. It removes the I/O abstraction protocol instance previously installed in *Start()* from the USB controller handle. It then closes the *EFI_USB_IO_PROTOCOL*.
 
 
-.. _usb-io-protocol-protocols-usb-support:
+.. _usb-io-protocol:
 
 USB I/O Protocol
 ################
@@ -1612,7 +1611,7 @@ Isochronous Transfer
 This protocol also provides mechanisms to manage and configure USB devices and controllers.
 
 
-.. _efi-usb-io-protocol-protocols-usb-support:
+.. _efi-usb-io-protocol:
 
 EFI_USB_IO_PROTOCOL
 ###################
@@ -1701,7 +1700,7 @@ UsbPortReset
 The *EFI_USB_IO_PROTOCOL* provides four basic transfers types described in the USB 1.1 Specification. These include control transfer, interrupt transfer, bulk transfer and isochronous transfer. The *EFI_USB_IO_PROTOCOL* also provides some basic USB device/controller management and configuration interfaces. A USB device driver uses the services of this protocol to manage USB devices. 
 
 
-.. _efi-usb-io-protocol-usbcontroltransfer-protocols-usb-support:
+.. _efi-usb-io-protocol-usbcontroltransfer:
 
 EFI_USB_IO_PROTOCOL.UsbControlTransfer()
 ########################################
@@ -1831,7 +1830,7 @@ This function allows a USB device driver to communicate with the USB device thro
      - The transfer failed. The transfer status is returned in Status.
 
 
-.. _efi-usb-io-protocol-usbbulktransfer-protocols-usb-support:
+.. _efi-usb-io-protocol-usbbulktransfer:
 
 EFI_USB_IO_PROTOCOL.UsbBulkTransfer()
 #####################################
@@ -1866,7 +1865,7 @@ This
   A pointer to the `EFI_USB_IO_PROTOCOL`_  instance. Type EFI_USB_IO_PROTOCOL is defined in `USB I/O Protocol`_ . 
 
 DeviceEndpoint
-  The destination USB device endpoint to which the device request is being sent. DeviceEndpoint must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not a BULK endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number “1” stands for an IN endpoint, and “0” stands for an OUT endpoint.
+  The destination USB device endpoint to which the device request is being sent. DeviceEndpoint must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not a BULK endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number "1" stands for an IN endpoint, and "0" stands for an OUT endpoint.
 
 Data
   A pointer to the buffer of data that will be transmitted to USB device or received from USB device. 
@@ -1910,7 +1909,7 @@ This function allows a USB device driver to communicate with the USB device thro
      - The transfer failed other than timeout, and the transfer status is returned in Status.  
 
 
-.. _efi-usb-io-protocol-usbasyncinterrupttransfer-protocols-usb-support:
+.. _efi-usb-io-protocol-usbasyncinterrupttransfer:
 
 EFI_USB_IO_PROTOCOL.UsbAsyncInterruptTransfer()
 ###############################################
@@ -1945,7 +1944,7 @@ This
   A pointer to the `EFI_USB_IO_PROTOCOL`_  instance. Type EFI_USB_IO_PROTOCOL is defined in `USB I/O Protocol`_ . 
 
 DeviceEndpoint
-  The destination USB device endpoint to which the device request is being sent. DeviceEndpoint must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not an INTERRUPT endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number “1” stands for an IN endpoint, and “0” stands for an OUT endpoint.
+  The destination USB device endpoint to which the device request is being sent. DeviceEndpoint must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not an INTERRUPT endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number "1" stands for an IN endpoint, and "0" stands for an OUT endpoint.
 
 IsNewTransfer
   If **TRUE**, a new transfer will be submitted to USB controller. If **FALSE**, the interrupt transfer is deleted from the device’s interrupt transfer queue. If **TRUE**, and an interrupt transfer exists for the target end point, then EFI_INVALID_PARAMETER is returned.
@@ -2072,7 +2071,7 @@ Below is an example of how an asynchronous interrupt transfer is used. The examp
 
 
 
-.. _efi-usb-io-protocol-usbsyncinterrupttransfer-protocols-usb-support:
+.. _efi-usb-io-protocol-usbsyncinterrupttransfer:
 
 EFI_USB_IO_PROTOCOL.UsbSyncInterruptTransfer()
 ##############################################
@@ -2105,7 +2104,7 @@ This
   A pointer to the `EFI_USB_IO_PROTOCOL`_  instance. Type EFI_USB_IO_PROTOCOL is defined in `USB I/O Protocol`_ . 
 
 DeviceEndpoint
-  The destination USB device endpoint to which the device request is being sent. DeviceEndpoint must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not an INTERRUPT endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number “1” stands for an IN endpoint, and “0” stands for an OUT endpoint.
+  The destination USB device endpoint to which the device request is being sent. DeviceEndpoint must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not an INTERRUPT endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number "1" stands for an IN endpoint, and "0" stands for an OUT endpoint.
 
 Data
   A pointer to the buffer of data that will be transmitted to USB device or received from USB device.
@@ -2149,7 +2148,7 @@ This function allows a USB device driver to communicate with a USB device throug
      - The transfer failed other than timeout, and the transfer status is returned in Status.  
 
 
-.. _efi-usb-io-protocol-usbisochronoustransfer-protocols-usb-support:
+.. _efi-usb-io-protocol-usbisochronoustransfer:
 
 EFI_USB_IO_PROTOCOL.UsbIsochronousTransfer()
 ############################################
@@ -2181,7 +2180,7 @@ This
   A pointer to the `EFI_USB_IO_PROTOCOL`_  instance. Type EFI_USB_IO_PROTOCOL is defined in `USB I/O Protocol`_ . 
 
 DeviceEndpoint
-  The destination USB device endpoint to which the device request is being sent. *DeviceEndpoint* must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not an ISOCHRONOUS endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number “1” stands for an IN endpoint, and “0” stands for an OUT endpoint.
+  The destination USB device endpoint to which the device request is being sent. *DeviceEndpoint* must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not an ISOCHRONOUS endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number "1" stands for an IN endpoint, and "0" stands for an OUT endpoint.
 
 Data
   A pointer to the buffer of data that will be transmitted to USB device or received from USB device.
@@ -2218,7 +2217,7 @@ This function allows a USB device driver to communicate with a USB device with a
      - The implementation doesn’t support an Isochronous transfer function.              
 
 
-.. _efi-usb-io-protocol-usbasyncisochronoustransfer-protocols-usb-support:
+.. _efi-usb-io-protocol-usbasyncisochronoustransfer:
 
 EFI_USB_IO_PROTOCOL.UsbAsyncIsochronousTransfer()
 #################################################
@@ -2251,7 +2250,7 @@ This
   A pointer to the `EFI_USB_IO_PROTOCOL`_  instance. Type EFI_USB_IO_PROTOCOL is defined in `USB I/O Protocol`_ . 
 
 DeviceEndpoint
-  The destination USB device endpoint to which the device request is being sent. *DeviceEndpoint* must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise *EFI_INVALID_PARAMETER* is returned. If the endpoint is not an ISOCHRONOUS endpoint, *EFI_INVALID_PARAMETER* is returned. The MSB of this parameter indicates the endpoint direction. The number “1” stands for an IN endpoint, and “0” stands for an OUT endpoint.
+  The destination USB device endpoint to which the device request is being sent. *DeviceEndpoint* must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise *EFI_INVALID_PARAMETER* is returned. If the endpoint is not an ISOCHRONOUS endpoint, *EFI_INVALID_PARAMETER* is returned. The MSB of this parameter indicates the endpoint direction. The number "1" stands for an IN endpoint, and "0" stands for an OUT endpoint.
 
 Data
   A pointer to the buffer of data that will be transmitted to USB device or received from USB device.
@@ -2287,7 +2286,7 @@ This is an asynchronous type of USB isochronous transfer. If the caller submits 
      - The implementation doesn’t support an asynchronous Isochronous transfer function. 
 
 
-.. _efi-usb-io-protocol-usbgetdevicedescriptor-protocols-usb-support:
+.. _efi-usb-io-protocol-usbgetdevicedescriptor:
 
 EFI_USB_IO_PROTOCOL.UsbGetDeviceDescriptor()
 ############################################
@@ -2363,7 +2362,7 @@ This function is used to retrieve information about USB devices. This informatio
      - The device descriptor was not found. The device may not be configured.              
 
 
-.. _efi-usb-io-protocol-usbgetconfigdescriptor-protocols-usb-support:
+.. _efi-usb-io-protocol-usbgetconfigdescriptor:
 
 EFI_USB_IO_PROTOCOL.UsbGetConfigDescriptor()
 ############################################
@@ -2433,7 +2432,7 @@ This function is used to retrieve the active configuration that the USB device i
      - An active configuration descriptor cannot be found. The device may not be configured. 
 
 
-.. _efi-usb-io-protocol-usbgetinterfacedescriptor-protocols-usb-support:
+.. _efi-usb-io-protocol-usbgetinterfacedescriptor:
 
 EFI_USB_IO_PROTOCOL.UsbGetInterfaceDescriptor()
 ###############################################
@@ -2504,7 +2503,7 @@ This function is used to retrieve the interface descriptor for the USB controlle
      - The interface descriptor cannot be found. The device may not be correctly configured.
 
 
-.. _efi-usb-io-protocol-usbgetendpointdescriptor-protocols-usb-support:
+.. _efi-usb-io-protocol-usbgetendpointdescriptor:
 
 EFI_USB_IO_PROTOCOL.UsbGetEndpointDescriptor()
 ##############################################
@@ -2606,7 +2605,7 @@ The following code fragment shows how to retrieve all the endpoint descriptors f
    }
 
 
-.. _efi-usb-io-protocol-usbgetstringdescriptor-protocols-usb-support:
+.. _efi-usb-io-protocol-usbgetstringdescriptor:
 
 EFI_USB_IO_PROTOCOL.UsbGetStringDescriptor()
 ############################################
@@ -2643,7 +2642,7 @@ StringID
   The ID of the string being retrieved.
 
 String
-  A pointer to a buffer allocated by this function with :ref:`efi-boot-services-allocatepool-services-boot-services`  to store the string. If this function returns EFI_SUCCESS, it stores the string the caller wants to get. The caller should release the string buffer with :ref:`efi-boot-services-freepool-services-boot-services`  after the string is not used any more.
+  A pointer to a buffer allocated by this function with :ref:`efi-boot-services-allocatepool`  to store the string. If this function returns EFI_SUCCESS, it stores the string the caller wants to get. The caller should release the string buffer with :ref:`efi-boot-services-freepool`  after the string is not used any more.
 
 
 **Description**
@@ -2666,7 +2665,7 @@ This function is used to retrieve strings stored in a USB device. The string to 
 
 
 
-.. _efi-usb-io-protocol-usbgetsupportedlanguages-protocols-usb-support:
+.. _efi-usb-io-protocol-usbgetsupportedlanguages:
 
 EFI_USB_IO_PROTOCOL.UsbGetSupportedLanguages()
 ##############################################
@@ -2717,7 +2716,7 @@ Retrieves all the language ID codes that the USB device supports.
      - The support languages were retrieved successfully.
 
 
-.. _efi-usb-io-protocol-usbportreset-protocols-usb-support:
+.. _efi-usb-io-protocol-usbportreset:
 
 EFI_USB_IO_PROTOCOL.UsbPortReset()
 ##################################
@@ -2764,7 +2763,7 @@ This function provides a reset mechanism by sending a RESET signal from the pare
      - An error occurred during the reconfiguration process. 
 
 
-.. _usb-function-protocol-protocols-usb-support:
+.. _usb-function-protocol:
 
 USB Function Protocol
 ---------------------
@@ -2776,7 +2775,7 @@ The USB Function Protocol provides an I/O abstraction for a USB Controller opera
 This simple protocol only supports USB 2.0 bulk transfers on systems with a single configuration and a single interface. It does not support isochronous or interrupt transfers, alternate interfaces, or USB 3.0 functionality. Future revisions of this protocol may support these or additional features.
 
 
-.. _efi-usbfn-io-protocol-protocols-usb-support:
+.. _efi-usbfn-io-protocol:
 
 EFI_USBFN_IO_PROTOCOL
 #####################
@@ -2911,7 +2910,7 @@ The *Start* function must supply power to the USB controller if needed, initiali
 The Stop function must disable the USB controller and power it off if needed.
 
 
-.. _efi-usbfn-io-protocol-detectport-protocols-usb-support:
+.. _efi-usbfn-io-protocol-detectport:
 
 EFI_USBFN_IO_PROTOCOL.DetectPort()
 ##################################
@@ -3001,7 +3000,7 @@ Invalid Dedicated Charging Port -
 .. TODO need Q appendix link 
 
 
-.. _efi-usbfn-io-protocol-configureenableendpoints-protocols-usb-support:
+.. _efi-usbfn-io-protocol-configureenableendpoints:
 
 EFI_USBFN_IO_PROTOCOL.ConfigureEnableEndpoints()
 ################################################
@@ -3080,7 +3079,7 @@ This function must ignore the *bMaxPacketSize0* field of the Standard Device Des
 
 
 
-USB_DEVICE_DESCRIPTOR, USB_CONFIG_DESCRIPTOR, USB_INTERFACE_DESCRIPTOR, and USB_ENDPOINT_DESCRIPTOR are defined in Section  :ref:`usb-io-protocol-protocols-usb-support`.
+USB_DEVICE_DESCRIPTOR, USB_CONFIG_DESCRIPTOR, USB_INTERFACE_DESCRIPTOR, and USB_ENDPOINT_DESCRIPTOR are defined in Section  :ref:`usb-io-protocol`.
 
 .. TODO: fix reference above
 
@@ -3161,7 +3160,7 @@ This protocol currently does not support isochronous or interrupt transfers. Fut
    } EFI_USB_ENDPOINT_TYPE;
 
 
-.. _efi-usbfn-io-protocol-getdeviceinfo-protocols-usb-support:
+.. _efi-usbfn-io-protocol-getdeviceinfo:
 
 EFI_USBFN_IO_PROTOCOL.GetDeviceInfo()
 #####################################
@@ -3244,7 +3243,7 @@ An *Id* of *EfiUsbDeviceInfoUnknown* is treated as an invalid parameter.
    }  EFI_USBFN_DEVICE_INFO_ID;
 
 
-.. _efi-usbfn-io-protocol-getvendoridproductid-protocols-usb-support:
+.. _efi-usbfn-io-protocol-getvendoridproductid:
 
 EFI_USBFN_IO_PROTOCOL.GetVendorIdProductId()
 ############################################
@@ -3304,7 +3303,7 @@ Returns vendor-id and product-id of the device.
 Vendor IDs (VIDs) are 16-bit numbers that represent the device’s vendor company and are assigned and maintained by the USB-IF. Product IDs (PIDs) are 16-bit numbers assigned by each vendor to the device.
 
 
-.. _efi-usbfn-io-protocol-aborttransfer-protocols-usb-support:
+.. _efi-usbfn-io-protocol-aborttransfer:
 
 EFI_USBFN_IO_PROTOCOL.AbortTransfer()
 #####################################
@@ -3374,7 +3373,7 @@ Aborts the transfer on the specified endpoint. This function should fail with *E
    } EFI_USBFN_ENDPOINT_DIRECTION;
 
 
-.. _efi-usbfn-io-protocol-getendpointstallstate-protocols-usb-support:
+.. _efi-usbfn-io-protocol-getendpointstallstate:
 
 EFI_USBFN_IO_PROTOCOL.GetEndpointStallState()
 #############################################
@@ -3435,7 +3434,7 @@ Returns the stall state on the specified endpoint. This function would fail with
      - The physical device is busy or not ready to process this request. 
 
 
-.. _efi-usbfn-io-protocol-setendpointstallstate-protocols-usb-support:
+.. _efi-usbfn-io-protocol-setendpointstallstate:
 
 EFI_USBFN_IO_PROTOCOL.SetEndpointStallState()
 #############################################
@@ -3496,7 +3495,7 @@ Sets or clears the stall state on the specified endpoint. This function would fa
      - The physical device is busy or not ready to process this request. 
 
 
-.. _efi-usbfn-io-protocol-eventhandler-protocols-usb-support:
+.. _efi-usbfn-io-protocol-eventhandler:
 
 EFI_USBFN_IO_PROTOCOL.EventHandler()
 ####################################
@@ -3537,7 +3536,7 @@ Payload
 
 **Description**
 
-This function is called repeatedly to get information on USB bus states, receive-completion and transmit-completion events on the endpoints, and notification on setup packet on endpoint 0. A class driver must call *EFI_USBFN_IO_PROTOCOL.EventHandler()* repeatedly to receive updates on the transfer status and number of bytes transferred on various endpoints. Refer to  Figure :ref:`Sequence-of-Operations-with-Endpoint-Policy-Changes-protocols-usb-support` for details. 
+This function is called repeatedly to get information on USB bus states, receive-completion and transmit-completion events on the endpoints, and notification on setup packet on endpoint 0. A class driver must call *EFI_USBFN_IO_PROTOCOL.EventHandler()* repeatedly to receive updates on the transfer status and number of bytes transferred on various endpoints. Refer to  Figure :ref:`Sequence-of-Operations-with-Endpoint-Policy-Changes` for details. 
 
 A few messages have an associated payload that is returned in the supplied buffer. The following table describes various messages and their payload:
 
@@ -3584,7 +3583,7 @@ A few messages have an associated payload that is returned in the supplied buffe
 
 .. list-table:: Payload-associated Messages and Descriptions
    :widths: 15 75
-   :name: Payload-associated-Messages-and-Descriptions-protocols-usb-support
+   :name: Payload-associated-Messages-and-Descriptions
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3692,7 +3691,7 @@ A few messages have an associated payload that is returned in the supplied buffe
    }  EFI_USBFN_MESSAGE_PAYLOAD;
 
 
-.. _efi-usbfn-io-protocol-transfer-protocols-usb-support:
+.. _efi-usbfn-io-protocol-transfer:
 
 EFI_USBFN_IO_PROTOCOL.Transfer()
 ################################
@@ -3761,7 +3760,7 @@ This function handles transferring data to or from the host on the specified end
 
 A class driver must call  `EFI_USBFN_IO_PROTOCOL.EventHandler()`_  repeatedly to receive updates on the transfer status and the number of bytes transferred on various endpoints. Upon an update of the transfer status, the *Buffer* field of the *EFI_USBFN_TRANSFER_RESULT* structure (as described in the function description for  `EFI_USBFN_IO_PROTOCOL.EventHandler()`_ must be initialized with the *Buffer* pointer that was supplied to this method. 
 
-The overview of the call sequence is illustrated in Figure :ref:`Sequence-of-Operations-with-Endpoint-Policy-Changes-protocols-usb-support`.
+The overview of the call sequence is illustrated in Figure :ref:`Sequence-of-Operations-with-Endpoint-Policy-Changes`.
 
 This function should fail with *EFI_INVALID_PARAMETER* if the specified direction is incorrect for the endpoint.
 
@@ -3782,7 +3781,7 @@ This function should fail with *EFI_INVALID_PARAMETER* if the specified directio
      - The physical device is busy or not ready to process this request. 
 
 
-.. _efi-usbfn-io_protocol-getmaxtransfersize-protocols-usb-support:
+.. _efi-usbfn-io_protocol-getmaxtransfersize:
 
 EFI_USBFN_IO_PROTOCOL.GetMaxTransferSize()
 ##########################################
@@ -3835,7 +3834,7 @@ Returns the maximum number of bytes that the underlying controller can accommoda
      - The physical device is busy or not ready to process this request.
 
 
-.. _efi-usbfn-io-protocol-allocatetransferbuffer-protocols-usb-support:
+.. _efi-usbfn-io-protocol-allocatetransferbuffer:
 
 EFI_USBFN_IO_PROTOCOL.AllocateTransferBuffer()
 ##############################################
@@ -3893,7 +3892,7 @@ The allocated transfer buffer must be freed using a matching call `EFI_USBFN_IO_
      - The requested transfer buffer could not be allocated. 
 
 
-.. _efi-usbfn-io-protocol-freetransferbuffer-protocols-usb-support:
+.. _efi-usbfn-io-protocol-freetransferbuffer:
 
 EFI_USBFN_IO_PROTOCOL.FreeTransferBuffer()
 ##########################################
@@ -3941,7 +3940,7 @@ The `EFI_USBFN_IO_PROTOCOL.FreeTransferBuffer()`_   function deallocates the mem
      - A parameter is invalid.
 
 
-.. _efi-usbfn-io-protocol-startcontroller-protocols-usb-support:
+.. _efi-usbfn-io-protocol-startcontroller:
 
 EFI_USBFN_IO_PROTOCOL.StartController()
 #######################################
@@ -3987,7 +3986,7 @@ This function starts the hardware by supplying power to the USB controller if ne
      - The physical device reported an error.
 
 
-.. _efi-usbfn-io-protocol-stopcontroller-protocols-usb-support:
+.. _efi-usbfn-io-protocol-stopcontroller:
 
 EFI_USBFN_IO_PROTOCOL.StopController()
 ######################################
@@ -4015,7 +4014,7 @@ This
   A pointer to the `EFI_USBFN_IO_PROTOCOL`_ instance.
 
 
-.. _description-protocols-usb-support:
+.. _description:
 
 Description
 $$$$$$$$$$$
@@ -4036,7 +4035,7 @@ This function stops the USB hardware device
      - The physical device reported an error.
 
 
-.. _efi-usbfn-io-protocol-setendpointpolicy-protocols-usb-support:
+.. _efi-usbfn-io-protocol-setendpointpolicy:
 
 EFI_USBFN_IO_PROTOCOL.SetEndpointPolicy()
 #########################################
@@ -4179,7 +4178,7 @@ EfiUsbPolicyZeroLengthTermination
      - EFI_STATUS
 
 
-.. _efi-usbfn-io-protocol-getendpointpolicy-protocols-usb-support:
+.. _efi-usbfn-io-protocol-getendpointpolicy:
 
 EFI_USBFN_IO_PROTOCOL.GetEndpointPolicy()
 #########################################
@@ -4250,7 +4249,7 @@ This function retrieves the configuration policy for the specified non-control e
      - Supplied buffer is not large enough to hold requested policy value. 
 
 
-.. _usb-function-sequence-diagram-protocols-usb-support:
+.. _usb-function-sequence-diagram:
 
 USB Function Sequence Diagram 
 #############################
@@ -4258,7 +4257,7 @@ USB Function Sequence Diagram
 
 .. figure:: Images/Protocols_USB_Support-4.png 
    :width: 800px
-   :name: Sequence-of-Operations-with-Endpoint-Policy-Changes-protocols-usb-support  
+   :name: Sequence-of-Operations-with-Endpoint-Policy-Changes  
 
    Sequence of Operations with Endpoint Policy Changes 
 

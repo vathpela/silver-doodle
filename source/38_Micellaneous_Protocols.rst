@@ -222,7 +222,7 @@ This
   A pointer to the :ref:`efi-reset-notification-protocol-micellaneous-protocols`  instance.
 
 ResetFunction
-  Points to the function to be called when a :ref:`resetsystem-services-runtime-services` is executed.
+  Points to the function to be called when a :ref:`resetsystem` is executed.
 
 
 **Description**

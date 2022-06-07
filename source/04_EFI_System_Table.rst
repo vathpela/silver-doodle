@@ -1,20 +1,21 @@
 
-.. _efi-system-table-efi-system-table:
+.. _efi-system-table:
 
 EFI System Table
 ================
 
-This section describes the entry point to a UEFI image and the parameters that are passed to that entry point. There are three types of UEFI images that can be loaded and executed by firmware conforming to this specification. These are UEFI applications (  :ref:`uefi-applications-overview` ), UEFI boot service drivers ( :ref:`uefi-drivers-overview` ), and UEFI runtime drivers ( :ref:`uefi-drivers-overview` ). UEFI applications include UEFI OS loaders ( :ref:`uefi-os-loaders-overview` ). There are no differences in the entry point for these three image types.
+This section describes the entry point to a UEFI image and the parameters that are passed to that entry point. There are three types of UEFI images that can be loaded and executed by firmware conforming to this specification. These are UEFI applications (:ref:`uefi-applications`), UEFI boot service drivers (:ref:`uefi-drivers` ), and UEFI runtime drivers (:ref:`uefi-drivers`). UEFI applications include UEFI OS loaders (:ref:`uefi-os-loaders`). There are no differences in the entry point for these three image types.
 
 
-.. _uefi-image-entry-point-efi-system-table:
+.. _uefi-image-entry-point:
 
 UEFI Image Entry Point
 ----------------------
 
-The most significant parameter that is passed to an image is a pointer to the System Table. This pointer is   :ref:`efi-image-entry-point-efi-system-table` (see definition immediately below), the main entry point for a UEFI Image. The System Table contains pointers to the active console devices, a pointer to the Boot Services Table, a pointer to the Runtime Services Table, and a pointer to the list of system configuration tables such as ACPI, SMBIOS, and the SAL System Table. This section describes the System Table in detail.
+The most significant parameter that is passed to an image is a pointer to the System Table (see definition immediately below), the main entry point for a UEFI Image. The System Table contains pointers to the active console devices, a pointer to the Boot Services Table, a pointer to the Runtime Services Table, and a pointer to the list of system configuration tables such as ACPI, SMBIOS, and the SAL System Table. This section describes the System Table in detail.
 
-.. _efi-image-entry-point-efi-system-table:
+
+.. _efi-system-table-efi-image-entry-point:
 
 EFI_IMAGE_ENTRY_POINT
 #####################
@@ -44,15 +45,15 @@ SystemTable
 
 **Description**
 
-This function is the entry point to an EFI image. An EFI image is loaded and relocated in system memory by the EFI Boot Service :ref:`efi-boot-services-loadimage-services-boot-services` . An EFI image is invoked through the EFI Boot Service  :ref:`efi-boot-services-startimage-services-boot-services`.  
+This function is the entry point to an EFI image. An EFI image is loaded and relocated in system memory by the EFI Boot Service :ref:`efi_boot_services-loadimage` . An EFI image is invoked through the EFI Boot Service  :ref:`efi-boot-services-startimage`.  
 
-The first argument is the image’s image handle. The second argument is a pointer to the image’s system table. The system table contains the standard output and input handles, plus pointers to the   :ref:`efi-boot-services-efi-system-table`  and   :ref:`efi-runtime-services-efi-system-table` tables. The service tables contain the entry points in the firmware for accessing the core EFI system functionality. The handles in the system table are used to obtain basic access to the console. In addition, the System Table contains pointers to other standard tables that a loaded image may use if the associated pointers are initialized to nonzero values. Examples of such tables are ACPI, SMBIOS, SAL System Table, etc.
+The first argument is the image’s image handle. The second argument is a pointer to the image’s system table. The system table contains the standard output and input handles, plus pointers to the   :ref:`efi-boot-services`  and   :ref:`efi-runtime-services` tables. The service tables contain the entry points in the firmware for accessing the core EFI system functionality. The handles in the system table are used to obtain basic access to the console. In addition, the System Table contains pointers to other standard tables that a loaded image may use if the associated pointers are initialized to nonzero values. Examples of such tables are ACPI, SMBIOS, SAL System Table, etc.
 
-The *ImageHandle* is a firmware-allocated handle that is used to identify the image on various functions. The handle also supports one or more protocols that the image can use. All images support the *EFI_LOADED_IMAGE_PROTOCOL* and the *EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL* that returns the source location of the image, the memory location of the image, the load options for the image, etc. The exact *EFI_LOADED_IMAGE_PROTOCOL* and *EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL* structures are defined in   :ref:`efi-loaded-image-protocol-unload-protocols-efi-loaded-image` .
+The *ImageHandle* is a firmware-allocated handle that is used to identify the image on various functions. The handle also supports one or more protocols that the image can use. All images support the *EFI_LOADED_IMAGE_PROTOCOL* and the *EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL* that returns the source location of the image, the memory location of the image, the load options for the image, etc. The exact *EFI_LOADED_IMAGE_PROTOCOL* and *EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL* structures are defined in   :ref:`efi-loaded-image-protocol-unload` .
 
-If the UEFI image is a UEFI application that is not a UEFI OS loader, then the application executes and either returns or calls the EFI Boot Services  :ref:`efi-boot-services-exit-services-boot-services`  . A UEFI application is always unloaded from memory when it exits, and its return status is returned to the component that started the UEFI application.
+If the UEFI image is a UEFI application that is not a UEFI OS loader, then the application executes and either returns or calls the EFI Boot Services  :ref:`efi-boot-services-exit`  . A UEFI application is always unloaded from memory when it exits, and its return status is returned to the component that started the UEFI application.
 
-If the UEFI image is a UEFI OS Loader, then the UEFI OS Loader executes and either returns, calls the EFI Boot Service *Exit()* , or calls the EFI Boot Service  :ref:`efi-boot-services-exitbootservices-services-boot-services` . If the EFI OS Loader returns or calls *Exit()* , then the load of the OS has failed, and the EFI OS Loader is unloaded from memory and control is returned to the component that attempted to boot the UEFI OS Loader. If *ExitBootServices()* is called, then the UEFI OS Loader has taken control of the platform, and EFI will not regain control of the system until the platform is reset. One method of resetting the platform is through the EFI Runtime Service   :ref:`resetsystem-services-runtime-services` .
+If the UEFI image is a UEFI OS Loader, then the UEFI OS Loader executes and either returns, calls the EFI Boot Service *Exit()* , or calls the EFI Boot Service  :ref:`efi-boot-services-exitbootservices` . If the EFI OS Loader returns or calls *Exit()* , then the load of the OS has failed, and the EFI OS Loader is unloaded from memory and control is returned to the component that attempted to boot the UEFI OS Loader. If *ExitBootServices()* is called, then the UEFI OS Loader has taken control of the platform, and EFI will not regain control of the system until the platform is reset. One method of resetting the platform is through the EFI Runtime Service   :ref:`resetsystem` .
 
 If the UEFI image is a UEFI Driver, then the UEFI driver executes and either returns or calls the Boot Service *Exit()* . If the UEFI driver returns an error, then the driver is unloaded from memory. If the UEFI driver returns *EFI_SUCCESS* , then it stays resident in memory. If the UEFI driver does not follow the UEFI Driver Model, then it performs any required initialization and installs its protocol services before returning. If the driver does follow the UEFI Driver Model, then the entry point is not allowed to touch any device hardware. Instead, the entry point is required to create and install the   :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`  (   :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` ) on the *ImageHandle* of the UEFI driver. If this process is completed, then *EFI_SUCCESS* is returned. If the resources are not available to complete the UEFI driver initialization, then *EFI_OUT_OF_RESOURCES* is returned.
 
@@ -67,7 +68,7 @@ If the UEFI image is a UEFI Driver, then the UEFI driver executes and either ret
      - The request could not be completed due to a lack of resources.
 
 
-.. _efi-table-header-efi-system-table:
+.. _efi-table-header:
 
 EFI Table Header
 ----------------
@@ -113,24 +114,24 @@ HeaderSize
   The size, in bytes, of the entire table including the FI_TABLE_HEADER. 
 
 CRC32
-  The 32-bit CRC for the entire table. This value is computed by     setting this field to 0, and computing the 32-bit CRC for *HeaderSize* bytes. 
+  The 32-bit CRC for the entire table. This value is computed by setting this field to 0, and computing the 32-bit CRC for HeaderSize bytes. 
 
 Reserved
   Reserved field that must be set to 0.
 
-**NOTE:** *The capabilities found in the EFI system table, runtime table and boot services table may change over time. The first field in each of these tables is an* EFI_TABLE_HEADER. *This header’s Revision field is incremented when new capabilities and functions are added to the functions in the table. When checking for capabilities, code should verify that Revision is greater than or equal to the revision level of the table at the point when the capabilities were added to the UEFI specification.*
+**NOTE:** The capabilities found in the EFI system table, runtime table and boot services table may change over time. The first field in each of these tables is an EFI_TABLE_HEADER. This header’s Revision field is incremented when new capabilities and functions are added to the functions in the table. When checking for capabilities, code should verify that Revision is greater than or equal to the revision level of the table at the point when the capabilities were added to the UEFI specification.
 
-**NOTE:** *Unless otherwise specified, UEFI uses a standard CCITT32 CRC algorithm with a seed polynomial value of 0x04c11db7 for its CRC calculations.*
+**NOTE:** Unless otherwise specified, UEFI uses a standard CCITT32 CRC algorithm with a seed polynomial value of 0x04c11db7 for its CRC calculations.
 
-**NOTE:** *The size of the system table, runtime services table, and boot services table may increase over time. It is very important to always use the HeaderSize field of the EFI_TABLE_HEADER to determine the size of these tables.*
+**NOTE:** The size of the system table, runtime services table, and boot services table may increase over time. It is very important to always use the HeaderSize field of the EFI_TABLE_HEADER to determine the size of these tables.
 
 
-.. _efi-system-table-1-efi-system-table:
+.. _efi-system-table-1:
 
 EFI System Table
 ----------------
 
-UEFI uses the EFI System Table, which contains pointers to the runtime and boot services tables. The definition for this table is shown in the following code fragments. Except for the table header, all elements in the service tables are pointers to functions as defined in  :ref:`services-boot-services-services-boot-services`  and :ref:`services-runtime-services-services-runtime-services` . Prior to a call to :ref:`efi-boot-services-exitbootservices-services-boot-services` , all of the fields of the EFI System Table are valid. After an operating system has taken control of the platform with a call to *ExitBootServices()* , only the *Hdr* , *FirmwareVendor* , *FirmwareRevision* , *RuntimeServices* , *NumberOfTableEntries* , and *ConfigurationTable* fields are valid.
+UEFI uses the EFI System Table, which contains pointers to the runtime and boot services tables. The definition for this table is shown in the following code fragments. Except for the table header, all elements in the service tables are pointers to functions as defined in  :ref:`services-boot-services` and :ref:`services-runtime-services` . Prior to a call to :ref:`efi-boot-services-exitbootservices` , all of the fields of the EFI System Table are valid. After an operating system has taken control of the platform with a call to *ExitBootServices()* , only the *Hdr* , *FirmwareVendor* , *FirmwareRevision* , *RuntimeServices* , *NumberOfTableEntries* , and *ConfigurationTable* fields are valid.
 
 
 EFI_SYSTEM_TABLE
@@ -196,7 +197,7 @@ ConIn
   A pointer to the EFI_SIMPLE_TEXT_INPUT_PROTOCOL interface that is associated with *ConsoleInHandle*.
 
 ConsoleOutHandle
-  The handle for the active console output device. This  handle must support the  :ref:`efi-simple-text-output-protocol-protocols-console-support`.  
+  The handle for the active console output device. This  handle must support the  :ref:`efi-simple-text-output-protocol`.  
 
   If there is no active console, this protocol must still be present.
 
@@ -210,7 +211,7 @@ StdErr
   A pointer to the EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL                   interface that is associated with *StandardErrorHandle*.                   
 
 RuntimeServices
-  A pointer to the :ref:`efi-runtime-services-table-efi-system-table`. 
+  A pointer to the :ref:`efi-runtime-services-table`. 
 
 BootServices
   A pointer to the EFI Boot Services Table. See ref:`efi-boot-services-table_efi_system_table`.
@@ -222,15 +223,15 @@ ConfigurationTable
   A pointer to the system configuration tables. The                   number of entries in the table is *NumberOfTableEntries*.
 
 
-.. _efi-boot-services-table-efi-system-table:
+.. _efi-boot-services-table:
 
 EFI Boot Services Table
 -----------------------
 
-UEFI uses the EFI Boot Services Table, which contains a table header and pointers to all of the boot services. The definition for this table is shown in the following code fragments. Except for the table header, all elements in the EFI Boot Services Tables are prototypes of function pointers to functions as defined in  :ref:`services-boot-services-services-boot-services` . The function pointers in this table are not valid after the operating system has taken control of the platform with a call to  :ref:`efi-boot-services-exitbootservices-services-boot-services` .
+UEFI uses the EFI Boot Services Table, which contains a table header and pointers to all of the boot services. The definition for this table is shown in the following code fragments. Except for the table header, all elements in the EFI Boot Services Tables are prototypes of function pointers to functions as defined in  :ref:`services-boot-services` . The function pointers in this table are not valid after the operating system has taken control of the platform with a call to  :ref:`efi-boot-services-exitbootservices` .
 
 
-.. _efi-boot-services-efi-system-table:
+.. _efi-boot-services:
 
 EFI_BOOT_SERVICES
 #################
@@ -476,15 +477,15 @@ CreateEventEx
   Creates an event structure as part of an event group.
 
 
-.. _efi-runtime-services-table-efi-system-table:
+.. _efi-runtime-services-table:
 
 EFI Runtime Services Table
 --------------------------
 
-UEFI uses the EFI Runtime Services Table, which contains a table header and pointers to all of the runtime services. The definition for this table is shown in the following code fragments. Except for the table header, all elements in the EFI Runtime Services Tables are prototypes of function pointers to functions as defined in :ref:`services-runtime-services-services-runtime-services` . Unlike the EFI Boot Services Table, this table, and the function pointers it contains are valid after the UEFI OS loader and OS have taken control of the platform with a call to :ref:`efi-boot-services-exitbootservices-services-boot-services`. If a call to :ref:`setvirtualaddressmap-services-runtime-services`  is made by the OS, then the function pointers in this table are fixed up to point to the new virtually mapped entry points.
+UEFI uses the EFI Runtime Services Table, which contains a table header and pointers to all of the runtime services. The definition for this table is shown in the following code fragments. Except for the table header, all elements in the EFI Runtime Services Tables are prototypes of function pointers to functions as defined in :ref:`services-runtime-services` . Unlike the EFI Boot Services Table, this table, and the function pointers it contains are valid after the UEFI OS loader and OS have taken control of the platform with a call to :ref:`efi-boot-services-exitbootservices`. If a call to :ref:`setvirtualaddressmap`  is made by the OS, then the function pointers in this table are fixed up to point to the new virtually mapped entry points.
 
 
-.. _efi-runtime-services-efi-system-table:
+.. _efi-runtime-services:
 
 EFI_RUNTIME_SERVICES
 ####################
@@ -593,7 +594,7 @@ QueryVariableInfo
   Returns information about the EFI variable store.
 
 
-.. _efi-configuration-table-and-properties-table-efi-system-table:
+.. _efi-configuration-table-and-properties-table:
 
 EFI Configuration Table & Properties Table
 ------------------------------------------
@@ -601,7 +602,7 @@ EFI Configuration Table & Properties Table
 The EFI Configuration Table is the *ConfigurationTable* field in the EFI System Table. This table contains a set of GUID/pointer pairs. Each element of this table is described by the *EFI_CONFIGURATION_TABLE* structure below. The number of types of configuration tables is expected to grow over time. This is why a GUID is used to identify the configuration table type. The EFI Configuration Table may contain at most once instance of each table type.
 
 
-.. _efi-configuration-table-efi-system-table:
+.. _efi-configuration-table:
 
 EFI_CONFIGURATION_TABLE
 #######################
@@ -626,12 +627,12 @@ VendorGuid
   The 128-bit GUID value that uniquely identifies the system configuration table.
 
 VendorTable
-  A pointer to the table associated with VendorGuid. Type of the memory that is used to store the table as well as whether this pointer is a physical address or a virtual address during runtime (whether or not a particular address reported in the table gets fixed up when a call to SetVirtualAddressMap() is made) is determined by the *VendorGuid*. Unless otherwise specified, memory type of the table buffer is defined by the guidelines set forth in the Calling Conventions section in Chapter 2. It is the responsibility of the specification defining the *VendorTable* to specify additional memory type requirements (if any) and whether to convert the addresses reported in the table. Any required address conversion is a responsibility of the driver that publishes corresponding configuration table.
+  A pointer to the table associated with VendorGuid. Type of the memory that is used to store the table as well as whether this pointer is a physical address or a virtual address during runtime (whether or not a particular address reported in the table gets fixed up when a call to SetVirtualAddressMap() is made) is determined by the VendorGuid. Unless otherwise specified, memory type of the table buffer is defined by the guidelines set forth in the Calling Conventions section in Chapter 2. It is the responsibility of the specification defining the VendorTable to specify additional memory type requirements (if any) and whether to convert the addresses reported in the table. Any required address conversion is a responsibility of the driver that publishes corresponding configuration table.
   
-  A pointer to the table associated with *VendorGuid*. Whether this pointer is a physical address or a virtual address during runtime is determined by the *VendorGuid*. The *VendorGuid* associated with a given *VendorTable* pointer defines whether or not a particular address reported in the table gets fixed up when a call to   :ref:`setvirtualaddressmap_services_runtime_services ` is made. It is the responsibility of the specification defining the *VendorTable* to specify whether to convert the addresses reported in the table.
+  A pointer to the table associated with VendorGuid. Whether this pointer is a physical address or a virtual address during runtime is determined by the VendorGuid. The VendorGuid associated with a given VendorTable pointer defines whether or not a particular address reported in the table gets fixed up when a call to   :ref:`setvirtualaddressmap` is made. It is the responsibility of the specification defining the VendorTable to specify whether to convert the addresses reported in the table.
 
 
-.. _industry-standard-configuraton-tables-efi-system-table:
+.. _industry-standard-configuraton-tables:
 
 Industry Standard Configuration Tables
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -679,12 +680,12 @@ The following list shows the GUIDs for tables defined in some of the industry st
     #define ACPI_10_TABLE_GUID ACPI_TABLE_GUID*
 
 
-.. _json-configuration-tables-efi-system-table:
+.. _json-configuration-tables:
 
 JSON Configuration Tables
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The following list shows the GUIDs for tables defined for reporting firmware configuration data to EFI Configuration Tables and also for processing JSON payload capsule as defined delivering-capsule-containing-json-payload_firmware_management_protocol` . The address reported in the table entry identified by *EFI_JSON_CAPSULE_DATA_TABLE_GUID* will be referenced as physical and will not be fixed up when transition from preboot to runtime phase. The addresses reported in these table entries identified by *EFI_JSON_CONFIG_DATA_TABLE_GUID* and *EFI_JSON_CAPSULE_RESULT_TABLE_GUID*will be referenced as virtual and will be fixed up when transition from preboot to runtime phase.
+The following list shows the GUIDs for tables defined for reporting firmware configuration data to EFI Configuration Tables and also for processing JSON payload capsule as defined in :numref:`delivering-capsule-containing-json-payload`. The address reported in the table entry identified by EFI_JSON_CAPSULE_DATA_TABLE_GUID will be referenced as physical and will not be fixed up when transition from preboot to runtime phase. The addresses reported in these table entries identified by EFI_JSON_CONFIG_DATA_TABLE_GUID and EFI_JSON_CAPSULE_RESULT_TABLE_GUID will be referenced as virtual and will be fixed up when transition from preboot to runtime phase.
 
 .. code-block::
 
@@ -701,12 +702,12 @@ The following list shows the GUIDs for tables defined for reporting firmware con
    {0xb9, 0xb4, 0x98, 0x86, 0xfd, 0x49, 0xa1, 0xe5 }}
 
 
-.. _device-tables-efi-system-table:
+.. _device-tables:
 
 Devicetree Tables
 $$$$$$$$$$$$$$$$$
 
-The following list shows the GUIDs for the Devicetree table (DTB). For more information, see “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the headings “Devicetree Specification”. The DTB must be contained in memory of type EfiACPIReclaimMemory. The address reported in this table entry will be referenced as physical and will not be fixed up when transition from preboot to runtime phase. Firmware must have the DTB resident in memory and installed in the EFI system table before executing any UEFI applications or drivers that are not part of the system firmware image. Once the DTB is installed as a configuration table, the system firmware must not make any modification to it or reference any data contained within the DTB.
+The following list shows the GUIDs for the Devicetree table (DTB). For more information, see "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the headings "Devicetree Specification". The DTB must be contained in memory of type EfiACPIReclaimMemory. The address reported in this table entry will be referenced as physical and will not be fixed up when transition from preboot to runtime phase. Firmware must have the DTB resident in memory and installed in the EFI system table before executing any UEFI applications or drivers that are not part of the system firmware image. Once the DTB is installed as a configuration table, the system firmware must not make any modification to it or reference any data contained within the DTB.
 
 UEFI applications are permitted to modify or replace the loaded DTB. System firmware must not depend on any data contained within the DTB. If system firmware makes use of a DTB for its own configuration, it should use a separate private copy that is not installed in the EFI System Table or otherwise be exposed to EFI applications.
 
@@ -720,7 +721,7 @@ UEFI applications are permitted to modify or replace the loaded DTB. System firm
     {0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0}}
 
 
-.. _efi-rt-properties-table-efi-system-table:
+.. _efi-rt-properties-table:
 
 EFI_RT_PROPERTIES_TABLE
 #######################
@@ -774,12 +775,12 @@ RuntimeServicesSupported
 The address reported in the EFI configuration table entry of this type will be referenced as physical and will not be fixed up when   transitioning from preboot to runtime phase.
 
 
-.. _efi-properties-table-deprecated-efi-system-table:
+.. _efi-properties-table-deprecated:
 
 EFI_PROPERTIES_TABLE (deprecated)
 #################################
 
-**NOTE:** This table is deprecated and should no longer be used! It will be removed from future versions of the specification.  EFI_MEMORY_ATTRIBUTES_TABLE described below provides alternative mechanism to implement runtime memory protection.
+.. note:: This table is deprecated and should no longer be used! It will be removed from future versions of the specification.  EFI_MEMORY_ATTRIBUTES_TABLE described below provides alternative mechanism to implement runtime memory protection.
 
 This table is published if the platform meets some of the construction requirements listed in the *MemoryProtectionAttributes* .
 
@@ -815,12 +816,12 @@ MemoryProtectionAttribute
      // BIT 0 - description - implies the runtime data is separated     from the code
 
 
-This bit implies that the UEFI runtime code and data sections of the executable image are separate and must be aligned as specified in   :ref:`calling-conventions-overview` . This bit also implies that the data pages do not have any executable code.
+This bit implies that the UEFI runtime code and data sections of the executable image are separate and must be aligned as specified in   :ref:`calling-conventions` . This bit also implies that the data pages do not have any executable code.
 
 It is recommended not to use this attribute, especially for implementations that broke the runtime code memory map descriptors into the underlying code and data sections within UEFI modules. This splitting causes interoperability issues with operating systems that invoke *SetVirtualAddress()* without realizing that there is a relationship between these runtime descriptors.
 
 
-.. _efi-memory-attributes-table-efi-system-table:
+.. _efi-memory-attributes-table:
 
 EFI_MEMORY_ATTRIBUTES_TABLE
 ###########################
@@ -875,14 +876,14 @@ Reserved
 
 **Description**
 
-For each array entry, the EFI_MEMORY_DESCRIPTOR . *Attribute* field can inform a runtime agency, such as operating system or hypervisor, as to what class of protection settings can be made in the memory management unit for the memory defined by this entry. The only valid bits for *Attribute* field currently are EFI_MEMORY_RO , EFI_MEMORY_XP , plus EFI_MEMORY_RUNTIME . Irrespective of the memory protections implied by *Attribute* , the EFI_MEMORY_DESCRIPTOR . *Type* field should match the type of the memory in enclosing *SetMemoryMap()* entry. *PhysicalStart* must be aligned as specified in   :ref:`calling-conventions-overview` . The list must be sorted by physical start address in ascending order. *VirtualStart* field must be zero and ignored by the OS since it has no purpose for this table. *NumPages* must cover the entire memory region for the protection mapping. Each Descriptor in the EFI_MEMORY_ATTRIBUTES_TABLE with attribute *EFI_MEMORY_RUNTIME* must not overlap any other Descriptor in the EFI_MEMORY_ATTRIBUTES_TABLE with attribute EFI_MEMORY_RUNTIME . Additionally, every memory region described by a Descriptor in *EFI_MEMORY_ATTRIBUTES_TABLE* must be a sub-region of, or equal to, a descriptor in the table produced by GetMemoryMap().
+For each array entry, the EFI_MEMORY_DESCRIPTOR . *Attribute* field can inform a runtime agency, such as operating system or hypervisor, as to what class of protection settings can be made in the memory management unit for the memory defined by this entry. The only valid bits for *Attribute* field currently are EFI_MEMORY_RO , EFI_MEMORY_XP , plus EFI_MEMORY_RUNTIME . Irrespective of the memory protections implied by *Attribute* , the EFI_MEMORY_DESCRIPTOR . *Type* field should match the type of the memory in enclosing *SetMemoryMap()* entry. *PhysicalStart* must be aligned as specified in   :ref:`calling-conventions` . The list must be sorted by physical start address in ascending order. *VirtualStart* field must be zero and ignored by the OS since it has no purpose for this table. *NumPages* must cover the entire memory region for the protection mapping. Each Descriptor in the EFI_MEMORY_ATTRIBUTES_TABLE with attribute *EFI_MEMORY_RUNTIME* must not overlap any other Descriptor in the EFI_MEMORY_ATTRIBUTES_TABLE with attribute EFI_MEMORY_RUNTIME . Additionally, every memory region described by a Descriptor in *EFI_MEMORY_ATTRIBUTES_TABLE* must be a sub-region of, or equal to, a descriptor in the table produced by GetMemoryMap().
 
 
 
 
 .. list-table:: Usage of Memory Attribute Definitions
    :widths: 15 15 15 15
-   :name: usage-of-memory-attribute-definitions-efi-system-table
+   :name: usage-of-memory-attribute-definitions
    :class: longtable
 
    * - 
@@ -921,7 +922,7 @@ The following list shows additional configuration tables defined in this specifi
 .. TODO check cross references above
 
 
-.. _image-entry-point-examples-efi-system-table:
+.. _image-entry-point-examples:
 
 Image Entry Point Examples
 --------------------------
@@ -954,10 +955,10 @@ The following example shows the image entry point for a UEFI Application. This a
      gRT = gST->RuntimeServices;
 
      //
-     // Use EFI System Table to print “Hello World” to the active console output
+     // Use EFI System Table to print "Hello World" to the active console output
      // device.
      //
-     Status = gST->ConOut->OutputString (gST->ConOut, L”Hello world\n\r”); if (EFI_ERROR (Status)) {
+     Status = gST->ConOut->OutputString (gST->ConOut, L"Hello world\n\r"); if (EFI_ERROR (Status)) {
       return Status;
      }
 
@@ -1037,7 +1038,7 @@ The following example shows the UEFI image entry point for a driver that also do
    }
 
 
-.. _uefi-driver-model-example-efi-system-table:
+.. _uefi-driver-model-example:
 
 UEFI Driver Model Example
 #########################
@@ -1080,12 +1081,12 @@ The following is an UEFI Driver Model example that shows the driver initializati
    }
 
 
-.. _uefi-driver-model-example-unloadable-efi-system-table:
+.. _uefi-driver-model-example-unloadable:
 
 UEFI Driver Model Example (Unloadable)
 ######################################
 
-The following is the same UEFI Driver Model example as above, except it also includes the code required to allow the driver to be unloaded through the boot service Unload() :ref:`efi-loaded-image-protocol-unload-protocols-efi-loaded-image` . Any protocols installed or memory allocated in AbcEntryPoint() must be uninstalled or freed in the AbcUnload().
+The following is the same UEFI Driver Model example as above, except it also includes the code required to allow the driver to be unloaded through the boot service Unload() :ref:`efi-loaded-image-protocol-unload` . Any protocols installed or memory allocated in AbcEntryPoint() must be uninstalled or freed in the AbcUnload().
 
 
 .. code-block::
@@ -1159,7 +1160,7 @@ The following is the same UEFI Driver Model example as above, except it also inc
       }
 
 
-.. _efi-driver-model-example-multiple-instances-efi-system-table:
+.. _efi-driver-model-example-multiple-instances:
 
 EFI Driver Model Example (Multiple Instances)
 #############################################

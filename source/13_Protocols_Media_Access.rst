@@ -450,7 +450,7 @@ Since the EFI file system definition does not use the code in the first block of
 Diskettes include the legacy 3.5-inch diskette drives as well as the newer larger capacity removable media drives such as an Iomega* Zip,* Fujitsu MO, or MKE LS-120/SuperDisk*.
 
 
-.. _hard-drive:
+.. _media-formats-hard-drive:
 
 Hard Drive
 $$$$$$$$$$

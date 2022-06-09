@@ -20,7 +20,7 @@ Revision History
    2.9A | 2306 - Define Arm CPER Processor Error Types | :ref:`arm-processor-error-information-structure`
    2.9A | 2311 - Define the DevicePath argument from LoadImage as optional | :numref:`efi_boot_services-loadimage`
    2.9A | 2327 - Correcting subtype value for *REST Service Device Path* | :numref:`rest-service-device-path`
-   2.9A | Mantis# - Description | :numref:`link`
+   2.9A | 2330 - Principle of Inclusive Terminology statement | :numref:`principle-of-inclusive-terminology`
 
 
 

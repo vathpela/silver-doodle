@@ -3705,15 +3705,15 @@ The LoadImage() function loads an EFI image into memory and returns a handle to 
 
 -  If *SourceBuffer* is not NULL, the function is a memory-to-memory load in which *SourceBuffer* points to the image to be loaded and *SourceSize* indicates the image's size in bytes. In this case, the caller has copied the image into *SourceBuffer* and can free the buffer once loading is complete. The DevicePath is optional in this case. A DevicePath should still be provided since certain portions of firmware may use it to make certain security policy decisions.
 
--   If *SourceBuffer* is NULL, the function is a file copy operation that uses the :ref:`efi-simple-file-system-protocol-protocols-media-access` .
+-   If *SourceBuffer* is NULL, the function is a file copy operation that uses the :ref:`efi-simple-file-system-protocol` .
 
- If there is no instance of :ref:`efi-simple-file-system-protocol-protocols-media-access` associated with file path, then this function will attempt to use EFI_LOAD_FILE_PROTOCOL ( *BootPolicy* is **TRUE** ) or EFI_LOAD_FILE2_PROTOCOL, and then EFI_LOAD_FILE_PROTOCOL ( *BootPolicy* is **FALSE** ).
+ If there is no instance of :ref:`efi-simple-file-system-protocol` associated with file path, then this function will attempt to use EFI_LOAD_FILE_PROTOCOL ( *BootPolicy* is **TRUE** ) or EFI_LOAD_FILE2_PROTOCOL, and then EFI_LOAD_FILE_PROTOCOL ( *BootPolicy* is **FALSE** ).
 
 In all cases, this function will use the instance of these protocols associated with the handle that most closely matches *DevicePath* will be used. See the boot service description for more information on how the closest handle is located.
 
 -  In the case of EFI_SIMPLE_FILE_SYSTEM_PROTOCOL, the path    name from the File Path Media Device Path node(s) of    *DevicePath* is used.
 
--  In the case of EFI_LOAD_FILE_PROTOCOL, the remaining device path nodes of DevicePath and the *BootPolicy* flag are passed to the  :ref:`efi-load-file-protocol-protocols-media-access` function. The default image responsible for booting is loaded when DevicePath specifies only the device (and there are no further device nodes). For more information see the discussion of :ref:`efi-load-file-protocol-protocols-media-access` .
+-  In the case of EFI_LOAD_FILE_PROTOCOL, the remaining device path nodes of DevicePath and the *BootPolicy* flag are passed to the  :ref:`efi-load-file-protocol` function. The default image responsible for booting is loaded when DevicePath specifies only the device (and there are no further device nodes). For more information see the discussion of :ref:`efi-load-file-protocol` .
 
 -  In the case of EFI_LOAD_FILE2_PROTOCOL, the behavior is the same as above, except that it is only used if *BootOption* is **FALSE**. For more information, see the discussion of the EFI_LOAD_FILE2_PROTOCOL.
 

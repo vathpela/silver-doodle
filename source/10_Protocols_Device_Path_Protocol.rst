@@ -3684,7 +3684,7 @@ Media Device Path Rules
 
 The Media Device Path is used to define the location of information on a medium. Hard Drives are subdivided into partitions by the MBR and a Media Device Path is used to define which partition is being used. A CD-ROM has boot partitions that are defined by the "El Torito" specification, and the Media Device Path is used to point to these partitions.
 
-A :ref:`efi-block-io-protocol-protocols-media-access` is produced for both raw devices and partitions on devices. This allows the :ref:`efi-simple-file-system-protocol-protocols-media-access` protocol to not have to understand media formats. The EFI_BLOCK_IO_PROTOCOL for a partition contains the same Device Path as the parent EFI_BLOCK_IO_PROTOCOL for the raw device with the addition of a Media Device Path that defines which partition is being abstracted.
+A :ref:`efi-block-io-protocol` is produced for both raw devices and partitions on devices. This allows the :ref:`efi-simple-file-system-protocol` protocol to not have to understand media formats. The EFI_BLOCK_IO_PROTOCOL for a partition contains the same Device Path as the parent EFI_BLOCK_IO_PROTOCOL for the raw device with the addition of a Media Device Path that defines which partition is being abstracted.
 
 The Media Device Path is also used to define the location of a file in a file system. This Device Path is used to load files and to represent what file an image was loaded from.
 

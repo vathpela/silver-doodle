@@ -1576,19 +1576,19 @@ The Table below, :ref:`uefi-protocols` , lists the UEFI protocols defined by thi
      - Protocol interfaces for devices such as mice and trackballs.
    * - :ref:`efi-serial-io-protocol` 
      - Protocol interfaces for devices that support serial character transfer.
-   * - :ref:`efi-load-file-protocol-protocols-media-access` 
+   * - :ref:`efi-load-file-protocol` 
      - Protocol interface for reading a file from an arbitrary device.
-   * - :ref:`efi-load-file2-protocol-protocols-media-access` 
+   * - :ref:`efi-load-file2-protocol` 
      - Protocol interface for reading a non-boot option file from an arbitrary device
-   * - :ref:`efi-simple-file-system-protocol-protocols-media-access` 
+   * - :ref:`efi-simple-file-system-protocol` 
      - Protocol interfaces for opening disk volume containing a UEFI file system.
-   * - :ref:`efi-file-protocol-protocols-media-access` 
+   * - :ref:`efi-file-protocol` 
      - Provides access to supported file systems.
-   * - :ref:`efi-disk-io-protocol-protocols-media-access` 
+   * - :ref:`efi-disk-io-protocol` 
      - A protocol interface that layers onto any BLOCK_IO or BLOCK_IO_EX interface.
-   * - :ref:`efi-block-io-protocol-protocols-media-access` 
+   * - :ref:`efi-block-io-protocol` 
      - Protocol interfaces for devices that support block I/O style accesses.
-   * - :ref:`efi-block-io2-protocol-protocols-media-access` 
+   * - :ref:`efi-block-io2-protocol` 
      - Protocol interfaces for devices that support block I/O style accesses. This interface is capable of non-blocking transactions.
    * - :ref:`efi-unicode-collation-protocol-protocols-string-services` 
      - Protocol interfaces for string comparison operations.
@@ -1614,7 +1614,7 @@ The Table below, :ref:`uefi-protocols` , lists the UEFI protocols defined by thi
      - Protocols interfaces required to support an EFI Byte Code interpreter.
    * - :ref:`efi-graphics-output-protocol` 
      - Protocol interfaces for devices that support graphical output.
-   * - :ref:`efi-nvm-express-pass-thru-protocol-protocols-media-access` 
+   * - :ref:`efi-nvm-express-pass-thru-protocol` 
      - Protocol interfaces that allow NVM Express commands to be issued to an NVM Express controller.
    * - :ref:`efi-ext-scsi-pass-thru-protocol` 
      - Protocol interfaces for a SCSI channel that allows SCSI Request Packets to be sent to SCSI devices.
@@ -1636,7 +1636,7 @@ The Table below, :ref:`uefi-protocols` , lists the UEFI protocols defined by thi
      - Produced by the platform to allow the platform to provide EDID information to the producer of the Graphics Output protocol
    * - :ref:`efi-iscsi-initiator-name-protocol` 
      - Sets and obtains the iSCSI Initiator Name.
-   * - :ref:`efi-tape-io-protocol-protocols-media-access`    
+   * - :ref:`efi-tape-io-protocol`    
      - Provides services to control and access a tape drive.
    * - :ref:`efi-managed-network-protocol`
      - Used to locate communication devices that are supported by an MNP driver and create and destroy instances of the MNP child protocol driver that can use the underlying communications devices.
@@ -1672,7 +1672,7 @@ The Table below, :ref:`uefi-protocols` , lists the UEFI protocols defined by thi
      - Allows creating a hash of an arbitrary message digest using one or more hash algorithms.
    * - :ref:`efi-hash-service-binding-protocol` 
      - Used to locate hashing services support provided by a driver and create and destroy instances of the EFI Hash Protocol so that a multiple drivers can use the underlying hashing services.
-   * - :ref:`efi-sd-mmc-pass-thru-protocol-protocols-media-access` 
+   * - :ref:`efi-sd-mmc-pass-thru-protocol` 
      - Protocol interface that allows SD/eMMC commands to be sent to an SD/eMMC controller.
 
 
@@ -2017,7 +2017,7 @@ There are a number of elements that can be added or removed depending on the spe
 
 4. If a platform includes a pointer device as part of its console support,  :ref:`efi-simple-pointer-protocol` must be implemented.
 
-5. If a platform includes the ability to boot from a disk device, then :ref:`efi-block-io-protocol-protocols-media-access`,  :ref:`efi-disk-io-protocol-protocols-media-access`,  :ref:`efi-simple-file-system-protocol-protocols-media-access`, and :ref:`efi-unicode-collation-protocol-protocols-string-services` are required. In addition, partition support for MBR, GPT, and El Torito must be implemented. For disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set :ref:`efi-storage-security-command-protocol-protocols-media-access` is also required. An external driver may produce the Block I/O Protocol and the :ref:`efi-storage-security-command-protocol-protocols-media-access` . All other protocols required to boot from a disk device must be carried as part of the platform. 
+5. If a platform includes the ability to boot from a disk device, then :ref:`efi-block-io-protocol`,  :ref:`efi-disk-io-protocol`,  :ref:`efi-simple-file-system-protocol`, and :ref:`efi-unicode-collation-protocol-protocols-string-services` are required. In addition, partition support for MBR, GPT, and El Torito must be implemented. For disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set :ref:`efi-storage-security-command-protocol` is also required. An external driver may produce the Block I/O Protocol and the :ref:`efi-storage-security-command-protocol` . All other protocols required to boot from a disk device must be carried as part of the platform. 
 
 6. If a platform includes the ability to perform a TFTP-based boot from a network device, then  :ref:`efi-pxe-base-code-protocol` is required. The platform must be prepared to produce this protocol on any of :ref:`efi-network-interface-identifier-protocol` (UNDI),  :ref:`efi-simple-network-protocol`, or  :ref:`efi-managed-network-protocol` . If a platform includes the ability to validate a boot image received through a network device, it is also required that image verification be supported, including SetupMode equal zero and the boot image hash or a verification certificate corresponding to the image exist in the 'db' variable and not in the 'dbx' variable. An external driver may produce the UNDI interface. All other protocols required to boot from a network device must be carried by the platform.
 
@@ -2029,13 +2029,13 @@ There are a number of elements that can be added or removed depending on the spe
 
 10. If a platform includes USB bus support, then :ref:`efi-usb2-hc-protocol` and :ref:`efi-usb-io-protocol` must be implemented. An external device can support USB by producing a USB Host Controller Protocol.
 
-11. If a platform includes an NVM Express controller, then :ref:`efi-nvm-express-pass-thru-protocol-protocols-media-access` must be implemented.
+11. If a platform includes an NVM Express controller, then :ref:`efi-nvm-express-pass-thru-protocol` must be implemented.
 
-12. If a platform supports booting from a block-oriented NVM Express controller, then :ref:`efi-block-io-protocol-protocols-media-access` must be implemented. An external driver may produce the :ref:`efi-nvm-express-pass-thru-protocol-protocols-media-access` . All other protocols required to boot from an NVM Express subsystem must be carried by the platform.
+12. If a platform supports booting from a block-oriented NVM Express controller, then :ref:`efi-block-io-protocol` must be implemented. An external driver may produce the :ref:`efi-nvm-express-pass-thru-protocol` . All other protocols required to boot from an NVM Express subsystem must be carried by the platform.
 
 13. If a platform includes an I/O subsystem that utilizes SCSI command packets, then :ref:`efi-ext-scsi-pass-thru-protocol` must be implemented.
 
-14. If a platform supports booting from a block oriented SCSI peripheral, then :ref:`efi-scsi-io-protocol` and :ref:`efi-block-io-protocol-protocols-media-access`  must be implemented. An external driver may produce the :ref:`efi-ext-scsi-pass-thru-protocol` . All other protocols required to boot from a SCSI I/O subsystem must be carried by the platform.
+14. If a platform supports booting from a block oriented SCSI peripheral, then :ref:`efi-scsi-io-protocol` and :ref:`efi-block-io-protocol`  must be implemented. An external driver may produce the :ref:`efi-ext-scsi-pass-thru-protocol` . All other protocols required to boot from a SCSI I/O subsystem must be carried by the platform.
 
 15. If a platform supports booting from an iSCSI peripheral, then the :ref:`efi-iscsi-initiator-name-protocol` and :ref:`efi-authentication-info-protocol` must be implemented.
 
@@ -2043,7 +2043,7 @@ There are a number of elements that can be added or removed depending on the spe
 
 17. If a platform includes the ability to override the default driver to the controller matching algorithm provided by the UEFI Driver Model, then :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model`  must be implemented.
 
-18. If a platform includes an I/O subsystem that utilizes ATA command packets, then the :ref:`efi-ata-pass-thru-protocol-protocols-media-access`  must be implemented.
+18. If a platform includes an I/O subsystem that utilizes ATA command packets, then the :ref:`efi-ata-pass-thru-protocol`  must be implemented.
 
 19. If a platform supports option ROMs from devices not permanently attached to the platform and it supports the ability to authenticate those option ROMs, then it must support the option ROM validation methods described in :ref:`network-protocols-udp-and-mtftp` and the authenticated EFI variables described in :ref:`exception-for-machine-check-init-and-nmi` .
 
@@ -2065,15 +2065,15 @@ There are a number of elements that can be added or removed depending on the spe
 
 28. If the platform supports UEFI secure boot as described in :ref:`secure-boot-and-driver-signing`, the platform must provide the PKCS verification functions described in :ref:`pkcs7-verify-protocol` . 
 
-29. If a platform includes an I/O subsystem that utilizes SD or eMMC command packets, then the  :ref:`efi-sd-mmc-pass-thru-protocol-protocols-media-access`  must be implemented.
+29. If a platform includes an I/O subsystem that utilizes SD or eMMC command packets, then the  :ref:`efi-sd-mmc-pass-thru-protocol`  must be implemented.
 
-30. If a platform includes the ability to create/destroy a specified RAM disk, the :ref:`efi-ram-disk-protocol-protocols-media-access` must be implemented and only one instance of this protocol exists.
+30. If a platform includes the ability to create/destroy a specified RAM disk, the :ref:`efi-ram-disk-protocol` must be implemented and only one instance of this protocol exists.
 
-31. If a platform includes a mass storage device which supports hardware-based erase on a specified range, then :ref:`efi-erase-block-protocol-protocols-media-access` must be implemented.
+31. If a platform includes a mass storage device which supports hardware-based erase on a specified range, then :ref:`efi-erase-block-protocol` must be implemented.
 
 32. If a platform includes the ability to register for notifications when a call to ResetSystem is called, then the  :ref:`efi-reset-notification-protocol-micellaneous-protocols`  must be implemented.
 
-33. If a platform includes UFS devices, the :ref:`efi-ufs-device-config-protocol-protocols-media-access` must be implemented.
+33. If a platform includes UFS devices, the :ref:`efi-ufs-device-config-protocol` must be implemented.
 
 34. If a platform cannot support calls defined in :ref:`efi-runtime-services` after ExitBootServices() is called, that platform is permitted to provide implementations of those runtime services that return EFI_UNSUPPORTED when invoked at runtime. On such systems, an EFI_RT_PROPERTIES_TABLE configuration table should be published describing which runtime services are supported at runtime.
 
@@ -2108,15 +2108,15 @@ The following list includes possible driver features, and the UEFI elements that
 
 9. If a driver is written for a network device, then the  :ref:`efi-network-interface-identifier-protocol`,  :ref:`efi-simple-network-protocol`  or  :ref:`efi-managed-network-protocol`  must be implemented. If VLAN is supported in hardware, then driver for the network device may implement the  :ref:`efi_vlan_config_protocol` . If a network device chooses to only produce the  :ref:`efi-managed-network-protocol`, then the driver for the network device must implement the  :ref:`efi_vlan_config_protocol` . If a driver is written for a network device to supply wireless feature, besides above protocols, :ref:`efi-adapter-information-protocol-protocols-uefi-driver-model`  must be implemented. If the wireless driver does not provide user configuration capability,  :ref:`efi-wireless-mac-connection-ii-protocol` must be implemented. If the wireless driver is written for a platform which provides a standalone wireless EAP driver,  :ref:`efi-eap-protocol` must be implemented.
 
-#. If a driver is written for a disk device, then the  :ref:` efi-block-io-protocol-protocols-media-access`  and the  :ref:`efi-block-io2-protocol-protocols-media-access` must be implemented. In addition, the :ref:`efi-storage-security-command-protocol-protocols-media-access` must be implemented for disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set. In addition, for devices that support incline encryption in the host storage controller, the  :ref:`efi-block-io-crypto-protocol-protocols-media-access` must be supported.
+#. If a driver is written for a disk device, then the  :ref:` efi-block-io-protocol`  and the  :ref:`efi-block-io2-protocol` must be implemented. In addition, the :ref:`efi-storage-security-command-protocol` must be implemented for disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set. In addition, for devices that support incline encryption in the host storage controller, the  :ref:`efi-block-io-crypto-protocol` must be supported.
 
-#. If a driver is written for a disk device, then the  :ref:`efi-block-io-protocol-protocols-media-access`  and the  :ref:`efi-block-io2-protocol-protocols-media-access` must be implemented. In addition, the  :ref:`efi-storage-security-command-protocol-protocols-media-access` must be implemented for disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set.
+#. If a driver is written for a disk device, then the  :ref:`efi-block-io-protocol`  and the  :ref:`efi-block-io2-protocol` must be implemented. In addition, the  :ref:`efi-storage-security-command-protocol` must be implemented for disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set.
 
-#. If a driver is written for a device that is not a block oriented device but one that can provide a file system-like interface, then the  :ref:`efi-simple-file-system-protocol-protocols-media-access`  must be implemented.
+#. If a driver is written for a device that is not a block oriented device but one that can provide a file system-like interface, then the  :ref:`efi-simple-file-system-protocol`  must be implemented.
 
 #. If a driver is written for a PCI root bridge, then the  :ref:`efi-pci-root-bridge-io-protocol`  and the  :ref:`efi-pci-io-protocol` must be implemented.
 
-#. If a driver is written for an NVM Express controller, then the  :ref:`efi-nvm-express-pass-thru-protocol-protocols-media-access` must be implemented.
+#. If a driver is written for an NVM Express controller, then the  :ref:`efi-nvm-express-pass-thru-protocol` must be implemented.
 
 #.  If a driver is written for a USB host controller, then the  :ref:`efi-usb2-hc-protocol` and the  :ref:`efi-usb-io-protocol` must be implemented.If a driver is written for a USB host controller, then the must be implemented.  TODO MISSING WORD END OF LAST SENTENCE
 
@@ -2124,7 +2124,7 @@ The following list includes possible driver features, and the UEFI elements that
 
 #. If a driver is digitally signed, it must embed the digital signature in the PE/COFF image as described in :ref:`embedded-signatures` .
 
-#. If a driver is written for a boot device that is not a block-oriented device, a file system-based device, or a console device, then the  :ref:`efi-load-file2-protocol-protocols-media-access` must be implemented.
+#. If a driver is written for a boot device that is not a block-oriented device, a file system-based device, or a console device, then the  :ref:`efi-load-file2-protocol` must be implemented.
 
 #. If a driver follows the driver model of this specification, and the driver wants to produce warning or error messages for the user, then the  :ref:`efi-driver-health-protocol-protocols-uefi-driver-model`  must be used to produce those messages. The Boot Manager may optionally display the messages to the user.
 
@@ -2132,17 +2132,17 @@ The following list includes possible driver features, and the UEFI elements that
 
 #. If a driver follows the driver model of this specification, and the driver requires the user to make software and/or hardware configuration changes before the boot devices that the driver manages can be used, then the  :ref:`efi-driver-health-protocol-protocols-uefi-driver-model`  must be produced. If the Boot Manager detects a boot device that requires software and/or hardware configuration changes to make the boot device usable, then the Boot Manager may optionally allow the user to make those configuration changes.
 
-#. If a driver is written for an ATA controller, then the  :ref:`efi-ata-pass-thru-protocol-protocols-media-access`  must be implemented.
+#. If a driver is written for an ATA controller, then the  :ref:`efi-ata-pass-thru-protocol`  must be implemented.
 
 #. If a driver follows the driver model of this specification, and the driver wants to be used with higher priority than the Bus Specific Driver Override Protocol when selecting the best driver for controller, then the  :ref:`efi-driver-family-override-protocol-protocols-uefi-driver-model`  must be produced on the same handle as the  :ref:` efi-driver-binding-protocol-protocols-uefi-driver-model` .
 
 #. If a driver supports firmware management by an external agent or application, then the  :ref:`efi-firmware-management-protocol` must be used to support firmware management.
 
-#. If a driver follows the driver model of this specification and a driver is a device driver as defined in  :ref:`uefi-driver-model`, it must perform bus transactions via the bus abstraction protocol produced by a parent bus driver. Thus a driver for a device that conforms to the PCI specification must use  :ref:`efi-pci-io-protocol` for all PCI memory space, PCI I/O, PCI configuration space, and DMA operations.
+#. If a driver follows the driver model of this specification and a driver is a device driver as defined in  :ref:`overview-uefi-driver-model`, it must perform bus transactions via the bus abstraction protocol produced by a parent bus driver. Thus a driver for a device that conforms to the PCI specification must use  :ref:`efi-pci-io-protocol` for all PCI memory space, PCI I/O, PCI configuration space, and DMA operations.
 
 #. If a driver is written for a classic Bluetooth controller, then  :ref:`efi-bluetooth-hc-protocol`,  :ref:`efi-bluetooth-io-protocol` and  :ref:`efi-bluetooth-config-protocol` must be implemented, and  :ref:`efi-bluetooth-attribute-protocol` may be implemented. If a driver written for a Bluetooth Smart (Bluetooth Low Energy) controller, then :ref:`efi-bluetooth-hc-protocol`,  :ref:`efi-bluetooth-attribute-protocol` and  :ref:`efi-bluetooth-le-config-protocol` must be implemented. If a driver supports both Bluetooth classic and BluetoothLE,  then both above requirements should be satisfied.
 
-#. If a driver is written for an SD controller or eMMC controller, then the  :ref:`efi-sd-mmc-pass-thru-protocol-protocols-media-access` must be implemented.
+#. If a driver is written for an SD controller or eMMC controller, then the  :ref:`efi-sd-mmc-pass-thru-protocol` must be implemented.
 
 #. If a driver is written for a UFS device, then EFI_UFS_DEVICE_CONFIG_PROTOCOL must be implemented.
 

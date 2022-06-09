@@ -410,11 +410,13 @@ ImageSize
 **Related Definitions**
 
 None
-  
+
 
 **Description**
 
 This function allows a copy of the current firmware image to be created and saved. The saved copy could later been used, for example, in firmware image recovery or rollback.
+
+.. note:: Not all implementations of GetImage() will return what can be sent to SetImage(). Image validity can be verified by using the CheckImage() API to verify if the returned Image can be used for SetImage().
 
 
 **Status Codes Returned**
@@ -434,8 +436,9 @@ This function allows a copy of the current firmware image to be created and save
    * - EFI_UNSUPPORTED
      - The operation is not supported.
    * - EFI_SECURITY_VIOLATION
-     - The operation could not be performed due to an authentication failure.
-
+     - The operation could not be completed due to an image corruption. If the image is able to be read, the Image buffer will be updated with the retrieved image contents.
+   * - EFI_DEVICE_ERROR
+     - The image could not be read.
 
 
 .. _efi.firmware-management-protocol-setimage:

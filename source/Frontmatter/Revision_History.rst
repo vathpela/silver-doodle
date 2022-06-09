@@ -1,7 +1,21 @@
 Revision History
 ------------------
 
-.. csv-table:: **Changes in this release**
+**Changes in this release**
+
+.. csv-table::
+   :delim: |
+   :class: longtable
+   :widths: 10 58 32
+
+   **Revision** | **Mantis # / Description** | **Affected Content**
+   2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
+
+
+
+**Changes in previous releases**
+
+.. csv-table:: 
    :delim: |
    :class: longtable
    :widths: 10 58 32
@@ -21,10 +35,6 @@ Revision History
    2.9A | 2311 - Define the DevicePath argument from LoadImage as optional | :numref:`efi_boot_services-loadimage`
    2.9A | 2327 - Correcting subtype value for *REST Service Device Path* | :numref:`rest-service-device-path`
    2.9A | 2330 - Principle of Inclusive Terminology statement | :numref:`principle-of-inclusive-terminology`
-
-
-
-**Changes in previous releases**
 
 +----------+-------------------------------------+-------------------+
 | Revision | Mantis # - Description              | Release Date      |

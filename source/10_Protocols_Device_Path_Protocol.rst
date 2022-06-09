@@ -3115,7 +3115,7 @@ Media Device Path
 
 This Device Path is used to describe the portion of the medium that is being abstracted by a boot service. An example of Media Device Path would be defining which partition on a hard drive was being used.
 
-.. _hard-drive:
+.. _media-device-path-hard-drive:
 
 Hard Drive
 $$$$$$$$$$

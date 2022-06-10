@@ -878,9 +878,6 @@ Reserved
 
 For each array entry, the EFI_MEMORY_DESCRIPTOR . *Attribute* field can inform a runtime agency, such as operating system or hypervisor, as to what class of protection settings can be made in the memory management unit for the memory defined by this entry. The only valid bits for *Attribute* field currently are EFI_MEMORY_RO , EFI_MEMORY_XP , plus EFI_MEMORY_RUNTIME . Irrespective of the memory protections implied by *Attribute* , the EFI_MEMORY_DESCRIPTOR . *Type* field should match the type of the memory in enclosing *SetMemoryMap()* entry. *PhysicalStart* must be aligned as specified in   :ref:`calling-conventions` . The list must be sorted by physical start address in ascending order. *VirtualStart* field must be zero and ignored by the OS since it has no purpose for this table. *NumPages* must cover the entire memory region for the protection mapping. Each Descriptor in the EFI_MEMORY_ATTRIBUTES_TABLE with attribute *EFI_MEMORY_RUNTIME* must not overlap any other Descriptor in the EFI_MEMORY_ATTRIBUTES_TABLE with attribute EFI_MEMORY_RUNTIME . Additionally, every memory region described by a Descriptor in *EFI_MEMORY_ATTRIBUTES_TABLE* must be a sub-region of, or equal to, a descriptor in the table produced by GetMemoryMap().
 
-
-
-
 .. list-table:: Usage of Memory Attribute Definitions
    :widths: 15 15 15 15
    :name: usage-of-memory-attribute-definitions
@@ -920,6 +917,64 @@ The following list shows additional configuration tables defined in this specifi
 - HII Database export buffer (Section 33.2.11.1, OS Runtime Utilization)
 
 .. TODO check cross references above
+
+
+.. _efi_conformance_profile_table:
+
+EFI_CONFORMANCE_PROFILE_TABLE
+##############################
+
+**Summary**
+
+This table allows the platform to advertise its UEFI specification conformance in the form of pre-defined profiles. Each profile is identified by a GUID, with known profiles listed in the Description section below.
+
+The absence of this table shall indicate that the platform implementation is conformant with the UEFI specification requirements, as defined in :numref:`requirements`. This is equivalent to publishing this configuration table with the EFI_CONFORMANCE_PROFILES_UEFI_SPEC_GUID conformance profile.
+
+**Prototype**
+
+.. code-block::
+
+   #define EFI_CONFORMANCE_PROFILES_TABLE_GUID \
+   { 0x36122546, 0xf7e7, 0x4c8f, \
+   { 0xbd, 0x9b, 0xeb, 0x85, 0x25, 0xb5, 0x0c, 0x0b }}
+
+   typedef struct {
+   UINT16   Version;
+   UINT16   NumberOfProfiles;
+   //EFI_GUID ConformanceProfiles [];
+   } EFI_CONFORMANCE_PROFILES_TABLE;
+
+*Version*
+
+Version of the table, must be 0x1::
+
+   #define EFI_CONFORMANCE_PROFILES_TABLE_VERSION 0x1
+
+*NumberOfProfiles*
+
+The number of conformance profiles GUIDs present in ConformanceProfiles.
+
+*ConformanceProfiles*
+
+An array of conformance profile GUIDs that are supported by this system. 
+
+The address reported in the EFI configuration table entry of this type will be referenced as physical and will not be fixed up when transition from preboot to runtime phase.
+
+**Description**
+
+The following list shows the GUIDs of known conformance profiles. This list is not exhaustive and does not show GUIDs for all possible profiles. Additional profiles can be defined and published in other specifications::
+
+   #define EFI_CONFORMANCE_PROFILES_UEFI_SPEC_GUID \
+   { 0x523c91af, 0xa195, 0x4382, \
+   { 0x81, 0x8d, 0x29, 0x5f, 0xe4, 0x00, 0x64, 0x65 }}
+
+Conformance profile defined by this specification, as defined in :numref:`requirements`::
+
+   #define EFI_CONFORMANCE_PROFILES_EBBR_2_0_GUID \
+   { 0xcce33c35, 0x74ac, 0x4087, \
+   { 0xbc, 0xe7, 0x8b, 0x29, 0xb0, 0x2e, 0xeb, 0x27 }}
+
+Conformance profile defined by the EBBR 2.0.x specification. For more information, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "EBBR Specification"
 
 
 .. _image-entry-point-examples:

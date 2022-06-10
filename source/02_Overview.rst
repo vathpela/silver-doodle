@@ -991,10 +991,7 @@ If ACPI is supported :
 Memory types
 $$$$$$$$$$$$
 
-
-
-
-.. list-table:: Map: EFI Cacheability Attributes to AArch64Memory Types
+.. list-table:: Map EFI Cacheability Attributes to AArch64 Memory Types
    :name: map-efi-cacheability-attributes-to-aarch64-memory-types
    :widths: 15 15 45 
    :class: longtable
@@ -1017,21 +1014,30 @@ $$$$$$$$$$$$
    * - EFI_MEMORY_UCE
      - 
      - Not used or defined
+   * - EFI_MEMORY_ISA_MASK
+     - Direct copy of the values of MAIR Attr<n> [7:4][3:0]
+     - As defined in the ARM Architecture Reference Manual.
 
 
-.. list-table:: Map: UEFI Permission Attributes to ARM Paging Attributes
+.. list-table:: Map UEFI Permission Attributes to ARM Paging Attributes
    :widths: 15 45 
    :name: map-uefi-permission-attributes-to-arm-paging-attributes
    :class: longtable
 
    * - **EFI Memory Type**
      - **ARM Paging Attributes**
-   * - EFI_MEMORY_XP
-     - EL2 translation regime:  XN Execute never  EL1/0 translation regime:  UXN Unprivileged execute never  PXN Privileged execute never
-   * - EFI_MEMORY_RO
-     - Read only access AP[2]=1
-   * - EFI_MEMORY_RP  EFI_MEMORY_WP
-     - Not used or defined
+   * - | EFI_MEMORY_XP
+     - | EL2 translation regime:
+       |   XN Execute never
+       | 
+       | EL1/0 translation regime:
+       |   UXN Unprivileged execute never
+       |   PXN Privileged execute never
+   * - | EFI_MEMORY_RO
+     - | Read only access AP[2]=1
+   * - | EFI_MEMORY_RP,
+       | EFI_MEMORY_WP
+     - | Not used or defined
 
 
 .. _handoff-state-4:

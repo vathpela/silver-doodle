@@ -1527,8 +1527,6 @@ DescriptorVersion
 Type 
   Type of the memory region. Type *EFI_MEMORY_TYPE* is defined in the :ref:`efi-boot-services-allocatepages` function description.
 
-  .. TODO is the link above correct, it was not defined in the original
-
 PhysicalStart
   Physical address of the first byte in the memory region. *PhysicalStart* must be aligned on a 4 KiB boundary, and must not be above 0xfffffffffffff000. Type *EFI_PHYSICAL_ADDRESS* is defined in the *AllocatePages()* function description.
 
@@ -1547,22 +1545,22 @@ Attribute
    // Memory Attribute Definitions
    //******************************************************
    // These types can be "ORed" together as needed.
-   #define EFI_MEMORY_UC 0x0000000000000001
-   #define EFI_MEMORY_WC 0x0000000000000002
-   #define EFI_MEMORY_WT 0x0000000000000004
-   #define EFI_MEMORY_WB 0x0000000000000008
-   #define EFI_MEMORY_UCE 0x0000000000000010
-   #define EFI_MEMORY_WP 0x0000000000001000
-   #define EFI_MEMORY_RP 0x0000000000002000
-   #define EFI_MEMORY_XP 0x0000000000004000
-   #define EFI_MEMORY_NV 0x0000000000008000
-   #define EFI_MEMORY_MORE_RELIABLE 0x0000000000010000
-   #define EFI_MEMORY_RO 0x0000000000020000
-   #define EFI_MEMORY_SP 0x0000000000040000
-   #define EFI_MEMORY_CPU_CRYPTO 0x0000000000080000
-   #define EFI_MEMORY_RUNTIME 0x8000000000000000
-
-
+   #define EFI_MEMORY_UC              0x0000000000000001
+   #define EFI_MEMORY_WC              0x0000000000000002
+   #define EFI_MEMORY_WT              0x0000000000000004
+   #define EFI_MEMORY_WB              0x0000000000000008
+   #define EFI_MEMORY_UCE             0x0000000000000010
+   #define EFI_MEMORY_WP              0x0000000000001000
+   #define EFI_MEMORY_RP              0x0000000000002000
+   #define EFI_MEMORY_XP              0x0000000000004000
+   #define EFI_MEMORY_NV              0x0000000000008000
+   #define EFI_MEMORY_MORE_RELIABLE   0x0000000000010000
+   #define EFI_MEMORY_RO              0x0000000000020000
+   #define EFI_MEMORY_SP              0x0000000000040000
+   #define EFI_MEMORY_CPU_CRYPTO      0x0000000000080000
+   #define EFI_MEMORY_RUNTIME         0x8000000000000000
+   #define EFI_MEMORY_ISA_VALID       0x4000000000000000
+   #define EFI_MEMORY_ISA_MASK        0x0FFFF00000000000
 
 EFI_MEMORY_UC 
   Memory cacheability attribute: The memory region supports being configured as not cacheable.
@@ -1582,14 +1580,6 @@ EFI_MEMORY_UCE
 EFI_MEMORY_WP 
   Physical memory protection attribute: The memory region supports being configured as write-protected by system hardware. This is typically used as a cacheability attribute today. The memory region supports being configured as cacheable with a "write protected" policy. Reads come from cache lines when possible, and read misses cause cache fills. Writes are propagated to the system bus and cause corresponding cache lines on all processors on the bus to be invalidated.
 
-EFI_MEMORY_SP 
-  Specific-purpose memory (SPM). The memory is earmarked for specific purposes such as for specific device drivers or applications. The SPM attribute serves as a hint to the OS to avoid allocating this memory for core OS data or code that can not be relocated. Prolonged use of this memory for purposes other than the intended purpose may result in suboptimal platform performance.
-
-EFI_MEMORY_CPU_CRYPTO 
-  If this flag is set, the memory region is capable of being protected with the CPU’s memory cryptographic capabilities. If this flag is clear, the memory region is not capable of being protected with the CPU’s memory cryptographic capabilities or the CPU does not support CPU memory cryptographic capabilities.
-
-**Note:** *UEFI spec 2.5 and following: use* EFI_MEMORY_RO *as rite-protected physical memory protection attribute*. *Also*, EFI_MEMORY_WP *means cacheability attribute*.
-
 EFI_MEMORY_RP 
   Physical memory protection attribute: The memory region supports being configured as read-protected by system hardware.
 
@@ -1605,8 +1595,22 @@ EFI_MEMORY_MORE_RELIABLE
 EFI_MEMORY_RO 
   Physical memory protection attribute: The memory region supports making this memory range read-only by system hardware.
 
+EFI_MEMORY_SP 
+  Specific-purpose memory (SPM). The memory is earmarked for specific purposes such as for specific device drivers or applications. The SPM attribute serves as a hint to the OS to avoid allocating this memory for core OS data or code that can not be relocated. Prolonged use of this memory for purposes other than the intended purpose may result in suboptimal platform performance.
+
+EFI_MEMORY_CPU_CRYPTO 
+  If this flag is set, the memory region is capable of being protected with the CPU’s memory cryptographic capabilities. If this flag is clear, the memory region is not capable of being protected with the CPU’s memory cryptographic capabilities or the CPU does not support CPU memory cryptographic capabilities.
+
 EFI_MEMORY_RUNTIME 
-  Runtime memory attribute: The memory region needs to be given a virtual mapping by the operating system when :ref:`setvirtualaddressmap`   is called (described in  :ref:`Virtual-Memory-Services` .
+  Runtime memory attribute: The memory region needs to be given a virtual mapping by the operating system when :ref:`setvirtualaddressmap` is called (described in :ref:`Virtual-Memory-Services`.
+
+EFI_MEMORY_ISA_VALID
+  If this flag is set, the memory region is described with additional ISA-specific memory attributes as specified in EFI_MEMORY_ISA_MASK .
+
+EFI_MEMORY_ISA_MASK 
+  Defines the bits reserved for describing optional ISA-specific cacheability attributes that are not covered by the standard UEFI Memory Attributes cacheability bits (EFI_MEMORY_UC, EFI_MEMORY_WC, EFI_MEMORY_WT, EFI_MEMORY_WB and EFI_MEMORY_UCE).  See *Calling Conventions* for further ISA-specific enumeration of these bits.
+
+.. note:: UEFI Specification 2.5 and following use EFI_MEMORY_RO as rite-protected physical memory protection attribute. Also, EFI_MEMORY_WP means cacheability attribute.
 
 
 .. code-block::

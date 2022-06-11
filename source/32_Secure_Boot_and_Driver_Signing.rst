@@ -850,7 +850,6 @@ to the key exchange key.
 Signature Database
 ##################
 
-
 .. _efi-signature-data:
 
 EFI_SIGNATURE_DATA
@@ -981,7 +980,7 @@ This identifies a signature containing a RSA-2048 signature of a SHA-1 hash. The
      { 0x87, 0xb5, 0xab, 0x15, 0x5c, 0x2b, 0xf0, 0x72 } };
   
 
-This identifies a signature based on a DER-encoded X.509 certificate. If the signature is an X.509 certificate then verification of the signature of an image should validate the public key certificate in the image using certificate path verification, up to this X.509 certificate as a trusted root. The *SignatureHeader* size shall always be 0. The *SignatureSize* may vary but shall always be 16 (size of the *SignatureOwner* component) + the size of the certificate itself.
+This identifies a signature based on a DER-encoded X.509 certificate. If the signature is an X.509 certificate then verification of the signature of an image should validate the public key certificate in the image using certificate path verification, up to this X.509 certificate as a trusted root. If the signature is in a device signature variable, this signature is one root certificate authority (CA) certificate or an intermediate certificate for the device. The *SignatureHeader* size shall always be 0. The *SignatureSize* may vary but shall always be 16 (size of the *SignatureOwner* component) + the size of the certificate itself.
 
 **NOTE**: *This means that each certificate will normally be in a separate* EFI_SIGNATURE_LIST.
 
@@ -1042,7 +1041,7 @@ ToBeSignedHash
 TimeOfRevocation
   The time that the certificate shall be considered to be revoked. 
 
-  This identifies a signature containing the SHA256 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 48 bytes for an *EFI_CERT_X509_SHA256* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
+  This identifies a signature containing the SHA256 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. If the signature is in a device signature variable, this signature is a SHA256 hash of a root certificate authority (CA) certificate or an intermediate certificate for the device. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 48 bytes for an *EFI_CERT_X509_SHA256* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
 
 
 .. code-block::
@@ -1072,7 +1071,7 @@ ToBeSignedHash
 TimeOfRevocation
   The time that the certificate shall be considered to be revoked. 
 
-This identifies a signature containing the SHA384 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 64 bytes for an *EFI_CERT_X509_SHA384* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
+This identifies a signature containing the SHA384 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. If the signature is in a device signature variable, this signature is a SHA384 hash of a root certificate authority (CA) certificate or an intermediate certificate for the device. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 64 bytes for an *EFI_CERT_X509_SHA384* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
 
 .. code-block::
 
@@ -1102,7 +1101,7 @@ TimeOfRevocation
   The time that the certificate shall be considered to be revoked.
 
 
-This identifies a signature containing the SHA512 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 80 bytes for an *EFI_CERT_X509_SHA512* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
+This identifies a signature containing the SHA512 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. If the signature is in a device signature variable, this signature is a SHA512 hash of a root certificate authority (CA) certificate or an intermediate certificate for the device. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 80 bytes for an *EFI_CERT_X509_SHA512* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
 
 
 .. code-block::
@@ -1399,12 +1398,65 @@ Then, based on this match or its own policy, the firmware can decide whether or 
 #. End.
 
 
+.. _device-authentication:
+
+Device Authentication
+----------------------
+
+.. _device-authentication-overview:
+
+Overview
+#########
+
+This section describes a way to use the platform ownership model to authenticate a platform device during platform boot.
+
+The platform firmware need maintain a device signature database (devdb), which includes a list of a root CA certificate or an intermediate certificate for the device. The root CA certificate or the intermediate certificate is used to authenticate the device. The device signature database is a single UEFI authenticated variable.
+
+A device root CA certificate in the device signature database may be revoked. In this case, the platform firmware should update the device signature database to remove the old certificate and add a new certificate.
+
+During the system boot, when a bus or device driver discovers a device, it follows below steps:
+
+  - The bus or device driver checks if the device authentication boot mode is enabled by reading L”devAuthBoot” variable. If the variable shows the device authentication boot mode is enabled, then the bus or device driver need perform following steps. 
+  - The bus or device driver may consult a policy to see if it need authenticate this device. The policy is platform specific. It could be all external devices, all PCI devices, devices attached on certain ports, etc.
+  - The bus or device driver gets the device identity information, such as a device certificate or certificate chain. For example, the Secure Protocol and Data Model (SPDM) GET_CERTIFICATE command.
+  - The bus or device driver verifies if the certificate chain is anchored by any root CA certificate or any intermediate certificate in the device signature database. 
+  - The bus or device driver generates a nonce and uses a challenge/response protocol to verify if the device owns the private key associated with the device certificate. For example, the SPDM CHALLENGE or KEY_EXCHANGE command. 
+  - After the bus or device driver passes all verification for the device, the bus or device driver then enables the device on the UEFI firmware environment. For example, a PCI bus driver will assign bus number, allocate PCI IO/MMIO bar, and install EFI_PCI_IO_PROTOCOL for the PCI device. 
+  - If any verification fails, the bus or device driver ignores this device and notifies the platform. The platform firmware may take a platform specific action for the device or the platform. For example, a platform may ignore the device. A platform may disconnect or disable the PCI device. Or a platform may reboot the system or halt the system.
+
+The device authentication flow only verifies the identity of the device and ensure it is a known device. But it does not verify if a device contains the latest certificate or if the device has the latest firmware.
+
+  - A device leaf certificate may be revoked. The device signature database does not need to be updated. This can be detected by the attestation. For example, if the platform enables trusted boot flow and the platform firmware extends the device certificate chain to the trust platform module (TPM) platform configuration register (PCR). A verifier can get the device certificate and check the known certificate revocation list (CRL) to see if it is revoked.
+  - A device may include an old version firmware. It is not related to the device signature database. This is also be detected by the attestation. For example, the platform firmware may extend the device firmware measurement to TPM PCR. A verifier can get the device firmware information and compare it with the known good device integrity measurement.
+  - In both above cases, a platform may define its own policy to perform more verification. For example, a platform may enroll a small set of known revoked certificate. Or a platform may enroll the minimal secure version number for some specific devices.
+
+.. _evice-authentication-authorized-user:
+
+Authorized User
+################
+
+An authorized user (for the purposes of UEFI device authentication) is one who possesses a platform key (PKpriv). This key is used to sign updates to the device signature databases.
+
+.. _device-signature-database-updated:
+
+Device Signature Database Update
+#################################
+
+The Authorized device signature databases are stored as UEFI authenticated variables (see Variable Services in Section 8.1.1) with the GUID EFI_DEVICE_SECURITY_DATABASE_GUID.
+
+These authenticated UEFI variables that store the device signature databases (devdb) can always be read but can only be written if:
+
+  - The platform is in user mode and the provided variable data is signed with the private half of the platform private key (PKpriv); or if
+  - The platform is in setup mode (in this case the variables can be written without a signature validation, but the SetVariable() call needs to be formatted in accordance with the procedure for authenticated variables in Section 8.2.1) 
+
+The platform vendor may provide a default set of entries for the Signature Database in the devdbDefault variable described in Section 3.3.
+The flow to update the device signature database (devdb) is exactly same as the flow to update the image signature databases, which is described in Section 32.5.3.
+
 
 .. _secure-boot-and-driver-signing-code-definitions:
 
 Code Definitions
 ----------------
-
 
 .. _uefi-image-variable-guid-variable-name:
 
@@ -1446,3 +1498,33 @@ Constants used for UEFI signature database variable access.
 -  Firmware shall support the *EFI_VARIABLE_APPEND_WRITE* flag () :ref:`exception-for-machine-check-init-and-nmi` ) for the UEFI signature database variables.
 
 -  The signature database variables db, dbt, dbx, and dbr must be stored in tamper-resistant non-volatile storage.
+
+
+.. _uefi-device-signature-variable-guid-and-variable-name:
+
+UEFI Device Signature Variable GUID and Variable Name
+######################################################
+
+**Summary**
+
+Constants used for UEFI device signature database variable access.
+
+**Prototype**
+
+.. code-block::
+
+   #define EFI_DEVICE_SECURITY_DATABASE_GUID \
+   {0xb9c2b4f4, 0xbf5f, 0x462d, 0x8a, 0xdf, 0xc5, 0xc7, 0xa, 0xc3, 0x5d, 0xad} 
+
+  v#define EFI_DEVICE_SECURITY_DATABASE  L”devdb”
+
+**Parameters**
+
+- This GUID and name are used when calling the EFI Runtime Services GetVariable() and SetVariable().
+
+- The EFI_DEVICE_SECURITY_DATABASE_GUID and EFI_DEVICE_SECURITY_DATABASE are used to retrieve and change the authorized device signature database.
+
+- Firmware shall support the EFI_VARIABLE_APPEND_WRITE flag (see Section 8.1.1) for the UEFI device signature database variables.
+
+- The device signature database variable dbdev must be stored in tamper-resistant nonvolatile storage.
+

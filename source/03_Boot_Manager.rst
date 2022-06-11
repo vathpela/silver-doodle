@@ -491,7 +491,6 @@ This section defines a set of variables that have architecturally defined meanin
     
 To prevent name collisions with possible future globally defined variables, other internal firmware data variables that are not defined here must be saved with a unique *VendorGuid* other than *EFI_GLOBAL_VARIABLE* or any other GUID defined by the UEFI Specification. Implementations must only permit the creation of variables with a UEFI Specification-defined *VendorGuid* when these variables are documented in the UEFI Specification. 
 
-
 .. list-table:: Global Variables
    :widths: 15 15 45 
    :name: global-variables-boot-manager  
@@ -545,6 +544,12 @@ To prevent name collisions with possible future globally defined variables, othe
    * - DeployedMode
      - BS, RT
      - Whether the system is operating in Deployed Mode (1) or not (0). All other values are reserved. Should be treated as read-only when its value is 1. Always becomes read-only after ExitBootServices() is called.
+   * - devAuthBoot
+     - BS, RT
+     - Whether the platform firmware is operating in device authentication boot mode (1) or not (0). All other values are reserved. Should be treated as read-only.
+   * - devdbDefault
+     - BS, RT
+     - The OEM's default device authentication signature store. Should be treated as read-only.
    * - Driver####
      - NV, BS, RT
      - A driver load option. #### is a printed hex value.
@@ -696,7 +701,11 @@ The *SecureBoot* variable is an 8-bit unsigned integer that defines whether the 
 
 The *OsIndicationsSupported* variable indicates which of the OS indication features and actions that the firmware supports. This variable is recreated by firmware every boot, and cannot be modified by the OS (see *SetVariable()* Attributes usage rules once *ExitBootServices()* is performed).
 
-The *OsIndications* variable is used to indicate which features the OS wants firmware to enable or which actions the OS wants the firmware to take. The OS will supply this data with a *SetVariable()* call.  :ref:`exchanging-information-between-the-os-and-firmware` for the variable definition.  
+The *OsIndications* variable is used to indicate which features the OS wants firmware to enable or which actions the OS wants the firmware to take. The OS will supply this data with a *SetVariable()* call.  :ref:`exchanging-information-between-the-os-and-firmware` for the variable definition.
+
+The devAuthBoot variable is an 8-bit unsigned integer that defines whether the platform firmware is operating with device authentication boot enabled. A value of 1 indicates that platform firmware performs device authentication as specified in Device Authentication during the current boot. A value of 0 indicates that device authentication is not active during the current boot. The devAuthBoot variable is initialized prior to device authentication and thereafter should be treated as read-only and immutable. Its initialization value is determined by platform policy.
+
+The devdbDefault variable, if present, contains the platform-defined device authentication signature database. This is not used at runtime but is provided in order to allow the OS to recover the OEM's default key setup. The contents of this variable do not include an EFI_VARIABLE_AUTHENTICATION2 structure.
 
 
 .. _boot-option-recovery-boot-manager:

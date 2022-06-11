@@ -858,7 +858,7 @@ A caller that invokes the SetVariable() service with the EFI_VARIABLE_TIME_BASED
 
    a - SignedData.version shall be set to 1
 
-   b - SignedData.digestAlgorithms shall contain the digest algorithm used when preparing the signature. Only a digest algorithm of SHA-256 is accepted.
+   b - SignedData.digestAlgorithms shall contain the digest algorithm used when preparing the signature. Digest algorithms of SHA-256, SHA-384, SHA-512 are accepted.
 
    c - SignedData.contentInfo.contentType shall be set to id-data
 

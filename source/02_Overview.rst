@@ -943,27 +943,19 @@ Runtime services are permitted to make synchronous SMC and HVC calls into higher
 
 For an operating system to use any runtime services, it must:
 
--  Enable unaligned access support.
+- Enable unaligned access support.
+- Preserve all memory in the memory map marked as runtime code and runtime data
+- Call the runtime service functions, with the following conditions:
 
--  Preserve all memory in the memory map marked as runtime code and runtime data
-
--  Call the runtime service functions, with the following conditions:
-
-   -  From either EL1 or EL2 exception levels.
-
-   -  Consistently call runtime services from the same exception level. Sharing of runtime services between different exception levels is not permitted.
- 
-   -  Runtime services must only be assigned to a single operating system or hypervisor. They must not be shared between multiple guest operating systems.
-
-   -  The system address regions described by all the entries in the EFI memory map that have the EFI_MEMORY_RUNTIME bit set must be identity mapped as they were for the EFI boot environment. If the OS Loader or OS used SetVirtualAddressMap() to relocate the  runtime services in a virtual address space, then this condition does not have to be met. See description of SetVirtualAddressMap() for details of memory map after this function has been called.
-
-   -  The processor must be in a mode in which it has access to the system address regions specified in the EFI memory map with the EFI_MEMORY_RUNTIME bit set.
-
-   -  8 KiB, or more, of available stack space.
-
-   -  The stack must be 16-byte aligned (128-bit).
-
-   -  Interrupts may be disabled or enabled at the discretion of the caller. 
+   - From either EL1 or EL2 exception levels.
+   - Consistently call runtime services from the same exception level. Sharing of runtime services between different exception levels is not permitted.
+   - Runtime services must only be assigned to a single operating system or hypervisor. They must not be shared between multiple guest operating systems.
+   - The system address regions described by all the entries in the EFI memory map that have the EFI_MEMORY_RUNTIME bit set must be identity mapped as they were for the EFI boot environment. If the OS Loader or OS used SetVirtualAddressMap() to relocate the  runtime services in a virtual address space, then this condition does not have to be met. See description of SetVirtualAddressMap() for details of memory map after this function has been called.
+   - The processor must be in a mode in which it has access to the system address regions specified in the EFI memory map with the EFI_MEMORY_RUNTIME bit set.
+   - 8 KiB, or more, of available stack space.
+   - The stack must be 16-byte aligned (128-bit).
+   - Interrupts may be disabled or enabled at the discretion of the caller.
+   - If the core implements the Scalable Matrix Extension, the OS must ensure that the per-core Streaming SVE mode is disabled before the core calls a runtime service. 
 
 An application written to this specification may alter the processor execution mode, but the invoking OS must ensure firmware boot services and runtime services are executed with the prescribed execution environment.
 
@@ -1090,7 +1082,7 @@ This binding further constrains the calling convention in these ways:
 
 -  Floating point and SIMD instructions may be used.
 
--  Optional vector operations and other instruction set extensions may only be used:
+-  Optional vector and matrix operations and other instruction set extensions may only be used:
 
    -  After dynamically checking for their existence.
 

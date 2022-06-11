@@ -829,7 +829,6 @@ Firmware that implements the SetVariable() services and supports the EFI_VARIABL
 
 .. _using-the-efi-variable-authentication-2-descriptor:
 
-
 Using the EFI_VARIABLE_AUTHENTICATION_2 descriptor
 ##################################################
 
@@ -919,8 +918,9 @@ The firmware shall associate the new timestamp with the updated value (in the ca
 If the variable did not previously exist, and is not one of the variables listed in step 3 above, then firmware shall associate the signer's public key with the variable for future verification purposes.
 
 
-.. _using-the-efi-variable-authentication-descriptor:
 
+
+.. _using-the-efi-variable-authentication-descriptor:
 
 Using the EFI_VARIABLE_AUTHENTICATION descriptor
 ################################################

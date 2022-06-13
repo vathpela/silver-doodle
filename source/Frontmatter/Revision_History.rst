@@ -20,6 +20,7 @@ Revision History
    2.10 | 2292 - Forward Control Flow Guard Instruction runtime indicator | :numref:`efi-memory-attributes-table`
    2.10 | 2313 - Add LoongArch architecture support to UEFI specification | :numref:`loongarch-platforms`
    2.10 | 2318 - Update boot requirement for RISC-V platform | :numref:`handoff-state-5`
+   2.10 | 2320 - Remove EBBR Conformance profile | :numref:`efi_conformance_profile_table`
 
 
 **Changes in previous releases**

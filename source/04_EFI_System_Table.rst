@@ -970,13 +970,7 @@ The following list shows the GUIDs of known conformance profiles. This list is n
    { 0x523c91af, 0xa195, 0x4382, \
    { 0x81, 0x8d, 0x29, 0x5f, 0xe4, 0x00, 0x64, 0x65 }}
 
-Conformance profile defined by this specification, as defined in :numref:`requirements`::
-
-   #define EFI_CONFORMANCE_PROFILES_EBBR_2_0_GUID \
-   { 0xcce33c35, 0x74ac, 0x4087, \
-   { 0xbc, 0xe7, 0x8b, 0x29, 0xb0, 0x2e, 0xeb, 0x27 }}
-
-Conformance profile defined by the EBBR 2.0.x specification. For more information, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "EBBR Specification"
+Conformance profile defined by this specification, as defined in :numref:`requirements`.
 
 
 .. _image-entry-point-examples:

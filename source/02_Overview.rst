@@ -1284,11 +1284,7 @@ When UEFI firmware hands off control to Supervisor mode OS, RISC-V boot hart mus
 
 In order to describe the heterogeneous RISC-V cores and harts for the next boot stage after POST, UEFI firmware must build up the information of core and hart hardware capabilities in the firmware data structure if the target bootable image requires this information. (e.g. If the platform supports  SMBIOS structure, SMBIOS record type 44 record, see "Link to UEFI Specification-Related Document" on https://uefi.org/uefi under the heading "RISC-V Processor SMBIOS Specification").
 
-UEFI firmware must exposes RISC-V boot hart ID in the firmware data structure to OS:
-
--   If platform supports SMBIOS, then SMBIOS type 44 record for the boot hart must have "Boot Hart" set to 1 in "RISC-V Processor-specific Data" structure.
-
--   If platform supports Device Tree, the Device Tree must contains a unsigned integer (32bit) property "boot-hartid" under the /chosen node which would indicate the booting hart ID to the supervisor OS.
+UEFI based RISC-V platform firmware must implement the RISCV_EFI_BOOT_PROTOCOL for the boot image that requires the boot information during the handoff from the firmware boot stage. Launched EFI binaries should use the RISCV_EFI_BOOT_PROTOCOL.GetBootHartId() to obtain the boot hart ID. The boot hart ID information provided by either SMBIOS or Device Tree (as described in the UEFI 2.9 specification) is ignored by the boot image. See "Links to UEFI Specification-Related Document" on https://uefi.org/uefi under the heading "RISC-V EFI Boot Protocol."
 
 If the platform supports Device Tree structure to describe the system configurations, the Flattened Device Blob (DTB) must be installed in the EFI Configuration Table (:ref:`efi-configuration-table-and-properties-table` for details).
 

@@ -517,6 +517,15 @@ To prevent name collisions with possible future globally defined variables, othe
    * - ConOutDev
      - BS, RT
      - The device path of all possible console output devices.
+   * - CryptoIndications
+     - NV, BS, RT
+     - Allows the OS to request the crypto algorithm to BIOS. 
+   * - CryptoIndicationsSupported
+     - BS, RT
+     - Allows the firmware to indicate supported crypto algorithm to OS.
+   * - CryptoIndicationsActivated
+     - BS, RT
+     - Allows the firmware to indicate activated crypto algorithm to OS. 
    * - dbDefault
      - BS, RT
      - The OEM's default secure boot signature store. Should be treated as read-only.
@@ -622,7 +631,7 @@ The *PlatformLang* variable contains a null- terminated ASCII string language co
 
 *Langcodes* has been deprecated. If the platform supports this variable, it must map any changes in the *Langcodes* variable into *PlatformLang* in the appropriate format.
 
-The *Timeout* variable contains a binary *UINT16* that supplies the number of seconds that the firmware will wait before initiating the original default boot selection. A value of 0 indicates that the default boot selection is to be initiated immediately on boot. If the value is not present, or contains the value of 0xFFFF then firmware will wait for user input before booting. This means the default boot selection is not automatically started by the firmware.  
+The *Timeout* variable contains a binary *UINT16* that supplies the number of seconds that the firmware will wait before initiating the original default boot selection. A value of 0 indicates that the default boot selection is to be initiated immediately on boot. If the value is not present, or contains the value of 0xFFFF then firmware will wait for user input before booting. This means the default boot selection is not automatically started by the firmware.
 
 The *ConIn* , *ConOut* , and *ErrOut* variables each contain an :ref:`efi-device-path-protocol`  descriptor that defines the default device to use on boot. Changes to these values made in the preboot environment take effect immediately. Changes to these values at OS runtime do not take effect until the next boot. If the firmware cannot resolve the device path, it is allowed to automatically replace the values, as needed, to provide a console for the system. If the device path starts with a USB Class device path ( :ref:`usb-class-device-path` ), then any input or output device that matches the device path must be used as a console if it is supported by the firmware.
 
@@ -641,6 +650,12 @@ The *BootNext* variable is a single *UINT16* that defines the *Boot####* option 
 The *BootCurrent* variable is a single *UINT16* that defines the *Boot####* option that was selected on the current boot. The platform sets this variable before signaling EFI_EVENT_GROUP_READY_TO_BOOT. This variable is not set when attempting to launch OsRecovery### or PlatformRecovery### options.
 
 The *BootOptionSupport* variable is a *UINT32* that defines the types of boot options supported by the boot manager.
+
+The CryptoIndicationsSupported variable indicates which crypto algorithms the firmware supports. This variable is recreated by firmware every boot, and cannot be modified by the OS (see SetVariable()Attributes usage rules once ExitBootServices() is performed).
+
+The CryptoIndicationsActivated variable indicates which crypto algorithms the firmware activates. This variable is recreated by firmware every boot, and cannot be modified by the OS (see SetVariable()Attributes usage rules once ExitBootServices() is performed). It must be a subset of CryptoIndicationsSupported.
+
+The CryptoIndications variable is used to indicate which crypto algorithms the OS wants firmware to activate in the next boot. It must be a subset of CryptoIndicationsSupported. The OS will supply this data with a SetVariable() call. See Section 8.5.4 for the variable definition. Once the data is consulted by the firmware and synced to CryptoIndicationsActivated, the firmware must delete this variable.
 
 Each *Driver####* variable contains an *EFI_LOAD_OPTION*. Each load option variable is appended with a unique number, for example Driver0001, Driver0002, etc.
 

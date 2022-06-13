@@ -341,7 +341,7 @@ This directory contains EFI images that aide in recovery if the boot selections 
       \BOOT
             BOOT{machine type short name}.EFI
 
-For removable media devices there must be only one UEFI-compliant system partition, and that partition must contain an UEFI-defined directory in the root directory. The directory will be named EFI. All OS loaders and applications will be stored in a subdirectory below EFI called BOOT. There must only be one executable EFI image for each supported processor architecture in the BOOT directory. For removable media to be bootable under EFI, it must be built in accordance with the rules laid out in :ref:`removable-media-boot-behavior-boot-manager`. This guarantees that there is only one image that can be automatically loaded from a removable media device by the EFI Boot Manager. Any additional EFI executables must be in directories other than BOOT. The following is a sample directory structure for an EFI system partition present on a removable media device.
+For removable media devices there must be only one UEFI-compliant system partition, and that partition must contain an UEFI-defined directory in the root directory. The directory will be named EFI. All OS loaders and applications will be stored in a subdirectory below EFI called BOOT. There must only be one executable EFI image for each supported processor architecture in the BOOT directory. For removable media to be bootable under EFI, it must be built in accordance with the rules laid out in :ref:`removable-media-boot-behavior`. This guarantees that there is only one image that can be automatically loaded from a removable media device by the EFI Boot Manager. Any additional EFI executables must be in directories other than BOOT. The following is a sample directory structure for an EFI system partition present on a removable media device.
 
 .. code-block::
 
@@ -435,7 +435,7 @@ Removable media may contain a standard FAT12, FAT16, or FAT32 file system.
 
 Booting from a removable media device can be accomplished the same way as any other boot. The boot file path provided to the boot manager can consist of a UEFI application image to load, or can merely be the path to a removable media device. In the first case, the path clearly indicates the image that is to be loaded. In the later case, the boot manager implements the policy to load the default application image from the device. 
 
-For removable media to be bootable under EFI, it must be built in accordance with the rules laid out in :ref:`removable-media-boot-behavior-boot-manager` 
+For removable media to be bootable under EFI, it must be built in accordance with the rules laid out in :ref:`removable-media-boot-behavior` 
 
 
 .. _diskette:
@@ -443,7 +443,7 @@ For removable media to be bootable under EFI, it must be built in accordance wit
 Diskette
 $$$$$$$$
 
-EFI bootable diskettes follow the standard formatting conventions used on personal computers. The diskette contains only a single partition that complies to the EFI file system type. For diskettes to be bootable under EFI, it must be built in accordance with the rules laid out in  :ref:`removable-media-boot-behavior-boot-manager`. 
+EFI bootable diskettes follow the standard formatting conventions used on personal computers. The diskette contains only a single partition that complies to the EFI file system type. For diskettes to be bootable under EFI, it must be built in accordance with the rules laid out in  :ref:`removable-media-boot-behavior`. 
 
 Since the EFI file system definition does not use the code in the first block of the diskette, it is possible to boot personal computers using a diskette that is also formatted as an EFI bootable removable media device. The inclusion of boot code for personal computers is optional and not required by EFI. 
 

@@ -1239,7 +1239,7 @@ Devices that do not have a serial number string must use the USB Device Path (ty
 
 Including the interface as part of this node allows distinction for multi-interface devices, e.g., an HID interface and a Mass Storage interface on the same device, or two Mass Storage interfaces.
 
-:ref:`load-option-processing-boot-manager` defines special rules for processing the USB WWID Device Path. These special rules enable a device location to change and still have the system boot from the device.
+:ref:`load-option-processing` defines special rules for processing the USB WWID Device Path. These special rules enable a device location to change and still have the system boot from the device.
 
 
 .. _device-logical-unit:
@@ -1277,9 +1277,9 @@ For some classes of devices, such as USB Mass Storage, it is necessary to specif
      - Logical Unit Number for the interface
 
 
-:ref:`load-option-processing-boot-manager` defines special rules for processing the USB Class Device Path. These special rules enable a device location to change and still have the system recognize the device.
+:ref:`load-option-processing` defines special rules for processing the USB Class Device Path. These special rules enable a device location to change and still have the system recognize the device.
 
-:ref:`globally-defined-variables-boot-manager` defines how the *ConIn* , *ConOut* , and *ErrOut* variables are processed and contains special rules for processing the USB Class device path. These special rules allow all USB keyboards to be specified as valid input devices.
+:ref:`globally-defined-variables` defines how the *ConIn* , *ConOut* , and *ErrOut* variables are processed and contains special rules for processing the USB Class device path. These special rules allow all USB keyboards to be specified as valid input devices.
 
 .. _usb-class-device-path:
 
@@ -3124,7 +3124,7 @@ The Hard Drive Media Device Path is used to represent a partition on a hard driv
 
 The partition format is stored in the Device Path to allow new partition formats to be supported in the future. The Hard Drive Device Path also contains a Disk Signature and a Disk Signature Type. The disk signature is maintained by the OS and only used by EFI to partition Device Path nodes. The disk signature enables the OS to find disks even after they have been physically moved in a system.
 
-:ref:`load-option-processing-boot-manager` defines special rules for processing the Hard Drive Media Device Path. These special rules enable a disk’s location to change and still have the system boot from the disk.
+:ref:`load-option-processing` defines special rules for processing the Hard Drive Media Device Path. These special rules enable a disk’s location to change and still have the system boot from the disk.
 
 
 .. list-table:: Hard Drive Media Device Path

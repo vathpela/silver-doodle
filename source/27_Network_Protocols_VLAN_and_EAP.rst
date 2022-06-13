@@ -376,8 +376,6 @@ If *EapAuthType* is an invalid EAP authentication type, then *EFI_INVALID_PARAME
 
 If the EAP authentication method of *EapAuthType* is unsupported, then it will return *EFI_UNSUPPORTED.*
 
-The cryptographic strength of *EFI_EAP_TYPE_TLS* shall be at least of hash strength SHA-256 and RSA key length of at least 2048 bits.
-
 
 **Status Codes Returned**
 

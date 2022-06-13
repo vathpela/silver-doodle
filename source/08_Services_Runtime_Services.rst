@@ -581,7 +581,7 @@ The Attributes have the following usage rules:
 
 -  If the EFI_VARIABLE_HARDWARE_ERROR_RECORD attribute is set, *VariableName* and *VendorGuid* must comply with the rules stated in :ref:`hardware-error-record-variables` and :ref:`appendix-p-hardware-error-record-persistence-usage-apx-p-hardware-error-record-persistence-usage`. Otherwise, the SetVariable() call shall return EFI_INVALID_PARAMETER.
 
--  :ref:`globally-defined-variables-boot-manager` must be created with the attributes defined in the Table :ref:`global-variables-boot-manager` . If a globally defined variable is created with the wrong attributes, the result is indeterminate and may vary between implementations.
+-  :ref:`globally-defined-variables` must be created with the attributes defined in the Table :ref:`global-variables` . If a globally defined variable is created with the wrong attributes, the result is indeterminate and may vary between implementations.
 
 
 -  If using the EFI_VARIABLE_ENHANCED_AUTHETICATED_ACCESS interface to update the cert authority for a given variable, it is valid for the *Data* region of the payload to be empty. This would update the cert without modifying the data itself. If the *Data* region is empty AND no NewCert is specified, the variable will be deleted (assuming all authorizations are verified).
@@ -714,7 +714,7 @@ The NewCert element must have a CertType of EFI_CERT_TYPE_PKCS7_GUID, and the Ce
 
    a - SignedData.version shall be set to 1.
 
-   b - SignedData.digestAlgorithms shall contain the digest        algorithm used when preparing the signature. Only a digest algorithm of SHA-256 is accepted.
+   b - SignedData.digestAlgorithms shall contain the digest algorithm used when preparing the signature.
 
    c - SignedData.contentInfo.contentType shall be set to id-data.
 
@@ -732,9 +732,10 @@ The NewCert element must have a CertType of EFI_CERT_TYPE_PKCS7_GUID, and the Ce
 
    - SignerInfo.authenticatedAttributes shall not be present.
 
-   - SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data. Only a digest encryption  algorithm of RSA with PKCS #1 v1.5 padding (RSASSA_PKCS1v1_5). is accepted.
+   - SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data. 
 
    - SignerInfo.encryptedDigest shall be present.
+
    - SignerInfo.unauthenticatedAttributes shall not be present.
 
 #. Set the CertData field to the DER-encoded PKCS#7 SignedData value.
@@ -873,7 +874,7 @@ A caller that invokes the SetVariable() service with the EFI_VARIABLE_TIME_BASED
 
    — SignerInfo.issuerAndSerial shall be present and as in the signer’s certificate — SignerInfo.authenticatedAttributes shall not be present.
 
-   — SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data. Only a digest encryption algorithm of RSA with PKCS #1 v1.5 padding (RSASSA_PKCS1v1_5). is accepted.
+   — SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data. 
 
    — SiginerInfo.encryptedDigest shall be present
 
@@ -2113,9 +2114,9 @@ When submitting capsule via the Mass Storage Device method of :ref:`delivery-of-
 
 The EFI_OS_INDICATIONS_CAPSULE_RESULT_VAR_SUPPORTED bit is set in *OsIndicationsSupported* variable if platform supports reporting of deferred capsule processing by creation of result variable as defined in :ref:`uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart`. This bit has no function if set in *OsIndications*.
 
-The EFI_OS_INDICATIONS_START_OS_RECOVERY bit is set in the *OsIndicationsSupported* variable if the platform supports both the ability for an OS to indicate that OS-defined recovery should commence upon reboot, as well as support for the short-form File Path Media Device Path (See :ref:`load-option-processing-boot-manager`). If this bit is set in *OsIndications*, the platform firmware must bypass processing of the *BootOrder* variable during boot, and skip directly to OS-defined recovery ( :ref:`os-defined-boot-option-recovery-boot-manager`) followed by Platform-defined recovery (:ref:`platform-defined-boot-option-recovery-boot-manager` ). System firmware must clear this bit in *OsIndications* when it starts OS-defined recovery.
+The EFI_OS_INDICATIONS_START_OS_RECOVERY bit is set in the *OsIndicationsSupported* variable if the platform supports both the ability for an OS to indicate that OS-defined recovery should commence upon reboot, as well as support for the short-form File Path Media Device Path (See :ref:`load-option-processing`). If this bit is set in *OsIndications*, the platform firmware must bypass processing of the *BootOrder* variable during boot, and skip directly to OS-defined recovery ( :ref:`os-defined-boot-option-recovery`) followed by Platform-defined recovery (:ref:`platform-defined-boot-option-recovery` ). System firmware must clear this bit in *OsIndications* when it starts OS-defined recovery.
 
-The EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY bit is set in the *OsIndicationsSupported* variable if the platform supports both the ability for an OS to indicate that Platform-defined recovery should commence upon reboot, as well as support for the short-form File Path Media Device Path (  :ref:`load-option-processing-boot-manager`). If this bit is set in *OsIndications*, the platform firmware must bypass processing of the *BootOrder* variable during boot, and skip directly to :ref:`platform-defined-boot-option-recovery-boot-manager` . System firmware must clear this bit in *OsIndications* when it starts Platform-defined recovery.
+The EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY bit is set in the *OsIndicationsSupported* variable if the platform supports both the ability for an OS to indicate that Platform-defined recovery should commence upon reboot, as well as support for the short-form File Path Media Device Path (  :ref:`load-option-processing`). If this bit is set in *OsIndications*, the platform firmware must bypass processing of the *BootOrder* variable during boot, and skip directly to :ref:`platform-defined-boot-option-recovery` . System firmware must clear this bit in *OsIndications* when it starts Platform-defined recovery.
 
 In all cases, if either of EFI_OS_INDICATIONS_START_OS_RECOVERY or EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY is set in  *OsIndicationsSupported*, both must be set and supported.
 

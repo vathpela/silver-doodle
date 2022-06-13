@@ -842,24 +842,21 @@ The address reported in the EFI configuration table entry of this type will be r
      {0xdcfa911d, 0x26eb, 0x469f, \ 
        {0xa2, 0x20, 0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20}}
   
-With the following data structure
-
-.. code-block::  
+With the following data structure::
 
    /**********************************************  
    /* EFI_MEMORY_ATTRIBUTES_TABLE
    /**********************************************  
    typedef struct {  
-     UINT32                       Version ;  
-     UINT32                       NumberOfEntries ;  
-     UINT32                       DescriptorSize ;  
-     UINT32                       Reserved ;  
-     // EFI_MEMORY_DESCRIPTOR     Entry [1] ;  
+     UINT32                       Version ;
+     UINT32                       NumberOfEntries ;
+     UINT32                       DescriptorSize ;
+     UINT32                       Flags ;
+     // EFI_MEMORY_DESCRIPTOR     Entry [1] ;
      }  EFI_MEMORY_ATTRIBUTES_TABLE;
-  
 
 Version
-  The version of this table. Present version is 0x00000001
+  The version of this table. Present version is 0x00000002
   
 NumberOfEntries
   Count of EFI_MEMORY_DESCRIPTOR entries provided. This is typically the total number of PE/COFF sections within all UEFI modules that comprise the UEFI Runtime and all UEFI  Data regions (e.g. runtime heap).
@@ -870,9 +867,14 @@ Entry
 DescriptorSize
   Size of the memory descriptor.     
 
-Reserved 
-  Reserved bytes.
-  
+Flags
+  Flags to provide more information for the memory attributes
+
+::
+
+  #define EFI_MEMORY_ATTRIBUTES_FLAGS_RT_FORWARD_CONTROL_FLOW_GUARD  0x1
+  // BIT0 implies that Runtime code includes the forward control flow guard
+  //      instruction, such as X86 CET-IBT or ARM BTI.
 
 **Description**
 

@@ -18,7 +18,7 @@ UEFI allows the consolidation of boot menus from the OS loader and platform firm
 UEFI supports booting from media that contain an UEFI OS loader or an UEFI-defined System Partition. An UEFI-defined System Partition is required by UEFI to boot from a block device. UEFI does not require any change to the first sector of a partition, so it is possible to build media that will boot on both legacy architectures and UEFI platforms.
 
 
-.. _boot-manager:
+.. _overview-boot-manager:
 
 Boot Manager
 -------------
@@ -1256,17 +1256,17 @@ After an Operating System calls ExitBootServices (),  firmware boot services are
 
 If ACPI is supported:
 
-• ACPI Tables loaded at boot time can be contained in memory of type *EfiACPIReclaimMemory* (recommended) or *EfiACPIMemoryNVS*. ACPI FACS must be contained in memory of type *EfiACPIMemoryNVS*
+- ACPI Tables loaded at boot time can be contained in memory of type *EfiACPIReclaimMemory* (recommended) or *EfiACPIMemoryNVS*. ACPI FACS must be contained in memory of type *EfiACPIMemoryNVS*
 
-• The system firmware must not request a virtual mapping for any memory descriptor of type  *EfiACPIReclaimMemory* or *EfiACPIMemoryNVS*.
+- The system firmware must not request a virtual mapping for any memory descriptor of type  *EfiACPIReclaimMemory* or *EfiACPIMemoryNVS*.
 
-• EFI memory descriptors of type *EfiACPIReclaimMemory* and *EfiACPIMemoryNVS* must be aligned on a 4 KiB boundary and must be a multiple of 4 KiB in size. 
+- EFI memory descriptors of type *EfiACPIReclaimMemory* and *EfiACPIMemoryNVS* must be aligned on a 4 KiB boundary and must be a multiple of 4 KiB in size. 
 
-• Any UEFI memory descriptor that requests a virtual mapping via the *EFI_MEMORY_DESCRIPTOR* having the *EFI_MEMORY_RUNTIME* bit set must be aligned on a 4 KiB boundary and must be a multiple of 4 KiB in size.
+- Any UEFI memory descriptor that requests a virtual mapping via the *EFI_MEMORY_DESCRIPTOR* having the *EFI_MEMORY_RUNTIME* bit set must be aligned on a 4 KiB boundary and must be a multiple of 4 KiB in size.
 
-• An ACPI Memory Op-region must inherit cacheability attributes from the UEFI memory map. If the system memory map does not contain cacheability attributes, the ACPI Memory Op-region must inherit its cacheability attributes from the ACPI name space. If no cacheability attributes exist in the system memory map or the ACPI name space, then the region must be assumed to be non-cacheable.
+- An ACPI Memory Op-region must inherit cacheability attributes from the UEFI memory map. If the system memory map does not contain cacheability attributes, the ACPI Memory Op-region must inherit its cacheability attributes from the ACPI name space. If no cacheability attributes exist in the system memory map or the ACPI name space, then the region must be assumed to be non-cacheable.
 
-• ACPI tables loaded at runtime must be contained in memory of type *EfiACPIMemoryNVS*.
+- ACPI tables loaded at runtime must be contained in memory of type *EfiACPIMemoryNVS*.
 
 The cacheability attributes for ACPI tables loaded at runtime should be defined in the UEFI memory map. If no information about the table location exists in the UEFI memory map, cacheability attributes may be obtained from ACPI memory descriptors. If no information about the table location exists in the UEFI memory map or ACPI memory descriptors, the table is assumed to be non-cached.
 
@@ -1481,6 +1481,81 @@ mentioned in the RISC-V EFL psABI Specification, and the RISC-V calling conventi
 Preserve the values in gp or tp register if UEFI firmware needs to change them, and never touch them after ExitBootServices(). Whether and how to preserve gp and tp in the UEFI firmware environment is implementation-specific.
 
 See Links to UEFI Specification-Related Documents (https://uefi.org/uefi) under the heading "RISC-V EFL psABI Specification", and the RISC-V assembly programmer's handbook section in the RISC-V Unprivileged ISA specification.
+
+
+.. _loongarch-platforms:
+
+LoongArch Platforms
+####################
+
+All functions are called with the C language calling convention specified in the Detailed Calling Conventions section in 2.3.8.2.
+
+LoongArch processor cores are divided into four privilege levels (PLV0 to PLV3). Usually, the PLV3 are recommended for the user mode.
+
+LoongArch UEFI will only be executed in PLV0 mode. PLV0 is the privilege level with the highest privilege and is the only privilege level that can use privileged instructions and access all privileged resources. The three privilege levels, PLV1 to PLV3, cannot execute privileged instructions to access privileged resources.
+
+The processor is in the following execution mode during boot service:
+
+- Total 32 general-purpose integer registers, r0-r31. 
+- FP unit can be used(CSR.EUEN.FPE to enable), calling convention refer to 2.3.8.2. If the FP unit is used, it is recommended to save and restore floating-point registers in exception context to improve security.
+- Instruction and Data caches enabled.
+- MMU enabled. 
+- Address space is uniform addressing.
+- The processor reset vactor has been fixed and the address is 0x1c00,0000.
+- Enable unaligned access support.
+- Control and Status Resgers(CSRs) are support.
+- I/O access is through memory map I/O.
+- The memory is in physical addressing mode. LoongArch architecture defines two memory access modes, namely direct address translation mode and mapped address translation mode. In driect address translation mode, the address load/store consistent cacheable type determined by CSR.DATM, and in the mapped address translation mode, the consistent cacheable type determined by TLB consistent cacheable type.
+- 128 KiB or more available stack space.
+- The stack must be 16-byte aligned.
+- Stable counter enabled.
+- Timer Interrupt enabled. 
+
+An application written to this specification may alter the processor execution mode, but the UEFI image must ensure firmware boot services and runtime services are executed with the prescribed execution environment. 
+
+After an Operating System calls ExitBootServices(), firmware boot services are no longer available and it is illegal to call any boot service. After ExitBootServices, firmware runtime services are still available and may be called with paging enabled and virtual address pointers if SetVirtualAddressMap() has been called describing all virtual address ranges used by the firmware runtime service.
+
+For an operating system to use any UEFI runtime services, it must:
+
+- Preserve all memory in the memory map marked as runtime code and runtime data.
+- Call the runtime service functions, with the following conditions:
+
+  - In PLV0 mode.
+  - The system address regions described by all the entries in the EFI memory map that have the EFI_MEMORY_RUNTIME bit set must be identity mapped as they were for the EFI boot environment. If the OS Loader or OS used SetVirtualAddressMap() to relocate the runtime services in a virtual address space, then this condition does not have to be met. See description of SetVirtualAddressMap() for details of memory map after this function has been called.
+  - 16 KiB, or more, of available stack space.
+  - The stack must be 16-byte aligned (128-bit).
+
+If ACPI is supported:
+
+- ACPI Tables loaded at boot time can be contained in memory of type EfiACPIReclaimMemory (recommended) or EfiACPIMemoryNVS.
+- ACPI FACS must be contained in memory of type EfiACPIMemoryNVS. The system firmware must not request a virtual mapping for any memory descriptor of type EfiACPIReclaimMemory or EfiACPIMemoryNVS.
+- EFI memory descriptors of type EfiACPIReclaimMemory and EfiACPIMemoryNVS must be aligned on a 64 KiB boundary and must be a multiple of 64 KiB in size.
+- Any UEFI memory descriptor that requests a virtual mapping via the EFI_MEMORY_DESCRIPTOR having the EFI_MEMORY_RUNTIME bit set must be aligned on a 64 KiB boundary and must be a multiple of 64 KiB in size.
+- An ACPI Memory Op-region must inherit cacheability attributes from the UEFI memory map. If the system memory map does not contain cacheability attributes, the ACPI Memory Op-region must inherit its cacheability attributes from the ACPI name space. If no cacheability attributes exist in the system memory map or the ACPI name space, then the region must be assumed to be non-cacheable.
+- ACPI tables loaded at runtime must be contained in memory of type EfiACPIMemoryNVS. The cacheability attributes for ACPI tables loaded at runtime should be defined in the UEFI memory map. If no information about the table location exists in the UEFI memory map, cacheability attributes may be obtained from ACPI memory descriptors. If no information about the table location exists in the UEFI memory map or ACPI memory descriptors, the table is assumed to be non-cached.
+- In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesdata, EfiACPIReclaimMemory or EfiACPIMemoryNVS. Tables loaded at runtime must be contained in memory of type EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS.
+
+.. note:: Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. UEFI 2.0 clarified the situation moving forward. Also, only OSes conforming to UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServiceData.
+
+
+Handoff Statue
+$$$$$$$$$$$$$$$
+
+All UEFI image takes two parameters, these are UEFI image handle and the pointer to EFI System. According the LoongArch calling convention, two registers are used to pass them. EFI_HANDLE is passed by a0, and EFI_SYSTEM_TABLE \* is passed by a1.
+
+r4 – EFI_HANDLE(ABI name: a0)
+r5 – EFI_SYSTEM_TABLE \*(ABI name: a1)
+r1 – Return Address(ABI name: ra)
+
+
+Detailed Calling Convention
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+LoongArch architecture defines 32 general-purpose registers, and the ABI refer to https://loongson.github.io/LoongArch-Documentation/LoongArch-ELF-ABI-EN.html. 
+The basic principle of the LoongArch procedure calling convention is to pass arguments in registers as much as possible (i.e. floating-point arguments are passed in floating-point registers and non floating-point arguments are passed in general-purpose registers, as much as possible); arguments are passed on the stack only when no appropriate register is available.
+
+Eight general-purpose register r4-r11(general-pupose argument registers, ABI name: a0-a7) used for pass integer arguments, with a0-a1 reused to return values. Eight floating-point registers f0-f7(floating-point argument registers, ABI name: fa0-fa7) used for pass floating-point arguments, and fa0-fa1 are also used to return values.
+Generally, the general-pupose argument registers are used to pass fixed-point arguments, and floating-point arguments when no floating-point argument register is available. Bit fields are stored in little endian. In addition, subroutines should ensure that the values of general-purpose registers r22-r31(ABI name: s0-s9) and floating-point registers f24-f31(ABI name: fs0-fs7) are preserved across procedure calls.
 
 
 .. _protocols:
@@ -2156,11 +2231,11 @@ Readers of this specification may find that a feature or type of device is not t
 
 By way of examples, at the time of writing the UEFI Forum is aware of a number of extension publications that are compatible with and designed for use with this specification. Such extensions include:
 
-• *Developers Interface Guide for Itanium® Architecture Based   Servers*: published and hosted by the DIG64 group (See "Links   to UEFI-Related Documents" ( http://uefi.org/uefi ) under   the heading "Developers Interface Guide for Itanium®    Architecture Based Servers"). This document is a set of technical guidelines that define hardware, firmware, and    operating system compatibility for Itanium™-based servers;
+- *Developers Interface Guide for Itanium® Architecture Based   Servers*: published and hosted by the DIG64 group (See "Links   to UEFI-Related Documents" ( http://uefi.org/uefi ) under   the heading "Developers Interface Guide for Itanium®    Architecture Based Servers"). This document is a set of technical guidelines that define hardware, firmware, and    operating system compatibility for Itanium™-based servers;
 
-• *TCG EFI Platform Specification*: published and hosted by the     Trusted Computing Group (See "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the heading "TCG  EFI Platform Specification"). This document is about the    processes that boot an EFI platform and boot an OS on that  platform. Specifically, this specification contains the requirements for measuring boot events into TPM PCRs and adding boot event entries into the Event Log.
+- *TCG EFI Platform Specification*: published and hosted by the     Trusted Computing Group (See "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the heading "TCG  EFI Platform Specification"). This document is about the    processes that boot an EFI platform and boot an OS on that  platform. Specifically, this specification contains the requirements for measuring boot events into TPM PCRs and adding boot event entries into the Event Log.
 
-• *TCG EFI Protocol Specification*: published and hosted by the Trusted Computing Group (See "Links to UEFI-Related     Documents" ( http://uefi.org/uefi ) under the heading "TCG  EFI Protocol Specification"). This document defines a standard interface to the TPM on an EFI platform.
+- *TCG EFI Protocol Specification*: published and hosted by the Trusted Computing Group (See "Links to UEFI-Related     Documents" ( http://uefi.org/uefi ) under the heading "TCG  EFI Protocol Specification"). This document defines a standard interface to the TPM on an EFI platform.
 
 Other extension documents may exist outside the view of the UEFI Forum or may have been created since the last revision of this document.
 

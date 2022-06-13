@@ -8230,8 +8230,7 @@ EfiTlsVerifyHost
      UINT8        Minor;
    }  EFI_TLS_VERSION;
 
-**NOTE:** *The TLS version definition is from SSL3.0 to latest TLS
-(e.g. 1.2). SSL2.0 is obsolete and should not be used*.
+.. note:: The TLS version definition is from latest TLS RFC.
 
 
 .. code-block::

@@ -13,6 +13,7 @@ Revision History
    2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
    2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables-boot-manager`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`
    2.10 | 2229 - Support ISA-specific memory attributes in descriptors | :numref:`memory-types`, :numref:`efi-boot-services-getmemorymap`
+   2.10 | 2247 - Support crypto agile | :numref:`cryptographic-algorithm-requirement`, :numref:`using-the-efi-variable-authentication-3-descriptor`, :numref:`using-the-efi-variable-authentication-2-descriptor`, :numref:`eap-protocol`, :numref:`efi-tls-protocols`, :numref:`firmware-os-key-exchange-creating-trust-relationships`, :numref:`authorization-process`, :numref:`pkcs7-verify-protocol`
    2.10 | 2271 - Introduce UEFI Conformance Profiles | :numref:`requirements`, :numref:`efi_conformance_profile_table`
    2.10 | 2278 - AARCH64 binding requirement for an OS calling RT services on platforms with SME | :numref:`aarch64-platforms`, :numref:`detailed-calling-convention-1`
 

@@ -2393,13 +2393,10 @@ The *GetKeyByAttributes()* function will return a status which indicates the ove
 PKCS7 Verify Protocol
 ---------------------
 
-
 .. _efi-pkcs7-verify-protocol:
-
 
 EFI_PKCS7_VERIFY_PROTOCOL
 #########################
-
 
 **Summary**
 
@@ -2411,7 +2408,6 @@ Drivers that supply PKCS7 verification function should publish the
 | *EFI_PKCS7_VERIFY_PROTOCOL.* Drivers wishing to use the 
 | *EFI_PKCS7_VERIFY_PROTOCOL* may get a reference with *LocateProtocol().*
 
-
 **GUID**
 
 .. code-block::
@@ -2419,7 +2415,6 @@ Drivers that supply PKCS7 verification function should publish the
    #define EFI_PKCS7_VERIFY_PROTOCOL_GUID \
      { 0x47889fb2, 0xd671, 0x4fab,\
        { 0xa0, 0xca, 0xdf, 0xe, 0x44,\ 0xdf, 0x70, 0xd6 }}
-
 
 **Protocol Interface Structure**
 
@@ -2439,11 +2434,9 @@ VerifyBuffer
 VerifySignature
   Examine a DER-encoded PKCS7-signed memory buffer with signature and, using caller-supplied hash value for signed data, verify using supplied signature lists. 
 
-
 **Description**
 
-The *EFI_PKCS7_VERIFY_PROTOCOL* is used to verify data signed using PKCS7 structure. PKCS7 is a general-purpose cryptographic standard (see references). The PKCS7 data to be verified must be ASN.1 (DER) encoded. Implementation must support SHA256 as digest algorithm with RSA digest encryption. Support of other hash algorithms is optional. See the Table below.
-
+The *EFI_PKCS7_VERIFY_PROTOCOL* is used to verify data signed using PKCS7 structure. PKCS7 is a general-purpose cryptographic standard (see references). The PKCS7 data to be verified must be ASN.1 (DER) encoded. See the Table below.
 
 .. list-table:: Details of Supported Signature Format
    :widths: 15 75
@@ -2461,9 +2454,9 @@ The *EFI_PKCS7_VERIFY_PROTOCOL* is used to verify data signed using PKCS7 struct
    * - Embedded Data Type
      - Typically ‘Data’ (1.2.840.113549.1.7.1) or other defined OID type (however caller should not depend upon specialized OID processing during PKCS validation.)
    * - Digest (Hash) Algorithm ( *VerifyBuffer* function)
-     - Support of SHA-256 (2.16.840.1.101.3.4.2.1) is required, other algorithms are optional
+     - See [RFC2315] and OID definition by different standard bodies.
    * - Digest Encryption
-     - RSA (1.2.840.113549.1.1.1)
+     - See [RFC2315] and OID definition by different standard bodies.
    * - Certificate validity dates
      - See *TimeStampDb* description
    * - Signature authenticatedAttributes
@@ -2608,7 +2601,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This function processes a buffer containing binary DER-encoded detached PKCS7 signature. The hash of the signed data content is calculated and passed by the caller. Function verifies the signature of the content is valid and signing certificate was not revoked and is contained within a list of trusted signers. 
 
-**NOTE:** *the current UEFI specification allows for a variety of hashes. In order to be secure, the users of this protocol should loop over each hash to see if the binary signature is authorized.*   
+.. note:: The current UEFI specification allows for a variety of hashes. In order to be secure, the users of this protocol should loop over each hash to see if the binary signature is authorized.
 
 
 **Prototype**
@@ -2672,7 +2665,7 @@ The *VerifySignature()* function performs several steps. First, the buffer conta
 
 .. note:: When a signing certificate is matched to AllowedDb or RevokedDb lists, a match can occur against an entry in the list at any level of the chain of X.509 certificates present in the PCKS certificate list. This supports signing with a certificate that chains to one of the certificates in the AllowedDb or RevokedDb lists.
 
-.. note:: Because this function uses hashes and the specification contains a variety of hash choices, you should be aware that the check against the RevokedDb list will improperly succeed if the signature is revoked using a different hash algorithm. For this reason, you should either cycle through all UEFI supported hashes to see if one is forbidden, or rely on a single hash choice only if the UEFI signature authority only signs and revokes with a single hash (currently this hash choice is SHA256).
+.. note:: Because this function uses hashes and the specification contains a variety of hash choices, you should be aware that the check against the RevokedDb list will improperly succeed if the signature is revoked using a different hash algorithm. For this reason, you should either cycle through all UEFI supported hashes to see if one is forbidden, or rely on a single hash choice only if the UEFI signature authority only signs and revokes with a single hash. 
 
 
 **Related Definitions**

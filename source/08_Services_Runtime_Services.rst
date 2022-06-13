@@ -714,7 +714,7 @@ The NewCert element must have a CertType of EFI_CERT_TYPE_PKCS7_GUID, and the Ce
 
    a - SignedData.version shall be set to 1.
 
-   b - SignedData.digestAlgorithms shall contain the digest        algorithm used when preparing the signature. Only a digest algorithm of SHA-256 is accepted.
+   b - SignedData.digestAlgorithms shall contain the digest algorithm used when preparing the signature.
 
    c - SignedData.contentInfo.contentType shall be set to id-data.
 
@@ -732,9 +732,10 @@ The NewCert element must have a CertType of EFI_CERT_TYPE_PKCS7_GUID, and the Ce
 
    - SignerInfo.authenticatedAttributes shall not be present.
 
-   - SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data. Only a digest encryption  algorithm of RSA with PKCS #1 v1.5 padding (RSASSA_PKCS1v1_5). is accepted.
+   - SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data. 
 
    - SignerInfo.encryptedDigest shall be present.
+
    - SignerInfo.unauthenticatedAttributes shall not be present.
 
 #. Set the CertData field to the DER-encoded PKCS#7 SignedData value.
@@ -873,7 +874,7 @@ A caller that invokes the SetVariable() service with the EFI_VARIABLE_TIME_BASED
 
    — SignerInfo.issuerAndSerial shall be present and as in the signer’s certificate — SignerInfo.authenticatedAttributes shall not be present.
 
-   — SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data. Only a digest encryption algorithm of RSA with PKCS #1 v1.5 padding (RSASSA_PKCS1v1_5). is accepted.
+   — SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data. 
 
    — SiginerInfo.encryptedDigest shall be present
 

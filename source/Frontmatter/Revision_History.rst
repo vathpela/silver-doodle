@@ -19,6 +19,7 @@ Revision History
    2.10 | 2291 - Support crypto agile - Address crypto agile compatibility | :numref:`globally-defined-variables`, :numref:`firmware-os-crypto-algorithm-exchange`
    2.10 | 2292 - Forward Control Flow Guard Instruction runtime indicator | :numref:`efi-memory-attributes-table`
    2.10 | 2313 - Add LoongArch architecture support to UEFI specification | :numref:`loongarch-platforms`
+   2.10 | 2318 - Update boot requirement for RISC-V platform | :numref:`handoff-state-5`
 
 
 **Changes in previous releases**

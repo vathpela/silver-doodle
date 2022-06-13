@@ -84,7 +84,7 @@ LoadOptionsSize
   The size in bytes of LoadOptions.
 
 LoadOptions 
-  A pointer to the image’s binary load options. See the OptionalData parameter in the :ref:`load-options-boot-manager` section of the Boot Manager chapter for information on the source of the LoadOptions data.
+  A pointer to the image’s binary load options. See the OptionalData parameter in the :ref:`load-options` section of the Boot Manager chapter for information on the source of the LoadOptions data.
 
 ImageBase 
   The base address at which the image was loaded.

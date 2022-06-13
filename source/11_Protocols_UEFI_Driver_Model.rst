@@ -2694,7 +2694,7 @@ Limit
      - There are not enough resources to perform the repair operation.
 
 
-.. _uefi-boot-manager-algorithms-protocols-uefi-driver-model:
+.. _uefi-algorithms-protocols-uefi-driver-model:
 
 UEFI Boot Manager Algorithms
 ############################

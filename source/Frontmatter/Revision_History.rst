@@ -11,7 +11,7 @@ Revision History
    **Revision** | **Mantis # / Description** | **Affected Content**
    2.10 | 2205 - Enabling SHA-384/SHA-512 signing scheme for Authenticated Variables | :numref:`using-the-efi-variable-authentication-2-descriptor`
    2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
-   2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables-boot-manager`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`
+   2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`
    2.10 | 2229 - Support ISA-specific memory attributes in descriptors | :numref:`memory-types`, :numref:`efi-boot-services-getmemorymap`
    2.10 | 2247 - Support crypto agile | :numref:`cryptographic-algorithm-requirement`, :numref:`using-the-efi-variable-authentication-3-descriptor`, :numref:`using-the-efi-variable-authentication-2-descriptor`, :numref:`eap-protocol`, :numref:`efi-tls-protocols`, :numref:`firmware-os-key-exchange-creating-trust-relationships`, :numref:`authorization-process`, :numref:`pkcs7-verify-protocol`
    2.10 | 2271 - Introduce UEFI Conformance Profiles | :numref:`requirements`, :numref:`efi_conformance_profile_table`
@@ -26,10 +26,10 @@ Revision History
    :widths: 10 58 32
 
    **Revision** | **Mantis # / Description** | **Affected Content**
-   2.9A | 2225 - Clarify the specification requirements around processing Boot#### variable | :numref:`required-system-preparation-applications-boot-manager`, :numref:`global-variables-boot-manager`, :numref:`efi-boot-services-createeventex`
+   2.9A | 2225 - Clarify the specification requirements around processing Boot#### variable | :numref:`required-system-preparation-applications`, :numref:`global-variables`, :numref:`efi-boot-services-createeventex`
    2.9A | 2227 - Clarify NVMe device path EUI-64 byte order | :numref:`nvm-express-namespace-messaging-device-path-node`
-   2.9A | 2235 - Clarify EFI_LOAD_OPTION.FilePathList[] device path definition | :numref:`load-options-boot-manager`
-   2.9A | 2243 - Removing old references to Wired for Management (WfM) | :numref:`network-booting-boot-manager`, :numref:`driver-model-boot-services`, :numref:`pxe-tag-definitions-for-efi`, :ref:`referenced-specifications`, :ref:`appendix-r-glossary`
+   2.9A | 2235 - Clarify EFI_LOAD_OPTION.FilePathList[] device path definition | :numref:`load-options`
+   2.9A | 2243 - Removing old references to Wired for Management (WfM) | :numref:`network-booting`, :numref:`driver-model-boot-services`, :numref:`pxe-tag-definitions-for-efi`, :ref:`referenced-specifications`, :ref:`appendix-r-glossary`
    2.9A | 2249 - Cleanup of the SI & Binary Prefixes section | :numref:`si-binary-prefixes`
    2.9A | 2251 - Clarification of DevicePath examples using 0xFF for End of HW DP | :numref:`1394-device-path`, :numref:`ps2-mouse-device-path`, :numref:`pci-root-bridge-device-path-for-a-desktop-system`, :numref:`scsi-device-path-examples`, :ref:`legacy-floppy`
    2.9A | 2252 - Clarify OS dependency on UEFI vs PI interfaces | :numref:`introduction-goals`

@@ -743,9 +743,9 @@ The platform owner enrolls the public half of the Platform Key (PKpub) by callin
 
 The authenticated PK variable can always be read but can only be written if the platform is in setup mode, or if the platform is in user mode and the provided PKpub is signed with the current PKpriv. 
 
-The name and GUID of the Platform Key variable are specified in :ref:`globally-defined-variables-boot-manager` "Globally Defined Variables" The variable has the format of a signature database as described in "Signature Database" below, with exactly one entry. 
+The name and GUID of the Platform Key variable are specified in :ref:`globally-defined-variables` "Globally Defined Variables" The variable has the format of a signature database as described in "Signature Database" below, with exactly one entry. 
 
-The platform vendor may provide a default PKpub in the PKDefault variable described in  :ref:`globally-defined-variables-boot-manager`. This variable is formatted identically to the Platform Key variable. If present, this key may optionally be used as the public half of the Platform Key when transitioning from setup mode to user mode. If so, it may be read, placed within an *EFI_VARIABLE_AUTHENTICATION2* structure and copied to the Platform Key variable using the *SetVariable()* call.
+The platform vendor may provide a default PKpub in the PKDefault variable described in  :ref:`globally-defined-variables`. This variable is formatted identically to the Platform Key variable. If present, this key may optionally be used as the public half of the Platform Key when transitioning from setup mode to user mode. If so, it may be read, placed within an *EFI_VARIABLE_AUTHENTICATION2* structure and copied to the Platform Key variable using the *SetVariable()* call.
 
 
 .. _clearing-the-platform-key:
@@ -753,7 +753,7 @@ The platform vendor may provide a default PKpub in the PKDefault variable descri
 Clearing The Platform Key
 #########################
 
-The platform owner clears the public half of the Platform Key (PKpub) by deleting the Platform Key variable using UEFI Runtime Service *SetVariable()*. The data buffer submitted to the *SetVariable()* must be signed with the current PKpriv;   :ref:`exception-for-machine-check-init-and-nmi` for details. The name and GUID of the Platform Key variable are specified in  :ref:`globally-defined-variables-boot-manager`, "Globally Defined Variables" The platform key may also be cleared using a secure platform-specific method. When platform key is cleared, the global variable SetupMode must also be updated to 1.
+The platform owner clears the public half of the Platform Key (PKpub) by deleting the Platform Key variable using UEFI Runtime Service *SetVariable()*. The data buffer submitted to the *SetVariable()* must be signed with the current PKpriv;   :ref:`exception-for-machine-check-init-and-nmi` for details. The name and GUID of the Platform Key variable are specified in  :ref:`globally-defined-variables`, "Globally Defined Variables" The platform key may also be cleared using a secure platform-specific method. When platform key is cleared, the global variable SetupMode must also be updated to 1.
 
 
 .. _transitioning-to-audit-mode:
@@ -790,7 +790,7 @@ The authenticated UEFI variable that stores the key exchange keys (KEKs) can alw
 -   The platform is in setup mode (in this case the variable can be written without a signature validation, but the *SetVariable()* call needs to be formatted in accordance with the procedure for authenticated variables in :ref:`using-the-efi-variable-authentication-3-descriptor`)
 
 
-The name and GUID of the Key Exchange Key variable are specified in :ref:`globally-defined-variables-boot-manager`, "Globally Defined Variables." The platform vendor may provide a default set of Key Exchange Keys in the KEKDefault variable described in :ref:`globally-defined-variables-boot-manager`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of Key Exchange Keys. If any are to be used, they may be parsed from the variable and enrolled as described above.
+The name and GUID of the Key Exchange Key variable are specified in :ref:`globally-defined-variables`, "Globally Defined Variables." The platform vendor may provide a default set of Key Exchange Keys in the KEKDefault variable described in :ref:`globally-defined-variables`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of Key Exchange Keys. If any are to be used, they may be parsed from the variable and enrolled as described above.
 
 
 .. _platform-firmware-key-storage-requirements:
@@ -1280,7 +1280,7 @@ These authenticated UEFI variables that store the signature databases (db, dbx, 
 
 The signature databases are in the form of Signature Databases, as described in "Signature Database" above. 
 
-The platform vendor may provide a default set of entries for the Signature Database in the dbDefault, dbxDefault, dbtDefault, and dbrDefault variables described in :ref:`globally-defined-variables-boot-manager`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of signature database entries. If any are to be used, they may be parsed from the variable and enrolled as described below. 
+The platform vendor may provide a default set of entries for the Signature Database in the dbDefault, dbxDefault, dbtDefault, and dbrDefault variables described in :ref:`globally-defined-variables`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of signature database entries. If any are to be used, they may be parsed from the variable and enrolled as described below. 
 
 If, when adding a signature to the signature database, *SetVariable()* returns *EFI_OUT_OF_RESOURCES,* indicating there is no more room, the updater may discard the new signature or it may decide to discard one of the database entries. These authenticated UEFI variables that store the signature databases (db, or dbx, dbt, or dbr) can always be read but can only be written if: 
 

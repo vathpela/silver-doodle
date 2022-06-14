@@ -19,6 +19,7 @@ Revision History
    2.10 | 2291 - Support crypto agile - Address crypto agile compatibility | :numref:`globally-defined-variables`, :numref:`firmware-os-crypto-algorithm-exchange`
    2.10 | 2292 - Forward Control Flow Guard Instruction runtime indicator | :numref:`efi-memory-attributes-table`
    2.10 | 2313 - Add LoongArch architecture support to UEFI specification | :numref:`loongarch-platforms`
+   2.10 | 2315 - Add NVM Express over Fabrics messaging device path AND NVMe Trademark updates | :numref:`block-translation-table-btt-background`, :numref:`nvme-over-fabric-namespace-device-path-format`, :numref:`nvme-over-fabric-namespace-device-path`, :numref:`nvme-over-fabric-namespace-device-path-example`, :numref:`device-node-table`, :numref:`efi-nvm-express-pass-thru-protocol-passthru`
    2.10 | 2318 - Update boot requirement for RISC-V platform | :numref:`handoff-state-5`
    2.10 | 2320 - Remove EBBR Conformance profile | :numref:`efi_conformance_profile_table`
 

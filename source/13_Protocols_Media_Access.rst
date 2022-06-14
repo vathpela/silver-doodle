@@ -5913,7 +5913,7 @@ This
   A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* instance. Type *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* is defined in  See :ref:`nvm-express-pass-through-protocol`, above.
 
 NamespaceId 
-  A 32 bit namespace ID as defined in the NVMe specification to which the NVM Express Command Packet will be sent. A value of 0 denotes the NVM Express controller, a value of all *0xFF* ’s (all bytes are *0xFF* ) in the namespace ID specifies that the command packet should be sent to all valid namespaces.
+  A 32 bit namespace ID as defined in the NVM Express® Base Specification to which the NVM Express Command Packet will be sent. A value of 0 denotes the NVM Express controller, a value of all *0xFF* ’s (all bytes are *0xFF*) in the namespace ID specifies that the command packet should be sent to all valid namespaces.
 
 Packet
   A pointer to the NVM Express Command Packet. See "Related Definitions" below for a description of *EFI_NVM_EXPRESS_PASS_THRU_COMMAND_PACKET* . 
@@ -5958,7 +5958,7 @@ NvmeCmd
   A pointer to an NVM Express Command Packet.
   
 NvmeCompletion
-  The raw NVM Express completion queue entry as defined in the *NVM Express Specification*.
+  The raw NVM Express completion queue entry as defined in the NVM Express® Base Specification.
   
 
 

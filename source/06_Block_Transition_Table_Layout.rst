@@ -1,5 +1,3 @@
-
-
 .. _block-translation-table-btt-layout:
 
 Block Translation Table (BTT) Layout
@@ -7,22 +5,23 @@ Block Translation Table (BTT) Layout
 
 This specification defines the Block Translation Table (BTT) metadata layout. The following sub-sections outline the BTT format that is utilized on the media, the data structures involved, and a detailed description of how SW is to interpret the BTT layout. 
 
+
 .. _block-translation-table-btt-background:
 
 Block Translation Table (BTT) Background
 ----------------------------------------
 
-A namespace defines a contiguously-addressed range of Non-Volatile Memory conceptually similar to a SCSI Logical Unit (LUN) or a NVM Express namespace.
+A namespace defines a contiguously-addressed range of Non-Volatile Memory conceptually similar to a SCSI Logical Unit (LUN) or a NVM Express® namespace. \*
+
+.. note:: \* NVM Express® and NVMe® are registered trademarks of NVM Express, Inc. for use in describing the NVM Express, Inc. organization and items developed by NVM Express, Inc. NVMe-oF™ is an unregistered trademark of NVM Express, Inc.
 
 Any namespace being utilized for block storage may contain a Block Translation Table (BTT), which is a layout and set of rules for doing block I/O that provide powerfail write atomicity of a single block. Traditional block storage, including hard disks and SSDs, usually protect against torn sectors, which are sectors partially written when interrupted by power failure. Existing software, mostly file systems, depend on this behavior, often without the authors realizing it. To enable such software to work correctly on namespaces supporting block storage access, the BTT layout defined by this document sub-divides a namespace into one or more BTT Arenas, which are large sections of the namespace that contain the metadata required to provide the desired write atomicity. Each of these BTT Arenas contains a metadata layout as shown in Figures 6-1 and 6-2 below.
-
 
 .. figure:: Images/Block_Transition_Table_Layout-2.png
    :width: 85%   
    :name: btt-layout-in-a-btt-arena
 
-   The BTT Layout in a BTT Arena
-
+   **The BTT Layout in a BTT Arena**
 
 Each arena contains the layout shown in Figure 6-1 (above), the primary info block, data area, map, flog, and a backup info block. Each of these areas is described in the following sections. When the namespace is larger than 512 GiB, multiple arenas are required by the BTT layout, as shown in Figure 6-2 (below). Each namespace using a BTT is divided into as many 512 GiB arenas as shall fit, followed by a smaller arena to contain any remaining space as appropriate. The smallest arena size is 16MiB so the last arena size shall be between 16MiB and 512GiBs. Any remaining space less than 16MiB is unused. Because of these rules for arena placement, software can locate every primary Info block and every backup Info block without reading any metadata, based solely on the namespace size.
 
@@ -31,7 +30,7 @@ Each arena contains the layout shown in Figure 6-1 (above), the primary info blo
    :width: 85% 
    :name:  btt-with-multiple-arenas-in-a-large-namespace
 
-   A BTT With Multiple Arenas in a Large Namespace
+   **A BTT With Multiple Arenas in a Large Namespace**
 
 
 .. _block-translation-table-btt-data-structures:

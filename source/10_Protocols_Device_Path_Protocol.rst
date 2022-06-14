@@ -2701,8 +2701,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - 8
      - This field contains the IEEE Extended Unique Identifier (EUI-64). Devices without an EUI-64 value must initialize this field with a value of 0.
 
-
-Refer to the latest NVM Express specification for descriptions of Namespace Identifier (NSID) and IEEE Extended Unique Identifier (EUI-64):See "Links to UEFI-Related Documents" (http://www.nvmexpress.org/index) under the heading "NVMe Specification". 
+Refer to the latest NVM Express® Base Specification for descriptions of Namespace Identifier (NSID) and IEEE Extended Unique Identifier (EUI-64): See "Links to UEFI-Related Documents" (http://www.nvmexpress.org/index) under the heading "NVM Express® Specifications".
 
 .. note:: When an application client displays or otherwise makes the EUI-64 identifiers visible to a user, the values should be displayed in hexadecimal format with byte 7 first (i.e., on the left) and byte 0 last (i.e., on the right) regardless of the internal representation of the EUI-64.
 
@@ -3106,6 +3105,249 @@ Device path example of In-band vendor-specific REST Service through BMC::
 
   PciRoot(0x2)/Pci(0x2,0x0)/Pci(0x0,0x0)/BMC(0,0xf0000000)/RestService(0xff, 1, 
   00000000-0000-0000-0000000000000000,0,0)
+
+
+
+.. _nvme-over-fabric-namespace-device-path:
+
+NVMe over Fabric (NVMe-oF) Namespace Device Path
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+This device path describes a bootable NVMe-oF™ namespace that is defined by a unique Namespace and Subsystem NQN identity.
+
+.. list-table:: **NVMe over Fabric (NVMe-oF) Namespace Device Path**
+   :name: nvme-over-fabric-namespace-device-path-format
+   :widths: 15 10 10 65
+   :class: longtable 
+
+   * - **Mnemonic**
+     - **Byte Offset**
+     - **Byte Length**
+     - **Description**
+   * - Type
+     - 00
+     - 1
+     - Type 3 – Messaging Device Path
+   * - Sub-Type
+     - 01
+     - 1
+     - Sub-Type 34 - NVMe-oF Namespace Device Path
+   * - Length
+     - 02
+     - 2
+     - Length of this Structure in bytes.  Length is 20+n bytes where n is the length of the SubsystemNQN
+   * - NIDT
+     - 04
+     - 1
+     - Namespace Identifier Type (NIDT), for globally unique type values defined in the CNS 03h NIDT field (1h, 2h, or 3h) by the NVM Express® Base Specification®.
+   * - NID
+     - 05
+     - 16
+     - Namespace Identifier (NID), a globally unique val-ue defined in the Namespace Identification De-scriptor list (CNS 03h) by the NVM Express® Base Specification in big endian format.
+   * - SubsystemNQN
+     - 21
+     - n
+     - Unique identifier of an NVM subsystem stored as a null-terminated UTF-8 string of n-bytes in compli-ance with the NVMe Qualified Name in the NVM Express® Base Specification. Subsystem NQN is used for purposes of identification and authentica-tion.  Maximum length of 224 bytes.
+
+Refer to the latest NVM Express® Base Specification for descriptions of Subsystem NQN and Namespace Identifier: See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "NVM Express® Specifications.""
+
+
+.. _nvme-over-fabric-namespace-device-path-example:
+
+NVMe over Fabric (NVMe-oF) Namespace Device Path Example
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+Device path example of NVMe-oF connection to a NVM Subsystem with IPv4 configuration and NSUUID (RFC 4122) as NID::
+
+  PciRoot(0)/Pci(19|0)/Mac(001320F5FA77,0x01)/IPv4(192.168.0.100,TCP,Static,192.168.0.1)/
+  NVMEoF(nqn.1991-05.org.uefi:nvmeoftarget-nvmeofdisk-target,urn:uuid:4eff7f8e-d353-4e9b-a4ec-deea8eab84d7)/
+  HD(1,GPT,15E39A00-1DD2-1000-8D7F-00A0C92408FC,0x22,0x2710000)
+
+.. list-table:: **NVMe over Fabric (NVMe-oF) Namespace Device Path Example**
+   :name: nvme-over-fabric-namespace-device-path-example-format
+   :widths: 10 10 20 60
+   :class: longtable 
+
+   * - **Byte Offset**
+     - **Byte Length**
+     - **Data**
+     - **Description**
+   * - 0x00
+     - 1
+     - 0x02
+     - Generic Device Path Header – Type ACPI Device Path
+   * - 0x01
+     - 1
+     - 0x01
+     - Sub-Type – ACPI Device Path
+   * - 0x02
+     - 2
+     - 0x0C
+     - Length – 12 bytes
+   * - 0x04
+     - 4
+     - 0x41D0, 0x0A03
+     - _HID PNP0A03 – 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+   * - 0x08
+     - 4
+     - 0x0000
+     - _UID
+   * - 0x0C
+     - 1
+     - 0x01
+     - Generic Device Path Header – Type Hardware Device Path
+   * - 0x0D
+     - 1
+     - 0x01
+     - Sub-Type – PCI
+   * - 0x0E
+     - 2
+     - 0x06
+     - Length – 6 bytes
+   * - 0x10
+     - 1
+     - 0x00
+     - PCI Function
+   * - 0x11
+     - 1
+     - 0x19
+     - PCI Device
+   * - 0x12
+     - 1
+     - 0x03
+     - Generic Device Path Header – Messaging Device Path
+   * - 0x13
+     - 1
+     - 0x0B
+     - Sub-Type – MAC Address Device path
+   * - 0x14
+     - 2
+     - 0x25
+     - Length – 37 bytes
+   * - 0x16
+     - 32
+     - 0x00, 0x13, 0x20, 0xF5, 0xFA, 0x77, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+     - MAC address for a network interface padded with zeros
+   * - 0x36
+     - 1
+     - 0x01
+     - Network Interface Type - other
+   * - 0x37
+     - 1
+     - 0x03
+     - Generic Device Path Header – Messaging Device Path
+   * - 0x38
+     - 1
+     - 0x0C
+     - Sub-Type – IPv4
+   * - 0x39
+     - 2
+     - 0x1B
+     - Length – 27 bytes
+   * - 0x3b
+     - 4
+     - 0xC0, 0xA8, 0x00, 0x01
+     - Local IPv4 address – 192.168.0.1
+   * - 0x3F
+     - 4
+     - 0xC0, 0xA8, 0x00, 0x64
+     - Remote IPv4 address – 192.168.0.100
+   * - 0x43
+     - 2
+     - 0x0000
+     - Local Port Number – 0
+   * - 0x45
+     - 2
+     - 0x0CBC
+     - Remote Port Number – 3260
+   * - 0x47
+     - 2
+     - 0x06
+     - Network Protocol. See RFC 3232. TCP
+   * - 0x49
+     - 1
+     - 1
+     - Static IP Address
+   * - 0x4A
+     - 4
+     - Gateway IP Address
+     - 
+   * - 0x4E
+     - 4
+     - Subnet mask 
+     - 
+   * - 0x52
+     - 1
+     - 0x03
+     - Generic Device Path Header – Messaging Device Path
+   * - 0x53
+     - 1
+     - 0x34
+     - Sub-Type 34 - NVMe-oF Device Path
+   * - 0x54
+     - 2
+     - 0x48
+     - Length – 72 bytes
+   * - 0x56
+     - 1
+     - 0x03
+     - Namespace Identifier Type (NIDT) – 03h – Namespace UUID 
+   * - 0x57
+     - 16
+     - 0x4E, 0xFF, 0x7F, 0x8E, 0xD3, 0x53, 0x4E, 0x9B, 0xA4, 0xEC, 0xDE, 0xEA, 0x8E, 0xAB, 0x84, 0xD7
+     - Namespace Identifier (NID) - as per RFC 4122
+   * - 0x67
+     - 52
+     - 0x6E, 0x71, 0x6E, 0x2E, 0x31, 0x39, 0x39, 0x31, 0x2D, 0x30, 0x35, 0x2E, 0x6F, 0x72, 0x67, 0x2E, 0x75, 0x65, 0x66, 0x69, 0x3A, 0x6E, 0x76, 0x6D, 0x65, 0x6F, 0x66, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x2D, 0x6E, 0x76, 0x6D, 0x65, 0x6F, 0x66, 0x64, 0x69, 0x73, 0x6B, 0x2D, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x00
+     - SubsystemNQN
+   * - 0x9B
+     - 1
+     - 0x04
+     - Generic Device Path Header – Media Device Path
+   * - 0x9C
+     - 1
+     - 0x01
+     - Sub-Type – Hard Drive
+   * - 0x9D
+     - 2
+     - 0x2A
+     - Length – 42 bytes
+   * - 0x9F
+     - 4
+     - 0x01
+     - Partition Number
+   * - 0xA3
+     - 8
+     - 0x22
+     - Partition Start
+   * - 0xAB
+     - 8
+     - 0x2710000
+     - Partition Size
+   * - 0xB3
+     - 16
+     - 0x00, 0x9A, 0xE3, 0x15, 0xD2, 0x1D, 0x00, 0x10, 0x8D, 0x7F, 0x00, 0xA0, 0xC9, 0x24, 0x08, 0xFC
+     - Partition Signature
+   * - 0xC3
+     - 1
+     - 0x02
+     - Partition Format – GPT
+   * - 0xC4
+     - 1
+     - 0x02
+     - Signature Type – GUID
+   * - 0xC5
+     - 1
+     - 0xFF
+     - Generic Device Path Header – End of Hardware Device Path
+   * - 0xC6
+     - 1
+     - 0xFF
+     - Sub-Type – End of Entire Device Path
+   * - 0xC7
+     - 2
+     - 0x04
+     - Length – 4 bytes
 
 
 .. _media-device-path:
@@ -4758,15 +5000,23 @@ This section describes the various types of option parameter values.
        | SubType: 31 (DNS)
      - | Dns(DnsServerIp[, DnsServerIp...])  
        | DnsServerIp is optional. It is the IP address of DNS server.
-   * - | Type: 3 (Messaging Device Path)  
-       | SubType: 32 (REST Service)
-     - | RestService(RestExServiceType, AccessMode)    
+   * - | Type: 3 (Messaging Device Path)
+       | SubType: 32 (NVDIMM Service)
+     - | RestService(RestExServiceType, AccessMode)
+   * - | Type: 3 (Messaging Device Path)
+       | SubType: 33 (REST Service)
+     - | RestService(RestExServiceType, AccessMode)
        | 
        | For vendor-specific REST service:  
        | RestService(RestExServiceType, AccessMode, 
        | VendorRestServiceGuid, 
        | VendorDefinedData)  
        | RestExServiceType is 0xff in this case.
+   * - | Type: 3 (Messaging Device Path)
+       | SubType: 34 (NVMe-oF Namespace)
+     - | NVMEoF(SubsystemNQN, NID)
+       | SubsystemNQN – Maximum 224 byte unique subsystem identifier including null termination in compliance with the NVM Express® Base Specification.
+       | NID – Globally unique identifier defined by the value of the Namespace Identifier (NID) defined by the Namespace Identification Descriptor from the NVM Express® Base Specification.
    * - | Type: 4 (Media Device Path)  
        | (when subtype is not recognized)
      - | MediaPath(subtype, data)  

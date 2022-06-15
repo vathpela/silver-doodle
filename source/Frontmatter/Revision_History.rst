@@ -8,7 +8,7 @@ Revision History
    :class: longtable
    :widths: 10 58 32
 
-   **Revision** | **Mantis # / Description** | **Affected Content**
+   **Revision** | **Mantis# - Description** | **Affected Content**
    2.10 | 2205 - Enabling SHA-384/SHA-512 signing scheme for Authenticated Variables | :numref:`using-the-efi-variable-authentication-2-descriptor`
    2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
    2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`
@@ -20,6 +20,7 @@ Revision History
    2.10 | 2292 - Forward Control Flow Guard Instruction runtime indicator | :numref:`efi-memory-attributes-table`
    2.10 | 2313 - Add LoongArch architecture support to UEFI specification | :numref:`loongarch-platforms`
    2.10 | 2315 - Add NVM Express over Fabrics messaging device path AND NVMe Trademark updates | :numref:`block-translation-table-btt-background`, :numref:`nvme-over-fabric-namespace-device-path-format`, :numref:`nvme-over-fabric-namespace-device-path`, :numref:`nvme-over-fabric-namespace-device-path-example`, :numref:`device-node-table`, :numref:`efi-nvm-express-pass-thru-protocol-passthru`
+   2.10 | 2317 - Title | :numref:`confidential-computing`.
    2.10 | 2318 - Update boot requirement for RISC-V platform | :numref:`handoff-state-5`
    2.10 | 2320 - Remove EBBR Conformance profile | :numref:`efi_conformance_profile_table`
 

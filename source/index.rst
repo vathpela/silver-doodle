@@ -54,7 +54,8 @@ UEFI Specification 2.9
    35_HII_Configuration_Processing_and_Browser_Protocol
    36_User_Identification
    37_Secure_Technologies
-   38_Micellaneous_Protocols
+   38_Confidential_Computing
+   39_Micellaneous_Protocols
 
 .. toctree::
    :name: appendices

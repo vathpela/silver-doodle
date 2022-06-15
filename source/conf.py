@@ -29,9 +29,9 @@ copyright = '2021, UEFI Forum, Inc.'
 author = 'UEFI Forum, Inc.'
 
 # The short X.Y version
-version = '6.4'
+version = '2.10'
 # The full version, including alpha/beta/rc tags
-release = '6.4'
+release = '2.10'
 
 
 # -- General configuration ---------------------------------------------------

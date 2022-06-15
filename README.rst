@@ -35,13 +35,19 @@ At this point you could submit changes to the GitHub repository without any furt
 Running local builds
 ======================
 
+For Intel Employees: In any of the installation steps below, if you are receiving errors such as "Could not retrieve install package information" or "Timeout Reached" and you are working remotely: try turning your Intel VPN on/off (the opposite of whatever it was previously). Different computers are configured in different ways, which is why toggling the VPN connection is recommended if encountering installation troubles.
+
 7. Get Python 3 from https://www.python.org/downloads/. 
 
-   - If you're installing on Windows, be sure to check the box for “Add Python 3.x to PATH”, or you’ll have to manually edit your Windows Environment Variables (PATH settings) to include your Python application directory. 
+   - If you're installing on Windows, be sure to check the box for “Add Python to environment variables”, or you’ll have to manually edit your Windows   Environment Variables (PATH settings) to include your Python application directory.
+
+      - If you do not want to manually go in and change the PATH variable, you can run the Python installer again (the .exe file) and click on "Modify" then the "Next" button and that will get you to the Advanced Option page. Check the box that says "Add Python to environment variables" next to it and click "Install" to add Python to the PATH env variable
 
 8. Install the Sphinx documentation generator and related tools per instructions at https://www.sphinx-doc.org/en/master/usage/installation.html .
 
-   - Also install the "ReadTheDocs Sphinx Theme" by running the command-line instruction "pip install sphinx_rtd_theme" (see https://sphinx-rtd-theme.readthedocs.io/en/stable/). 
+   - Also install the "ReadTheDocs Sphinx Theme" by running the command-line instruction "pip install sphinx_rtd_theme==0.3.0" (see https://sphinx-rtd-theme.readthedocs.io/en/stable/). 
+
+      - For now, a deprecated version of sphinx_rtd_theme (0.3.0) must be installed due to a conflict with the CSS in the source files and the handling of the CSS in the newest ReadTheDocs theme package
 
 9. Install Perl using https://www.activestate.com/products/perl/downloads/. 
 

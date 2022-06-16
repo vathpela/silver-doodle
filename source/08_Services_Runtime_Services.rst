@@ -152,7 +152,7 @@ The Table below lists the variable services functions described in this section:
 
 **Variable Services Functions**
 
-.. list-table:: 
+.. list-table:: Variable Services Functions
    :name: variable-services-functions
    :widths: 15 30 75 
    :class: longtable 
@@ -1848,7 +1848,7 @@ A capsule which has the CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE *Flag* must have CAP
 
 **Flag Firmware Behavior**
 
-.. list-table:: 
+.. list-table:: Flag Firmware Behavior
    :name: flag-firmware-behavior
    :widths: 40 45 
 

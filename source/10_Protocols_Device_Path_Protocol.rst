@@ -689,6 +689,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: Fibre Channel Ex Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: fibre-channel-ex-device-path
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -956,6 +957,7 @@ PciRoot(0)/PCI(31,2)/USB(0,0).
 .. list-table:: USB Device Path Examples
    :widths: 5 5 5 30
    :class: longtable
+   :name: usb-device-path-examples
 
    * - **Byte Offset**
      - **Byte length**
@@ -1730,6 +1732,7 @@ The UART messaging device path defined in the EFI 1.02 specification does not co
 .. list-table:: UART Flow Control Messaging Device Path
    :widths: 10 5 5 40
    :class: longtable
+   :name: uart-flow-control-messaging-device-path
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2793,6 +2796,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: SD Device Path
    :widths: 10 10 10 30
+   :name: sd-device-path
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3543,6 +3547,7 @@ The Media Protocol Device Path is used to denote the protocol that is being used
 .. list-table:: Media Protocol Media Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: media-protocol-media-device-path
 
    * - **Mnemonic**
      - **Byte Offset**

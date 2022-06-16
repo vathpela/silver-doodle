@@ -453,9 +453,10 @@ This standard uses the prefixes defined in the International System of Units (SI
 
 **SI prefixes**
 
-.. list-table:: 
+.. list-table:: SI Prefixes
    :widths: 15 30 15 15
-   :class: longtable  
+   :class: longtable 
+   :name: si-prefixes  
 
    * - 10\ :sup:`3`\ 
      - 1,000
@@ -477,9 +478,10 @@ This standard uses the binary prefixes defined in ISO/IEC 80000-13 Quantities an
 **Binary prefixes**
 
 
-.. list-table:: 
+.. list-table:: Binary Prefixes
    :widths: 15 30 15 45
-   :class: longtable   
+   :class: longtable
+   :name: binary-prefixes  
 
    * - **Factor** 
      - **Factor**

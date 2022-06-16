@@ -2628,7 +2628,7 @@ This function reads a UDP packet from a network interface. The data contents are
 
 **Destination IP Filter Operation**
 
-.. list-table:: 
+.. list-table:: Destination IP Filter Operation
    :name: destination-ip-filter-operation
    :widths: 5 5 5 45
    :class: longtable

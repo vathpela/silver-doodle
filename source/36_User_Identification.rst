@@ -1993,9 +1993,10 @@ This section describes the different user information and the format of the data
 
 **Record values and descriptions**
 
-.. list-table:: 
+.. list-table:: Record Values and Descriptions
    :widths: 45 5 45  
    :class: longtable
+   :name: record-values-and-descriptions-table
 
    * - **Name**
      - **Value**
@@ -2255,8 +2256,9 @@ This record describes access permission for use in configuring the platform usin
 
 **Standard values for access to configure the platform**
 
-.. list-table:: 
+.. list-table:: Standard Values for Access to Configure the Platform
    :widths: 45 45
+   :name: standard-values-for-access-to-configure-the-platform-table
 
    * - *EFI_USER_INFO_ACCESS_SETUP_ADMIN_GUID*
      - System administrator only.

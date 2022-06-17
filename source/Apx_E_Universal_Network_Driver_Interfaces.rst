@@ -17,9 +17,10 @@ Definitions
 
 **E-1 Definitions**
 
-.. list-table:: 
+.. list-table:: Definitions
    :widths: 15 75
    :class: longtable
+   :name: definitions-apx-e
 
    * - Term
      - Definition
@@ -75,7 +76,7 @@ When implementing PXE services, protocols, ROMs or drivers, it is a good idea to
 
 **Referenced Specifications**
 
-.. list-table:: 
+.. list-table:: Referenced Specifications
    :name: referenced-specifications-1
    :widths: 15 75
 
@@ -256,7 +257,7 @@ The !PXE structure for S/W UNDI can be loaded into system memory from one of thr
 .. _pxe-structure-field-definitions:
 
 .. list-table:: **!PXE Structure Field Definitions**
-   :name: 
+   :name: pxe-structure-field-definitions-1
    :widths: 15 15 75
    :class: longtable
 

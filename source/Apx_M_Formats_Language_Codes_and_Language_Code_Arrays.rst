@@ -21,8 +21,9 @@ The preferred representation of a language code is done via an RFC 4646 language
 
 **Alias codes supported in addition to RFC 4646**
 
-.. list-table::
+.. list-table:: Alias Codes Supported in Addition to RFC 4646
    :widths: 15 45
+   :name: alias-codes-supported-in-addition-to-rfc-4646
 
    * - **RFC string** 
      - **Supported Alias String**

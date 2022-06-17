@@ -333,6 +333,145 @@ List of Tables
 
 - :numref:`localization-issues` :ref:`localization-issues`
 - :numref:`information-for-types-of-storage` :ref:`information-for-types-of-storage`
+- :numref:`common-control-codes-for-font-display-information` :ref:`common-control-codes-for-font-display-information`
+- :numref:`guidelines-for-uefi-system-fonts` :ref:`guidelines-for-uefi-system-fonts`
+- :numref:`truth-table-mapping-a-single-question-to-three-configuration-settings` :ref:`truth-table-mapping-a-single-question-to-three-configuration-settings`
+- :numref:`multiple-configuration-settings-example-2` :ref:`multiple-configuration-settings-example-2`
+- :numref:`values` :ref:`values`
+- :numref:`package-types` :ref:`package-types`
+- :numref:`block-types` :ref:`block-types`
+- :numref:`ifr-opcodes` :ref:`ifr-opcodes`
+- :numref:`varstoretype-descriptions` :ref:`varstoretype-descriptions`
+- :numref:`animation-block-types` :ref:`animation-block-types`
+
+**Chapter 34**
+
+
+
+**Chapter 35**
+
+- :numref:`callback-behavior-hii-configuration-processing-and-browser-protocol` :ref:`callback-behavior-hii-configuration-processing-and-browser-protocol`
+
+**Callback 36**
+
+- :numref:`record-values-and-descriptions-table` :ref:`record-values-and-descriptions-table`
+- :numref:`standard-values-for-access-to-configure-the-platform-table` :ref:`standard-values-for-access-to-configure-the-platform-table`
+
+**Chapter 37**
+
+- :numref:`efi-hash-algorithms` :ref:`efi-hash-algorithms`
+- :numref:`identical-hash-results` :ref:`identical-hash-results`
+- :numref:`algorithms-that-may-be-used-with-efi-hash2-protocol` :ref:`algorithms-that-may-be-used-with-efi-hash2-protocol`
+- :numref:`encryption-algorithm-properties` :ref:`encryption-algorithm-properties`
+- :numref:`details-of-supported-signature-format` :ref:`details-of-supported-signature-format`
+
+
+**Appendix A**
+
+- :numref:`efi-guid-format-apxA-guid-and-time-formats` :ref:`efi-guid-format-apxA-guid-and-time-formats`
+- :numref:`text-representation-relationships-apxA-guid-and-time-formats` :ref:`text-representation-relationships-apxA-guid-and-time-formats`
+
+
+**Appendix B**
+
+- :numref:`efi-scan-codes-for-efi-simple-text-input-protocol` :ref:`efi-scan-codes-for-efi-simple-text-input-protocol`
+- :numref:`efi-scan-codes-for-efi-simple-text-input-ex-protocol` :ref:`efi-scan-codes-for-efi-simple-text-input-ex-protocol`
+- :numref:`control-sequences-to-implement-efi-simple-text-input-protocol` :ref:`control-sequences-to-implement-efi-simple-text-input-protocol`
+
+**Appendix C**
+
+- :numref:`legacy-floppy-device-path` :ref:`legacy-floppy-device-path`
+- :numref:`ide-disk-device-path` :ref:`ide-disk-device-path`
+- :numref:`secondary-root-pci-bus-with-pci-to-pci-bridge-device-path` :ref:`secondary-root-pci-bus-with-pci-to-pci-bridge-device-path`
+
+
+**Appendix D**
+
+- :numref:`efi-status-code-ranges-apx-d-status-codes` :ref:`efi-status-code-ranges-apx-d-status-codes`
+- :numref:`efi-status-success-codes-high-bit-clear-apx-d-status-codes` :ref:`efi-status-success-codes-high-bit-clear-apx-d-status-codes`
+- :numref:`efi-status-error-codes-high-bit-set-apx-d-status-codes` :ref:`efi-status-error-codes-high-bit-set-apx-d-status-codes`
+- :numref:`efi-status-warning-codes-high-bit-clear-apx-d-status-codes` :ref:`efi-status-warning-codes-high-bit-clear-apx-d-status-codes`
+
+
+**Appendix E**
+
+- :numref:`definitions-apx-e` :ref:`definitions-apx-e`
+- :numref:`referenced-specifications-1` :ref:`referenced-specifications-1`
+- :numref:`driver-types-pros-and-cons` :ref:`driver-types-pros-and-cons`
+- :numref:`pxe-structure-field-definitions-1` :ref:`pxe-structure-field-definitions-1`
+- :numref:`undi-cdb-field-definitions` :ref:`undi-cdb-field-definitions`
+
+**Appendix F**
+
+**Appendix G**
+
+**Appendix H**
+
+**Appendix I**
+
+**Appendix J**
+
+- :numref:`ebc-virtual-machine-opcode-summary` :ref:`ebc-virtual-machine-opcode-summary`
+
+
+**Appendix L**
+
+- :numref:`protocol-name-changes` :ref:`protocol-name-changes`
+- :numref:`revision-identifier-name-changes` :ref:`revision-identifier-name-changes`
+
+
+**Appendix M**
+
+- :numref:`alias-codes-supported-in-addition-to-rfc-4646` :ref:`alias-codes-supported-in-addition-to-rfc-4646`
+
+**Appendix N**
+
+- :numref:`error-record-header` :ref:`error-record-header`
+- :numref:`error-record-header-flags` :ref:`error-record-header-flags`
+- :numref:`error-status-fields` :ref:`error-status-fields`
+- :numref:`error-types` :ref:`error-types`
+- :numref:`section-descriptor-format` :ref:`section-descriptor-format`
+- :numref:`processor-generic-error-section` :ref:`processor-generic-error-section`
+- :numref:`processor-error-record` :ref:`processor-error-record`
+- :numref:`ia32x64-processor-error-information-structure-1` :ref:`ia32x64-processor-error-information-structure-1`
+- :numref:`ia32-x64-cache-check-structure-1` :ref:`ia32-x64-cache-check-structure-1`
+- :numref:`ia32-x64-tlb-check-structure-1` :ref:`ia32-x64-tlb-check-structure-1`
+- :numref:`ia32-x64-bus-check-structure-1` :ref:`ia32-x64-bus-check-structure-1`
+- :numref:`ia32-x64-ms-check-field-description-1` :ref:`ia32-x64-ms-check-field-description-1`
+- :numref:`ia32-x64-processor-context-information` :ref:`ia32-x64-processor-context-information`
+- :numref:`ia32-register-state` :ref:`ia32-register-state`
+- :numref:`x64-register-state` :ref:`x64-register-state`
+- :numref:`arm-processor-error-section-format` :ref:`arm-processor-error-section-format`
+- :numref:`arm-processor-error-information-structure` :ref:`arm-processor-error-information-structure`
+- :numref:`arm-tlb-error-structure` :ref:`arm-tlb-error-structure`
+- :numref:`arm-bus-error-structure` :ref:`arm-bus-error-structure`
+- :numref:`arm-processor-error-context-information-headerstructure` :ref:`arm-processor-error-context-information-headerstructure`
+- :numref:`armv8-aarch32-gprs-type` :ref:`armv8-aarch32-gprs-type`
+- :numref:`arm-aarch32-el1-context-system-registers-type-1` :ref:`arm-aarch32-el1-context-system-registers-type-1`
+- :numref:`arm-aarch32-el2-context-system-registers-type-2` :ref:`arm-aarch32-el2-context-system-registers-type-2`
+- :numref:`arm-aarch32-secure-context-system-registers-type-3` :ref:`arm-aarch32-secure-context-system-registers-type-3`
+- :numref:`armv8-aarch64-gprs-type-4` :ref:`armv8-aarch64-gprs-type-4`
+- :numref:`arm-aarch64-el1-context-system-registers-type-5` :ref:`arm-aarch64-el1-context-system-registers-type-5`
+- :numref:`arm-aarch64-el2-context-system-registers-type-6` :ref:`arm-aarch64-el2-context-system-registers-type-6`
+- :numref:`arm-aarch64-el3-context-system-registers-type-7` :ref:`arm-aarch64-el3-context-system-registers-type-7`
+- :numref:`arm-misc.-context-system-register-(type-8)---singleregister-entry` :ref:`arm-misc.-context-system-register-(type-8)---singleregister-entry`
+- :numref:`memory-error-record` :ref:`memory-error-record`
+- :numref:`memory-error-record-2` :ref:`memory-error-record-2`
+- :numref:`pci-express-error-record` :ref:`pci-express-error-record`
+- :numref:`pci/pci-x-bus-error-section` :ref:`pci/pci-x-bus-error-section`
+- :numref:`pci/pci-x-component-error-section` :ref:`pci/pci-x-component-error-section`
+- :numref:`firmware-error-record-reference-format` :ref:`firmware-error-record-reference-format`
+- :numref:`dmar-generic-errors` :ref:`dmar-generic-errors`
+- :numref:`intel®-vt-for-directed-i/o-specific-dmar-errors` :ref:`intel®-vt-for-directed-i/o-specific-dmar-errors`
+- :numref:`iommu-specific-dmar-errors` :ref:`iommu-specific-dmar-errors`
+- :numref:`ccix-per-log-error-record` :ref:`ccix-per-log-error-record`
+- :numref:`cxl-protocol-error-section` :ref:`cxl-protocol-error-section`
+- :numref:`cxl-component-event-log-record` :ref:`cxl-component-event-log-record`
+
+**Appendix O**
+
+- :numref:`uefi-table-structure-apx-o-uefi-acpi-table` :ref:`uefi-table-structure-apx-o-uefi-acpi-table`
+- :numref:`smm-communication-acpi-table-apx-o-uefi-acpi-table` :ref:`smm-communication-acpi-table-apx-o-uefi-acpi-table`
 
 .. raw:: latex
 

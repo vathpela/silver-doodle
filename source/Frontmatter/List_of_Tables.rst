@@ -1,5 +1,13 @@
-List of Tables
-----------------
+.. only:: html
+
+	List of Tables
+	----------------
+
+
+.. only:: latex
+
+	**List of Tables**
+
 
 .. chapter 1
 

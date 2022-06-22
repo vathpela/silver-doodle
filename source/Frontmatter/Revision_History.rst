@@ -1,5 +1,12 @@
-Revision History
-------------------
+.. only:: html
+   
+   Revision History
+   ------------------
+
+.. only:: latex
+   
+   **Revision History**
+
 
 **Changes in this release**
 

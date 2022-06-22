@@ -1,5 +1,12 @@
-List of Figures
------------------
+.. only:: html
+
+   List of Figures
+   -----------------
+
+.. only:: latex
+   
+   **List of Figures**
+
 .. 01_Introduction
 
 :numref:`uefi-conceptual-overview` :ref:`uefi-conceptual-overview`

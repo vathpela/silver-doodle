@@ -4459,18 +4459,20 @@ The text representation of a device path (or text device path) consists of one o
 
 Spaces are not allowed at any point within the device path, except when contained in double quotes ("). The '|'' (bar), '<'' (less than) and '>'' (greater than) characters are likewise reserved for use by the shell.
 
+.. only:: html
 
-.. figure:: Images/Protocols_Device_Path_Protocol-2.png
-   :width: 400 px
-   :name: device-path-text-representation
+  .. figure:: Images/Protocols_Device_Path_Protocol-2.png
+     :width: 400 px
+     :name: device-path-text-representation
 
-   **Device Path Text Representation**
+     **Device Path Text Representation**
 
 
 There are two types of text device nodes : file-name/directory or canonical. Canonical text device nodes are prefixed by an option name consisting of only alphanumerical characters, followed by a parenthesis, followed by option-specific parameters separated by a ‘,’ (comma). File names and directories have no prefixes.
 
+.. only:: html
 
-.. figure:: Images/Protocols_Device_Path_Protocol-3.png
+  .. figure:: Images/Protocols_Device_Path_Protocol-3.png
    :width: 400%
    :name: text-device-node-names
 
@@ -4498,12 +4500,13 @@ Which could also be written::
 
 Since UID is an optional parameter.
 
+.. only:: html
 
-.. figure:: Images/Protocols_Device_Path_Protocol-4.png
-   :width: 800 px
-   :name: device-node-option-names
+  .. figure:: Images/Protocols_Device_Path_Protocol-4.png
+     :width: 800 px
+     :name: device-node-option-names
 
-   **Device Node Option Names**
+     **Device Node Option Names**
 
 
 .. _text-device-node-reference:

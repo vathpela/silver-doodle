@@ -3,6 +3,7 @@
 Appendix H — Compression Source Code
 =====================================
 
+
 .. code-block::
 
    /*++
@@ -744,6 +745,8 @@ Appendix H — Compression Source Code
     mNext[r] = mPos;
 
    }
+
+.. code-block::
 
    STATIC
    VOID

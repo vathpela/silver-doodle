@@ -2421,7 +2421,7 @@ Vendors may define and use additional GUIDs for other serial device types.
 
 .. figure:: Images/Protocols_Console_Support-2.png
    :width: 85%
-   :name: Serial-Device-Identification-river-Relationships
+   :name: Serial-Device-Identification-Driver-Relationships
 
    Serial Device Identification Driver Relationships
 

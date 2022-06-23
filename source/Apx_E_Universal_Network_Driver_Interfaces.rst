@@ -406,6 +406,7 @@ How commands are written and status is checked varies a little depending on the 
 
 .. figure:: Images/Universal_Network_Driver_Interfaces-4.png
    :width: 200%
+   :name: issuing-undi-commands-1
    
    Issuing UNDI Commands
 

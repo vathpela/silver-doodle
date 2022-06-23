@@ -1553,9 +1553,10 @@ This section contains the remaining function definitions for runtime services no
 
 **Miscellaneous Runtime Services**
 
-.. list-table::
+.. list-table:: Miscellaneous Runtime Services
    :widths: 10 10 40
    :class: longtable
+   :name: miscellaneous-runtime-services-1
 
    * - Name
      - Type
@@ -1944,7 +1945,7 @@ The following algorithm must be used to find multiple capsules in a single scatt
 
 .. figure:: Images/Services_Runtime_Services-2.png
    :width: 100% 
-   :name: scatter-gather-list-of-efi-capsule-block-descriptor-structures:
+   :name: scatter-gather-list-of-efi-capsule-block-descriptor-structures
 
    Scatter-Gather List of EFI_CAPSULE_BLOCK_DESCRIPTOR Structures
 

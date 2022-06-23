@@ -515,6 +515,7 @@ None
 
 .. figure:: Images/Secure_Technologies-2.png
    :width: 85%
+   :name: hash-workflow
 
    **Hash workflow**
 

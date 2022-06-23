@@ -170,6 +170,7 @@ The PCI Device Path entry must be preceded by an ACPI Device Path entry that uni
 
 .. list-table:: PCI Device Path
    :widths: 20 5 5 30
+   :name: pci-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -204,8 +205,9 @@ $$$$$$$$$$$$$$$$$$
 
 **Pccard Device Path**
 
-.. list-table:: 
+.. list-table::  PCCARD Device Path
    :widths: 20 5 5 30
+   :name: pccard-device-path-1
 
 
    * - **Mnemonic**
@@ -239,6 +241,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: Memory Mapped Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: memory-mapped-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -282,6 +285,7 @@ The Vendor Device Path allows the creation of vendor-defined Device Paths. A ven
 .. list-table:: Vendor-Defined Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: vendor-defined-device-path
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -317,6 +321,7 @@ $$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: Controller Device Path 
    :widths: 10 10 10 30
    :class: longtable
+   :name: controller-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -352,6 +357,7 @@ The Device Path for a Baseboard Management Controller (BMC) host interface.
 .. list-table:: BMC Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: bmc-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -405,6 +411,7 @@ The _HID and _CID fields in the ACPI Device Path node and Expanded ACPI Device P
 .. list-table:: ACPI Device Path
    :widths: 10 5 5 30
    :class: longtable 
+   :name: acpi-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -493,6 +500,7 @@ The _ADR device path is used to contain video output device attributes to suppor
 .. list-table:: ACPI _ADR Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: acpi-adr-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -532,6 +540,7 @@ This device path describes an NVDIMM device using the ACPI 6.0 specification def
 .. list-table:: NVDIMM Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: nvdimm-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -575,6 +584,7 @@ $$$$$$$$$$$$$$$$$
 .. list-table:: ATAPI Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: atapi-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -617,6 +627,7 @@ $$$$$$$$$$$$$$$$
 .. list-table:: SCSI Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: scsi-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -653,6 +664,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: Fibre Channel Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: fibre-channel-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -878,6 +890,7 @@ $$$$$$$$$$$$$$$$
 .. list-table:: 1394 Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: 1394-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -916,6 +929,7 @@ $$$$$$$$$$$$$$$$
 .. list-table:: USB Device Paths
    :widths: 10 5 5 30
    :class: longtable
+   :name: usb-device-paths-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1155,6 +1169,7 @@ $$$$$$$$$$$$$$$$
 
 .. list-table:: SATA Device Path
    :widths: 20 5 5 30
+   :name: sata-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1256,6 +1271,7 @@ For some classes of devices, such as USB Mass Storage, it is necessary to specif
 .. list-table:: Device Logical Unit
    :widths: 10 5 5 30
    :class: longtable
+   :name: device-logical-unit-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1335,6 +1351,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: I :sub:`2` O Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: i2o-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1366,6 +1383,7 @@ $$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: MAC Address Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: mac-address-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1404,6 +1422,7 @@ Previous versions of the specification only defined a 19 byte IPv4 device path. 
 .. list-table:: IPv4 Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: ipv4-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1464,6 +1483,7 @@ $$$$$$$$$$$$$$$$
 .. list-table:: IPv6 Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: ipv6-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1525,6 +1545,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: VLAN device path node
    :widths: 10 5 5 30
    :class: longtable
+   :name: vlan-device-path-node-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1556,6 +1577,7 @@ $$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: InfiniBand Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: infiniband-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1612,6 +1634,7 @@ $$$$$$$$$$$$$$$$$
 .. list-table:: UART Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: uart-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1670,6 +1693,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: Vendor-Defined Messaging Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: vendor-defined-messaging-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2009,6 +2033,7 @@ $$$$$$$$$$$$$$$$$
 .. list-table:: iSCSI Device Path Node (Base Information)
    :widths: 10 5 5 30
    :class: longtable
+   :name: iscsi-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2674,10 +2699,10 @@ Some examples for the Device Path for the case the boot device connected to iSCS
 NVM Express namespace messaging device path node
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-
 .. list-table:: NVM Express Namespace Device Path
    :widths: 10 5 5 30
    :class: longtable
+   :name: nvm-express-namespace-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2828,6 +2853,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: EFI Bluetooth Device Path
    :widths: 10 10 10 30
    :class: longtable
+   :name: efi-bluetooth-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2856,11 +2882,10 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
 Wireless Device Path
 $$$$$$$$$$$$$$$$$$$$$
 
-
-
-.. list-table::Wi-Fi Device Path 
-   :name: wi-fi-device-path
+.. list-table:: Wi-Fi Device Path 
    :widths: 10 10 10 30
+   :class: longtable
+   :name: wifi-device-path
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -2926,6 +2951,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: EFI BluetoothLE Device Path
    :widths: 20 10 10 30
    :class: longtable
+   :name: efi-bluetoothle-device-path-1
 
 
    * - **Mnemonic**
@@ -2963,7 +2989,8 @@ $$$$$$$$$$$$$$$
 
 .. list-table:: DNS Device Path
    :widths: 10 10 10 30
-   :class: longtable  
+   :class: longtable
+   :name: dns-device-path-1  
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3432,6 +3459,7 @@ The CD-ROM Media Device Path is used to define a system partition that exists on
 .. list-table:: CD-ROM Media Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: cd-rom-media-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3471,6 +3499,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: Vendor-Defined Media Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: vendor-defined-media-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3506,6 +3535,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$
 .. list-table:: File Path Media Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: file-path-media-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3580,9 +3610,10 @@ This type is used by systems implementing the UEFI PI Specification to describe 
 
 
 
-.. list-table:: PIWG Firmware Volume Device Path
+.. list-table:: PIWG Firmware File Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: piwg-firmware-file-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3617,6 +3648,7 @@ This type is used by systems implementing the UEFI PI Specification to describe 
 .. list-table:: PIWG Firmware Volume Device Path
    :widths: 20 5 5 30
    :class: longtable
+   :name: piwg-firmware-volume-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3651,7 +3683,8 @@ This device path node specifies a range of offsets relative to the first byte av
 
 .. list-table:: Relative Offset Range
    :widths: 10 10 10 30
-   :class: longtable 
+   :class: longtable
+   :name: relative-offset-range-1 
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -3778,6 +3811,7 @@ This Device Path is used to describe the booting of non-EFI-aware operating syst
 .. list-table:: BIOS Boot Specification Device Path
    :widths: 10 5 5 30
    :class: longtable 
+   :name: bios-boot-specification-device-path-1
 
    * - **Mnemonic**
      - **Byte Offset**

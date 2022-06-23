@@ -14,6 +14,7 @@ UEFI Specification 2.10
    Frontmatter/List_of_Figures.rst
 
 .. toctree::
+   :name: MainContent
    :numbered:
    :maxdepth: 4
 

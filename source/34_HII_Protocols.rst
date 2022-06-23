@@ -712,6 +712,7 @@ This function returns the glyph information of character in the specific font fa
 
 .. figure:: Images/HII_Protocols-2.png
    :width: 85%
+   :name: glyph-example
 
    **Glyph Example**
 

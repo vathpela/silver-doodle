@@ -236,7 +236,7 @@ The forms data encodes how to store the changes per configuration question. The 
 
 .. figure:: Images/HII-12.png
    :width: 130%  
-   :name: platform-data-storge 
+   :name: platform-data-storage 
 
    **Platform Data Storage**
 
@@ -464,6 +464,7 @@ This specification describes how a UEFI driver or application may present a form
 
 .. figure:: Images/HII-14.png
    :width: 70%
+   :name: forms-based-interface-example
 
    **Forms-based Interface Example**
 
@@ -477,6 +478,7 @@ The Forms Browser provides a forms-based user interface which understands how to
 
 .. figure:: Images/HII-15.png
    :width: 100% 
+   :name: platform-configuration-overview-2
 
    **Platform Configuration Overview**
 
@@ -1691,6 +1693,7 @@ In order to facilitate localization, users reference strings by an identifier un
 
 .. figure:: Images/HII-18.png
    :width: 85%
+   :name: string-identifiers-1
 
    **String Identifiers**
 ..
@@ -2005,6 +2008,7 @@ The figure below shows how fonts interact with the HII database and UEFI drivers
 
 .. figure:: Images/HII-19.png 
    :width: 100%
+   :name: fonts-HII
 
    Fonts 
 
@@ -2411,19 +2415,22 @@ Note that the need for the forms processor to call into an alternate component d
 
 
 .. figure:: Images/HII-30.png
-   :width: 60%  
+   :width: 60%
+   :name: typical-froms-processor-decisions-necessitating-a-callback-1  
 
    **Typical Forms Processor Decisions Necessitating a Callback (1)**
 
 
 .. figure:: Images/HII-31.png
    :width: 60%
+   :name: typical-froms-processor-decisions-necessitating-a-callback-2
 
    **Typical Forms Processor Decisions Necessitatinga Callback (2)**
 
 
 .. figure:: Images/HII-32.png
    :width: 60% 
+   :name: typical-froms-processor-decisions-necessitating-a-callback-3
 
    **Typical Forms Processor Decisions Necessitatinga Callback (3)**
 
@@ -2529,6 +2536,7 @@ So, in order to change the configuration method to the value of 1 would require 
 
 .. figure:: Images/HII-36.png
    :width: 100%
+   :name: EFI-IFR-from-set-question-changes
 
    **EFI IFR Form Set Question Changes**
 

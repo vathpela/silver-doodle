@@ -1,5 +1,13 @@
-List of Tables
-----------------
+.. only:: html
+
+	List of Tables
+	----------------
+
+
+.. only:: latex
+
+	**List of Tables**
+
 
 .. chapter 1
 
@@ -38,9 +46,9 @@ List of Tables
 
 - :numref:`legacy-mbr` :ref:`legacy-mbr`
 - :numref:`legacy-mbr-partition-record` :ref:`legacy-mbr-partition-record`
-- :numref:`protective-mbr` :ref:`protective-mbr`
+- :numref:`protective-mbr-1` :ref:`protective-mbr-1`
 - :numref:`protective-mbr-partition-record-protecting-the-entire-disk` :ref:`protective-mbr-partition-record-protecting-the-entire-disk`
-- :numref:`gpt-header` :ref:`gpt-partition-entry`
+- :numref:`gpt-partition-entry` :ref:`gpt-partition-entry`
 - :numref:`defined-gpt-partition-entry-partition-type-guids` :ref:`defined-gpt-partition-entry-partition-type-guids`
 - :numref:`defined-gpt-partition-entry-attributes` :ref:`defined-gpt-partition-entry-attributes`
 
@@ -68,7 +76,7 @@ List of Tables
 - :numref:`hardware-error-record-persistence-variables` :ref:`hardware-error-record-persistence-variables`
 - :numref:`time-services-functions` :ref:`time-services-functions`
 - :numref:`virtual-memory-functions` :ref:`virtual-memory-services`
-- :numref:`miscellaneous-runtime-services` :ref:`miscellaneous-runtime-services`
+- :numref:`miscellaneous-runtime-services-1` :ref:`miscellaneous-runtime-services-1`
 - :numref:`flag-firmware-behavior` :ref:`flag-firmware-behavior`
 - :numref:`variables-using-efi-capsule-report-guid` :ref:`variables-using-efi-capsule-report-guid`
 
@@ -79,62 +87,62 @@ List of Tables
 
 - :numref:`generic-device-path-node-structure` :ref:`generic-device-path-node-structure`
 - :numref:`device-path-end-structures` :ref:`device-path-end-structures`
-- :numref:`pci-device-path` :ref:`pci-device-path`
-- :numref:`pccard-device-path` :ref:`pccard-device-path`
-- :numref:`memory-mapped-device-path` :ref:`memory-mapped-device-path`
-- :numref:`vendor-device-path` :ref:`vendor-device-path`
-- :numref:`controller-device-path` :ref:`controller-device-path`
-- :numref:`bmc-device-path` :ref:`bmc-device-path`
-- :numref:`acpi-device-path` :ref:`acpi-device-path`
+- :numref:`pci-device-path-1` :ref:`pci-device-path-1`
+- :numref:`pccard-device-path-1` :ref:`pccard-device-path-1`
+- :numref:`memory-mapped-device-path-1` :ref:`memory-mapped-device-path-1`
+- :numref:`vendor-defined-device-path` :ref:`vendor-defined-device-path`
+- :numref:`controller-device-path-1` :ref:`controller-device-path-1`
+- :numref:`bmc-device-path-1` :ref:`bmc-device-path-1`
+- :numref:`acpi-device-path-1` :ref:`acpi-device-path-1`
 - :numref:`expanded-acpi-device-path` :ref:`expanded-acpi-device-path`
-- :numref:`acpi-adr-device-path` :ref:`acpi-adr-device-path`
-- :numref:`nvdimm-device-path` :ref:`nvdimm-device-path`
-- :numref:`atapi-device-path` :ref:`atapi-device-path`
-- :numref:`scsi-device-path` :ref:`scsi-device-path`
-- :numref:`fibre-channel-device-path` :ref:`fibre-channel-device-path`
+- :numref:`acpi-adr-device-path-1` :ref:`acpi-adr-device-path-1`
+- :numref:`nvdimm-device-path-1` :ref:`nvdimm-device-path-1`
+- :numref:`atapi-device-path-1` :ref:`atapi-device-path-1`
+- :numref:`scsi-device-path-1` :ref:`scsi-device-path-1`
+- :numref:`fibre-channel-device-path-1` :ref:`fibre-channel-device-path-1`
 - :numref:`fibre-channel-ex-device-path` :ref:`fibre-channel-ex-device-path`
 - :numref:`fibre-channel-ex-device-path-example` :ref:`fibre-channel-ex-device-path-example`
-- :numref:`1394-device-path` :ref:`1394-device-path`
-- :numref:`usb-device-paths` :ref:`usb-device-paths`
+- :numref:`1394-device-path-1` :ref:`1394-device-path-1`
+- :numref:`usb-device-paths-1` :ref:`usb-device-paths-1`
 - :numref:`usb-device-path-examples` :ref:`usb-device-path-examples`
 - :numref:`another-usb-device-path-example` :ref:`another-usb-device-path-example`
-- :numref:`sata-device-path` :ref:`sata-device-path`
+- :numref:`sata-device-path-1` :ref:`sata-device-path-1`
 - :numref:`usb-wwid-device-path` :ref:`usb-wwid-device-path`
-- :numref:`device-logical-unit` :ref:`device-logical-unit`
+- :numref:`device-logical-unit-1` :ref:`device-logical-unit-1`
 - :numref:`usb-class-device-path` :ref:`usb-class-device-path`
-- :numref:`i2o-device-path` :ref:`i2o-device-path`
-- :numref:`mac-address-device-path` :ref:`mac-address-device-path`
-- :numref:`ipv4-device-path` :ref:`ipv4-device-path`
-- :numref:`ipv6-device-path` :ref:`ipv6-device-path`
-- :numref:`infiniband-device-path` :ref:`infiniband-device-path`
-- :numref:`uart-device-path` :ref:`uart-device-path`
-- :numref:`vendor-defined-messaging-device-path` :ref:`vendor-defined-messaging-device-path`
+- :numref:`i2o-device-path-1` :ref:`i2o-device-path-1`
+- :numref:`mac-address-device-path-1` :ref:`mac-address-device-path-1`
+- :numref:`ipv4-device-path-1` :ref:`ipv4-device-path-1`
+- :numref:`ipv6-device-path-1` :ref:`ipv6-device-path-1`
+- :numref:`infiniband-device-path-1` :ref:`infiniband-device-path-1`
+- :numref:`uart-device-path-1` :ref:`uart-device-path-1`
+- :numref:`vendor-defined-messaging-device-path-1` :ref:`vendor-defined-messaging-device-path-1`
 - :numref:`uart-flow-control-messaging-device-path` :ref:`uart-flow-control-messaging-device-path`
 - :numref:`sas-messaging-device-path-structure` :ref:`sas-messaging-device-path-structure`
 - :numref:`sas-extended-messaging-device-path-structure` :ref:`sas-extended-messaging-device-path-structure`
-- :numref:`iscsi-device-path` :ref:`iscsi-device-path`
+- :numref:`iscsi-device-path-1` :ref:`iscsi-device-path-1`
 - :numref:`ipv4-configuration` :ref:`ipv4-configuration`
 - :numref:`ipv6-configuration` :ref:`ipv6-configuration`
-- :numref:`nvm-express-namespace-messaging-device-path-node` :ref:`nvm-express-namespace-messaging-device-path-node`
+- :numref:`nvm-express-namespace-device-path-1` :ref:`nvm-express-namespace-device-path-1`
 - :numref:`uri-device-path` :ref:`uri-device-path`
 - :numref:`ufs-device-path` :ref:`ufs-device-path`
 - :numref:`sd-device-path` :ref:`sd-device-path`
-- :numref:`efi-bluetooth-device-path` :ref:`efi-bluetooth-device-path`
-- :numref:`wireless-device-path` :ref:`wireless-device-path`
+- :numref:`efi-bluetooth-device-path-1` :ref:`efi-bluetooth-device-path-1`
+- :numref:`wifi-device-path` :ref:`wifi-device-path`
 - :numref:`emmc-device-path` :ref:`emmc-device-path`
-- :numref:`efi-bluetoothle-device-path` :ref:`efi-bluetoothle-device-path`
-- :numref:`dns-device-path` :ref:`dns-device-path`
+- :numref:`efi-bluetoothle-device-path-1` :ref:`efi-bluetoothle-device-path-1`
+- :numref:`dns-device-path-1` :ref:`dns-device-path-1`
 - :numref:`nvdimm-namespace-device-path` :ref:`nvdimm-namespace-device-path`
 - :numref:`hard-drive-media-device-path` :ref:`hard-drive-media-device-path`
-- :numref:`cd-rom-media-device-path` :ref:`cd-rom-media-device-path`
-- :numref:`vendor-defined-media-device-path` :ref:`vendor-defined-media-device-path`
-- :numref:`file-path-media-device-path` :ref:`file-path-media-device-path`
+- :numref:`cd-rom-media-device-path-1` :ref:`cd-rom-media-device-path-1`
+- :numref:`vendor-defined-media-device-path-1` :ref:`vendor-defined-media-device-path-1`
+- :numref:`file-path-media-device-path-1` :ref:`file-path-media-device-path-1`
 - :numref:`media-protocol-media-device-path` :ref:`media-protocol-media-device-path`
-- :numref:`piwg-firmware-file` :ref:`piwg-firmware-file`
-- :numref:`piwg-firmware-volume` :ref:`piwg-firmware-volume`
-- :numref:`relative-offset-range` :ref:`relative-offset-range`
+- :numref:`piwg-firmware-file-device-path-1` :ref:`piwg-firmware-file-device-path-1`
+- :numref:`piwg-firmware-volume-device-path-1` :ref:`piwg-firmware-volume-device-path-1`
+- :numref:`relative-offset-range-1` :ref:`relative-offset-range-1`
 - :numref:`ram-disk-device-path` :ref:`ram-disk-device-path`
-- :numref:`bios-boot-specification-device-path` :ref:`bios-boot-specification-device-path`
+- :numref:`bios-boot-specification-device-path-1` :ref:`bios-boot-specification-device-path-1`
 - :numref:`acpi-crs-to-efi-device-path-mapping` :ref:`acpi-crs-to-efi-device-path-mapping`
 - :numref:`efi-device-path-option-parameter-values` :ref:`efi-device-path-option-parameter-values`
 - :numref:`device-node-table` :ref:`device-node-table`
@@ -337,7 +345,7 @@ List of Tables
 - :numref:`guidelines-for-uefi-system-fonts` :ref:`guidelines-for-uefi-system-fonts`
 - :numref:`truth-table-mapping-a-single-question-to-three-configuration-settings` :ref:`truth-table-mapping-a-single-question-to-three-configuration-settings`
 - :numref:`multiple-configuration-settings-example-2` :ref:`multiple-configuration-settings-example-2`
-- :numref:`values` :ref:`values`
+- :numref:`values-1` :ref:`values-1`
 - :numref:`package-types` :ref:`package-types`
 - :numref:`block-types` :ref:`block-types`
 - :numref:`ifr-opcodes` :ref:`ifr-opcodes`
@@ -359,7 +367,7 @@ List of Tables
 
 **Chapter 37**
 
-- :numref:`efi-hash-algorithms` :ref:`efi-hash-algorithms`
+- :numref:`efi-hash-algorithms-1` :ref:`efi-hash-algorithms-1`
 - :numref:`identical-hash-results` :ref:`identical-hash-results`
 - :numref:`algorithms-that-may-be-used-with-efi-hash2-protocol` :ref:`algorithms-that-may-be-used-with-efi-hash2-protocol`
 - :numref:`encryption-algorithm-properties` :ref:`encryption-algorithm-properties`

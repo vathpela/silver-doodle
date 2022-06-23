@@ -287,6 +287,7 @@ Figure 5.2 (below) shows an example of a GPT disk layout with four partitions wi
 
 .. figure:: Images/GUID_Partition_Table_Format-3.png
   :width: 150%
+  :name: GPT-disk-layout-with-protective-MBR
 
   GPT disk layout with protective MBR
 
@@ -296,6 +297,7 @@ exceeds LBA 0xFFFFFFFF.
 
 .. figure:: Images/GUID_Partition_Table_Format-4.png
   :width: 150%
+  :name: GPT-disk-layout-with-protective-MBR-on-a-diskwith-capacity
 
   GPT disk layout with protective MBR on a diskwith capacity \> LBA 0xFFFFFFFF
 

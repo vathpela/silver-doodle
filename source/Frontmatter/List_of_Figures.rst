@@ -1,10 +1,19 @@
-List of Figures
------------------
-.. 01_Introduction
+.. only:: html
+
+   List of Figures
+   -----------------
+
+.. only:: latex
+   
+   **List of Figures**
+
+
+**Chapter 1**
 
 :numref:`uefi-conceptual-overview` :ref:`uefi-conceptual-overview`
 
-.. 02_Overview
+
+**Chapter 2**
 
 :numref:`booting-sequence` :ref:`booting-sequence`
 
@@ -35,7 +44,7 @@ List of Figures
 :numref:`software-service-relationships` :ref:`software-service-relationships`
 
 
-.. 05_GUID_Partition_Table_Format
+**Chapter 5**
 
 :numref:`MBRDisk-Layout-with-legacy-MBR-example` :ref:`MBRDisk-Layout-with-legacy-MBR-example`
 
@@ -45,7 +54,8 @@ List of Figures
 
 :numref:`GUID-Partition-Table-GPT-example` :ref:`GUID-Partition-Table-GPT-example`
 
-.. 06_Block_Transition_Table_Layout
+
+**Chapter 6**
 
 :numref:`btt-layout-in-a-btt-arena` :ref:`btt-layout-in-a-btt-arena`
 
@@ -57,17 +67,22 @@ List of Figures
 
 :numref:`btt-write-path-overview` :ref:`btt-write-path-overview`
 
-.. 07_Services_Boot_Services
+
+**Chapter 7**
 
 :numref:`device-handle-to-protocol-handler-mapping` :ref:`device-handle-to-protocol-handler-mapping`
 
 :numref:`handle-database` :ref:`handle-database`
 
-.. 08_Services_Runtime_Services
+
+**Chapter 8**
 
 :numref:`scatter-gather-list-of-efi-capsule-block-descriptor-structures` :ref:`scatter-gather-list-of-efi-capsule-block-descriptor-structures`
 
-.. 10_Protocols_Device_Path_Protocol
+**Chapter 9**
+
+
+**Chapter 10**
 
 :numref:`device-path-text-representation` :ref:`device-path-text-representation`
 
@@ -75,17 +90,20 @@ List of Figures
 
 :numref:`device-node-option-names` :ref:`device-node-option-names`
 
-.. 11_Protocols_UEFI_Driver_Model
+
+**Chapter 11**
 
 :numref:`driver-health-status-states-protocols-uefi-driver-model` :ref:`driver-health-status-states-protocols-uefi-driver-model`
 
-.. 12_Protocols_Console_Support
+
+**Chapter 12**
 
 :numref:`Serial-Device-Identification-Driver-Relationships` :ref:`Serial-Device-Identification-Driver-Relationships`
 
 :numref:`software-blt-buffer` :ref:`software-blt-buffer`
 
-.. 13_Protocols_Media_Access
+
+**Chapter 13**
 
 :numref:`nesting-of-legacy-mbr-partition-records` :ref:`nesting-of-legacy-mbr-partition-records`
 
@@ -93,7 +111,8 @@ List of Figures
 
 :numref:`Organization-of-the-Label-Storage-Area` :ref:`Organization-of-the-Label-Storage-Area`
 
-.. 14_Protocols_PCI_Bus_Support
+
+**Chapter 14**
 
 :numref:`host-bus-controllers` :ref:`host-bus-controllers`
 
@@ -133,13 +152,17 @@ List of Figures
 
 :numref:`Signed-and-Uncompressed-PCI-Driver-Image-Layout` :ref:`Signed-and-Uncompressed-PCI-Driver-Image-Layout`
 
-.. 15_Protocols_SCSI_Driver_Models_and_Bus_Support
+
+**Chapter 15**
 
 :numref:`device-handle-for-a-scsi-bus-controller` :ref:`device-handle-for-a-scsi-bus-controller`
 
 :numref:`child-handle-Created-by-a-SCSI-Bus-Driver` :ref:`child-handle-Created-by-a-SCSI-Bus-Driver`
 
-.. 17_Protocols_USB_Support
+
+**Chapter 16**
+
+**Chapter 17**
 
 :numref:`Software-Triggered-State-Transitions-of-a-USB-Host-Controller` :ref:`Software-Triggered-State-Transitions-of-a-USB-Host-Controller`
 
@@ -147,11 +170,13 @@ List of Figures
 
 :numref:`Sequence-of-Operations-with-Endpoint-Policy-Changes` :ref:`Sequence-of-Operations-with-Endpoint-Policy-Changes`
 
-.. 18_Protocols_Debugger_Support
+
+**Chapter 18**
 
 :numref:`Debug-Support-Table-Indirection-and-Pointer-Usage-protocols-debugger-support` :ref:`Debug-Support-Table-Indirection-and-Pointer-Usage-protocols-debugger-support`
 
-.. 19_Protocols_Compression_Algorithm_Specification
+
+**Chapter 19**
 
 :numref:`bit-sequence-of-compressed-data-protocols` :ref:`bit-sequence-of-compressed-data-protocols`
 
@@ -165,7 +190,13 @@ List of Figures
 
 :numref:`node-split-protocols` :ref:`node-split-protocols`
 
-.. 23_Firmware_Update_and_Reporting
+**Chapter 20**
+
+**Chapter 21**
+
+**Chapter 22**
+
+**Chapter 23**
 
 :numref:`firmware-image-with-no-authentication-support` :ref:`firmware-image-with-no-authentication-support`
 
@@ -179,7 +210,7 @@ List of Figures
 
 :numref:`Firmware-Management-and-Firmware-Image-Management-headers` :ref:`Firmware-Management-and-Firmware-Image-Management-headers`
 
-.. 24_Network_Protocols_SNP_PXE_BIS
+**Chapter 24**
 
 :numref:`IPv6-based-PXE-Boot-diagram` :ref:`IPv6-based-PXE-Boot-diagram`
 
@@ -195,7 +226,15 @@ List of Figures
 
 :numref:`http-boot-overall-flow` :ref:`http-boot-overall-flow`
 
-.. 29_Network_Protocols_ARP_and_DHCP
+**Chapter 25**
+
+**Chapter 26**
+
+**Chapter 27**
+
+**Chapter 28**
+
+**Chapter 29**
 
 :numref:`efi-rest-support-single-protocol` :ref:`efi-rest-support-single-protocol`
 
@@ -207,7 +246,11 @@ List of Figures
 
 :numref:`efi-rest-support-protocol-usages` :ref:`efi-rest-support-protocol-usages`
 
-.. 32_Secure_Boot_and_Driver_Signing
+**Chapter 30**
+
+**Chapter 31**
+
+**Chapter 32**
 
 :numref:`creating-a-digital-signature` :ref:`creating-a-digital-signature`
 
@@ -223,7 +266,7 @@ List of Figures
 
 :numref:`authorization-process-flow` :ref:`authorization-process-flow`
 
-.. 33_Human_Interface_Infrastructure
+**Chapter 33**
 
 :numref:`platform-configuration-overview` :ref:`platform-configuration-overview`
 
@@ -257,7 +300,7 @@ List of Figures
 
 :numref:`question-value-change-process` :ref:`question-value-change-process`
 
-:numref:`string-identifiers` :ref:`string-identifiers`
+:numref:`string-identifiers-1` :ref:`string-identifiers-1`
 
 :numref:`fonts-HII` :ref:`fonts-HII`
 
@@ -325,7 +368,7 @@ List of Figures
 
 :numref:`animation-information-encoded-in-blocks` :ref:`animation-information-encoded-in-blocks`
 
-.. 34_HII_Protocols
+**Chapter 34**
 
 :numref:`glyph-example` :ref:`glyph-example`
 
@@ -333,17 +376,19 @@ List of Figures
 
 :numref:`hii-keyboard-layout` :ref:`hii-keyboard-layout`
 
-.. 36_User_Identification
+**Chapter 35**
+
+**Chapter 36**
 
 :numref:`user-identity` :ref:`user-identity`
 
 :numref:`user-identity-manager` :ref:`user-identity-manager`
 
-.. 37_Secure_Technologies
+**Chapter 37**
 
 :numref:`hash-workflow` :ref:`hash-workflow`
 
-.. Apx_C_Device_Path_Examples
+**Appendix C**
 
 :numref:`example-computer-system` :ref:`example-computer-system`
 
@@ -351,13 +396,13 @@ List of Figures
 
 :numref:`efi-device-path-displayed-as-a-name-space` :ref:`efi-device-path-displayed-as-a-name-space`
 
-.. Apx_E_Universal_Network_Driver_Interfaces
+**Appendix E**
 
 :numref:`Network-Stacks-with-Three-Classes-of-Drivers` :ref:`Network-Stacks-with-Three-Classes-of-Drivers`
 
 :numref:`pxe-structures-for-hw-and-sw-undi` :ref:`pxe-structures-for-hw-and-sw-undi`
 
-:numref:`issuing-undi-commands` :ref:`issuing-undi-commands`
+:numref:`issuing-undi-commands-1` :ref:`issuing-undi-commands-1`
 
 :numref:`UNDI-Command-Descriptor-Block` :ref:`UNDI-Command-Descriptor-Block`
 
@@ -370,7 +415,7 @@ List of Figures
 :numref:`Queued-CDBs` :ref:`Queued-CDBs`
 
 
-.. Apx_N_Common_Platform_Error_Record
+**Appendix N**
 
 :numref:`error-record-format` :ref:`error-record-format`
 

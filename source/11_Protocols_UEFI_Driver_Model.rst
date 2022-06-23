@@ -2438,12 +2438,13 @@ The Driver Health Protocol is optionally produced by a driver that follows the E
 
 A controller that is managed by driver that follows the EFI Driver Model and produces the Driver Health Protocol must report the current health of the controllers that the driver is currently managing. The controller can initially be healthy, failed, require repair, or require configuration. If a controller requires configuration, and the user make configuration changes, the controller may then need to be reconnected or the system may need to be rebooted for the configuration changes to take effect. Figure 2-1 below shows all the possible health states of a controller, the set of initial states, the set of terminal states, and the legal transitions between the health states.
 
+.. only:: html
 
-.. figure:: Images/Protocols_UEFI_Driver_Model-2.png
-   :width: 85%
-   :name: driver-health-status-states-protocols-uefi-driver-model
+  .. figure:: Images/Protocols_UEFI_Driver_Model-2.png
+     :width: 85%
+     :name: driver-health-status-states-protocols-uefi-driver-model
 
-   Driver Health Status States
+     Driver Health Status States
 
 
 .. _efi-driver-health-protocol-gethealthstatus-protocols-uefi-driver-model:

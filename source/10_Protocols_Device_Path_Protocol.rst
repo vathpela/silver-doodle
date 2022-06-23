@@ -4489,9 +4489,9 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This section describes the basic rules for the text representation of device nodes and device paths. The formal grammar describing appears later.
 
-The text representation of a device path (or text device path) consists of one or more text device nodes, each preceded by a '/'’' or '\' character. The behavior of a device path where the first node is not preceded by one of these characters is undefined. Some implementations may treat it as a relative path from a current working directory.
+The text representation of a device path (or text device path) consists of one or more text device nodes, each preceded by a '/' or '\\' character. The behavior of a device path where the first node is not preceded by one of these characters is undefined. Some implementations may treat it as a relative path from a current working directory.
 
-Spaces are not allowed at any point within the device path, except when contained in double quotes ("). The '|'' (bar), '<'' (less than) and '>'' (greater than) characters are likewise reserved for use by the shell.
+Spaces are not allowed at any point within the device path, except when contained in double quotes (\"). The '|' (bar), '<' (less than) and '>' (greater than) characters are likewise reserved for use by the shell.
 
 .. only:: html
 

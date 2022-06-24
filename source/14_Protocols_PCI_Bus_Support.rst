@@ -26,7 +26,7 @@ A platform can be viewed as a set of processors and a set of core chipset compon
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-2.png
-   :width: 85% 
+   :width: 60% 
    :name: host-bus-controllers
 
    **Host Bus Controllers**
@@ -42,7 +42,7 @@ Section :numref:`pci-root-bridge-io-protocol` describes the PCI Root Bridge I/O 
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-3.png
-   :width: 85%
+   :width: 60%
    :name:  device-handle-for-a-pci-root-bridge-controller
 
    Device Handle for a PCI Root Bridge Controller 
@@ -60,7 +60,7 @@ See :ref:`desktop-system-with-one-pci-root-bridge` shows an example of a PCI Hos
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-4.png  
-   :width: 80%
+   :width: 60%
    :name: desktop-system-with-one-pci-root-bridge
 
    **Desktop System with One PCI Root Bridge**
@@ -70,7 +70,7 @@ Figure :ref:`server-system-with-four-pci-root-bridges` shows an example of a lar
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-5.png
-   :width: 90%
+   :width: 60%
    :name: server-system-with-four-pci-root-bridges
    
    **Server System with Four PCI Root Bridges**
@@ -80,7 +80,7 @@ The Figure :ref:`server-system-with-two-pci-segments` , below, shows an example 
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-6.png
-   :width: 80%
+   :width: 60%
    :name: server-system-with-two-pci-segments
   
    Server System with Two PCI Segments
@@ -90,7 +90,7 @@ The Figure, :ref:`server-system-with-two-pci-host-buses` , below, shows a server
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-7.png
-   :width: 85%
+   :width: 60%
    :name: server-system-with-two-pci-host-buses
 
    Server System with Two PCI Host Buses 
@@ -1802,7 +1802,7 @@ There are very few differences between a PCI Bus Driver and PCI Device Driver in
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-8.png
-   :width: 80%
+   :width: 60%
    :name: protocols-pci-bus-support-image-handle
 
    **Image Handle**
@@ -1812,7 +1812,7 @@ After a driver has been loaded with the Boot Service :ref:`efi_boot_services-loa
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-9.png
-   :width: 100%
+   :width: 60%
    :name: pci-driver-image-handle
 
    **PCI Driver Image Handle**
@@ -1853,7 +1853,7 @@ A PCI Bus Driver manages PCI Host Bus Controllers that can contain one or more P
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-10.png
-   :width: 80%
+   :width: 60%
    :name: pci-host-bus-controller
 
    PCI Host Bus Controller
@@ -1863,7 +1863,7 @@ The PCI Host Bus Controller shown above is abstracted in software with the PCI R
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-11.png
-   :width: 80%
+   :width: 60%
    :name: Device-Handle-for-a-PCI-Host-Bus-Controller
 
    Device Handle for a PCI Host Bus Controller
@@ -1880,7 +1880,7 @@ The *Start()* function tells the PCI Bus Driver to start managing a device handl
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-12.png
-   :width: 100%
+   :width: 60%
    :name: physical-pci-bus-structure
 
    Physical PCI Bus Structure  
@@ -1890,7 +1890,7 @@ The *Start()* function tells the PCI Bus Driver to start managing a device handl
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-13.png
-   :width: 100%
+   :width: 60%
    :name: Connecting-a-PCI-Bus-Driver
 
    Connecting a PCI Bus Driver  
@@ -1900,7 +1900,7 @@ The PCI Bus Driver has the option of creating all of its children in one call to
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-14.png
-   :width: 100%
+   :width: 60%
    :name: child-handle-created-by-a-pci-bus-driver 
 
    Child Handle Created by a PCI Bus Driver
@@ -1961,7 +1961,7 @@ The  :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model` functio
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-15.png
-   :width: 90%
+   :width: 60%
    :name: connecting-a-pci-device-driver
 
    Connecting a PCI Device Driver
@@ -4026,7 +4026,7 @@ Following are recommended layouts and flow charts for various types of driver si
 .. _unsigned-pci-driver-image-layout:
 
 .. figure:: Images/Protocols_PCI_Bus_Support-16.png
-   :width: 80%
+   :width: 60%
 
    Unsigned PCI Driver Image Layout
 
@@ -4035,7 +4035,7 @@ Figures :ref:`signed-and-compressed-pci-driver-image-flow` and :ref:`signed-and-
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-17.png
-   :width: 80%
+   :width: 60%
    :name: signed-and-compressed-pci-driver-image-flow
 
    Signed and Compressed PCI Driver Image Flow
@@ -4043,7 +4043,7 @@ Figures :ref:`signed-and-compressed-pci-driver-image-flow` and :ref:`signed-and-
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-18.png
-   :width: 80%
+   :width: 60%
    :name:  signed-and-compressed-pci-driver-image-layout
 
    Signed and Compressed PCI Driver Image Layout 
@@ -4055,7 +4055,7 @@ Figure :ref:`signed-but-not-compressed-pci-driver-image-flow` and Figure :ref:`s
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-19.png
-   :width: 90% 
+   :width: 60% 
    :name: Signed-but-not-Compressed-PCI-Driver-Image-Flow
 
    Signed but not Compressed PCI Driver Image Flow
@@ -4063,7 +4063,7 @@ Figure :ref:`signed-but-not-compressed-pci-driver-image-flow` and Figure :ref:`s
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-20.png
-   :width: 90%
+   :width: 60%
    :name: Signed-and-Uncompressed-PCI-Driver-Image-Layout
 
    Signed and Uncompressed PCI Driver Image Layout

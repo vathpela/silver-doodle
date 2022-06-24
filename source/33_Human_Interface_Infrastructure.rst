@@ -78,7 +78,7 @@ If they are stored as resources, then an editor can be used to modify the user i
 
 
 .. figure:: Images/HII-3.png
-   :width: 100%
+   :width: 60%
    :name: hii-resources-in-drivers-and-applications
 
    HII Resources In Drivers & Applications 
@@ -129,7 +129,7 @@ There are various scenarios where a platform component must interact in some fas
 
 
 .. figure:: Images/HII-7.png
-   :width: 100%
+   :width: 60%
    :name: User-and-Platform-Component-Interaction
 
    User and Platform Component Interaction
@@ -144,7 +144,7 @@ Various components listed in this specification are described in greater detail 
 
 
 .. figure:: Images/HII-8.png
-   :width: 100%
+   :width: 60%
    :name: user-interface-components
 
    User Interface Components
@@ -190,7 +190,7 @@ The ability to have the forms processing engine render content when directly con
 
 
 .. figure:: Images/HII-9.png
-   :width: 100%
+   :width: 60%
    :name: connected-forms-browser-processor
 
    Connected Forms Browser/Processor
@@ -205,7 +205,7 @@ By enabling the ability to import and export a platform’s settings, this infra
 
 
 .. figure:: Images/HII-10.png
-   :width: 100%
+   :width: 60%
    :name: disconnected-forms-browser-processor
 
    Disconnected Forms Browser/Processor
@@ -220,7 +220,7 @@ When it is desired that the forms data be used in the presence of an O/S, this s
 
 
 .. figure:: Images/HII-11.png
-   :width: 100%
+   :width: 60%
    :name: OS-Present-Forms-Browser-Processor
 
    O/S-Present Forms Browser/Processor
@@ -235,7 +235,7 @@ The forms data encodes how to store the changes per configuration question. The 
 
 
 .. figure:: Images/HII-12.png
-   :width: 130%  
+   :width: 75%  
    :name: platform-data-storage 
 
    **Platform Data Storage**
@@ -340,7 +340,7 @@ UEFI’s keyboard mapping loosely based definitions on ISO 9995. It bases the na
 
 .. figure:: Images/HII-13.png
    :name: keyboard-layout-image
-   :width: 120%
+   :width: 75%
 
    **Keyboard Layout**
 
@@ -477,7 +477,7 @@ The Forms Browser provides a forms-based user interface which understands how to
 
 
 .. figure:: Images/HII-15.png
-   :width: 100% 
+   :width: 60% 
    :name: platform-configuration-overview-2
 
    **Platform Configuration Overview**
@@ -2007,7 +2007,7 @@ The figure below shows how fonts interact with the HII database and UEFI drivers
 .. _fonts-1:
 
 .. figure:: Images/HII-19.png 
-   :width: 100%
+   :width: 60%
    :name: fonts-HII
 
    Fonts 
@@ -2461,7 +2461,7 @@ The figure below depicts the model used inside a common deployment of HII to man
 
 
 .. figure:: Images/HII-34.png
-   :width: 120%
+   :width: 75%
    :name: managing-human-interface-components
 
    Managing Human Interface Components
@@ -2505,7 +2505,7 @@ So, in order to change the configuration setting to the value of 1 would require
 
 
 .. figure:: Images/HII-35.png
-   :width: 100%
+   :width: 60%
    :name: efi-ifr-form-set-configuration
 
    EFI IFR Form Set configuration
@@ -2535,7 +2535,7 @@ So, in order to change the configuration method to the value of 1 would require 
 
 
 .. figure:: Images/HII-36.png
-   :width: 100%
+   :width: 60%
    :name: EFI-IFR-from-set-question-changes
 
    **EFI IFR Form Set Question Changes**
@@ -3171,7 +3171,7 @@ Glyph blocks of an unknown type should be skipped. If they cannot be skipped, th
 
 
 .. figure:: Images/HII-38.png
-   :width: 100%  
+   :width: 60%  
    :name: glyph-block-processing
 
    Glyph Block Processing
@@ -4498,7 +4498,7 @@ For each image identifier, the image information gives the bitmap and the releva
 
 
 .. figure:: Images/HII-44.png
-   :width: 50%
+   :width: 60%
    :name: image-information-encoded-in-blocks       
 
    Image Information Encoded in Blocks
@@ -8422,7 +8422,7 @@ An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An an
 
 .. figure:: Images/HII-49.png
    :name: password-flowchart-part-one  
-   :width: 1200px    
+   :width: auto
 
    Password Flowchart (part one)
 
@@ -8430,7 +8430,7 @@ An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An an
 
 .. figure:: Images/HII-50.png
    :name: password-flowchart-part-two
-   :width: 1200px 
+   :width: auto
 
    Password Flowchart (part two)
 

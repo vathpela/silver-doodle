@@ -1944,7 +1944,7 @@ The following algorithm must be used to find multiple capsules in a single scatt
 
 
 .. figure:: Images/Services_Runtime_Services-2.png
-   :width: 100% 
+   :width: 75%
    :name: scatter-gather-list-of-efi-capsule-block-descriptor-structures
 
    Scatter-Gather List of EFI_CAPSULE_BLOCK_DESCRIPTOR Structures

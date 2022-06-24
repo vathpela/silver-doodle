@@ -1264,7 +1264,6 @@ Second, an *EFI_CONFIGURATION_TABLE* is published that leads to a database of po
 
 
 .. figure:: Images/Protocols_Debugger_Support-2.png
-   :width: 100%
    :name: Debug-Support-Table-Indirection-and-Pointer-Usage
 
    Debug Support Table Indirection and Pointer Usage 

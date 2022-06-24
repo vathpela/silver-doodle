@@ -3219,7 +3219,7 @@ As PXE 2.1 specification describes step-by-step synopsis of the IPv4-based PXE p
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-2.png
-   :width: 100%
+   :width: 60%
    :name: IPv6-based-PXE-Boot-diagram
 
    IPv6-based PXE Boot
@@ -3283,7 +3283,7 @@ The netboot6 DHCP6 options may be supplied by the DHCP6 service or a Proxy DHCP6
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-3.png
-   :width: 100%
+   :width: 60%
    :name: netboot6-DHCP6-and-ProxyDHCP6-reside-on-the-same-server
 
    Netboot6 (DHCP6 and ProxyDHCP6 reside on the same server)
@@ -3292,7 +3292,7 @@ The Figure below, :ref:`IPv6-based-PXE-boot-DHCP6-and-ProxyDHCP6reside-on-the-di
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-4.png
-   :width: 100%
+   :width: 60%
    :name: IPv6-based-PXE-boot-DHCP6-and-ProxyDHCP6reside-on-the-different-server
 
    IPv6-based PXE boot (DHCP6 and ProxyDHCP6reside on the different server)
@@ -5057,7 +5057,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-5.png
-   :width: 100%
+   :width: 60%
    :name: http-boot-network-topology-concept-corporate-environment
 
    HTTP Boot Network Topology Concept -Corporate Environment
@@ -5083,7 +5083,7 @@ In a corporate environment, a standard DHCP server can be enhanced to support th
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-6.png
-   :width: 100%
+   :width: 60%
    :name: HTTP-Boot-Network-Topology-Concept2-Homeenvironments
 
    HTTP Boot Network Topology Concept2 — Homeenvironments
@@ -5179,7 +5179,7 @@ The concept of HTTP Boot message exchange sequence is as follows. The client ini
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-8.png
-   :width: 120% 
+   :width: 75% 
    :name: http-boot-overall-flow
 
    HTTP Boot Overall Flow 

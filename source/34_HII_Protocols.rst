@@ -2061,7 +2061,7 @@ The *EFI_HII_IMAGE_EX_PROTOCOL* uses *EFI_HII_IMAGE_DECODER_PROTOCOL* as follows
 
 
 .. figure:: Images/HII_Protocols-3.png
-   :width: 110%
+   :width: 75%
    :name: how-efi-hii-image-ex-protocol-uses-efi-hii-image-decoder-protocol
 
    How EFI_HII_IMAGE_EX_PROTOCOL uses EFI_HII_IMAGE_DECODER_PROTOCOL
@@ -3411,7 +3411,7 @@ Modifier
 See the figure below for which key corresponds to the values in the enumeration above. For example, *EfiKeyLCtrl* corresponds to the left control key in the lower-left corner of the keyboard, *EfiKeyFour* corresponds to the 4 key on the numeric keypad, and *EfiKeySLck* corresponds to the Scroll Lock key in the upper-right corner of the keyboard. 
 
 .. figure:: Images/HII_Protocols-4.png
-   :width: 100%
+   :width: 60%
    :name: hii-keyboard-layout
 
    **Keyboard Layout**

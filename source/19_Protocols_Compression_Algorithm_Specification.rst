@@ -57,7 +57,7 @@ In computer data representation, a byte is the minimum unit and there is no diff
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-2.png
-   :width: 100%
+   :width: 60%
    :name: bit-sequence-of-compressed-data-protocols
 
    Bit Sequence of Compressed Data
@@ -77,7 +77,7 @@ The overall structure of the compressed data is shown in   :ref:`compressed-data
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-3.png
-   :width: 100%
+   :width: 60%
    :name: compressed-data-structure-protocols
 
    **Compressed Data Structure**
@@ -127,7 +127,6 @@ The Block Header is composed of the tightly packed (no padding bits) fields desc
 
 
 .. list-table:: Block Header Fields
-   :widths: 10 5 45
    :name: block-header-fields-protocols
    :class: longtable
 
@@ -139,7 +138,7 @@ The Block Header is composed of the tightly packed (no padding bits) fields desc
      - | The size of this Block. Block Size is defined as the number of original characters plus the number of pointers that appear in the Block Body:
        |
        | Block Size = Number of Original Characters in the Block Body
-       | + Number of Pointers in the Block Body.
+       | \+ Number of Pointers in the Block Body.
    * - Extra Set Code Length Array Size
      - 5
      - | The number of code lengths in the Extra Set Code Length Array.
@@ -222,7 +221,7 @@ The Block Body is simply a mixture of Original Characters and Pointers, while ea
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-5.png
-   :width: 1000px
+   :width: 60%
    :name: block-body-protocols
 
    **Block Body**
@@ -323,7 +322,7 @@ The String Info Log is implemented as a set of search trees. These search trees 
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-6.png
-   :width: 100%
+   :width: 60%
    :name: string-info-log-search-tree-protocols
 
    String Info Log Search Tree

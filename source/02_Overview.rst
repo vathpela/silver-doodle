@@ -7,10 +7,9 @@ UEFI allows the extension of platform firmware by loading UEFI driver and UEFI a
 
 
 .. figure:: Images/Overview-2.png
-   :width: 100%
    :name: booting-sequence
 
-   **Booting Sequence**
+   *Booting Sequence*
 
 
 UEFI allows the consolidation of boot menus from the OS loader and platform firmware into a single platform firmware menu. These platform firmware menus will allow the selection of any UEFI OS loader from any partition on any boot medium that is supported by UEFI boot services. An UEFI OS loader can support multiple options that can appear on the user interface. It is also possible to include legacy boot options, such as booting from the A: or C: drive in the platform firmware boot menus.
@@ -409,7 +408,7 @@ The Figure below (:ref:`stack-after-addressofentrypoint-called-ia-32` )shows the
 
 
 .. figure:: Images/Overview-3.png
-   :width: 65%
+   :width: 60%
    :name: stack-after-addressofentrypoint-called-ia-32
 
    Stack After AddressOfEntryPoint Called, IA-32
@@ -529,10 +528,10 @@ UEFI uses the standard P64 C calling conventions that are defined for Itanium-ba
 
 
 .. figure:: Images/Overview-4.png
-   :width: 85%
+   :width: 60%
    :name: stack-after-addressofentrypoint-called-itanium-based-systems
 
-   Stack after AddressOfEntryPoint Called, Itanium-based Systems
+   *Stack after AddressOfEntryPoint Called, Itanium-based Systems*
 
 
 
@@ -1575,7 +1574,7 @@ The Figue below shows the construction of a protocol. The UEFI driver contains f
 
 
 .. figure:: Images/Overview-5.png
-   :width: 160% 
+   :width: 60% 
    :name: construction-of-a-protocol 
 
    Construction of a Protocol
@@ -1880,7 +1879,7 @@ The file for a driver image must be loaded from some type of media. This could i
 
 
 .. figure:: Images/Overview-8.png 
-   :width: 85%
+   :width: 65%
    :name: overview-driver-image-handle
 
    **Image Handle**
@@ -1890,7 +1889,7 @@ After a driver has been loaded with the boot service LoadImage(), it must be sta
 
 
 .. figure:: Images/Overview-9.png 
-   :width: 600 px
+   :width: 75%
    :name: driver-image-handle
 
    **Driver Image Handle**
@@ -1907,7 +1906,7 @@ A platform can be viewed as a set of processors and a set of core chipset compon
 
 
 .. figure:: Images/Overview-10.png 
-   :width: 85%
+   :width: 60%
    :name: host-bus-controller-1
 
    **Host Bus Controllers**
@@ -1917,7 +1916,7 @@ Each host bridge is represented in UEFI as a device handle that contains a Devic
 
 
 .. figure:: Images/Overview-11.png
-   :width: 85% 
+   :width: 60% 
    :name: pci-root-bridge-device-handle
 
    **PCI Root Bridge Device Handle**
@@ -1935,7 +1934,7 @@ A device driver is not allowed to create any new device handles. Instead, it ins
 
 
 .. figure:: Images/Overview-12.png
-   :width: 110%
+   :width: 75%
    :name: connecting-device-drivers
 
    **Connecting Device Drivers**
@@ -1957,10 +1956,10 @@ Bus drivers and device drivers are virtually identical from the UEFI Driver Mode
 
 
 .. figure:: Images/Overview-13.png
-   :width: 100%
    :name: connecting-bus-drivers
+   :width: 75%
 
-   Connecting Bus Drivers
+   *Connecting Bus Drivers*
 
 ..
 
@@ -1971,10 +1970,10 @@ A bus driver must install protocol interfaces onto every child handle that is cr
 
 
 .. figure:: Images/Overview-14.png
-   :width: 100%
    :name: child-device-handle-with-a-bus-specific-override
+   :width: 75%
 
-   Child Device Handle with a Bus Specific Override
+   *Child Device Handle with a Bus Specific Override*
 
 ..
 .. _platform-components:
@@ -2012,10 +2011,10 @@ Figure below, :ref:`software-service-relationships` , contains three examples sh
 
 
 .. figure:: Images/Overview-15.png
-   :width: 100%
    :name: software-service-relationships
+   :width: 75%
 
-   Software Service Relationships
+   *Software Service Relationships*
 
 
 Software Service Relationships The *EFI_SERVICE_BINDING_PROTOCOL* provides the mechanism that allows protocols to have more than one consumer. The *EFI_SERVICE_BINDING_PROTOCOL* is used with the *EFI_DRIVER_BINDING_PROTOCOL*. A UEFI driver that produces protocols that need to be available to more than one consumer at the same time will produce both the *EFI_DRIVER_BINDING_PROTOCOL* and the *EFI_SERVICE_BINDING_PROTOCOL*. This type of driver is a hybrid driver that will produce the *EFI_DRIVER_BINDING_PROTOCOL* in its driver entry point.

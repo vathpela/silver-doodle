@@ -1,5 +1,3 @@
-
-
 .. _firmware-update-and-reporting:
 
 Firmware Update and Reporting
@@ -332,7 +330,7 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
 
 
 .. figure:: Images/Firmware_Update_and_Reporting-4.png
-   :width: 100% 
+   :width: 60% 
    :name: firmware-image-with-dependency-authenticationsupport
 
    Firmware Image with Dependency/AuthenticationSupport
@@ -1549,14 +1547,14 @@ Generic EFI Capsule Body is defined in  :ref:`capsule-definition`. When an EFI C
 
 
 .. figure:: Images/Firmware_Update_and_Reporting-6.png
-   :width: 120%
+   :width: 75%
    :name: capsule-header-and-firmware-management-capsule-header
 
    Capsule Header and Firmware Management Capsule Header
 
 
 .. figure:: Images/Firmware_Update_and_Reporting-7.png 
-   :width: 150%
+   :width: 75%
    :name: Firmware-Management-and-Firmware-Image-Management-headers
 
    Firmware Management and Firmware Image Management headers

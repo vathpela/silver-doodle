@@ -16,7 +16,7 @@ The Figure below, :ref:`example-computer-system`, represents a hypothetical comp
 
 .. figure:: Images/Device_Path_Examples-2.png
    :name: example-computer-system
-   :width: 100%
+   :width: 60%
 
    **Example Computer System**
 
@@ -34,7 +34,7 @@ The Figure below is a partial ACPI name space for the system in the Figure :ref:
 
 .. figure:: Images/Device_Path_Examples-4.png
    :name: partial-acpi-name-space-for-example-system
-   :width: 100%
+   :width: 60%
 
    Partial ACPI Name Space for Example System
 
@@ -373,7 +373,7 @@ EFI Device Path as a Name Space
 The Figure below shows the EFI Device Path for the example system represented as a name space. The Device Path can be represented as a name space, but EFI does support manipulating the Device Path as a name space. You can only access Device Path information by locating the *DEVICE_PATH_INTERFACE* from a handle. Not all the nodes in a Device Path will have a handle.
 
 .. figure:: Images/Device_Path_Examples-5.png
-   :width: 110%
+   :width: 75%
    :name: efi-device-path-displayed-as-a-name-space
 
    EFI Device Path Displayed As a Name Space

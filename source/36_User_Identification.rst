@@ -41,7 +41,7 @@ Every time the user profile is modified, the User Identity Manager will signal t
 
 
 .. figure:: Images/User_Identification-2.png
-   :width: 800px 
+   :width: 65%
    :name: user-identity
 
    User Identity
@@ -184,7 +184,7 @@ This includes:
 
 
 .. figure:: Images/User_Identification-3.png
-   :width: 100%
+   :width: 60%
    :name: user-identity-manager
 
    User Identity Manager

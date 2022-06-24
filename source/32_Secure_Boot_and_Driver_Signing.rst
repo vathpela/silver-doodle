@@ -462,7 +462,7 @@ The signatures used for digital signing of UEFI executables are embedded directl
 
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-4.png
-   :width: 120%
+   :width: 75%
    :name: embedded-digital-certificates
 
    Embedded Digital Certificates
@@ -728,7 +728,7 @@ Secure Boot Mode transitions to User Mode or Deployed Mode shall take effect imm
 
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-5.png
-   :width: 120%
+   :width: 75%
    :name: secure-boot-modes 
 
    Secure Boot Modes
@@ -1356,7 +1356,7 @@ The following diagram illustrates the process for adding a new signature by the 
 
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-7.png
-   :width: 100%
+   :width: 60%
    :name: process-for-adding-a-new-signature-by-the-OS
 
    Process for Adding a New Signature by the OS

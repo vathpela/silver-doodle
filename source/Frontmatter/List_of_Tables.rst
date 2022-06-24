@@ -335,7 +335,6 @@
 - :numref:`chap-authentication-node-structure-using-radius` :ref:`chap-authentication-node-structure-using-radius`
 - :numref:`chap-authentication-node-structure-using-local-database` :ref:`chap-authentication-node-structure-using-local-database`
 - :numref:`pe-coff-certificates-types-and-uefi-signature-database-certificate-types` :ref:`pe-coff-certificates-types-and-uefi-signature-database-certificate-types`
-- :numref:`authorization-process-flow` :ref:`authorization-process-flow`
 
 **Chapter 33**
 
@@ -421,6 +420,7 @@
 
 - :numref:`ebc-virtual-machine-opcode-summary` :ref:`ebc-virtual-machine-opcode-summary`
 
+**Appendix K**
 
 **Appendix L**
 
@@ -480,6 +480,12 @@
 
 - :numref:`uefi-table-structure-apx-o-uefi-acpi-table` :ref:`uefi-table-structure-apx-o-uefi-acpi-table`
 - :numref:`smm-communication-acpi-table-apx-o-uefi-acpi-table` :ref:`smm-communication-acpi-table-apx-o-uefi-acpi-table`
+
+**Appendix P**
+
+**Appendix Q**
+
+**Appendix R**
 
 .. raw:: latex
 

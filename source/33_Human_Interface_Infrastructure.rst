@@ -4503,8 +4503,6 @@ For each image identifier, the image information gives the bitmap and the releva
 
    Image Information Encoded in Blocks
 
-
-
 **Prototype**
 
 .. code-block::
@@ -4515,9 +4513,7 @@ For each image identifier, the image information gives the bitmap and the releva
    }   EFI_HII_IMAGE_BLOCK;
   
 
-  
-The following table describes the different block types:  
-
+The following table describes the different block types:
 
 .. list-table:: Block Types
    :widths: 45 15 45 
@@ -10493,7 +10489,7 @@ Length
   Size of the animation block, in bytes, including the animation block header.
 
 BlockType2
-  The block type, as described in `Table 33-9 :ref:`TODO LINK 81028 in HII.rst`
+  The block type, as described in :numref:`block-types`
 
 
 **Discussion**

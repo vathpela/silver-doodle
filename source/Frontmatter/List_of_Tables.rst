@@ -209,7 +209,7 @@
 
 **Chapter 18**
 
-- :numref:`debugport-messaging-device-path-protocols-debugger-support` :ref:`debugport-messaging-device-path-protocols-debugger-support`
+- :numref:`debugport-messaging-device-path` :ref:`debugport-messaging-device-path`
 
 **Chapter 19**
 

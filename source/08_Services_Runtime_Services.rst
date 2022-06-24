@@ -203,7 +203,7 @@ VariableName
   A Null-terminated string that is the name of the vendor’s variable.
 
 VendorGuid 
-  A unique identifier for the vendor. Type EFI_GUID is defined in the  :ref:` efi-boot-services-installprotocolinterface` function description.
+  A unique identifier for the vendor. Type EFI_GUID is defined in the  :ref:`efi-boot-services-installprotocolinterface` function description.
 
 .. TODO: check link above
 

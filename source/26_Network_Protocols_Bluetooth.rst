@@ -768,12 +768,10 @@ This protocol provides service for Bluetooth L2CAP (Logical Link Control and Ada
      EFI_BLUETOOTH_IO_L2CAP_CONNECT             L2CapConnect;
      EFI_BLUETOOTH_IO_L2CAP_DISCONNECT          L2CapDisconnect;
      EFI_BLUETOOTH_IO_L2CAP_REGISTER_SERVICE\   L2CapRegisterService;
-   }   EFI_BLUETOOTH_IO_PROTOCOL;
-
-.. TODO: check line breaks in code above with Dick
+   }
+   EFI_BLUETOOTH_IO_PROTOCOL;
 
 **Parameters**
-
 
 GetDeviceInfo
  Get Bluetooth device Information. See theGetDeviceInfo()* function description.
@@ -1246,9 +1244,7 @@ Timeout
 
 **Description**
 
-**The L2CapSend() function** sends L2CAP layer message (excluding L2CAP header) to Bluetooth channel indicated by *Handle*. *Buffer* only holds information payload. (See in Bluetooth specification, L2CAP Data Packet Format for more detail.) Handle
-
-.. TODO is the paragraph above cut off??
+**The L2CapSend() function** sends L2CAP layer message (excluding L2CAP header) to Bluetooth channel indicated by *Handle*. *Buffer* only holds information payload. (See in Bluetooth specification, L2CAP Data Packet Format for more detail.)
 
 **Status Codes Returned**
 
@@ -1275,7 +1271,6 @@ Timeout
 
 BLUETOOTH_IO_PROTOCOL.L2CapReceive
 ##################################
-
 
 **Summary**
 
@@ -2371,19 +2366,17 @@ Context
 
 **Related Definitions**
 
-.. code-block:: 
+:: 
 
-  
    typedef
    EFI_STATUS
-   (EFIAPI    *EFI_BLUETOOTH_CONFIG_REGISTER_GET_LINK_KEY_CALLBACK_FUNCTION) (
-     IN EFI_BLUETOOTH_CONFIG_PROTOCOL              *This,
-   IN VOID                                         *Context,
-   IN BLUETOOTH_ADDRESS                            *BDAddr,
-     OUT UINT8                                     LinkKey[BLUETOOTH_HCI_LINK_KEY_SIZE]
+   (EFIAPI    *EFI_BLUETOOTH_CONFIG_REGISTER_GET_LINK_KEY_CALLBACK_FUNCTION)
+     (
+     IN EFI_BLUETOOTH_CONFIG_PROTOCOL  *This,
+     IN VOID                           *Context,
+     IN BLUETOOTH_ADDRESS              *BDAddr,
+     OUT UINT8                         LinkKey[BLUETOOTH_HCI_LINK_KEY_SIZE]
      );
-  
-.. TODO is there something missing in the code above? See original
 
 This
  Pointer to the *EFI_BLUETOOTH_CONFIG_PROTOCOL* instance.
@@ -2713,13 +2706,11 @@ Context
    typedef
    EFI_STATUS 
    (EFIAPI *EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_FUNCTION) (
-   IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL       *This,
-   IN VOID                                   *Data,
-   IN UINTN                                  DataLength,
-   IN VOID                                   *Context
-   );
-
-.. TODO should the 5 bottom lines above be indented? Not done in original. 
+     IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL       *This,
+     IN VOID                                   *Data,
+     IN UINTN                                  DataLength,
+     IN VOID                                   *Context
+     );
 
 This 
  Pointer to the EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL instance.
@@ -2772,18 +2763,15 @@ code-block::
 
    typedef
    EFI_STATUS
-   (EFIAPI *EFI_BLUETOOTH_ATTRIBUTE_REGISTER_FOR_SERVER_NOTIFICATION)(
-   IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL             *This,
-   IN EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER   *CallbackParameter,
-   IN EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_FUNCTION    Callback,
-   IN VOID                                         *Context
+   (EFIAPI   *EFI_BLUETOOTH_ATTRIBUTE_REGISTER_FOR_SERVER_NOTIFICATION)
+   (
+     IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL             *This,
+     IN EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER   *CallbackParameter,
+     IN EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_FUNCTION    Callback,
+     IN VOID                                         *Context
    );
 
-
-.. TODO: check the code above. No discernable indents in the original
-
 **Parameters**
-
 
 This
  Pointer to the EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL instance.
@@ -2797,11 +2785,9 @@ Callback
 Context
  Data passed into Callback function. It is optional parameter and may be NULL.
 
-
 **Description**
 
 **The RegisterForServerNotification() function** can be issued to request Bluetooth to register or unregister a server initiated message, such as notification or indication, on a characteristic value on remote server. It can only be done if the characteristic supports that operation.
-
 
 **Related Definitions**
 
@@ -2809,21 +2795,18 @@ Context
 
    typedef struct {
      UINT16               AttributeHandle;
-   } EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_NOTIFICATION;
+   }                      EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_NOTIFICATION;
    typedef struct {
      UINT16               AttributeHandle;
-   } EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_INDICATION;
+   }                      EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_INDICATION;
    typedef struct {
      UINT32               Version;
      UINT8                AttributeOpCode;
-    union {
-    EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_NOTIFICATION    Notification;
-    EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_INDICATION    Indication;
-    } Parameter;
-   } EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER;
-
-
-.. TODO:: check above code, indents barely discernable
+     union {
+       EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_NOTIFICATION    Notification;
+       EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_INDICATION      Indication;
+     } Parameter;
+   }                      EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER;
 
 Version
  The version of the structure. A value of zero represents the EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER structure as defined here. Future version of this specification may extend this data structure in a backward compatible way and increase the value of Version.
@@ -3017,7 +3000,7 @@ EndGroupHandle
 Header
  The header of this structure.
 
-.. code-block::
+::
 
    typedef struct {
      EFI_BLUETOOTH_ATTRIBUTE_HEADER     Header;
@@ -3026,12 +3009,10 @@ Header
      EFI_BLUETOOTH_UUID                 ServiceUuid;
    }  EFI_BLUETOOTH_GATT_INCLUDE_SERVICE_INFO;
 
-  
 Header
  The header of this structure.
 
-
-.. code-block::
+::
   
    typedef struct {
     EFI_BLUETOOTH_ATTRIBUTE_HEADER       Header;
@@ -3040,14 +3021,10 @@ Header
     EFI_BLUETOOTH_UUID                   CharacteristicUuid;
    } EFI_BLUETOOTH_GATT_CHARACTERISTIC_INFO;
 
-
-.. TODO: chnged haracteristicUuid (as shown in original) above to CharacteristicUuid okay?
-                 
 Header
  The header of this structure.
-  
 
-.. code-block::
+::
   
    typedef struct {
      EFI_BLUETOOTH_ATTRIBUTE_HEADER         Header;
@@ -3092,9 +3069,7 @@ Get Bluetooth device information.
      IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL      *This,
      OUT UINTN                                *DeviceInfoSize,
      OUT VOID                                 **DeviceInfo
-     );
-  
-.. TODO: please check correctness of indents above - hard to discern in the original
+   );
 
 **Parameters**
 

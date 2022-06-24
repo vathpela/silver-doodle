@@ -195,10 +195,9 @@ The Figure below shows the principal components of UEFI and their relationship t
 
 
 .. figure:: Images/Introduction-2.png  
-   :width: 100%
    :name: uefi-conceptual-overview
 
-   UEFI Conceptual Overview
+   **UEFI Conceptual Overview**
 
 
 

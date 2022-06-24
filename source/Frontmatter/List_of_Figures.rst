@@ -173,7 +173,7 @@
 
 **Chapter 18**
 
-:numref:`Debug-Support-Table-Indirection-and-Pointer-Usage-protocols-debugger-support` :ref:`Debug-Support-Table-Indirection-and-Pointer-Usage-protocols-debugger-support`
+:numref:`Debug-Support-Table-Indirection-and-Pointer-Usage` :ref:`Debug-Support-Table-Indirection-and-Pointer-Usage`
 
 
 **Chapter 19**

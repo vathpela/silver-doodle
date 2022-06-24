@@ -1879,7 +1879,7 @@ Provides a GUID and a data structure that can be used with :ref:`efi-file-protoc
 
 **GUID**
 
-.. code-block::
+::
 
   #define EFI_FILE_SYSTEM_VOLUME_LABEL_ID \
    {0xdb47d7d3,0xfe81,0x11d3,0x9a35,\
@@ -1893,16 +1893,14 @@ Provides a GUID and a data structure that can be used with :ref:`efi-file-protoc
    CHAR16                            VolumeLabel[];  
   } EFI_FILE_SYSTEM_VOLUME_LABEL;  
 
-  
 **Parameters**
 
 VolumeLabel
  The Null-terminated string that is the volume’s label.
 
-
 **Description**
 
-The EFI_FILE_SYSTEM_VOLUME_LABEL data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the  TODO LINK See :ref:`efi-boot-services-handleprotocol`  function to open the file system interface. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
+The EFI_FILE_SYSTEM_VOLUME_LABEL data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the :ref:`efi-boot-services-handleprotocol` function to open the file system interface. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
 
 
 .. _tape-boot-support:
@@ -7621,6 +7619,7 @@ If the above steps are interrupted unexpectedly, the recovery steps in Recovery 
 EFI UFS Device Config Protocol
 ------------------------------
 
+.. _EFI_UFS_DEVICE_CONFIG_PROTOCOL:
 
 EFI_UFS_DEVICE_CONFIG_PROTOCOL
 ##############################

@@ -501,7 +501,7 @@ Event
 
 
 EVT_TIMER 
-  The event is a timer event and may be passed to  `EFI_BOOT_SERVICES.SetTimer()`_ . Note that timers only function during boot services time.
+  The event is a timer event and may be passed to :ref:`efi-boot-services-settimer`. Note that timers only function during boot services time.
 
 EVT_RUNTIME 
   The event is allocated from runtime memory. If an event is to be signaled after the call to `EFI_BOOT_SERVICES.ExitBootServices()`_  the event’s data structure and notification function need to be allocated from runtime memory. For more information, see :ref:`setvirtualaddressmap` .
@@ -543,7 +543,7 @@ The *CreateEvent()* function creates a new event of type *Type* and returns it i
 
 Events exist in one of two states, "waiting" or "signaled." When an event is created, firmware puts it in the "waiting" state. When the event is signaled, firmware changes its state to "signaled" and, if *EVT_NOTIFY_SIGNAL* is specified, places a call to its notification function in a FIFO queue. There is a queue for each of the "basic" task priority levels defined in :ref:`event-timer-and-task-priority-services` ( *TPL_CALLBACK*, and *TPL_NOTIFY* ). The functions in these queues are invoked in FIFO order, starting with the highest priority level queue and proceeding to the lowest priority queue that is unmasked by the current TPL. If the current TPL is equal to or greater than the queued notification, it will wait until the TPL is lowered via :ref:`efi-boot-services-restoretpl` .
 
-In a general sense, there are two "types" of events, synchronous and asynchronous. Asynchronous events are closely related to timers and are used to support periodic or timed interruption of program execution. This capability is typically used with device drivers. For example, a network device driver that needs to poll for the presence of new packets could create an event whose type includes *EVT_TIMER* and then call the :ref:` EFI_BOOT_SERVICES.SetTimer` function. When the timer expires, the firmware signals the event. 
+In a general sense, there are two "types" of events, synchronous and asynchronous. Asynchronous events are closely related to timers and are used to support periodic or timed interruption of program execution. This capability is typically used with device drivers. For example, a network device driver that needs to poll for the presence of new packets could create an event whose type includes *EVT_TIMER* and then call the :ref:`efi-boot-services-settimer` function. When the timer expires, the firmware signals the event. 
 
 Synchronous events have no particular relationship to timers. Instead, they are used to ensure that certain activities occur following a call to a specific interface function. One example of this is the cleanup that needs to be performed in response to a call to the :ref:`efi-boot-services-exitbootservices` function. *ExitBootServices()* can clean up the firmware since it understands firmware internals, but it cannot clean up on behalf of drivers that have been loaded into the system. The drivers have to do that themselves by creating an event whose type is EVT_SIGNAL_EXIT_BOOT_SERVICES and whose notification function is a function within the driver itself. Then, when  ExitBootServices() has finished its cleanup, it signals each event of type EVT_SIGNAL_EXIT_BOOT_SERVICES.
 
@@ -2016,7 +2016,7 @@ If the last protocol interface is removed from a handle, the handle is freed and
 
 **EFI 1.10 Extension**
 
-The extension to this service directly addresses the limitations described in the section above. There may be some drivers that are currently consuming the protocol interface that needs to be uninstalled, so it may be dangerous to just blindly remove a protocol interface from the system. Since the usage of protocol interfaces is now being tracked for components that use the `EFI_BOOT_SERVICES.OpenProtocol()`_  and `EFI_BOOT_SERVICES.CloseProtocol()`_ . boot services, a safe version of this function can be implemented. Before the protocol interface is removed, an attempt is made to force all the drivers that are consuming the protocol interface to stop consuming that protocol interface. This is done by calling the boot service `EFI_BOOT_SERVICES.DisconnectController()`_ . for the driver that currently have the protocol interface open with an attribute of EFI_OPEN_PROTOCOL_BY_DRIVER or EFI_OPEN_PROTOCOL_BY_DRIVER | EFI_OPEN_PROTOCOL_EXCLUSIVE.
+The extension to this service directly addresses the limitations described in the section above. There may be some drivers that are currently consuming the protocol interface that needs to be uninstalled, so it may be dangerous to just blindly remove a protocol interface from the system. Since the usage of protocol interfaces is now being tracked for components that use the `EFI_BOOT_SERVICES.OpenProtocol()`_  and `EFI_BOOT_SERVICES.CloseProtocol()`_ . boot services, a safe version of this function can be implemented. Before the protocol interface is removed, an attempt is made to force all the drivers that are consuming the protocol interface to stop consuming that protocol interface. This is done by calling :ref:`efi-boot-services-disconnectcontroller` for the driver that currently have the protocol interface open with an attribute of EFI_OPEN_PROTOCOL_BY_DRIVER or EFI_OPEN_PROTOCOL_BY_DRIVER | EFI_OPEN_PROTOCOL_EXCLUSIVE.
 
 If the disconnect succeeds, then those agents will have called the boot service `EFI_BOOT_SERVICES.CloseProtocol()`_  to release the protocol interface. Lastly, all of the agents that have the protocol interface open with an attribute of EFI_OPEN_PROTOCOL_BY_HANDLE_PROTOCOL, EFI_OPEN_PROTOCOL_GET_PROTOCOL, or EFI_OPEN_PROTOCOL_TEST_PROTOCOL are closed. If there are any agents remaining that still have the protocol interface open, the protocol interface is not removed from the handle and EFI_ACCESS_DENIED is returned. In addition, all of the drivers that were disconnected with the boot service DisconnectController() earlier, are reconnected with the boot service  `EFI_BOOT_SERVICES.ConnectController()`_ . If there are no agents remaining that are consuming the protocol interface, then the protocol interface is removed from the handle as described above.
 
@@ -2482,7 +2482,7 @@ The following is the list of conditions that must be checked before this functio
 -  If *Attributes* is BY_DRIVER, and there are any items on the open list of the protocol interface with an attribute of BY_DRIVER, and *AgentHandle* is different than the agent handle in the open list item, then EFI_ACCESS_DENIED is returned.
 -  If *Attributes* is BY_DRIVER EXCLUSIVE, and there are any items on the open list of the protocol interface with an attribute of BY_DRIVER|EXCLUSIVE, and *AgentHandle* is the same agent handle in the open list item, then EFI_ALREADY_STARTED is returned.
 -  If *Attributes* is BY_DRIVER EXCLUSIVE, and there are any items on the open list of the protocol interface with an attribute of BY_DRIVER|EXCLUSIVE, and *AgentHandle* is different than the agent handle in the open list item, then EFI_ACCESS_DENIED is returned.
--  If *Attributes* is BY_DRIVER|EXCLUSIVE or EXCLUSIVE, and there is an item on the open list of the protocol interface with an attribute of BY_DRIVER, then the boot service `EFI_BOOT_SERVICES.DisconnectController()`_ is called for the driver on the open list. If there is an item in the open list of the protocol interface with an attribute of BY_DRIVER remaining after the DisconnectController() call has been made, EFI_ACCESS_DENIED is returned.
+-  If *Attributes* is BY_DRIVER|EXCLUSIVE or EXCLUSIVE, and there is an item on the open list of the protocol interface with an attribute of BY_DRIVER, then the boot service :ref:`efi-boot-services-disconnectcontroller` is called for the driver on the open list. If there is an item in the open list of the protocol interface with an attribute of BY_DRIVER remaining after the DisconnectController() call has been made, EFI_ACCESS_DENIED is returned.
 
 
 **Related Definitions**
@@ -2504,9 +2504,9 @@ The following is the list of legal values for the Attributes parameter, and how 
 
 **TEST_PROTOCOL** Used by a driver to test for the existence of a protocol interface on a handle. Interface is optional for this attribute value, so it is ignored, and the caller should only use the return status code. The caller is also not required to close the protocol interface with CloseProtocol().
 
-**BY_CHILD_CONTROLLER** Used by bus drivers to show that a protocol interface is being used by one of the child controllers of a bus. This information is used by the boot service  `EFI_BOOT_SERVICES.ConnectController()`_ to recursively connect all child controllers and by the boot service  `EFI_BOOT_SERVICES.DisconnectController()`_ to get the list of child controllers that a bus driver created.
+**BY_CHILD_CONTROLLER** Used by bus drivers to show that a protocol interface is being used by one of the child controllers of a bus. This information is used by the boot service  `EFI_BOOT_SERVICES.ConnectController()`_ to recursively connect all child controllers and by the boot service :ref:`efi-boot-services-disconnectcontroller` to get the list of child controllers that a bus driver created.
 
-**BY_DRIVER** Used by a driver to gain access to a protocol interface. When this mode is used, the driver’s Stop() function will be called by `EFI_BOOT_SERVICES.DisconnectController()`_ if the protocol interface is reinstalled or uninstalled. Once a protocol interface is opened by a driver with this attribute, no other drivers will be allowed to open the same protocol interface with the BY_DRIVER attribute.
+**BY_DRIVER** Used by a driver to gain access to a protocol interface. When this mode is used, the driver’s Stop() function will be called by :ref:`efi-boot-services-disconnectcontroller` if the protocol interface is reinstalled or uninstalled. Once a protocol interface is opened by a driver with this attribute, no other drivers will be allowed to open the same protocol interface with the BY_DRIVER attribute.
 
 **BY_DRIVER|EXCLUSIVE** Used by a driver to gain exclusive access to a protocol interface. If any other drivers have the protocol interface opened with an attribute of BY_DRIVER, then an attempt will be made to remove them with DisconnectController().
 
@@ -2562,7 +2562,7 @@ The following is the list of legal values for the Attributes parameter, and how 
    * - EFI_ACCESS_DENIED      
      - *Attributes* is BY_DRIVEREXCLUSIVE and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE whose agent handle is different than *AgentHandle*. 
    * - EFI_ACCESS_DENIED      
-     - *Attributes* is BY_DRIVEREXCLSUIVE or EXCLUSIVE and there are items in the open list with an attribute of BY_DRIVER that could not be removed when `EFI_BOOT_SERVICES.DisconnectController()`_  was called for that open item.              
+     - *Attributes* is BY_DRIVEREXCLSUIVE or EXCLUSIVE and there are items in the open list with an attribute of BY_DRIVER that could not be removed when :ref:`efi-boot-services-disconnectcontroller` was called for that open item.              
 
 
 **Examples**

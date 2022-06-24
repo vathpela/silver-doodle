@@ -227,7 +227,7 @@ All public interfaces of a UEFI module must follow the UEFI calling convention. 
 Data Types
 ##########
 
-See the table below which lists the common data types that are used in the interface definitions,  and  the following table, Modifiers for Common UEFI Data Types,  lists their modifiers. Unless otherwise specified all data types are naturally aligned. Structures are aligned on boundaries equal to the largest internal datum of the structure and internal data are implicitly padded to achieve natural alignment.
+See the table below which lists the common data types that are used in the interface definitions, and  the following table, Modifiers for Common UEFI Data Types, lists their modifiers. Unless otherwise specified all data types are naturally aligned. Structures are aligned on boundaries equal to the largest internal datum of the structure and internal data are implicitly padded to achieve natural alignment.
 
 The values of the pointers passed into or returned by the UEFI interfaces must provide natural alignment for the underlying types.
 
@@ -786,7 +786,7 @@ If ACPI is supported:
 
 -  ACPI tables loaded at runtime must be contained in memory of type EfiACPIMemoryNVS. The cacheability attributes for ACPI tables loaded at runtime should be defined in the UEFI memory map. If no information about the table location exists in the UEFI memory map, cacheability attributes may be obtained from ACPI memory descriptors. If no information about the table location exists in the UEFI memory map or ACPI memory descriptors, the table is assumed to be non-cached.
 
--  In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesData ,  EfiACPIReclaimMemory or EfiACPIMemoryNVS. Tables loaded at runtime must be contained in memory of type EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS.
+-  In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesData , EfiACPIReclaimMemory or EfiACPIMemoryNVS. Tables loaded at runtime must be contained in memory of type EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS.
 
 **Note**: *Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData*.
 
@@ -993,7 +993,7 @@ $$$$$$$$$$$$
      - **ARM Memory Type:  Meaning**
    * - EFI_MEMORY_UC (Not cacheable)
      - 0000 0000
-     - Device-nGnRnE  (Device non-Gathering,  non-Reordering,  no Early Write Acknowledgement)
+     - Device-nGnRnE  (Device non-Gathering, non-Reordering, no Early Write Acknowledgement)
    * - EFI_MEMORY_WC (Write combine)
      - 0100 0100
      - Normal Memory  Outer non-cacheable  Inner non-cacheable
@@ -1252,7 +1252,7 @@ The processor is in the following execution mode during boot service:
 
 An application written to this specification may alter the processor execution mode, but the UEFI image must ensure firmware boot services and runtime services are executed with the prescribed execution environment.
 
-After an Operating System calls ExitBootServices (),  firmware boot services are no longer available and it is illegal to call any boot service. After ExitBootServices, firmware runtime services are still available and may be called with paging enabled and virtual address pointers if SetVirtualAddressMap () has been called describing all virtual address ranges used by the firmware runtime service.
+After an Operating System calls ExitBootServices (), firmware boot services are no longer available and it is illegal to call any boot service. After ExitBootServices, firmware runtime services are still available and may be called with paging enabled and virtual address pointers if SetVirtualAddressMap () has been called describing all virtual address ranges used by the firmware runtime service.
 
 If ACPI is supported:
 
@@ -1673,9 +1673,9 @@ The Table below, :ref:`uefi-protocols` , lists the UEFI protocols defined by thi
      - Protocol interfaces for devices that support network booting.
    * - :ref:`efi-bis-protocol` 
      - Protocol interfaces to validate boot images before they are loaded and invoked.
-   * - :ref:`efi-debug-support-protocol-protocols-debugger-support` 
+   * - :ref:`efi-debug-support-protocol` 
      - Protocol interfaces to save and restore processor context and hook processor exceptions.
-   * - :ref:`efi-debugport-protocol-protocols-debugger-support` 
+   * - :ref:`efi-debugport-protocol` 
      - Protocol interface that abstracts a byte stream connection between a debug host and a debug target system.
    * - :ref:`efi-decompress-protocol` 
      - Protocol interfaces to decompress an image that was compressed using the EFI Compression Algorithm.
@@ -1994,7 +1994,7 @@ The platform may also choose to produce a protocol named the Platform Driver Ove
 Hot-Plug Events
 ###############
 
-In the past, system firmware has not had to deal with hot-plug events in the preboot environment. However, with the advent of buses like USB, where the end user can add and remove devices at any time, it is important to make sure that it is possible to describe these types of buses in the UEFI Driver Model. It is up to the bus driver of a bus that supports the hot adding and removing of devices to provide support for such events. For these types of buses, some of the platform management is going to have to move into the bus drivers. For example, when a keyboard is hot added to a USB bus on a platform, the end user would expect the keyboard to be active. A USB Bus driver could detect the hot-add event and create a child handle for the keyboard device. However, because drivers are not connected to controllers unless :ref:`efi-boot-services-connectcontroller`  is called, the keyboard would not become an active input device. Making the keyboard driver active requires the USB Bus driver to call ConnectController() when a hot-add event occurs. In addition, the USB Bus Driver would have to call :ref:`efi-boot-services-disconnectcontroller` \ when a hot-remove event occurs. If EFI_BOOT_SERVICES.DisconnectController() returns an error the USB Bus Driver needs to retry the EFI_BOOT_SERVICES.DisconnectController() from a timer event until it succeeds.
+In the past, system firmware has not had to deal with hot-plug events in the preboot environment. However, with the advent of buses like USB, where the end user can add and remove devices at any time, it is important to make sure that it is possible to describe these types of buses in the UEFI Driver Model. It is up to the bus driver of a bus that supports the hot adding and removing of devices to provide support for such events. For these types of buses, some of the platform management is going to have to move into the bus drivers. For example, when a keyboard is hot added to a USB bus on a platform, the end user would expect the keyboard to be active. A USB Bus driver could detect the hot-add event and create a child handle for the keyboard device. However, because drivers are not connected to controllers unless :ref:`efi-boot-services-connectcontroller`  is called, the keyboard would not become an active input device. Making the keyboard driver active requires the USB Bus driver to call ConnectController() when a hot-add event occurs. In addition, the USB Bus Driver would have to call :ref:`efi-boot-services-disconnectcontroller` \ when a hot-remove event occurs. If :ref:`efi-boot-services-disconnectcontroller` returns an error the USB Bus Driver needs to retry :ref:`efi-boot-services-disconnectcontroller` from a timer event until it succeeds.
 
 Device drivers are also affected by these hot-plug events. In the case of USB, a device can be removed without any notice. This means that the Stop() functions of USB device drivers will have to deal with shutting down a driver for a device that is no longer present in the system. As a result, any outstanding I/O requests will have to be flushed without actually being able to touch the device hardware.
 
@@ -2077,19 +2077,19 @@ Platform-Specific Elements
 
 There are a number of elements that can be added or removed depending on the specific features that a platform requires. Platform firmware developers are required to implement UEFI elements based upon the features included. The following is a list of potential platform features and the elements that are required for each feature type:
 
-1. If a platform includes console devices, the :ref:`efi-simple-text-input-protocol`,  :ref:`efi-simple-text-input-ex-protocol`, and  :ref:`efi-simple-text-output-protocol` must be implemented.
+1. If a platform includes console devices, the :ref:`efi-simple-text-input-protocol`, :ref:`efi-simple-text-input-ex-protocol`, and  :ref:`efi-simple-text-output-protocol` must be implemented.
 
 2. If a platform includes a configuration infrastructure, then :ref:`efi-hii-database-protocol`, :ref:`efi-hii-string-protocol`, :ref:`efi-hii-configuration-routing-protocol-hii-configuration-processing-and-browser-protocol`, and :ref:`efi-hii-config-access-protocol-hii-configuration-processing-and-browser-protocol` are required. If you support bitmapped fonts, you must support :ref:`efi-hii-font-protocol` .
 
 3. If a platform includes graphical console devices, then  :ref:`efi-graphics-output-protocol`, :ref:`efi-edid-discovered-protocol`, and :ref:`efi-edid-active-protocol` must be implemented. In order to support the  :ref:`efi-graphics-output-protocol` ; a platform must contain a driver to consume  :ref:`efi-graphics-output-protocol` and produce :ref:`efi-simple-text-output-protocol` even if the :ref:`efi-graphics-output-protocol` is produced by an external driver.
 
-4. If a platform includes a pointer device as part of its console support,  :ref:`efi-simple-pointer-protocol` must be implemented.
+4. If a platform includes a pointer device as part of its console support, :ref:`efi-simple-pointer-protocol` must be implemented.
 
-5. If a platform includes the ability to boot from a disk device, then :ref:`efi-block-io-protocol`,  :ref:`efi-disk-io-protocol`,  :ref:`efi-simple-file-system-protocol`, and :ref:`efi-unicode-collation-protocol-protocols-string-services` are required. In addition, partition support for MBR, GPT, and El Torito must be implemented. For disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set :ref:`efi-storage-security-command-protocol` is also required. An external driver may produce the Block I/O Protocol and the :ref:`efi-storage-security-command-protocol` . All other protocols required to boot from a disk device must be carried as part of the platform. 
+5. If a platform includes the ability to boot from a disk device, then :ref:`efi-block-io-protocol`, :ref:`efi-disk-io-protocol`, :ref:`efi-simple-file-system-protocol`, and :ref:`efi-unicode-collation-protocol-protocols-string-services` are required. In addition, partition support for MBR, GPT, and El Torito must be implemented. For disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set :ref:`efi-storage-security-command-protocol` is also required. An external driver may produce the Block I/O Protocol and the :ref:`efi-storage-security-command-protocol` . All other protocols required to boot from a disk device must be carried as part of the platform. 
 
-6. If a platform includes the ability to perform a TFTP-based boot from a network device, then  :ref:`efi-pxe-base-code-protocol` is required. The platform must be prepared to produce this protocol on any of :ref:`efi-network-interface-identifier-protocol` (UNDI),  :ref:`efi-simple-network-protocol`, or  :ref:`efi-managed-network-protocol` . If a platform includes the ability to validate a boot image received through a network device, it is also required that image verification be supported, including SetupMode equal zero and the boot image hash or a verification certificate corresponding to the image exist in the 'db' variable and not in the 'dbx' variable. An external driver may produce the UNDI interface. All other protocols required to boot from a network device must be carried by the platform.
+6. If a platform includes the ability to perform a TFTP-based boot from a network device, then  :ref:`efi-pxe-base-code-protocol` is required. The platform must be prepared to produce this protocol on any of :ref:`efi-network-interface-identifier-protocol` (UNDI), :ref:`efi-simple-network-protocol`, or  :ref:`efi-managed-network-protocol` . If a platform includes the ability to validate a boot image received through a network device, it is also required that image verification be supported, including SetupMode equal zero and the boot image hash or a verification certificate corresponding to the image exist in the 'db' variable and not in the 'dbx' variable. An external driver may produce the UNDI interface. All other protocols required to boot from a network device must be carried by the platform.
 
-7. If a platform supports UEFI general purpose network applications, then the :ref:`efi-managed-network-protocol`, :ref:`efi-managed-network-service-binding-protocol`, :ref:`efi-arp-protocol`, :ref:`efi-arp-service-binding-protocol`,  :ref:`efi-dhcp4-protocol`,  :ref:`efi-dhcp4-service-binding-protocol`,  :ref:`efi-tcp4-protocol`, :ref:`efi-tcp4-service-binding-protocol`, :ref:`efi-ip4-config2-protocol`,  :ref:`efi-ip4-service-binding-protocol`,   :ref:`efi-ip4-config2-protocol`, :ref:`efi-udp4-protocol`,  and :ref:`efi-udp4-service-binding-protocol` are required. If additional IPv6 support is needed for the platform,  then :ref:`efi-dhcp6-protocol`, :ref:`efi-dhcp6-service-binding-protocol`, :ref:`efi-tcp6-protocol`, :ref:`efi-tcp6-service-binding-protocol`, :ref:`efi-ip6-protocol`, :ref:`efi-ip6-service-binding-protocol` ,  :ref:`efi-ip6-config-protocol` :ref:`efi-udp6-protocol` . :ref:`efi-udp6-service-binding-protocol` are additionally required. If the network application requires DNS capability, :ref:`efi-dns4-service-binding-protocol` and  :ref:`efi-dns4-protocol` are required for the IPv4 stack.  :ref:`efi-dns6-service-binding-protocol` and  :ref:`efi-dns6-protocol` are required for the IPv6 stack. If the network environment requires TLS feature, :ref:`efi-tls-service-binding-protocol`,  :ref:`efi-tls-protocol` . :ref:`efi-tls-configuration-protocol` are required. If the network environment requires IPSEC feature,  :ref:`efi-ipsec-config-protocol` and :ref:`efi-ipsec2-protocol` are required. If the network environment requires VLAN features,  :ref:`efi_vlan_config_protocol` is required. 
+7. If a platform supports UEFI general purpose network applications, then the :ref:`efi-managed-network-protocol`, :ref:`efi-managed-network-service-binding-protocol`, :ref:`efi-arp-protocol`, :ref:`efi-arp-service-binding-protocol`, :ref:`efi-dhcp4-protocol`, :ref:`efi-dhcp4-service-binding-protocol`, :ref:`efi-tcp4-protocol`, :ref:`efi-tcp4-service-binding-protocol`, :ref:`efi-ip4-config2-protocol`, :ref:`efi-ip4-service-binding-protocol`,  :ref:`efi-ip4-config2-protocol`, :ref:`efi-udp4-protocol`, and :ref:`efi-udp4-service-binding-protocol` are required. If additional IPv6 support is needed for the platform, then :ref:`efi-dhcp6-protocol`, :ref:`efi-dhcp6-service-binding-protocol`, :ref:`efi-tcp6-protocol`, :ref:`efi-tcp6-service-binding-protocol`, :ref:`efi-ip6-protocol`, :ref:`efi-ip6-service-binding-protocol` , :ref:`efi-ip6-config-protocol` :ref:`efi-udp6-protocol` . :ref:`efi-udp6-service-binding-protocol` are additionally required. If the network application requires DNS capability, :ref:`efi-dns4-service-binding-protocol` and  :ref:`efi-dns4-protocol` are required for the IPv4 stack.  :ref:`efi-dns6-service-binding-protocol` and  :ref:`efi-dns6-protocol` are required for the IPv6 stack. If the network environment requires TLS feature, :ref:`efi-tls-service-binding-protocol`, :ref:`efi-tls-protocol` . :ref:`efi-tls-configuration-protocol` are required. If the network environment requires IPSEC feature, :ref:`efi-ipsec-config-protocol` and :ref:`efi-ipsec2-protocol` are required. If the network environment requires VLAN features, :ref:`efi_vlan_config_protocol` is required. 
 
 8. If a platform includes a byte-stream device such as a UART, then the  :ref:`efi-serial-io-protocol`  must be implemented.
 
@@ -2107,7 +2107,7 @@ There are a number of elements that can be added or removed depending on the spe
 
 15. If a platform supports booting from an iSCSI peripheral, then the :ref:`efi-iscsi-initiator-name-protocol` and :ref:`efi-authentication-info-protocol` must be implemented.
 
-16. If a platform includes debugging capabilities, then :ref:`efi-debug-support-protocol-protocols-debugger-support`, the :ref:`efi-debugport-protocol-protocols-debugger-support`, and the :ref:`efi-image-info-protocols-debugger-support` Table must be implemented.
+16. If a platform includes debugging capabilities, then :ref:`efi-debug-support-protocol`, the :ref:`efi-debugport-protocol`, and the :ref:`efi-image-info` Table must be implemented.
 
 17. If a platform includes the ability to override the default driver to the controller matching algorithm provided by the UEFI Driver Model, then :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model`  must be implemented.
 
@@ -2119,9 +2119,9 @@ There are a number of elements that can be added or removed depending on the spe
 
 21. EBC support is no longer required as of UEFI Specification version 2.8. If an EBC interpreter is implemented, then it must produce the EFI_EBC_PROTOCOL interface.
 
-22. If a platform includes the ability to perform a HTTP-based boot from a network device, then the :ref:`efi-http-service-binding-protocol`, :ref:`efi-http-protocol` and :ref:`efi_http_utilities-protocol` are required. If it includes the ability to perform a HTTPS-based boot from network device, besides above protocols  :ref:`efi-tls-service-binding-protocol`,  :ref:`efi-tls-protocol` and :ref:`efi-tls-configuration-protocol` are also required. If it includes the ability to perform a HTTP(S)-based boot with DNS feature, then :ref:`efi-dns4-service-binding-protocol`, :ref:`efi-dns4-protocol` are required for the IPv4 stack;  :ref:`efi-dns6-service-binding-protocol` and :ref:`efi-dns6-protocol` are required for the IPv6 stack.
+22. If a platform includes the ability to perform a HTTP-based boot from a network device, then the :ref:`efi-http-service-binding-protocol`, :ref:`efi-http-protocol` and :ref:`efi_http_utilities-protocol` are required. If it includes the ability to perform a HTTPS-based boot from network device, besides above protocols  :ref:`efi-tls-service-binding-protocol`, :ref:`efi-tls-protocol` and :ref:`efi-tls-configuration-protocol` are also required. If it includes the ability to perform a HTTP(S)-based boot with DNS feature, then :ref:`efi-dns4-service-binding-protocol`, :ref:`efi-dns4-protocol` are required for the IPv4 stack;  :ref:`efi-dns6-service-binding-protocol` and :ref:`efi-dns6-protocol` are required for the IPv6 stack.
 
-23. If a platform includes the ability to perform a wireless boot from a network device with EAP feature, and if this platform provides a standalone wireless EAP driver, then  :ref:`efi-eap-protocol`, :ref:`efi-eap-configuration-protocol`, and  :ref:`efi-eap-management2-protocol`  are required; if the platform provides a standalone wireless supplicant, then :ref:`efi-supplicant-protocol` and :ref:`efi-eap-configuration-protocol` are required. If it includes the ability to perform a wireless boot with TLS feature, then :ref:`efi-tls-service-binding-protocol`,   :ref:`efi-tls-protocol` and :ref:`efi-tls-configuration-protocol` are required.
+23. If a platform includes the ability to perform a wireless boot from a network device with EAP feature, and if this platform provides a standalone wireless EAP driver, then  :ref:`efi-eap-protocol`, :ref:`efi-eap-configuration-protocol`, and  :ref:`efi-eap-management2-protocol`  are required; if the platform provides a standalone wireless supplicant, then :ref:`efi-supplicant-protocol` and :ref:`efi-eap-configuration-protocol` are required. If it includes the ability to perform a wireless boot with TLS feature, then :ref:`efi-tls-service-binding-protocol`,  :ref:`efi-tls-protocol` and :ref:`efi-tls-configuration-protocol` are required.
 
 24. If a platform supports classic Bluetooth, then :ref:`efi-bluetooth-hc-protocol`, :ref:`efi-bluetooth-io-protocol`, and :ref:`efi-bluetooth-config-protocol`  must be implemented, and :ref:`efi-bluetooth-attribute-protocol` may be implemented. If a platform supports Bluetooth Smart (Bluetooth Low Energy), then :ref:`efi-bluetooth-hc-protocol`, :ref:`efi-bluetooth-attribute-protocol`  and :ref:`efi-bluetooth-le-config-protocol` must be implemented. If a platform supports both Bluetooth classic and BluetoothLE, then both above requirements should be satisfied.
 
@@ -2174,9 +2174,9 @@ The following list includes possible driver features, and the UEFI elements that
 
 8. If a driver is written for a pointer device, then the  :ref:`efi-simple-pointer-protocol` must be implemented.
 
-9. If a driver is written for a network device, then the  :ref:`efi-network-interface-identifier-protocol`,  :ref:`efi-simple-network-protocol`  or  :ref:`efi-managed-network-protocol`  must be implemented. If VLAN is supported in hardware, then driver for the network device may implement the  :ref:`efi_vlan_config_protocol` . If a network device chooses to only produce the  :ref:`efi-managed-network-protocol`, then the driver for the network device must implement the  :ref:`efi_vlan_config_protocol` . If a driver is written for a network device to supply wireless feature, besides above protocols, :ref:`efi-adapter-information-protocol-protocols-uefi-driver-model`  must be implemented. If the wireless driver does not provide user configuration capability,  :ref:`efi-wireless-mac-connection-ii-protocol` must be implemented. If the wireless driver is written for a platform which provides a standalone wireless EAP driver,  :ref:`efi-eap-protocol` must be implemented.
+9. If a driver is written for a network device, then the  :ref:`efi-network-interface-identifier-protocol`, :ref:`efi-simple-network-protocol`  or  :ref:`efi-managed-network-protocol`  must be implemented. If VLAN is supported in hardware, then driver for the network device may implement the  :ref:`efi_vlan_config_protocol` . If a network device chooses to only produce the  :ref:`efi-managed-network-protocol`, then the driver for the network device must implement the  :ref:`efi_vlan_config_protocol` . If a driver is written for a network device to supply wireless feature, besides above protocols, :ref:`efi-adapter-information-protocol-protocols-uefi-driver-model`  must be implemented. If the wireless driver does not provide user configuration capability, :ref:`efi-wireless-mac-connection-ii-protocol` must be implemented. If the wireless driver is written for a platform which provides a standalone wireless EAP driver, :ref:`efi-eap-protocol` must be implemented.
 
-#. If a driver is written for a disk device, then the  :ref:` efi-block-io-protocol`  and the  :ref:`efi-block-io2-protocol` must be implemented. In addition, the :ref:`efi-storage-security-command-protocol` must be implemented for disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set. In addition, for devices that support incline encryption in the host storage controller, the  :ref:`efi-block-io-crypto-protocol` must be supported.
+#. If a driver is written for a disk device, then the  :ref:`efi-block-io-protocol`  and the  :ref:`efi-block-io2-protocol` must be implemented. In addition, the :ref:`efi-storage-security-command-protocol` must be implemented for disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set. In addition, for devices that support incline encryption in the host storage controller, the  :ref:`efi-block-io-crypto-protocol` must be supported.
 
 #. If a driver is written for a disk device, then the  :ref:`efi-block-io-protocol`  and the  :ref:`efi-block-io2-protocol` must be implemented. In addition, the  :ref:`efi-storage-security-command-protocol` must be implemented for disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set.
 
@@ -2186,7 +2186,7 @@ The following list includes possible driver features, and the UEFI elements that
 
 #. If a driver is written for an NVM Express controller, then the  :ref:`efi-nvm-express-pass-thru-protocol` must be implemented.
 
-#.  If a driver is written for a USB host controller, then the  :ref:`efi-usb2-hc-protocol` and the  :ref:`efi-usb-io-protocol` must be implemented.If a driver is written for a USB host controller, then the must be implemented.  TODO MISSING WORD END OF LAST SENTENCE
+#.  If a driver is written for a USB host controller, then the :ref:`efi-usb2-hc-protocol` and the :ref:`efi-usb-io-protocol` must be implemented.
 
 #. If a driver is written for a SCSI controller, then the  :ref:`efi-ext-scsi-pass-thru-protocol` must be implemented.
 
@@ -2202,17 +2202,17 @@ The following list includes possible driver features, and the UEFI elements that
 
 #. If a driver is written for an ATA controller, then the  :ref:`efi-ata-pass-thru-protocol`  must be implemented.
 
-#. If a driver follows the driver model of this specification, and the driver wants to be used with higher priority than the Bus Specific Driver Override Protocol when selecting the best driver for controller, then the  :ref:`efi-driver-family-override-protocol-protocols-uefi-driver-model`  must be produced on the same handle as the  :ref:` efi-driver-binding-protocol-protocols-uefi-driver-model` .
+#. If a driver follows the driver model of this specification, and the driver wants to be used with higher priority than the Bus Specific Driver Override Protocol when selecting the best driver for controller, then the  :ref:`efi-driver-family-override-protocol-protocols-uefi-driver-model`  must be produced on the same handle as the  :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`.
 
-#. If a driver supports firmware management by an external agent or application, then the  :ref:`efi-firmware-management-protocol` must be used to support firmware management.
+#. If a driver supports firmware management by an external agent or application, then the :ref:`efi-firmware-management-protocol` must be used to support firmware management.
 
-#. If a driver follows the driver model of this specification and a driver is a device driver as defined in  :ref:`overview-uefi-driver-model`, it must perform bus transactions via the bus abstraction protocol produced by a parent bus driver. Thus a driver for a device that conforms to the PCI specification must use  :ref:`efi-pci-io-protocol` for all PCI memory space, PCI I/O, PCI configuration space, and DMA operations.
+#. If a driver follows the driver model of this specification and a driver is a device driver as defined in  :ref:`overview-uefi-driver-model`, it must perform bus transactions via the bus abstraction protocol produced by a parent bus driver. Thus a driver for a device that conforms to the PCI specification must use :ref:`efi-pci-io-protocol` for all PCI memory space, PCI I/O, PCI configuration space, and DMA operations.
 
-#. If a driver is written for a classic Bluetooth controller, then  :ref:`efi-bluetooth-hc-protocol`,  :ref:`efi-bluetooth-io-protocol` and  :ref:`efi-bluetooth-config-protocol` must be implemented, and  :ref:`efi-bluetooth-attribute-protocol` may be implemented. If a driver written for a Bluetooth Smart (Bluetooth Low Energy) controller, then :ref:`efi-bluetooth-hc-protocol`,  :ref:`efi-bluetooth-attribute-protocol` and  :ref:`efi-bluetooth-le-config-protocol` must be implemented. If a driver supports both Bluetooth classic and BluetoothLE,  then both above requirements should be satisfied.
+#. If a driver is written for a classic Bluetooth controller, then :ref:`efi-bluetooth-hc-protocol`, :ref:`efi-bluetooth-io-protocol` and  :ref:`efi-bluetooth-config-protocol` must be implemented, and  :ref:`efi-bluetooth-attribute-protocol` may be implemented. If a driver written for a Bluetooth Smart (Bluetooth Low Energy) controller, then :ref:`efi-bluetooth-hc-protocol`, :ref:`efi-bluetooth-attribute-protocol` and  :ref:`efi-bluetooth-le-config-protocol` must be implemented. If a driver supports both Bluetooth classic and BluetoothLE, then both above requirements should be satisfied.
 
-#. If a driver is written for an SD controller or eMMC controller, then the  :ref:`efi-sd-mmc-pass-thru-protocol` must be implemented.
+#. If a driver is written for an SD controller or eMMC controller, then the :ref:`efi-sd-mmc-pass-thru-protocol` must be implemented.
 
-#. If a driver is written for a UFS device, then EFI_UFS_DEVICE_CONFIG_PROTOCOL must be implemented.
+#. If a driver is written for a UFS device, then :ref:`EFI_UFS_DEVICE_CONFIG_PROTOCOL` must be implemented.
 
 
 .. _extensions-to-this-specification-published-elsewhere:

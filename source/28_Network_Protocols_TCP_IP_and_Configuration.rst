@@ -3911,7 +3911,7 @@ The *EFI_IP4_CONFIG2_INTERFACE_INFO* structure describes the operational state o
     Ip4Config2PolicyMax
   }   EFI_IP4_CONFIG2_POLICY;
 
-  .. TODO: please note there is a missing explanatory note for Ip4Config2PolicyMax not included in the list below.
+.. TODO: please note there is a missing explanatory note for Ip4Config2PolicyMax not included in the list below.
 
 
 Ip4Config2PolicyStatic
@@ -4469,8 +4469,6 @@ TransmitTimeout
      EFI_IPv6_ADDRESS      Address;
      UINT8                 PrefixLength;
    }   EFI_IP6_ADDRESS_INFO;
-
-   .. TODO: tweaked the indent on this code. oK?
 
 Address
  The IPv6 address.
@@ -5379,16 +5377,13 @@ Polls for incoming data packets and processes outgoing data packets.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
   
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP6_POLL) (  
-     IN EFI_IP6_PROTOCOL      *This  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP6_POLL) (
+     IN EFI_IP6_PROTOCOL      *This
      );
-
-
-.. TODO: no explanatory note for the word *This above
 
 **Description**
 
@@ -6094,8 +6089,6 @@ The *EFI_IPSEC_CONFIG_SELECTOR* describes the expected IPsec    configuration da
      UINT16                               RemotePort;
      UINT16                               RemotePortRange; 
    }   EFI_IPSEC_SPD_SELECTOR;
-
-.. TODO: have indented differently than the original in second part of code block. Please check. 
 
 LocalAddressCount
  Specifies the actual number of entries in *LocalAddress*.
@@ -7127,21 +7120,18 @@ Handles IPsec processing for both inbound and outbound IP packets. Compare with 
    Typedef
    EFI_STATUS
    (EFIAPI *EFI_IPSEC_PROCESSEXT) (
-   IN EFI_IPSEC2_PROTOCOL           *This,
-   IN EFI_HANDLE                    NicHandle,
-   IN UINT8                         IpVer,
-   IN OUT VOID                      *IpHead,
-   IN OUT UINT8                     *LastHead,
-   IN OUT VOID                      **OptionsBuffer,
-   IN OUT UINT32                    *OptionsLength,
-   IN OUT EFI_IPSEC_FRAGMENT_DATA   **FragmentTable,
-   IN OUT UINT32                    *FragmentCount,
-   IN EFI_IPSEC_TRAFFIC_DIR         TrafficDirection,
-   OUT EFI_EVENT                    *RecycleSignal
+     IN EFI_IPSEC2_PROTOCOL           *This,
+     IN EFI_HANDLE                    NicHandle,
+     IN UINT8                         IpVer,
+     IN OUT VOID                      *IpHead,
+     IN OUT UINT8                     *LastHead,
+     IN OUT VOID                      **OptionsBuffer,
+     IN OUT UINT32                    *OptionsLength,
+     IN OUT EFI_IPSEC_FRAGMENT_DATA   **FragmentTable,
+     IN OUT UINT32                    *FragmentCount,
+     IN EFI_IPSEC_TRAFFIC_DIR         TrafficDirection,
+     OUT EFI_EVENT                    *RecycleSignal
    )
-
-.. TODO: please check indents above, no indents in the original
-
 
 **Parameters**
 
@@ -7427,15 +7417,13 @@ Token
      EFI_STATUS              Status;
    }   EFI_FTP4_CONNECTION_TOKEN;  
 
-.. TODO: adjusted indent for last line of code to left code block margin. okay? 
-
 Event
- The Event to signal after the connection is established and *Status* field is updated by the EFI FTP v4 Protocol driver. The type of *Event* must be *EVENT_NOTIFY_SIGNAL,* and its Task Priority Level (TPL) must be lower than or equal to *TPL_CALLBACK*. If it is set to NULL, this function will not return until the function completes  
+  The Event to signal after the connection is established and *Status* field is updated by the EFI FTP v4 Protocol driver. The type of *Event* must be *EVENT_NOTIFY_SIGNAL,* and its Task Priority Level (TPL) must be lower than or equal to *TPL_CALLBACK*. If it is set to NULL, this function will not return until the function completes  
 
- Status
-   The variable to receive the result of the completed operation.
+Status
+  The variable to receive the result of the completed operation.
 
-   .. TODO: please note that the Status Codes Returned table below was a list in the original. Okay in this format?
+.. TODO: please note that the Status Codes Returned table below was a list in the original. Okay in this format?
 
 **Status Codes Returned**
 
@@ -8180,8 +8168,7 @@ The *SetSessionData()* function set data for a new TLS session. All session data
      EfiTlsSessionDataTypeMaximum
    } EFI_TLS_SESSION_DATA_TYPE;
 
-   .. TODO: Please note that explanatory text for  EfiTlsSessionDataTypeMaximum is missing, below. 
-
+.. TODO: Please note that explanatory text for  EfiTlsSessionDataTypeMaximum is missing, below. 
 
 EfiTlsVersion
  TLS session Version. The corresponding *Data* is of type *EFI_TLS_VERSION*. 
@@ -8463,10 +8450,7 @@ Get TLS session data.
      IN EFI_TLS_SESSION_DATA_TYPE   DataType,  
      IN OUT VOID                    *Data, OPTIONAL  
      IN OUT UINTN                   *DataSize  
-     );
-
-
-.. TODO: changed the indent for the 4th line. Please check. 
+   );
 
 **Parameters** 
 
@@ -8533,9 +8517,7 @@ Build response packet according to TLS state machine. This function is only vali
      IN UINTN                    RequestSize, OPTIONAL  
      OUT UINT8                   *Buffer, OPTIONAL  
      IN OUT UINTN                *BufferSize  
-     );
-
-.. TODO: changed the indent for the 4th line, above. okay?
+   );
 
 **Parameters**
 
@@ -8794,12 +8776,10 @@ storage or volatile storage.
      EfiTlsConfigDataTypeHostPrivateKey,
      EfiTlsConfigDataTypeCACertificate,
      EfiTlsConfigDataTypeCertRevocationList,
-     EfiTlsConfigDataTypeMaximum 
-  
+     EfiTlsConfigDataTypeMaximum
    } EFI_TLS_CONFIG_DATA_TYPE;
 
 .. TODO: EfiTlsConfigDataTypeMaximum, listed abpve. does not have explanatory text below. 
-
 
 EfiTlsConfigDataTypeHostPublicCert
   Local host configuration data: public certificate data.This data should be DER-encoded binary X.509 certificate or PEM-encoded X.509 certificate.
@@ -8813,7 +8793,6 @@ EfiTlsConfigDataTypeCACertificate
 EfiTlsConfigDataTypeCertRevocationList
   CA-supplied Certificate Revocation List data. This data should be DER-encoded CRL data.
 
- 
 **Status Codes Returned**
 
 .. list-table:: 

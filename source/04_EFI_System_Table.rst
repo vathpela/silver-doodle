@@ -190,11 +190,11 @@ FirmwareVendor
 FirmwareRevision
   A firmware vendor specific value that identifies the revision of the system firmware for the platform.
 
-ConsoleInHandle 
-  The handle for the active console input device. This handle must support EFI_SIMPLE_TEXT_INPUT_PROTOCOL and EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL . If there is no active console, these protocols must still be present.
+ConsoleInHandle
+  The handle for the active console input device. This handle must support :ref:`efi-simple-text-input-protocol` and :ref:`efi-simple-text-input-ex-protocol`. If there is no active console, these protocols must still be present.
 
 ConIn 
-  A pointer to the EFI_SIMPLE_TEXT_INPUT_PROTOCOL interface that is associated with *ConsoleInHandle*.
+  A pointer to the :ref:`efi-simple-text-input-protocol` interface that is associated with *ConsoleInHandle*.
 
 ConsoleOutHandle
   The handle for the active console output device. This  handle must support the  :ref:`efi-simple-text-output-protocol`.  
@@ -907,20 +907,6 @@ For each array entry, the EFI_MEMORY_DESCRIPTOR . *Attribute* field can inform a
      - 1
 
 
-**Other Configuration Tables** 
-
-The following list shows additional configuration tables defined in this specification:
-
-- EFI_MEMORY_RANGE_CAPSULE_GUID
-- EFI_DEBUG_IMAGE_INFO_TABLE (Section 18.4.3)
-- EFI_SYSTEM_RESOURCE_TABLE (Section 23.4)
-- EFI_IMAGE_EXECUTION_INFO_TABLE (Section 32.5.3.1)
-- User Information Table (Section 36.5)
-- HII Database export buffer (Section 33.2.11.1, OS Runtime Utilization)
-
-.. TODO check cross references above
-
-
 .. _efi_conformance_profile_table:
 
 EFI_CONFORMANCE_PROFILE_TABLE
@@ -971,6 +957,21 @@ The following list shows the GUIDs of known conformance profiles. This list is n
    { 0x81, 0x8d, 0x29, 0x5f, 0xe4, 0x00, 0x64, 0x65 }}
 
 Conformance profile defined by this specification, as defined in :numref:`requirements`.
+
+
+.. _other-configuration-tables:
+
+Other Configuration Tables
+##########################
+
+The following list shows additional configuration tables defined in this specification:
+
+- EFI_MEMORY_RANGE_CAPSULE_GUID  (:numref:`efi-memory-range-capsule-guid`)
+- EFI_DEBUG_IMAGE_INFO_TABLE  (:numref:`efi-image-info`)
+- EFI_SYSTEM_RESOURCE_TABLE  (:numref:`efi-system-resource-table`)
+- EFI_IMAGE_EXECUTION_INFO_TABLE  (:numref:`using-the-efi-system-configuration-table`)
+- User Information Table  (:numref:`user-information-table`)
+- HII Database export buffer  (:numref:`os-runtime-utilization`)
 
 
 .. _image-entry-point-examples:

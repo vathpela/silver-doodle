@@ -8422,7 +8422,7 @@ An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An an
 
 .. figure:: Images/HII-49.png
    :name: password-flowchart-part-one  
-   :width: auto
+   :width: 100%
 
    Password Flowchart (part one)
 
@@ -8430,7 +8430,7 @@ An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An an
 
 .. figure:: Images/HII-50.png
    :name: password-flowchart-part-two
-   :width: auto
+   :width: 100%
 
    Password Flowchart (part two)
 

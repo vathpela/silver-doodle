@@ -84,16 +84,20 @@
 
 **Chapter 10**
 
-:numref:`device-path-text-representation` :ref:`device-path-text-representation`
+.. only:: html
 
-:numref:`text-device-node-names` :ref:`text-device-node-names`
+   :numref:`device-path-text-representation` :ref:`device-path-text-representation`
 
-:numref:`device-node-option-names` :ref:`device-node-option-names`
+   :numref:`text-device-node-names` :ref:`text-device-node-names`
+
+   :numref:`device-node-option-names` :ref:`device-node-option-names`
 
 
 **Chapter 11**
 
-:numref:`driver-health-status-states-protocols-uefi-driver-model` :ref:`driver-health-status-states-protocols-uefi-driver-model`
+.. only:: html
+
+   :numref:`driver-health-status-states-protocols-uefi-driver-model` :ref:`driver-health-status-states-protocols-uefi-driver-model`
 
 
 **Chapter 12**
@@ -320,7 +324,7 @@
 
 :numref:`storing-configuration-settings` :ref:`storing-configuration-settings`
 
-:numref:`os-runtime-utilization` :ref:`os-runtime-utilization`
+:numref:`os-runtime-utilization-1` :ref:`os-runtime-utilization-1`
 
 :numref:`standard-application-obtaining-setting-example` :ref:`standard-application-obtaining-setting-example`
 
@@ -388,6 +392,14 @@
 
 :numref:`hash-workflow` :ref:`hash-workflow`
 
+**Chapter 38**
+
+**Chapter 39**
+
+**Appendix A**
+
+**Appendix B**
+
 **Appendix C**
 
 :numref:`example-computer-system` :ref:`example-computer-system`
@@ -395,6 +407,8 @@
 :numref:`partial-acpi-name-space-for-example-system` :ref:`partial-acpi-name-space-for-example-system`
 
 :numref:`efi-device-path-displayed-as-a-name-space` :ref:`efi-device-path-displayed-as-a-name-space`
+
+**Appendix D**
 
 **Appendix E**
 
@@ -414,11 +428,33 @@
 
 :numref:`Queued-CDBs` :ref:`Queued-CDBs`
 
+**Appendix F**
+
+**Appendix G**
+
+**Appendix H**
+
+**Appendix I**
+
+**Appendix J**
+
+**Appendix K**
+
+**Appendix L**
+
+**Appendix M**
 
 **Appendix N**
 
 :numref:`error-record-format` :ref:`error-record-format`
 
+**Appendix O**
+
+**Appendix P**
+
+**Appendix Q**
+
+**Appendix R**
 
 .. :numref:`` :ref:``
 .. raw:: latex

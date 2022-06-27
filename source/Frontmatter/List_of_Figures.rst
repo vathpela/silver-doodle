@@ -84,20 +84,9 @@
 
 **Chapter 10**
 
-.. only:: html
-
-   :numref:`device-path-text-representation` :ref:`device-path-text-representation`
-
-   :numref:`text-device-node-names` :ref:`text-device-node-names`
-
-   :numref:`device-node-option-names` :ref:`device-node-option-names`
-
-
 **Chapter 11**
 
-.. only:: html
-
-   :numref:`driver-health-status-states-protocols-uefi-driver-model` :ref:`driver-health-status-states-protocols-uefi-driver-model`
+:numref:`driver-health-status-states-protocols-uefi-driver-model-1` :ref:`driver-health-status-states-protocols-uefi-driver-model-1`
 
 
 **Chapter 12**

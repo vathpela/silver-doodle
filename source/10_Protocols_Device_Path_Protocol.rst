@@ -4491,24 +4491,25 @@ The text representation of a device path (or text device path) consists of one o
 
 Spaces are not allowed at any point within the device path, except when contained in double quotes (\"). The '|' (bar), '<' (less than) and '>' (greater than) characters are likewise reserved for use by the shell.
 
-.. only:: html
+**Device Path Text Representation**
 
-  .. figure:: Images/Protocols_Device_Path_Protocol-2.png
-     :width: 400 px
-     :name: device-path-text-representation
+.. code-block::
 
-     **Device Path Text Representation**
+  device-path:=\device-node
+  /device-node
+  \device-path device-node
+  /device-path device-node
 
 
 There are two types of text device nodes : file-name/directory or canonical. Canonical text device nodes are prefixed by an option name consisting of only alphanumerical characters, followed by a parenthesis, followed by option-specific parameters separated by a ‘,’ (comma). File names and directories have no prefixes.
 
-.. only:: html
+**Text Device Node Names**
 
-  .. figure:: Images/Protocols_Device_Path_Protocol-3.png
-   :width: 400%
-   :name: text-device-node-names
+.. code-block::
 
-   **Text Device Node Names**
+  device-node :=standard-device-node | file-name/directory
+  standard-device-node :=option-name(option-parameters)
+  file-name/directory := any character except '/''\''|''>''<'
 
 The canonical device node can have zero or more option parameters between the parentheses. Multiple option parameters are separated by a comma. The meaning of the option parameters depends primarily on the option name, then the parameter-identifier (if present) and then the order of appearance in the parameter list. The parameter identifier allows the text representation to only contain the non-default option parameter value, even if it would normally appear fourth in the list of option parameters. Missing parameters do not require the comma unless needed as a placeholder to correctly increment the parameter count for a subsequent parameter.
 
@@ -4532,13 +4533,15 @@ Which could also be written::
 
 Since UID is an optional parameter.
 
-.. only:: html
+**Device Node Option Names**
 
-  .. figure:: Images/Protocols_Device_Path_Protocol-4.png
-     :width: 800 px
-     :name: device-node-option-names
+.. code-block::
 
-     **Device Node Option Names**
+  option-name :=alphanumerical characters string
+  option-parameters :=option-parameter
+  option-parameters,option-parameter
+  option-parameter :=parameter-value
+  parameter-identifier=parameter-value
 
 
 .. _text-device-node-reference:

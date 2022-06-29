@@ -189,8 +189,8 @@ BaselineOffset
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -293,8 +293,8 @@ If *EFI_HII_DIRECT_TO_SCREEN* is set, then the string will be written directly t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -362,8 +362,8 @@ Convert the glyph for a single character into a bitmap.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -430,8 +430,8 @@ This function iterates through fonts which match the specified font, using the s
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -719,8 +719,8 @@ This function returns the glyph information of character in the specific font fa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1079,8 +1079,8 @@ If the buffer specified by *StringSize* is too small to hold the string, then *E
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1155,8 +1155,8 @@ This function updates the string specified by *StringId* in the specified *Packa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1217,8 +1217,8 @@ This function returns the list of supported languages, in the format specified i
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1285,8 +1285,8 @@ Each string package has associated with it a single primary language and zero or
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1431,8 +1431,8 @@ Bitmap
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1496,8 +1496,8 @@ The actual bitmap (I *mage->Bitmap* ) should not be freed by the caller and shou
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1559,8 +1559,8 @@ This function updates the image specified by *ImageId* in the specified *Package
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1630,8 +1630,8 @@ If *EFI_HII_DIRECT_TO_SCREEN* is set, then the image will be written directly to
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1718,8 +1718,8 @@ If EFI_HII_DIRECT_TO_SCREEN is set, then the image will be written directly to t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2032,8 +2032,8 @@ Image
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2113,8 +2113,8 @@ DecodeImage
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2188,8 +2188,8 @@ There could be more than one *EFI_HII_IMAGE_DECODER_PROTOCOL* instances installe
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2245,8 +2245,8 @@ This function returns the image information of the given image raw data. This fu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2518,8 +2518,8 @@ This function generates the glyph information of the character in the specific f
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2595,8 +2595,8 @@ This function generates the glyph image of the character in the specific font fa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2803,8 +2803,8 @@ For each call to `EFI_HII_DATABASE_PROTOCOL.NewPackageList()`_ , there should be
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2873,8 +2873,8 @@ Add all of the packages within the new package list specified by *PackageList,* 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2938,8 +2938,8 @@ This function returns a list of the package handles of the specified type that a
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3007,8 +3007,8 @@ If the specified *BufferSize* is too small, then the status *EFI_BUFFER_TOO_SMAL
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3196,8 +3196,8 @@ This routine retrieves an array of GUID values for each keyboard layout that was
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3475,8 +3475,8 @@ See the figure below for which key corresponds to the values in the enumeration 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3544,8 +3544,8 @@ This routine sets the default keyboard layout to the one referenced by *KeyGuid.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3595,8 +3595,8 @@ DriverHandle
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * -  EFI_SUCCESS

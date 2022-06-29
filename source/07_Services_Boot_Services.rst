@@ -557,7 +557,7 @@ The EVT_NOTIFY_WAIT and EVT_NOTIFY_SIGNAL flags are exclusive. If neither flag i
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 20 40
+   :widths: 35 70
    :class: Longtable
 
    * - EFI_SUCCESS
@@ -739,7 +739,7 @@ This event group is notified by the system when ResetSystem() is invoked and the
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 20 40
+   :widths: 35 70
    :class: Longtable
    
    * - EFI_SUCCESS
@@ -792,7 +792,7 @@ The CloseEvent() function removes the caller’s reference to the event, removes
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 20 40
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The event has been closed.
@@ -852,7 +852,7 @@ When signaling an event group, it is possible to create an event in the group, s
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 60
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The event was signaled.
@@ -911,8 +911,8 @@ To check if an event is signaled without waiting, an already signaled event can 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -963,8 +963,8 @@ The CheckEvent() function checks to see whether *Event* is in the signaled state
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The event is in the signaled state.
@@ -1038,8 +1038,8 @@ The SetTimer() function cancels any previous time trigger setting for the event,
 
 **Status Codes Returned**
 
-.. List-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :Class: longtable
 
    * - EFI_SUCCESS 
@@ -1393,10 +1393,10 @@ Allocation requests of *Type* AllocateAddress allocate pages at the address poin
    EfiReservedMemoryType.
 
 
-**Status Codes Returned**   
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 40
+.. list-table::
+   :widths: 35 70
    :class: Longtable
 
    * - EFI_SUCCESS
@@ -1454,7 +1454,7 @@ The FreePages() function returns memory allocated by AllocatePages() to the firm
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
 
    * - EFFI_SUCCESS
      - The requested memory pages were freed
@@ -1642,7 +1642,7 @@ The GetMemoryMap() function also returns the size and revision number of the EFI
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1699,8 +1699,8 @@ The allocated pool memory is returned to the available pool with the `EFI_BOOT_S
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1748,8 +1748,8 @@ The FreePool() function returns the memory specified by *Buffer* to the system. 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The memory was returned to the system.
@@ -1953,7 +1953,7 @@ When a protocol interface is installed, the firmware calls all notification func
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2024,7 +2024,7 @@ If the disconnect succeeds, then those agents will have called the boot service 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -2101,7 +2101,7 @@ Finally, the boot service  `EFI_BOOT_SERVICES.ConnectController()`_  is called s
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -2161,7 +2161,7 @@ Events that have been registered for protocol interface notification can be unre
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2250,7 +2250,7 @@ The LocateHandle() function returns an array of handles that match the SearchTyp
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2337,7 +2337,7 @@ The HandleProtocol() function is still available for use by old EFI applications
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2398,7 +2398,7 @@ If the handle for *DevicePath* supports the protocol (a direct match), the resul
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2515,8 +2515,8 @@ The following is the list of legal values for the Attributes parameter, and how 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2734,9 +2734,8 @@ If the interface specified by *Protocol* is supported by the handle specified by
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2850,7 +2849,7 @@ If there are not enough resources available to allocate *EntryBuffer*, then EFI_
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2937,7 +2936,7 @@ If no image handles returned EFI_SUCCESS from their `Start() <Protocols%20UEFI%2
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3094,7 +3093,7 @@ If *ControllerHandle* is NULL, then EFI_INVALID_PARAMETER is returned. If no dri
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3207,8 +3206,8 @@ If there are not enough resources available to allocate *ProtocolBuffer*, then E
 
 **Status Codes Returned**
 
-.. List-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3300,7 +3299,7 @@ If there are not enough resources available to allocate *Buffer*, then EFI_OUT_O
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3462,7 +3461,7 @@ If *Registration* is not NULL, and there are no new handles for *Registration*, 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - A protocol instance matching *Protocol* was found and returned in *Interface*.     
@@ -3511,8 +3510,8 @@ It is illegal to have two handles in the handle database with identical device p
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - All the protocol interfaces were installed. 
@@ -3561,8 +3560,8 @@ This function removes a set of protocol interfaces from the boot services enviro
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -3732,8 +3731,8 @@ Once the image is loaded, LoadImage() installs EFI_HII_PACKAGE_LIST_PROTOCOL on 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3811,8 +3810,8 @@ To maintain compatibility with UEFI drivers that are written to the *EFI 1.02 Sp
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_INVALID_PARAMETER
@@ -3868,7 +3867,7 @@ All of the protocols that were opened by ImageHandle using the boot service  `EF
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -3984,8 +3983,8 @@ If *ImageHandle* is a UEFI application, then all of the protocols that were open
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - (Does not return.)
@@ -4049,8 +4048,8 @@ Refer to EFI_EVENT_GROUP_EXIT_BOOT_SERVICES description in the EFI_BOOT_SERVICES
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4154,7 +4153,7 @@ The accuracy of the watchdog timer is +/- 1 second from the requested Timeout.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4200,8 +4199,8 @@ The Stall() function stalls execution on the processor for at least the requeste
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Execution was stalled at least the requested number of *Microseconds*. 
@@ -4342,8 +4341,8 @@ The platform’s monotonic counter is comprised of two parts: the high 32 bits a
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4405,8 +4404,8 @@ If an add, modify, or remove operation is completed, then EFI_SUCCESS is returne
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4467,8 +4466,8 @@ If *DataSize* is 0, then EFI_INVALID_PARAMETER is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

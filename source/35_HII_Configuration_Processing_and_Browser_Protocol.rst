@@ -523,8 +523,8 @@ If there was an undefined type of error in processing the passed in data, the *K
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -600,8 +600,8 @@ In the case when *KeywordString* is **NULL**, or contains multiple keywords, or 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -742,8 +742,8 @@ A result might be:
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -801,8 +801,8 @@ This function allows the caller to request the current configuration for all of 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The *Results* string is filled with the values corresponding to all requested names.
@@ -857,8 +857,8 @@ The expected implementation is to hand off the various *<ConfigResp>* substrings
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -930,8 +930,8 @@ The call fails if, for any (offset, width) pair in *ConfigRequest,* offset+value
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1019,8 +1019,8 @@ The results are
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1097,8 +1097,8 @@ This function retrieves the requested portion of the configuration string from a
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1281,7 +1281,7 @@ A result might be:
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -1350,8 +1350,8 @@ If the driver's configuration is stored in a linear block of data and the driver
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1556,8 +1556,8 @@ If the callback function returns with the *ActionRequest* set to _QUESTION_APPLY
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1754,8 +1754,8 @@ without saving all values.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1977,8 +1977,8 @@ EfiHiiPopupTypeYesNoCancel is a popup window with three user selectable options:
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - *EFI_SUCCESS* 
      - The popup box was successfully displayed

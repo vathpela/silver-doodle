@@ -134,8 +134,8 @@ EndValue
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -236,8 +236,8 @@ The list of registered reset notification functions are processed if *ResetSyste
 
 **Status Codes Returned**
 
-.. list-table::    
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -288,9 +288,9 @@ The UnregisterResetNotify() function removes the previously registered notificat
 
 
 **Status Codes Returned**
-   
-.. list-table:: 
-   :widths: 15 75
+
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

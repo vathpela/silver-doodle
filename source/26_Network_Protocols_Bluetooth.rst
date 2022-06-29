@@ -128,8 +128,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -195,8 +195,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -290,8 +290,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -352,8 +352,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -417,8 +417,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -490,8 +490,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -550,8 +550,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -617,8 +617,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -689,8 +689,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -908,8 +908,8 @@ ExtendedInquiryResponse
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -962,8 +962,8 @@ SdpInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1019,8 +1019,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1085,8 +1085,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1186,8 +1186,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1248,8 +1248,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1318,8 +1318,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1405,8 +1405,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1475,8 +1475,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1527,8 +1527,8 @@ Handle
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1593,8 +1593,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1727,8 +1727,8 @@ The *Init()* function initializes Bluetooth host controller and local device.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1824,8 +1824,8 @@ CallbackInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1874,8 +1874,8 @@ BD_ADDR
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1931,8 +1931,8 @@ Reason
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2057,8 +2057,8 @@ EfiBluetoothConfigDataTypeAvailableDeviceList
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2124,8 +2124,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2191,8 +2191,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2315,8 +2315,8 @@ EfiBluetoothCallbackTypePinCodeRequest
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    
    * - EFI_SUCCESS
      - The PIN callback function is registered successfully. 
@@ -2396,8 +2396,8 @@ LinkKey
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The link key callback function is registered successfully.
@@ -2476,8 +2476,8 @@ LinkKey
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The link key callback function is registered successfully.
@@ -2586,8 +2586,8 @@ EfiBluetoothConnCallbackTypeEncrypted
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The link connect complete callback function is registered successfully.
@@ -2727,8 +2727,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2820,8 +2820,8 @@ AttributeHandle
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
 
@@ -3038,8 +3038,8 @@ Header
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3128,8 +3128,8 @@ AdvertisementData
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3291,8 +3291,8 @@ The *Init()* function initializes BluetoothLE host controller and local device.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45 
+.. list-table::
+   :widths: 35 70 
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3427,8 +3427,8 @@ CallbackInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3526,8 +3526,8 @@ SupervisionTimeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3581,8 +3581,8 @@ Reason
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3642,8 +3642,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3708,8 +3708,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3776,8 +3776,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3902,8 +3902,8 @@ EfiBlutoothSmpNumericComparisonEvent
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3965,8 +3965,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS   
      - The SMP authorization data is sent successfully.
@@ -4135,8 +4135,8 @@ EfiBluetoothSmpPeerAddressList
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4225,8 +4225,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4315,8 +4315,8 @@ InputBufferSize
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

@@ -192,8 +192,8 @@ This function is used to retrieve the host controller capabilities. *MaxSpeed* i
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -268,8 +268,8 @@ This function provides a software mechanism to reset a USB host controller. The 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -352,8 +352,8 @@ This function is used to retrieve the USB host controller’s current state. The
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The state information of the host controller was returned in State.
@@ -412,8 +412,8 @@ If the state specified by *State* is not valid, then *EFI_INVALID_PARAMETER* is 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The USB host controller was successfully placed in the state specified by State.
@@ -524,8 +524,8 @@ If the control transfer has completed successfully, then *EFI_SUCCESS* is return
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -637,8 +637,8 @@ If the bulk transfer is successful, then *EFI_SUCCESS* is returned. If USB trans
  
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -748,8 +748,8 @@ If *IsNewTransfer* is **FALSE**, then the interrupt transfer is canceled.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -848,8 +848,8 @@ If the synchronous interrupt transfer is successful, then *EFI_SUCCESS* is retur
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -960,7 +960,7 @@ If the isochronous transfer is successful, then *EFI_SUCCESS* is returned. The i
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1066,8 +1066,8 @@ Data represents a list of pointers to the data buffers. For full-speed isochrono
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1263,8 +1263,8 @@ The number of root hub ports attached to the USB host controller can be determin
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The status of the USB root hub port specified by PortNumber was returned in PortStatus.
@@ -1380,8 +1380,8 @@ The number of root hub ports attached to the USB host controller can be determin
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The feature specified by PortFeature was set for the USB root hub port specified by PortNumber.
@@ -1434,8 +1434,8 @@ The number of root hub ports attached to the USB host controller can be determin
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The feature specified by PortFeature was cleared for the USB root hub port specified by PortNumber.
@@ -1808,10 +1808,10 @@ Length
 This function allows a USB device driver to communicate with the USB device through a Control Transfer. There are three control transfer types according to the data phase. If the *Direction* parameter is *EfiUsbNoData*, *Data* is **NULL**, and *DataLength* is 0, then no data phase exists for the control transfer. If the *Direction* parameter is *EfiUsbDataOut*, then *Data* specifies the data to be transmitted to the device, and *DataLength* specifies the number of bytes to transfer to the device. In this case there is an OUT DATA stage followed by a SETUP stage. If the *Direction* parameter is *EfiUsbDataIn*, then *Data* specifies the data that is received from the device, and *DataLength* specifies the number of bytes to receive from the device. In this case there is an IN DATA stage followed by a SETUP stage. After the USB transfer has completed successfully, *EFI_SUCCESS* is returned. If the transfer cannot be completed due to timeout, then *EFI_TIMEOUT* is returned. If an error other than timeout occurs during the USB transfer, then *EFI_DEVICE_ERROR* is returned and the detailed status code is returned in *Status*.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1885,10 +1885,10 @@ Status
 This function allows a USB device driver to communicate with the USB device through Bulk Transfer. The transfer direction is determined by the endpoint direction. If the USB transfer is successful, then *EFI_SUCCESS* is returned. If USB transfer cannot be completed within the *Timeout* frame, *EFI_TIMEOUT* is returned. If an error other than timeout occurs during the USB transfer, then *EFI_DEVICE_ERROR* is returned and the detailed status code will be returned in the *Status* parameter.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1998,10 +1998,10 @@ If *IsNewTransfer* is **TRUE**, then an interrupt transfer is started at a fixed
 If *IsNewTransfer* is **FALSE**, then the interrupt transfer is canceled.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2124,10 +2124,10 @@ Status
 This function allows a USB device driver to communicate with a USB device through a synchronous interrupt transfer. The *UsbSyncInterruptTransfer()* differs from  `EFI_USB_IO_PROTOCOL.UsbAsyncInterruptTransfer()`_ described in the previous section in that it is a blocking transfer request. The caller must wait for the function return, either successfully or unsuccessfully.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -2197,10 +2197,10 @@ Status
 This function allows a USB device driver to communicate with a USB device with an Isochronous Transfer. The type of transfer is different than the other types because the USB Bus Driver will not attempt to perform error recovery if transfer fails. If the USB transfer is completed successfully, then *EFI_SUCCESS* is returned. The isochronous transfer is designed to be completed within 1 USB frame time, if it cannot be completed, *EFI_TIMEOUT* is returned. If the transfer fails due to other reasons, then *EFI_DEVICE_ERROR* is returned and the detailed error status is returned in *Status*. If the data length exceeds the maximum payload per USB frame time, then it is this function’s responsibility to divide the data into a set of smaller packets that fit into a USB frame time. If all the packets are transferred successfully, then *EFI_SUCCESS* is returned.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -2270,10 +2270,10 @@ IsochronousCallback
 This is an asynchronous type of USB isochronous transfer. If the caller submits a USB isochronous transfer request through this function, this function will return immediately. When the isochronous transfer completes, the IsochronoisCallback() function will be triggered, the caller can know the transfer results. If the transfer is successful, the caller can get the data received or sent in this callback function.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2348,10 +2348,10 @@ DeviceDescriptor
 This function is used to retrieve information about USB devices. This information includes the device class, subclass, and the number of configurations the USB device supports. If *DeviceDescriptor* is **NULL**, then *EFI_INVALID_PARAMETER* is returned. If the USB device descriptor is not found, then *EFI_NOT_FOUND* is returned. Otherwise, the device descriptor is returned in *DeviceDescriptor*, and *EFI_SUCCESS* is returned.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -2418,10 +2418,10 @@ ConfigurationDescriptor
 This function is used to retrieve the active configuration that the USB device is currently using. If *ConfigurationDescriptor* is **NULL**, then *EFI_INVALID_PARAMETER* is returned. If the USB controller does not contain an active configuration, then *EFI_NOT_FOUND* is returned. Otherwise, the active configuration is returned in *ConfigurationDescriptor*, and *EFI_SUCCESS* is returned.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2489,10 +2489,10 @@ InterfaceDescriptor
 This function is used to retrieve the interface descriptor for the USB controller. If *InterfaceDescriptor* is **NULL**, then *EFI_INVALID_PARAMETER* is returned. If the USB controller does not contain an interface descriptor, then *EFI_NOT_FOUND* is returned. Otherwise, the interface descriptor is returned in *InterfaceDescriptor*, and *EFI_SUCCESS* is returned.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -2561,10 +2561,10 @@ EndpointDescriptor
 This function is used to retrieve an endpoint descriptor within a USB controller. If *EndpointIndex* is not in the range 0..15, then *EFI_INVALID_PARAMETER* is returned. If *EndpointDescriptor* is **NULL**, then *EFI_INVALID_PARAMETER* is returned. If the endpoint specified by *EndpointIndex* does not exist within the USB controller, then *EFI_NOT_FOUND* is returned. Otherwise, the endpoint descriptor is returned in *EndpointDescriptor*, and *EFI_SUCCESS* is returned.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -2650,10 +2650,10 @@ String
 This function is used to retrieve strings stored in a USB device. The string to retrieve is identified by a language and an identifier. The language is specified by *LangID*, and the identifier is specified by *StringID*. If the string is found, it is returned in *String*, and *EFI_SUCCESS* is returned. If the string cannot be found, then *EFI_NOT_FOUND* is returned. The string buffer is allocated by this function with *AllocatePool()*. The caller is responsible for calling *FreePool()* for *String* when it is no longer required.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -2707,10 +2707,10 @@ TableSize
 Retrieves all the language ID codes that the USB device supports.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The support languages were retrieved successfully.
@@ -2749,10 +2749,10 @@ This
 This function provides a reset mechanism by sending a RESET signal from the parent hub port. A reconfiguration process will happen (that includes setting the address and setting the configuration). This reset function does not change the bus topology. A USB hub controller cannot be reset using this function, because it would impact the downstream USB devices. So if the controller is a USB hub controller, then *EFI_INVALID_PARAMETER* is returned.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2947,10 +2947,10 @@ PortType
 Returns information about the USB port type attached. Refer to the **Related Definitions** below for further details.
 
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3038,10 +3038,10 @@ Assuming that the hardware has already been initialized, this function configure
 
 This function must ignore the *bMaxPacketSize0* field of the Standard Device Descriptor and the *wMaxPacketSize* field of the Standard Endpoint Descriptor that are made available through *DeviceInfo*.
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -3131,10 +3131,10 @@ Returns the maximum packet size of the specified endpoint type for the supplied 
 This protocol currently does not support isochronous or interrupt transfers. Future revisions of this protocol may eventually support it.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3207,10 +3207,10 @@ Returns device specific information based on the supplied identifier as a Unicod
 An *Id* of *EfiUsbDeviceInfoUnknown* is treated as an invalid parameter.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS 
@@ -3284,10 +3284,10 @@ Pid
 Returns vendor-id and product-id of the device.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3344,10 +3344,10 @@ Direction
 Aborts the transfer on the specified endpoint. This function should fail with *EFI_INVALID_PARAMETER* if the specified direction is incorrect for the endpoint.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3418,10 +3418,10 @@ State
 Returns the stall state on the specified endpoint. This function would fail with *EFI_INVALID_PARAMETER* if the specified direction is incorrect for the endpoint.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3479,10 +3479,10 @@ State
 Sets or clears the stall state on the specified endpoint. This function would fail with *EFI_INVALID_PARAMETER* if the specified direction is incorrect for the endpoint.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3579,10 +3579,10 @@ A few messages have an associated payload that is returned in the supplied buffe
 
 
 
-**Status Codes**
+**Status Codes Returned**
 
-.. list-table:: Payload-associated Messages and Descriptions
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :name: Payload-associated-Messages-and-Descriptions
    :class: longtable
 
@@ -3765,10 +3765,10 @@ The overview of the call sequence is illustrated in Figure :ref:`Sequence-of-Ope
 This function should fail with *EFI_INVALID_PARAMETER* if the specified direction is incorrect for the endpoint.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3818,10 +3818,10 @@ MaxTransferSize
 Returns the maximum number of bytes that the underlying controller can accommodate in a single transfer.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3878,10 +3878,10 @@ The *AllocateTransferBuffer()* function allocates a memory region of *Size* byte
 The allocated transfer buffer must be freed using a matching call `EFI_USBFN_IO_PROTOCOL.FreeTransferBuffer()`_  function.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3929,10 +3929,10 @@ Buffer
 The `EFI_USBFN_IO_PROTOCOL.FreeTransferBuffer()`_   function deallocates the memory specified by *Buffer*. The Buffer that is freed must have been allocated by `EFI_USBFN_IO_PROTOCOL.AllocateTransferBuffer()`_.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function returned successfully.
@@ -3973,10 +3973,10 @@ This
 This function starts the hardware by supplying power to the USB controller if needed, and initializing the hardware and internal data structures. The port must not be activated by this function.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function returned successfully.
@@ -4021,10 +4021,10 @@ $$$$$$$$$$$
 
 This function stops the USB hardware device
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4088,10 +4088,10 @@ Buffer
 This function sets the configuration policy for the specified non-control endpoint. This function can only be called before  `EFI_USBFN_IO_PROTOCOL.StartController()`_  or after `EFI_USBFN_IO_PROTOCOL.StopController()`_  has been called.
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4231,10 +4231,10 @@ Buffer
 This function retrieves the configuration policy for the specified non-control endpoint. This function has no calling restrictions.  
 
 
-**Status Codes**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

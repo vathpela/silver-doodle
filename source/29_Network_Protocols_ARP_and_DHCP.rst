@@ -202,7 +202,7 @@ RetryTimeOut
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -290,7 +290,7 @@ If a normal entry to be added matches a deny entry of this driver, *Overwrite* d
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45 
+   :widths: 35 70 
    :class: longtable
 
    * - EFI_SUCCESS
@@ -416,7 +416,7 @@ SwAddressLength
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -476,7 +476,7 @@ The Delete() function removes specified ARP cache entries.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -526,7 +526,7 @@ The *Flush()* function deletes all dynamic entries from the ARP cache that match
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -595,7 +595,7 @@ If the address to be resolved is already in the ARP cache and resolved, then the
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -658,7 +658,7 @@ The *Cancel()* function aborts the previous ARP request (identified by *This,* *
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -965,7 +965,7 @@ Option
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1110,7 +1110,7 @@ EFI_DHCP4_CALLBACK  is provided by the consumer of the EFI DHCPv4 Protocol drive
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1278,7 +1278,7 @@ The DHCP packet option data structure is used to reference option data that is p
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1346,7 +1346,7 @@ Refer to RFC 2131 for precise state transitions during this process. At the time
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1415,7 +1415,7 @@ If no response is received before the try count is exceeded (the *RequestTryCoun
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1473,7 +1473,7 @@ After a successful call to this function, the EFI DHCPv4 Protocol driver returns
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1522,7 +1522,7 @@ The *Stop()* function is used to stop the DHCP configuration process. After this
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1594,7 +1594,7 @@ The *Build()* function is used to assemble a new packet from the original packet
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1731,7 +1731,7 @@ ListenPort
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1805,7 +1805,7 @@ The Parse() function is used to retrieve the option list from a DHCP packet. If 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2217,7 +2217,7 @@ MessageType
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2475,7 +2475,7 @@ Mrd
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2534,7 +2534,7 @@ The *Start()* function starts the DHCPv6 S.A.R.R process. This function can be c
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2666,7 +2666,7 @@ Packet
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2728,10 +2728,10 @@ The *RenewRebind* () function is used to manually extend the valid and preferred
 -  When RebindRequest is **TRUE** and the state of the configured IA is Dhcp6Bound, it will send Rebind packet. If valid Reply packet received, the state transfers to Dhcp6Bound and the valid and preferred timer restarts. If fails, the state transfers to Dhcp6Init and the IA can’t be used.
 
 
-**Status Codes Returned**  
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2798,7 +2798,7 @@ The *Decline* () function is used to manually decline the assignment of IPv6 add
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2862,7 +2862,7 @@ The *Release* () function is used to manually release the one or more IPv6 addre
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2917,7 +2917,7 @@ The *Stop* () function is used to stop the DHCPv6 S.A.R.R process. If this funct
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2976,7 +2976,7 @@ The *Parse()* function is used to retrieve the option list in the DHCPv6 packet.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3222,7 +3222,7 @@ Timeout
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3275,7 +3275,7 @@ DnsConfigData
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3473,7 +3473,7 @@ The *HostNameToIp ()* function is used to translate the host name to host IP add
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3535,7 +3535,7 @@ The *IpToHostName ()* function is used to translate the host address to host nam
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3608,7 +3608,7 @@ Token
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3677,7 +3677,7 @@ The *UpdateDnsCache()* function is used to add/delete/modify DNS cache entry. DN
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3730,7 +3730,7 @@ In some systems, the periodic timer event in the managed network driver may not 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3791,7 +3791,7 @@ The *Cancel()* function is used to abort a pending resolution request. After cal
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4043,7 +4043,7 @@ Timeout
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4099,7 +4099,7 @@ DnsConfigData
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4294,7 +4294,7 @@ The *HostNameToIp ()* function is used to translate the host name to host IP add
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4360,7 +4360,7 @@ The *IpToHostName ()* function is used to translate the host address to host nam
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4433,7 +4433,7 @@ Token
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4502,7 +4502,7 @@ The *UpdateDnsCache()* function is used to add/delete/modify DNS cache entry. DN
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4557,7 +4557,7 @@ In some systems, the periodic timer event in the managed network driver may not 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4617,7 +4617,7 @@ The *Cancel()* function is used to abort a pending resolution request. After cal
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4783,10 +4783,10 @@ HttpConfigData
 The *GetModeData()* function is used to read the current mode data (operational parameters) for this HTTP protocol instance.
 
 
-**Status Codes Returned** 
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4928,10 +4928,10 @@ The *Configure()* function does the following:
 No other EFI HTTP function can be executed by this instance until the *Configure()* function is executed and returns successfully.
 
 
-**Status Codes Returned** 
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5168,7 +5168,7 @@ FieldValue
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5234,7 +5234,7 @@ The *Cancel()* function aborts a pending HTTP request or response transaction. I
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5294,7 +5294,7 @@ If the HTTP driver does not have an open underlying TCP connection with the host
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5343,7 +5343,7 @@ The *Poll()* function can be used by network drivers and applications to increas
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5799,7 +5799,7 @@ The *Build()* function is used to manage the headers portion of an HTTP message 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5863,7 +5863,7 @@ The *Parse()* function is used to transform data stored in *HttpHeader* into a l
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6050,7 +6050,7 @@ It’s the REST protocol’s responsibility to handle HTTP layer details and ret
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6096,7 +6096,7 @@ The *GetServiceTime()* function is an optional interface to obtain the current t
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6258,7 +6258,7 @@ Refer to `EFI REST Protocol Definitions`_  for the details.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6492,7 +6492,7 @@ SendReceiveTimeout
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6552,7 +6552,7 @@ This function returns the current configuration of EFI REST EX child instance. T
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6606,7 +6606,7 @@ Akin to HTTP configuration, REST EX child instance can be configure to use diffe
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6726,10 +6726,10 @@ ResponseMessage
   The REST response message pointed to by this pointer is only valid when *Status* is *EFI_SUCCESS.* The memory buffers pointed to by *ResponseMessage,* *ResponseMessage->Data.Response,* *ResponseMessage->Headers* and *ResponseMessage->Body* are allocated by the EFI REST EX driver instance, and it is the caller's responsibility to free the buffer when the caller no longer requires the buffer's contents.
 
 
-**Status Codes Returned** 
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6796,7 +6796,7 @@ REST EX Protocol driver instance must has capability to remove event subscriptio
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7214,7 +7214,7 @@ JsonResourceType
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7312,7 +7312,7 @@ JsonStructurePointer
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7372,7 +7372,7 @@ This functions converts the given REST JSON structure into REST JSON text format
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7417,7 +7417,7 @@ This function destroys the JSON structure generated by *ToStructure()* function.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

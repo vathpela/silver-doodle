@@ -59,8 +59,8 @@ If the UEFI image is a UEFI Driver, then the UEFI driver executes and either ret
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The driver was initialized.

@@ -176,7 +176,7 @@ The hardware verification process is not defined by this specification and is le
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -295,7 +295,7 @@ If the *EFI_KEY_STATE_EXPOSED* bit is turned on, then this instance of the *EFI_
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - **EFI_SUCCESS**
@@ -343,7 +343,7 @@ KeyToggleState
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -415,7 +415,7 @@ The *RegisterKeystrokeNotify()* function registers a function which will be call
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -459,8 +459,8 @@ The *UnregisterKeystrokeNotify()* function removes the notification which was pr
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
   
    * - EFI_SUCCESS
@@ -570,8 +570,8 @@ The hardware verification process is not defined by this specification and is le
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -630,8 +630,8 @@ The ReadKeyStroke() function reads the next keystroke from the input device. If 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
   * - EFI_SUCCESS
@@ -817,9 +817,9 @@ The hardware verification process is not defined by this specification and is le
 
 
 **Status Codes Returned**
- 
+
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -976,8 +976,8 @@ The OutputString() :ref:`efi-simple-text-output-protocol-outputstring` function 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1030,8 +1030,8 @@ This function provides a way to know if the desired character codes are supporte
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1085,8 +1085,8 @@ It is required that all output devices support at least 80x25 text mode. This mo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1135,7 +1135,7 @@ The SetMode() function sets the output device(s) to the requested mode. On succe
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1237,8 +1237,8 @@ Devices supporting a different number of text colors are required to emulate the
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The requested attributes were set.
@@ -1280,7 +1280,7 @@ The ClearScreen() function clears the output device(s) display to the currently 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 60
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1329,8 +1329,8 @@ The SetCursorPosition() function sets the current coordinates of the cursor posi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1380,8 +1380,8 @@ The EnableCursor() function makes the cursor visible or invisible.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1528,8 +1528,8 @@ This Reset() function resets the pointer device hardware. As part of initializat
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1611,7 +1611,7 @@ The GetState() function retrieves the current state of a pointer device. This in
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2212,7 +2212,7 @@ The GetState() function retrieves the current state of a pointer device. This in
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2461,7 +2461,7 @@ The Reset() function resets the hardware of a serial device.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2527,8 +2527,8 @@ The controller for a serial device is programmed with the specified attributes. 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2603,8 +2603,8 @@ Only the REQUEST_TO_SEND, DATA_TERMINAL_READY, HARDWARE_LOOPBACK_ENABLE, SOFTWAR
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2677,7 +2677,7 @@ The GetControl() function retrieves the status of the control bits on a serial d
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2729,8 +2729,8 @@ The Write() function writes the specified number of bytes to a serial device. If
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2785,7 +2785,7 @@ The Read() function reads a specified number of bytes from a serial device. If a
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3099,8 +3099,8 @@ If the EFI_GRAPHICS_OUTPUT_PROTOCOL is installed on the handle that represents a
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3149,8 +3149,8 @@ If a device error occurs while attempting to set the video mode, then EFI_DEVICE
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3265,8 +3265,8 @@ The BltBuffer represents a rectangle of Height by Width pixels that will be draw
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3502,7 +3502,7 @@ This protocol is optionally provided by the platform to override or provide EDID
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

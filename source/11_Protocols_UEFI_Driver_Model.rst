@@ -127,8 +127,8 @@ ControllerHandle must be a valid *EFI_HANDLE* . If RemainingDevicePath is not *N
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 85
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -354,8 +354,8 @@ The *Start()* function is designed to be invoked from the EFI boot service :ref:
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 85
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -681,8 +681,8 @@ The *Stop()* function is designed to be invoked from the EFI boot service  :ref:
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 85
+.. list-table::
+   :widths: 35 70
    :class: longtable 
 
    * - **EFI_SUCCESS**
@@ -923,8 +923,8 @@ This function is used to retrieve a driver image handle that is selected in a pl
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 80
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -977,7 +977,7 @@ This function is used to retrieve a driver device path that is selected in a pla
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 20 80
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1038,8 +1038,8 @@ If the association between the image handle specified by DriverImageHandle and t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 25 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1135,8 +1135,8 @@ This function is used to retrieve a driver image handle that is selected in a bu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 80
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1292,8 +1292,8 @@ EfiDriverDiagnosticTypeCancel
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 80
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1421,8 +1421,8 @@ This function retrieves the user readable name of a driver in the form of a stri
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 25 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1488,8 +1488,8 @@ If the driver specified by This does not support the language specified by Langu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 25 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1601,8 +1601,8 @@ The *CreateChild()* function installs a protocol on *ChildHandle* . If *ChildHan
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 25 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1778,8 +1778,8 @@ The *DestroyChild()* function does the opposite of *CreateChild()* . It removes 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 25 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2047,7 +2047,7 @@ An *Instance* value of zero means the first *ParameterBLock* in the set of unpro
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 25 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2164,7 +2164,7 @@ The controller specified by ControllerHandle is still in a usable state; its con
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 20 80
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2599,7 +2599,7 @@ MessageCode
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 25 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2682,8 +2682,8 @@ Limit
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 25 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3059,8 +3059,8 @@ The *GetInformation()* function returns information of type *InformationType* fr
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 25 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3130,8 +3130,8 @@ The *SetInformation()* function sends information of type *InformationType* for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3190,8 +3190,8 @@ The *GetSupportedTypes()* function returns a list of *InformationType* GUIDs tha
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 25 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

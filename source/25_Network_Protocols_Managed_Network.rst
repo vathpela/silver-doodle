@@ -216,7 +216,7 @@ DisableBackgroundPolling
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -279,8 +279,7 @@ After any successful call to *Configure()*, the MNP child driver instance is sta
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -355,8 +354,7 @@ This function may be implemented by calling the underlying *EFI_SIMPLE_NETWORK.M
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -425,8 +423,7 @@ If *JoinFlag* is *FALSE* and *MacAddress* is *NULL*, then all joined groups are 
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -668,8 +665,7 @@ The *EFI_MANAGED_NETWORK_FRAGMENT_DATA* structure describes the location and len
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -746,8 +742,7 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -816,8 +811,7 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -869,8 +863,7 @@ Normally, a periodic timer event internally calls the *Poll()* function. But, in
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

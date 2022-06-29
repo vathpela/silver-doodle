@@ -379,7 +379,7 @@ If *Recursive* is **TRUE** , then *ConnectController()* is called recursively un
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -448,10 +448,10 @@ A platform can also define platform specific *Class* values as a properly genera
       { 0x113B2126, 0xFC8A, 0x11E3,\
         { 0xBD, 0x6C, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } } 
 
-**Status Codes Returned** 
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45  
+   :widths: 35 70  
    :class: longtable     
 
    * - EFI_SUCCESS

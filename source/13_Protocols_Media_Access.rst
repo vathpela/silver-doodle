@@ -115,8 +115,8 @@ If the boot file downloaded from boot server is not an UEFI-formatted executable
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -593,8 +593,8 @@ If the medium is changed while there are open file handles to the volume, all fi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -817,7 +817,7 @@ If the medium of the device changes, all accesses (including the File handle) wi
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -878,7 +878,7 @@ The Close() function closes a specified file handle. All "dirty" cached file dat
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The file was closed.
@@ -920,7 +920,7 @@ The Delete() function closes and deletes a file. In all cases the file handle is
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -978,7 +978,7 @@ file’s current position and returns the entry in Buffer. If the Buffer is not 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1043,7 +1043,7 @@ Direct writes to opened directories are not supported.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
    
    * - EFI_SUCCESS
@@ -1161,7 +1161,7 @@ Buffer
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1234,7 +1234,7 @@ If an error is returned from the call to *ReadEx()* and non-blocking I/O is bein
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1306,7 +1306,7 @@ If an error is returned from the call to *WriteEx()* and non-blocking I/O is bei
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1383,7 +1383,7 @@ If an error is returned from the call to *FlushEx()* and non-blocking I/O is bei
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1451,8 +1451,8 @@ If This is a directory, the only position that may be set is zero. This has the 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1503,7 +1503,7 @@ The GetPosition() function returns the current file position for the file handle
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1565,8 +1565,8 @@ The information types defined by this specification are required information typ
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1635,8 +1635,8 @@ An *InformationType* of *EFI_FILE_SYSTEM_INFO_ID* or *EFI_FILE_SYSTEM_VOLUME_LAB
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1705,7 +1705,7 @@ The Flush() function flushes all modified data associated with a file to a devic
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2038,8 +2038,8 @@ Specifying a *BufferSize* of 0 is valid but requests the function to provide rea
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2116,8 +2116,8 @@ Specifying a *BufferSize* of 0 is valid but requests the function to provide wri
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2177,8 +2177,8 @@ This function will rewind the media using an implementation-specific timeout. Th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2258,8 +2258,8 @@ If beginning of media is reached before a reverse space operation passes the req
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2321,8 +2321,8 @@ Writing filemarks beyond logical end of tape does not result in an error conditi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2380,8 +2380,8 @@ This function will reset the tape device. If *ExtendedVerification* is set to **
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2621,8 +2621,8 @@ The ReadDisk() function reads the number of bytes specified by BufferSize from t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2688,8 +2688,8 @@ The WriteDisk() function writes the number of bytes specified by BufferSize to t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2815,8 +2815,8 @@ The *Cancel()* function will terminate any in-flight non-blocking I/O requests b
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2897,8 +2897,8 @@ TransactionStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2979,8 +2979,8 @@ If an error is returned from the call to *WriteDiskEx()* and non-blocking I/O is
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3045,8 +3045,8 @@ The *FlushDiskEx()* function flushes all modified data to the physical device. I
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3320,8 +3320,8 @@ If there is no media in the device, the function returns EFI_NO_MEDIA. If the Me
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3391,8 +3391,8 @@ If there is no media in the device, the function returns EFI_NO_MEDIA. If the Me
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3448,8 +3448,8 @@ All data written to the device prior to the flush must be physically written bef
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3563,8 +3563,8 @@ The *Reset()* function will terminate any in-flight non-blocking I/O requests by
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The block device was reset.
@@ -3646,8 +3646,8 @@ TransactionStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3740,8 +3740,8 @@ TransactionStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3821,8 +3821,8 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* *EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHANG
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4109,8 +4109,8 @@ The hardware verification process is not defined by this specification and is le
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4163,8 +4163,8 @@ The caller is responsible for providing the Capabilities structure with a suffic
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4245,8 +4245,8 @@ CryptoKey specifies algorithm-specific key material to use within parameters of 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4321,8 +4321,8 @@ If fewer entries than specified by *ConfigurationCount* are returned, the Index 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4424,8 +4424,8 @@ TransactionStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4514,8 +4514,8 @@ In addition to standard storage transaction parameters (LBA, IO size, and buffer
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4580,8 +4580,8 @@ If *EFI_DEVICE_ERROR,* *EFI_NO_MEDIA,* *EFI_WRITE_PROTECTED* or *EFI_MEDIA_CHANG
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4725,8 +4725,8 @@ TransactionStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5107,8 +5107,8 @@ For all commands, the contents of the ATA status block will be returned in Asb.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5172,8 +5172,8 @@ If *Port* is the port number of the last port on the ATA controller, then *EFI_N
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5235,8 +5235,8 @@ If *PortMultiplierPort* is the port multiplier port number of the last ATA devic
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5297,8 +5297,8 @@ DevicePath
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5366,8 +5366,8 @@ If *DevicePath* is a device path node type that the ATA Pass Thru driver support
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5432,8 +5432,8 @@ If the port reset operation is completed, then *EFI_SUCCESS* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5496,8 +5496,8 @@ If the device reset operation is completed, then *EFI_SUCCESS* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5649,8 +5649,8 @@ If the security protocol command completes without an error, the function shall 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5743,8 +5743,8 @@ If the security protocol command completes without an error, the function shall 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5989,8 +5989,8 @@ If *EFI_NOT_READY, EFI_INVALID_PARAMETER, EFI_BAD_BUFFER_SIZE,  or EFI_UNSUPPORT
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6108,8 +6108,8 @@ If the value pointed to by *NamespaceId* is the namespace ID ofthe last namespac
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6163,8 +6163,8 @@ The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.BuildDevicePath()* function allocates an
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6220,8 +6220,8 @@ The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNamespace()* function determines the 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_INVALID_PARAMETER
@@ -6420,8 +6420,8 @@ If *Packet* is successfully sent to the SD card, then *EFI_SUCCESS* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6487,8 +6487,8 @@ If *Slot* is the slot number of the last slot on the SD controller, then *EFI_NO
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6544,8 +6544,8 @@ Otherwise, *DevicePath* is allocated with the boot service *AllocatePool()*, the
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6601,8 +6601,8 @@ The *GetSlotNumber()* function retrieves slot number for the SD card specified b
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6654,8 +6654,8 @@ If the device reset operation is completed, *EFI_SUCCESS* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6776,8 +6776,8 @@ The *Register* function is used to register a specified RAM Disk. The consumer o
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6827,8 +6827,8 @@ The *Unregister* function is used to unregister a specified RAM Disk. The produc
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7021,8 +7021,8 @@ Retrieves the Label Storage Area size and the maximum transfer size for the Labe
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7080,8 +7080,8 @@ Retrieves the label data for the requested offset and length from within the Lab
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
  
    * - EFI_SUCCESS
@@ -7141,8 +7141,8 @@ Writes the label data for the requested offset and length in to the Label Storag
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7724,8 +7724,8 @@ The RwUfsDescriptor function is used to read/write UFS device descriptors. The c
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7785,8 +7785,8 @@ The RwUfsFlag function is used to read/write UFS flag descriptors. The consumer 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7858,8 +7858,8 @@ The *RwUfsAttribute* function is used to read/write UFS attributes. The consumer
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

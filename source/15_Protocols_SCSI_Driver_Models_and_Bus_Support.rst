@@ -243,10 +243,10 @@ If *DeviceType* is **NULL** , then *EFI_INVALID_PARAMETER* is returned. Otherwis
    #define EFI_SCSI_IO_TYPE_UNKNOWN             0x1F // Unknown no device type  
 
 
-**Status Codes Returned**  
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Retrieves the device type information successfully.
@@ -298,8 +298,8 @@ If *Target* or *Lun* is **NULL** , then *EFI_INVALID_PARAMETER* is returned. Oth
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Retrieves the device location successfully.
@@ -342,8 +342,8 @@ This function provides the mechanism to reset the whole SCSI bus that the specif
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -392,8 +392,8 @@ This function provides the mechanism to reset the SCSI Device. If the SCSI bus d
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -570,7 +570,7 @@ If *EFI_NOT_READY* , *EFI_INVALID_PARAMETER* or *EFI_UNSUPPORTED* is returned, t
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1588,7 +1588,7 @@ If *EFI_NOT_READY, EFI_INVALID_PARAMETER* or *EFI_UNSUPPORTED* is returned, then
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1657,8 +1657,8 @@ If *Target* and *Lun* are the Target ID and LUN of the last SCSI device on the S
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1717,8 +1717,8 @@ The *EFI_EXT_SCSI_PASS_THRU_PROTOCOL.BuildDevicePath()* function allocates and b
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1785,8 +1785,8 @@ If *DevicePath* is a device path node type that the SCSI Pass Thru driver suppor
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1842,8 +1842,8 @@ If a timeout occurs during the execution of the channel reset operation, then *E
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1907,8 +1907,8 @@ If the logical unit reset operation is completed, then *EFI_SUCCESS* is returned
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The SCSI device specified by *Target* and *Lun* was reset
@@ -1967,8 +1967,8 @@ If *Target* is the Target ID of the last SCSI device on the SCSI channel, then *
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

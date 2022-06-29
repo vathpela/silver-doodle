@@ -247,8 +247,8 @@ RemotePort
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -306,8 +306,8 @@ With different parameters in *UdpConfigData*, *Configure()* can be used to bind 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -375,8 +375,8 @@ If the *JoinFlag* is **FALSE** and the *MulticastAddress* is **NULL**, then all 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -461,8 +461,8 @@ Each instance of the EFI UDPv4 Protocol has its own independent routing table. I
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -696,8 +696,8 @@ The EFI UDPv4 Protocol client must fill this data structure before sending a pac
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -773,8 +773,8 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -838,8 +838,8 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -891,8 +891,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1133,8 +1133,8 @@ RemotePort
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1192,8 +1192,8 @@ With different parameters in *UdpConfigData*, *Configure()* can be used to bind 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1260,8 +1260,8 @@ If the *JoinFlag* is **FALSE** and the *MulticastAddress* is **NULL**, then all 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1479,8 +1479,8 @@ The EFI UDPv6 Protocol client must fill this data structure before sending a pac
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1559,8 +1559,8 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1625,8 +1625,8 @@ The Cancel() function is used to abort a pending transmit or receive request. If
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1676,8 +1676,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1915,8 +1915,8 @@ The *EFI_MTFTP4_CONFIG_DATA* structure is used to report and change MTFTPv4 sess
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1966,8 +1966,8 @@ The *Configure()* function is used to set and change the configuration data for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2389,8 +2389,8 @@ Following is a description of the fields in the above definition.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2488,8 +2488,8 @@ If one or more of the option fields are not valid, then *EFI_PROTOCOL_ERROR* is 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2619,8 +2619,8 @@ The *EFI_MTFTP4_TOKEN* structure is used for both the MTFTPv4 reading and writin
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2737,8 +2737,8 @@ Buffer
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2816,8 +2816,8 @@ With the user-provided buffer, the *Token.BufferSize* field indicates the length
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2901,8 +2901,8 @@ The next field of each directory entry is the file name and the last field is th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2972,8 +2972,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3206,8 +3206,8 @@ The *EFI_MTFTP6_CONFIG_DATA* structure is used to retrieve and change MTFTPv6 se
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3257,8 +3257,8 @@ The *Configure* () function is used to set and change the configuration data for
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3667,8 +3667,8 @@ Following is a description of the fields in the above definition.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3765,8 +3765,8 @@ If one or more of the option fields are not valid, then *EFI_PROTOCOL_ERROR* is 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4018,8 +4018,8 @@ Buffer
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4097,8 +4097,8 @@ With the user-provided buffer, the *Token.BufferSize* field indicates the length
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4182,8 +4182,8 @@ The next field of each directory entry is the file name and the last field is th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -4251,8 +4251,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

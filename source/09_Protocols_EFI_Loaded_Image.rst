@@ -136,8 +136,8 @@ The Unload() function is a callback that a driver registers to do cleanup when t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

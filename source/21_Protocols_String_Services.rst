@@ -128,8 +128,8 @@ This function performs a case-insensitive comparison between the string s1 and t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 78
+.. list-table::
+   :widths: 35 70
 
    * - 0   
      - s1 is equivalent to s2.
@@ -205,8 +205,8 @@ Following is an example pattern for English:
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - **TRUE**  
      - Pattern was found in String.
@@ -382,7 +382,7 @@ This function converts the characters from *String* into legal FAT characters in
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - **TRUE**
      - One or more conversions failed and were substituted with ‘_’.
@@ -513,8 +513,8 @@ Length
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -576,9 +576,8 @@ This function returns information about supported regular expression syntax type
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

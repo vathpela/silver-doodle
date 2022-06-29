@@ -234,7 +234,7 @@ The *LoadFile()* function interprets the device-specific *FilePath* parameter, r
 
 .. list-table:: 
    :name: status-codes-returned
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

@@ -1716,7 +1716,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *CreateKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1802,7 +1802,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1889,7 +1889,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *AddKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1978,7 +1978,7 @@ The *DeleteKey()* function will return a status which indicates the overall stat
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2071,7 +2071,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKeyAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2169,7 +2169,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *AddKeyAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests. Status codes returned for *AddKeyAttributes()* are:
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2270,7 +2270,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The DeleteKeyAttributes() function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests. Status codes returned for the method are: 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2366,7 +2366,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKeyByAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual keys.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

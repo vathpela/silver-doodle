@@ -1,5 +1,9 @@
 .. _introduction:
 
+.. raw:: latex
+
+    \pagenumbering{arabic}
+
 Introduction
 ============
 

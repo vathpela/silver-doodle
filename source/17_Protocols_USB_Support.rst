@@ -401,7 +401,7 @@ This function is used to explicitly set a USB host controller’s state. There a
 
 
 .. figure:: Images/Protocols_USB_Support-2.png
-   :width: 50% 
+   :width: 60% 
    :name: Software-Triggered-State-Transitions-of-a-USB-Host-Controller
 
    Software Triggered State Transitions of a USB Host Controller
@@ -1464,7 +1464,7 @@ The USB Driver Stack includes the USB Bus Driver, USB Host Controller Driver, an
 
 
 .. figure:: Images/Protocols_USB_Support-3.png
-   :width: 50%
+   :width: 60%
    :name: USB-Bus-Controller-Handle
 
    USB Bus Controller Handle

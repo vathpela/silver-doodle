@@ -43,7 +43,7 @@ The *Start()* function tells the Redfish Discover Driver to start managing a dev
 
 
 .. figure:: Images/EFI_Redfish_Service_Support-2.png
-   :width: 250%
+   :width: 260%
    :name: 
 
 
@@ -618,7 +618,7 @@ The alternative of configuring network stack is system boots to EFI Shell and ex
 
 
 .. figure:: Images/EFI_Redfish_Service_Support-6.png
-   :width: 250% 
+   :width: 260% 
 
 
 Once EFI Redfish Client is launched, it gets network interface information using EFI Redfish Discover protocol. EFI Redfish Client may provide selection UI of network interfaces for Redfish service discovery. EFI Redfish Client could manipulate Redfish properties such as BIOS Attributes on the discovered Redfish services for system management or deployment. EFI Redfish Client can also optionally maintain the information, location and other properties of discovered Redfish services in non-volatile storage for next system boots afterward. 

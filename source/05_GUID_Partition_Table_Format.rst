@@ -140,7 +140,7 @@ Figure 5.1 (below) shows an example of an MBR disk layout with four partitions.
 
 
 .. figure:: Images/GUID_Partition_Table_Format-2.png
-   :width: 150% 
+   :width: 75% 
    :name: MBRDisk-Layout-with-legacy-MBR-example
 
    MBRDisk Layout with legacy MBR example
@@ -286,7 +286,7 @@ The remaining Partition Records shall each be set to zeros.
 Figure 5.2 (below) shows an example of a GPT disk layout with four partitions with a protective MBR.
 
 .. figure:: Images/GUID_Partition_Table_Format-3.png
-  :width: 150%
+  :width: 75%
   :name: GPT-disk-layout-with-protective-MBR
 
   GPT disk layout with protective MBR
@@ -296,7 +296,7 @@ exceeds LBA 0xFFFFFFFF.
 
 
 .. figure:: Images/GUID_Partition_Table_Format-4.png
-  :width: 150%
+  :width: 75%
   :name: GPT-disk-layout-with-protective-MBR-on-a-diskwith-capacity
 
   GPT disk layout with protective MBR on a diskwith capacity \> LBA 0xFFFFFFFF
@@ -331,7 +331,7 @@ The GPT Header defines the range of LBAs that are usable by GPT Partition Entrie
 .. _GUID-Partition-Table-GPT-example:
 
 .. figure:: Images/GUID_Partition_Table_Format-5.png
-   :width: 120% 
+   :width: 75% 
 
    GUID Partition Table (GPT) example 
 

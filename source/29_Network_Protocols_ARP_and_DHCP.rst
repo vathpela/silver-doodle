@@ -5919,7 +5919,7 @@ The following figure represents a platform which has BMC on board, with the REST
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-4.png
-   :width: 140%   
+   :width: 75%   
    :name: efi-rest-support-bmc-on-board
 
    EFI REST Support, BMC on Board
@@ -5934,7 +5934,7 @@ The following figure represents a platform which uses remote Redfish service for
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-5.png
-   :width: 160% 
+   :width: 60% 
    :name: efi-rest-support-redfish-service
 
    EFI REST Support, Redfish Service
@@ -5944,7 +5944,7 @@ A variety of possible EFI REST(EX) protocol usages are delineated as below. The 
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-6.png
-   :width: 180% 
+   :width: 75% 
    :name: efi-rest-support-protocol-usages
 
    EFI REST Support, Protocol Usages
@@ -6616,28 +6616,17 @@ Akin to HTTP configuration, REST EX child instance can be configure to use diffe
    * - EFI_UNSUPPORTED
      - This function is not supported in this REST EX Protocol driver instance.
 
-
 **Usage Example**
-
 
 Below illustrations show the usage cases of using different EFI REST EX child instances to communicate with REST service.
 
-
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-7.png
-   :width: 220%
-   :name: 
-
-| 
+   :width: 75%
 
 In the above case, EFI REST Client A and B use HTTP-aware EFI REST EX driver instance to get and send resource. These two EFI REST clients configure the child instance with specific TCP port. Therefore the data transmission through HTTP can delivered to the proper EFI REST clients.
 
-
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-8.png
-   :width: 120% 
-   :name:    
-
-.. TODO: in the two figures above there is no caption with a name, hence no reference. 
-
+   :width: 75%
 
 In the above case, EFI REST Client A creates two EFI REST EX child instances and configures those child instances to connect to two BMCs respectively.
 
@@ -6647,11 +6636,9 @@ In the above case, EFI REST Client A creates two EFI REST EX child instances and
 EFI_REST_EX_PROTOCOL.AsyncSendReceive()
 #######################################
 
-
 **Summary**
 
 This function sends REST request to REST service and signal caller’s event asynchronously when the final response is received by REST EX Protocol driver instance. The essential design of this function is to handle asynchronous send/receive implicitly according to REST service asynchronous request mechanism. Caller will get the notification once the final response is returned from the REST service. 
-
 
 **Protocol Interface**
 
@@ -6665,7 +6652,6 @@ This function sends REST request to REST service and signal caller’s event asy
      IN EFI_REST_EX_TOKEN                 *RestExToken,
      IN UINTN                             *TimeOutInMilliSeconds OPTIONAL
    );
-
 
 **Parameters**
 
@@ -6970,7 +6956,7 @@ The following flowchart describes the flow of establishing asynchronous REST req
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-9.png
    :width: 800 px
-   :name:       
+   
 
 
 
@@ -6988,8 +6974,8 @@ The following flowchart describes the flow of subscribing to a REST Event servic
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-10.png
-   :width: 300%   
-   :name:     
+   :width: 75%   
+ 
 
 
 
@@ -7005,18 +6991,11 @@ The REST client creates and submits an HTTP-like header/body content in RequestM
 
 The following flowchart describes the flow of subscribing to a REST Event service on HTTP-aware infrastructure:
 
-
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-11.png
-   :width: 1000 px
-   :name:     
-
 
 Once the REST request is submitted successfully and REST EX Protocol driver instance gets the HTTP 201, REST EX Protocol driver instance starts to monitor whether resource event change is pushed to REST EX Protocol driver instance from REST service.
 
-
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-12.png
-   :width: 300%
-   :name:     
 
 
 .. _efi-rest-json-resource-to-c-structure-converter:
@@ -7035,7 +7014,7 @@ EFI REST JSON Structure Protocol is designed as the centralized REST JSON Resour
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-13.png
    :width: 400%
-   :name:     
+ 
 
 
 .. _efi-rest-json-structure-protocol:

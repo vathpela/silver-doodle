@@ -124,7 +124,7 @@ This function will retrieve the iSCSI Initiator Name from Non-volatile memory.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -182,8 +182,8 @@ This function will set the iSCSI Initiator Name into Non-volatile memory.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

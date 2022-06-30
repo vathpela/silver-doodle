@@ -428,8 +428,8 @@ If the current user profile does not permit creation of new user profiles then *
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -481,8 +481,8 @@ Delete an existing user profile. If the current user profile does not permit del
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
 
@@ -538,8 +538,8 @@ This function returns the next enrolled user profile. To retrieve the first user
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -590,7 +590,7 @@ This function returns the current user profile handle.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Current user profile handle returned successfully.
@@ -652,8 +652,8 @@ The function can only be called at *TPL_APPLICATION*.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -720,8 +720,8 @@ A match occurs when the *Info.InfoType* field matches the user information recor
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - User information was found. *User* points to the user profile handle and *UserInfo* points to the user information handle.
@@ -788,8 +788,8 @@ If current user was identified by this credential provider and now the credentia
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -851,9 +851,8 @@ This function returns user information. The format of the information is describ
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -976,8 +975,8 @@ If *EFI_USER_INFO_EXCLUSIVE* is specified in *Info* and a user information recor
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - User profile information was successfully changed/added.
@@ -1035,8 +1034,8 @@ Delete the user information attached to the user profile specified by the UserIn
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1092,7 +1091,7 @@ This function returns the next user information record. To retrieve the first us
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1277,8 +1276,8 @@ This function enrolls a user on this credential provider. If the user exists on 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1340,8 +1339,8 @@ This function returns information about the form used when interacting with the 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1403,9 +1402,8 @@ This optional function returns a bitmap which is less than or equal to the numbe
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1463,8 +1461,8 @@ This function returns a string which describes the credential provider. If no su
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1533,8 +1531,8 @@ This function can return one of five possible responses:
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - User identifier returned successfully.
@@ -1603,8 +1601,8 @@ If *EFI_CREDENTIAL_LOGON_FLAG_DEFAULT* is set, then the User Identity Manager ma
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Credential provider successfully selected.
@@ -1646,8 +1644,8 @@ This function is called when a credential provider is deselected by the user.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - Credential provider successfully selected.
@@ -1693,7 +1691,7 @@ This function reports the default login behavior regarding this credential provi
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Default information successfully returned.
@@ -1748,8 +1746,8 @@ This function returns user information.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Information returned successfully.
@@ -1803,7 +1801,7 @@ This function returns the next user information record. To retrieve the first us
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1852,8 +1850,8 @@ This function deletes a user on this credential provider.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1972,8 +1970,8 @@ This function returns information about a single deferred image. The deferred im
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Image information returned successfully.

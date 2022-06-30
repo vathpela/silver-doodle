@@ -115,8 +115,8 @@ registration, then *EFI_OUT_OF_RESOURCES* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -197,8 +197,8 @@ Priority
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -249,8 +249,8 @@ The *Remove()* function is used to remove the specified VLAN device. If the Vlan
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -379,8 +379,8 @@ If the EAP authentication method of *EapAuthType* is unsupported, then it will r
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -469,8 +469,8 @@ If there is not enough system memory to perform the registration, then *EFI_OUT_
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -629,8 +629,8 @@ If *SystemAuthControl* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -678,8 +678,8 @@ The *SetSystemConfiguration()* function sets the value of the SystemAuthControl 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The system configuration information of the Port is set successfully.
@@ -720,8 +720,8 @@ The InitializePort() function causes the EAPOL state machines for the Port.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The Port is initialized successfully.
@@ -762,8 +762,8 @@ The UserLogon() function notifies the EAPOL state machines for the Port.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The Port is notified successfully.
@@ -804,8 +804,8 @@ The UserLogoff() function notifies the EAPOL state machines for the Port.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The Port is notified successfully.
@@ -903,8 +903,8 @@ If *CurrentState* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -954,8 +954,8 @@ If Configuration is NULL, then EFI_INVALID_PARAMETER is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1063,8 +1063,8 @@ If *Statistics* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1168,8 +1168,8 @@ The *GetKey()* function return the key generated through EAP process, so that th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1332,8 +1332,8 @@ The *SetData()* function sets EAP configuration to non-volatile storage or volat
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1400,8 +1400,8 @@ The *GetData()* function gets EAP configuration.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS                        
@@ -2092,8 +2092,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2358,8 +2358,8 @@ Value
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2514,8 +2514,8 @@ DisassociateInvalidParameters
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2728,8 +2728,8 @@ VendorSpecificInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2842,8 +2842,8 @@ VendorSpecificInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3174,8 +3174,8 @@ CipherSuiteList
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3320,8 +3320,8 @@ ConnectFailedReasonUnspecified
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 75
+.. list-table::
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -3398,10 +3398,10 @@ Status
    | EFI_ACCESS_DENIED: The operation is not completed due to some underlying hardware or software state.  
 
 
-**Status Codes Returned**  
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3567,8 +3567,8 @@ The consumer calls *BuildResponsePacket()* when it receives the security frame. 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3671,8 +3671,8 @@ EfiSupplicantDecrypt
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3996,8 +3996,8 @@ Both
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4058,8 +4058,8 @@ The *GetData()* function gets Supplicant configuration. The typical example is P
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

@@ -103,10 +103,10 @@ The caller allocates memory for an EFI_CC_BOOT_SERVICE_CAPABILITY structure and 
 
 This function provides protocol capability information and state information.
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 30 70
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -226,10 +226,10 @@ If the event log is missing at least one entry because one event would have exce
 
 This function allows a caller to retrieve the address of a given event log and its last entry.
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 30 70
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -295,10 +295,10 @@ Pointer to the data buffer containing information about the event.
 
 This function provides callers with an opportunity to extend and optionally log events without requiring knowledge of actual CC command. The extend operation will occur even if the function cannot create an event log entry.
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 30 70
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -405,10 +405,10 @@ CC Measurement Register index.
 
 This function provides callers information on TPM PCR to CC measurement register (MR) mapping. This is CC vendor specific. Please refer to 38.4.
 
-**Status Code Returned**
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 30 70
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS

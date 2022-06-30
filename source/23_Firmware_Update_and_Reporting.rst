@@ -338,9 +338,8 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -419,8 +418,8 @@ This function allows a copy of the current firmware image to be created and save
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -527,8 +526,8 @@ If the firmware image is updatable, the function should perform the following mi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The device was successfully updated with the new image.
@@ -623,7 +622,7 @@ This function allows firmware update application to validate the firmware image 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 30
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The image was successfully checked.
@@ -710,8 +709,8 @@ This function returns package information.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The package information was successfully returned.
@@ -778,8 +777,8 @@ This function returns *EFI_UNSUPPORTED* if the package information is not updata
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

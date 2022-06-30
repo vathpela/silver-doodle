@@ -295,8 +295,8 @@ EFI_VARIABLE_AUTHENTICATION_3_CERT_ID || Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 40
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -369,8 +369,8 @@ Once  :ref:`efi-boot-services-exitbootservices`  is performed, variables that ar
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75 
+.. list-table::
+   :widths: 35 70 
    :class: longtable
 
    * - EFI_SUCCESS
@@ -597,7 +597,7 @@ To delete a variable created with the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 20 40
+   :widths: 35 70
    :class: longtable
 
    * - **EFI_SUCCESS**
@@ -673,7 +673,7 @@ After the system has transitioned into runtime (after ExitBootServices() is call
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 20 40
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1191,7 +1191,7 @@ During runtime, if a PC-AT CMOS device is present in the platform the caller mus
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 20 50
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1238,7 +1238,7 @@ During runtime, if a PC-AT CMOS device is present in the platform the caller mus
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 50
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1295,8 +1295,8 @@ During runtime, if a PC-AT CMOS device is present in the platform the caller mus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45 
+.. list-table::
+   :widths: 35 70 
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1358,9 +1358,8 @@ During runtime, if a PC-AT CMOS device is present in the platform the caller mus
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 10 50
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1453,7 +1452,7 @@ A virtual address map may only be applied one time. Once the runtime system is i
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -1526,9 +1525,8 @@ Once all components have been notified of the address map change, firmware fixes
 
 **Status Codes Returned**
 
-
 .. list-table::
-   :widths: 10 50
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1709,8 +1707,8 @@ This function may only be called at Runtime.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 50
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1882,8 +1880,8 @@ If any of the capsules that are passed into this function encounter an error, th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 40
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2074,8 +2072,8 @@ If the caller needs to query for generic capsule capability a fake EFI_CAPSULE_H
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 50
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

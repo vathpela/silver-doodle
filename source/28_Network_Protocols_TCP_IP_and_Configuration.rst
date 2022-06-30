@@ -341,8 +341,8 @@ ControlOption
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -398,8 +398,8 @@ No other TCPv4 Protocol operation can be executed by this instance until it is c
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -495,8 +495,8 @@ The priority of checking the route table is specific with IP implementation and 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -621,8 +621,8 @@ Status
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -712,8 +712,8 @@ This function only can be called when current TCP instance is in Tcp4StateListen
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -922,8 +922,8 @@ The EFI TCPv4 Protocol user must fill this data structure before sending a packe
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -995,8 +995,8 @@ The *Receive()* function places a completion token into the receive packet queue
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1092,8 +1092,8 @@ Initiate an asynchronous close token to TCP driver. After *Close()* is called, a
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1161,8 +1161,8 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1216,8 +1216,8 @@ In some implementations, the periodical timer in the MNP driver may not poll the
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1561,8 +1561,8 @@ ControlOption
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1618,8 +1618,8 @@ No other TCPv6 Protocol operation except *Poll()* can be executed by this instan
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1744,8 +1744,8 @@ Status
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1837,8 +1837,8 @@ This function only can be called when current TCP instance is in *Tcp6StateListe
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2025,8 +2025,8 @@ The EFI TCPv6 Protocol user must fill this data structure before sending a packe
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2098,8 +2098,8 @@ The *Receive* () function places a completion token into the receive packet queu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2199,8 +2199,8 @@ Initiate an asynchronous close token to TCP driver. After *Close()* is called, a
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2268,8 +2268,8 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2322,8 +2322,8 @@ function in a high frequency.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2687,8 +2687,8 @@ EFI_IP4_ICMP_TYPE is used to describe those ICMP messages that are supported by 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2743,8 +2743,8 @@ If operational parameters are reset or changed, any pending transmit and receive
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2814,8 +2814,8 @@ If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups wil
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2901,8 +2901,8 @@ Each EFI IPv4 Protocol instance has its own independent routing table. Those EFI
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3180,8 +3180,8 @@ The information and flags in the override data structure will override default p
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3261,8 +3261,8 @@ The *Token.Event* field in the completion token must be filled in by the caller 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3329,8 +3329,8 @@ The Cancel() function is used to abort a pending transmit or receive request. If
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3382,8 +3382,8 @@ In some systems the periodic timer event may not poll the underlying communicati
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3529,8 +3529,8 @@ Once the configuration is complete, the EFI IPv4 Configuration Protocol driver s
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3592,8 +3592,8 @@ The *Stop* () function stops the configuration policy for the EFI IPv4 Protocol 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3686,8 +3686,8 @@ If *RouteTableSize* is not zero, then *RouteTable* contains a properly formatted
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3947,8 +3947,8 @@ The *EFI_IP4_CONFIG2_DATA_TYPE* includes current supported data types; this spec
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4024,8 +4024,8 @@ The caller is responsible for allocating the buffer used to return the specified
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4086,8 +4086,8 @@ This function registers an event that is to be signaled whenever a configuration
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4145,8 +4145,8 @@ This function removes a previously registered event for the specified configurat
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4644,8 +4644,8 @@ Code
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4699,8 +4699,8 @@ If operational parameters are reset or changed, any pending transmit and receive
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4769,8 +4769,8 @@ If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups wil
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4854,8 +4854,8 @@ All EFI IPv6 Protocol instances share a routing table.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4936,8 +4936,8 @@ The implementation should follow the neighbor cache timeout mechanism which is d
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * -  EFI_SUCCESS
@@ -5196,8 +5196,8 @@ The information and flags in the override data structure will override default p
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5280,8 +5280,8 @@ The *Token.Event* field in the completion token must be filled in by the caller 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5348,8 +5348,8 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5394,8 +5394,8 @@ In some systems the periodic timer event may not poll the underlying communicati
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5685,8 +5685,8 @@ The EFI_IP6_CONFIG_MANUAL_ADDRESS structure is used to set the station address i
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5760,10 +5760,10 @@ The caller is responsible for allocating the buffer used to return the specified
 **EFI_NOT_READY** is returned if the specified configuration data is not ready due to an already in progress asynchronous configuration process. The caller can call *RegisterDataNotify()* to register an event on the specified configuration data. Once the asynchronous configuration process is finished, the event will be signaled and a subsequent *GetData()* call will return the specified configuration data.
 
 
-**Status Codes Returned** 
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5824,8 +5824,8 @@ This function registers an event that is to be signaled whenever a configuration
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5883,8 +5883,8 @@ This function removes a previously registered event for the specified configurat
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6616,8 +6616,8 @@ EfiIPsecAuthMethodCertificates
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6687,8 +6687,8 @@ This function lookup the data entry from IPsec database or IKEv2 configuration i
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6756,8 +6756,8 @@ On the initial call to *GetNextSelector()* to start the IPsec configuration data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6818,8 +6818,8 @@ This function registers an event that is to be signaled whenever a configuration
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -6875,8 +6875,8 @@ This function removes a previously registered event for the specified configurat
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7033,8 +7033,8 @@ The *EFI_IPSEC_PROCESS* process routine handles each inbound or outbound packet.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 30 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7189,8 +7189,8 @@ The *EFI_IPSEC_PROCESSEXT* process routine handles each inbound or outbound pack
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7355,8 +7355,8 @@ settings of this EFI FTPv4 Protocol driver instance.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7427,8 +7427,8 @@ Status
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7462,8 +7462,8 @@ The Connect() function will initiate a connection request to the remote FTP serv
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7525,8 +7525,8 @@ The *Close()* function will initiate a close request to the remote FTP server wi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7654,8 +7654,8 @@ The *Configure()* function will configure the connected FTP session with the con
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7800,8 +7800,8 @@ Data will be downloaded from the FTPv4 server into Token.DataBuffer. If the file
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7864,8 +7864,8 @@ Data to be uploaded to server is stored into *Token.DataBuffer* . *Token.DataBuf
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7930,8 +7930,8 @@ Data will be downloaded from the FTPv4 server into *Token.DataBuffer*. If the fi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -7992,8 +7992,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -8404,8 +8404,8 @@ If any error happen during parsing ApplicationData content type, EFI_ABORT will 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -8474,8 +8474,8 @@ The GetSessionData() function return the TLS session information.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -8544,8 +8544,8 @@ The *BuildResponsePacket()* function builds TLS response packet in response to t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -8650,8 +8650,8 @@ EfiTlsDecrypt
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -8795,8 +8795,8 @@ EfiTlsConfigDataTypeCertRevocationList
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -8859,8 +8859,8 @@ The *GetData()* function gets TLS configuration.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

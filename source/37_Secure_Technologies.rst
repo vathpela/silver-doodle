@@ -160,8 +160,8 @@ None
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Hash size returned successfully.
@@ -244,8 +244,8 @@ EFI_HASH_OUTPUT
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - *Hash* returned successfully.
@@ -573,8 +573,8 @@ None
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -642,8 +642,8 @@ This function creates the hash of specified single block message text based on t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 30 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -699,8 +699,8 @@ This function
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -761,8 +761,8 @@ This function extends the hash of ongoing hash operation with the supplied messa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -820,8 +820,8 @@ This function finalizes the hash of a hash operation in progress. The resulting 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1358,8 +1358,8 @@ KeyStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1474,8 +1474,8 @@ KeyAttributeStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
    
    * - EFI_SUCCESS
@@ -1550,8 +1550,8 @@ If the connection to the KMS has not yet been established by the system firmware
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1624,8 +1624,8 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1716,7 +1716,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *CreateKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1802,7 +1802,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1889,7 +1889,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *AddKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1978,7 +1978,7 @@ The *DeleteKey()* function will return a status which indicates the overall stat
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2071,7 +2071,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKeyAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2169,7 +2169,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *AddKeyAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests. Status codes returned for *AddKeyAttributes()* are:
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2270,7 +2270,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The DeleteKeyAttributes() function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests. Status codes returned for the method are: 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2366,7 +2366,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKeyByAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual keys.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2565,8 +2565,8 @@ None
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2676,8 +2676,8 @@ None
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2802,8 +2802,8 @@ A driver implementing the RNG protocol need not support more than one RNG algori
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2863,8 +2863,8 @@ This function fills the RNGValue buffer with random bytes from the specified RNG
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3107,10 +3107,10 @@ The *SCardConnect* function requests access to the smart card or the reader. Upo
 If *AccessMode* is set to *SCARD_AM_READER,* *PreferredProtocols* must be set to *SCARD_PROTOCOL_UNDEFINED* and *CardAction* to *SCARD_CA_NORESET* else function fails with *EFI_INVALID_PARAMETER.*   
 
 
-**Status Codes Returned**    
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3174,8 +3174,8 @@ The *SCardDisconnect* function releases the lock previously taken by *SCardConne
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3270,8 +3270,8 @@ If *EFI_SUCCESS* is not returned, *ReaderName* and *Atr* contents shall not be c
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3346,8 +3346,8 @@ In case *RAPDULength* indicates a buffer too small to hold the response APDU, th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3450,8 +3450,8 @@ operation does not require them.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3536,8 +3536,8 @@ The *SCardGetAttrib* function retrieves an attribute from the reader driver.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3784,8 +3784,8 @@ In case of Smart Card removal the internal CSN list is immediately updated, even
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3852,8 +3852,8 @@ After a successful connect the *SCardHandle* will remain existing even in case S
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3905,8 +3905,8 @@ The *Disconnect* function releases the connection previously established by a *C
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3963,8 +3963,8 @@ The *GetCsn* function returns the 16 bytes Smart Card Serial number.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4025,8 +4025,8 @@ The *GetReaderName* function returns the name of the Smart Card reader used for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4110,8 +4110,8 @@ In *PinCode* buffer, the PIN value is always given in plaintext, in case of secu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4176,8 +4176,8 @@ This function will retrieve the number of remaining possible attempts.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4244,8 +4244,8 @@ This function returns a data from Smart Card. The function is generic for any ki
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4377,8 +4377,8 @@ Numeric multi-bytes values are on big endian format, most significant byte first
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4495,8 +4495,8 @@ This function signs data, actually it is the hash of these data that is given to
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4637,8 +4637,8 @@ The *KeyId* must reference a key of type SC_EDGE_RSA_EXCHANGE.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4732,8 +4732,8 @@ The *KeyId* must reference a key of one of the types: *SC_EDGE_ECDH_256,* *SC_ED
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

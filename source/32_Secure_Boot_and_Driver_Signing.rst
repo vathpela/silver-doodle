@@ -96,10 +96,10 @@ Buffer
 This function retrieves the Authentication Node for a given controller handle.   
 
 
-**Status Codes Returned**    
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -153,8 +153,8 @@ This function sets the authentication information for a given controller handle.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Successfully set the Authentication node information for the given *ControllerHandle*.

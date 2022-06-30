@@ -3748,8 +3748,8 @@ A PE32+ EBC image, like any other PE32+ image, contains an optional header that 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3800,9 +3800,8 @@ This function is called after an EBC image has exited, but before the image is a
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -3869,8 +3868,8 @@ An EBC image’s original PE32+ entry point is not directly executable by the na
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -3915,8 +3914,8 @@ This function is called to get the version of the loaded EBC interpreter. The va
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 30
+.. list-table::
+   :widths: 35 70
    
    * - EFI_SUCCESS
      - The function completed successfully.

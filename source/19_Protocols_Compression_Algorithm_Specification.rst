@@ -616,8 +616,8 @@ The *GetInfo()* function does not have scratch buffer available to perform a tho
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
 
@@ -690,8 +690,8 @@ If the compressed source data specified by *Source* and *SourceSize* is successf
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Decompression completed successfully, and the uncompressed buffer is returned in *Destination*.

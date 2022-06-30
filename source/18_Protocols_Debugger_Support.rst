@@ -178,7 +178,7 @@ It is the responsibility of the caller to insure all parameters are correct. The
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30 
+   :widths: 35 70 
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -567,8 +567,8 @@ It is the responsibility of the caller to insure all parameters are correct. The
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -790,8 +790,8 @@ It is the responsibility of the caller to insure all parameters are correct. The
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -852,8 +852,8 @@ It is the responsibility of the caller to insure all parameters are correct. The
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The function completed successfully.
@@ -970,8 +970,8 @@ It is the responsibility of the caller to insure all parameters are valid. There
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The debugport device was reset and is in usable state.
@@ -1029,8 +1029,8 @@ It is the responsibility of the caller to insure all parameters are valid. There
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The data was written.
@@ -1090,8 +1090,8 @@ It is the responsibility of the caller to insure all parameters are valid. There
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The data was read.
@@ -1136,7 +1136,7 @@ The *Poll()* function checks if there is any data available to be read from the 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - At least one byte of data is available to be read.

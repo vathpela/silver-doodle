@@ -287,8 +287,8 @@ This function starts a network interface. If the network interface successfully 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The network interface was started.
@@ -338,8 +338,8 @@ This function stops a network interface. This call is only valid if the network 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -398,8 +398,8 @@ This function allocates the transmit and receive buffers required by the network
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -456,8 +456,8 @@ This function resets a network adapter and reinitializes it with the parameters 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -507,8 +507,8 @@ This function releases the memory buffers assigned in the `EFI_SIMPLE_NETWORK.In
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -601,8 +601,8 @@ If the receive filter mask and multicast receive filter list have been successfu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -670,8 +670,8 @@ This function modifies or resets the current station address of a network interf
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -861,8 +861,8 @@ If *Reset* is **TRUE**, then all of the supported statistics counters on this ne
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -930,8 +930,8 @@ This function converts a multicast IP address to a multicast HW MAC address for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1010,8 +1010,8 @@ If all the conditions are met and the operation is "read," the NVRAM device atta
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1090,8 +1090,8 @@ This function gets the current interrupt and recycled transmit buffer status fro
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1167,8 +1167,8 @@ If the driver has not been initialized, EFI_DEVICE_ERROR will be returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1246,8 +1246,8 @@ This function retrieves one packet from the receive queue of a network interface
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2002,8 +2002,8 @@ This function enables the use of the PXE Base Code Protocol functions. If the *S
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2055,8 +2055,8 @@ This function stops all activity on the network device. All the resources alloca
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2115,8 +2115,8 @@ If the Callback Protocol does not return EFI_PXE_BASE_CODE_CALLBACK_STATUS_CONTI
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2259,8 +2259,8 @@ If the Callback Protocol does not return EFI_PXE_BASE_CODE_CALLBACK_STATUS_CONTI
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2417,8 +2417,8 @@ The format of the data returned from a TFTP read directory operation is a null-t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2526,8 +2526,8 @@ This function writes a UDP packet specified by the (optional *HeaderPtr* and) *B
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2735,8 +2735,8 @@ This function reads a UDP packet from a network interface. The data contents are
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75  
+.. list-table::
+   :widths: 35 70  
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2805,8 +2805,8 @@ The *NewFilter* field is used to modify the network device’s current IP receiv
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2870,8 +2870,8 @@ If the PXE Base Code protocol is in the stopped state, then EFI_NOT_STARTED is r
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2951,8 +2951,8 @@ The  `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ call must be invoked after a 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3015,8 +3015,8 @@ The *NewSubnetMask* field is used to modify the network device’s current subne
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3115,8 +3115,8 @@ The pointers to the new packets are used to update the contents of the cached pa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3640,8 +3640,8 @@ There is no penalty for calling *Initialize()* multiple times. Each call passes 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3703,8 +3703,8 @@ The caller must free all memory resources associated with this *AppHandle* that 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3760,8 +3760,8 @@ Callers of other BIS functions that allocate memory in the form of an *EFI_BIS_D
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3813,8 +3813,8 @@ This function retrieves the certificate that has been configured as the identity
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3869,8 +3869,8 @@ This function retrieves the current status of the Boot Authorization Check Flag 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3922,8 +3922,8 @@ This function retrieves a unique token value to be included in the request crede
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4111,8 +4111,8 @@ The retrieved list is in order of preference. A digital signature algorithm for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4387,8 +4387,8 @@ This function updates one of the configurable parameters of the Boot Object Auth
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4662,8 +4662,8 @@ Note that if a Boot Authorization Check is currently required on this platform t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 75 
+.. list-table::
+   :widths: 35 70 
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4931,8 +4931,8 @@ specific error code and *IsVerified* is *FALSE*.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5580,8 +5580,8 @@ This function is invoked when the HTTP Boot driver is about to transmit or has r
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

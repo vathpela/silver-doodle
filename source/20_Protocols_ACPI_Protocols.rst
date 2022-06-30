@@ -107,7 +107,7 @@ On successful completion, this function reinstalls the relevant *EFI_CONFIGURATI
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The table was successfully inserted
@@ -161,8 +161,8 @@ On successful completion, this function reinstalls the relevant *EFI_CONFIGURATI
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The table was successfully inserted

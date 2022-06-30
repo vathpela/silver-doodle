@@ -1538,9 +1538,9 @@ $$$$$$$$$$$$$$$
 
 All UEFI image takes two parameters, these are UEFI image handle and the pointer to EFI System. According the LoongArch calling convention, two registers are used to pass them. EFI_HANDLE is passed by a0, and EFI_SYSTEM_TABLE \* is passed by a1.
 
-- r4 – EFI_HANDLE(ABI name: a0)
-- r5 – EFI_SYSTEM_TABLE \*(ABI name: a1)
-- r1 – Return Address(ABI name: ra)
+ -r4 – EFI_HANDLE(ABI name: a0)
+ -r5 – EFI_SYSTEM_TABLE \*(ABI name: a1)
+ -r1 – Return Address(ABI name: ra)
 
 
 Detailed Calling Convention

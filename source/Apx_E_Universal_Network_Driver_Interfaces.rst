@@ -431,7 +431,7 @@ Basically, the rule is: Do it right, or don’t do it at all.
 
 .. figure:: Images/Universal_Network_Driver_Interfaces-5.png
    :name: UNDI-Command-Descriptor-Block
-   :width: 50% 
+   :width: 60% 
 
    UNDI Command Descriptor Block (CDB)
 

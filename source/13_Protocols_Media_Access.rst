@@ -367,11 +367,10 @@ LBA zero of the *EFI_BLOCK_IO_PROTOCOL* device will correspond to the first logi
 
 
 .. figure:: Images/Protocols_Media_Access-2.png 
-   :width: 1000px
    :name: nesting-of-legacy-mbr-partition-records
 
    Nesting of Legacy MBR Partition Records    
-
+ 
 
 The following is the order in which a block device must be scanned to determine if it contains partitions. When a check for a valid partitioning scheme succeeds, the search terminates.
 

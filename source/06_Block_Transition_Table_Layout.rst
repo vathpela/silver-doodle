@@ -218,7 +218,7 @@ Seq0
 
 
 .. figure:: Images/Block_Transition_Table_Layout-4.png
-   :width: 50%
+   :width: 60%
    :name: cyclic-sequence-numbers-for-flog-entries
 
 
@@ -502,7 +502,7 @@ a single block of data while utilizing the BTT as is illustrated in the **Figure
 
 
 .. figure:: Images/Block_Transition_Table_Layout-6.png
-   :width: 120% 
+   :width: 75% 
    :name: btt-write-path-overview
 
    BTT Write Path Overview

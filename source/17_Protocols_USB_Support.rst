@@ -3542,6 +3542,7 @@ A few messages have an associated payload that is returned in the supplied buffe
 
 
 .. list-table::
+   :name: payload-associated-messages-and-descriptions
    :widths: 5 5 30
    :class: longtable
 
@@ -3583,7 +3584,6 @@ A few messages have an associated payload that is returned in the supplied buffe
 
 .. list-table::
    :widths: 35 70
-   :name: Payload-associated-Messages-and-Descriptions
    :class: longtable
 
    * - EFI_SUCCESS

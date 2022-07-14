@@ -1,3 +1,10 @@
+.. raw:: latex
+  
+  \setcounter{table}{0}
+  \renewcommand{\thetable}{\Alph{chapter}.\arabic{table}}
+  \setcounter{figure}{0}
+  \renewcommand{\thefigure}{\Alph{chapter}.\arabic{figure}}
+
 .. _appendix-a-guid-and-time-formats-apx-a-guid-and-time-formats:
 
 Appendix A — GUID and Time Formats

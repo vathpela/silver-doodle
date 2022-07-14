@@ -58,8 +58,12 @@ UEFI Specification 2.10
    38_Confidential_Computing
    39_Micellaneous_Protocols
 
-.. toctree::
-   :name: appendices
+.. raw:: latex
+
+    \appendix
+
+.. appendix::
+   :numbered:
    :maxdepth: 4
 
    Apx_A_GUID_and_Time_Formats

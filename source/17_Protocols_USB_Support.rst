@@ -3541,7 +3541,7 @@ This function is called repeatedly to get information on USB bus states, receive
 A few messages have an associated payload that is returned in the supplied buffer. The following table describes various messages and their payload:
 
 
-.. list-table::
+.. list-table:: Payload Associated Messages and Descriptions
    :name: payload-associated-messages-and-descriptions
    :widths: 5 5 30
    :class: longtable

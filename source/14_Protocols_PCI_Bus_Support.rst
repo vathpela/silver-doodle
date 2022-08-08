@@ -3775,6 +3775,8 @@ There are several options available when building a PCI option ROM for a PCI ada
 -  RISCV32 UEFI driver
 -  RISCV64 UEFI driver
 -  RISCV128 UEFI driver
+-  LoongArch32 UEFI driver
+-  LoongArch64 UEFI driver
 -  Legacy Option ROM image + x64 UEFI driver
 -  Legacy Option ROM image + x64 UEFI driver + AArch64 UEFI driver
 -  x64 UEFI driver + AArch64 UEFI driver

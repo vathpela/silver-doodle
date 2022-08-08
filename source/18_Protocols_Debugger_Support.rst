@@ -45,7 +45,7 @@ The debug-agent needs to be able to gain control of the machine when certain typ
 
 The EFI Debug Support protocol interfaces produce callback registration mechanisms which are used by the debug agent to register functions that are invoked either periodically or when specific processor exceptions. When they are invoked by the Debug Support driver, these callback functions are passed the current machine context record. The debug agent may modify this context record to change the machine context which is restored to the machine after the callback function returns. The debug agent does not run in the same context as the rest of UEFI and all modifications to the machine context are deferred until after the callback function returns. 
 
-It is expected that there will typically be two instances of the EFI Debug Support protocol in the system. One associated with the native processor instruction set (IA-32, x64, ARM, RISC-V, or Itanium processor family), and one for the EFI virtual machine that implements EFI byte code (EBC). 
+It is expected that there will typically be two instances of the EFI Debug Support protocol in the system. One associated with the native processor instruction set (IA-32, x64, ARM, RISC-V, LoongArch, or Itanium processor family), and one for the EFI virtual machine that implements EFI byte code (EBC). 
 
 While multiple instances of the EFI Debug Support protocol are expected, there must never be more than one for any given instruction set.
 
@@ -124,6 +124,8 @@ Refer to the Microsoft PE/COFF Specification revision 6.2 or later for *IMAGE_FI
      IsaRISCV32 = I\nMAGE_FILE_MACHINE_RISCV32  // 0x5032
      IsaRISCV64 = IMAGE_FILE_MACHINE_RISCV64  // 0x5064
      IsaRISCV128 = IMAGE_FILE_MACHINE_RISCV128  // 0x5128
+     IsaLoongArch32 = IMAGE_FILE_MACHINE_LOONGARCH32  // 0x6232
+     IsaLoongArch64 = IMAGE_FILE_MACHINE_LOONGARCH64  // 0x6264
    } EFI_INSTRUCTION_SET_ARCHITECTURE;
 
 
@@ -232,15 +234,16 @@ PeriodicCallback
 
    // Universal EFI_SYSTEM_CONTEXT definition  
    typedef union {  
-      EFI_SYSTEM_CONTEXT_EBC        *SystemContextEbc;  
-      EFI_SYSTEM_CONTEXT_IA32       *SystemContextIa32;  
-      EFI_SYSTEM_CONTEXT_X64        *SystemContextX64;  
-      EFI_SYSTEM_CONTEXT_IPF        *SystemContextIpf;  
-      EFI_SYSTEM_CONTEXT_ARM        *SystemContextArm; 
-      EFI_SYSTEM_CONTEXT_AARCH64    *SystemContextAArch64;  
-      EFI_SYSTEM_CONTEXT_RISCV32    *SystemContextRiscV32;  
-      EFI_SYSTEM_CONTEXT_RISCV64    *SystemContextRiscV64;  
-      EFI_SYSTEM_CONTEXT_RISCV128   *SystemContextRiscv128;  
+      EFI_SYSTEM_CONTEXT_EBC         *SystemContextEbc;  
+      EFI_SYSTEM_CONTEXT_IA32        *SystemContextIa32;  
+      EFI_SYSTEM_CONTEXT_X64         *SystemContextX64;  
+      EFI_SYSTEM_CONTEXT_IPF         *SystemContextIpf;  
+      EFI_SYSTEM_CONTEXT_ARM         *SystemContextArm; 
+      EFI_SYSTEM_CONTEXT_AARCH64     *SystemContextAArch64;  
+      EFI_SYSTEM_CONTEXT_RISCV32     *SystemContextRiscV32;  
+      EFI_SYSTEM_CONTEXT_RISCV64     *SystemContextRiscV64;  
+      EFI_SYSTEM_CONTEXT_RISCV128    *SystemContextRiscv128;
+      EFI_SYSTEM_CONTEXT_LOONGARCH64 *SystemContextLongArch64;
    } EFI_SYSTEM_CONTEXT;
 
    // System context for virtual EBC processors  
@@ -553,6 +556,53 @@ field are unused and ignored*.
    } EFI_SYSTEM_CONTEXT_AARCH64;
 
 
+   // System context for LoongArch64 processors
+   typedef struct {
+      UINT64    R0;
+      UINT64    R1;
+      UINT64    R2;
+      UINT64    R3;
+      UINT64    R4;
+      UINT64    R5;
+      UINT64    R6;
+      UINT64    R7;
+      UINT64    R8;
+      UINT64    R9;
+      UINT64    R10;
+      UINT64    R11;
+      UINT64    R12;
+      UINT64    R13;
+      UINT64    R14;
+      UINT64    R15;
+      UINT64    R16;
+      UINT64    R17;
+      UINT64    R18;
+      UINT64    R19;
+      UINT64    R20;
+      UINT64    R21;
+      UINT64    R22;
+      UINT64    R23;
+      UINT64    R24;
+      UINT64    R25;
+      UINT64    R26;
+      UINT64    R27;
+      UINT64    R28;
+      UINT64    R29;
+      UINT64    R30;
+      UINT64    R31;
+
+      UINT64    CRMD;  // CuRrent MoDe information
+      UINT64    PRMD;  // PRe-exception MoDe information
+      UINT64    EUEN;  // Extended component Unit ENable
+      UINT64    MISC;  // MISCellaneous controller
+      UINT64    ECFG;  // Execption ConFiGuration
+      UINT64    ESTAT; // Exeption STATus
+      UINT64    ERA;   // Exception Return Address
+      UINT64    BADV;  // BAD Virtual address
+      UINT64    BADI;  // BAD Instruction
+   } EFI_SYSTEM_CONTEXT_LOONGARCH64;
+
+
 **Description**
 
 The *RegisterPeriodicCallback()* function registers and enables the on-target debug agent’s periodic entry point. To unregister and disable calling the debug agent’s periodic entry point, call *RegisterPeriodicCallback()* passing a **NULL** *PeriodicCallback* parameter. 
@@ -777,6 +827,53 @@ ExceptionType
    #define EXCEPT_RISCV_MACHINE_TIMER_INT             7
    #define EXCEPT_RISCV_SUPERVISOR_EXTERNAL_INT       9
    #define EXCEPT_RISCV_MACHINE_EXTERNAL_INT          11
+
+   //
+   // LoongArch processor exception types.
+   //
+   #define EXCEPT_LOONGARCH_INT                       0
+   #define EXCEPT_LOONGARCH_PIL                       1
+   #define EXCEPT_LOONGARCH_PIS                       2
+   #define EXCEPT_LOONGARCH_PIF                       3
+   #define EXCEPT_LOONGARCH_PME                       4
+   #define EXCEPT_LOONGARCH_PNR                       5
+   #define EXCEPT_LOONGARCH_PNX                       6
+   #define EXCEPT_LOONGARCH_PPI                       7
+   #define EXCEPT_LOONGARCH_ADE                       8
+   #define EXCEPT_LOONGARCH_ALE                       9
+   #define EXCEPT_LOONGARCH_BCE                       10
+   #define EXCEPT_LOONGARCH_SYS                       11
+   #define EXCEPT_LOONGARCH_BRK                       12
+   #define EXCEPT_LOONGARCH_INE                       13
+   #define EXCEPT_LOONGARCH_IPE                       14
+   #define EXCEPT_LOONGARCH_FPD                       15
+   #define EXCEPT_LOONGARCH_SXD                       16
+   #define EXCEPT_LOONGARCH_ASXD                      17
+   #define EXCEPT_LOONGARCH_FPE                       18
+
+   //
+   // LoongArch processor Interrupt types.
+   //
+   #define EXCEPT_LOONGARCH_INT_SIP0                  0
+   #define EXCEPT_LOONGARCH_INT_SIP1                  1
+   #define EXCEPT_LOONGARCH_INT_IP0                   2
+   #define EXCEPT_LOONGARCH_INT_IP1                   3
+   #define EXCEPT_LOONGARCH_INT_IP2                   4
+   #define EXCEPT_LOONGARCH_INT_IP3                   5
+   #define EXCEPT_LOONGARCH_INT_IP4                   6
+   #define EXCEPT_LOONGARCH_INT_IP5                   7
+   #define EXCEPT_LOONGARCH_INT_IP6                   8
+   #define EXCEPT_LOONGARCH_INT_IP7                   9
+   #define EXCEPT_LOONGARCH_INT_PMC                   10
+   #define EXCEPT_LOONGARCH_INT_TIMER                 11
+   #define EXCEPT_LOONGARCH_INT_IPI                   12
+
+   //
+   // For coding convenience, define the maximum valid
+   // LoongArch interrupt.
+   //
+   #define MAX_LOONGARCH_INTERRUPT                    14
+
 
 
 **Description**

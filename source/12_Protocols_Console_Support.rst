@@ -3462,7 +3462,7 @@ Edid
 
 .. list-table:: Attributes Definition Table
    :name: attributes-definition-table
-   :widths: 15 5 45
+   :widths: 50,10,40
    :class: longtable
 
    * - **Attribute Bit**

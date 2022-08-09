@@ -3093,7 +3093,7 @@ If a driver registers a **NULL** *PackageGuid* when *PackageType* is *EFI_HII_PA
 **Returned Status Codes**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 33,66
    :class: longtable
 
    * - EFI_SUCCESS

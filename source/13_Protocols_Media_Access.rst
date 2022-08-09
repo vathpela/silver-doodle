@@ -2407,7 +2407,7 @@ The boot tape will contain a Boot Tape Header to indicate it is a valid boot tap
 
 
 .. list-table:: Tape Header Formats
-   :widths: 15 15 75
+   :widths: 10,20,70
    :name: tape-header-formats
    :class: longtable
 
@@ -5074,7 +5074,7 @@ This function will determine if data transfer is necessary based on the *Acb->Pr
 
 .. list-table:: Special Programming Considerations
    :name: special-programming-considerations
-   :widths: 15 75
+   :widths: 60,40
    :class: longtable
 
    * - Protocol Value  

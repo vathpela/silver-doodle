@@ -51,7 +51,7 @@ The consequence of a caller violating these restrictions is undefined except for
 
 .. list-table:: Rules for Reentry Into Runtime Services
    :name: rules-for-reentry-into-runtime-services
-   :widths: 15 75 
+   :widths: 50,50 
    :class: longtable 
 
    * - **If previous call is busy in**
@@ -2333,7 +2333,7 @@ Resp
 
 .. list-table:: Status Codes Returned in CapsuleStatus
    :name: variables-using-efi_capsule_report_guid
-   :widths: 15 45
+   :widths: 33,66
    :class: longtable 
 
    * - EFI_SUCCESS

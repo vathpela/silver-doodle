@@ -230,7 +230,7 @@ This Authentication Node type defines the CHAP authentication using RADIUS infor
 **Node Definition**
 
 .. list-table:: CHAP Authentication Node Structure using RADIUS
-   :widths:15 15 15 45
+   :widths: 20,15,15,50
    :name: chap-authentication-node-structure-using-radius
    :class: longtable
 

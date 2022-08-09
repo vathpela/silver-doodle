@@ -1761,7 +1761,7 @@ In double-byte encoding, these are in the form *0xF6yy,* *0xF7zz* or *0xF8zz.* W
 
 
 .. list-table:: Common Control Codes for Font Display Information
-   :widths: 5 45 30 15 
+   :widths: 10,50,20,20
    :name: common-control-codes-for-font-display-information
    :class: longtable
 
@@ -2781,7 +2781,7 @@ The range of package types starting with *EFI_HII_PACKAGE_TYPE_SYSTEM_BEGIN* thr
 
 
 .. list-table:: Package Types
-   :widths: 15 75
+   :widths: 50,50
    :name: package-types
    :class: longtable
 
@@ -3111,7 +3111,7 @@ Each block begins with a single byte, which contains the block type.
 The following table describes the different block types:
 
 .. list-table:: 
-   :widths: 30 30 30 
+   :widths: 40,10,50
    :class: longtable
 
    * - **Name**                        
@@ -10364,7 +10364,7 @@ The following table describes the different block types:
 
 
 .. list-table:: Animation Block Types
-   :widths: 15 15 45
+   :widths: 50,10,40
    :name: animation-block-types
    :class: longtable
 

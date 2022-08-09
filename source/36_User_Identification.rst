@@ -1994,7 +1994,7 @@ This section describes the different user information and the format of the data
 **Record values and descriptions**
 
 .. list-table:: Record Values and Descriptions
-   :widths: 45 5 45  
+   :widths: 50,10,40 
    :class: longtable
    :name: record-values-and-descriptions-table
 
@@ -2257,7 +2257,7 @@ This record describes access permission for use in configuring the platform usin
 **Standard values for access to configure the platform**
 
 .. list-table:: Standard Values for Access to Configure the Platform
-   :widths: 45 45
+   :widths: 55,45
    :name: standard-values-for-access-to-configure-the-platform-table
 
    * - *EFI_USER_INFO_ACCESS_SETUP_ADMIN_GUID*
@@ -2674,7 +2674,7 @@ Visibility: Public.
 
 
 .. list-table::
-   :widths: 30 75
+   :widths: 60,40
    :class: longtable
 
    * - **Type Name**

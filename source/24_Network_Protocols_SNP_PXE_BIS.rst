@@ -2630,7 +2630,7 @@ This function reads a UDP packet from a network interface. The data contents are
 
 .. list-table:: Destination IP Filter Operation
    :name: destination-ip-filter-operation
-   :widths: 5 5 5 45
+   :widths: 20,20,10,50
    :class: longtable
 
    * - **OpFlags USE_FILTER**
@@ -2666,7 +2666,7 @@ This function reads a UDP packet from a network interface. The data contents are
 
 .. list-table:: Destination UDP Port Filter Operation
    :name: destination-udp-port-filter-operation
-   :widths: 5 5 30
+   :widths: 25,15,60
    :class: longtable
 
    * - **OpFlags ANY_DEST_PORT**
@@ -2689,7 +2689,7 @@ This function reads a UDP packet from a network interface. The data contents are
 
 .. list-table:: Source IP Filter Operation
    :name: source-ip-filter-operation
-   :widths: 5 5 30
+   :widths: 15,15,70
    :class: longtable
 
    * - **OpFlags ANY_SRC_IP**
@@ -2713,7 +2713,7 @@ This function reads a UDP packet from a network interface. The data contents are
 
 .. list-table:: Source UDP Port Filter Operation
    :name: source-udp-port-filter-operation
-   :widths: 5 5 30
+   :widths: 25,15,60
    :class: longtable
 
    * - **OpFlags ANY_SRC_PORT**

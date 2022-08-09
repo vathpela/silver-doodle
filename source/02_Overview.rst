@@ -986,7 +986,7 @@ $$$$$$$$$$$$
 
 .. list-table:: Map EFI Cacheability Attributes to AArch64 Memory Types
    :name: map-efi-cacheability-attributes-to-aarch64-memory-types
-   :widths: 15 15 45 
+   :widths: 20 15 40 
    :class: longtable
 
    * - **EFI Memory Type**
@@ -1617,7 +1617,7 @@ The Table below, :ref:`uefi-protocols` , lists the UEFI protocols defined by thi
 
 .. list-table:: UEFI Protocols
    :name: uefi-protocols
-   :widths: 15 75
+   :widths: 50,50
    :class: longtable
 
    * - **Protocol**

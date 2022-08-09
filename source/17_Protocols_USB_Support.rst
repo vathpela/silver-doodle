@@ -3543,7 +3543,7 @@ A few messages have an associated payload that is returned in the supplied buffe
 
 .. list-table:: Payload Associated Messages and Descriptions
    :name: payload-associated-messages-and-descriptions
-   :widths: 5 5 30
+   :widths: 15,45,40
    :class: longtable
 
    * - **Message**

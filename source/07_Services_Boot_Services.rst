@@ -114,7 +114,7 @@ Executing code can temporarily raise its priority level by calling the  :ref:`ef
 
 .. list-table:: TPL Restrictions
    :name: tpl-restrictions
-   :widths: 15 5 45 
+   :widths: 60,15,25 
    :class: Longtable
 
    * - **Name**
@@ -3617,7 +3617,7 @@ Most UEFI images are loaded by the boot manager. When a UEFI application or UEFI
 .. _image-functions:
 
 .. list-table:: Image Functions
-   :widths: 10 10 30
+   :widths: 30,20,50
    :class: longtable
 
    * - **Name**

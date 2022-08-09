@@ -2202,7 +2202,7 @@ Table, below, :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures` desc
 
 
 .. list-table:: Descriptions of Parameters in MTFTPv4 PacketStructures
-   :widths: 15 30 45
+   :widths: 35,15,50
    :name: descriptions-of-parameters-in-mtftpv4-packetstructures
    :class: longtable
 
@@ -2321,7 +2321,7 @@ Table, below, :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures` desc
 Following is a description of the fields in the above definition.
 
 .. list-table:: 
-   :widths: 15 45
+   :widths: 33,66
    :class: longtable
 
    * - *EFI_MTFTP4_OPCODE_RRQ*
@@ -2364,7 +2364,7 @@ Following is a description of the fields in the above definition.
    #define EFI_MTFTP4_ERRORCODE_REQUEST_DENIED      8
    
 .. list-table:: 
-   :widths: 15 45 
+   :widths: 60,40
    :class: longtable   
    
    * - *EFI_MTFTP4_ERRORCODE_NOT_DEFINED*
@@ -3591,7 +3591,7 @@ Following is a description of the fields in the above definition.
 
 
 .. list-table:: MTFTP Packet OpCode Descriptions
-   :widths: 15 45
+   :widths: 33,66
    :name: mtftp-packet-opcode-descriptions
    :class: longtable
 
@@ -3897,10 +3897,10 @@ The EFI_MTFTP6_TOKEN structure is used for both the MTFTPv6 reading and writing 
 The caller uses this structure to pass parameters and indicate the operation context. After the reading or writing operation completes, the EFI MTFTPv6 Protocol driver updates the Status parameter and the Event is signaled if it is not NULL. The following table lists the status codes that are returned in the Status parameter.
 
 
-**Status Codes Returne in the Status Parameter**
+**Status Codes Returned in the Status Parameter**
 
 .. list-table:: 
-   :widths: 15 45
+   :widths: 33,66
    :class: longtable
 
    * - EFI_SUCCESS

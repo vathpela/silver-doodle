@@ -230,7 +230,7 @@ This Authentication Node type defines the CHAP authentication using RADIUS infor
 **Node Definition**
 
 .. list-table:: CHAP Authentication Node Structure using RADIUS
-   :widths:15 15 15 45
+   :widths: 20,15,15,50
    :name: chap-authentication-node-structure-using-radius
    :class: longtable
 
@@ -1260,7 +1260,10 @@ The firmware and an Operating System may exchange information through the Crypto
    #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072 0x10
    #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 0x40
    #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 0x80
-   
+   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_4096 0x4
+   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_4096 0x20
+
+
    The EFI_CRYPTO_INDICATION_HASH_SHA_256 bit means SHA-256 hash algorithm.
    The EFI_CRYPTO_INDICATION_HASH_SHA_384 bit means SHA-384 hash algorithm.
    The EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 bit means a signature algorithm defined in section 8.2 (RSASSAPKCS1-v1_5) in RFC8017. The key size is 2048 bits.

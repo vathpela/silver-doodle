@@ -382,7 +382,7 @@ See Table (below) which defines the GPT Header.
 
 
 .. list-table:: GPT Header
-   :widths: 5 5 5 45 
+   :widths: 10 5 5 40
    :class: longtable
 
    * - **Mnemonic**

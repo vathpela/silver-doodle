@@ -1288,7 +1288,7 @@ The encryption algorithms defined above have the following properties
 
 
 .. list-table:: Encryption Algorithm Properties
-   :widths: 15 30 30 5
+   :widths: 25,35,30,10
    :name: encryption-algorithm-properties
    :class: longtable
 

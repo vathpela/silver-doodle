@@ -24,7 +24,7 @@ This function must be called at a TPL level less then or equal to %%%%.
 
 .. list-table:: Protocol Name changes
    :name: protocol-name-changes
-   :widths: 15 45
+   :widths: 50,50
 
 
    * - **EFI 1.10 Protocol Name**
@@ -106,7 +106,8 @@ This function must be called at a TPL level less then or equal to %%%%.
    * - TPL
      - <= TPL_NOTIFY
    * - New GUID name
-     - EFI_NETWORK_INTERFACE_IDENTIFIER_PROTOCOL_GUID
+     - EFI_NETWORK_INTERFACE_IDENTIFIER_PROTOCO
+       L_GUID
    * - EFI_PXE_BASE_CODE
      - EFI_PXE_BASE_CODE_PROTOCOL
    * - TPL
@@ -118,7 +119,8 @@ This function must be called at a TPL level less then or equal to %%%%.
    * - TPL
      - <= TPL_NOTIFY
    * - New GUID name
-     - EFI_PXE _BASE_CODE_CALLBACK_PROTOCOL_GUID
+     - EFI_PXE _BASE_CODE_CALLBACK_PROTOCOL
+       _GUID
    * - EFI_DEVICE_IO_INTERFACE
      - EFI_DEVICE_IO_PROTOCOL
    * - TPL
@@ -136,30 +138,39 @@ This function must be called at a TPL level less then or equal to %%%%.
 
 .. list-table:: Revision Identifier Name Changes
    :name: revision-identifier-name-changes
-   :widths: 15 45
+   :widths: 40,60
 
    * - **EFI 1.10 Revision Identifier Name**
      - **UEFI Specification Revision Identifier Name**
-   * - EFI_LOADED_IMAGE_INFORMATION_REVISION
+   * - EFI_LOADED_IMAGE_INFORMATION
+       _REVISION
      - EFI_LOADED_IMAGE_PROTOCOL_REVISION
    * - SERIAL_IO_INTERFACE_REVISION
      - EFI_SERIAL_IO_PROTOCOL_REVISION
    * - EFI_FILE_IO_INTERFACE_REVISION
-     - EFI_SIM PLE_FILE_SYSTEM_PROTOCOL_REVISION
+     - EFI_SIM PLE_FILE_SYSTEM_PROTOCOL
+       _REVISION
    * - EFI_FILE_REVISION
      - EFI_FILE_PROTOCOL_REVISION
    * - EFI_DISK_IO_INTERFACE_REVISION
      - EFI_DISK_IO_PROTOCOL_REVISION
    * - EFI_BLOCK_IO_INTERFACE_REVISION
      - EFI_BLOCK_IO_PROTOCOL_REVISION
-   * - EFI_SIMPLE_NETWORK_INTERFACE_REVISION
-     - EFI_SIMPLE_NETWORK_PROTOCOL_REVISION
-   * - EFI_NETWORK_INTERFACE_IDENTIFIER_INTERFACE_REVISION
-     - EFI_NETWORK_INTERFACE_IDENTIFIER_PROTOCOL_REVISION
-   * - EFI_PXE_BASE_CODE_INTERFACE_REVISION
+   * - EFI_SIMPLE_NETWORK_INTERFACE
+       _REVISION
+     - EFI_SIMPLE_NETWORK_PROTOCOL
+       _REVISION
+   * - EFI_NETWORK_INTERFACE_IDENTIFIER
+       _INTERFACE_REVISION
+     - EFI_NETWORK_INTERFACE_IDENTIFIER
+       _PROTOCOL_REVISION
+   * - EFI_PXE_BASE_CODE
+       _INTERFACE_REVISION
      - EFI_PXE_BASE_CODE_PROTOCOL_REVISION
-   * - EFI_PXE_BASE_CODE_CALLBACK_INTERFACE_REVISION
-     - EFI_PXE_BASE_CODE_CALLBACK_PROTOCOL_REVISION
+   * - EFI_PXE_BASE_CODE_CALLBACK
+       _INTERFACE_REVISION
+     - EFI_PXE_BASE_CODE_CALLBACK
+       _PROTOCOL_REVISION
 
 
 .. _deprecated-protocols_efi_1.10_protocol_changes_and_deprecation_list:

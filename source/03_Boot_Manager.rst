@@ -815,6 +815,13 @@ To generate a file name when none is present in the *FilePath* , the firmware mu
    * - RISC-V 128-bit architecture
      - BOOTRISCV128.EFI
      - 0x5128 
+   * - LoongArch32 architecture
+     - BOOTLOONGARCH32.EFI
+     - 0x6232
+   * - LoongArch64 architecture
+     - BOOTLOONGARCH64.EFI
+     - 0x6264
+
 
 **Note**: *The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
 

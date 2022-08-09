@@ -57,6 +57,8 @@ For images with the UEFI image signature, the Subsystem values in the PE image h
     #define EFI_IMAGE_MACHINE_RISCV32                    0x5032
     #define EFI_IMAGE_MACHINE_RISCV64                    0x5064
     #define EFI_IMAGE_MACHINE_RISCV128                   0x5128
+    #define EFI_IMAGE_MACHINE_LOONGARCH32                0x6232
+    #define EFI_IMAGE_MACHINE_LOONGARCH64                0x6264
 
 .. note:: This image type is chosen to enable UEFI images to contain Thumb and Thumb2 instructions while defining the EFI interfaces themselves to be in ARM mode.
 

@@ -2493,7 +2493,7 @@ FormHiiHandle
 
 **Description**
 
-This function returns the health status associated with the controller specified by *ControllerHandle* and *ChildHandle.* If ControllerHandle is NULL, and if the EFI driver is not managing any controller then EfiDriverHealthStatusFailed is returned in HealthStatus and EFI_DEVICE_ERROR is returned. If *ControllerHandle* is not *NULL* and the driver specified by *This* is not currently managing the controller specified by *ControllerHandle* and *ChildHandle* , then *EFI_UNSUPPORTED* is returned. If *HealthStatus* is *NULL* , then *EFI_INVALID_PARAMETER* is returned.
+This function returns the health status associated with the controller specified by *ControllerHandle* and *ChildHandle.* If ControllerHandle is NULL, and if the EFI driver is not managing any controller then EFI_UNSUPPORTED is returned. If *ControllerHandle* is not *NULL* and the driver specified by *This* is not currently managing the controller specified by *ControllerHandle* and *ChildHandle* , then *EFI_UNSUPPORTED* is returned. If *HealthStatus* is *NULL* , then *EFI_INVALID_PARAMETER* is returned.
 
 If *ControllerHandle* is *NULL* , then the cumulative health status of all the controllers managed by the EFI driver is returned. If all the controller manages by the driver are healthy, then *EfiDriverHealthStatusHealthy* must be returned in *HealthStatus* . If one or more of the controllers managed by the EFI Driver is not healthy, then *EfiDriverHealthStatusFailed* must be returned.
 

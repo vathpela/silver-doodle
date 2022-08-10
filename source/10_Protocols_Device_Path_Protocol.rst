@@ -4783,7 +4783,7 @@ This section describes the various types of option parameter values.
        | The DriveBay is an integer between 1 and 256 and is optional unless SASSATA is an integer or NoTopology, in which case it is prohibited.  The Reserved field is an integer and is optional. The default value is 0.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 10 (Vendor)  
-       | GUID=EFI_DEBUGPORT_ PROTOCOL_GUID
+       | GUID=EFI_DEBUGPORT_PROTOCOL_GUID
      - DebugPort()
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 11 (MAC Address)
@@ -4819,6 +4819,7 @@ This section describes the various types of option parameter values.
        | The DataBits is an integer from 0 to 255 and is optional. The default value is 8.  
        | The Parity is either an integer from 0-255 or else a keyword and should be D (0), N (1), E (2), O (3), M (4) or S (5). It is optional. The default value is 0.  
        | The StopBits is a either an integer from 0-255 or else a keyword and should be D (0), 1 (1), 1.5 (2), 2 (3). It is optional. The default value is 0.
+       | Parity and StopBits can either be two integers or two keywords. Mixing formats is prohibited.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 15 (USB Class)
      - | UsbClass (VID,PID,Class,SubClass,Protocol)  

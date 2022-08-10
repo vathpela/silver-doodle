@@ -4754,3 +4754,234 @@ The *KeyId* must reference a key of one of the types: *SC_EDGE_ECDH_256,* *SC_ED
      - Operation not performed, conditions not fulfilled. PIN not verified.
    * - EFI_NO_MEDIA
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
+
+.. _memory-protection:
+
+Memory Protection 
+-----------------
+
+
+.. _efi-memory-attribute-protocol:
+
+
+EFI_MEMORY_ATTRIBUTE PROTOCOL
+#############################
+
+
+**Summary**
+
+This protocol abstracts the memory attributes setting or getting in UEFI environment.
+
+**GUID**
+
+.. code-block:: 
+
+  #define EFI_MEMORY_ATTRIBUTE_PROTOCOL_GUID \ 
+    {0xf4560cf6, 0x40ec, 0x4b4a, 0xa1, 0x92, 0xbf, 0x1d, 0x57, 0xd0, 
+  0xb1, 0x89}
+
+**Protocol Interface Structure**
+
+.. code-block::
+
+  typedef struct _EFI_MEMORY_ATTRIBUTE_PROTOCOL { 
+    EFI_GET_MEMORY_ATTRIBUTES          GetMemoryAttributes;
+    EFI_SET_MEMORY_ATTRIBUTES          SetMemoryAttributes;
+    EFI_CLEAR_MEMORY_ATTRIBUTES        ClearMemoryAttributes;
+  } EFI_MEMORY_ATTRIBUTE_PROTOCOL;
+
+
+**Parameters**
+
+``GetMemoryAttributes``
+  Get the memory attributes for a memory region. See the ``GetMemoryAttrbutes()`` function description.
+
+``SetMemoryAttributes``
+  Set the memory attributes for a memory region. See the ``SetMemoryAttrbutes()`` function description.
+
+``ClearMemoryAttributes``
+  Clear the memory attributes for a memory region. See the ``ClearMemoryAttrbutes()`` function description.
+
+**Description**
+
+The ``EFI_MEMORY_ATTRIBUTE_PROTOCOL`` is used to abstract memory attribute access for a memory region.
+
+
+.. _efi-memory-attribute-protocol-getmemoryattributes:
+
+EFI_MEMORY_ATTRIBUTE_PROTOCOL.GetMemoryAttributes
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+**Summary**
+
+This service retrieves the memory attributes of a memory region.
+
+**Prototype**
+
+.. code-block::
+
+  typedef
+  EFI_STATUS
+  (EFIAPI *EFI_GET_MEMORY_ATTRIBUTES)(
+    IN EFI_MEMORY_ATTRIBUTE_PROTOCOL  *This,
+    IN EFI_PHYSICAL_ADDRESS           BaseAddress,
+    IN UINT64                         Length,
+    OUT UINT64                        *Attributes
+    );
+
+**Parameters**
+
+``This``
+  The protocol interface pointer.
+
+``BaseAddress``
+  The physical address that is the start address of a memory region.
+
+``Length``
+  The size in bytes of the memory region.
+
+``Attributes``
+  Pointer to the bit mask of memory attributes returned. The bit mask of attributes is defined in the ``GetMemoryMap()`` function description in the UEFI 2.0 specification. The valid ``Attributes`` is ``EFI_MEMORY_R``, ``EFI_MEMORY_XP``, and ``EFI_MEMORY_RO``.
+
+**Description**
+
+This function retrieves the attributes of the memory region specified by BaseAddress and Length. If different attributes are got from different part of the memory region, EFI_NO_MAPPING will be returned.
+
+**Status Code Returned**
+
+.. list-table::
+   :widths: 35 70
+   :class: longtable
+
+   * - EFI_SUCCESS
+     - The attributes are got for the memory region.
+   * - EFI_INVALID_PARAMETER
+     - ``Length`` is zero. ``Attributes`` is NULL.
+   * - EFI_NO_MAPPING
+     - Attributes are not consistent across the memory region.
+   * - EFI_UNSUPPORTED
+     - The processor does not support one or more bytes of the memory resource range specified by ``BaseAddress`` and ``Length``.
+
+.. _efi-memory-attribute-protocol-setmemoryattributes:
+
+EFI_MEMORY_ATTRIBUTE_PROTOCOL.SetMemoryAttributes
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+**Summary**
+
+This service sets the memory attributes of a memory region.
+
+**Prototype**
+
+.. code-block::
+
+  typedef
+  EFI_STATUS
+  (EFIAPI *EFI_SET_MEMORY_ATTRIBUTES)(
+    IN EFI_MEMORY_ATTRIBUTE_PROTOCOL  *This,
+    IN EFI_PHYSICAL_ADDRESS           BaseAddress,
+    IN UINT64                         Length,
+    IN UINT64                         Attributes
+    );
+
+
+**Parameters**
+
+``This``
+  The protocol interface pointer.
+
+``BaseAddress``
+  The physical address that is the start address of a memory region.
+
+``Length``
+  The size in bytes of the memory region.
+
+``Attributes``
+  The bit mask of memory attributes. The bit mask of attributes is defined in the ``GetMemoryMap()`` function description in the UEFI 2.0 specification. The valid ``Attributes`` is ``EFI_MEMORY_RP``, ``EFI_MEMORY_XP``, and ``EFI_MEMORY_RO``.
+
+**Description**
+
+This function sets the given attributes of the memory region specified by ``BaseAddress`` and ``Length``. 
+This function only adds new attributes with the bit mask 1 and ignores the attributes with the bit mask 0.
+
+
+**Status Codes Returned**
+
+.. list-table::
+   :widths: 35 70
+   :class: longtable
+
+   * - EFI_SUCCESS
+     - The attributes are set for the memory region.
+   * - EFI_INVALID_PARAMETER
+     - ``Length`` is zero. ``Attributes`` specified an illegal combination of attributes that cannot be set together..
+   * - EFI_UNSUPPORTED
+     - The processor does not support one or more bytes of the memory resource range specified by ``BaseAddress`` and ``Length``. The bit mask of attributes is not supported for the memory resource range specified by ``BaseAddress`` and ``Length``.
+   * - EFI_OUT_OF_RESOURCES
+     - Requested attributes cannot be applied due to luck of system resources.
+   * - EFI_ACCESS_DENIED
+     - Attributes for the requested memory region are controlled by system firmware and cannot be updated via the protocol.
+
+
+.. _efi-memory-attribute-protocol-clearmemoryattributes:
+
+
+
+EFI_MEMORY_ATTRIBUTE_PROTOCOL.ClearMemoryAttributes
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+**Summary**
+
+This service clears the memory attributes of a memory region.
+
+**Prototype**
+
+.. code-block::
+
+  typedef
+  EFI_STATUS
+  (EFIAPI *EFI_CLEAR_MEMORY_ATTRIBUTES)(
+    IN EFI_MEMORY_ATTRIBUTE_PROTOCOL  *This,
+    IN EFI_PHYSICAL_ADDRESS           BaseAddress,
+    IN UINT64                         Length,
+    IN UINT64                         Attributes
+    );
+
+
+**Parameters**
+
+``This``
+  The protocol interface pointer.
+
+``BaseAddress``
+  The physical address that is the start address of a memory region.
+
+``Length``
+  The size in bytes of the memory region.
+
+``Attributes``
+  The bit mask of memory attributes. The bit mask of attributes is defined in the ``GetMemoryMap()`` function description in the UEFI 2.0 specification. The valid ``Attributes`` is ``EFI_MEMORY_RP``, ``EFI_MEMORY_XP``, and ``EFI_MEMORY_RO``.
+
+**Description**
+
+This function clears the given attributes of the memory region specified by ``BaseAddress`` and ``Length``. 
+This function only removes new attributes with the bit mask 1 and ignore the attributes with the bit mask 0.
+
+**Status Codes Returned**
+
+.. list-table::
+   :widths: 35 70
+   :class: longtable
+
+   * - EFI_SUCCESS
+     - The attributes are cleared for the memory region.
+   * - EFI_INVALID_PARAMETER
+     - ``Length`` is zero. ``Attributes`` specified an illegal combination of attributes that cannot be cleared together..
+   * - EFI_UNSUPPORTED
+     - The processor does not support one or more bytes of the memory resource range specified by ``BaseAddress`` and ``Length``. The bit mask of attributes is not supported for the memory resource range specified by ``BaseAddress`` and ``Length``.
+   * - EFI_OUT_OF_RESOURCES
+     - Requested attributes cannot be applied due to luck of system resources.
+   * - EFI_ACCESS_DENIED
+     - Attributes for the requested memory region are controlled by system firmware and cannot be updated via the protocol.
+
+

@@ -1127,7 +1127,7 @@ When *AuditMode==0,* if the image’s signature is not found in the authorized d
 
 When *AuditMode==1,* *an* *EFI_IMAGE_EXECUTION_INFO* *element is created in the* *EFI_IMAGE_EXECUTION_INFO_TABLE* *for every certificate found in the certificate table of every image that is validated.* 
 
-Additionally for every image, an element will be created in the table for every EFI_CERT_SHAXXX that is supported by the platform. The contents of* *Action* *for each element are determined by comparing that specific element’s* *Signature* *(which will contain exactly 1* *EFI_SIGNATURE_DATA* *) to the currently-configured image security databases and policies, and shall be either* *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED* ,** *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED* ,* or* *EFI_IMAGE_EXECUTION_POLICY_FAILED*. 
+Additionally for every image, an element will be created in the table for every EFI_CERT_SHAXXX that is supported by the platform. The contents of* *Action* *for each element are determined by comparing that specific element’s* *Signature* *(which will contain exactly 1* *EFI_SIGNATURE_DATA* *) to the currently-configured image security databases and policies, and shall be either* *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED*, *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED*, *EFI_IMAGE_EXECUTION_AUTH_SIG_NOT_FOUND*, *EFI_IMAGE_EXECUTION_AUTH_SIG_FOUND*, or *EFI_IMAGE_EXECUTION_POLICY_FAILED*. 
 
 Finally, because the system is in Audit Mode, all modules are initialized even if they fail to authenticate, and the *EFI_IMAGE_EXECUTION_INITIALIZED* bit shall be set in *Action* for all elements.
 
@@ -1207,17 +1207,34 @@ The *Action* field describes what action the firmware took with regard to the im
 
 First, this field describes the results of the firmware’s attempt to authenticate the image.
 
-#. If *EFI_IMAGE_EXECUTION_AUTH_UNTESTED* is set, then no authentication attempt was made.
+.. list-table:: Authentication Attempt Status Codes
+   :name: authentication-attempt-status-codes
+   :class: longtable
+   :widths: auto
+   :header-rows: 1
 
-#. If *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED* is set, then the image had at least one digital signature and the check of the digital signatures failed.
+   * - Authentication attempt status
+     - Condition met
+   * - *EFI_IMAGE_EXECUTION_AUTH_UNTESTED*
+     - The image contained no certificates
+   * - *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED*
+     - The image has at least one certificate, and either:
+        - An image certificate is in the forbidden database, **or**
+        - A digest of an image certifcate is in the forbidden database, **or**
+        - The image signature check failed.
+   * - *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED*
+     - The image has at least one certificate, and either:
+        - An image certifcate is in authroized database.
+        - The image digest is in the authorized database.
+   * - *EFI_IMAGE_EXECUTION_AUTH_SIG_NOT_FOUND*
+     - The image has at least one certifcate, and:
+        - the image certificate is not found in the authorized database, **and**
+        - the image digest is not in the authorized database.
+   * - *EFI_IMAGE_EXECUTION_AUTH_SIG_FOUND*
+     - The image has at least one certificate, and the image digest is in the forbidden database.
+   * - *EFI_IMAGE_EXECUTION_POLICY_FAILED*
+     - Authentication failed because of (unspecified) firmware security policy.
 
-#. If *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED* is set, then the image had at least one valid digital signature and a check of that digital signature passed.
-
-#. If *EFI_IMAGE_EXECUTION_AUTH_SIG_NOT_FOUND* is set, then the image’s signature could not be found in the signature database.
-
-#. If *EFI_IMAGE_EXECUTION_AUTH_SIG_FOUND* is set, then the image’s signature was found in the signature database.
-
-#. If *EFI_IMAGE_EXECUTION_POLICY_FAILED* is set, then authentication failed because of (unspecified) firmware security policy. 
 
 Second, this field describes whether the image was initialized or not. 
 

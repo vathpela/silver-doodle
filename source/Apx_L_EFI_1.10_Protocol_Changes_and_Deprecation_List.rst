@@ -1,8 +1,8 @@
 
 .. _appendix-l-efi-1-10-protocol-changes-and-deprecation-list-APX-L-efi-1-10-protocol-changes-and-deprecation-list:
 
-Appendix L — EFI 1.10 Protocol Changes and Deprecation List
-============================================================
+EFI 1.10 Protocol Changes and Deprecation List
+================================================
 
 
 .. _protocol-and-guid-name-changes-from-efi-1.10_efi_1.10_protocol_changes_and_deprecation_list:

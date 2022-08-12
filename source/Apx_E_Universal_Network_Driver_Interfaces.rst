@@ -1,7 +1,7 @@
 .. _appendix-e-universal-network-driver-interfaces:
 
-Appendix E — Universal Network Driver Interfaces
-=================================================
+Universal Network Driver Interfaces
+=====================================
 
 .. _introduction-universal-network-driver-interface:
 

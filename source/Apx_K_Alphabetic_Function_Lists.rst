@@ -1,8 +1,8 @@
 
 .. _appendix-k-alphabetic-function-lists-apx-k-alphabetic-function-lists:
 
-Appendix K — Alphabetic Function Lists
-=======================================
+Alphabetic Function Lists
+===========================
 
 
 

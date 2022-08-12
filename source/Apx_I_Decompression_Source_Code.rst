@@ -1,8 +1,8 @@
 
 .. _appendix-i-decompression-source-code-apx-i-decompression-source-code:
 
-Appendix I — Decompression Source Code
-=======================================
+Decompression Source Code
+============================
 
 
 

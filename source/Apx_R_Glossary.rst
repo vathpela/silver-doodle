@@ -1,7 +1,7 @@
 .. _appendix-r-glossary:
 
-Appendix R — Glossary
-======================
+Glossary
+=========
 
 _ADR
   A reserved name in ACPI name space. It refers to an address on a bus that has standard enumeration. An example would be PCI, where the enumeration method is described in the PCI Local Bus specification.

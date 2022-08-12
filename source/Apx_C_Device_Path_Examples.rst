@@ -1,7 +1,7 @@
 .. _device-path-examples-appendix:
 
-Appendix C — Device Path Examples
-=================================
+Device Path Examples
+=====================
 
 This appendix presents an example EFI Device Path and explains its relationship to the ACPI name space. An example system design is presented along with its corresponding ACPI name space. These physical examples are mapped back to EFI Device Paths.
 

@@ -1,8 +1,8 @@
 
 .. _appendix-o-uefi-acpi-data-table-apx-o-uefi-acpi-table:
 
-Appendix O — UEFI ACPI Data Table
-==================================
+UEFI ACPI Data Table
+=====================
 
 To prevent ACPI namespace collision, a UEFI ACPI table format is defined. This allows creation of ACPI tables without colliding with tables reserved in the namespace.
 

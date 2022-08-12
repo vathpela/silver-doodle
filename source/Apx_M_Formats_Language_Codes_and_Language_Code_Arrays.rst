@@ -2,8 +2,8 @@
 
 .. _Appendix-M-formats-language-codes-and-language-code-arrays-apx-m-formats-language-codes-and-language-code-arrays:
 
-Appendix M — Formats — Language Codes and Language Code Arrays
-===============================================================
+Formats — Language Codes and Language Code Arrays
+===================================================
 
 
 This appendix lists the formats for language codes and language code arrays.

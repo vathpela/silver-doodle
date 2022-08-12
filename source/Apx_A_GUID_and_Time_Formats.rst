@@ -7,8 +7,8 @@
 
 .. _appendix-a-guid-and-time-formats-apx-a-guid-and-time-formats:
 
-Appendix A — GUID and Time Formats
-==================================
+GUID and Time Formats
+======================
 
 All EFI GUIDs (Globally Unique Identifiers) have the format described in RFC 4122 and comply with the referenced algorithms for generating GUIDs. It should also be noted that TimeLow, TimeMid, TimeHighAndVersion fields in the EFI are encoded as little endian. The following table defines the format of an EFI GUID (128 bits).
 

@@ -1,6 +1,6 @@
 .. _common-platform-error-record-cper:
 
-Appendix N - Common Platform Error Record (CPER)
+Common Platform Error Record (CPER)
 =================================================
 
 .. _cper-introduction:

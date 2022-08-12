@@ -1,8 +1,8 @@
 
 .. _appendix-p-hardware-error-record-persistence-usage-apx-p-hardware-error-record-persistence-usage:
 
-Appendix P — Hardware Error Record Persistence Usage
-=====================================================
+Hardware Error Record Persistence Usage
+=========================================
 
 
 The OS determines if a platform implements support for Hardware Error Record Persistence by reading the HwErrRecSupport globally defined variable. If the attempt to read this variable returns EFI_NOT_FOUND (14), then the OS will infer that the platform does not implement Hardware Error Record Persistence. If the attempt to read this variable succeeds, then the OS uses the returned value to determine whether the platform supports Hardware Error Record Persistence. A non-zero value indicates that the platform supports Hardware Error Record Persistence.

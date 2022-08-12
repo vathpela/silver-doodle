@@ -7,6 +7,7 @@
    
    **Revision History**
 
+Many people have contributed to the content of the UEFI specification. For a list of contributors, see Links to UEFI Related Documents (https://uefi.org/uefi) under the heading "Attributions."
 
 **Changes in this release**
 

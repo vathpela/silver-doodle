@@ -21,7 +21,10 @@
    2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`
    2.10 | 2229 - Support ISA-specific memory attributes in descriptors | :numref:`memory-types`, :numref:`efi-boot-services-getmemorymap`
    2.10 | 2247 - Support crypto agile | :numref:`cryptographic-algorithm-requirement`, :numref:`using-the-efi-variable-authentication-3-descriptor`, :numref:`using-the-efi-variable-authentication-2-descriptor`, :numref:`eap-protocol`, :numref:`efi-tls-protocols`, :numref:`firmware-os-key-exchange-creating-trust-relationships`, :numref:`authorization-process`, :numref:`pkcs7-verify-protocol`
+   2.10 | 2262 - Add Memory Protection proposal - UEFI_MEMORY_ATTRIBUTE protocol | :numref:`efi-memory-attribute-protocol`
+   2.10 | 2266 - Code First - Image Execution Table - clarify revocations of hashes | :numref:`image-execution-information-table`
    2.10 | 2271 - Introduce UEFI Conformance Profiles | :numref:`requirements`, :numref:`efi_conformance_profile_table`
+   2.10 | 2277 - Code first - Uart() UEFI DevicePath binary/text confusion issue | :numref:`text-device-node-reference`
    2.10 | 2278 - AARCH64 binding requirement for an OS calling RT services on platforms with SME | :numref:`aarch64-platforms`, :numref:`detailed-calling-convention-1`
    2.10 | 2291 - Support crypto agile - Address crypto agile compatibility | :numref:`globally-defined-variables`, :numref:`firmware-os-crypto-algorithm-exchange`
    2.10 | 2292 - Forward Control Flow Guard Instruction runtime indicator | :numref:`efi-memory-attributes-table`
@@ -30,7 +33,12 @@
    2.10 | 2317 - Add confidential computing extension for UEFI | :numref:`confidential-computing`
    2.10 | 2318 - Update boot requirement for RISC-V platform | :numref:`handoff-state-5`
    2.10 | 2320 - Remove EBBR Conformance profile | :numref:`efi_conformance_profile_table`
+   2.10 | 2329 - Update the UEFI to Version 2.10 | :numref:`efi-system-table-1`
    2.10 | 2336 - Feedback on UEFI 2.10 draft | *sections throughout*
+   2.10 | 2337 - ECR-CodeFirst -Add LoongArch to section UEFI Images Boot Manager PCI Option ROMs and Debugger Support sections | *sections throughout*
+   2.10 | 2339 - Re-add RSA 4k support for UEFI 2.10 crypto agility | :numref:`firmware-os-crypto-algorithm-exchange`
+   2.10 | 2342 - GetHealthStatus: Make the statement and table consistent for EFI_UNSUPPORTED for Controller Handle Null case | :numref:`efi-driver-health-protocol-gethealthstatus-protocols-uefi-driver-model`
+   
 
 
 **Changes in previous releases**
@@ -64,7 +72,7 @@
 
    * -   Revision
      -   Mantis # - Description
-     -   Release Date
+     -   Release Date 
    * -   2.9    
      -   1866 GetInfo() of Adapter  Information Protocol should have a  provision for IHV to return no data
      -   March 2021    

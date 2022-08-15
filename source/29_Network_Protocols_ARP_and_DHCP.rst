@@ -5934,7 +5934,7 @@ The following figure represents a platform which uses remote Redfish service for
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-5.png
-   :width: 60% 
+   :width: 85% 
    :name: efi-rest-support-redfish-service
 
    EFI REST Support, Redfish Service
@@ -5944,7 +5944,7 @@ A variety of possible EFI REST(EX) protocol usages are delineated as below. The 
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-6.png
-   :width: 75% 
+   :width: 85% 
    :name: efi-rest-support-protocol-usages
 
    EFI REST Support, Protocol Usages

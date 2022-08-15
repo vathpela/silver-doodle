@@ -5083,7 +5083,7 @@ In a corporate environment, a standard DHCP server can be enhanced to support th
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-6.png
-   :width: 60%
+   :width: 85%
    :name: HTTP-Boot-Network-Topology-Concept2-Homeenvironments
 
    HTTP Boot Network Topology Concept2 — Homeenvironments

@@ -805,7 +805,7 @@ guaranteed to be completed before this function returns.
 
 .. list-table:: PCI Configuration Address
    :name: pci-configuration-address
-   :widths: 10 10 10 70
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**

@@ -540,7 +540,7 @@ Adds two signed operands and stores the result to Operand 1. The operation can b
 
 .. list-table:: ADD Instruction Encoding
    :name: add-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 5 45
+   :widths: 5 15 35
    :class: longtable
 
    * - BYTE
@@ -620,7 +620,7 @@ Performs a logical AND operation on two operands and stores the result to Operan
 
 .. list-table:: AND Instruction Encoding
    :name: and-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
 
@@ -699,7 +699,7 @@ Performs an arithmetic right-shift of a signed 32-bit (ASHR32) or 64-bit (ASHR64
 
 .. list-table:: ASHR Instruction Encoding
    :name: ashr-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 5 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -880,7 +880,7 @@ The CALL instruction pushes the address of the following instruction on the stac
 
 .. list-table:: CALL Instruction Encoding
    :name: call-instruction-encoding-efi-byte-code-virtual-machine 
-   :widths: 5 5 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -983,7 +983,7 @@ The CMP instruction is used to compare Operand 1 to Operand 2. Supported compari
 
 .. list-table:: CMP Instruction Encoding
    :name: cmp-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 5 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1072,7 +1072,7 @@ Compares two operands, one of which is an immediate value, for =, <=, >=, unsign
 
 .. list-table:: CMPI Instruction Encoding 
    :name: cmpi-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 5 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1160,7 +1160,7 @@ Performs a divide operation on two signed operands and stores the result to Oper
 
 .. list-table:: DIV Instruction Encoding 
    :name: div-instruction-encoding
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1239,7 +1239,7 @@ Performs a divide operation on two unsigned operands and stores the result to Op
 
 .. list-table:: DIVU Instruction Encoding
    :name: divu-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1318,7 +1318,7 @@ Sign-extend a byte value and store the result to Operand 1. The byte can be sign
 
 .. list-table:: EXTNDB Instruction Encoding
    :name: extndb-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1395,7 +1395,7 @@ Sign-extend a 32-bit Operand 2 value and store the result to Operand 1. The Oper
 
 .. list-table:: EXTNDD Instruction Encoding
    :name: extndd-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1472,7 +1472,7 @@ Sign-extend a 16-bit Operand 2 value and store the result back to Operand 1. The
 
 .. list-table:: EXTNDW Instruction Encoding
    :name: extndw-instruction-encoding
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1561,7 +1561,7 @@ The JMP instruction is used to conditionally or unconditionally jump to a relati
 
 .. list-table:: JMP Instruction Encoding
    :name: jmp-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **Byte**
@@ -1654,7 +1654,7 @@ Conditionally or unconditionally jump to a relative offset and continue executio
 
 .. list-table:: JMP8 Instruction Encoding
    :name: jmp8-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1711,7 +1711,7 @@ This instruction loads a VM dedicated register with the contents of a VM general
 
 .. list-table:: LOADSP Instruction Encoding
    :name: loadsp-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1775,7 +1775,7 @@ Perform a modulus on two signed 32-bit (MOD32) or 64-bit (MOD64) operands and st
 
 .. list-table:: MOD Instruction Encoding
    :name: mod-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1852,7 +1852,7 @@ Perform a modulus on two unsigned 32-bit (MODU32) or 64-bit (MODU64) operands an
 
 .. list-table:: MODU Instruction Encoding
    :name: modu-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1930,7 +1930,7 @@ This instruction moves data from Operand 2 to Operand 1. Both operands can be in
 
 .. list-table:: MOV Instruction Encoding
    :name: mov-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 10 15 30
    :class: longtable
 
    * - **Byte**
@@ -2028,7 +2028,7 @@ This instruction moves a signed immediate value to Operand 1. In the instruction
 
 .. list-table:: MOVI Instruction Encoding
    :name: movi-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2119,7 +2119,7 @@ This instruction moves an indexed value of form (+n,+c) to Operand 1. The index 
 
 .. list-table:: MOVIn Instruction Encoding
    :name: movin-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2205,7 +2205,7 @@ This instruction loads an unsigned natural value from Operand 2 and stores the v
 
 .. list-table:: MOVn Instruction Encoding
    :name: movn-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2292,7 +2292,7 @@ This instruction fetches data at an IP-relative immediate offset (Operand 2) and
 
 .. list-table:: MOVREL Instruction Encoding
    :name: movrel-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2378,7 +2378,7 @@ Moves a signed natural value from Operand 2 to Operand 1. Both operands can be i
 
 .. list-table:: MOVsn Instruction Encoding
    :name: movsn-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2466,7 +2466,7 @@ Perform a signed multiply of two operands and store the result back to Operand 1
 
 .. list-table:: MUL Instruction Encoding
    :name: mul-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2543,7 +2543,7 @@ Performs an unsigned multiply of two 32-bit (MULU32) or 64-bit (MULU64) operands
 
 .. list-table:: MULU Instruction Encoding
    :name: mulu-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2619,7 +2619,7 @@ Multiply Operand 2 by negative 1, and store the result back to Operand 1. Operan
 
 .. list-table:: NEG Instruction Encoding
    :name: neg-instruction-encoding
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2695,7 +2695,7 @@ Performs a logical NOT operation on Operand 2, an unsigned 32-bit (NOT32) or 64-
 
 .. list-table:: NOT Instruction Encoding
    :name: not-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2771,7 +2771,7 @@ Performs a bit-wise OR of two 32-bit (OR32) or 64-bit (OR64) operands, and store
 
 .. list-table:: OR Instruction Encoding
    :name: efi-byte-code-virtual-machine-or-instruction-encoding
-   :widths: 5 15 30 
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2850,7 +2850,7 @@ This instruction pops a 32-bit (POP32) or 64-bit (POP64) value from the stack, s
 
 .. list-table:: POP Instruction Encoding
    :name: pop-instruction-encoding
-   :widths: 5 15 30 
+   :widths: 5 15 35 
    :class: longtable
 
    * - **BYTE**
@@ -2925,7 +2925,7 @@ Read an unsigned natural value from memory pointed to by stack pointer R0, adjus
 
 .. list-table:: POPn Instruction Encoding
    :name: popn-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2998,7 +2998,7 @@ Adjust the stack pointer R0 and store a 32-bit (PUSH32) or 64-bit (PUSH64) Opera
 
 .. list-table:: PUSH Instruction Encoding
    :name: push-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3070,7 +3070,7 @@ Adjust the stack pointer R0, and store a natural value on the stack.
 
 .. list-table:: PUSHn Instruction Encoding 
    :name: pushn-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3141,7 +3141,7 @@ This instruction fetches the return address from the stack, sets the IP to the v
 
 .. list-table:: RET Instruction Encoding
    :name: ret-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3193,7 +3193,7 @@ Left-shifts Operand 1 by Operand 2 bit positions and stores the result back to O
 
 .. list-table:: SHL Instruction Encoding
    :name: shl-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3269,7 +3269,7 @@ Right-shifts unsigned Operand 1 by Operand 2 bit positions and stores the result
 
 .. list-table:: SHR Instruction Encoding 
    :name: shr-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3345,7 +3345,7 @@ This instruction transfers the contents of a dedicated register to a general-pur
 
 .. list-table:: STORESP Instruction Encoding
    :name: storesp-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3406,7 +3406,7 @@ Subtracts a 32-bit (SUB32) or 64-bit (SUB64) signed Operand 2 value from a signe
 
 .. list-table:: SUB Instruction Encoding
    :name: sub-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3482,7 +3482,7 @@ Performs a bit-wise exclusive OR of two 32-bit (XOR32) or 64-bit (XOR64) operand
 
 .. list-table:: XOR Instruction Encoding
    :name: xor-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**

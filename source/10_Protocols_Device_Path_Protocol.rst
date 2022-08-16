@@ -3144,7 +3144,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This device path describes a bootable NVMe-oF™ namespace that is defined by a unique Namespace and Subsystem NQN identity.
 
-.. list-table:: **NVMe over Fabric (NVMe-oF) Namespace Device Path**
+.. list-table:: NVMe over Fabric (NVMe-oF) Namespace Device Path
    :name: nvme-over-fabric-namespace-device-path-format
    :widths: 15 10 10 65
    :class: longtable 
@@ -3192,7 +3192,7 @@ Device path example of NVMe-oF connection to a NVM Subsystem with IPv4 configura
   NVMEoF(nqn.1991-05.org.uefi:nvmeoftarget-nvmeofdisk-target,urn:uuid:4eff7f8e-d353-4e9b-a4ec-deea8eab84d7)/
   HD(1,GPT,15E39A00-1DD2-1000-8D7F-00A0C92408FC,0x22,0x2710000)
 
-.. list-table:: **NVMe over Fabric (NVMe-oF) Namespace Device Path Example**
+.. list-table:: NVMe over Fabric (NVMe-oF) Namespace Device Path Example
    :name: nvme-over-fabric-namespace-device-path-example-format
    :widths: 10 10 20 60
    :class: longtable 
@@ -4750,23 +4750,23 @@ This section describes the various types of option parameter values.
        | The Data is a Hex Dump and is option. 
        | The default value is zero bytes.
    * - | Type: 3 (Messaging Device Path)  
-       | SubType: 10 (Vendor)  GUID=EFI_PC_ANSI_GUID
+       | SubType: 10 (Vendor)  GUID= EFI_PC_ANSI_GUID
      - VenPcAnsi()
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 10 (Vendor)  
-       | GUID=EFI_VT_100_GIUD
+       | GUID= EFI_VT_100_GIUD
      - **VenVt100** ()
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 10 (Vendor)  
-       | GUID=EFI_VT_100_PLUS_GUID
+       | GUID= EFI_VT_100_PLUS_GUID
      - **VenVt100Plus** ()
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 10 (Vendor)  
-       | GUID=EFI_VT_UTF8_GUID
+       | GUID= EFI_VT_UTF8_GUID
      - **VenUtf8** ()
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 10 (Vendor)  
-       | GUID=DEVICE _PATH_MESSAGING_UART_FLOW_CONTROL
+       | GUID=DEVICE _PATH_MESSAGING _UART_FLOW _CONTROL
      - | **UartFlowCtrl** (*Value*)    
        |
        | The *Value* is either an integer with the value 0, 1 or 2 or the keywords **XonXoff** (2) or **Hardware** (1) or None (0).
@@ -4783,7 +4783,7 @@ This section describes the various types of option parameter values.
        | The DriveBay is an integer between 1 and 256 and is optional unless SASSATA is an integer or NoTopology, in which case it is prohibited.  The Reserved field is an integer and is optional. The default value is 0.
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 10 (Vendor)  
-       | GUID=EFI_DEBUGPORT_PROTOCOL_GUID
+       | GUID=EFI_DEBUGPORT _PROTOCOL_GUID
      - DebugPort()
    * - | Type: 3 (Messaging Device Path)  
        | SubType: 11 (MAC Address)
@@ -5120,27 +5120,27 @@ This section describes the various types of option parameter values.
        | The *DiskTypeGuid* is a GUID and is required.
    * - | Type: 4 (Media Device Path)  
        | SubType: 9 (RAM Disk)  
-       | Disk Type GUID= EFI_VIRTUAL_DISK_GUID
+       | Disk Type GUID= EFI_VIRTUAL_DISK _GUID
      - | *VirtualDisk* *StartingAddress* , *EndingAddress* , *DiskInstance* )    
        | 
        | The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  
        | The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
    * - | Type: 4 (Media Device Path)  
        | SubType: 9 (RAM Disk)  
-       | Disk Type GUID= EFI_VIRTUAL_CD_GUID
+       | Disk Type GUID= EFI_VIRTUAL_CD _GUID
      - | *VirtualCD* ( *StartingAddress* , *EndingAddress* , *DiskInstance* )    
        | The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  
        | The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
    * - | Type: 4 (Media Device Path)  
        | SubType: 9 (RAM Disk)  
-       | Disk Type GUID= EFI_PERSISTENT_VIRTUAL_DISK_GUID
+       | Disk Type GUID= EFI_PERSISTENT _VIRTUAL_DISK _GUID
      - | *PersistentVirtualDisk* ( *StartingAddress* , *EndingAddress* , *DiskInstance* )    
        | 
        | The *StartingAddress* and *EndingAddress* are both 64-bit integers and are both required.  
        | The *DiskInstance* is a 16-bit integer and is optional. The default value is 0.
    * - | Type: 4 (Media Device Path)  
        | SubType: 9 (RAM Disk)  
-       | Disk Type GUID= EFI_PERSISTENT_VIRTUAL_CD_GUID
+       | Disk Type GUID= EFI_PERSISTENT _VIRTUAL_CD_GUID
      - | *PersistentVirtualCD* 
        | ( *StartingAddress* , 
        | *EndingAddress* , 

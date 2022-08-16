@@ -2169,7 +2169,7 @@ Events that have been registered for protocol interface notification can be unre
    * - EFI_OUT_OF_RESOURCES
      - Space for the notification event could not be allocated.
    * - EFI_INVALID_PARAMETER
-     - *ProtocoL* is NULL.     
+     - *Protocol* is NULL.     
    * - EFI_INVALID_PARAMETER
      - *Event* is NULL.  
    * - EFI_INVALID_PARAMETER
@@ -2345,9 +2345,9 @@ The HandleProtocol() function is still available for use by old EFI applications
    * - EFI_UNSUPPORTED
      - The device does not support the specified protocol.
    * - EFI_INVALID_PARAMETER
-     - *HandLe* is NULL. 
+     - *Handle* is NULL. 
    * - EFI_INVALID_PARAMETER
-     - *ProtocoL* is NULL.   
+     - *Protocol* is NULL.   
    * - EFI_INVALID_PARAMETER
      - *Interface* is NULL.  
 
@@ -2406,7 +2406,7 @@ If the handle for *DevicePath* supports the protocol (a direct match), the resul
    * - EFI_NOT_FOUND
      - No handles matched the search. 
    * - EFI_INVALID_PARAMETER
-     - *ProtocoL* is NULL    
+     - *Protocol* is NULL    
    * - EFI_INVALID_PARAMETER
      - *DevicePath* is NULL.  
    * - EFI_INVALID_PARAMETER

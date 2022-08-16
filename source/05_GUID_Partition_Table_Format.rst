@@ -48,10 +48,10 @@ Legacy Master Boot Record (MBR)
 
 A legacy MBR may be located at LBA 0 (i.e., the first logical block) of the disk if it is not using the GPT disk layout (i.e., if it is using the MBR disk layout). The boot code on the MBR is not executed by UEFI firmware.
 
-.. _legacy-mbr:
 
 .. list-table:: Legacy MBR
-   :widths: 15 5 5 45 
+   :name: legacy-mbr
+   :widths: 15 9 9 37 
    :class: longtable
 
    * - **Mnemonic**
@@ -89,7 +89,7 @@ The MBR contains four partition records (see Table 11) that each define the begi
 
 
 .. list-table:: Legacy MBR Partition Record
-   :widths: 15 5 5 45  
+   :widths: 15 9 9 37  
    :name: legacy-mbr-partition-record
    :class: longtable
 
@@ -208,7 +208,7 @@ For a bootable disk, a Protective MBR must be located at LBA 0 (i.e., the first 
 .. _protective-mbr-1:
 
 .. list-table:: Protective MBR
-   :widths: 15 5 5 45 
+   :widths: 15 9 9 37 
    :class: longtable
 
    * - **Mnemonic**
@@ -248,7 +248,7 @@ One of the Partition Records shall be as defined in table 12, reserving the enti
 
 
 .. list-table:: Protective MBR Partition Record protecting the entire disk*
-   :widths: 15 5 5 45 
+   :widths: 15 9 9 37 
    :name: protective-mbr-partition-record-protecting-the-entire-disk
    :class: longtable
 
@@ -486,7 +486,7 @@ The GPT Partition Entry Array contains an array of GPT Partition Entries.  See T
 
 
 .. list-table:: GPT Partition Entry
-   :widths: 15 5 5 45 
+   :widths: 15 9 9 37 
    :name: gpt-partition-entry
    :class: longtable
 

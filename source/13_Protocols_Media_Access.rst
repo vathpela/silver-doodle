@@ -3258,7 +3258,7 @@ As part of the initialization process, the firmware/device will make a quick but
 The hardware verification process is not defined by this specification and is left up to the platform firmware or driver to implement.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 15 35
 
    * - EFI_SUCCESS
      - The block device was reset.
@@ -5649,7 +5649,7 @@ If the security protocol command completes without an error, the function shall 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 35 70
+   :widths: 40 65
    :class: longtable
 
    * - EFI_SUCCESS
@@ -5810,7 +5810,7 @@ PassThru
   Sends an NVM Express Command Packet to an NVM Express controller. See the  `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.PassThru()`_  function description.
 
 GetNextNamespace
-  Retrieves the next namespace ID for this NVM Express controller. See the  `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()`_  function description.*
+  Retrieves the next namespace ID for this NVM Express controller. See the EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL .GetNextNamespace() function description (:numref:`EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()`).*
 
 BuildDevicePath
   Allocates and builds a device path node for a namespace on an NVM Express controller. See the `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.BuildDevicePath()`_  function description.*
@@ -5871,7 +5871,7 @@ Drivers for RAID controllers that allow access to the physical controllers and l
 Drivers for RAID controllers that do not allow access to the physical controllers will produce one 
 *EFI_NVM_EXPRESS_PASS_THROUGH_PROTOCOL* interface with just the *EFI_NVM_EXPRESS_PASS_THRU_ATTRIBUTES_LOGICAL* bit set. The interface for logical controllers can also be used by a file system driver to mount the RAID volumes. An 
 *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* with neither 
-*EFI_NVM_EXPRESS_PASS_THRU_ATTRIBUTES_LOGICAL* nor *EFI_NVM_EXPRESS_PASS_THRU_ATTRIBUTES_PHYSICAL* set is an illegal configuration.  
+*EFI_NVM_EXPRESS_PASS_THRU_ATTRIBUTES_LOGICAL* nor *EFI_NVM_EXPRESS_PASS_THRU _ATTRIBUTES_PHYSICAL* set is an illegal configuration.  
 
 The *Attributes* field also contains the *EFI_NVM_EXPRESS_PASS_THRU_ATTRIBUTES_NONBLOCKIO* bit. All *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* interfaces must support blocking I/O. If this bit is set, then the interface supports both blocking I/O and non-blocking I/O. 
 
@@ -6001,7 +6001,7 @@ If *EFI_NOT_READY, EFI_INVALID_PARAMETER, EFI_BAD_BUFFER_SIZE,  or EFI_UNSUPPORT
    * - EFI_DEVICE_ERROR
      - A device error occurred while attempting to send the NVM Express Command Packet. See *NvmeCompletion* (above) for additional status information.
    * - EFI_INVALID_PARAMETER
-     - *NamespaceId* or the contents of *EFI_NVM_EXPRESS_PASS_THRU_COMMAND_PACKET* are invalid. The NVM Express Command Packet was not sent, so no additional status information is available.
+     - *NamespaceId* or the contents of *EFI_NVM_EXPRESS_PASS_THRU _COMMAND_PACKET* are invalid. The NVM Express Command Packet was not sent, so no additional status information is available.
    * - EFI_UNSUPPORTED
      - The command described by the NVM Express Command Packet is not supported by the NVM Express controller. The NVM Express Command Packet was not sent so no additional status information is available.
    * - EFI_TIMEOUT
@@ -6096,13 +6096,13 @@ NamespaceId
 
 **Description**
 
-The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()* function retrieves the next valid namespace ID on this NVMExpress controller. If on input the value pointed to by*NamespaceId* is *0xFFFFFFFF,* then the first valid namespaceID defined on the NVM Express controller is returned in thelocation pointed to by *NamespaceId* and a status of*EFI_SUCCESS* is returned.
+The *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()*  function retrieves the next valid namespace ID on this NVMExpress controller. If on input the value pointed to by *NamespaceId* is *0xFFFFFFFF*, then the first valid namespaceID defined on the NVM Express controller is returned in thelocation pointed to by *NamespaceId* and a status of*EFI_SUCCESS* is returned.
 
-If on input the value pointed to by *NamespaceId* is an invalidnamespace ID other than *0xFFFFFFFF,* then*EFI_INVALID_PARAMETER* is returned.
+If on input the value pointed to by *NamespaceId* is an invalidnamespace ID other than *0xFFFFFFFF*, then *EFI_INVALID_PARAMETER* is returned.
 
 If on input the value pointed to by *NamespaceId* is a validnamespace ID, then the next valid namespace ID on the NVMExpress controller is returned in the location pointed to byNamespaceId, and *EFI_SUCCESS* is returned.
 
-If the value pointed to by *NamespaceId* is the namespace ID ofthe last namespace on the NVM Express controller, then*EFI_NOT_FOUND* is returned.
+If the value pointed to by *NamespaceId* is the namespace ID ofthe last namespace on the NVM Express controller, then *EFI_NOT_FOUND* is returned.
 
 
 **Status Codes Returned**
@@ -7290,7 +7290,7 @@ Flags
 
  **EFI_NVDIMM_LABEL_FLAGS_LOCAL** - When set, the complete label set is local to a single NVDIMM Label Storage Area. When clear, the complete label set is contained on multiple NVDIMM Label Storage Areas. If NLabel is 1, then setting this flag is optional and it is implied that the EFI_NVDIMM_LABEL_FLAGS_LOCAL flag is set, as the complete label set is local to a single NVDIMM Label Storage Area.
 
- **EFI_NVDIMM_LABEL_FLAGS_UPDATING** - When set, the label set is being updated. During an operation that may require updating multiple Label Storage Areas, the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag is used to make the update atomic across interruptions. Updates happen in two phases, first writing the label with the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag set, second writing the updated label without the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag. As described in Recovery Steps for a Non-Local Label Set Description, this allows recovery actions during software initialization to either roll back or roll forward the multiple Label Storage Area changes. If **EFI_NVDIMM_LABEL_FLAGS_LOCA**L is set, the labels are contained in a single Label Storage Area and there is no need to set **EFI_NVDIMM_LABEL_FLAGS_UPDATING**, since the label can be written in one atomic operation. 
+ **EFI_NVDIMM_LABEL_FLAGS_UPDATING** - When set, the label set is being updated. During an operation that may require updating multiple Label Storage Areas, the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag is used to make the update atomic across interruptions. Updates happen in two phases, first writing the label with the **EFI_NVDIMM_LABEL_FLAGS_UPDATING** flag set, second writing the updated label without the EFI_NVDIMM_LABEL_FLAGS_UPDATING flag. As described in Recovery Steps for a Non-Local Label Set Description, this allows recovery actions during software initialization to either roll back or roll forward the multiple Label Storage Area changes. If **EFI_NVDIMM_LABEL_FLAGS_LOCAL** is set, the labels are contained in a single Label Storage Area and there is no need to set **EFI_NVDIMM_LABEL_FLAGS_UPDATING**, since the label can be written in one atomic operation. 
 
  **EFI_NVDIMM_LABEL_FLAGS_SPACOOKIE_BOUND** - When set, the SPALocationCookie in the namespace label is valid and should match the current value in the NFIT SPA Range Structure.
 

@@ -90,7 +90,7 @@ Isa
   Declares the processor architecture for this instance of the EFI Debug Support protocol.
 
 GetMaximumProcessorIndex
-  Returns the maximum processor index value that may be used with  `EFI_DEBUG_SUPPORT_PROTOCOL.REGISTERPERIODICCALLBACK()`_   `EFI_DEBUG_SUPPORT_PROTOCOL.REGISTEREXCEPTIONCALLBACK()`_  `EFI_DEBUG_SUPPORT_PROTOCOL.GETMAXIMUMPROCESSORINDEX()`_  function description.
+  Returns the maximum processor index value that may be used with EFI_DEBUG_SUPPORT_PROTOCOL .REGISTERPERIODICCALLBACK() (:numref:`EFI_DEBUG_SUPPORT_PROTOCOL.REGISTERPERIODICCALLBACK()`), EFI_DEBUG_SUPPORT_PROTOCOL .REGISTEREXCEPTIONCALLBACK()   (:numref:`EFI_DEBUG_SUPPORT_PROTOCOL.REGISTEREXCEPTIONCALLBACK()`) EFI_DEBUG_SUPPORT_PROTOCOL .GETMAXIMUMPROCESSORINDEX() (:numref:`EFI_DEBUG_SUPPORT_PROTOCOL.GETMAXIMUMPROCESSORINDEX()`)  function description.
 
 RegisterPeriodicCallback
   Registers a callback function that will be invoked periodically and asynchronously to the execution of EFI. See the RegisterPeriodicCallback()* function description. 

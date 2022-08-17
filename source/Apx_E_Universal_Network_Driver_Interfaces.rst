@@ -79,6 +79,7 @@ When implementing PXE services, protocols, ROMs or drivers, it is a good idea to
 .. list-table:: Referenced Specifications
    :name: referenced-specifications-1
    :widths: 15 75
+   :class: longtable
 
    * - **Acronym**
      - **Protocol/Specification**
@@ -190,6 +191,7 @@ This is a simplified overview of three OS network stacks that contain three type
 .. list-table:: Driver Types: Pros and Cons
    :name: driver-types-pros-and-cons
    :widths: 15 45 45 
+   :class: longtable
 
    * - **Driver**
      - **Pro**
@@ -441,6 +443,7 @@ Descriptions of the CDB fields are shown in the table below.
 .. list-table:: UNDI CDB Field Definitions
    :name: undi-cdb-field-definitions
    :widths: 15 75
+   :class: longtable
 
    * - **Identifier**
      - **Description**
@@ -1897,7 +1900,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these bits change to report *PXE_STATFLAGS_COMMAND_COMPLETE* or *PXE_STATFLAGS_COMMAND_FAILED* , the command has not been executed by the UNDI.
 
 .. list-table::
-   :widths: 15 45
+   :widths: 25 65
 
    * - **StatFlags**
      - **Reason**                                           
@@ -1923,7 +1926,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table::
-   :widths: 15 45
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -1944,7 +1947,7 @@ If the command completes successfully, use *PXE_STATFLAGS_GET_STATE_MASK* to che
 
 
 .. list-table::
-   :widths: 15 45
+   :widths: 25 65
 
    * - StatFlags   
      - Reason
@@ -1976,6 +1979,7 @@ To issue a Start command for H/W UNDI, create a CDB and fill it in as shows in t
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - **CDB Field**       
      - **How to initialize the CDB structure for a H/W UNDI Start command**
@@ -2007,6 +2011,7 @@ To issue a Start command for S/W UNDI, create a CDB and fill it in as shows in t
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - **CDB Field**     
      - **How to initialize the CDB structure for a S/W UNDI Start command**
@@ -2296,7 +2301,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatFlags**        
      - **Reason**
@@ -2320,7 +2325,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**        
@@ -2357,6 +2362,7 @@ To issue a Stop command, create a CDB and fill it in as shows in the table below
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - **CDB Field**  
      - **How to initialize the CDB structure for a Stop command**
@@ -2392,7 +2398,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these bits change to report *PXE_STATFLAGS_COMMAND_COMPLETE* or *PXE_STATFLAGS_COMMAND_FAILED* , the command has not been executed by the UNDI.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatFlags**        
      - **Reason**
@@ -2415,7 +2421,7 @@ After command execution completes, either successfully or not, the
 *CDB.StatCode* field contains the result of the command execution.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatCode**      
      - **Reason**
@@ -2487,7 +2493,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatFlags**
      - **Reason**
@@ -2510,7 +2516,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatCode**    
      - **Reason**
@@ -2696,7 +2702,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
  
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatFlags**        
      - **Reason**
@@ -2718,7 +2724,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 After command execution completes, either successfully or not, the *CDB.StatCode* field contains the result of the command execution.
  
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatCode**
      - **Reason**
@@ -2938,7 +2944,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -2964,7 +2970,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**             
@@ -3102,7 +3108,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -3130,7 +3136,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -3219,7 +3225,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these bits change to report *PXE_STATFLAGS_COMMAND_COMPLETE* or *PXE_STATFLAGS_COMMAND_FAILED* , the command has not been executed by the UNDI.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -3244,7 +3250,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**         
@@ -3351,7 +3357,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**        
@@ -3375,7 +3381,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -3517,7 +3523,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags** 
@@ -3543,7 +3549,7 @@ After command execution completes, either successfully or not, the
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -3699,7 +3705,7 @@ the UNDI.
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -3725,7 +3731,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -3792,7 +3798,7 @@ To issue a Statistics command, create a CDB and fill it in as shown in the table
    :class: longtable
 
    * - **CDB Field**
-     - **How to initialize the CDB structure for a Statistics command**  
+     - **How to initialize the CDB structure for a Statistics command**
    * - OpCode     
      - PXE_OPCODE_STATISTICS 
    * - OpFlags    
@@ -3843,7 +3849,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these bits change to report *PXE_STATFLAGS_COMMAND_COMPLETE* or *PXE_STATFLAGS_COMMAND_FAILED* ,the command has not been executed by the UNDI.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -3868,7 +3874,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -4079,7 +4085,7 @@ the UNDI.
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -4105,7 +4111,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode** 
@@ -4259,7 +4265,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -4284,7 +4290,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -4404,7 +4410,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags** 
@@ -4429,7 +4435,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -4680,7 +4686,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
  
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags** 
@@ -4705,7 +4711,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
  
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -4886,7 +4892,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -4911,7 +4917,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -5021,7 +5027,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags** 
@@ -5047,7 +5053,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**

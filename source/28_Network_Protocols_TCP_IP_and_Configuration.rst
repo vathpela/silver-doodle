@@ -5402,8 +5402,6 @@ In some systems the periodic timer event may not poll the underlying communicati
      - Incoming or outgoing data was processed.
    * - EFI_NOT_STARTED
      - This EFI IPv6 Protocol instance has not been started.
-   * - 
-     - 
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_DEVICE_ERROR

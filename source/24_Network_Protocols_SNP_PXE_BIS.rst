@@ -4796,7 +4796,6 @@ The manifest file must include a section referring to a memory-type data object 
    Digest-Algorithms: SHA-1
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the data object)
 
-.. code-block::
 
 A line-by-line description of this manifest file is as follows.
 

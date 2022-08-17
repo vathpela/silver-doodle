@@ -5810,13 +5810,15 @@ PassThru
   Sends an NVM Express Command Packet to an NVM Express controller. See the  `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.PassThru()`_  function description.
 
 GetNextNamespace
-  Retrieves the next namespace ID for this NVM Express controller. See the EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL .GetNextNamespace() function description (:numref:`EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()`).*
+  | Retrieves the next namespace ID for this NVM Express controller. See the 
+  | `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNextNamespace()`_ function description.*
 
 BuildDevicePath
   Allocates and builds a device path node for a namespace on an NVM Express controller. See the `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.BuildDevicePath()`_  function description.*
 
 GetNamespace
-  Translates a device path node to a namespace ID. See the `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNamespace()`_ function description.
+  | Translates a device path node to a namespace ID. See the 
+  | `EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL.GetNamespace()`_ function description.
 
 The following data values in the *EFI_NVM_EXPRESS_PASS_THRU_MODE* interface are read-only.
 

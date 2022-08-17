@@ -6001,6 +6001,9 @@ GetServiceTime
 
 The EFI REST protocol is designed to be used by EFI drivers and applications to send and receive resources from a RESTful service. This protocol abstracts REST (Representational State Transfer) client functionality. This EFI protocol could be implemented to use an underlying EFI HTTP protocol, or it could rely on other interfaces that abstract HTTP access to the resources.
 
+.. raw:: latex
+
+  \newpage
 
 .. _efi-rest-protocol-sendreceive:
 
@@ -6626,7 +6629,7 @@ Below illustrations show the usage cases of using different EFI REST EX child in
 In the above case, EFI REST Client A and B use HTTP-aware EFI REST EX driver instance to get and send resource. These two EFI REST clients configure the child instance with specific TCP port. Therefore the data transmission through HTTP can delivered to the proper EFI REST clients.
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-8.png
-   :width: 75%
+   :width: 65%
 
 In the above case, EFI REST Client A creates two EFI REST EX child instances and configures those child instances to connect to two BMCs respectively.
 

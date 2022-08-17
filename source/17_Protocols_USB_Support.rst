@@ -1680,10 +1680,12 @@ UsbGetConfigDescriptor
   Retrieves the activated configuration descriptor of a USB device. See the  `EFI_USB_IO_PROTOCOL.UsbGetConfigDescriptor()`_ function description.
 
 UsbGetInterfaceDescriptor 
-  Retrieves the interface descriptor of a USB Controller. See the EFI_USB_IO_PROTOCOL .UsbGetInterfaceDescriptor() function description (:numref:`EFI_USB_IO_PROTOCOL.UsbGetInterfaceDescriptor()`).
+  | Retrieves the interface descriptor of a USB Controller. See the 
+  | `EFI_USB_IO_PROTOCOL.UsbGetInterfaceDescriptor()`_ function description.
 
 UsbGetEndpointDescriptor
-  Retrieves the endpoint descriptor of a USB Controller. See the EFI_USB_IO_PROTOCOL .UsbGetEndpointDescriptor() function description (:numref:`EFI_USB_IO_PROTOCOL.UsbGetEndpointDescriptor()`).
+  | Retrieves the endpoint descriptor of a USB Controller. See the 
+  | `EFI_USB_IO_PROTOCOL.UsbGetEndpointDescriptor()`_ function description.
 
 UsbGetStringDescriptor
   Retrieves the string descriptor inside a USB Device. See the  `EFI_USB_IO_PROTOCOL.UsbGetStringDescriptor()`_ function description.
@@ -4138,7 +4140,8 @@ EfiUsbPolicyMaxTransactionSize
 
 
 EfiUsbPolicyZeroLengthTerminationSupport
-  EfiUsbPolicyZeroLengthTerminationSupport is only used with  XXX `EFI_USBFN_IO_PROTOCOL.GETENDPOINTPOLICY()`_ . It is **TRUE** if the USB controller is capable of automatically handling zero length packets when the transfer size is a multiple of USB maximum packet size and **FALSE** if it is not supported by the controller.
+  | EfiUsbPolicyZeroLengthTerminationSupport is only used with XXX 
+  | `EFI_USBFN_IO_PROTOCOL.GETENDPOINTPOLICY()`_. It is **TRUE** if the USB controller is capable of automatically handling zero length packets when the transfer size is a multiple of USB maximum packet size and **FALSE** if it is not supported by the controller.
 
 .. list-table::
    :widths: 10 10 30
@@ -4156,9 +4159,9 @@ EfiUsbPolicyZeroLengthTerminationSupport
 
 
 EfiUsbPolicyZeroLengthTermination
-  When used with EFI_USBFN_IO_PROTOCOL .GETENDPOINTPOLICY() (:numref:`EFI_USBFN_IO_PROTOCOL.GETENDPOINTPOLICY()`) , a **TRUE** value is returned if the USB controller hardware is configured to automatically handle zero length packets when the transfer size is a multiple of USB maximum packet size; a **FALSE** value is returned if the controller hardware is not configured to do this.
+  When used with `EFI_USBFN_IO_PROTOCOL.GETENDPOINTPOLICY()`_ , a **TRUE** value is returned if the USB controller hardware is configured to automatically handle zero length packets when the transfer size is a multiple of USB maximum packet size; a **FALSE** value is returned if the controller hardware is not configured to do this.
 
-  Using  `EFI_USBFN_IO_PROTOCOL.SETENDPOINTPOLICY()`_   to set the EfiUsbPolicyZeroLengthTermination policy is only applicable to USB controller hardware capable of supporting automatic zero length packet termination. When this value is set to **TRUE**, the controller must be configured to handle zero length termination for the specified endpoint. When this value is set to **FALSE**, the controller must be configured to not handle zero length termination for the specified endpoint.
+  Using  `EFI_USBFN_IO_PROTOCOL.SETENDPOINTPOLICY()`_   to set the EfiUsbPolicyZeroLengthTermination policy is only applicable to USB controller hardware capable of supporting automatic zero length packet termination. When this value is set to **TRUE**, the controller must be configured to handle zero length termination for the specified endpoint. When this value is set to **FALSE**, the controller must be configured to not handle zero length termination for the specified endpoint. 
 
   The USB controller’s default policy must not enable automatic zero length packet termination, even if the hardware is capable of supporting it.
 

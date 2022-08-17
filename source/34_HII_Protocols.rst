@@ -711,7 +711,7 @@ This function returns the glyph information of character in the specific font fa
 
 
 .. figure:: Images/HII_Protocols-2.png
-   :width: 85%
+   :width: 95%
    :name: glyph-example
 
    **Glyph Example**
@@ -1003,7 +1003,7 @@ FontName
 **Status Codes Returns**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2751,7 +2751,7 @@ For each call to *NewPackageList(),* there should be a corresponding call to  `E
 **Status Codes Returns**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3144,7 +3144,7 @@ NotificationHandle
 **Returned Status Codes**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

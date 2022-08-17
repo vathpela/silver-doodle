@@ -14,7 +14,7 @@ All EFI GUIDs (Globally Unique Identifiers) have the format described in RFC 412
 
 .. list-table:: EFI GUID Format
    :name: efi-guid-format-apxA-guid-and-time-formats
-   :widths: 15 5 5 75
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**

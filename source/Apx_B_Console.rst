@@ -10,7 +10,7 @@ The EFI console was designed so that it could map to common console devices. Thi
 
 .. _efi-simple-text-input-protocol-and-efi-simple-text-input-ex-protocol-console:
 
-EFI_SIMPLE_TEXT_INPUT_PROTOCOL and EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL
+EFI_SIMPLE_TEXT_INPUT_PROTOCOL and EFI_SIMPLE_TEXT _INPUT_EX_PROTOCOL
 ---------------------------------------------------------------------
 
 Tables :ref:`efi-scan-codes-for-efi-simple-text-input-protocol` and :ref:`efi-scan-codes-for-efi-simple-text-input-ex-protocol` give examples of how input from a set of common input devices is mapped to EFI scan codes. Terminals and terminal emulators generally report function and editing keys as escape or control sequences. These sequences are formed by a control character followed by one or more additional graphic characters that indicate what the sequence means. ANSI X3.64 terminals generally require an ANSI parser to determine how to interpret a sequence and how to determine that the sequence is complete. These terminals can generate sequences using either 8-bit controls or 7-bit control sequences. Older terminal types, such as the VT100+ have a simpler set of sequences that can be interpreted using simple case statements. These terminals usually generate only 7-bit data, and 7-bit control sequences.

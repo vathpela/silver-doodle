@@ -1821,7 +1821,7 @@ This service is typically called by a driver's callback routine which was in tur
 **Status Codes Returned**
 
 .. list-table::
-   :widths:  15 75
+   :widths:  35 70
    :class: longtable
 
    * - EFI_SUCCESS

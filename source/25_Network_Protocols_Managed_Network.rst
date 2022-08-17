@@ -729,7 +729,9 @@ This
  Pointer to the *EFI_MANAGED_NETWORK_PROTOCOL* instance.
 
 Token
- Pointer to a token associated with the receive data descriptor. Type *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in *EFI_MANAGED_NETWORK_PROTOCOL.Transmit()*.
+ | Pointer to a token associated with the receive data descriptor. Type 
+ | *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in 
+ | *EFI_MANAGED_NETWORK_PROTOCOL.Transmit()* .
 
 
 **Description**

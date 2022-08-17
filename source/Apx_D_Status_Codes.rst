@@ -41,7 +41,7 @@ EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-cod
 
 .. list-table:: EFI_STATUS Success Codes (High Bit Clear)
    :name: efi-status-success-codes-high-bit-clear-apx-d-status-codes
-   :widths: 30 5 45
+   :widths: 35 10 45
 
    * - **Mnemonic**    
      - **Value** 
@@ -55,7 +55,7 @@ EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-cod
 
 .. list-table:: EFI_STATUS Error Codes (High Bit Set)
    :name: efi-status-error-codes-high-bit-set-apx-d-status-codes
-   :widths: 45 5 45
+   :widths: 35 10 45
    :class: longtable
 
    * - **Mnemonic**
@@ -165,7 +165,7 @@ EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-cod
 
 .. list-table:: EFI_STATUS Warning Codes (High Bit Clear)
    :name: efi-status-warning-codes-high-bit-clear-apx-d-status-codes
-   :widths: 45 5 45
+   :widths: 35 10 45
    :class: longtable
 
    * - **Mnemonic**

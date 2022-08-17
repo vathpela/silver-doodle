@@ -1,8 +1,8 @@
 
 .. _appendix-j-efi-byte-code-virtual-machine-opcode-list-apx-j-efi-byte-code-virtual-machine-opcode-list:
 
-Appendix J — EFI Byte Code Virtual Machine Opcode List
-=======================================================
+EFI Byte Code Virtual Machine Opcode List
+===========================================
 
 The following table lists the opcodes for EBC instructions. Note that opcodes only require 6 bits of the opcode byte of EBC instructions. The other two bits are used for other encodings that are dependent on the particular instruction.
 

@@ -2123,7 +2123,7 @@ The hardware verification process is not defined by this specification and is le
 
 .. list-table::
    :name: codes-returned
-   :widths: 5 30
+   :widths: 15 30
 
    * - EFI_SUCCESS
      - The device was reset. 

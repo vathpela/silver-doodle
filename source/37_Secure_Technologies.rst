@@ -834,7 +834,7 @@ This function finalizes the hash of a hash operation in progress. The resulting 
 
 .. list-table:: Algorithms that may be used with *EFI_HASH2_PROTOCOL*
    :name: algorithms-that-may-be-used-with-efi-hash2-protocol
-   :widths: 5 45 45
+   :widths: 10 45 40
    :class: longtable
 
    * - 

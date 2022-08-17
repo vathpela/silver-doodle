@@ -888,7 +888,7 @@ When a question value is retrieved, the following process is used:
 
 
 .. figure:: Images/HII-16.png 
-   :width: 70% 
+   :width: 65% 
    :name: question-value-retrieval-process
 
    Question Value Retrieval Process
@@ -1283,10 +1283,13 @@ The following table summarizes the types of information needed for each type of 
      - Handle specified with *NewPackageList()* or derived from *EFI_IFR_VARSTORE_DEVICE.DevicePath*
    * - 
      - Variable ID
-     - Variable store specified by *EFI_IFR_QUESTION_HEADER.VarStoreId.* EFI_IFR_VARSTORE_DEVICE.DevicePath*
+     - | Variable store specified by 
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.* 
+       | EFI_IFR_VARSTORE_DEVICE.DevicePath*
    * - 
      - Variable Name
-     - Variable store specified by *EFI_IFR_QUESTION_HEADER.VarStoreId*
+     - | Variable store specified by 
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId*
    * - 
      - Variable Store Offset
      - Variable store offset specified by *EFI_IFR_QUESTION_HEADER.VarOffset.*
@@ -1295,16 +1298,19 @@ The following table summarizes the types of information needed for each type of 
      - Handle specified with *NewPackageList()* or derived from *EFI_IFR_VARSTORE_DEVICE.DevicePath*
    * - 
      - Variable ID
-     - Variable store specified by *EFI_IFR_QUESTION_HEADER.VarStoreId.*
+     - | Variable store specified by
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
    * - 
      - Variable Name
-     - Variable name specified by *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarName.*
+     - | Variable name specified by 
+       | *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarName.*
    * - EFI Variable Storage
      - Driver Handle
      - None
    * - 
      - Variable ID
-     - Variable store specified by *EFI_IFR_QUESTION_HEADER.VarStoreId.*
+     - | Variable store specified by 
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
    * - 
      - EFI_Variable GUID (for Variable Services)
      - EFI variable GUID specified by *EFI_IFR_VARSTORE_EFI.Guid.*
@@ -1313,7 +1319,8 @@ The following table summarizes the types of information needed for each type of 
      - EFI variable name specified by *EFI_IFR_VARSTORE_EFI.Name.*
    * - 
      - Variable Name
-     - Variable name specified by *EFI_IFR_QUESTION_HEADER.VarStoreId.*
+     - | Variable name specified by
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
    * - 
      - Variable Store Offset
      - Variable store offset specified by *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarOffset.*  
@@ -3772,7 +3779,7 @@ The following table describes the different block types:
 
 
 .. list-table::
-   :widths: 15 15 45
+   :widths: 25 10 40
    :class: longtable
 
    * - **Name**

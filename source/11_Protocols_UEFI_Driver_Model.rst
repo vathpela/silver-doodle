@@ -346,7 +346,7 @@ If the driver specified by This is a bus driver, and *RemainingDevicePath* is no
 
 If the driver specified by This is a bus driver that is capable of creating one child handle at a time and RemainingDevicePath is not *NULL* and does not begin with the End of Device Path node, then an attempt is made to create the device handle for the child device specified by RemainingDevicePath. Depending on the bus type, all of the child devices may need to be discovered and enumerated, but at most only the device handle for the one child specified by RemainingDevicePath shall be created. 
 
-The *Start()* function is designed to be invoked from the EFI boot service :ref:`efi-boot-services-connectcontroller` . As a result, much of the error checking on the parameters to *Start()* has been moved into this common boot service. It is legal to call *Start()* from other locations, but the following calling restrictions must be followed or the system behavior will not be deterministic:
+The *Start()* function is designed to be invoked from the EFI boot service EFI_BOOT_SERVICES.ConnectController() (:numref:`efi-boot-services-connectcontroller`). As a result, much of the error checking on the parameters to *Start()* has been moved into this common boot service. It is legal to call *Start()* from other locations, but the following calling restrictions must be followed or the system behavior will not be deterministic:
 
 -  *ControllerHandle* must be a valid *EFI_HANDLE* .
 -  If *RemainingDevicePath* is not **NULL** , then it must be a pointer to a naturally aligned *EFI_DEVICE_PATH_PROTOCOL* .
@@ -455,21 +455,21 @@ The first algorithm is a simple device driver that does not create any additiona
 #. If any of the calls to *OpenProtocol()* in (2) returned an error, then close all of the protocols opened in (2) with :ref:`efi-boot-services-closeprotocol` , and return the status code from the call to *OpenProtocol()* that returned an error.
 #. Initialize the device specified by *ControllerHandle* . If the driver does not support the device specified by *ControllerHandle* , then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the device specified by ControllerHandle and an error is detected, and that error can not be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the device specified by ControllerHandle and an error is detected, and that error can be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then produce the *EFI_DRIVER_HEALTH_PROTOCOL* for *ControllerHandle* and make sure *EFI_SUCCESS* is returned from *Start()* . In this case, depending on the type of error detected, not all of the following steps may be completed
 #. Allocate and initialize all of the data structures that thisdriver requires to manage the device specified by*ControllerHandle* . This would include space for publicprotocols and space for any additional private datastructures that are related to *ControllerHandle* . If anerror occurs allocating the resources, then close all of theprotocols opened in (2) with *CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* .
-#. Install all the new protocol interfaces onto *ControllerHandle* using :ref:`efi-boot-services-installmultipleprotocolinterfaces` . If an error occurs, close all of the protocols opened in (1)with *CloseProtocol()* , and return the error from *InstallMultipleProtocolInterfaces()* .
+#. Install all the new protocol interfaces onto *ControllerHandle* using  EFI_BOOT_SERVICES.InstallMultipleProtocolInterfaces() (:numref:`efi-boot-services-installmultipleprotocolinterfaces`). If an error occurs, close all of the protocols opened in (1)with *CloseProtocol()* , and return the error from *InstallMultipleProtocolInterfaces()* .
 #. Return *EFI_SUCCESS* .
 
 **Bus Driver that creates all of its child handles on the first call to Start():**
 
-1. Ignore the parameter *RemainingDevicePath* . with theexception that if the first Device Path Node is the End ofDevice Path Node, skip steps 5-8.
+1. Ignore the parameter *RemainingDevicePath* . with the exception that if the first Device Path Node is the End of Device Path Node, skip steps 5-8.
 2. Open all required protocols with :ref:`efi-boot-services-openprotocol` .A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needsexclusive access to a protocol interface, and it requiresany drivers that may be using the protocol interface todisconnect, then the driver should use an *Attribute* of*EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE*. It must use the same *Attribute* value that was used in Supported() :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model`.
 3. If any of the calls to *OpenProtocol()* in (2) returned anerror, then close all of the protocols opened in (2) with :ref:`efi-boot-services-closeprotocol` , and return the status code from the call to *OpenProtocol()* that returned an error.
-4. Initialize the device specified by *ControllerHandle* . Ifthe driver does not support the device specified by*ControllerHandle* , then close all of the protocols openedin (2) with *CloseProtocol()* , and return*EFI_DEVICE_ERROR* . If the driver does support the devicespecified by *ControllerHandle* and an error is detected,and that error can not be resolved with the*EFI_DRIVER_HEALTH_PROTOCOL* , then close all of theprotocols opened in (2) with *CloseProtocol()* , and return*EFI_DEVICE_ERROR* . If the driver does support the devicespecified by *ControllerHandle* and an error is detected,and that error can be resolved with the*EFI_DRIVER_HEALTH_PROTOCOL* , then produce the*EFI_DRIVER_HEALTH_PROTOCOL* for *ControllerHandle* and makesure *EFI_SUCCESS* is returned from *Start()* . In thiscase, depending on the type of error detected, not all ofthe following steps may be completed.
-5. Discover all the child devices of the bus controllerspecified by *ControllerHandle*.
+4. Initialize the device specified by *ControllerHandle* . Ifthe driver does not support the device specified by*ControllerHandle* , then close all of the protocols openedin (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the devicespecified by *ControllerHandle* and an error is detected, and that error can not be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then close all of theprotocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the devicespecified by *ControllerHandle* and an error is detected,and that error can be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then produce the*EFI_DRIVER_HEALTH_PROTOCOL* for *ControllerHandle* and make sure *EFI_SUCCESS* is returned from *Start()* . In this case, depending on the type of error detected, not all ofthe following steps may be completed.
+5. Discover all the child devices of the bus controller specified by *ControllerHandle*.
 6. If the bus requires it, allocate resources to all the child devices of the bus controller specified by *ControllerHandle*.
 7. FOR each child C of *ControllerHandle* :
 
-   - Allocate and initialize all of the data structures that thisdriver requires to manage the child device C. This wouldinclude space for public protocols and space for anyadditional private data structures that are related to thechild device C. If an error occurs allocating the resources,then close all of the protocols opened in (2) with*CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* .
-   - If the bus driver creates device paths for the childdevices, then create a device path for the child C basedupon the device path attached to *ControllerHandle* .
+   - Allocate and initialize all of the data structures that thisdriver requires to manage the child device C. This wouldinclude space for public protocols and space for any additional private data structures that are related to the child device C. If an error occurs allocating the resources,then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* .
+   - If the bus driver creates device paths for the child devices, then create a device path for the child C basedupon the device path attached to *ControllerHandle* .
    - Initialize the child device C. If an error occurs, close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* .
    - Create a new handle for C, and install the protocol interfaces for child device C using :ref:`efi-boot-services-installmultipleprotocolinterfaces` . This may include the  :ref:`efi-device-path-protocol` .
    - Call *OpenProtocol()* on behalf of the child C with an *Attribute* of *EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER* .
@@ -3355,7 +3355,7 @@ For network adapters, the *EFI_ADAPTER_INFORMATION_PROTOCOL* must be installed o
 | *FALSE* *:* *This UNDI does not support IPV6 traffic.*
 
 
-**InformationType**
+**Information Type**
 
 .. code-block::
 

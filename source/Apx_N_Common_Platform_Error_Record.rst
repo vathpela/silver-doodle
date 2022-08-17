@@ -1,6 +1,6 @@
 .. _common-platform-error-record-cper:
 
-Appendix N - Common Platform Error Record (CPER)
+Common Platform Error Record (CPER)
 =================================================
 
 .. _cper-introduction:
@@ -34,7 +34,7 @@ The record header includes information which uniquely identifies a hardware erro
 
 .. list-table:: Error record header
    :name: error-record-header
-   :widths: 10 5 5 45
+   :widths: 10 10 10 35
    :class: longtable
    :header-rows: 1
 
@@ -237,7 +237,7 @@ The error status definition provides the capability to abstract information from
 
 .. list-table:: Error Status Fields
    :name: error-status-fields
-   :widths: 5 75
+   :widths: 15 65
    :class: longtable
 
    * - **Bit Position**
@@ -345,7 +345,7 @@ Section Descriptor
 
 .. list-table:: Section Descriptor
    :name: section-descriptor-format
-   :widths: 15 5 5 75
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -395,39 +395,29 @@ Section Descriptor
      - 16
      - 16
      - | This field holds a pre-assigned GUID value indicating that it is a section of a particular error. The different error section types are as defined below: 
-       | 
        | **Processor Generic**
        | • {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 0xF3, 0xDB}} 
-       | 
        | **Processor Specific** 
        | • IA32/X 64:{0xDC3EA0B0, 0xA144, 0x4797, {0xB9, 0x5B, 0x53, 0xFA, 0x24, 0x2B, 0x6E, 0x1D}}
        | • IPF: {0xe429faf1, 0x3cb7, 0x11d4, {0xb, 0xca, 0x7, 0x00, 0x80, 0xc7, 0x3c, 0x88,  0x81}} (see footnote 1 at the end of Appendix N)
        | • ARM: { 0 xE19E3D16,0xBC1 1,0x11E4,{0x9C, 0xAA, 0xC2, 0x05, 0x1D, 0x5D, 0x46, 0xB0}}  
        | NOTE: In addition to the types listed above, there may exist vendor specific GUIDs that describe vendor specific section types.    
-       | 
        | **Platform Memory** 
-       | • {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83, 0xED, 0x7C, 0x83, 0xB1}}  
-       | 
+       | • {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83, 0xED, 0x7C, 0x83, 0xB1}}   
        | **PCIe**
        | • {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D, 0xCB, 0x3C, 0x6F, 0x35}}  
-       | 
        | Firmware Error Record Reference
        | • {0x81212A96, 0x09ED, 0x4996, {0x94, 0x71, 0x8D, 0x72, 0x9C, 0x8E, 0x69, 0xED}}  
-       | 
        | **PCI/PCI-X Bus**  
        | • {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA, 0xD3, 0xF9, 0xC9, 0xDD}}  
-       | 
        | **PCI Component/Device** 
        | • {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06, 0x8B, 0x00, 0x13, 0x26}}  
-       |
        | **DMAr Generic** 
        | • {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA, 
        | • 0x62, 0xDE, 0x3E, 0x2C, 0x64}}  
-       |
        | **Intel® VT** for Directed I/O specific DMAr section
        | • {0x71761D37, 0x32B2, 0x45cd, {0xA7, 0xD0, 0xB0,
        | • 0xFE 0xDD, 0x93, 0xE8, 0xCF}}  
-       | 
        | **IOMMU specific DMAr section** 
        | • {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57, 
        | • 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}  
@@ -478,7 +468,7 @@ Section Type: {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 
 
 .. list-table:: Processor Generic Error Section
    :name: processor-generic-error-section
-   :widths: 10 5 5 45
+   :widths: 10 10 10 35
    :class: longtable
 
    * - **Name**
@@ -607,7 +597,7 @@ Type:{0xDC3EA0B0, 0xA144, 0x4797, {0xB9, 0x5B, 0x53, 0xFA, 0x24,
 
 .. list-table:: Processor Error Record
    :name: processor-error-record
-   :widths: 15 5 5 75
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -789,7 +779,7 @@ Type:{0xFC06B535, 0x5E1F, 0x4562, {0x9F, 0x25, 0x0A, 0x3B, 0x9A, 0xDB, 0x63, 0xC
 
 .. list-table:: IA32/X64 TLB Check Structure
    :name: ia32-x64-tlb-check-structure-1
-   :widths: 15 5 75
+   :widths: 15 10 70
    :class: longtable
 
    * - **Field Name**
@@ -1016,7 +1006,7 @@ As described above, the processor error section contains a collection of structu
 
 .. list-table:: IA32/X64 Processor Context Information
    :name: ia32-x64-processor-context-information
-   :widths: 20 10 10 60
+   :widths: 20 10 10 65
    :class: longtable
 
    * - Mnemonic
@@ -1280,7 +1270,7 @@ It is optional for vendors to capture processor context information. The specifi
 
 .. list-table:: ARM Processor Error Section
    :name: arm-processor-error-section-format
-   :widths: 15 5 5 45
+   :widths: 20 10 10 60
    :class: longtable
 
    * - **Mnemonic**
@@ -1952,7 +1942,7 @@ array is based on the register array size (i.e. N/10).
 
 .. list-table:: ARM Misc. Context System Register (Type 8) - SingleRegister Entry
    :name: arm-misc.-context-system-register-(type-8)---singleregister-entry
-   :widths: 15 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
 
@@ -1985,7 +1975,7 @@ Type: {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83,
 
 .. list-table:: Memory Error Record
    :name: memory-error-record
-   :widths: 10 5 5 45
+   :widths: 10 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -2138,7 +2128,7 @@ Memory Error Section 2
 
 .. list-table:: Memory Error Record 2
    :name: memory-error-record-2
-   :widths: 10 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -2292,7 +2282,7 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
 
 .. list-table:: PCI Express Error Record
    :name: pci-express-error-record
-   :widths: 10 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -2399,7 +2389,7 @@ Type: {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA,
 
 .. list-table:: PCI/PCI-X Bus Error Section
    :name: pci/pci-x-bus-error-section
-   :widths: 10 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
 
@@ -2495,7 +2485,7 @@ Type: {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06,
 
 .. list-table:: PCI/PCI-X Component Error Section
    :name: pci/pci-x-component-error-section
-   :widths: 15 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
 
@@ -2555,7 +2545,7 @@ Type: {0x81212A96, 0x09ED, 0x4996, {0x94, 0x71, 0x8D, 0x72, 0x9C, 0x8E, 0x69, 0x
 
 .. list-table:: Firmware Error Record Reference
    :name: firmware-error-record-reference-format
-   :widths: 15 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -2619,7 +2609,7 @@ Type: {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA, 0x62, 0xDE, 0x3E, 0x2C, 0x
 
 .. list-table:: DMAr Generic Errors
    :name: dmar-generic-errors
-   :widths: 15 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -2694,7 +2684,7 @@ architecture. This error section has a fixed size.
 
 .. list-table:: Intel® VT for Directed I/O specific DMAr Errors
    :name: intel®-vt-for-directed-i/o-specific-dmar-errors
-   :widths: 10 5 5 45
+   :widths: 10 10 10 65
    :class: longtable
 
 
@@ -2790,7 +2780,7 @@ All fields in this error record are specific to AMD’s IOMMU specification. Thi
 
 .. list-table:: IOMMU-specific DMAr Errors
    :name: iommu-specific-dmar-errors
-   :widths: 15 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -2864,7 +2854,7 @@ Type:{0x91335EF6, 0xEBFB, 0x4478, {0xA6, 0xA6, 0x88, 0xB7, 0x28, 0xCF, 0x75, 0xD
 
 .. list-table:: CCIX PER Log Error Record
    :name: ccix-per-log-error-record
-   :widths: 10 5 5 45
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -2915,7 +2905,7 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
 
 .. list-table:: CXL Protocol Error Section
    :name: cxl-protocol-error-section
-   :widths: 10 5 5 45
+   :widths: 15 10 10 45
    :class: longtable
 
    * - **Mnemonic**
@@ -3032,7 +3022,7 @@ Refer to the Events Record Format for CXL components in the CXL Specification, R
 
 .. list-table:: CXL Component Event Log Record
    :name: cxl-component-event-log-record
-   :widths: 10 5 5 45
+   :widths: 15 10 10 45
    :class: longtable
 
 

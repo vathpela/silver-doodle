@@ -1,8 +1,8 @@
 
 .. _appendix-o-uefi-acpi-data-table-apx-o-uefi-acpi-table:
 
-Appendix O — UEFI ACPI Data Table
-==================================
+UEFI ACPI Data Table
+=====================
 
 To prevent ACPI namespace collision, a UEFI ACPI table format is defined. This allows creation of ACPI tables without colliding with tables reserved in the namespace.
 
@@ -11,7 +11,7 @@ To prevent ACPI namespace collision, a UEFI ACPI table format is defined. This a
 
 .. list-table:: UEFI Table Structure
    :name: uefi-table-structure-apx-o-uefi-acpi-table
-   :widths: 15 5 5 45
+   :widths: 15 10 10 65
 
 
    * - **Field**
@@ -82,7 +82,7 @@ The first use of this UEFI ACPI table format is the SMM Communication ACPI Table
 
 .. list-table:: SMM Communication ACPI Table.
    :name: smm-communication-acpi-table-apx-o-uefi-acpi-table
-   :widths: 10 5 5 45
+   :widths: 15 10 10 45
    :class: longtable
 
    * - **Field**

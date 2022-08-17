@@ -1,7 +1,7 @@
 .. _appendix-h-compression-source-code:
 
-Appendix H — Compression Source Code
-=====================================
+Compression Source Code
+=========================
 
 
 .. code-block::

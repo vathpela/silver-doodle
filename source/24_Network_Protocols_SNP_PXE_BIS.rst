@@ -4796,7 +4796,6 @@ The manifest file must include a section referring to a memory-type data object 
    Digest-Algorithms: SHA-1
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the data object)
 
-.. code-block::
 
 A line-by-line description of this manifest file is as follows.
 
@@ -5083,7 +5082,7 @@ In a corporate environment, a standard DHCP server can be enhanced to support th
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-6.png
-   :width: 60%
+   :width: 85%
    :name: HTTP-Boot-Network-Topology-Concept2-Homeenvironments
 
    HTTP Boot Network Topology Concept2 — Homeenvironments

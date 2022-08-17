@@ -1,8 +1,8 @@
 
 .. _appendix-l-efi-1-10-protocol-changes-and-deprecation-list-APX-L-efi-1-10-protocol-changes-and-deprecation-list:
 
-Appendix L — EFI 1.10 Protocol Changes and Deprecation List
-============================================================
+EFI 1.10 Protocol Changes and Deprecation List
+================================================
 
 
 .. _protocol-and-guid-name-changes-from-efi-1.10_efi_1.10_protocol_changes_and_deprecation_list:
@@ -102,12 +102,11 @@ This function must be called at a TPL level less then or equal to %%%%.
    * - New GUID name
      - EFI_SIMPLE_NETWORK_PROTOCOL_GUID
    * - EFI_NETWORK_INTERFACE_IDENTIFIER  \_INTERFACE
-     - EFI_NETW ORK_INTERFACE_IDENTIFIER_PROTOCOL
+     - EFI_NETW ORK_INTERFACE_IDENTIFIER _PROTOCOL
    * - TPL
      - <= TPL_NOTIFY
    * - New GUID name
-     - EFI_NETWORK_INTERFACE_IDENTIFIER_PROTOCO
-       L_GUID
+     - EFI_NETWORK_INTERFACE_IDENTIFIER _PROTOCOL_GUID
    * - EFI_PXE_BASE_CODE
      - EFI_PXE_BASE_CODE_PROTOCOL
    * - TPL

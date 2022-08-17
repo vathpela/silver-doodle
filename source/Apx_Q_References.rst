@@ -1,7 +1,7 @@
 .. _appendix-q-references:
 
-Appendix Q — References
-========================
+References
+============
 
 
 .. _related-information_references:

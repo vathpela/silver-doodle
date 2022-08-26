@@ -9,9 +9,9 @@ UEFI Specification 2.10
 .. toctree::
    :maxdepth: 4
 
-   Frontmatter/Revision_History.rst
    Frontmatter/List_of_Tables.rst
    Frontmatter/List_of_Figures.rst
+   Frontmatter/Revision_History.rst
 
 .. toctree::
    :name: MainContent

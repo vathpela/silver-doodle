@@ -7,14 +7,19 @@
    
    **Revision History**
 
-Many people have contributed to the content of the UEFI specification. For a list of contributors, see Links to UEFI Related Documents (https://uefi.org/uefi) under the heading "Attributions."
+Many people have contributed to the contents of this specification, including the following:
+
+  * UEFI Specification Working Group (USWG)
+  * Tianocore Community Members
+  * Others noted in the Revision History below
+
 
 **Changes in this release**
 
 .. csv-table::
    :delim: |
    :class: longtable
-   :widths: 10 58 32
+   :widths: 10 60 30
 
    **Revision** | **Mantis# - Description** | **Affected Content**
    2.10 | 2205 - Enabling SHA-384/SHA-512 signing scheme for Authenticated Variables | :numref:`using-the-efi-variable-authentication-2-descriptor`
@@ -23,9 +28,9 @@ Many people have contributed to the content of the UEFI specification. For a lis
    2.10 | 2229 - Support ISA-specific memory attributes in descriptors | :numref:`memory-types`, :numref:`efi-boot-services-getmemorymap`
    2.10 | 2247 - Support crypto agile | :numref:`cryptographic-algorithm-requirement`, :numref:`using-the-efi-variable-authentication-3-descriptor`, :numref:`using-the-efi-variable-authentication-2-descriptor`, :numref:`eap-protocol`, :numref:`efi-tls-protocols`, :numref:`firmware-os-key-exchange-creating-trust-relationships`, :numref:`authorization-process`, :numref:`pkcs7-verify-protocol`
    2.10 | 2262 - Add Memory Protection proposal - UEFI_MEMORY_ATTRIBUTE protocol | :numref:`efi-memory-attribute-protocol`
-   2.10 | 2266 - Code First - Image Execution Table - clarify revocations of hashes | :numref:`image-execution-information-table`
+   2.10 | 2266 - Code First - Image Execution Table - revocations of hashes (Samer El-Haj-Mahmoud) | :numref:`image-execution-information-table`
    2.10 | 2271 - Introduce UEFI Conformance Profiles | :numref:`requirements`, :numref:`efi_conformance_profile_table`
-   2.10 | 2277 - Code first - Uart() UEFI DevicePath binary/text confusion issue | :numref:`text-device-node-reference`
+   2.10 | 2277 - Code first - Uart() UEFI DevicePath binary/text confusion issue (Samer El-Haj-Mahmoud) | :numref:`text-device-node-reference`
    2.10 | 2278 - AARCH64 binding requirement for an OS calling RT services on platforms with SME | :numref:`aarch64-platforms`, :numref:`detailed-calling-convention-1`
    2.10 | 2291 - Support crypto agile - Address crypto agile compatibility | :numref:`globally-defined-variables`, :numref:`firmware-os-crypto-algorithm-exchange`
    2.10 | 2292 - Forward Control Flow Guard Instruction runtime indicator | :numref:`efi-memory-attributes-table`
@@ -36,7 +41,7 @@ Many people have contributed to the content of the UEFI specification. For a lis
    2.10 | 2320 - Remove EBBR Conformance profile | :numref:`efi_conformance_profile_table`
    2.10 | 2329 - Update the UEFI to Version 2.10 | :numref:`efi-system-table-1`
    2.10 | 2336 - Feedback on UEFI 2.10 draft | *sections throughout*
-   2.10 | 2337 - ECR-CodeFirst -Add LoongArch to section UEFI Images Boot Manager PCI Option ROMs and Debugger Support sections | *sections throughout*
+   2.10 | 2337 - Code First -Add LoongArch to section UEFI Images Boot Manager PCI Option ROMs and Debugger Support sections (Li Chao) | *sections throughout*
    2.10 | 2339 - Re-add RSA 4k support for UEFI 2.10 crypto agility | :numref:`firmware-os-crypto-algorithm-exchange`
    2.10 | 2342 - GetHealthStatus: Make the statement and table consistent for EFI_UNSUPPORTED for Controller Handle Null case | :numref:`efi-driver-health-protocol-gethealthstatus-protocols-uefi-driver-model`
    

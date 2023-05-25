@@ -1,28 +1,26 @@
+.. _appendix-e-universal-network-driver-interfaces:
 
-.. _appendix e-universal-network-driver-interfaces-apx-e-universal-network-driver-interfaces:
+Universal Network Driver Interfaces
+=====================================
 
-APPENDIX E — Universal Network Driver Interfaces
-=================================================
-
-
-.. _introduction-apx-e-universal-network-driver-interfaces:
+.. _introduction-universal-network-driver-interface:
 
 Introduction
 ------------
 
 This appendix defines the 32/64-bit H/W and S/W Universal Network Driver Interfaces (UNDIs). These interfaces provide one method for writing a network driver; other implementations are possible.
 
-
-.. _definitions-apx-e-universal-network-driver-interfaces:
+.. _universal-network-driver-interfaces-definitions:
 
 Definitions
 ###########
 
 **E-1 Definitions**
 
-.. list-table:: 
+.. list-table:: Definitions
    :widths: 15 75
    :class: longtable
+   :name: definitions-apx-e
 
    * - Term
      - Definition
@@ -53,7 +51,7 @@ Definitions
        | • Provides APIs for PXE protocol modules in EFI and for universal drivers in the OS.  
        | **Network**
        | • Uses existing technology: DHCP, TFTP, etc.
-       | • Adds “vendor specific” tags to DHCP to define PXE specific operation within DHCP.
+       | • Adds "vendor specific" tags to DHCP to define PXE specific operation within DHCP.
        | • Adds multicast TFTP for high bandwidth remote boot applications.
        | • Defines Bootserver discovery based on DHCP packet format.  
        | **Server**
@@ -67,10 +65,7 @@ Definitions
        | Two variations of UNDI are defined in this specification: H/W UNDI and S/W UNDI. H/W UNDI is an architectural hardware interface to a NIC. S/W UNDI is a software implementation of the H/W UNDI.
 
 
-
-
-
-.. _referenced-specifications-apx-e-universal-network-driver-interfaces:
+.. _referenced-specifications:
 
 Referenced Specifications
 #########################
@@ -81,114 +76,110 @@ When implementing PXE services, protocols, ROMs or drivers, it is a good idea to
 
 **Referenced Specifications**
 
-.. list-table:: 
-   :name: referenced-specifications-1-apx-e-universal-network-driver-interfaces
+.. list-table:: Referenced Specifications
+   :name: referenced-specifications-1
    :widths: 15 75
+   :class: longtable
 
    * - **Acronym**
      - **Protocol/Specification**
    * - **ARP**
      - | Address Resolution Protocol
        | • Required reading for those implementing the PXE Base Code Protocol. 
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Address Resolution Protocol”.
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Address Resolution Protocol".
    * - **Assigned Numbers**
      - | Lists the reserved numbers used in the RFCs and in this specification. 
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Assigned Numbers”.
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Assigned Numbers".
    * - **BIOS**
      - | Basic Input/Output System
        | • Contact your BIOS manufacturer for reference and programming manuals.
    * - **BOOTP**
      - | **Bootstrap Protocol** -  
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Bootstrap Protocol (BOOTP)”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Bootstrap Protocol (BOOTP)".  
        | These references are included for backward compatibility. BC protocol supports DHCP and BOOTP: 
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “BOOTP Clarifications and Extensions”. 
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Bootstrap Protocol (BOOTP) Interoperation Between DHCP and BOOTP”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "BOOTP Clarifications and Extensions". 
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Bootstrap Protocol (BOOTP) Interoperation Between DHCP and BOOTP".  
        | Required reading for those implementing the PXE Base Code Protocol BC protocol or PXE Bootservers.
    * - **DHCP**
      - | **Dynamic Host Configuration Protocol**
-       | • See “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the heading “DHCP”.
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Index of RFC (IETF)”.
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “DHCP Reconfigure Extension”.
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “DHCP for Ipv4”.
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Interoperations between DHCP and BOOTP”.  
+       | • See "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the heading "DHCP".
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Index of RFC (IETF)".
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "DHCP Reconfigure Extension".
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "DHCP for Ipv4".
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Interoperations between DHCP and BOOTP".  
        | Required reading for those implementing the PXE Base Code Protocol or PXE Bootservers.
    * - **EFI**
      - | **Extensible Firmware Interface**
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Intel Developer Centers”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Intel Developer Centers".  
        |  Required reading for those implementing NBPs, OS loaders and preboot applications for machines with the EFI preboot environment.
    * - **ICMP**
      - | **Internet Control Message Protocol**
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “ICMP for Ipv4”.
-       | •  See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “ICMP for Ipv6”.  Required reading for those implementing the BC protocol.
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "ICMP for Ipv4".
+       | •  See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "ICMP for Ipv6".  Required reading for those implementing the BC protocol.
    * - **IETF**
      - | **Internet Engineering Task Force** 
-       | See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Internet Engineering Task Force (IETF)”.  
+       | See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Internet Engineering Task Force (IETF)".  
        | This is a good starting point for obtaining electronic copies of Internet standards, drafts, and RFCs.
    * - **IGMP**
      - | **Internet Group Management Protocol**
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Internet Group Management Protocol”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Internet Group Management Protocol".  
        | Required reading for those implementing the PXE Base Code Protocol.
    * - **IP**
      - | **Internet Protocol**  
        | Ipv4: ht tp://www.ietf.org/rfc/rfc0791.txt 
-       | • “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Ipv4”.
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Ipv6”.  
+       | • "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Ipv4".
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Ipv6".  
        | Required reading for those implementing the BC protocol.
    * - **MTFTP**
      - | **Multicast TFTP** - Defined in the 16-bit PXE specification.
        | Required reading for those implementing the PXE Base Code Protocol.
    * - **PCI**
      - | **Peripheral Component Interface**
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Peripheral Component Interface (PCI)”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Peripheral Component Interface (PCI)".  
        | Source for PCI specifications. Required reading for those implementing S/W or H/W UNDI on a PCI NIC or LOM.
    * - **PnP**
      - | **Plug-and-Play**
        | • http://www.phoenix.com/en/support/white+papers-specs/
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Plug and Play”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Plug and Play".  
        | Source for PnP specifications.
    * - **PXE**
      - | **Preboot eXecution Environment**  
        | 16-bit PXE v2.1:
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Preboot eXecution Environment (PXE)”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Preboot eXecution Environment (PXE)".  
        | Required reading. 
    * - **RFC**
      - | **Request For Comments**   
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Request for Comments”.
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Request for Comments".
    * - TCP
      - | **Transmission Control Protocol**  
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “TCPv4”. 
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “TCPv6”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "TCPv4". 
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "TCPv6".  
        | Required reading for those implementing the PXE Base Code Protocol .
    * - TFTP
      - | **Trivial File Transfer Protocol**  
        | TFTP
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “TFTP Protocol”.
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “TFTP Option Extension”. 
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “TFTP Blocksize Option”. 
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “TFTP Timeout Interval and Transfer Size Options”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "TFTP Protocol".
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "TFTP Option Extension". 
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "TFTP Blocksize Option". 
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "TFTP Timeout Interval and Transfer Size Options".  
        | Required reading for those implementing the PXE Base Code Protocol.
    * - UDP
      - | **User Datagram Protocol** 
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “UDP over IPv4”.
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “UDP over IPv6”.  
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "UDP over IPv4".
+       | • See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "UDP over IPv6".  
        | Required reading for those implementing the PXE Base Code Protocol.
-   * - WfM
-     - | **Wired for Management**
-       | • See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “Wired for Management”.  
-       | Recommended reading for those implementing the PXE Base Code Protocol or PXE Bootservers.
 
 
-
-.. _os-network-stacks-apx-e-universal-network-driver-interfaces:
+.. _os-network-stacks:
 
 OS Network Stacks
 #################
 
-This is a simplified overview of three OS network stacks that contain three types of network drivers: Custom, S/W UNDI and H/W UNDI.  The Figure, below,  depicts an application bound to an OS protocol stack, which is in turn bound to a protocol driver that is bound to three NICs. The Table, below, :ref:`driver-types-pros-and-cons-apx-e-universal-network-driver-interfaces`  gives a brief list of pros and cons about each type of driver implementation. 
+This is a simplified overview of three OS network stacks that contain three types of network drivers: Custom, S/W UNDI and H/W UNDI.  The Figure, below,  depicts an application bound to an OS protocol stack, which is in turn bound to a protocol driver that is bound to three NICs. The Table, below, :ref:`driver-types-pros-and-cons`  gives a brief list of pros and cons about each type of driver implementation. 
 
 
-.. figure:: ../Images/Universal_Network_Driver_Interfaces-2.png
-   :name: Network-Stacks-with-Three-Classes-of-Drivers-apx-e-universal-network-driver-interfaces
+.. figure:: Images/Universal_Network_Driver_Interfaces-2.png
+   :name: Network-Stacks-with-Three-Classes-of-Drivers
 
    Network Stacks with Three Classes of Drivers
 
@@ -198,8 +189,9 @@ This is a simplified overview of three OS network stacks that contain three type
 **Driver Types: Pros and Cons**
 
 .. list-table:: Driver Types: Pros and Cons
-   :name: driver-types-pros-and-cons-apx-e-universal-network-driver-interfaces
+   :name: driver-types-pros-and-cons
    :widths: 15 45 45 
+   :class: longtable
 
    * - **Driver**
      - **Pro**
@@ -230,7 +222,7 @@ This is a simplified overview of three OS network stacks that contain three type
      - | • OS vendor has to write the universal driver (this might also be a Pro, depending on your point of view).
 
 
-.. _overview-apx-e-universal-network-driver-interfaces:
+.. _universal-network-driver-interfaces-overview:
 
 Overview
 --------
@@ -242,7 +234,7 @@ There are three major design changes between this specification and the 16-bit U
 -  BC is no longer part of the UNDI ROM.
 
 
-.. _bit-undi-interface-apx-e-universal-network-driver-interfaces:
+.. _bit-undi-interface:
 
 32/64-bit UNDI Interface
 ########################
@@ -251,13 +243,11 @@ The !PXE structures are used locate and identify the type of 32/64-bit UNDI inte
 
 **Major   Minor   reserved**
 
-.. figure:: ../Images/Universal_Network_Driver_Interfaces-3.png
-   :name: !PXE Structures for H/W and S/W UNDI-apx-e-universal-network-driver-interfaces
+.. figure:: Images/Universal_Network_Driver_Interfaces-3.png
+   :name: pxe-structures-for-hw-and-sw-undi
 
-   !PXE Structures for H/W and S/W UNDI
+   **!PXE Structures for H/W and S/W UNDI**
 
-..
-..
 
 The !PXE structures used for H/W and S/W UNDIs are similar but not identical. The difference in the format is tied directly to the differences required by the implementation. The !PXE structures for 32/64-bit UNDI are not compatible with the !PXE structure for 16-bit UNDI. 
 
@@ -266,12 +256,10 @@ The !PXE structure for H/W UNDI is built into the NIC hardware. The first nine f
 The !PXE structure for S/W UNDI can be loaded into system memory from one of three places; ROM on a NIC, system nonvolatile storage, or external storage. Since there are no direct memory or I/O ports available in the S/W UNDI !PXE structure, an indirect callable entry point is provided. S/W UNDI developers are free to make their internal designs as simple or complex as they desire, as long as all of the UNDI commands in this specification are implemented. Descriptions of the fields in the Table below. 
 
 
-.. _pxe-structure-field-definitions-apx-e-universal-network-driver-interfaces
+.. _pxe-structure-field-definitions:
 
-!PXE Structure Field Definitions
-
-.. list-table:: 
-   :name: 
+.. list-table:: **!PXE Structure Field Definitions**
+   :name: pxe-structure-field-definitions-1
    :widths: 15 15 75
    :class: longtable
 
@@ -279,7 +267,7 @@ The !PXE structure for S/W UNDI can be loaded into system memory from one of thr
      - **Value**
      - **Description**
    * - **Signature**
-     - **“!PXE”**
+     - **"!PXE"**
      - !PXE structure signature. This field is used to locate an UNDI hardware or software interface in system memory (or I/O) space. ‘!’ is in the first (lowest address) byte, ‘P’ is in the second byte, ‘X’ in the third and ‘E’ in the last. This field must be aligned on a 16-byte boundary (the last address byte must be zero).
    * - **Len**
      - **Varies**
@@ -310,7 +298,7 @@ The !PXE structure for S/W UNDI can be loaded into system memory from one of thr
        | **0x10 (Beta)**:. This version of UNDI can operate as an OS runtime driver. The callback interface defined in the UNDI Start command is required. 
    * - **IFcntExt** 
      - **Varies** 
-     - |If the !PXE structure revision 0x02 or earlier, this field is reserved and must be set to zero. 
+     - | If the !PXE structure revision 0x02 or earlier, this field is reserved and must be set to zero. 
        | If the !PXE structure revision 0x03 or higher, this field reports the upper 8-bits of the number of physical external network connections that is controlled by this !PXE interface.
    * - **Reserved**
      - **0x00**
@@ -341,7 +329,7 @@ The !PXE structure for S/W UNDI can be loaded into system memory from one of thr
      -
    * - **Reserved**
      - **Varies**
-     - |This field is optional and may be used for OEM & vendor unique data. If this field is present its length must be a multiple of 16 bytes and must be included in the !PXE structure checksum. 
+     - | This field is optional and may be used for OEM & vendor unique data. If this field is present its length must be a multiple of 16 bytes and must be included in the !PXE structure checksum. 
        | This field, if present, will always start on a 16-byte boundary. Note: The size/contents of the !PXE structure may change in future revisions of this specification. 
        | Do not rely on OEM & vendor data starting at the same offset from the beginning of the !PXE structure. 
        | It is recommended that the OEM & vendor data include a signature that drivers/applications can search for.
@@ -405,12 +393,12 @@ The !PXE structure for S/W UNDI can be loaded into system memory from one of thr
    * - **BusType**
      - **Varies**
      - | This field defines the type of bus S/W UNDI is written to support:
-       | “PCIR,” “PCCR,” “USBR” or “1394.” This field is formatted like the Signature field. 
+       | "PCIR," "PCCR," "USBR" or "1394." This field is formatted like the Signature field. 
        | If the S/W UNDI supports more than one BusType there will be more than one BusType identifier in this field.
 
 
 
-.. _issuing-undi-commands-apx-e-universal-network-driver-interfaces:
+.. _issuing-undi-commands:
 
 Issuing UNDI Commands
 $$$$$$$$$$$$$$$$$$$$$
@@ -418,15 +406,16 @@ $$$$$$$$$$$$$$$$$$$$$
 How commands are written and status is checked varies a little depending on the type of UNDI (H/W or S/W) implementation being used. The command flowchart shown in the Figure, below, is a high-level diagram on how commands are written to both H/W and S/W UNDI.
 
 
-.. figure:: ../Images/Universal_Network_Driver_Interfaces-4.png
+.. figure:: Images/Universal_Network_Driver_Interfaces-4.png
    :width: 200%
+   :name: issuing-undi-commands-1
    
    Issuing UNDI Commands
 
 ..
 ..
 
-.. _undi-command-format-apx-e-universal-network-driver-interfaces:
+.. _undi-command-format:
 
 UNDI Command Format
 ###################
@@ -442,28 +431,24 @@ or the UNDI will return an error.
 Basically, the rule is: Do it right, or don’t do it at all.
 
 
-.. figure:: ../Images/Universal_Network_Driver_Interfaces-5.png
-   :name: UNDI-Command-Descriptor-Block-apx-e-universal-network-driver-interfaces
-   :width: 50% 
+.. figure:: Images/Universal_Network_Driver_Interfaces-5.png
+   :name: UNDI-Command-Descriptor-Block
+   :width: 60% 
 
    UNDI Command Descriptor Block (CDB)
 
 
-..
-
-Descriptions of the CDB fields are given in the Table, below.
-
-
-.. _undi-cdb-field-definitions-apx-e-universal-network-driver-interfaces:
+Descriptions of the CDB fields are shown in the table below.
 
 .. list-table:: UNDI CDB Field Definitions
    :name: undi-cdb-field-definitions
    :widths: 15 75
+   :class: longtable
 
    * - **Identifier**
      - **Description**
    * - OpCode
-     - |**Operation Code** (Function Number, Command Code, etc.)  
+     - | **Operation Code** (Function Number, Command Code, etc.)  
        | This field is used to identify the command being sent to the UNDI. The meanings of some of the bits in the OpFlags and StatFlags fields, and the format of the CPB and DB structures depends on the value in the OpCode field. Commands sent with an OpCode value that is not defined in this specification will not be executed and will return a StatCode of PXE_STATCODE_INVALID_CDB.
    * - OpFlags
      - | **Operation Flags**  
@@ -472,7 +457,7 @@ Descriptions of the CDB fields are given in the Table, below.
      - | **Command Parameter Block Size**  
        | This field should be set to a number that is equal to the number of bytes that will be read from CPB structure during command execution. Setting this field to a number that is too small will cause the command to not be executed and a StatCode of PXE_STATCODE_INVALID_CDB will be returned.  The contents of the CPB structure will not be modified.
    * - DBsize
-     - |**Data Block Siz**  
+     - | **Data Block Siz**  
        | This field should be set to a number that is equal to the number of bytes that will be written into the DB structure during command execution. Setting this field to a number that is smaller than required will cause an error. It may be zero in some cases where the information is not needed.
    * - CPBaddr
      - | Command Parameter Block Address  
@@ -494,7 +479,7 @@ Descriptions of the CDB fields are given in the Table, below.
        | This bit field is used to control command UNDI inter-command processing. Setting control bits that are not supported by the UNDI will cause the command execution to fail with a StatCode of PXE_STATCODE_INVALID_CDB.  Bit 0x00: Another CDB follows this one (1) or this is the last or only CDB in the list (0).  Bit 0x01: Queue command if busy (1), fail if busy (0).
 
 
-.. _undi-c-definitions-apx-e-universal-network-driver-interfaces:
+.. _undi-c-definitions:
 
 UNDI C Definitions
 ------------------
@@ -502,7 +487,7 @@ UNDI C Definitions
 The definitions in this section are used to aid in the portability and readability of the example 32/64-bit S/W UNDI source code and the rest of this specification.
 
 
-.. _portability-macros-apx-e-universal-network-driver-interfaces:
+.. _portability-macros:
 
 Portability Macros
 ##################
@@ -510,7 +495,7 @@ Portability Macros
 These macros are used for storage and communication portability.
 
 
-.. _pxe_intel_order-or-pxe_network-apx-e-universal-network-driver-interfaces:
+.. _pxe_intel_order-or-pxe_network:
 
 PXE_INTEL_ORDER or PXE_NETWORK_ORDER
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -524,7 +509,7 @@ This macro is used to control conditional compilation in the S/W UNDI source cod
    //#define PXE_NETWORK_ORDER 1 // big-endian
 
 
-.. _pxe-uint64-support-or-pxe-no-uint64-support-apx-e-universal-network-driver-interfaces:
+.. _pxe-uint64-support-or-pxe-no-uint64-support:
 
 PXE_UINT64_SUPPORT or PXE_NO_UINT64_SUPPORT
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -537,7 +522,7 @@ This macro is used to control conditional compilation in the PXE source code. On
    //#define PXE_NO_UINT64_SUPPORT 1 // UINT64 not supported
 
 
-.. _pxe_bustype-apx-e-universal-network-driver-interfaces:
+.. _pxe_bustype:
 
 PXE_BUSTYPE
 $$$$$$$$$$$
@@ -574,7 +559,7 @@ Used to convert a 4-character ASCII identifier to a 32-bit unsigned integer.
    #define PXE_BUSTYPE_1394 PXE_BUSTYPE('1', '3', '9', '4')
 
 
-.. _pxe-swap-uint16-apx-e-universal-network-driver-interfaces:
+.. _pxe-swap-uint16:
 
 PXE_SWAP_UINT16
 $$$$$$$$$$$$$$$
@@ -592,7 +577,7 @@ This macro swaps bytes in a 16-bit word.
    #endif
 
 
-.. _pxe-swap-uint32-apx-e-universal-network-driver-interfaces:
+.. _pxe-swap-uint32:
 
 PXE_SWAP_UINT32
 $$$$$$$$$$$$$$$
@@ -612,7 +597,7 @@ This macro swaps bytes in a 32-bit word.
    #endif
 
 
-.. _pxe-swap-uint64-apx-e-universal-network-driver-interfaces:
+.. _pxe-swap-uint64:
 
 PXE_SWAP_UINT64
 $$$$$$$$$$$$$$$
@@ -657,13 +642,13 @@ This macro swaps bytes in a 64-bit word, in place, for compilers that do not sup
    #endif // PXE_NO_UINT64_SUPPORT
 
 
-.. _miscellaneous-macros-apx-e-universal-network-driver-interfaces:
+.. _miscellaneous-macros:
 
 Miscellaneous Macros
 ####################
 
 
-.. _miscellaneous-apx-e-universal-network-driver-interfaces:
+.. _miscellaneous:
 
 Miscellaneous
 $$$$$$$$$$$$$
@@ -684,18 +669,18 @@ Portability Types
 
 The examples given below are just that, examples. The actual typedef instructions used in a new implementation may vary depending on the compiler and processor architecture. 
 
-The storage sizes defined in this section are critical for PXE module inter-operation. All of the portability typedefs define little endian (Intel® format) storage. The least significant byte is stored in the lowest memory address and the most significant byte is stored in the highest memory address, as shown in  See :ref:`storage-types-apx-e-universal-network-driver-interfaces` . 
+The storage sizes defined in this section are critical for PXE module inter-operation. All of the portability typedefs define little endian (Intel® format) storage. The least significant byte is stored in the lowest memory address and the most significant byte is stored in the highest memory address, as shown in  See :ref:`storage-types` . 
 
 
 
-.. figure:: ../Images/Universal_Network_Driver_Interfaces-6.png
-   :name: storage-types-apx-e-universal-network-driver-interfaces
+.. figure:: Images/Universal_Network_Driver_Interfaces-6.png
+   :name: storage-types
 
    Storage Types
 
 ..
 
-.. _pxe-const-apx-e-universal-network-driver-interfaces:
+.. _pxe-const:
 
 PXE_CONST
 $$$$$$$$$
@@ -707,7 +692,7 @@ The const type does not allocate storage. This type is a modifier that is used t
    #define PXE_CONST const
 
 
-.. _pxe-volatile-apx-e-universal-network-driver-interfaces:
+.. _pxe-volatile:
 
 PXE_VOLATILE
 $$$$$$$$$$$$
@@ -719,7 +704,7 @@ The volatile type does not allocate storage. This type is a modifier that is use
   #define PXE_VOLATILE volatile
 
 
-.. _pxe-void-apx-e-universal-network-driver-interfaces:
+.. _pxe-void:
 
 PXE_VOID
 $$$$$$$$
@@ -731,7 +716,7 @@ The void type does not allocate storage. This type is used only to prototype fun
   typedef void PXE_VOID;
 
 
-.. _pxe-uint8-apx-e-universal-network-driver-interfaces:
+.. _pxe-uint8:
 
 PXE_UINT8
 $$$$$$$$$
@@ -743,7 +728,7 @@ Unsigned 8-bit integer.
   typedef unsigned char PXE_UINT8;
 
 
-.. _pxe-uint16-apx-e-universal-network-driver-interfaces:
+.. _pxe-uint16:
 
 PXE_UINT16
 $$$$$$$$$$
@@ -755,7 +740,7 @@ Unsigned 16-bit integer.
   typedef unsigned short PXE_UINT16;
 
 
-.. _pxe-uint32-apx-e-universal-network-driver-interfaces:
+.. _pxe-uint32:
 
 PXE_UINT32
 $$$$$$$$$$
@@ -768,7 +753,7 @@ Unsigned 32-bit integer.
 
 
 
-.. _pxe-uint64-apx-e-universal-network-driver-interfaces:
+.. _pxe-uint64:
 
 PXE_UINT64
 $$$$$$$$$$
@@ -792,7 +777,7 @@ If a 64-bit integer type is not available in the compiler being used, use this d
   #endif // PXE_NO_UINT64_SUPPORT
 
 
-.. _pxe-uintn-apx-e-universal-network-driver-interfaces:
+.. _pxe-uintn:
 
 PXE_UINTN
 $$$$$$$$$
@@ -812,7 +797,7 @@ Simple Types
 The PXE simple types are defined using one of the portability types from the previous section.
 
 
-.. _pxe-bool-apx-e-universal-network-driver-interfaces:
+.. _pxe-bool:
 
 PXE_BOOL
 $$$$$$$$
@@ -827,7 +812,7 @@ nonzero is always true.
    #define PXE_TRUE (!PXE_FALSE)
 
 
-.. _pxe-opcode-apx-e-universal-network-driver-interfaces:
+.. _pxe-opcode:
 
 PXE_OPCODE
 $$$$$$$$$$
@@ -896,7 +881,7 @@ UNDI OpCode (command) descriptions are given in the next chapter. There are no B
    #define PXE_OPCODE_LAST_VALID 0x0011
 
 
-.. _pxe-opflags-apx-e-universal-network-driver-interfaces:
+.. _pxe-opflags:
 
 PXE_OPFLAGS
 $$$$$$$$$$$
@@ -1130,7 +1115,7 @@ $$$$$$$$$$$
    // No OpFlags
 
 
-.. _pxe-statflags-apx-e-universal-network-driver-interfaces:
+.. _pxe-statflags:
 
 PXE_STATFLAGS
 $$$$$$$$$$$$$
@@ -1308,7 +1293,7 @@ $$$$$$$$$$$$$
    
    // No additional StatFlags.
 
-.. _pxe-statcode-apx-e-universal-network-driver-interfaces:
+.. _pxe-statcode:
 
 PXE_STATCODE
 $$$$$$$$$$$$
@@ -1347,7 +1332,7 @@ $$$$$$$$$$$$
    #define PXE_STATCODE_NO_DATA 0x0013
 
 
-.. _pxe-ifnum-apx-e-universal-network-driver-interfaces:
+.. _pxe-ifnum:
 
 PXE_IFNUM
 $$$$$$$$$
@@ -1367,7 +1352,7 @@ $$$$$$$$$
    #define PXE_IFNUM_INVALID 0x0000
 
 
-.. _pxe-control-apx-e-universal-network-driver-interfaces:
+.. _pxe-control:
 
 PXE_CONTROL
 $$$$$$$$$$$
@@ -1397,7 +1382,7 @@ $$$$$$$$$$$
    #define PXE_CONTROL_LAST_CDB_IN_LIST 0x0000
 
 
-.. _pxe_frame-apx-e-universal-network-driver-interfaces:
+.. _pxe_frame:
 
 PXE_FRAME_TYPE
 $$$$$$$$$$$$$$
@@ -1414,7 +1399,7 @@ $$$$$$$$$$$$$$
    #define PXE_FRAME_TYPE_PROMISCUOUS_MULTICAST 0x05
 
 
-.. _pxe-ipv4-apx-e-universal-network-driver-interfaces
+.. _pxe-ipv4:
 
 PXE_IPV4
 $$$$$$$$
@@ -1427,7 +1412,7 @@ This storage type is always big endian, not little endian.
    typedef PXE_UINT32 PXE_IPV4;
 
 
-.. _pxe-ipv6-apx-e-universal-network-driver-interfaces:
+.. _pxe-ipv6:
 
 PXE_IPV6
 $$$$$$$$
@@ -1442,7 +1427,7 @@ This storage type is always big endian, not little endian.
    } PXE_IPV6;
 
 
-.. _pxe-mac-addr-apx-e-universal-network-driver-interfaces:
+.. _pxe-mac-addr:
 
 PXE_MAC_ADDR
 $$$$$$$$$$$$
@@ -1457,7 +1442,7 @@ This storage type is always big endian, not little endian.
    } PXE_MAC_ADDR;
 
 
-.. _pxe-iftype-apx-e-universal-network-driver-interfaces:
+.. _pxe-iftype:
 
 PXE_IFTYPE
 $$$$$$$$$$
@@ -1498,7 +1483,7 @@ The interface type is returned by the Get Initialization Information command and
    #define PXE_IFTYPE_FIBRE_CHANNEL 0x12
 
 
-.. _pxe-media-protocol-apx-e-universal-network-driver-interfaces:
+.. _pxe-media-protocol:
 
 PXE_MEDIA_PROTOCOL
 $$$$$$$$$$$$$$$$$$
@@ -1511,7 +1496,7 @@ Protocol type. This will be copied into the media header without doing byte swap
    typedef UINT16  PXE_MEDIA_PROTOCOL;
 
 
-.. _compound-types-apx-e-universal-network-driver-interfaces:
+.. _compound-types:
 
 Compound Types
 ##############
@@ -1519,7 +1504,7 @@ Compound Types
 All PXE structures must be byte packed.
 
 
-.. _pxe-hw-undi-apx-e-universal-network-driver-interfaces:
+.. _pxe-hw-undi:
 
 PXE_HW_UNDI
 $$$$$$$$$$$
@@ -1613,7 +1598,7 @@ This section defines the C structures and #defines for the !PXE H/W UNDI interfa
    #define PXE_HWCMD_CLEAR_CMD_COMPLETE_INT 0x00000001
 
 
-.. _pxe-sw-undi-apx-e-universal-network-driver-interfaces:
+.. _pxe-sw-undi:
 
 PXE_SW_UNDI
 $$$$$$$$$$$
@@ -1645,7 +1630,7 @@ UNDI interface.
    #pragma pack()
 
 
-.. _pxe-undi-apx-e-universal-network-driver-interfaces:
+.. _pxe-undi:
 
 PXE_UNDI
 $$$$$$$$
@@ -1666,16 +1651,16 @@ PXE_UNDI combines both the H/W and S/W UNDI types into one typedef and has #defi
    #define PXE_ROMID_SIGNATURE PXE_BUSTYPE ('!', 'P', 'X', 'E')
 
    // !PXE structure format revision *)*
-   // See “Links to UEFI-Related Documents” (http://uefi.org/uefi)
-   // under the heading “UDP over IPv6”.
+   // See "Links to UEFI-Related Documents" (http://uefi.org/uefi)
+   // under the heading "UDP over IPv6".
 
    #define PXE_ROMID_REV 0x02
 
    // UNDI command interface revision. These are the values that
    // get sent in option 94 (Client Network Interface Identifier) in
    // the DHCP Discover and PXE Boot Server Request packets.
-   // See “Links to UEFI-Related Documents” (http://uefi.org/uefi)
-   // under the heading “IETF Organization”.
+   // See "Links to UEFI-Related Documents" (http://uefi.org/uefi)
+   // under the heading "IETF Organization".
 
    #define PXE_ROMID_MAJORVER 0x03
    #define PXE_ROMID_MINORVER 0x01
@@ -1706,7 +1691,7 @@ PXE_UNDI combines both the H/W and S/W UNDI types into one typedef and has #defi
    #define PXE_ROMID_IMP_CMD_COMPLETE_INT_SUPPORTED 0x00000001
 
 
-.. _pxe-cdb-apx-e-universal-network-driver-interfaces:
+.. _pxe-cdb:
 
 PXE_CDB
 $$$$$$$
@@ -1737,7 +1722,7 @@ If the UNDI driver enables hardware VLAN support, UNDI driver could use *IFnum* 
 
 
 
-.. _pxe-ip-addr-apx-e-universal-network-driver-interfaces:
+.. _pxe-ip-addr:
 
 PXE_IP_ADDR
 $$$$$$$$$$$
@@ -1754,7 +1739,7 @@ This storage type is always big endian, not little endian.
    #pragma pack()
 
 
-.. _pxe-device-apx-e-universal-network-driver-interfaces:
+.. _pxe-device:
 
 PXE_DEVICE
 $$$$$$$$$$$
@@ -1786,44 +1771,40 @@ This typedef is used to identify the network device that is being used by the UN
    #pragma pack()
 
 
-.. _undi-commands-apx-e-universal-network-driver-interfaces:
+.. _undi-commands:
 
 UNDI Commands
 -------------
 
-All 32/64-bit UNDI commands use the same basic command format, the CDB (Command Descriptor Block). CDB fields that are not used by a particular command must be initialized to zero by the application/driver that is issuing the command. (See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading “DMTF BIOS specifications”.) 
+All 32/64-bit UNDI commands use the same basic command format, the CDB (Command Descriptor Block). CDB fields that are not used by a particular command must be initialized to zero by the application/driver that is issuing the command. (See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "DMTF BIOS specifications".) 
 
 All UNDI implementations must set the command completion status ( *PXE_STATFLAGS_COMMAND_COMPLETE* ) after command execution completes. Applications and drivers must not alter or rely on the contents of any of the CDB, CPB or DB fields until the command completion status is set. 
 
 All commands return status codes for invalid CDB contents and, if used, invalid CPB contents. Commands with invalid parameters will not execute. Fix the error and submit the command again. 
 
-See the Figure, below, :ref:`UNDI-States-Transitions-and-Valid-Commands-apx-e-universal-network-driver-interfaces`  describes the different UNDI states (Stopped, Started and Initialized), shows the transitions between the states and which UNDI commands are valid in each state.
+See the Figure, below, :ref:`UNDI-States-Transitions-and-Valid-Commands`  describes the different UNDI states (Stopped, Started and Initialized), shows the transitions between the states and which UNDI commands are valid in each state.
 
 
+.. figure:: Images/Universal_Network_Driver_Interfaces-7.png
+   :name: UNDI-States-Transitions-and-Valid-Commands
 
-.. figure:: ../Images/Universal_Network_Driver_Interfaces-7.png
-   :name: UNDI-States-Transitions-and-Valid-Commands-apx-e-universal-network-driver-interfaces
-
-   UNDI States, Transitions & Valid Commands
-
-..
-
-**NOTE**: *All memory addresses including the CDB address, CPB address, and the DB address submitted to the S/W UNDI by the protocol drivers must be processor-based addresses. All memory addresses submitted to the H/W UNDI must be device based addresses*.
-
-**NOTE**: *Additional requirements for S/W UNDI implementations: Processor register contents must be unchanged by S/W UNDI command execution (The application/driver does not have to save processor registers when calling S/W UNDI). Processor arithmetic flags are undefined (application/driver must save processor arithmetic flags if needed). Application/driver must remove CDB address from stack after control returns from S/W UNDI*.
-
-**NOTE**: *Additional requirements for 32-bit network devices: All addresses given to the S/W UNDI must be 32-bit addresses. Any address that exceeds 32 bits (4 GiB) will result in a return of one of the following status codes*: PXE_STATCODE_INVALID_PARAMETER, PXE_STATCODE_INVALID_CDB or PXE_STATCODE_INVALID_CPB. 
-
-When executing linked commands, command execution will stop at the end of the CDB list (when the *PXE_CONTROL_LINK* bit is not set) or when a command returns an error status code.
+   **UNDI States, Transitions & Valid Commands**
 
 
-**NOTE**: *Buffers requested via the MemoryRequired field in* s_pxe_db_get_init_info (See :ref:`db-universal-apx-e-universal-network-driver-interfaces` )  *will be allocated via* PCI_IO.AllocateBuffer(). *However, the buffers passed to various UNDI commands are not guaranteed to be allocated via* AllocateBuffer().
+.. note:: All memory addresses including the CDB address, CPB address, and the DB address submitted to the S/W UNDI by the protocol drivers must be processor-based addresses. All memory addresses submitted to the H/W UNDI must be device based addresses.
+
+.. note:: Additional requirements for S/W UNDI implementations: Processor register contents must be unchanged by S/W UNDI command execution (The application/driver does not have to save processor registers when calling S/W UNDI). Processor arithmetic flags are undefined (application/driver must save processor arithmetic flags if needed). Application/driver must remove CDB address from stack after control returns from S/W UNDI.
+
+.. note:: Additional requirements for 32-bit network devices: All addresses given to the S/W UNDI must be 32-bit addresses. Any address that exceeds 32 bits (4 GiB) will result in a return of one of the following status codes: PXE_STATCODE_INVALID_PARAMETER, PXE_STATCODE_INVALID_CDB or PXE_STATCODE_INVALID_CPB. 
+
+When executing linked commands, command execution will stop at the end of the CDB list (when the PXE_CONTROL_LINK bit is not set) or when a command returns an error status code.
+
+.. note:: Buffers requested via the MemoryRequired field in s_pxe_db_get_init_info (See :ref:`db`) will be allocated via PCI_IO.AllocateBuffer(). However, the buffers passed to various UNDI commands are not guaranteed to be allocated via AllocateBuffer().
+
+.. note:: Calls to Map_Mem() of type TO_AND_FROM_DEVICE must only be used for common DMA buffers. Such buffers must be requested via the MemoryRequired field in s_pxe_db_get_init_info and provided through the Initialize command.
 
 
-**NOTE**: *Calls to Map_Mem() of type* TO_AND_FROM_DEVICE *must only be used for common DMA buffers. Such buffers must be requested via the MemoryRequired field in* s_pxe_db_get_init_info  *and provided through the Initialize command
-
-
-.. _command-linking-and-queuing-apx-e-universal-network-driver-interfaces:
+.. _command-linking-and-queuing:
 
 Command Linking and Queuing
 ###########################
@@ -1831,14 +1812,12 @@ Command Linking and Queuing
 When linking commands, the CDBs must be stored consecutively in system memory without any gaps in between. Do not set the Link bit in the last CDB in the list. As shown in the Figure, below, the Link bit must be set in all other CDBs in the list.
 
 
-.. figure:: ../Images/Universal_Network_Driver_Interfaces-8.png
-   :name: Linked-CDBs-apx-e-universal-network-driver-interfaces
+.. figure:: Images/Universal_Network_Driver_Interfaces-8.png
+   :name: Linked-CDBs
    :width: 35%
 
-   Linked CDBs
+   **Linked CDBs**
 
-
-..
 
 When the H/W UNDI is executing commands, the State bits in the Status field in the !PXE structure will be set to Busy (3). 
 
@@ -1847,11 +1826,11 @@ When H/W or S/W UNDI is executing commands and a new command is issued, a StatCo
 As shown in the Figure, below, when queuing commands, only the first CDB needs to have the Queue Control flag set. If queuing is supported and the UNDI is busy and there is room in the command queue, the command (or list of commands) will be queued.
 
 
-.. figure:: ../Images/Universal_Network_Driver_Interfaces-9.png
+.. figure:: Images/Universal_Network_Driver_Interfaces-9.png
    :width: 35%
-   :name: Queued-CDBs-apx-e-universal-network-driver-interfaces
+   :name: Queued-CDBs
 
-   Queued CDBs
+   **Queued CDBs**
 
 
 ..
@@ -1859,7 +1838,7 @@ As shown in the Figure, below, when queuing commands, only the first CDB needs t
 When a command is queued a StatFlag of *PXE_STATFLAG_COMMAND_QUEUED* is set (if linked commands are queued only the StatFlag of the first CDB gets set). This signals that the command was added to the queue. Commands in the queue will be run on a first-in, first-out, basis. When a command fails, the next command in the queue is run. When a linked command in the queue fails, execution on the list stops. The next command, or list of commands, that was added to the command queue will be run.
 
 
-.. _get-state-apx-e-universal-network-driver-interfaces:
+.. _get-state:
 
 Get State
 #########
@@ -1876,7 +1855,7 @@ Drivers and applications must not start using UNDIs that have been placed into t
 3.0 and 3.1 S/W UNDI: No callbacks are performed by this UNDI command.
 
 
-.. _issuing-the-command-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -1913,7 +1892,7 @@ To issue a Get State command, create a CDB and fill it in as shown in the table 
 
 
 
-.. _waiting-for-the-command-to-execute-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1921,7 +1900,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these bits change to report *PXE_STATFLAGS_COMMAND_COMPLETE* or *PXE_STATFLAGS_COMMAND_FAILED* , the command has not been executed by the UNDI.
 
 .. list-table::
-   :widths: 15 45
+   :widths: 25 65
 
    * - **StatFlags**
      - **Reason**                                           
@@ -1937,7 +1916,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1947,7 +1926,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table::
-   :widths: 15 45
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -1968,7 +1947,7 @@ If the command completes successfully, use *PXE_STATFLAGS_GET_STATE_MASK* to che
 
 
 .. list-table::
-   :widths: 15 45
+   :widths: 25 65
 
    * - StatFlags   
      - Reason
@@ -1982,7 +1961,7 @@ If the command completes successfully, use *PXE_STATFLAGS_GET_STATE_MASK* to che
 
 
 
-.. _start-apx-e-universal-network-driver-interfaces:
+.. _start:
 
 Start
 #####
@@ -1991,7 +1970,7 @@ This command is used to change the UNDI operational state from stopped to starte
 
 
 
-.. _issuing-the-command-1-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-1:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -2000,6 +1979,7 @@ To issue a Start command for H/W UNDI, create a CDB and fill it in as shows in t
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - **CDB Field**       
      - **How to initialize the CDB structure for a H/W UNDI Start command**
@@ -2031,6 +2011,7 @@ To issue a Start command for S/W UNDI, create a CDB and fill it in as shows in t
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - **CDB Field**     
      - **How to initialize the CDB structure for a S/W UNDI Start command**
@@ -2059,7 +2040,7 @@ To issue a Start command for S/W UNDI, create a CDB and fill it in as shows in t
 
 
 
-.. _preparing-the-cpb-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -2311,7 +2292,7 @@ For the 3.0 S/W UNDI Start command, the CPB structure shown below must be filled
 
 
 
-.. _waiting-for-the-command-to-execute-1-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-1:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2320,7 +2301,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatFlags**        
      - **Reason**
@@ -2335,7 +2316,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-1-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-1:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2344,7 +2325,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**        
@@ -2363,7 +2344,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 
-.. _stop-apx-e-universal-network-driver-interfaces:
+.. _stop:
 
 Stop
 ####
@@ -2372,7 +2353,7 @@ This command is used to change the UNDI operational state from started to stoppe
 
 
 
-.. _issuing-the-command-2-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-2:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -2381,6 +2362,7 @@ To issue a Stop command, create a CDB and fill it in as shows in the table below
 
 .. list-table:: 
    :widths: 15 75
+   :class: longtable
 
    * - **CDB Field**  
      - **How to initialize the CDB structure for a Stop command**
@@ -2408,7 +2390,7 @@ To issue a Stop command, create a CDB and fill it in as shows in the table below
 
 
 
-.. _waiting-for-the-command-to-execute-2-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-2:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2416,7 +2398,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these bits change to report *PXE_STATFLAGS_COMMAND_COMPLETE* or *PXE_STATFLAGS_COMMAND_FAILED* , the command has not been executed by the UNDI.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatFlags**        
      - **Reason**
@@ -2430,7 +2412,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
      - Command has not been executed or queued.
 
 
-.. _checking-command-execution-results-2-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-2:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2439,7 +2421,7 @@ After command execution completes, either successfully or not, the
 *CDB.StatCode* field contains the result of the command execution.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatCode**      
      - **Reason**
@@ -2457,7 +2439,7 @@ After command execution completes, either successfully or not, the
      - The UNDI is initialized and must be shutdown before  it can be stopped.                                   
 
 
-.. _get-init-info-apx-e-universal-network-driver-interfaces:
+.. _get-init-info:
 
 Get Init Info
 #############
@@ -2466,7 +2448,7 @@ This command is used to retrieve initialization information that is needed by dr
 
 
 
-.. _issuing-the-command-3-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-3:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -2502,7 +2484,7 @@ To issue a Get Init Info command, create a CDB and fill it in as shows in the ta
      - Set as needed.                    
 
 
-.. _waiting-for-the-command-to-execute-3-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-3:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2511,7 +2493,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatFlags**
      - **Reason**
@@ -2525,7 +2507,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
      - Command has been not executed or queued.
 
 
-.. _checking-command-execution-results-3-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-3:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2534,7 +2516,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatCode**    
      - **Reason**
@@ -2550,7 +2532,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
      - The UNDI is not started.
 
 
-.. _statflags-apx-e-universal-network-driver-interfaces:
+.. _statflags:
 
 StatFlags
 $$$$$$$$$
@@ -2568,7 +2550,7 @@ these macros with the value returned in the CDB.StatFlags field:
   PXE_STATFLAGS_GET_STATUS_NO_MEDIA_SUPPORTED
 
 
-.. _db-apx-e-universal-network-driver-interfaces:
+.. _db:
 
 DB
 $$
@@ -2667,7 +2649,7 @@ $$
 
 
 
-.. _get-config-info-apx-e-universal-network-driver-interfaces:
+.. _get-config-info:
 
 Get Config Info
 ###############
@@ -2675,7 +2657,7 @@ Get Config Info
 This command is used to retrieve configuration information about the NIC being controlled by the UNDI.
 
 
-.. _issuing-the-command-4-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-4:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -2711,7 +2693,7 @@ To issue a Get Config Info command, create a CDB and fill it in as shown in the 
      - Set as needed                     
 
 
-.. _waiting-for-the-command-to-execute-4-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-4:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2720,7 +2702,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
  
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatFlags**        
      - **Reason**
@@ -2734,7 +2716,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
      - Command has been not executed or queued.
 
 
-.. _checking-command-execution-results-4-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-4:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2742,7 +2724,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 After command execution completes, either successfully or not, the *CDB.StatCode* field contains the result of the command execution.
  
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
 
    * - **StatCode**
      - **Reason**
@@ -2759,7 +2741,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 
-.. _db-1-apx-e-universal-network-driver-interfaces:
+.. _db-1:
 
 DB
 $$
@@ -2826,7 +2808,7 @@ $$
 
 
 
-.. _initialize-apx-e-universal-network-driver-interfaces:
+.. _initialize:
 
 Initialize
 ##########
@@ -2838,7 +2820,7 @@ Once the memory requirements of the UNDI are obtained by using the Get Init Info
 Initializing the network device will take up to four seconds for most network devices and in some extreme cases (usually poor cables) up to twenty seconds. Control will not be returned to the caller and the *COMMAND_COMPLETE* status flag will not be set until the NIC is ready to transmit. 
 
 
-.. _issuing-the-command-5-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-5:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -2872,7 +2854,7 @@ in the table below:
      - Set as needed.                    
 
 
-.. _opflags-apx-e-universal-network-driver-interfaces:
+.. _opflags:
 
 OpFlags
 $$$$$$$
@@ -2885,7 +2867,7 @@ Cable detection can be enabled or disabled by setting one of the following OpFla
    PXE_OPFLAGS_INITIALIZE_DO_NOT_DETECT_CABLE
 
 
-.. _preparing-the-cpb-1-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb-1:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -2953,7 +2935,7 @@ If the *MemoryRequired* field returned in the *PXE_DB_GET_INIT_INFO* structure i
 
 
 
-.. _waiting-for-the-command-to-execute-5-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-5:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2962,7 +2944,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -2978,7 +2960,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-5-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-5:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2988,7 +2970,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**             
@@ -3014,7 +2996,7 @@ After command execution completes, either successfully or not, the
 
 
 
-.. _statflags-1-apx-e-universal-network-driver-interfaces:
+.. _statflags-1:
 
 StatFlags
 $$$$$$$$$
@@ -3022,7 +3004,7 @@ $$$$$$$$$
 Check the StatFlags to see if there is an active connection to this network device. If the no media StatFlag is set, the UNDI and network device are still initialized. *PXE_STATFLAGS_INITIALIZED_NO_MEDIA*
 
 
-.. _before-using-the-db-apx-e-universal-network-driver-interfaces:
+.. _before-using-the-db:
 
 Before Using the DB
 $$$$$$$$$$$$$$$$$$$
@@ -3054,7 +3036,7 @@ $$$$$$$$$$$$$$$$$$$
 
 
 
-.. _reset-apx-e-universal-network-driver-interfaces:
+.. _reset:
 
 Reset
 #####
@@ -3064,7 +3046,7 @@ This command resets the network adapter and reinitializes the UNDI with the same
 Resetting the network device may take up to four seconds and in some extreme cases (usually poor cables) up to twenty seconds. Control will not be returned to the caller and the *COMMAND_COMPLETE* status flag will not be set until the NIC is ready to transmit. 
 
 
-.. _issuing-the-command-6-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-6:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -3102,7 +3084,7 @@ table below:
 
 
 
-.. _opflags-1-apx-e-universal-network-driver-interfaces:
+.. _opflags-1:
 
 OpFlags
 $$$$$$$
@@ -3110,13 +3092,13 @@ $$$$$$$
 Normally the settings of the receive filters and external interrupt enables are unchanged by the Reset command. These two OpFlags will alter the operation of the Reset command. 
 
 
-.. cpde-block::
+.. code-block::
 
    PXE_OPFLAGS_RESET_DISABLE_INTERRUPTS 
    PXE_OPFLAGS_RESET_DISABLE_FILTERS 
 
 
-.. _waiting-for-the-command-to-execute-6-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-6:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3126,12 +3108,12 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
-     - **Reason**   
-   * - COMMAND_COMPLETE  
+     - **Reason**
+   * - COMMAND_COMPLETE
      - Command completed successfully. UNDI and network device have been reset. Check StatFlags.
    * - COMMAND_FAILED
      - Command failed. StatCode field contains error code.                             
@@ -3143,7 +3125,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-6-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-6:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3154,33 +3136,30 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
-   * - **StatCode         
-     - Reason                              
-   * - SUCCESS          
-     - | Command completed successfully. 
+   * - **StatCode**
+     - Reason
+   * - SUCCESS
+     - | Command completed successfully.
        | UNDI and network device have been reset. Check StatFlags.
-   * - INVALID_CDB      
+   * - INVALID_CDB
      - One of the CDB fields was not set correctly.
-   * - BUSY             
+   * - BUSY
      - UNDI is already processing commands. Try again later.
-   * - QUEUE_FULL       
-     - Command queue is full. Try again later. 
-   * - NOT_STARTED      
+   * - QUEUE_FULL
+     - Command queue is full. Try again later.
+   * - NOT_STARTED
      - The UNDI is not started.
    * - NOT_INITIALIZED  
-     - The UNDI is not initialized. 
-   * - DEVICE_FAILURE   
+     - The UNDI is not initialized.
+   * - DEVICE_FAILURE
      - The network device could not be initialized.
-   * - NVDATA_FAILURE   
-     - The nonvolatile storage is not valid.   
- 
+   * - NVDATA_FAILURE
+     - The nonvolatile storage is not valid.
 
-
-
-.. _statflags-2-apx-e-universal-network-driver-interfaces:
+.. _statflags-2:
 
 StatFlags
 $$$$$$$$$
@@ -3188,17 +3167,17 @@ $$$$$$$$$
 Check the StatFlags to see if there is an active connection to this network device. If the no media StatFlag is set, the UNDI and network device are still reset. *PXE_STATFLAGS_RESET_NO_MEDIA* 
 
 
-.. _shutdown-apx-e-universal-network-driver-interfaces:
+.. _shutdown:
 
 Shutdown
 ########
 
 The Shutdown command resets the network adapter and leaves it in a safe state for another driver to initialize. Any pending transmits or receives are lost. Receive filters and external interrupt enables are reset (disabled). The memory buffer assigned in the Initialize command can be released or reassigned. 
 
-Once UNDI has been shutdown, it can then be stopped or initialized again. The Shutdown command changes the UNDI operational state from initialized to started. 
+Once UNDI has been shutdown, it can then be stopped or initialized again. The Shutdown command changes the UNDI operational state from initializmake htmeled to started. 
 
 
-.. _issuing-the-command-7-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-7:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -3238,7 +3217,7 @@ To issue a Shutdown command, create a CDB and fill it in as shown in the table b
 
 
 
-.. _waiting-for-the-command-to-execute-7-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-7:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3246,7 +3225,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these bits change to report *PXE_STATFLAGS_COMMAND_COMPLETE* or *PXE_STATFLAGS_COMMAND_FAILED* , the command has not been executed by the UNDI.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -3262,7 +3241,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-7-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-7:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3271,7 +3250,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**         
@@ -3292,7 +3271,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 
-.. _interrupt-enables-apx-e-universal-network-driver-interfaces:
+.. _interrupt-enables:
 
 Interrupt Enables
 #################
@@ -3300,7 +3279,7 @@ Interrupt Enables
 The Interrupt Enables command can be used to read and/or change the current external interrupt enable settings. Disabling an external interrupt enable prevents an external (hardware) interrupt from being signaled by the network device, internally the interrupt events can still be polled by using the Get Status command. 
 
 
-.. _issuing-the-command-8-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-8:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -3338,7 +3317,7 @@ To issue an Interrupt Enables command, create a CDB and fill it in as shows in t
 
 
 
-.. _opflags-2-apx-e-universal-network-driver-interfaces:
+.. _opflags-2:
 
 OpFlags
 $$$$$$$
@@ -3369,7 +3348,7 @@ Setting *PXE_OPFLAGS_INTERRUPT_SOFTWARE* does not enable an external interrupt t
 
 
 
-.. _waiting-for-the-command-to-execute-8-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-8:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3378,7 +3357,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**        
@@ -3393,7 +3372,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
      - Command has been not executed or queued.
 
 
-.. _checking-command-execution-results-8-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-8:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3402,7 +3381,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -3421,7 +3400,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
      - The UNDI is not initialized.
 
 
-.. _statflags-3-apx-e-universal-network-driver-interfaces:
+.. _statflags-3:
 
 StatFlags
 $$$$$$$$$
@@ -3435,7 +3414,7 @@ If the command was successful, the *CDB.StatFlags* field reports which external 
 The bits set in *CDB.StatFlags* may be different than those that were requested in *CDB.OpFlags* . For example: If transmit and receive share an external interrupt line, setting either the transmit or receive interrupt will always enable both transmit and receive interrupts. In this case both transmit and receive interrupts will be reported in *CDB.StatFlags* . Always expect to get more than you ask for! 
 
 
-.. _receive-filters-apx-e-universal-network-driver-interfaces:
+.. _receive-filters:
 
 Receive Filters
 ###############
@@ -3443,7 +3422,7 @@ Receive Filters
 This command is used to read and change receive filters and, if supported, read and change the multicast MAC address filter list. Control will not be returned to the caller and the *COMMAND_COMPLETE* status flag will not be set until the NIC is ready to receive.
 
 
-.. _issuing-the-command-9-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-9:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -3484,7 +3463,7 @@ shows in the table below:
 
 
 
-.. _opflags-3-apx-e-universal-network-driver-interfaces:
+.. _opflags-3:
 
 OpFlags
 $$$$$$$
@@ -3512,7 +3491,7 @@ To clear the contents of the multicast MAC address filter list, set this OpFlag:
 
 
 
-.. _preparing-the-cpb-2-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb-2:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -3533,7 +3512,7 @@ To change the multicast MAC address filter list, set *CDB.CPBsize* to the size, 
 
 
 
-.. _waiting-for-the-command-to-execute-9-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-9:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3544,7 +3523,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags** 
@@ -3560,7 +3539,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-9-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-9:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3570,7 +3549,7 @@ After command execution completes, either successfully or not, the
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -3593,7 +3572,7 @@ After command execution completes, either successfully or not, the
 
 
 
-.. _statflags-4-apx-e-universal-network-driver-interfaces:
+.. _statflags-4:
 
 StatFlags
 $$$$$$$$$
@@ -3609,7 +3588,7 @@ The receive filter settings in CDB.StatFlags are:
 Unsupported receive filter settings in OpFlags are promoted to the next more liberal receive filter setting. For example: If broadcast or filtered multicast are requested and are not supported by the network device, but promiscuous is; the promiscuous status flag will be set. 
 
 
-.. _db-2-apx-e-universal-network-driver-interfaces:
+.. _db-2:
 
 DB
 $$
@@ -3627,7 +3606,7 @@ The DB is used to read the current multicast MAC address filter list. The CDB.DB
 
 
 
-.. _station-address-apx-e-universal-network-driver-interfaces:
+.. _station-address:
 
 Station Address
 ###############
@@ -3635,7 +3614,7 @@ Station Address
 This command is used to get current station and broadcast MAC addresses and, if supported, to change the current station MAC address. 
 
 
-.. _issuing-the-command-10-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-10:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -3675,7 +3654,7 @@ To issue a Station Address command, create a CDB and fill it in as shows in the 
 
 
 
-.. _opflags-4-apx-e-universal-network-driver-interfaces:
+.. _opflags-4:
 
 OpFlags
 $$$$$$$
@@ -3694,7 +3673,7 @@ To reset the current station address back to the power on default, set the OpFla
 
 
 
-.. _preparing-the-cpb-3-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb-3:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -3713,7 +3692,7 @@ To change the current station MAC address the *CDB.CPBsize* and *CDB.CPBaddr* fi
 
 
 
-.. _waiting-for-the-command-to-execute-10-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-10:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3726,7 +3705,7 @@ the UNDI.
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -3742,7 +3721,7 @@ the UNDI.
 
 
 
-.. _checking-command-execution-results-10-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-10:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3752,7 +3731,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -3775,9 +3754,7 @@ After command execution completes, either successfully or not, the
      - The requested operation is not supported.
 
 
-
-
-.. _before-using-the-db-1-apx-e-universal-network-driver-interfaces
+.. _before-using-the-db-1:
 
 Before Using the DB
 $$$$$$$$$$$$$$$$$$$
@@ -3800,8 +3777,7 @@ The DB is used to read the current station, broadcast and permanent station MAC 
    }   PXE_DB_STATION_ADDRESS;
 
 
-
-.. _statistics-apx-e-universal-network-driver-interfaces:
+.. _statistics:
 
 Statistics
 ##########
@@ -3809,7 +3785,7 @@ Statistics
 This command is used to read and clear the NIC traffic statistics. Before using this command check to see if statistics is supported in the *!PXE.Implementation* flags. 
 
 
-.. _issuing-the-command-11-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-11:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -3822,7 +3798,7 @@ To issue a Statistics command, create a CDB and fill it in as shown in the table
    :class: longtable
 
    * - **CDB Field**
-     - **How to initialize the CDB structure for a Statistics command**  
+     - **How to initialize the CDB structure for a Statistics command**
    * - OpCode     
      - PXE_OPCODE_STATISTICS 
    * - OpFlags    
@@ -3845,7 +3821,7 @@ To issue a Statistics command, create a CDB and fill it in as shown in the table
      - Set as needed.        
 
 
-.. _opflags-5-apx-e-universal-network-driver-interfaces:
+.. _opflags-5:
 
 OpFlags
 $$$$$$$
@@ -3865,7 +3841,7 @@ To reset the current statistics counters set the OpFlags field to:
 
 
 
-.. _waiting-for-the-command-to-execute-11-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-11:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3873,7 +3849,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these bits change to report *PXE_STATFLAGS_COMMAND_COMPLETE* or *PXE_STATFLAGS_COMMAND_FAILED* ,the command has not been executed by the UNDI.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -3888,7 +3864,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
      - Command has been not executed or queued.
 
 
-.. _checking-command-execution-results-11-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-11:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3898,7 +3874,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -3921,7 +3897,7 @@ After command execution completes, either successfully or not, the
 
 
 
-.. _db-3-apx-e-universal-network-driver-interfaces:
+.. _db-3:
 
 DB
 $$
@@ -4017,7 +3993,7 @@ Unsupported statistics counters will be zero filled by UNDI.
 
 
 
-.. _mcast-ip-to-mac-apx-e-universal-network-driver-interfaces:
+.. _mcast-ip-to-mac:
 
 MCast IP To MAC
 ###############
@@ -4026,7 +4002,7 @@ Translate a multicast IPv4 or IPv6 address to a multicast MAC address.
 
 
 
-.. _issuing-the-command-12-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-12:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -4064,7 +4040,7 @@ shown in the table below:
      - Set as needed.    
 
 
-.. _opflags-6-apx-e-universal-network-driver-interfaces:
+.. _opflags-6:
 
 OpFlags
 $$$$$$$
@@ -4077,7 +4053,7 @@ To convert a multicast IP address to a multicast MAC address the UNDI needs to k
    PXE_OPFLAGS_MCAST_IPV6_TO_MAC
 
 
-.. _preparing-the-cpb-4-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb-4:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -4096,7 +4072,7 @@ set the *CDB.CPBsize* and *CDB.CPBaddr* fields accordingly.
 
 
 
-.. _waiting-for-the-command-to-execute-12-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-12:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4109,7 +4085,7 @@ the UNDI.
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -4124,7 +4100,7 @@ the UNDI.
      - Command has been not executed or queued.
 
 
-.. _checking-command-execution-results-12-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-12:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4135,7 +4111,7 @@ After command execution completes, either successfully or not, the
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode** 
@@ -4156,7 +4132,7 @@ After command execution completes, either successfully or not, the
      - The UNDI is not initialized.
 
 
-.. _before-using-the-db-2-apx-e-universal-network-driver-interfaces:
+.. _before-using-the-db-2:
 
 Before Using the DB
 $$$$$$$$$$$$$$$$$$$
@@ -4174,7 +4150,7 @@ The DB is where the multicast MAC addresses will be written.
 
 
 
-.. _nvdata-apx-e-universal-network-driver-interfaces:
+.. _nvdata:
 
 NvData
 ######
@@ -4182,7 +4158,7 @@ NvData
 This command is used to read and write (if supported by NIC H/W) nonvolatile storage on the NIC. Nonvolatile storage could be EEPROM, FLASH or battery backed RAM. 
 
 
-.. _issuing-the-command-13-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-13:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -4219,7 +4195,7 @@ To issue a NvData command, create a CDB and fill it in as shown in the table bel
 
 
 
-.. _preparing-the-cpb-5-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb-5:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -4229,7 +4205,7 @@ There are two types of nonvolatile data CPBs, one for sparse updates and one for
 If you do not need to update the nonvolatile storage set the *CDB.CPBsize* and *CDB.CPBaddr* fields to *PXE_CPBSIZE_NOT_USED* and *PXE_CPBADDR_NOT_USED* . 
 
 
-.. _sparse-nvdata-cpb-apx-e-universal-network-driver-interfaces:
+.. _sparse-nvdata-cpb:
 
 Sparse NvData CPB
 %%%%%%%%%%%%%%%%%
@@ -4255,7 +4231,7 @@ Sparse NvData CPB
 
 
 
-.. _bulk-nvdata-cpb-apx-e-universal-network-driver-interfaces:
+.. _bulk-nvdata-cpb:
 
 Bulk NvData CPB
 %%%%%%%%%%%%%%%
@@ -4279,7 +4255,7 @@ Bulk NvData CPB
 
 
 
-.. _waiting-for-the-command-to-execute-13-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-13:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4289,7 +4265,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -4305,7 +4281,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-13-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-13:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4314,7 +4290,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -4337,7 +4313,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
      - Requested operation is unsupported.               
  
 
-.. _db-4-apx-e-universal-network-driver-interfaces:
+.. _db-4:
 
 DB
 %%
@@ -4364,7 +4340,7 @@ Check the width and number of nonvolatile storage items. This information is ret
 
 
 
-.. _get-status-apx-e-universal-network-driver-interfaces:
+.. _get-status:
 
 Get Status
 ##########
@@ -4374,7 +4350,7 @@ This command returns the current interrupt status and/or the transmitted buffer 
 This command may be used in a polled fashion with external interrupts disabled.
 
 
-.. _issuing-the-command-14-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-14:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -4411,7 +4387,7 @@ To issue a Get Status command, create a CDB and fill it in as shown in the table
 
 
 
-.. _setting-opflags-apx-e-universal-network-driver-interfaces:
+.. _setting-opflags:
 
 Setting OpFlags
 %%%%%%%%%%%%%%%
@@ -4425,7 +4401,7 @@ Set one or a combination of the OpFlags below to return the interrupt status and
    PXE_OPFLAGS_GET_MEDIA_STATUS
 
 
-.. _waiting-for-the-command-to-execute-14-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-14:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4434,7 +4410,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags** 
@@ -4450,7 +4426,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-14-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-14:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4459,7 +4435,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -4479,7 +4455,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 
-.. _statflags-5-apx-e-universal-network-driver-interfaces:
+.. _statflags-5:
 
 StatFlags
 $$$$$$$$$
@@ -4519,7 +4495,7 @@ This flag is set if there is no media present.
    PXE_STATFLAGS_GET_STATUS_NO_MEDIA
 
 
-.. _using-the-db-apx-e-universal-network-driver-interfaces:
+.. _using-the-db:
 
 Using the DB
 $$$$$$$$$$$$
@@ -4546,7 +4522,7 @@ When reading the transmitted buffer addresses there should be room for at least 
    #pragma pack()
 
 
-.. _fill-header-apx-e-universal-network-driver-interfaces:
+.. _fill-header:
 
 Fill Header
 ###########
@@ -4554,7 +4530,7 @@ Fill Header
 This command is used to fill the media header(s) in transmit packet(s).
 
 
-.. _issuing-the-command-15-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-15:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -4592,7 +4568,7 @@ in the table below:
 
 
 
-.. _opflags-7-apx-e-universal-network-driver-interfaces:
+.. _opflags-7:
 
 OpFlags
 $$$$$$$
@@ -4606,7 +4582,7 @@ being used.
    PXE_OPFLAGS_FILL_HEADER_FRAGMENTED
 
 
-.. _preparing-the-cpb-6-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb-6:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -4614,7 +4590,7 @@ $$$$$$$$$$$$$$$$$
 If multiple frames per command are supported (see *!PXE.Implementation* flags), multiple CPBs can be packed together. The *CDB.CPBsize* field lets the UNDI know how many CPBs are packed together.
 
 
-.. _nonfragmented-frame-apx-e-universal-network-driver-interfaces:
+.. _nonfragmented-frame:
 
 Nonfragmented Frame
 $$$$$$$$$$$$$$$$$$$
@@ -4651,7 +4627,7 @@ $$$$$$$$$$$$$$$$$$$
    #define PXE_PROTOCOL_ETHERNET_ARP 0x0806
 
 
-.. _fragmented-frame-apx-e-universal-network-driver-interfaces:
+.. _fragmented-frame:
 
 Fragmented Frame
 $$$$$$$$$$$$$$$$
@@ -4701,7 +4677,7 @@ $$$$$$$$$$$$$$$$
    #pragma pack()
 
 
-.. _waiting-for-the-command-to-execute-15-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-15:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4710,7 +4686,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
  
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags** 
@@ -4726,7 +4702,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-15-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-15:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4735,7 +4711,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
  
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -4757,7 +4733,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 
-.. _transmit-apx-e-universal-network-driver-interfaces:
+.. _transmit:
 
 Transmit
 ########
@@ -4771,7 +4747,7 @@ Some UNDI implementations and network adapters support transmitting multiple pac
 Though all UNDIs support fragmented frames, the same cannot be said for all network devices or protocols. If a fragmented frame CPB is given to UNDI and the network device does not support fragmented frames (see *!PXE.Implementation* flags), the UNDI will have to copy the fragments into a local buffer before transmitting.
 
 
-.. _issuing-the-command-16-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-16:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -4809,7 +4785,7 @@ the table below:
 
 
 
-.. _opflags-8-apx-e-universal-network-driver-interfaces:
+.. _opflags-8:
 
 OpFlags
 $$$$$$$
@@ -4830,7 +4806,7 @@ In addition to selecting whether or not fragmented packets are being given, S/W 
    PXE_OPFLAGS_TRANSMIT_DONT_BLOCK
 
 
-.. _preparing-the-cpb-7-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb-7:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -4838,7 +4814,7 @@ $$$$$$$$$$$$$$$$$
 If multiple frames per command are supported (see *!PXE.Implementation* flags), multiple CPBs can be packed together. The *CDB.CPBsize* field lets the UNDI know how may frames are to be transmitted.
 
 
-.. _nonfragmented-frame-1-apx-e-universal-network-driver-interfaces:
+.. _nonfragmented-frame-1:
 
 Nonfragmented Frame
 $$$$$$$$$$$$$$$$$$$
@@ -4868,7 +4844,7 @@ $$$$$$$$$$$$$$$$$$$
    #pragma pack()
 
 
-.. _fragmented-frame-1-apx-e-universal-network-driver-interfaces:
+.. _fragmented-frame-1:
 
 Fragmented Frame
 $$$$$$$$$$$$$$$$
@@ -4907,7 +4883,7 @@ $$$$$$$$$$$$$$$$
    #pragma pack()
 
 
-.. _waiting-for-the-command-to-execute-16-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-16:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4916,7 +4892,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags**
@@ -4932,7 +4908,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-16-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-16:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4941,7 +4917,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -4965,7 +4941,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 
-.. _receive-apx-e-universal-network-driver-interfaces:
+.. _receive:
 
 Receive
 #######
@@ -4973,7 +4949,7 @@ Receive
 When the network adapter has received a frame, this command is used to copy the frame into driver/application storage. Once a frame has been copied, it is removed from the receive queue.
 
 
-.. _issuing-the-command-17-apx-e-universal-network-driver-interfaces:
+.. _issuing-the-command-17:
 
 Issuing the Command
 $$$$$$$$$$$$$$$$$$$
@@ -5010,7 +4986,7 @@ To issue a Receive command, create a CDB and fill it in as shown in the table be
 
 
 
-.. _preparing-the-cpb-8-apx-e-universal-network-driver-interfaces:
+.. _preparing-the-cpb-8:
 
 Preparing the CPB
 $$$$$$$$$$$$$$$$$
@@ -5041,7 +5017,7 @@ If multiple frames per command are supported (see *!PXE.Implementation* flags), 
    #pragma pack()
 
 
-.. _waiting-for-the-command-to-execute-17-apx-e-universal-network-driver-interfaces:
+.. _waiting-for-the-command-to-execute-17:
 
 Waiting for the Command to Execute
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -5051,7 +5027,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatFlags** 
@@ -5067,7 +5043,7 @@ Monitor the upper two bits (14 & 15) in the *CDB.StatFlags* field. Until these b
 
 
 
-.. _checking-command-execution-results-17-apx-e-universal-network-driver-interfaces:
+.. _checking-command-execution-results-17:
 
 Checking Command Execution Results
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -5077,7 +5053,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - **StatCode**
@@ -5101,7 +5077,7 @@ After command execution completes, either successfully or not, the *CDB.StatCode
  
 
 
-.. _using-the-db-1-apx-e-universal-network-driver-interfaces:
+.. _using-the-db-1:
 
 Using the DB
 $$$$$$$$$$$$
@@ -5138,14 +5114,14 @@ If multiple frames per command are supported (see *!PXE.Implementation* flags), 
    #pragma pack()
 
 
-.. _pxe-2.1-specification-wire-protocol-clarifications-apx-e-universal-network-driver-interfaces:
+.. _pxe-2.1-specification-wire-protocol-clarifications:
 
 PXE 2.1 specification wire protocol clarifications
 ##################################################
 
 The Preboot Execution Environment (PXE) Version 2.1 specification was published in September 1999. Since then, this specification has not been maintained or updated for a new version. For adapting the IPv6 stack, the definition of an IPv6-based PXE process has been described in UEFI specification since version 2.2. Other clarifications for the IPv4-based PXE process defined in the PXE 2.1 specification are provided in this section. 
 
-.. _issue-1-time-outs-apx-e-universal-network-driver-interfaces:
+.. _issue-1-time-outs:
 
 Issue #1-time-outs
 $$$$$$$$$$$$$$$$$$
@@ -5165,7 +5141,7 @@ This process could be iterated three times.
 If a DHCPOFFER is received without an Option #60 tag "PXEClient", DHCP Discover will be retried on the 4-and 8-second timeouts in an attempt to receive a PXE response.
 
 
-.. _issue-2---siaddroption-54-precedence-apx-e-universal-network-driver-interfaces:
+.. _issue-2---siaddroption-54-precedence:
 
 Issue #2 - siaddr/option 54 precedence
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -5179,12 +5155,12 @@ The behavior should be reversed, namely:
 Ascertain the Boot server IP address from siaddr field. If not found, use the value in the DHCP option 54 (server identifier).
 
 
-.. _issue-3---pxe-vendor-options-existence-apx-e-universal-network-driver-interfaces:
+.. _issue-3---pxe-vendor-options-existence:
 
 Issue #3 - PXE Vendor Options Existence
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The PXE 2.1 specification is ambiguous about whether the following PXE Vendor Options need to be provided in DHCP messages. These options are marked as “Required” in Table 2-1 “PXE DHCP Options (Full List)”, but other parts of the specification state that these options may not be supplied in certain condition.
+The PXE 2.1 specification is ambiguous about whether the following PXE Vendor Options need to be provided in DHCP messages. These options are marked as "Required" in Table 2-1 "PXE DHCP Options (Full List)", but other parts of the specification state that these options may not be supplied in certain condition.
 
 This section clarifies the existence of these PXE Vendor Options:
 

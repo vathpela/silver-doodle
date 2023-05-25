@@ -1,12 +1,12 @@
 
-.. _protocols-console-support-protocols-console-support:
+.. _protocols-console-support:
 
 Protocols — Console Support
 ============================
 
 This section explores console support protocols, including SimpleText Input, Simple Text Output, Simple Pointer, Serial IO, andGraphics Output protocols.
 
-.. _console-io-protocol-protocols-console-support:
+.. _console-io-protocol:
 
 Console I/O Protocol
 --------------------
@@ -15,27 +15,27 @@ This section defines the Console I/O protocol. This protocol isused to handle in
 
 These interfaces are specified by function call definitions to allow maximum flexibility in implementation. For example, there is no requirement for compliant systems to have a keyboard or screen directly connected to the system. Implementations may choose to direct information passed using these interfaces in arbitrary ways provided that the semantics of the functions are preserved (in other words, provided that the information is passed to and from the system user).
 
-.. _overview-protocols-console-support:
+.. _protocols-console-support-overview:
 
 Overview
 ########
 
-The UEFI console is built out of the :ref:`efi-simple-text-input-protocol-protocols-console-support`  and the :ref:`efi-simple-text-output-protocol-protocols-console-support` . These two protocols implement a basic text-based console that allows platform firmware, applications written to this specification, and UEFI OS loaders to present information to and receive input from a system administrator. The UEFI console supported 16-bit Unicode character codes, a simple set of input control characters (Scan Codes), and a set of output-oriented programmatic interfaces that give functionality equivalent to an intelligent terminal. The console does not support pointing devices on input or bitmaps on output.
+The UEFI console is built out of the :ref:`efi-simple-text-input-protocol`  and the :ref:`efi-simple-text-output-protocol` . These two protocols implement a basic text-based console that allows platform firmware, applications written to this specification, and UEFI OS loaders to present information to and receive input from a system administrator. The UEFI console supported 16-bit Unicode character codes, a simple set of input control characters (Scan Codes), and a set of output-oriented programmatic interfaces that give functionality equivalent to an intelligent terminal. The console does not support pointing devices on input or bitmaps on output.
 
 This specification requires that the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* support the same languages as the corresponding EFI\_ *SIMPLE_TEXT_OUTPUT_PROTOCOL* . The *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* is recommended to support at least the printable Basic Latin Unicode character set to enable standard terminal emulation software to be used with an EFI console. The Basic Latin Unicode character set implements a superset of ASCII that has been extended to 16-bit characters. Any number of other Unicode character sets may be optionally supported.
 
 
-.. _consolein-definition-protocols-console-support:
+.. _consolein-definition:
 
 ConsoleIn Definition
 ####################
 
-The *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* defines an input stream that contains Unicode characters and required EFI scan codes. Only the control characters defined in :ref:`supported-unicode-control-characters-protocols-console-support` have meaning in the Unicode input or output streams. The control characters are defined to be characters U+0000 through U+001F. The input stream does not support any software flow control.
+The *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* defines an input stream that contains Unicode characters and required EFI scan codes. Only the control characters defined in :ref:`supported-unicode-control-characters` have meaning in the Unicode input or output streams. The control characters are defined to be characters U+0000 through U+001F. The input stream does not support any software flow control.
 
 
 
 .. list-table:: Supported Unicode Control Characters
-   :name: supported-unicode-control-characters-protocols-console-support
+   :name: supported-unicode-control-characters
    :widths: 10 10 30
    :class: longtable
 
@@ -59,123 +59,15 @@ The *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* defines an input stream that contains Unico
      - Carriage Return. Moves cursor to left margin of the current line.
 
 
-The input stream supports Scan Codes in addition to Unicode characters. If the Scan Code is set to 0x00 then the Unicode character is valid and should be used. If the Scan Code is set to a non-0x00 value it represents a special key as defined by the Table :ref:`efi-scan-codes-for-efi-simple-text-input-protocol-protocols-console-support`.
+The input stream supports Scan Codes in addition to Unicode characters. If the Scan Code is set to 0x00 then the Unicode character is valid and should be used. If the Scan Code is set to a non-0x00 value it represents a special key as defined by the Table :ref:`efi-scan-codes-for-efi-simple-text-input-protocol`.
 
 
-.. list-table:: EFI Scan Codes for EFI_SIMPLE_TEXT_INPUT_PROTOCOL
-   :name: efi-scan-codes-for-efi-simple-text-input-protocol-protocols-console-support
-   :widths: 10 20
-   :class: longtable
+.. note: duplicate table removed for EFI Scan Codes for EFI_SIMPLE_TEXT_INPUT_PROTOCOL. See more detailed version of this table in appendix B (references now direct to that one).
 
-   * - **EFI Scan Code**
-     - **Description**
-   * - 0x00
-     - Null scan code.
-   * - 0x01
-     - Move cursor up 1 row.
-   * - 0x02
-     - Move cursor down 1 row.
-   * - 0x03
-     - Move cursor right 1 column.
-   * - 0x04 
-     - Move cursor left 1 column.
-   * - 0x05
-     - Home.
-   * - 0x06
-     - End.
-   * - 0x07
-     - Insert.
-   * - 0x08
-     - Delete.
-   * - 0x09
-     - Page Up.
-   * - 0x0a
-     - Page Down.
-   * - 0x0b
-     - Function 1.
-   * - 0x0c
-     - Function 2.
-   * - 0x0d 
-     - Function 3.
-   * - 0x0e  
-     - Function 4.
-   * - 0x0f
-     - Function 5.
-   * - 0x10
-     - Function 6.
-   * - 0x11 
-     - Function 7.
-   * - 0x12
-     - Function 8.
-   * - 0x13 
-     - Function 9.
-   * - 0x14
-     - Function 10.
-   * - 0x17
-     - Escape.
+.. note: duplicate table removed for EFI Scan Codes for EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL. See more detailed version of this table in appendix B (references now direct to that one).
 
 
-
-.. list-table:: EFI Scan Codes for EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL
-   :name: efi-scan-codes-for-efi-simple-text-input-ex-protocol-protocols-console-support
-   :widths: 5 10
-   :class: longtable
-
-   * - **EFI Scan Code**
-     - **Description**
-   * - 0x15
-     - Function 11
-   * - 0x16
-     - Function 12
-   * - 0x68
-     - Function 13
-   * - 0x69
-     - Function 14
-   * - 0x6A
-     - Function 15
-   * - 0x6B
-     - Function 16
-   * - 0x6C
-     - Function 17
-   * - 0x6D
-     - Function 18
-   * - 0x6E
-     - Function 19
-   * - 0x6F
-     - Function 20
-   * - 0x70
-     - Function 21
-   * - 0x71
-     - Function 22
-   * - 0x72
-     - Function 23
-   * - 0x73
-     - Function 24
-   * - 0x7F
-     - Mute
-   * - 0x80
-     - Volume Up
-   * - 0x81
-     - Volume Down
-   * - 0x100
-     - Brightness Up
-   * - 0x101
-     - Brightness Down
-   * - 0x102
-     - Suspend
-   * - 0x103
-     - Hibernate
-   * - 0x104
-     - Toggle Display
-   * - 0x105
-     - Recovery
-   * - 0x106
-     - Eject
-   * - 0x8000-0xFFFF
-     - OEM Reserved
-
-
-.. _simple-text-input-ex-protocol-protocols-console-support:
+.. _simple-text-input-ex-protocol:
 
 Simple Text Input Ex Protocol
 -----------------------------
@@ -183,7 +75,7 @@ Simple Text Input Ex Protocol
 The Simple Text Input Ex protocol defines an extension to the Simple Text Input protocol which enables various new capabilities describes in this section. 
 
 
-.. _efi-simple-text-input-ex-protocol-protocols-console-support:
+.. _efi-simple-text-input-ex-protocol:
 
 EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL
 #################################
@@ -242,7 +134,7 @@ UnregisterKeyNotify
 The *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* is used on the *ConsoleIn* device. It is an extension to the Simple Text Input protocol which allows a variety of extended shift state information to be returned.
 
 
-.. _efi-simple-text-input-ex-protocol-reset-protocols-console-support:
+.. _efi-simple-text-input-ex-protocol-reset:
 
 EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.Reset()
 #########################################
@@ -284,7 +176,7 @@ The hardware verification process is not defined by this specification and is le
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -293,7 +185,7 @@ The hardware verification process is not defined by this specification and is le
      - The device is not functioning correctly and could not be reset.
 
 
-.. _efi-simple-text-input-ex-protocol-readkeystrokeex-protocols-console-support:
+.. _efi-simple-text-input-ex-protocol-readkeystrokeex:
 
 EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.ReadKeyStrokeEx()
 ###################################################
@@ -391,7 +283,7 @@ KeyToggleState
 
 **Description**
 
-The *ReadKeyStrokeEx()* function reads the next keystroke from the input device. If there is no pending keystroke the function returns *EFI_NOT_READY* . If there is a pending keystroke, then *KeyData.Key.ScanCode* is the EFI scan code defined in :ref:`efi-scan-codes-for-efi-simple-text-input-protocol-protocols-console-support` . The *KeyData.Key.UnicodeChar* is the actual printable character or is zero if the key does not represent a printable character (control key, function key, etc.). The *KeyData.KeyState* is the modifier shift state for the character reflected in *KeyData.Key.UnicodeChar* or *KeyData.Key.ScanCode.* This function mirrors the behavior of *ReadKeyStroke(* in the Simple Input Protocol in that a keystroke will only be returned when *KeyData.Key* has data within it.
+The *ReadKeyStrokeEx()* function reads the next keystroke from the input device. If there is no pending keystroke the function returns *EFI_NOT_READY* . If there is a pending keystroke, then *KeyData.Key.ScanCode* is the EFI scan code defined in :ref:`efi-scan-codes-for-efi-simple-text-input-protocol` . The *KeyData.Key.UnicodeChar* is the actual printable character or is zero if the key does not represent a printable character (control key, function key, etc.). The *KeyData.KeyState* is the modifier shift state for the character reflected in *KeyData.Key.UnicodeChar* or *KeyData.Key.ScanCode.* This function mirrors the behavior of *ReadKeyStroke(* in the Simple Input Protocol in that a keystroke will only be returned when *KeyData.Key* has data within it.
 
 When interpreting the data from this function, it should be noted that if a class of printable characters that are normally adjusted by shift modifiers (e.g. Shift Key + "f" key) would be presented solely as a *KeyData.Key.UnicodeChar* without the associated shift state. So in the previous example of a Shift Key + "f" key being pressed, the only pertinent data returned would be *KeyData.Key.UnicodeChar* with the value of "F". This of course would not typically be the case for non-printable characters such as the pressing of the Right Shift Key + F10 key since the corresponding returned data would be reflected both in the *KeyData.KeyState.KeyShiftState* and *KeyData.Key.ScanCode* values.
 
@@ -403,7 +295,7 @@ If the *EFI_KEY_STATE_EXPOSED* bit is turned on, then this instance of the *EFI_
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - **EFI_SUCCESS**
@@ -416,7 +308,7 @@ If the *EFI_KEY_STATE_EXPOSED* bit is turned on, then this instance of the *EFI_
      - The device does not support the ability to read keystroke data.
 
 
-.. _efi-simple-text-input-ex-protocol-setstate-protocols-console-support:
+.. _efi-simple-text-input-ex-protocol-setstate:
 
 
 EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.SetState()
@@ -451,7 +343,7 @@ KeyToggleState
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -462,7 +354,7 @@ KeyToggleState
      - The device does not support the ability to have its state set or the requested state change was not supported.
 
 
-.. _efi-simple-text-input-ex-protocol-registerkeynotify-protocols-console-support:
+.. _efi-simple-text-input-ex-protocol-registerkeynotify:
 
 EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.RegisterKeyNotify()
 #####################################################
@@ -523,7 +415,7 @@ The *RegisterKeystrokeNotify()* function registers a function which will be call
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -532,7 +424,7 @@ The *RegisterKeystrokeNotify()* function registers a function which will be call
      - Unable to allocate necessary data structures.
 
 
-.. _efi-simple-text-input-ex-protocol-unregisterkeynotify-protocols-console-support:
+.. _efi-simple-text-input-ex-protocol-unregisterkeynotify:
 
 EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.UnregisterKeyNotify()
 ########################################################
@@ -567,8 +459,8 @@ The *UnregisterKeystrokeNotify()* function removes the notification which was pr
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
   
    * - EFI_SUCCESS
@@ -577,7 +469,7 @@ The *UnregisterKeystrokeNotify()* function removes the notification which was pr
      - The NotificationHandle is invalid.
 
 
-.. _simple-text-input-protocol-protocols-console-support:
+.. _simple-text-input-protocol:
 
 Simple Text Input Protocol
 --------------------------
@@ -585,7 +477,7 @@ Simple Text Input Protocol
 The Simple Text Input protocol defines the minimum input required to support the ConsoleIn device.
 
 
-.. _efi-simple-text-input-protocol-protocols-console-support:
+.. _efi-simple-text-input-protocol:
 
 EFI_SIMPLE_TEXT_INPUT_PROTOCOL
 ##############################
@@ -619,13 +511,13 @@ This protocol is used to obtain input from the ConsoleIn device. The EFI specifi
 **Parameters**
 
 Reset 
-  Reset the ConsoleIn device, :ref:`efi-simple-text-input-protocol-reset-protocols-console-support` .
+  Reset the ConsoleIn device, :ref:`efi-simple-text-input-protocol-reset` .
 
 ReadKeyStroke 
-  Returns the next input character, :ref:`efi-simple-text-input-protocol-readkeystroke-protocols-console-support` .
+  Returns the next input character, :ref:`efi-simple-text-input-protocol-readkeystroke` .
 
 WaitForKey 
-  Event to use with :ref:`efi-boot-services-waitforevent-services-boot-services`  to wait for a key to be available.
+  Event to use with :ref:`efi-boot-services-waitforevent`  to wait for a key to be available.
 
 
 **Description**
@@ -633,7 +525,7 @@ WaitForKey
 The *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* is used on the ConsoleIn device. It is the minimum required protocol for ConsoleIn.
 
 
-.. _efi-simple-text-input-protocol-reset-protocols-console-support:
+.. _efi-simple-text-input-protocol-reset:
 
 EFI_SIMPLE_TEXT_INPUT_PROTOCOL.Reset()
 ######################################
@@ -658,7 +550,7 @@ Resets the input device hardware.
 **Parameters**
 
 This
-  A pointer to the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* instance. Type EFI_SIMPLE_TEXT_INPUT_PROTOCOL is defined in  :ref:`efi-simple-text-input-protocol-protocols-console-support`   
+  A pointer to the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* instance. Type EFI_SIMPLE_TEXT_INPUT_PROTOCOL is defined in  :ref:`efi-simple-text-input-protocol`   
 
 
 ExtendedVerification
@@ -678,8 +570,8 @@ The hardware verification process is not defined by this specification and is le
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -688,7 +580,7 @@ The hardware verification process is not defined by this specification and is le
      - The device is not functioning correctly and could not be reset.
 
 
-.. _efi-simple-text-input-protocol-readkeystroke-protocols-console-support:
+.. _efi-simple-text-input-protocol-readkeystroke:
 
 EFI_SIMPLE_TEXT_INPUT_PROTOCOL.ReadKeyStroke()
 ##############################################
@@ -713,10 +605,10 @@ Reads the next keystroke from the input device.
 **Parameters**
 
 This 
-  A pointer to the EFI_SIMPLE_TEXT_INPUT_PROTOCOL instance. Type EFI_SIMPLE_TEXT_INPUT_PROTOCOL is defined in :ref:`efi-simple-text-input-protocol-protocols-console-support`
+  A pointer to the EFI_SIMPLE_TEXT_INPUT_PROTOCOL instance. Type EFI_SIMPLE_TEXT_INPUT_PROTOCOL is defined in :ref:`efi-simple-text-input-protocol`
 
 Key 
-  A pointer to a buffer that is filled in with the keystroke information for the key that was pressed. Type EFI_INPUT_KEY is defined in “Related Definitions” below.
+  A pointer to a buffer that is filled in with the keystroke information for the key that was pressed. Type EFI_INPUT_KEY is defined in "Related Definitions" below.
 
 
 .. code-block::
@@ -733,13 +625,13 @@ Key
 
 **Description**
 
-The ReadKeyStroke() function reads the next keystroke from the input device. If there is no pending keystroke the function returns EFI_NOT_READY. If there is a pending keystroke, then ScanCode is the EFI scan code defined in  :ref:`efi-scan-codes-for-efi-simple-text-input-protocol-protocols-console-support` . The UnicodeChar is the actual printable character or is zero if the key does not represent a printable character (control key, function key, etc.).
+The ReadKeyStroke() function reads the next keystroke from the input device. If there is no pending keystroke the function returns EFI_NOT_READY. If there is a pending keystroke, then ScanCode is the EFI scan code defined in  :ref:`efi-scan-codes-for-efi-simple-text-input-protocol` . The UnicodeChar is the actual printable character or is zero if the key does not represent a printable character (control key, function key, etc.).
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
   * - EFI_SUCCESS
@@ -752,15 +644,15 @@ The ReadKeyStroke() function reads the next keystroke from the input device. If 
     - The device does not support the ability to read keystroke data.
 
 
-.. _consoleout-or-standarderror-protocols-console-support:
+.. _consoleout-or-standarderror:
 
 ConsoleOut or StandardError
 ###########################
 
-The *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* must implement the same Unicode code pages as the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* . The protocol must also support the Unicode control characters defined in :ref:`supported-unicode-control-characters-protocols-console-support` . The *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* supports special manipulation of the screen by programmatic methods and therefore does not support the EFI scan codes defined in :ref:`efi-scan-codes-for-efi-simple-text-input-protocol-protocols-console-support` .
+The *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* must implement the same Unicode code pages as the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* . The protocol must also support the Unicode control characters defined in :ref:`supported-unicode-control-characters` . The *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* supports special manipulation of the screen by programmatic methods and therefore does not support the EFI scan codes defined in :ref:`efi-scan-codes-for-efi-simple-text-input-protocol` .
 
 
-.. _simple-text-output-protocol-protocols-console-support:
+.. _simple-text-output-protocol:
 
 Simple Text Output Protocol
 ---------------------------
@@ -768,7 +660,7 @@ Simple Text Output Protocol
 The Simple Text Output protocol defines the minimum requirements for a text-based ConsoleOut device. The EFI specification requires that the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* support the same languages as the corresponding *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.*
 
 
-.. _efi-simple-text-output-protocol-protocols-console-support:
+.. _efi-simple-text-output-protocol:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL
 ###############################
@@ -807,34 +699,34 @@ This protocol is used to control text-based output devices.
 **Parameters**
 
 Reset
-  Reset the ConsoleOut device. :ref:`efi-simple-text-output-protocol-reset-protocols-console-support` .
+  Reset the ConsoleOut device. :ref:`efi-simple-text-output-protocol-reset`.
 
 OutputString 
-  Displays the string on the device at the current cursor location. See OutputString() :ref:`efi-simple-text-output-protocol-outputstring-protocols-console-support` .
+  Displays the string on the device at the current cursor location. See OutputString() :ref:`efi-simple-text-output-protocol-outputstring` .
 
 TestString 
-  Tests to see if the ConsoleOut device supports this string. See TestString() :ref:`efi-simple-text-output-protocol-TestString-Protocols-Console-Support` .
+  Tests to see if the ConsoleOut device supports this string. See TestString() :ref:`efi-simple-text-output-protocol-TestString` .
 
 QueryMode 
-  Queries information concerning the output device’s supported text mode. See QueryMode() :ref:`efi-simple-text-output-protocol-QueryMode-Protocols-Console-Support` .
+  Queries information concerning the output device’s supported text mode. See QueryMode() :ref:`efi-simple-text-output-protocol-QueryMode` .
 
 SetMode 
-  Sets the current mode of the output device. :ref:`efi-simple-text-output-protocol-SetMode-Protocols-Console-Support`  .
+  Sets the current mode of the output device. :ref:`efi-simple-text-output-protocol-SetMode`  .
 
 SetAttribute 
-  Sets the foreground and background color of the text that is output. :ref:`efi-simple-text-output-protocol-SetAttribute-protocols-console-support` .
+  Sets the foreground and background color of the text that is output. :ref:`efi-simple-text-output-protocol-SetAttribute` .
 
 ClearScreen 
-  Clears the screen with the currently set background color. See ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen-protocols-console-support`.
+  Clears the screen with the currently set background color. See ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen`.
 
 SetCursorPosition 
-  Sets the current cursor position. See SetCursorPosition() :ref:`efi-simple-text-output-protocol-SetCursorPosition-Protocols-Console-Support` .
+  Sets the current cursor position. See SetCursorPosition() :ref:`efi-simple-text-output-protocol-SetCursorPosition` .
 
 EnableCursor 
-  Turns the visibility of the cursor on/off. See EnableCursor() :ref:`efi-simple-text-output-protocol-EnableCursor-Protocols-Console-Support` .
+  Turns the visibility of the cursor on/off. See EnableCursor() :ref:`efi-simple-text-output-protocol-EnableCursor` .
 
 Mode 
-  Pointer to SIMPLE_TEXT_OUTPUT_MODE data. Type SIMPLE_TEXT_OUTPUT_MODE is defined in “Related Definitions” below.
+  Pointer to SIMPLE_TEXT_OUTPUT_MODE data. Type SIMPLE_TEXT_OUTPUT_MODE is defined in "Related Definitions" below.
 
 
 The following data values in the SIMPLE_TEXT_OUTPUT_MODE interface are read-only and are changed by using the appropriate interface functions:
@@ -881,15 +773,15 @@ CursorVisible
 
 The SIMPLE_TEXT_OUTPUT protocol is used to control text-based output devices. It is the minimum required protocol for any handle supplied as the ConsoleOut or StandardError device. In addition, the minimum supported text mode of such devices is at least 80 x 25 characters.
 
-A video device that only supports graphics mode is required to emulate text mode functionality. Output strings themselves are not allowed to contain any control codes other than those defined in :ref:`supported-unicode-control-characters-protocols-console-support` . Positional cursor placement is done only via the SetCursorPosition() :ref:`efi-simple-text-output-protocol-SetCursorPosition-Protocols-Console-Support` function. It is highly recommended that text output to the StandardError device be limited to sequential string outputs. (That is, it is not recommended to use ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen-protocols-console-support` or *SetCursorPosition()* on output messages to StandardError.)
+A video device that only supports graphics mode is required to emulate text mode functionality. Output strings themselves are not allowed to contain any control codes other than those defined in :ref:`supported-unicode-control-characters` . Positional cursor placement is done only via the SetCursorPosition() :ref:`efi-simple-text-output-protocol-SetCursorPosition` function. It is highly recommended that text output to the StandardError device be limited to sequential string outputs. (That is, it is not recommended to use ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen` or *SetCursorPosition()* on output messages to StandardError.)
 
-If the output device is not in a valid text mode at the time of the :ref:`efi-boot-services-handleprotocol-services-boot-services`  call, the device is to indicate that its CurrentMode is -1. On connecting to the output device the caller is required to verify the mode of the output device, and if it is not acceptable to set it to something it can use.
+If the output device is not in a valid text mode at the time of the :ref:`efi-boot-services-handleprotocol`  call, the device is to indicate that its CurrentMode is -1. On connecting to the output device the caller is required to verify the mode of the output device, and if it is not acceptable to set it to something it can use.
 
 
-.. _efi-simple-text-output-protocol-reset-protocols-console-support:
+.. _efi-simple-text-output-protocol-reset:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.Reset()
-######################################
+########################################
 
 **Summary**
 
@@ -910,7 +802,7 @@ Resets the text output device hardware.
 **Parameters**
 
 This
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support`  instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the “Related Definitions” of :ref:`efi-simple-text-output-protocol-protocols-console-support`
+  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`efi-simple-text-output-protocol`
 
 ExtendedVerification
   Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
@@ -925,9 +817,9 @@ The hardware verification process is not defined by this specification and is le
 
 
 **Status Codes Returned**
- 
+
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -936,7 +828,7 @@ The hardware verification process is not defined by this specification and is le
      - The text output device is not functioning correctly and could not be reset.
 
 
-.. _efi-simple-text-output-protocol-outputstring-protocols-console-support:
+.. _efi-simple-text-output-protocol-outputstring:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.OutputString()
 ##############################################
@@ -961,10 +853,10 @@ Writes a string to the output device.
 **Parameters**
 
 This 
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the “Related Definitions” of :ref:`simple-text-output-protocol-protocols-console-support` .
+  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol` .
 
 String 
-  The Null-terminated string to be displayed on the output device(s). All output devices must also support the Unicode drawing character codes defined in “Related Definitions.”
+  The Null-terminated string to be displayed on the output device(s). All output devices must also support the Unicode drawing character codes defined in "Related Definitions."
 
  
 **Related Definitions**
@@ -1049,13 +941,13 @@ String
 
 **Description**
 
-The OutputString() :ref:`efi-simple-text-output-protocol-outputstring-protocols-console-support` function writes a string to the output device. This is the most basic output mechanism on an output device. The String is displayed at the current cursor location on the output device(s) and the cursor is advanced according to the rules listed in  :ref:`efi-cursor-location-advance-rules-protocols-console-support` .
+The OutputString() :ref:`efi-simple-text-output-protocol-outputstring` function writes a string to the output device. This is the most basic output mechanism on an output device. The String is displayed at the current cursor location on the output device(s) and the cursor is advanced according to the rules listed in  :ref:`efi-cursor-location-advance-rules` .
 
 
 
 
 .. list-table:: EFI Cursor Location/Advance Rules
-   :name: efi-cursor-location-advance-rules-protocols-console-support
+   :name: efi-cursor-location-advance-rules
    :widths: 5 5 30
    :class: longtable
 
@@ -1084,8 +976,8 @@ The OutputString() :ref:`efi-simple-text-output-protocol-outputstring-protocols-
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1098,7 +990,7 @@ The OutputString() :ref:`efi-simple-text-output-protocol-outputstring-protocols-
      - This warning code indicates that some of the characters in the string could not be rendered and were skipped.
 
 
-.. _efi-simple-text-output-protocol-teststring-protocols-console-support:
+.. _efi-simple-text-output-protocol-teststring:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.TestString()
 ############################################
@@ -1123,7 +1015,7 @@ target device.
 **Parameters**
 
 This 
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the “Related Definitions” of :ref:`simple-text-output-protocol-protocols-console-support` .
+  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol`.
 
 String
   The Null-terminated string to be examined for the output device(s).
@@ -1133,13 +1025,13 @@ String
 
 The TestString() function verifies that all characters in a string can be output to the target device.
 
-This function provides a way to know if the desired character codes are supported for rendering on the output device(s). This allows the installation procedure (or EFI image) to at least select character codes that the output devices are capable of displaying. Since the output device(s) may be changed between boots, if the loader cannot adapt to such changes it is recommended that the loader call OUTPUTSTRING() :ref:`efi-simple-text-output-protocol-outputstring-protocols-console-support` with the text it has and ignore any “unsupported” error codes. Devices that are capable of displaying the Unicode character codes will do so.
+This function provides a way to know if the desired character codes are supported for rendering on the output device(s). This allows the installation procedure (or EFI image) to at least select character codes that the output devices are capable of displaying. Since the output device(s) may be changed between boots, if the loader cannot adapt to such changes it is recommended that the loader call OUTPUTSTRING() :ref:`efi-simple-text-output-protocol-outputstring` with the text it has and ignore any "unsupported" error codes. Devices that are capable of displaying the Unicode character codes will do so.
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1148,7 +1040,7 @@ This function provides a way to know if the desired character codes are supporte
      - Some of the characters in the string cannot be rendered by one or more of the output devices mapped by the EFI handle.
 
 
-.. _efi-simple-text-output-protocol-querymode-protocols-console-support:
+.. _efi-simple-text-output-protocol-querymode:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.QueryMode()
 ###########################################
@@ -1175,7 +1067,7 @@ device(s) supports.
 **Parameters**
 
 This 
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support`  instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the “Related Definitions” of  :ref:`simple-text-output-protocol-protocols-console-support`.
+  A pointer to the :ref:`efi-simple-text-output-protocol`  instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of  :ref:`simple-text-output-protocol`.
 
 ModeNumber 
   The mode number to return information on. 
@@ -1193,8 +1085,8 @@ It is required that all output devices support at least 80x25 text mode. This mo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1205,7 +1097,7 @@ It is required that all output devices support at least 80x25 text mode. This mo
      - The mode number was not valid.
 
 
-.. _efi-simple-text-output-protocol-setmode-protocols-console-support:
+.. _efi-simple-text-output-protocol-setmode:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.SetMode()
 ##########################################
@@ -1229,7 +1121,7 @@ Sets the output device(s) to a specified mode.
 **Parameters**
 
 This
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support`  instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the “Related Definitions” of :ref:`simple-text-output-protocol-protocols-console-support`.
+  A pointer to the :ref:`efi-simple-text-output-protocol`  instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol`.
 
 ModeNumber
   The text mode to set.
@@ -1243,7 +1135,7 @@ The SetMode() function sets the output device(s) to the requested mode. On succe
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1254,14 +1146,14 @@ The SetMode() function sets the output device(s) to the requested mode. On succe
      - The mode number was not valid.
 
 
-.. _efi-simple-text-output-protocol-setattribute-protocols-console-support:
+.. _efi-simple-text-output-protocol-setattribute:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.SetAttribute()
 ##############################################
 
 **Summary**
 
-Sets the background and foreground colors for the OutputString(), :ref:`efi-simple-text-output-protocol-outputstring-protocols-console-support` and ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen-protocols-console-support` functions.
+Sets the background and foreground colors for the OutputString(), :ref:`efi-simple-text-output-protocol-outputstring` and ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen` functions.
 
 
 **Prototype**
@@ -1279,10 +1171,10 @@ Sets the background and foreground colors for the OutputString(), :ref:`efi-simp
 **Parameters**
 
 This 
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined inthe “Related Definitions” :ref:`simple-text-output-protocol-protocols-console-support` .
+  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined inthe "Related Definitions" :ref:`simple-text-output-protocol` .
 
 Attribute 
-  The attribute to set. Bits 0..3 are the foreground color, and bits 4..6 are the background color. All other bits are reserved. See “Related Definitions” below.
+  The attribute to set. Bits 0..3 are the foreground color, and bits 4..6 are the background color. All other bits are reserved. See "Related Definitions" below.
 
 
 **Related Definitions**
@@ -1336,7 +1228,7 @@ Attribute
 
 **Description**
 
-The SetAttribute() function sets the background and foreground colors for the OutputString() :ref:`efi-simple-text-output-protocol-outputstring-protocols-console-support` and ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen-protocols-console-support` functions.
+The SetAttribute() function sets the background and foreground colors for the OutputString() :ref:`efi-simple-text-output-protocol-outputstring` and ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen` functions.
 
 The color mask can be set even when the device is in an invalid text mode.
 
@@ -1345,8 +1237,8 @@ Devices supporting a different number of text colors are required to emulate the
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The requested attributes were set.
@@ -1354,7 +1246,7 @@ Devices supporting a different number of text colors are required to emulate the
      - The device had an error and could not complete the request.
 
 
-.. _efi-simple-text-output-protocol-clearscreen-protocols-console-support:
+.. _efi-simple-text-output-protocol-clearscreen:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.ClearScreen()
 #############################################
@@ -1377,7 +1269,7 @@ Clears the output device(s) display to the currently selected background color.
 **Parameters**
 
 This 
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the “Related Definitions” of  :ref:`simple-text-output-protocol-protocols-console-support`.
+  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of  :ref:`simple-text-output-protocol`.
 
 
 **Description**
@@ -1388,7 +1280,7 @@ The ClearScreen() function clears the output device(s) display to the currently 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 60
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1399,7 +1291,7 @@ The ClearScreen() function clears the output device(s) display to the currently 
      - The output device is not in a valid text mode.
 
 
-.. _efi-simple-text-output-protocol-setcursorposition-protocols-console-support:
+.. _efi-simple-text-output-protocol-setcursorposition:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.SetCursorPosition()
 #####################################################
@@ -1425,10 +1317,10 @@ Sets the current coordinates of the cursor position.
 **Parameters**
 
 This
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the “Related Definitions” of :ref:`simple-text-output-protocol-protocols-console-support` .
+  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol` .
 
 Column, Row 
-  The position to set the cursor to. Must greater than or equal to zero and less than the number of columns and rows returned by :ref:`efi-simple-text-output-protocol-querymode-protocols-console-support` .
+  The position to set the cursor to. Must greater than or equal to zero and less than the number of columns and rows returned by :ref:`efi-simple-text-output-protocol-querymode` .
 
 
 **Description**
@@ -1437,8 +1329,8 @@ The SetCursorPosition() function sets the current coordinates of the cursor posi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 20 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1449,7 +1341,7 @@ The SetCursorPosition() function sets the current coordinates of the cursor posi
      - The output device is not in a valid text mode, or the cursor position is invalid for the current mode.
 
 
-.. _efi-simple-text-output-protocol-enablecursor-protocols-console-support:
+.. _efi-simple-text-output-protocol-enablecursor:
 
 EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.EnableCursor()
 ##############################################
@@ -1475,7 +1367,7 @@ Makes the cursor visible or invisible.
 **Parameters**
 
 This
-  A pointer to the :ref:`efi-simple-text-output-protocol-protocols-console-support` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the “Related Definitions” of :ref:`simple-text-output-protocol-protocols-console-support` .
+  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol` .
 
 Visible 
   If **TRUE**, the cursor is set to be visible. If **FALSE**, the cursor is set to be invisible.
@@ -1488,8 +1380,8 @@ The EnableCursor() function makes the cursor visible or invisible.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1500,7 +1392,7 @@ The EnableCursor() function makes the cursor visible or invisible.
      - The output device does not support visibility control of the cursor.
 
 
-.. _simple-pointer-protocol-protocols-console-support:
+.. _simple-pointer-protocol:
 
 Simple Pointer Protocol
 -----------------------
@@ -1510,7 +1402,7 @@ This section defines the Simple Pointer Protocol and a detailed description of t
 The EFI_SIMPLE_POINTER_PROTOCOL allows information about a pointer device to be retrieved. This would include the status of buttons and the motion of the pointer device since the last time it was accessed. This protocol is attached the device handle of a pointer device, and can be used for input from the user in the preboot environment.
 
 
-.. _efi-simple-pointer-protocol-protocols-console-support:
+.. _efi-simple-pointer-protocol:
 
 EFI_SIMPLE_POINTER_PROTOCOL
 ###########################
@@ -1545,16 +1437,16 @@ Provides services that allow information about a pointer device to be retrieved.
 **Parameters**
 
 Reset
-  Resets the pointer device. :ref:`efi-simple-pointer-protocol-reset-protocols-console-support` function description.
+  Resets the pointer device. :ref:`efi-simple-pointer-protocol-reset` function description.
 
 GetState 
-  Retrieves the current state of the pointer device, :ref:`efi-simple-pointer-protocol-getstate-protocols-console-support` function description.
+  Retrieves the current state of the pointer device, :ref:`efi-simple-pointer-protocol-getstate` function description.
 
 WaitForInput 
-  Event to use with :ref:`efi-boot-services-waitforevent-services-boot-services`  to wait for input from the pointer device.
+  Event to use with :ref:`efi-boot-services-waitforevent`  to wait for input from the pointer device.
 
 Mode 
-  Pointer to *EFI_SIMPLE_POINTER_MODE* data. The type *EFI_SIMPLE_POINTER_MODE* is defined in “Related Definitions” below.
+  Pointer to *EFI_SIMPLE_POINTER_MODE* data. The type *EFI_SIMPLE_POINTER_MODE* is defined in "Related Definitions" below.
 
 
 
@@ -1597,7 +1489,7 @@ RightButton
 The EFI_SIMPLE_POINTER_PROTOCOL provides a set of services for a pointer device that can use used as an input device from an application written to this specification. The services include the ability to reset the pointer device, retrieve get the state of the pointer device, and retrieve the capabilities of the pointer device.
 
 
-.. _efi-simple-pointer-protocol-reset-protocols-console-support:
+.. _efi-simple-pointer-protocol-reset:
 
 EFI_SIMPLE_POINTER_PROTOCOL.Reset()
 ###################################
@@ -1623,7 +1515,7 @@ Resets the pointer device hardware.
 **Parameters**
 
 This
-  A pointer to the EFI_SIMPLE_POINTER_PROTOCOL instance. Type EFI_SIMPLE_POINTER_PROTOCOL is defined in :ref:`simple-pointer-protocol-protocols-console-support` .
+  A pointer to the EFI_SIMPLE_POINTER_PROTOCOL instance. Type EFI_SIMPLE_POINTER_PROTOCOL is defined in :ref:`simple-pointer-protocol` .
 
 ExtendedVerification
   Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
@@ -1636,8 +1528,8 @@ This Reset() function resets the pointer device hardware. As part of initializat
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1646,7 +1538,7 @@ This Reset() function resets the pointer device hardware. As part of initializat
      - The device is not functioning correctly and could not be reset.
 
 
-.. _efi-simple-pointer-protocol-getstate-protocols-console-support:
+.. _efi-simple-pointer-protocol-getstate:
 
 EFI_SIMPLE_POINTER_PROTOCOL.GetState()
 ######################################
@@ -1671,12 +1563,12 @@ Retrieves the current state of a pointer device.
 **Parameters**
 
 This 
-  A pointer to the EFI_SIMPLE_POINTER_PROTOCOL instance. Type EFI_SIMPLE_POINTER_PROTOCOL is defined in is defined in the “Related Definitions” of :ref:`simple-pointer-protocol-protocols-console-support`
+  A pointer to the EFI_SIMPLE_POINTER_PROTOCOL instance. Type EFI_SIMPLE_POINTER_PROTOCOL is defined in is defined in the "Related Definitions" of :ref:`simple-pointer-protocol`
 
 
 
 State 
-  A pointer to the state information on the pointer device. Type EFI_SIMPLE_POINTER_STATE is defined in “Related Definitions” below.
+  A pointer to the state information on the pointer device. Type EFI_SIMPLE_POINTER_STATE is defined in "Related Definitions" below.
 
 
 **Related Definitions**
@@ -1719,7 +1611,7 @@ The GetState() function retrieves the current state of a pointer device. This in
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1730,27 +1622,22 @@ The GetState() function retrieves the current state of a pointer device. This in
      - A device error occurred while attempting to retrieve the pointer device's current state.
 
 
-.. _efi-simple-pointer-device-paths-protocols-console-support:
+.. _efi-simple-pointer-device-paths:
 
 EFI Simple Pointer Device Paths
 -------------------------------
 
-An :ref:`efi-simple-pointer-device-paths-protocols-console-support`  must be installed on a handle for its services to be available to drivers and applications written to this specification. In addition to the EFI_SIMPLE_POINTER_PROTOCOL, an :ref:`efi-device-path-protocol-protocols-device-path-protocol` must also be installed on the same handle. :ref:`efi-device-path-protocol-protocols-device-path-protocol`  for a detailed description of the EFI_DEVICE_PATH_PROTOCOL.
+An :ref:`efi-simple-pointer-device-paths`  must be installed on a handle for its services to be available to drivers and applications written to this specification. In addition to the EFI_SIMPLE_POINTER_PROTOCOL, an :ref:`efi-device-path-protocol` must also be installed on the same handle. :ref:`efi-device-path-protocol`  for a detailed description of the EFI_DEVICE_PATH_PROTOCOL.
 
-A device path describes the location of a hardware component in a system from the processor’s point of view. This includes the list of busses that lie between the processor and the pointer controller. The UEFI Specification takes advantage of the ACPI Specification to name system components. The following set of examples efi-device-path-protocol-protocols-device-path-protocolshows sample device paths for a PS/2\* mouse, a serial mouse, and a USB mouse.
+A device path describes the location of a hardware component in a system from the processor’s point of view. This includes the list of busses that lie between the processor and the pointer controller. The UEFI Specification takes advantage of the ACPI Specification to name system components. The following set of examples efi-device-path-protocolshows sample device paths for a PS/2\* mouse, a serial mouse, and a USB mouse.
 
-The Table below shows an example device path for a PS/2 mouse that is located behind a PCI to ISA bridge that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node for the PCI Root Bridge, a PCI Device Path Node for the PCI to ISA bridge, an ACPI Device Path Node for the PS/2 mouse, and a Device Path End Structure. The \_HID and \_UID of the first ACPI Device Path Node must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is:
+The Table below shows an example device path for a PS/2 mouse that is located behind a PCI to ISA bridge that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node for the PCI Root Bridge, a PCI Device Path Node for the PCI to ISA bridge, an ACPI Device Path Node for the PS/2 mouse, and a Device Path End Structure. The \_HID and \_UID of the first ACPI Device Path Node must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is::
 
-
-.. code-block::
-
-     ACPI(PNP0A03,0)/PCI(7,0)/ACPI(PNP0F03,0):
-
-
+   ACPI(PNP0A03,0)/PCI(7,0)/ACPI(PNP0F03,0):
 
 
 .. list-table:: PS/2 Mouse Device Path
-   :name: ps/2-mouse-device-path-protocols-console-support
+   :name: ps2-mouse-device-path
    :widths: 10 10 10 50
    :class: longtable
 
@@ -1820,7 +1707,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
      - \_UID
    * - 0x1E
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x1F
      - 0x01
@@ -1832,7 +1719,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
      - Length - 0x04 bytes
 
 
-:ref:`serial-mouse-device-path-protocols-console-support` shows an example device path for a serial mouse that is located on COM 1 behind a PCI to ISA bridge that is located at PCI device number 0x07 and PCI function 0x00. The PCI to ISA bridge is directly attached to a PCI root bridge, and the communications parameters for COM 1 are 1200 baud, no parity, 8 data bits, and 1 stop bit. This device path consists of an ACPI Device Path Node for the PCI Root Bridge, a PCI Device Path Node for the PCI to ISA bridge, an ACPI Device Path Node for COM 1, a UART Device Path Node for the communications parameters, an ACPI Device Path Node for the serial mouse, and a Device Path End Structure. The \_HID and \_UID of the first ACPI Device Path Node must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is:
+:ref:`serial-mouse-device-path` shows an example device path for a serial mouse that is located on COM 1 behind a PCI to ISA bridge that is located at PCI device number 0x07 and PCI function 0x00. The PCI to ISA bridge is directly attached to a PCI root bridge, and the communications parameters for COM 1 are 1200 baud, no parity, 8 data bits, and 1 stop bit. This device path consists of an ACPI Device Path Node for the PCI Root Bridge, a PCI Device Path Node for the PCI to ISA bridge, an ACPI Device Path Node for COM 1, a UART Device Path Node for the communications parameters, an ACPI Device Path Node for the serial mouse, and a Device Path End Structure. The \_HID and \_UID of the first ACPI Device Path Node must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is:
 
 
 .. code-block::
@@ -1843,7 +1730,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
 
 
 .. list-table:: Serial Mouse Device Path
-   :name: serial-mouse-device-path-protocols-console-support
+   :name: serial-mouse-device-path
    :widths: 10 10 10 40
    :class: longtable
 
@@ -1966,7 +1853,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
      - _UID
    * - 0x3D
      - 0x01
-     - 0xFF
+     - 0x7F
      - **Generic Device Path Header** - Type End of Hardware Device Path
    * - 0x3E
      - 0x01
@@ -1978,7 +1865,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
      - Length - 0x04 bytes
 
 
-See :ref:`usb-mouse-device-path-protocols-console-support` shows an example device path for a USB mouse that is behind a PCI to USB host controller that is located at PCI device number 0x07 and PCI function 0x02. The PCI to USB host controller is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node for the PCI Root Bridge, a PCI Device Path Node for the PCI to USB controller, a USB Device Path Node, and a Device Path End Structure. The \_HID and \_UID of the first ACPI Device Path Node must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is:
+See :ref:`usb-mouse-device-path` shows an example device path for a USB mouse that is behind a PCI to USB host controller that is located at PCI device number 0x07 and PCI function 0x02. The PCI to USB host controller is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node for the PCI Root Bridge, a PCI Device Path Node for the PCI to USB controller, a USB Device Path Node, and a Device Path End Structure. The \_HID and \_UID of the first ACPI Device Path Node must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is:
 
 
 .. code-block::
@@ -1989,7 +1876,7 @@ See :ref:`usb-mouse-device-path-protocols-console-support` shows an example devi
 
 
 .. list-table:: USB Mouse Device Path
-   :name: usb-mouse-device-path-protocols-console-support
+   :name: usb-mouse-device-path
    :widths: 10 10 10 30
    :class: longtable
 
@@ -2059,7 +1946,7 @@ See :ref:`usb-mouse-device-path-protocols-console-support` shows an example devi
      - USB Endpoint Number
    * - 0x18
      - 0x01
-     - 0xFF
+     - 0x7F
      - **Generic Device Path Header** - Type End of Hardware Device Path
    * - 0x19
      - 0x01
@@ -2071,7 +1958,7 @@ See :ref:`usb-mouse-device-path-protocols-console-support` shows an example devi
      - Length - 0x04 bytes
 
 
-.. _absolute-pointer-protocol-protocols-console-support:
+.. _absolute-pointer-protocol:
 
 Absolute Pointer Protocol
 -------------------------
@@ -2085,7 +1972,7 @@ Supported devices may return 1, 2, or 3 axis of information. The Z axis may opti
 All supported devices must support a touch-active status. Supported devices may optionally support a second input button, for example a pen side-button.
 
 
-.. _efi-absolute-pointer-protocol-protocols-console-support:
+.. _efi-absolute-pointer-protocol:
 
 EFI_ABSOLUTE_POINTER_PROTOCOL
 #############################
@@ -2219,7 +2106,7 @@ Resets the pointer device hardware.
 **Parameters**
 
 This 
-  A pointer to the :ref:`efi-absolute-pointer-protocol-protocols-console-support` instance. Type EFI_ABSOLUTE_POINTER_PROTOCOL is defined in this section.
+  A pointer to the :ref:`efi-absolute-pointer-protocol` instance. Type EFI_ABSOLUTE_POINTER_PROTOCOL is defined in this section.
 
 ExtendedVerification 
   Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
@@ -2236,7 +2123,7 @@ The hardware verification process is not defined by this specification and is le
 
 .. list-table::
    :name: codes-returned
-   :widths: 5 30
+   :widths: 15 30
 
    * - EFI_SUCCESS
      - The device was reset. 
@@ -2269,7 +2156,7 @@ Retrieves the current state of a pointer device.
 **Parameters**
 
 This 
-  A pointer to EFI_ABSOLUTE_POINTER_PROTOCOL instance. Type EFI_ABSOLUTE_POINTER_PROTOCOL is defined in :ref:`efi-absolute-pointer-protocol-protocols-console-support` .
+  A pointer to EFI_ABSOLUTE_POINTER_PROTOCOL instance. Type EFI_ABSOLUTE_POINTER_PROTOCOL is defined in :ref:`efi-absolute-pointer-protocol` .
 
 State 
   A pointer to the state information on the pointer device. Type EFI_ABSOLUTE_POINTER_STATE is defined in "Related Definitions" below.
@@ -2325,7 +2212,7 @@ The GetState() function retrieves the current state of a pointer device. This in
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2336,7 +2223,7 @@ The GetState() function retrieves the current state of a pointer device. This in
      - A device error occurred while attempting to retrieve the pointer device's current state.
 
 
-.. _serial-io-protocol-protocols-console-support:
+.. _serial-io-protocol:
 
 Serial I/O Protocol
 -------------------
@@ -2344,7 +2231,7 @@ Serial I/O Protocol
 This section defines the Serial I/O protocol. This protocol is used to abstract byte stream devices.
 
 
-.. _efi-serial-io-protocol-protocols-console-support:
+.. _efi-serial-io-protocol:
 
 EFI_SERIAL_IO_PROTOCOL
 ######################
@@ -2413,7 +2300,7 @@ Read
   Receives a buffer of characters from a serial device.
 
 Mode 
-  Pointer to SERIAL_IO_MODE data. Type SERIAL_IO_MODE is defined in “Related Definitions” below.
+  Pointer to SERIAL_IO_MODE data. Type SERIAL_IO_MODE is defined in "Related Definitions" below.
 
 DeviceTypeGuid 
   Pointer to a GUID identifying the device connected to the serial port. This field is NULL when the protocol is installed by the serial port driver and may be populated by a platform driver for a serial port with a known device attached. The field will remain NULL if there is no platform serial device identification information available.
@@ -2463,7 +2350,7 @@ StopBits
   If applicable, the EFI_STOP_BITS_TYPE number of stop bits per character. If the device does not support stop bits the value is the default stop bit value.
 
 
-.. _efi-parity-type-protocols-console-support:
+.. _efi-parity-type:
 
   
 .. code-block::
@@ -2502,7 +2389,7 @@ The default attributes for all UART-style serial device interfaces are: 115,200 
 Special care must be taken if a significant amount of data is going to be read from a serial device. Since UEFI drivers are polled mode drivers, characters received on a serial device might be missed. It is the responsibility of the software that uses the protocol to check for new data often enough to guarantee that no characters will be missed. The required polling frequency depends on the baud rate of the connection and the depth of the receive FIFO.
 
 
-.. _serial-device-identification-protocols-console-support:
+.. _serial-device-identification:
 
 Serial Device Identification
 ############################
@@ -2516,7 +2403,7 @@ When the driver binding process continues the serial device driver can use the D
 Serial device drivers for non-terminal devices that will co-exist with backwards-compatible terminal drivers must check that the EFI_SERIAL_IO_PROTOCOL Revision field is at least 0x00010001 and compare the DeviceTypeGuid in their driver binding Supported() function. Terminal drivers provide backwards compatibility by assuming a Terminal device is present when a protocol instance Revision is the original 0x00010000 value. Terminal drivers may also assume a Terminal device is present if the DeviceTypeGuid is NULL for cases where the platform does not provide serial identification information.
 
 
-.. _serial-device-type-guids-protocols-console-support:
+.. _serial-device-type-guids:
 
 Serial Device Type GUIDs
 ########################
@@ -2534,12 +2421,12 @@ Vendors may define and use additional GUIDs for other serial device types.
 
 .. figure:: Images/Protocols_Console_Support-2.png
    :width: 85%
-   :name: Serial-Device-Identification-river-Relationships-protocols-console-support
+   :name: Serial-Device-Identification-Driver-Relationships
 
    Serial Device Identification Driver Relationships
 
 
-.. _efi-serial-io-protocol-reset-protocols-console-support:
+.. _efi-serial-io-protocol-reset:
 
 EFI_SERIAL_IO_PROTOCOL.Reset()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2574,7 +2461,7 @@ The Reset() function resets the hardware of a serial device.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2583,7 +2470,7 @@ The Reset() function resets the hardware of a serial device.
      - The serial device could not be reset.
 
 
-.. _efi-serial-io-protocol-setattributes-protocols-console-support:
+.. _efi-serial-io-protocol-setattributes:
 
 EFI_SERIAL_IO_PROTOCOL.SetAttributes()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2610,7 +2497,7 @@ Sets the baud rate, receive FIFO depth, transmit/receive time out, parity, data 
 **Parameters**
 
 This 
-  A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in :ref:`serial-io-protocol-protocols-console-support`.
+  A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in :ref:`serial-io-protocol`.
 
 BaudRate
   The requested baud rate. A BaudRate value of 0 will use the device’s default interface speed.
@@ -2622,13 +2509,13 @@ Timeout
   The requested time out for a single character in microseconds. This timeout applies to both the transmit and receive side of the interface. A Timeout value of 0 will use the device’s default time out value.
 
 Parity
-  The type of parity to use on this serial device. A Parity value of DefaultParity will use the device’s default parity value. Type EFI_PARITY_TYPE is defined in “Related Definitions” in :ref:`serial-io-protocol-protocols-console-support`
+  The type of parity to use on this serial device. A Parity value of DefaultParity will use the device’s default parity value. Type EFI_PARITY_TYPE is defined in "Related Definitions" in :ref:`serial-io-protocol`
 
 DataBits
   The number of data bits to use on this serial device. A DataBits value of 0 will use the device’s default data bit setting.
 
 StopBits
-  The number of stop bits to use on this serial device. A StopBits value of DefaultStopBits will use the device’s default number of stop bits. Type EFI_STOP_BITS_TYPE is defined in “Related Definitions” in :ref:`Serial-IO-Protocol-protocols-console-support` .
+  The number of stop bits to use on this serial device. A StopBits value of DefaultStopBits will use the device’s default number of stop bits. Type EFI_STOP_BITS_TYPE is defined in "Related Definitions" in :ref:`Serial-IO-Protocol` .
 
 
 **Description**
@@ -2640,8 +2527,8 @@ The controller for a serial device is programmed with the specified attributes. 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2652,7 +2539,7 @@ The controller for a serial device is programmed with the specified attributes. 
      - The serial device is not functioning correctly.
 
 
-.. _efi-serial-io-protocol-setcontrol-protocols-console-support:
+.. _efi-serial-io-protocol-setcontrol:
 
 EFI_SERIAL_IO_PROTOCOL.SetControl()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2679,7 +2566,7 @@ This
   A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in `Serial I/O Protocol`_ . 
 
 Control
-  Sets the bits of Control that are settable. See “Related Definitions” below.
+  Sets the bits of Control that are settable. See "Related Definitions" below.
 
 
 **Related Definitions**
@@ -2716,8 +2603,8 @@ Only the REQUEST_TO_SEND, DATA_TERMINAL_READY, HARDWARE_LOOPBACK_ENABLE, SOFTWAR
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2728,7 +2615,7 @@ Only the REQUEST_TO_SEND, DATA_TERMINAL_READY, HARDWARE_LOOPBACK_ENABLE, SOFTWAR
      - The serial device is not functioning correctly.
  
 
-.. _efi-serial-io-protocol-getcontrol-protocols-console-support:
+.. _efi-serial-io-protocol-getcontrol:
 
 EFI_SERIAL_IO_PROTOCOL.GetControl()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2757,7 +2644,7 @@ This
   A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in `Serial I/O Protocol`_ . 
 
 Control
-  A pointer to return the current control signals from the serial device. See “Related Definitions” below.
+  A pointer to return the current control signals from the serial device. See "Related Definitions" below.
 
 
 **Related Definitions**
@@ -2790,7 +2677,7 @@ The GetControl() function retrieves the status of the control bits on a serial d
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2799,7 +2686,7 @@ The GetControl() function retrieves the status of the control bits on a serial d
      - The serial device is not functioning correctly.
 
 
-.. _efi-serial-io-protocol-write-protocols-console-support:
+.. _efi-serial-io-protocol-write:
 
 EFI_SERIAL_IO_PROTOCOL.Write()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2842,8 +2729,8 @@ The Write() function writes the specified number of bytes to a serial device. If
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2854,10 +2741,10 @@ The Write() function writes the specified number of bytes to a serial device. If
      - The data write was stopped due to a timeout.
 
 
-.. _efi-serial-io-protocol-read-protocols-console-support:
+.. _efi-serial-io-protocol-read:
 
 EFI_SERIAL_IO_PROTOCOL.Read()
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 **Summary**
@@ -2898,7 +2785,7 @@ The Read() function reads a specified number of bytes from a serial device. If a
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2909,7 +2796,7 @@ The Read() function reads a specified number of bytes from a serial device. If a
      - The operation was stopped due to a timeout or overrun.
 
 
-.. _graphics-output-protocol-protocols-console-support:
+.. _graphics-output-protocol:
 
 Graphics Output Protocol
 ------------------------
@@ -2920,14 +2807,14 @@ Graphics output is important in the pre-boot space to support modern firmware fe
 
 Graphics output may also be required as part of the startup of an operating system. There are potentially times in modern operating systems prior to the loading of a high performance OS graphics driver where access to graphics output device is required. The Graphics Output Protocol supports this capability by providing the EFI OS loader access to a hardware frame buffer and enough information to allow the OS to draw directly to the graphics output device.
 
-The :ref:`efi-graphics-output-protocol-protocols-console-support` :  supports three member functions to support the limited graphics needs of the pre-boot environment. These member functions allow the caller to draw to a virtualized frame buffer, retrieve the supported video modes, and to set a video mode. These simple primitives are sufficient to support the general needs of pre-OS firmware code.
+The :ref:`efi-graphics-output-protocol` :  supports three member functions to support the limited graphics needs of the pre-boot environment. These member functions allow the caller to draw to a virtualized frame buffer, retrieve the supported video modes, and to set a video mode. These simple primitives are sufficient to support the general needs of pre-OS firmware code.
 
 The *EFI_GRAPHICS_OUTPUT_PROTOCOL* also exports enough information about the current mode for operating system startup software to access the linear frame buffer directly.
 
 The interface structure for the Graphics Output protocol is defined in this section. A unique Graphics Output protocol must represent each video frame buffer in the system that is driven out to one or more video output devices.
 
 
-.. _blt-buffer-protocols-console-support:
+.. _blt-buffer:
 
 Blt Buffer
 ##########
@@ -2943,13 +2830,13 @@ Each software Blt buffer entry represents a pixel that is comprised of a 32-bit 
 
 .. Figure:: Images/Protocols_Console_Support-3.png
    :width: 85%
-   :name: software-blt-buffer-protocols-console-support
+   :name: software-blt-buffer
 
    Software BLT Buffer
 
 
 
-.. _efi-graphics-output-protocol-protocols-console-support:
+.. _efi-graphics-output-protocol:
 
 EFI_GRAPHICS_OUTPUT_PROTOCOL
 #############################
@@ -2993,7 +2880,7 @@ Blt
   Software abstraction to draw on the video device’s frame buffer.
 
 Mode
-  Pointer to EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE data. Type EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE is defined in “Related Definitions” below.
+  Pointer to EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE data. Type EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE is defined in "Related Definitions" below.
 
 
 **Related Definitions**
@@ -3163,7 +3050,7 @@ FrameBufferSize
 The EFI_GRAPHICS_OUTPUT_PROTOCOL provides a software abstraction to allow pixels to be drawn directly to the frame buffer. The EFI_GRAPHICS_OUTPUT_PROTOCOL is designed to be lightweight and to support the basic needs of graphics output prior to Operating System boot.
 
 
-.. _efi-graphics-output-protocol-querymodeSoftware BLT Buffer-protocols-console-support:
+.. _efi-graphics-output-protocol-querymodeSoftware BLT Buffer:
 
 EFI_GRAPHICS_OUTPUT_PROTOCOL.QueryMode()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3189,7 +3076,7 @@ Returns information for an available graphics mode that the graphics device and 
 **Parameters**
 
 This
-  The :ref:`efi-graphics-output-protocol-protocols-console-support`  instance. Type EFI_GRAPHICS_OUTPUT_PROTOCOL is defined in this section.
+  The :ref:`efi-graphics-output-protocol`  instance. Type EFI_GRAPHICS_OUTPUT_PROTOCOL is defined in this section.
 
 ModeNumber
   The mode number to return information on. The current mode and valid modes are read-only values in the Mode structure of the *EFI_GRAPHICS_OUTPUT_PROTOCOL* .
@@ -3212,8 +3099,8 @@ If the EFI_GRAPHICS_OUTPUT_PROTOCOL is installed on the handle that represents a
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3224,7 +3111,7 @@ If the EFI_GRAPHICS_OUTPUT_PROTOCOL is installed on the handle that represents a
      - *ModeNumber* is not valid.
 
 
-.. _efi-graphics-output-protocol-setmode-protocols-console-support:
+.. _efi-graphics-output-protocol-setmode:
 
 EFI_GRAPHICS_OUTPUT_PROTOCOL.SetMode()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3247,7 +3134,7 @@ Set the video device into the specified mode and clears the visible portions of 
 **Parameters**
 
 This 
-  The :ref:`efi-graphics-output-protocol-protocols-console-support`  instance. Type EFI_GRAPHICS_OUTPUT_PROTOCOL is defined in this section.
+  The :ref:`efi-graphics-output-protocol`  instance. Type EFI_GRAPHICS_OUTPUT_PROTOCOL is defined in this section.
 
 ModeNumber
   Abstraction that defines the current video mode. The current mode and valid modes are read-only values in the Mode structure of the *EFI_GRAPHICS_OUTPUT_PROTOCOL* .
@@ -3262,8 +3149,8 @@ If a device error occurs while attempting to set the video mode, then EFI_DEVICE
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3273,7 +3160,7 @@ If a device error occurs while attempting to set the video mode, then EFI_DEVICE
    * - EFI_UNSUPPORTED
      - ModeNumber is not supported by this device.
 
-.. _efi-graphics-output-protocol-blt-protocols-console-support:
+.. _efi-graphics-output-protocol-blt:
 
 EFI_GRAPHICS_OUTPUT_PROTOCOL.Blt()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3316,12 +3203,12 @@ Blt a rectangle of pixels on the graphics screen. Blt stands for BLock Transfer.
     IN UINTN                                        Height,
     IN UINTN                                        Delta OPTIONAL
     );
-  
+
+
 **Parameters**
 
 This
-  The :ref:`efi-graphics-output-protocol-protocols-console-support` 
-instance.
+  The :ref:`efi-graphics-output-protocol` instance.
 
 BltBuffer
   The data to transfer to the graphics screen. Size is at least Width*Height*sizeof(EFI_GRAPHICS_OUTPUT_BLT_PIXEL). 
@@ -3354,13 +3241,13 @@ The Blt() function is used to draw the BltBuffer rectangle onto the video screen
 
 The BltBuffer represents a rectangle of Height by Width pixels that will be drawn on the graphics screen using the operation specified by BltOperation. The Delta value can be used to enable the BltOperation to be performed on a sub-rectangle of the BltBuffer.
 
-:ref:`blt-operation-table-protocols-console-support` describes the BltOperations that are supported on rectangles. Rectangles have coordinates (left, upper) (right, bottom):
+:ref:`blt-operation-table` describes the BltOperations that are supported on rectangles. Rectangles have coordinates (left, upper) (right, bottom):
 
 
 
 
 .. list-table:: Blt Operation Table
-   :name: blt-operation-table-protocols-console-support
+   :name: blt-operation-table
    :widths: 15 75
    :class: longtable
 
@@ -3378,8 +3265,8 @@ The BltBuffer represents a rectangle of Height by Width pixels that will be draw
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3390,7 +3277,7 @@ The BltBuffer represents a rectangle of Height by Width pixels that will be draw
      - The device had an error and could not complete the request.
 
 
-.. _efi-edid-discovered-protocol-protocols-console-support:
+.. _efi-edid-discovered-protocol:
 
 EFI_EDID_DISCOVERED_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3435,7 +3322,7 @@ Edid
 EFI_EDID_DISCOVERED_PROTOCOL represents the EDID information that is returned from a video output device. If the video output device does not contain any EDID information, then the SizeOfEdid field must set to zero and the Edid field must be set to NULL. The EFI_EDID_DISCOVERED_PROTOCOL must be placed on every child handle that represents a possible video output device. The EFI_EDID_DISCOVERED_PROTOCOL is never placed on child handles that represent combinations of two or more video output devices.
 
 
-.. _efi-edid-active-protocol-protocols-console-support:
+.. _efi-edid-active-protocol:
 
 EFI_EDID_ACTIVE_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$
@@ -3478,7 +3365,7 @@ Edid
 When the set of active video output devices attached to a frame buffer are selected, the EFI_EDID_ACTIVE_PROTOCOL must be installed onto the handles that represent the each of those active video output devices. If the EFI_EDID_OVERRIDE_PROTOCOL has override EDID information for an active video output device, then the EDID information specified by GetEdid() is used for the EFI_EDID_ACTIVE_PROTOCOL. Otherwise, the EDID information from the EFI_EDID_DISCOVERED_PROTOCOL is used for the EFI_EDID_ACTIVE_PROTOCOL. Since all EDID information is read-only, it is legal for the pointer associated with the EFI_EDID_ACTIVE_PROTOCOL to be the same as the pointer associated with the EFI_EDID_DISCOVERED_PROTOCOL when no overrides are present.
 
 
-.. _efi-edid-override-protocol-protocols-console-support:
+.. _efi-edid-override-protocol:
 
 EFI_EDID_OVERRIDE_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3518,7 +3405,7 @@ GetEdid
 This protocol is produced by the platform to allow the platform to provide EDID information to the producer of the Graphics Output protocol.
 
 
-.. _efi-edid-override-protocol-getedid-protocols-console-support:
+.. _efi-edid-override-protocol-getedid:
 
 EFI_EDID_OVERRIDE_PROTOCOL.GetEdid()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3547,7 +3434,7 @@ Returns policy information and potentially a replacement EDID for the specified 
 **Parameters**
 
 This
-  The :ref:`efi-edid-override-protocol-getedid-protocols-console-support`  instance. Type EFI_EDID_OVERRIDE_PROTOCOL is defined in `Rules for PCI/AGP Devices`_ .
+  The :ref:`efi-edid-override-protocol-getedid`  instance. Type EFI_EDID_OVERRIDE_PROTOCOL is defined in `Rules for PCI/AGP Devices`_ .
 
 ChildHandle
   A pointer to a child handle that represents a possible video output device.
@@ -3574,8 +3461,8 @@ Edid
 
 
 .. list-table:: Attributes Definition Table
-   :name: attributes-definition-table-protocols-console-support
-   :widths: 15 5 45
+   :name: attributes-definition-table
+   :widths: 50,10,40
    :class: longtable
 
    * - **Attribute Bit**
@@ -3609,13 +3496,13 @@ Edid
 
 **Description**
 
-This protocol is optionally provided by the platform to override or provide EDID information and/or output device display properties to the producer of the Graphics Output protocol. If ChildHandle does not represent a video output device, or there are no override for the video output device specified by ChildHandle, then EFI_UNSUPPORTED is returned. Otherwise, the Attributes, EdidSize, and Edid parameters are returned along with a status of EFI_SUCCESS.  The :ref:`attributes-definition-table-protocols-console-support`  defines the behavior for the combinations of the Attribute and EdidSize parameters when EFI_SUCCESS is returned. 
+This protocol is optionally provided by the platform to override or provide EDID information and/or output device display properties to the producer of the Graphics Output protocol. If ChildHandle does not represent a video output device, or there are no override for the video output device specified by ChildHandle, then EFI_UNSUPPORTED is returned. Otherwise, the Attributes, EdidSize, and Edid parameters are returned along with a status of EFI_SUCCESS.  The :ref:`attributes-definition-table`  defines the behavior for the combinations of the Attribute and EdidSize parameters when EFI_SUCCESS is returned. 
 
 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 5 30
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3629,7 +3516,7 @@ This protocol is optionally provided by the platform to override or provide EDID
 Rules for PCI/AGP Devices
 -------------------------
 
-A UEFI driver that produces the Graphics Output Protocol must follow the UEFI driver model, produce an :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` , and follow the rules on implementing the Supported() :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` ,  `efi-driver-binding-protocol-Start-protocols-uefi-driver-model` , and  :ref:efi-driver-binding-protocol-Stop-protocols-uefi-driver-model` . The Start() function must not update the video output device in any way that is visible to the user. The Start() function must create child handle for each physical video output device and each supported combination of video output devices. The driver must retrieve the EDID information from each physical video output device and produce a :ref:`efi-edid-discovered-protocol-protocols-console-support`  on the child handle that corresponds each physical video output device. The following summary describes the common initialization steps for a driver that produces the EFI_GRAPHICS_OUTPUT_PROTOCOL. This summary assumes the graphics controller supports a single frame buffer. If a graphics device supports multiple frame buffers, then handles for the frame buffers must be created first, and then the handles for the video output devices can be created as children of the frame buffer handles.
+A UEFI driver that produces the Graphics Output Protocol must follow the UEFI driver model, produce an :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` , and follow the rules on implementing the Supported() :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` ,  `efi-driver-binding-protocol-Start-protocols-uefi-driver-model` , and  :ref:efi-driver-binding-protocol-Stop-protocols-uefi-driver-model` . The Start() function must not update the video output device in any way that is visible to the user. The Start() function must create child handle for each physical video output device and each supported combination of video output devices. The driver must retrieve the EDID information from each physical video output device and produce a :ref:`efi-edid-discovered-protocol`  on the child handle that corresponds each physical video output device. The following summary describes the common initialization steps for a driver that produces the EFI_GRAPHICS_OUTPUT_PROTOCOL. This summary assumes the graphics controller supports a single frame buffer. If a graphics device supports multiple frame buffers, then handles for the frame buffers must be created first, and then the handles for the video output devices can be created as children of the frame buffer handles.
 
 
 Summary of Initialization Steps:

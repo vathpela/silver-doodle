@@ -1,12 +1,9 @@
+.. _network-protocols-managed-network:
 
-.. _network-protocols-managed-network-network-protocols-managed-network:
-
-Network Protocols — Managed Network
+Network Protocols - Managed Network
 ====================================
 
-
-
-.. _efi-managed-network-protocol-network-protocols-managed-network:
+.. _efi-managed-network-protocol:
 
 EFI Managed Network Protocol
 ----------------------------
@@ -19,18 +16,16 @@ This chapter defines the EFI Managed Network Protocol. It is split into the foll
 The MNP provides raw (unformatted) asynchronous network packet I/O services. These services make it possible for multiple-event-driven drivers and applications to access and use the system network interfaces at the same time.
 
 
-.. _efi-managed-network-service-binding-protocol-network-protocols-managed-network:
+.. _efi-managed-network-service-binding-protocol:
 
 EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL
 #############################################
 
-
 **Summary**
-
 
 The MNSBP is used to locate communication devices that are supported by an MNP driver and to create and destroy instances of the MNP child protocol driver that can use the underlying communications device. 
 
-The EFI Service Binding Protocol in :ref:`efi-services-binding-overview` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the MNP. 
+The EFI Service Binding Protocol in :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the MNP. 
 
 
 **GUID**
@@ -48,10 +43,10 @@ A network application (or driver) that requires shared network access can use on
 
 After a successful call to the *EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child MNP driver instance is in an unconfigured state; it is not ready to send and receive data packets. 
 
-Before a network application terminates execution, every successful call to the *EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
+Before a network application terminates execution, every successful call to the EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.CreateChild() function must be matched with a call to the EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.DestroyChild() function.
 
 
-.. _efi-managed-network-protocol:
+.. _efi_managed_network_protocol:
 
 EFI_MANAGED_NETWORK_PROTOCOL
 ############################
@@ -126,7 +121,7 @@ Before any network traffic can be sent or received, the *EFI_MANAGED_NETWORK_PRO
 -   EFI_MANAGED_NETWORK_PROTOCOL.Poll()
 
 
-.. _efi-managed-network-protocol-getmodedata-network-protocols-managed-network:
+.. _efi-managed-network-protocol-getmodedata:
 
 EFI_MANAGED_NETWORK_PROTOCOL.GetModeData()
 ##########################################
@@ -155,7 +150,7 @@ This
   Pointer to the *EFI_MANAGED_NETWORK_PROTOCOL* instance.
 
 MnpConfigData
-  Pointer to storage for MNP operational parameters. Type *EFI_MANAGED_NETWORK_CONFIG_DATA* is defined in “Related Definitions” below.
+  Pointer to storage for MNP operational parameters. Type *EFI_MANAGED_NETWORK_CONFIG_DATA* is defined in "Related Definitions" below.
 
 SnpModeData
   Pointer to storage for SNP operational parameters. This feature may be unsupported. Type *EFI_SIMPLE_NETWORK_MODE* is defined in the *EFI_SIMPLE_NETWORK_PROTOCOL*.
@@ -221,7 +216,7 @@ DisableBackgroundPolling
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -236,7 +231,7 @@ DisableBackgroundPolling
      - The mode data could not be read.
 
 
-.. _efi-managed-network-protocol-configure-network-protocols-managed-network:
+.. _efi-managed-network-protocol-configure:
 
 EFI_MANAGED_NETWORK_PROTOCOL.Configure()
 ########################################
@@ -284,8 +279,7 @@ After any successful call to *Configure()*, the MNP child driver instance is sta
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -308,7 +302,7 @@ After any successful call to *Configure()*, the MNP child driver instance is sta
      - The MNP child driver instance has been reset to startup defaults.
 
 
-.. _efi-managed-network-protocol-mcastiptomac-network-protocols-managed-network:
+.. _efi-managed-network-protocol-mcastiptomac:
 
 EFI_MANAGED_NETWORK_PROTOCOL.McastIpToMac()
 ###########################################
@@ -360,8 +354,7 @@ This function may be implemented by calling the underlying *EFI_SIMPLE_NETWORK.M
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -382,7 +375,7 @@ This function may be implemented by calling the underlying *EFI_SIMPLE_NETWORK.M
      - The address could not be converted.
 
 
-.. _efi-managed-network-protocol-groups-network-protocols-managed-network:
+.. _efi-managed-network-protocol-groups:
 
 EFI_MANAGED_NETWORK_PROTOCOL.Groups()
 ######################################
@@ -430,8 +423,7 @@ If *JoinFlag* is *FALSE* and *MacAddress* is *NULL*, then all joined groups are 
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -457,7 +449,7 @@ If *JoinFlag* is *FALSE* and *MacAddress* is *NULL*, then all joined groups are 
      - The requested operation could not be completed.  The MNP multicast group settings are unchanged.
 
 
-.. _efi-managed-network-protocol-transmit-network-protocols-managed-network:
+.. _efi-managed-network-protocol-transmit:
 
 EFI_MANAGED_NETWORK_PROTOCOL.Transmit()
 #######################################
@@ -486,7 +478,7 @@ This
   Pointer to the *EFI_MANAGED_NETWORK_PROTOCOL* instance.
 
 Token
-  Pointer to a token associated with the transmit data descriptor. Type *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in “Related Definitions” below.
+  Pointer to a token associated with the transmit data descriptor. Type *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -673,8 +665,7 @@ The *EFI_MANAGED_NETWORK_FRAGMENT_DATA* structure describes the location and len
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -709,7 +700,7 @@ The *EFI_MANAGED_NETWORK_FRAGMENT_DATA* structure describes the location and len
      - There was a media error.
 
 
-.. _efi-managed-network-protocol-receive-network-protocols-managed-network:
+.. _efi-managed-network-protocol-receive:
 
 EFI_MANAGED_NETWORK_PROTOCOL.Receive()
 ######################################
@@ -738,7 +729,9 @@ This
  Pointer to the *EFI_MANAGED_NETWORK_PROTOCOL* instance.
 
 Token
- Pointer to a token associated with the receive data descriptor. Type *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in *EFI_MANAGED_NETWORK_PROTOCOL.Transmit()*.
+ | Pointer to a token associated with the receive data descriptor. Type 
+ | *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in 
+ | *EFI_MANAGED_NETWORK_PROTOCOL.Transmit()* .
 
 
 **Description**
@@ -751,8 +744,7 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -776,7 +768,7 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
      - There was a media error.
 
 
-.. _efi-managed-network-protocol-cancel-network-protocols-managed-network:
+.. _efi-managed-network-protocol-cancel:
 
 EFI_MANAGED_NETWORK_PROTOCOL.Cancel()
 #####################################
@@ -821,8 +813,7 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -835,7 +826,7 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
      - When *Token* is not *NULL*, the asynchronous I/O request was not found in the transmit or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*.
 
 
-.. _efi-managed-network-protocol-poll-network-protocols-managed-network:
+.. _efi-managed-network-protocol-poll:
 
 EFI_MANAGED_NETWORK_PROTOCOL.Poll()
 ###################################
@@ -874,8 +865,7 @@ Normally, a periodic timer event internally calls the *Poll()* function. But, in
 **Status Codes Returned**
 
 .. list-table::
-   :name: 
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

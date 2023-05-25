@@ -1,5 +1,5 @@
 
-.. _hii-protocols-hii-protocols:
+.. _hii-protocols:
 
 HII Protocols
 =============
@@ -13,13 +13,13 @@ This section provides code definitions for the HII-related protocols, functions,
 -  Database management.
 
 
-.. _font-protocol-hii-protocols:
+.. _font-protocol:
 
 Font Protocol
 -------------
 
 
-.. _efi-hii-font-protocol-hii-protocols:
+.. _efi-hii-font-protocol:
 
 EFI_HII_FONT_PROTOCOL
 ######################
@@ -63,7 +63,7 @@ GetFontInfo
   Return font information for a specific font.
 
 
-.. _efi-hii-font-protocol-stringtoimage-hii-protocols:
+.. _efi-hii-font-protocol-stringtoimage:
 
 EFI_HII_FONT_PROTOCOL.StringToImage()
 ######################################
@@ -136,7 +136,7 @@ If *EFI_HII_OUT_FLAG_CLIP_CLEAN_Y* is set, then it modifies the behavior of *EFI
 
 If *EFI_HII_OUT_FLAG_WRAP* is set, then text will be wrapped at the right-most line-break opportunity prior to a character whose right-most extent would exceed *Blt.Width.* If no line-break opportunity can be found, then the text will behave as if *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set. This flag cannot be used with *EFI_HII_OUT_FLAG_CLIP_CLEAN_X.* 
 
-If *EFI_HII_OUT_FLAG_TRANSPARENT* is set, then *StringInfo.BackgroundColor* is ignored and all “off” pixels in the character’s drawn will use the pixel value from *Blt.* This flag cannot be used if *Blt* is NULL upon entry. 
+If *EFI_HII_OUT_FLAG_TRANSPARENT* is set, then *StringInfo.BackgroundColor* is ignored and all "off" pixels in the character’s drawn will use the pixel value from *Blt.* This flag cannot be used if *Blt* is NULL upon entry. 
 
 If *EFI_HII_IGNORE_IF_NO_GLYPH* is set, then characters which have no glyphs are not drawn. Otherwise, they are replaced with Unicode character code 0xFFFD (REPLACEMENT CHARACTER). 
 
@@ -189,8 +189,8 @@ BaselineOffset
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -203,7 +203,7 @@ BaselineOffset
      - Flags were invalid combination
 
 
-.. _efi-hii-font-protocol-stringidtoimage-hii-protocols:
+.. _efi-hii-font-protocol-stringidtoimage:
 
 EFI_HII_FONT_PROTOCOL.StringIdToImage()
 ########################################
@@ -282,7 +282,7 @@ If *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set, then it modifies the behavior of *EFI
 
 If *EFI_HII_OUT_FLAG_WRAP* is set, then text will be wrapped at the right-most line-break opportunity prior to a character whose right-most extent would exceed *Width.* If no line-break opportunity can be found, then the text will behave as if *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set. This flag cannot be used with *EFI_HII_OUT_FLAG_CLIP_CLEAN_X*. 
 
-If *EFI_HII_OUT_FLAG_TRANSPARENT* is set, then *BackgroundColor* is ignored and all “off” pixels in the character’s glyph will use the pixel value from *Blt.* This flag cannot be used if *Blt* is NULL upon entry. 
+If *EFI_HII_OUT_FLAG_TRANSPARENT* is set, then *BackgroundColor* is ignored and all "off" pixels in the character’s glyph will use the pixel value from *Blt.* This flag cannot be used if *Blt* is NULL upon entry. 
 
 If *EFI_HII_IGNORE_IF_NO_GLYPH* is set, then characters which have no glyphs are not drawn. Otherwise, they are replaced with Unicode character code 0xFFFD (REPLACEMENT CHARACTER). 
 
@@ -293,8 +293,8 @@ If *EFI_HII_DIRECT_TO_SCREEN* is set, then the string will be written directly t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -310,7 +310,7 @@ If *EFI_HII_DIRECT_TO_SCREEN* is set, then the string will be written directly t
 
 
 
-.. _efi-hii-font-protocol-getglyph-hii-protocols:
+.. _efi-hii-font-protocol-getglyph:
 
 EFI_HII_FONT_PROTOCOL.GetGlyph()
 #################################
@@ -362,8 +362,8 @@ Convert the glyph for a single character into a bitmap.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -376,7 +376,7 @@ Convert the glyph for a single character into a bitmap.
      - *Blt* is NULL or * *Blt* is !Null
 
 
-.. _efi-hii-font-protocol-getfontinfo-hii-protocols:
+.. _efi-hii-font-protocol-getfontinfo:
 
 EFI_HII_FONT_PROTOCOL.GetFontInfo()
 ####################################
@@ -430,8 +430,8 @@ This function iterates through fonts which match the specified font, using the s
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -442,7 +442,7 @@ This function iterates through fonts which match the specified font, using the s
      - There were insufficient resources to complete the request.
 
 
-.. _efi-hii-font-ex-protocol-hii-protocols:
+.. _efi-hii-font-ex-protocol:
 
 EFI HII Font Ex Protocol
 ------------------------
@@ -450,7 +450,7 @@ EFI HII Font Ex Protocol
 The EFI HII Font Ex protocol defines an extension to the EFI HII Font protocol which enables various new capabilities described in this section.
 
 
-.. _efi-hii-font-ex-protocol-1-hii-protocols:
+.. _efi-hii-font-ex-protocol-1:
 
 EFI_HII_FONT_EX_PROTOCOL
 #########################
@@ -498,7 +498,7 @@ GetGlphyInfoEx
   Return the glyph information for the single glyph.
 
 
-.. _efi-hii-font-ex-protocol-stringtoimageex-hii-protocols:
+.. _efi-hii-font-ex-protocol-stringtoimageex:
 
 EFI_HII_FONT_EX_PROTOCOL.StringToImageEx()
 ###########################################
@@ -543,7 +543,7 @@ This function is similar to *EFI_HII_FONT_PROTOCOL.StringToImage().* The differe
 **Status Codes Returned** — Same with  `EFI_HII_FONT_PROTOCOL.STRINGTOIMAGE()`_ .
 
 
-.. _efi-hii-font-ex-protocol-stringidtoimageex-hii-protocols:
+.. _efi-hii-font-ex-protocol-stringidtoimageex:
 
 EFI_HII_FONT_EX_PROTOCOL.StringIdToImageEx()
 #############################################
@@ -589,7 +589,7 @@ This function is similar to *EFI_HII_FONT_PROTOCOL.StringIdToImage().*The differ
 **Status Codes Returned** — Same with  `EFI_HII_FONT_PROTOCOL.STRINGTOIMAGE()`_ .
 
 
-.. _efi-hii-font-ex-protocol-getglyphex-hii-protocols:
+.. _efi-hii-font-ex-protocol-getglyphex:
 
 EFI_HII_FONT_EX_PROTOCOL.GetGlyphEx()
 ######################################
@@ -627,7 +627,7 @@ The difference is that this function will locate all *EFI_HII_FONT_GLYPH_GENERAT
 **Status Codes Returned** — Same as  `EFI_HII_FONT_PROTOCOL.GETGLYPH()`_ .
 
 
-.. _efi-hii-font-ex-protocol-getfontinfoex-hii-protocols:
+.. _efi-hii-font-ex-protocol-getfontinfoex:
 
 EFI_HII_FONT_EX_PROTOCOL.GetFontInfoEx()
 #########################################
@@ -664,7 +664,7 @@ Same with `EFI_HII_FONT_PROTOCOL.GETFONTINFO()`_ . This protocol invokes  `EFI_H
 **Status Codes Returned** — Same as `EFI_HII_FONT_PROTOCOL.GETFONTINFO()`_ .
 
 
-.. _efi-hii-font-ex-protocol-getglyphinfo-hii-protocols:
+.. _efi-hii-font-ex-protocol-getglyphinfo:
 
 EFI_HII_FONT_EX_PROTOCOL.GetGlyphInfo()
 #########################################
@@ -711,15 +711,16 @@ This function returns the glyph information of character in the specific font fa
 
 
 .. figure:: Images/HII_Protocols-2.png
-   :width: 85%
+   :width: 95%
+   :name: glyph-example
 
    **Glyph Example**
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -734,7 +735,7 @@ This function returns the glyph information of character in the specific font fa
      - The *GlyphInfo* or *FontDisplayInfo* was NULL.
 
 
-.. _code-definitions-hii-protocols:
+.. _code-definitions:
 
 Code Definitions
 ################
@@ -770,10 +771,10 @@ FontInfo
   The font information. Type *EFI_FONT_INFO* is defined in *EFI_HII_STRING_PROTOCOL.NewString().*
 
 ForegroundColor
-  The color of the “on” pixels in the glyph in the bitmap.
+  The color of the "on" pixels in the glyph in the bitmap.
 
 BackgroundColor
-  The color of the “off” pixels in the glyph in the bitmap.
+  The color of the "off" pixels in the glyph in the bitmap.
 
 FontInfoMask
   The font information mask determines which portion of the font information will be used and what to do if the specific font is not available. 
@@ -822,7 +823,7 @@ If *EFI_FONT_INFO_ANY_STYLE* is specified, then the system may attempt to match 
    #define EFI_FONT_INFO_ANY_STYLE        0x00040000
   
   
-.. _efi-image-output-hii-protocols:
+.. _efi-image-output:
 
 EFI_IMAGE_OUTPUT
 $$$$$$$$$$$$$$$$$
@@ -862,13 +863,13 @@ Screen
   Points to the *EFI_GRAPHICS_OUTPUT_PROTOCOL* which describes the screen on which to draw the specified string.
 
 
-.. _string-protocol-hii-protocols:
+.. _string-protocol:
 
 String Protocol
 ---------------
 
 
-.. _efi-hii-string-protocol-hii-protocols:
+.. _efi-hii-string-protocol:
 
 EFI_HII_STRING_PROTOCOL
 ########################
@@ -919,7 +920,7 @@ GetSecondaryLanguages
   List supported secondary languages for a particular primary language.
 
 
-.. _efi-hii-string-protocol-newstring-hii-protocols:
+.. _efi-hii-string-protocol-newstring:
 
 EFI_HII_STRING_PROTOCOL.NewString()
 ####################################
@@ -969,7 +970,7 @@ StringFontInfo
   Points to the new string’s font information or NULL if the string should have the default system font, size and style.
 
 StringId
-  On return, contains the new strings id, which is unique within *PackageList.* Type *EFI_STRING_ID* is defined in :ref:`efi-ifr-op-header-human-interface-infrastructure` . 
+  On return, contains the new strings id, which is unique within *PackageList.* Type *EFI_STRING_ID* is defined in :ref:`efi-ifr-op-header` . 
 
 
 **Description**
@@ -990,7 +991,7 @@ This function adds the string *String* to the group of strings owned by *Package
 
 
 FontStyle
-  The design style of the font. Type *EFI_HII_FONT_STYLE* is defined in :ref:`fixed-header-human-interface-infrastructure`. 
+  The design style of the font. Type *EFI_HII_FONT_STYLE* is defined in :ref:`fixed-header`. 
 
 FontSize
   The character cell height, in pixels.
@@ -1002,7 +1003,7 @@ FontName
 **Status Codes Returns**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 25 65
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1015,7 +1016,7 @@ FontName
      - The input package list could not be found in the current database. 
  
 
-.. _efi-hii-string-protocol-getstring-hii-protocols:
+.. _efi-hii-string-protocol-getstring:
 
 EFI_HII_STRING_PROTOCOL.GetString()
 ####################################
@@ -1078,8 +1079,8 @@ If the buffer specified by *StringSize* is too small to hold the string, then *E
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1098,7 +1099,7 @@ If the buffer specified by *StringSize* is too small to hold the string, then *E
      - There were insufficient resources to complete the request.
 
 
-.. _efi-hii-string-protocol-setstring-hii-protocols:
+.. _efi-hii-string-protocol-setstring:
 
 EFI_HII_STRING_PROTOCOL.SetString()
 #####################################
@@ -1154,8 +1155,8 @@ This function updates the string specified by *StringId* in the specified *Packa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1168,7 +1169,7 @@ This function updates the string specified by *StringId* in the specified *Packa
      - The system is out of resources to accomplish the task.
 
 
-.. _efi-hii-string-protocol-getlanguages-hii-protocols:
+.. _efi-hii-string-protocol-getlanguages:
 
 EFI_HII_STRING_PROTOCOL.GetLanguages()
 #######################################
@@ -1216,8 +1217,8 @@ This function returns the list of supported languages, in the format specified i
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1232,7 +1233,7 @@ This function returns the list of supported languages, in the format specified i
      - The value referenced by *LanguagesSize* is not zero and *Languages* is **NULL**.
 
 
-.. _efi-hii-string-protocol-getsecondarylanguages-hii-protocols:
+.. _efi-hii-string-protocol-getsecondarylanguages:
 
 EFI_HII_STRING_PROTOCOL.GetSecondaryLanguages()
 ################################################
@@ -1284,8 +1285,8 @@ Each string package has associated with it a single primary language and zero or
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1302,12 +1303,12 @@ Each string package has associated with it a single primary language and zero or
      - The value referenced by *SecondaryLanguagesSize* is not zero and *SecondaryLanguages* is **NULL**.
 
 
-.. _image-protocol-hii-protocols:
+.. _image-protocol:
 
 Image Protocol
 --------------
 
-.. _efi-hii-image-protocol-hii-protocols:
+.. _efi-hii-image-protocol:
 
 EFI_HII_IMAGE_PROTOCOL
 #######################
@@ -1352,7 +1353,7 @@ SetImage
   Change an image.
 
 
-.. _efi-hii-image-protocol-newimage-hii-protocols:
+.. _efi-hii-image-protocol-newimage:
 
 EFI_HII_IMAGE_PROTOCOL.NewImage()
 ##################################
@@ -1430,8 +1431,8 @@ Bitmap
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1444,7 +1445,7 @@ Bitmap
      - The *PackageList* could not be found.
 
 
-.. _efi-hii-image-protocol-getimage-hii-protocols:
+.. _efi-hii-image-protocol-getimage:
 
 EFI_HII_IMAGE_PROTOCOL.GetImage()
 ###################################
@@ -1495,8 +1496,8 @@ The actual bitmap (I *mage->Bitmap* ) should not be freed by the caller and shou
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1509,7 +1510,7 @@ The actual bitmap (I *mage->Bitmap* ) should not be freed by the caller and shou
      - The bitmap could not be retrieved because there was not enough memory.
 
 
-.. _efi_hii_image_protocol.setimage-hii-protocols:
+.. _efi_hii_image_protocol.setimage:
 
 EFI_HII_IMAGE_PROTOCOL.SetImage()
 ##################################
@@ -1558,8 +1559,8 @@ This function updates the image specified by *ImageId* in the specified *Package
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1570,7 +1571,7 @@ This function updates the image specified by *ImageId* in the specified *Package
      - The *Image* was **NULL**.
 
 
-.. _efi-hii-image-protocol-drawimage-hii-protocols:
+.. _efi-hii-image-protocol-drawimage:
 
 EFI_HII_IMAGE_PROTOCOL.DrawImage()
 ###################################
@@ -1622,15 +1623,15 @@ This function renders an image to a bitmap or the screen using the specified col
 
 If *EFI_HII_DRAW_FLAG_CLIP* is set, then all pixels drawn outside the bounding box specified by *Width* and *Height* are ignored. 
 
-The *EFI_HII_DRAW_FLAG_TRANSPARENT* flag determines whether the image will be drawn transparent or opaque. If *EFI_HII_DRAW_FLAG_FORCE_TRANS* is set then the image’s pixels will be drawn so that all “off” pixels in the image will be drawn using the pixel value from *BLT* and all other pixels will be copied. If *EFI_HII_DRAW_FLAG_FORCE_OPAQUE* is set, then the image’s pixels will be copied directly to the destination. If *EFI_HII_DRAW_FLAG_DEFAULT* is set, then the image will be drawn transparently or opaque, depending on the image’s transparency setting (see EFI_IMAGE_TRANSPARENT). Images cannot be drawn transparently if *Blt* is NULL. 
+The *EFI_HII_DRAW_FLAG_TRANSPARENT* flag determines whether the image will be drawn transparent or opaque. If *EFI_HII_DRAW_FLAG_FORCE_TRANS* is set then the image’s pixels will be drawn so that all "off" pixels in the image will be drawn using the pixel value from *BLT* and all other pixels will be copied. If *EFI_HII_DRAW_FLAG_FORCE_OPAQUE* is set, then the image’s pixels will be copied directly to the destination. If *EFI_HII_DRAW_FLAG_DEFAULT* is set, then the image will be drawn transparently or opaque, depending on the image’s transparency setting (see EFI_IMAGE_TRANSPARENT). Images cannot be drawn transparently if *Blt* is NULL. 
 
 If *EFI_HII_DIRECT_TO_SCREEN* is set, then the image will be written directly to the output device specified by *Screen.* Otherwise the image will be rendered to the bitmap specified by *Bitmap.*
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1641,7 +1642,7 @@ If *EFI_HII_DIRECT_TO_SCREEN* is set, then the image will be written directly to
      - The *Image* or *Blt* was **NULL**.
 
 
-.. _efi-hii-image-protocol-drawimageid-hii-protocols:
+.. _efi-hii-image-protocol-drawimageid:
 
 EFI_HII_IMAGE_PROTOCOL.DrawImageId()
 ####################################
@@ -1696,7 +1697,7 @@ This function renders an image to a bitmap or the screen using the specified col
 
 If EFI_HII_DRAW_FLAG_CLIP is set, then all pixels drawn outside the bounding box specified by *Width* and *Height* are ignored. 
 
-The EFI_HII_DRAW_FLAG_TRANSPARENT flag determines whether the image will be drawn transparent or opaque. If EFI_HII_DRAW_FLAG_FORCE_TRANS is set, then the image will be drawn so that all “off” pixels in the image will be drawn using the pixel value from Blt and all other pixels will be copied. If EFI_HII_DRAW_FLAG_FORCE_OPAQUE is set, then the image’s pixels will be copied directly to the destination. If EFI_HII_DRAW_FLAG_DEFAULT is set, then the image will be drawn transparently or opaque, depending on the image’s transparency setting ( EFI_IMAGE_TRANSPARENT ). Images cannot be drawn transparently if Blt is NULL. 
+The EFI_HII_DRAW_FLAG_TRANSPARENT flag determines whether the image will be drawn transparent or opaque. If EFI_HII_DRAW_FLAG_FORCE_TRANS is set, then the image will be drawn so that all "off" pixels in the image will be drawn using the pixel value from Blt and all other pixels will be copied. If EFI_HII_DRAW_FLAG_FORCE_OPAQUE is set, then the image’s pixels will be copied directly to the destination. If EFI_HII_DRAW_FLAG_DEFAULT is set, then the image will be drawn transparently or opaque, depending on the image’s transparency setting ( EFI_IMAGE_TRANSPARENT ). Images cannot be drawn transparently if Blt is NULL. 
 
 If EFI_HII_DIRECT_TO_SCREEN is set, then the image will be written directly to the output device specified by *Screen.* Otherwise the image will be rendered to the bitmap specified by *Bitmap.*   
 
@@ -1717,8 +1718,8 @@ If EFI_HII_DIRECT_TO_SCREEN is set, then the image will be written directly to t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1731,7 +1732,7 @@ If EFI_HII_DIRECT_TO_SCREEN is set, then the image will be written directly to t
      - The *Image* or *Blt* was **NULL**.
 
 
-.. _efi-hii-image-ex-protocol-hii-protocols:
+.. _efi-hii-image-ex-protocol:
 
 EFI HII Image Ex Protocol
 -------------------------
@@ -1739,7 +1740,7 @@ EFI HII Image Ex Protocol
 The EFI HII Image Ex protocol defines an extension to the EFI HII Image protocol which enables various new capabilities described in this section.
 
 
-.. _efi-hii-image-ex-protoco-1-hii-protocols:
+.. _efi-hii-image-ex-protoco-1:
 
 EFI_HII_IMAGE_EX_PROTOCOL
 ##########################
@@ -1794,7 +1795,7 @@ GetImageInfo
   This function retrieves the image information specified by the image ID which is associated with the specified HII package list. This function only returns the geometry of the image instead of allocating the memory buffer and decoding the image to the buffer.
 
 
-.. _efi-hii-image-ex-protocol-newimageex-hii-protocols:
+.. _efi-hii-image-ex-protocol-newimageex:
 
 EFI_HII_IMAGE_EX_PROTOCOL.NewImageEx()
 #######################################
@@ -1831,7 +1832,7 @@ Same with `EFI_HII_IMAGE_PROTOCOL.NEWIMAGE()`_ . This protocol invokes `EFI_HII_
 **Status Codes Returned** — Same as `EFI_HII_IMAGE_PROTOCOL.NEWIMAGE()`_ 
 
 
-.. _efi_hii_image_ex_protocol.getimageex-hii-protocols:
+.. _efi_hii_image_ex_protocol.getimageex:
 
 EFI_HII_IMAGE_EX_PROTOCOL.GetImageEx()
 #######################################
@@ -1868,7 +1869,7 @@ This function is similar to `EFI_HII_IMAGE_PROTOCOL.GETIMAGE()`_ . The differenc
 **Status Codes Returned** — Same as `EFI_HII_IMAGE_PROTOCOL.GETIMAGE()`_ .
 
 
-.. _efi_hii_image_ex_protocol.setimageex-hii-protocols:
+.. _efi_hii_image_ex_protocol.setimageex:
 
 EFI_HII_IMAGE_EX_PROTOCOL.SetImageEx()
 #######################################
@@ -1904,7 +1905,7 @@ Same with `EFI_HII_IMAGE_PROTOCOL.SetImage()`_ , this protocol invokes `EFI_HII_
 **Status Codes Returned** — Same as `EFI_HII_IMAGE_PROTOCOL.SetImage()`_ .
 
 
-.. _efi-hii-image-ex-protocol-drawimageex-hii-protocols:
+.. _efi-hii-image-ex-protocol-drawimageex:
 
 EFI_HII_IMAGE_EX_PROTOCOL.DrawImageEx()
 ########################################
@@ -1945,7 +1946,7 @@ Same with `EFI_HII_IMAGE_PROTOCOL.DrawImage()`_ ` this protocol invokes  `EFI_HI
 **Status Codes Returned** — Same as `EFI_HII_IMAGE_PROTOCOL.DrawImage()`_
 
 
-.. _efi-hii-image-ex-protocol-drawimageidex-hii-protocols:
+.. _efi-hii-image-ex-protocol-drawimageidex:
 
 EFI_HII_IMAGE_EX_PROTOCOL.DrawImageIdEx()
 ##########################################
@@ -1984,7 +1985,7 @@ This function is similar to `EFI_HII_IMAGE_PROTOCOL.DrawImageID()`_ . The differ
 **Status Codes Returned** — Same as `EFI_HII_IMAGE_PROTOCOL.DrawImageID()`_ .
 
 
-.. _efi-hii-image-ex-protocol-getimageinfo-hii-protocols:
+.. _efi-hii-image-ex-protocol-getimageinfo:
 
 EFI_HII_IMAGE_EX_PROTOCOL.GetImageInfo()
 #########################################
@@ -2031,8 +2032,8 @@ Image
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2047,7 +2048,7 @@ Image
      - The Image was NULL or ImageId was 0.
 
 
-.. _efi-hii-image-decoder-protocol-hii-protocols:
+.. _efi-hii-image-decoder-protocol:
 
 EFI HII Image Decoder Protocol
 ------------------------------
@@ -2060,14 +2061,14 @@ The *EFI_HII_IMAGE_EX_PROTOCOL* uses *EFI_HII_IMAGE_DECODER_PROTOCOL* as follows
 
 
 .. figure:: Images/HII_Protocols-3.png
-   :width: 110%
-   :name: how-efi-hii-image-ex-protocol-uses-efi-hii-image-decoder-protocol-hii-protocols
+   :width: 75%
+   :name: how-efi-hii-image-ex-protocol-uses-efi-hii-image-decoder-protocol
 
    How EFI_HII_IMAGE_EX_PROTOCOL uses EFI_HII_IMAGE_DECODER_PROTOCOL
 
 
 
-.. _efi-hii-image-decoder-protocol-decodeimage-hii-protocols:
+.. _efi-hii-image-decoder-protocol-decodeimage:
 
 EFI_HII_IMAGE_DECODER_PROTOCOL.DecodeImage()
 #############################################
@@ -2112,8 +2113,8 @@ DecodeImage
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2126,7 +2127,7 @@ DecodeImage
      - The *Image* was **NULL** or *ImageRawDataSize* was 0.
 
 
-.. _efi-hii-image-decoder-protocol-getimagedecodername-hii-protocols:
+.. _efi-hii-image-decoder-protocol-getimagedecodername:
 
 EFI_HII_IMAGE_DECODER_PROTOCOL.GetImageDecoderName()
 #####################################################
@@ -2187,8 +2188,8 @@ There could be more than one *EFI_HII_IMAGE_DECODER_PROTOCOL* instances installe
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2197,7 +2198,7 @@ There could be more than one *EFI_HII_IMAGE_DECODER_PROTOCOL* instances installe
      - No image decoders found in this EFI_HII_IMAGE_DECODER instance.
 
 
-.. _efi-hii-image-decoder-protocol-getimageinfo-hii-protocols:
+.. _efi-hii-image-decoder-protocol-getimageinfo:
 
 EFI_HII_IMAGE_DECODER_PROTOCOL.GetImageInfo()
 #############################################
@@ -2244,8 +2245,8 @@ This function returns the image information of the given image raw data. This fu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2368,10 +2369,10 @@ Header
   *EFI_HII_IMAGE_DECODER_IMAGE_INFO_HEADER*
 
 ImageExtenion
-  The string of the image file extension. For example, “GIF”, “TIFF” or others.
+  The string of the image file extension. For example, "GIF", "TIFF" or others.
 
 
-.. _efi-hii-image-decoder-protocol-decode-hii-protocols:
+.. _efi-hii-image-decoder-protocol-decode:
 
 EFI_HII_IMAGE_DECODER_PROTOCOL.Decode()
 ########################################
@@ -2422,7 +2423,7 @@ This function decodes the image which the image type of this image is supported 
 If *Bitmap* is **NULL**, the image decoder allocates the memory buffer for the *EFI_IMAGE_OUTPUT* and decodes the image to the image buffer. It is the caller’s responsibility to free the memory for *EFI_IMAGE_OUTPUT.*  Image decoder doesn’t have to handle the transparency in this case because there is no background image given by the caller. The background color in this case is all black (#00000000).
 
 
-.. _font-glyph-generator-protocol-hii-protocols:
+.. _font-glyph-generator-protocol:
 
 Font Glyph Generator Protocol
 -----------------------------
@@ -2430,7 +2431,7 @@ Font Glyph Generator Protocol
 The EFI HII Font glyph generator protocol generates font glyphs of the requested characters according to the given font information. This protocol is utilized by the *EFI_HII_FONT_EX_PROTOCOL* when the character can’t be found in the existing glyph database. That is when glyph is not found in any HII font package, *EFI_HII_FONT_EX_PROTOCOL* locates *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* to generate glyph block and insert glyph block into HII font package. The HII font package can be an existing HII font package or a new HII font package. This protocol can be provided by any driver that knows how to generate the glyph for a specific font family. For example, EFI application or driver may provide "Times new roman" font glyph generator driver. With this driver, platform can have "Times new roman" font supported on system.*
 
 
-.. _efi-hii-font-glyph-generator-protocol-hii-protocols:
+.. _efi-hii-font-glyph-generator-protocol:
 
 EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL
 ######################################
@@ -2469,7 +2470,7 @@ GenerateGlyphImage
   The function generates the glyph image according to the given font information.
 
 
-.. _efi-hii-font-glyph-generator-protocol-generateglyph-hii-protocols:
+.. _efi-hii-font-glyph-generator-protocol-generateglyph:
 
 EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL.GenerateGlyph()
 ######################################################
@@ -2517,8 +2518,8 @@ This function generates the glyph information of the character in the specific f
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2531,7 +2532,7 @@ This function generates the glyph information of the character in the specific f
      - The font glyph generator can’t generate the glyph for the given *Char*. This may caused by the unsupported character, font name font style or font size.
 
 
-.. _efi-hii-font-glyp-generator-protocol-generateglyphimage-hii-protocols:
+.. _efi-hii-font-glyp-generator-protocol-generateglyphimage:
 
 EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL.GenerateGlyphImage()
 ###########################################################
@@ -2594,8 +2595,8 @@ This function generates the glyph image of the character in the specific font fa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2608,13 +2609,13 @@ This function generates the glyph image of the character in the specific font fa
      - One or more parameters of Cell, GlyphBuffe, FontInfo, Image, BltX or BltY was **NULL**.
 
 
-.. _database-protocol-hii-protocols:
+.. _database-protocol:
 
 Database Protocol
 -----------------
 
 
-.. _efi-hii-database-protocol-hii-protocols:
+.. _efi-hii-database-protocol:
 
 EFI_HII_DATABASE_PROTOCOL
 ##########################
@@ -2689,7 +2690,7 @@ GetPackageListHandle
   Return the EFI handle associated with a given package list.
 
 
-.. _efi-hii-database-protocol-newpackagelist-hii-protocols:
+.. _efi-hii-database-protocol-newpackagelist:
 
 EFI_HII_DATABASE_PROTOCOL.NewPackageList()
 ###########################################
@@ -2750,7 +2751,7 @@ For each call to *NewPackageList(),* there should be a corresponding call to  `E
 **Status Codes Returns**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2761,7 +2762,7 @@ For each call to *NewPackageList(),* there should be a corresponding call to  `E
      - *PackageList* is **NULL** or *Handle* is **NULL**.
 
 
-.. _efi-hii-database-protocol-removepackagelist-hii-protocols:
+.. _efi-hii-database-protocol-removepackagelist:
 
 EFI_HII_DATABASE_PROTOCOL.RemovePackageList()
 #############################################
@@ -2802,8 +2803,8 @@ For each call to `EFI_HII_DATABASE_PROTOCOL.NewPackageList()`_ , there should be
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2813,7 +2814,7 @@ For each call to `EFI_HII_DATABASE_PROTOCOL.NewPackageList()`_ , there should be
 
 
 
-.. _efi-hii-database-protocol-updatepackagelist-hii-protocols:
+.. _efi-hii-database-protocol-updatepackagelist:
 
 EFI_HII_DATABASE_PROTOCOL.UpdatePackageList()
 #############################################
@@ -2872,8 +2873,8 @@ Add all of the packages within the new package list specified by *PackageList,* 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2886,7 +2887,7 @@ Add all of the packages within the new package list specified by *PackageList,* 
      - The specified *Handle* is not in the Database.
 
 
-.. _efi-hii-database-protocol-listpackagelists-hii-protocols:
+.. _efi-hii-database-protocol-listpackagelists:
 
 EFI_HII_DATABASE_PROTOCOL.ListPackageLists()
 #############################################
@@ -2937,8 +2938,8 @@ This function returns a list of the package handles of the specified type that a
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2957,7 +2958,7 @@ This function returns a list of the package handles of the specified type that a
      - No matching handles were found
 
 
-.. _efi-hii-database-protocol-exportpackagelists-hii-protocols:
+.. _efi-hii-database-protocol-exportpackagelists:
 
 EFI_HII_DATABASE_PROTOCOL.ExportPackageLists()
 ###############################################
@@ -2999,15 +3000,15 @@ Buffer
 
 **Description**
 
-This function will export one or all package lists in the database to a buffer. For each package list exported, this function will call functions registered with *EXPORT_PACK* and then copy the package list to the buffer. The registered functions may call :ref:`efi-hii-database-protocol-updatepackagelist-hii-protocols`  to modify the package list before it is copied to the buffer. 
+This function will export one or all package lists in the database to a buffer. For each package list exported, this function will call functions registered with *EXPORT_PACK* and then copy the package list to the buffer. The registered functions may call :ref:`efi-hii-database-protocol-updatepackagelist`  to modify the package list before it is copied to the buffer. 
 
 If the specified *BufferSize* is too small, then the status *EFI_BUFFER_TOO_SMALL* will be returned and the actual package size will be returned in *BufferSize.*
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3022,7 +3023,7 @@ If the specified *BufferSize* is too small, then the status *EFI_BUFFER_TOO_SMAL
      - The specified *Handle* could not be found in the current database.
 
 
-.. _efi-hii-database-protocol-registerpackagenotify-hii-protocols:
+.. _efi-hii-database-protocol-registerpackagenotify:
 
 EFI_HII_DATABASE_PROTOCOL.RegisterPackageNotify()
 ##################################################
@@ -3055,7 +3056,7 @@ This
   A pointer to the *EFI_HII_DATABASE_PROTOCOL* instance.
 
 PackageType
-  The package type. See EFI_HII_PACKAGE_TYPE_x in :ref:`efi-hii-package-header-human-interface-infrastructure`.
+  The package type. See EFI_HII_PACKAGE_TYPE_x in :ref:`efi-hii-package-header`.
 
 PackageGuid
   If *PackageType* is *EFI_HII_PACKAGE_TYPE_GUID,* then this is the pointer to the GUID which must match the *Guid* field of *EFI_HII_GUID_PACKAGE_HDR.* Otherwise, it must be **NULL**.
@@ -3082,7 +3083,7 @@ If a driver registers a **NULL** *PackageGuid* when *PackageType* is *EFI_HII_PA
 **Related Definitions**
 
   
-*EFI_HII_PACKAGE_HEADER* is defined in  :ref:`efi-hii-package-header-human-interface-infrastructure`  .
+*EFI_HII_PACKAGE_HEADER* is defined in  :ref:`efi-hii-package-header`  .
 
 *EFI_HII_DATABASE_NOTIFY* is defined in `EFI_HII_DATABASE_NOTIFY`_ .
 
@@ -3092,7 +3093,7 @@ If a driver registers a **NULL** *PackageGuid* when *PackageType* is *EFI_HII_PA
 **Returned Status Codes**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 33,66
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3107,7 +3108,7 @@ If a driver registers a **NULL** *PackageGuid* when *PackageType* is *EFI_HII_PA
      - *PackageType* is a *EFI_HII_PACKAGE_TYPE_GUID* but *PackageGuid* is NULL             
 
 
-.. _efi-hii-database-protocol-unregisterpackagenotify-hii-protocols:
+.. _efi-hii-database-protocol-unregisterpackagenotify:
 
 EFI_HII_DATABASE_PROTOCOL.UnregisterPackageNotify()
 ####################################################
@@ -3143,7 +3144,7 @@ NotificationHandle
 **Returned Status Codes**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3152,7 +3153,7 @@ NotificationHandle
      - The *NotificationHandle* could not be found in the database. 
 
 
-.. _efi-hii_database-protocol-findkeyboardlayouts-hii-protocols:
+.. _efi-hii_database-protocol-findkeyboardlayouts:
 
 EFI_HII_DATABASE_PROTOCOL.FindKeyboardLayouts()
 ################################################
@@ -3195,8 +3196,8 @@ This routine retrieves an array of GUID values for each keyboard layout that was
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3209,7 +3210,7 @@ This routine retrieves an array of GUID values for each keyboard layout that was
      - The value referenced by *KeyGuidBufferLength* is not zero and *KeyGuidBuffer* is **NULL**.
 
 
-.. _efi-hii-database-protocol-getkeyboardlayout-hii-protocols:
+.. _efi-hii-database-protocol-getkeyboardlayout:
 
 EFI_HII_DATABASE_PROTOCOL.GetKeyboardLayout()
 ##############################################
@@ -3407,14 +3408,14 @@ Modifier
    } EFI_KEY;
 
 
-See the figure below for which key corresponds to the values in    the enumeration above. For example, *EfiKeyLCtrl* corresponds to the left control key in the lower-left corner of the keyboard, *EfiKeyFour* corresponds to the 4 key on the numeric keypad, and *EfiKeySLck* corresponds to the Scroll Lock key in the upper-right corner of the keyboard. 
-
+See the figure below for which key corresponds to the values in the enumeration above. For example, *EfiKeyLCtrl* corresponds to the left control key in the lower-left corner of the keyboard, *EfiKeyFour* corresponds to the 4 key on the numeric keypad, and *EfiKeySLck* corresponds to the Scroll Lock key in the upper-right corner of the keyboard. 
 
 .. figure:: Images/HII_Protocols-4.png
-   :width: 150%
-   :name: keyboard-layout-hii-protocols
+   :width: 60%
+   :name: hii-keyboard-layout
 
-   Keyboard Layout
+   **Keyboard Layout**
+
 
 .. code-block::
 
@@ -3474,8 +3475,8 @@ See the figure below for which key corresponds to the values in    the enumerati
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3490,7 +3491,7 @@ See the figure below for which key corresponds to the values in    the enumerati
      - The value referenced by *KeyboardLayoutLength* is not zero and *KeyboardLayout* is NULL.
 
 
-.. _efi-hii=database-protocol-setkeyboardlayout-hii-protocols:
+.. _efi-hii=database-protocol-setkeyboardlayout:
 
 EFI_HII_DATABASE_PROTOCOL.SetKeyboardLayout()
 ##############################################
@@ -3543,8 +3544,8 @@ This routine sets the default keyboard layout to the one referenced by *KeyGuid.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3555,7 +3556,7 @@ This routine sets the default keyboard layout to the one referenced by *KeyGuid.
      - *KeyGuid* is **NULL**.
 
 
-.. _efi-hii-database-protocol-getpackagelisthandle-hii-protocols:
+.. _efi-hii-database-protocol-getpackagelisthandle:
 
 
 EFI_HII_DATABASE_PROTOCOL.GetPackageListHandle()
@@ -3594,8 +3595,8 @@ DriverHandle
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * -  EFI_SUCCESS
@@ -3606,13 +3607,13 @@ DriverHandle
      - The *DriverHandle* must not be **NULL**.
 
 
-.. _database-structures-hii-protocols:
+.. _database-structures:
 
 Database Structures
 ###################
 
 
-.. _efi-hii-database-notify-hii-protocols:
+.. _efi-hii-database-notify:
 
 EFI_HII_DATABASE_NOTIFY
 $$$$$$$$$$$$$$$$$$$$$$$$
@@ -3678,7 +3679,7 @@ Functions which are registered to receive notification of database events have t
      - *PackageType* and *PackageGuid* are the type of the package being added. *Package* points to the package being added. *Handle* is the package list to which the package is being added. 
 
 
-.. _efi-hii-database-notify-type-hii-protocols:
+.. _efi-hii-database-notify-type:
 
 EFI_HII_DATABASE_NOTIFY_TYPE
 #############################

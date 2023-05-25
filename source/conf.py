@@ -23,15 +23,15 @@ sys.path.append(os.path.abspath("./_ext"))
 # Project name displayed in upper left corner of HTML output
 project = 'UEFI Specification'
 
-copyright = '2021, UEFI Forum, Inc.'
+copyright = '2022, UEFI Forum, Inc.'
 
 # Author name displayed on PDF cover page
 author = 'UEFI Forum, Inc.'
 
 # The short X.Y version
-version = '6.4'
+version = '2.10'
 # The full version, including alpha/beta/rc tags
-release = '6.4'
+release = '2.10'
 
 
 # -- General configuration ---------------------------------------------------
@@ -49,7 +49,8 @@ extensions = [
     'sphinx.ext.mathjax',
     'sphinx.ext.ifconfig',
     'sphinx.ext.githubpages',
-    'aslcode'
+    'aslcode',
+    'appendix'
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -69,7 +70,7 @@ master_doc = 'index'
 #
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
-language = None
+language = 'en'
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -100,7 +101,7 @@ html_static_path = ['_static']
 
 html_context = {
     'css_files': [
-        '_static/theme_overrides.css',  # override wide tables in RTD theme
+        '_static/theme-overrides.css',  # override wide tables in RTD theme
         '_static/style.css',
         ],
      }

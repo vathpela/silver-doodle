@@ -1,5 +1,5 @@
 
-.. _protocols-scsi-driver-models-and-bus-support-protocols-scsi-driver-models-and-bus-support:
+.. _protocols-scsi-driver-models-and-bus-support:
 
 Protocols — SCSI Driver Models and Bus Support
 ===============================================
@@ -8,7 +8,7 @@ Protocols — SCSI Driver Models and Bus Support
 The intent of this chapter is to specify a method of providing direct access to SCSI devices. These protocols provide services that allow a generic driver to produce the Block I/O protocol for SCSI disk devices, and allows an EFI utility to issue commands to any SCSI device. The main reason to provide such an access is to enable S.M.A.R.T. functionality during POST (i.e., issuing Mode Sense, Mode Select, and Log Sense to SCSI devices). This is accomplished by using a generic API such as SCSI Pass Thru. The use of this method will enable additional functionality in the future without modifying the EFI SCSI Pass Thru driver. SCSI Pass Thru is not limited to SCSI channels. It is applicable to all channel technologies that utilize SCSI commands such as SCSI, ATAPI, and Fibre Channel. This chapter describes the SCSI Driver Model. This includes the behavior of SCSI Bus Drivers, the behavior of SCSI Device Drivers, and a detailed description of the SCSI I/O Protocol. This chapter provides enough material to implement a SCSI Bus Driver, and the tools required to design and implement SCSI Device Drivers. It does not provide any information on specific SCSI devices. 
 
 
-.. _scsi-driver-model-overview-protocols-scsi-driver-models-and-bus-support:
+.. _scsi-driver-model-overview:
 
 SCSI Driver Model Overview
 --------------------------
@@ -24,39 +24,39 @@ The EFI SCSI Driver Stack includes the SCSI Pass Thru Driver, SCSI Bus Driver an
 **SCSI Device Driver**: A SCSI Device Driver manages one kind of SCSI Device. Device handles for SCSI Devices are created by SCSI Bus Drivers. A SCSI Device Driver could be a bus driver itself, and may create child handles. But most SCSI Device Drivers will be device drivers that do not create new handles. For the pure device driver, it attaches protocol instance to the device handle of the SCSI Device. These protocol instances are I/O abstractions that allow the SCSI Device to be used in the pre-boot environment. The most common I/O abstractions are used to boot an EFI compliant OS.
 
 
-.. _scsi-bus-drivers-protocols-scsi-driver-models-and-bus-support:
+.. _scsi-bus-drivers:
 
 SCSI Bus Drivers
 ----------------
 
-A SCSI Bus Driver manages a SCSI Bus Controller Handle. A SCSI Bus Controller Handle is created by a SCSI Pass Thru Driver and is abstracted in software with the Extended SCSI Pass Thru Protocol. A SCSI Bus Driver will manage handles that contain this protocol. The Figure below, :ref:`device-handle-for-a-scsi-bus-controller-protocols-scsi-driver-models-and-bus-support` , shows an example device handle for a SCSI Bus handle. It contains a Device Path Protocol instance and a Extended SCSI Pass Thru Protocol Instance.
+A SCSI Bus Driver manages a SCSI Bus Controller Handle. A SCSI Bus Controller Handle is created by a SCSI Pass Thru Driver and is abstracted in software with the Extended SCSI Pass Thru Protocol. A SCSI Bus Driver will manage handles that contain this protocol. The Figure below, :ref:`device-handle-for-a-scsi-bus-controller` , shows an example device handle for a SCSI Bus handle. It contains a Device Path Protocol instance and a Extended SCSI Pass Thru Protocol Instance.
 
 
 .. figure:: Images/Protocols_SCSI_Driver_Models_and_Bus_Support-2.png
    :width: 85%
-   :name: device-handle-for-a-scsi-bus-controller-protocols-scsi-driver-models-and-bus-support
+   :name: device-handle-for-a-scsi-bus-controller
    
    Device Handle for a SCSI Bus Controller
 
 
-.. _driver-binding-protocol-for-scsi-bus-drivers-protocols-scsi-driver-models-and-bus-support:
+.. _driver-binding-protocol-for-scsi-bus-drivers:
 
 Driver Binding Protocol for SCSI Bus Drivers
 ############################################
 
 The Driver Binding Protocol contains three services. These are *Supported()* , *Start()* , and *Stop()* . *Supported()* tests to see if the SCSI Bus Driver can manage a device handle. A SCSI Bus Driver can only manage device handle that contain the Device Path Protocol and the Extended SCSI Pass Thru Protocol, so a SCSI Bus Driver must look for these two protocols on the device handle that is being tested. 
 
-The *Start()* function tells the SCSI Bus Driver to start managing a device handle. The device handle should support the protocols shown in Figure :ref:`device-handle-for-a-scsi-bus-controller-protocols-scsi-driver-models-and-bus-support` . The Extended SCSI Pass Thru Protocol provides information about a SCSI Channel and the ability to communicate with any SCSI devices attached to that SCSI Channel. 
+The *Start()* function tells the SCSI Bus Driver to start managing a device handle. The device handle should support the protocols shown in Figure :ref:`device-handle-for-a-scsi-bus-controller` . The Extended SCSI Pass Thru Protocol provides information about a SCSI Channel and the ability to communicate with any SCSI devices attached to that SCSI Channel. 
 
-The SCSI Bus Driver has the option of creating all of its children in one call to *Start()*, or spreading it across several calls to *Start()* . In general, if it is possible to design a bus driver to create one child at a time, it should do so to support the rapid boot capability in the UEFI Driver Model. Each of the child device handles created in *Start()* must contain a Device Path Protocol instance, and a SCSI I/O protocol instance. The SCSI I/O Protocol is described in `EFI SCSI I/O Protocol`_  and Section 14.4 .  The format of device paths for SCSI Devices is described in `SCSI Device Paths`_. The Figure below, :ref:`child-handle-Created-by-a-SCSI-Bus-Driver-protocols-scsi-driver-models-and-bus-support` ,  shows an example child device handle that is created by a SCSI Bus Driver for a SCSI Device.
+The SCSI Bus Driver has the option of creating all of its children in one call to *Start()*, or spreading it across several calls to *Start()* . In general, if it is possible to design a bus driver to create one child at a time, it should do so to support the rapid boot capability in the UEFI Driver Model. Each of the child device handles created in *Start()* must contain a Device Path Protocol instance, and a SCSI I/O protocol instance. The SCSI I/O Protocol is described in `EFI SCSI I/O Protocol`_  and Section 14.4 .  The format of device paths for SCSI Devices is described in `SCSI Device Paths`_. The Figure below, :ref:`child-handle-Created-by-a-SCSI-Bus-Driver` ,  shows an example child device handle that is created by a SCSI Bus Driver for a SCSI Device.
 
-.. TODO the line for reference (above, not working) should be for Section 14.4 `EFI PCI IO Protocol`_ :ref:`efi-pci-io-protocol-protocols-pci-bus-support`
+.. TODO the line for reference (above, not working) should be for Section 14.4 `EFI PCI IO Protocol`_ :ref:`efi-pci-io-protocol`
 
 
 
 .. figure:: Images/Protocols_SCSI_Driver_Models_and_Bus_Support-3.png
    :width: 85%
-   :name: child-handle-Created-by-a-SCSI-Bus-Driver-protocols-scsi-driver-models-and-bus-support
+   :name: child-handle-Created-by-a-SCSI-Bus-Driver
 
    Child Handle Created by a SCSI Bus Driver
 
@@ -71,7 +71,7 @@ A SCSI Bus Driver must perform several steps to manage a SCSI Bus.
 The *Stop()* function tells the SCSI Bus Driver to stop managing a SCSI Bus. The *Stop()* function can destroy one or more of the device handles that were created on a previous call to *Start()* . If all of the child device handles have been destroyed, then *Stop()* will place the SCSI Bus Controller in a quiescent state. The functionality of *Stop()* mirrors *Start()* .
 
 
-.. _scsi-enumeration-protocols-scsi-driver-models-and-bus-support:
+.. _scsi-enumeration:
 
 SCSI Enumeration
 ################
@@ -79,7 +79,7 @@ SCSI Enumeration
 The purpose of the SCSI Enumeration is only to scan for the SCSI Devices attached to the specific SCSI channel. The SCSI Bus driver need not allocate resources for SCSI Devices (like PCI Bus Drivers do), nor need it connect a SCSI Device with its Device Driver (like USB Bus Drivers do). The details of the SCSI Enumeration is implementation specific, thus is out of the scope of this document.
 
 
-.. _scsi-device-drivers-protocols-scsi-driver-models-and-bus-support:
+.. _scsi-device-drivers:
 
 SCSI Device Drivers
 -------------------
@@ -87,7 +87,7 @@ SCSI Device Drivers
 SCSI Device Drivers manage SCSI Devices. Device handles for SCSI Devices are created by SCSI Bus Drivers. A SCSI Device Driver could be a bus driver itself, and may create child handles. But most SCSI Device Drivers will be device drivers that do not create new handles. For the pure device driver, it attaches protocol instance to the device handle of the SCSI Device. These protocol instances are I/O abstractions that allow the SCSI Device to be used in the pre-boot environment. The most common I/O abstractions are used to boot an EFI compliant OS.
 
 
-.. _driver-binding-protocol-for-scsi-device-drivers-protocols-scsi-driver-models-and-bus-support:
+.. _driver-binding-protocol-for-scsi-device-drivers:
 
 Driver Binding Protocol for SCSI Device Drivers
 ###############################################
@@ -99,7 +99,7 @@ The *Start()* function tells the SCSI Device Driver to start managing a SCSI Dev
 The *Stop()* function mirrors the *Start()* function, so the *Stop()* function completes any outstanding transactions to the SCSI Device and removes the protocol interfaces that were installed in *Start()* .
 
 
-.. _efi-scsi-io-protocol-protocols-scsi-driver-models-and-bus-support:
+.. _efi-scsi-io-protocol:
 
 EFI SCSI I/O Protocol 
 ---------------------
@@ -109,7 +109,7 @@ This section defines the EFI SCSI I/O protocol. This protocol is used by code, t
 The interfaces provided in the *EFI_SCSI_IO_PROTOCOL* are for performing basic operations to access SCSI devices.
 
 
-  .. _efi-scsi-io-protocol:
+  .. _efi_scsi_io_protocol:
 
 EFI_SCSI_IO_PROTOCOL
 ####################
@@ -169,7 +169,7 @@ ExecuteScsiCommand
 The *EFI_SCSI_IO_PROTOCOL* provides the basic functionalities to access and manage a SCSI Device. There is one *EFI_SCSI_IO_PROTOCOL* instance for each SCSI Device on a SCSI Bus. A device driver that wishes to manage a SCSI Device in a system will have to retrieve the *EFI_SCSI_IO_PROTOCOL* instance that is associated with the SCSI Device. A device handle for a SCSI Device will minimally contain an *EFI_DEVICE_PATH_PROTOCOL* instance and an *EFI_SCSI_IO_PROTOCOL* instance.
 
 
-.. _efi-scsi-io-protocol-getdevicetype-protocols-scsi-driver-models-and-bus-support:
+.. _efi-scsi-io-protocol-getdevicetype:
 
 EFI_SCSI_IO_PROTOCOL.GetDeviceType()
 ####################################
@@ -199,7 +199,7 @@ This
   A pointer to the EFI_SCSI_IO_PROTOCOL instance. Type EFI_SCSI_IO_PROTOCOL is defined in  `EFI_SCSI_IO_PROTOCOL`_ .
 
 DeviceType 
-  A pointer to the device type information retrieved from the SCSI Device. See “Related Definitions” for the possible returned values of this parameter.
+  A pointer to the device type information retrieved from the SCSI Device. See "Related Definitions" for the possible returned values of this parameter.
 
 **Description**
 
@@ -243,10 +243,10 @@ If *DeviceType* is **NULL** , then *EFI_INVALID_PARAMETER* is returned. Otherwis
    #define EFI_SCSI_IO_TYPE_UNKNOWN             0x1F // Unknown no device type  
 
 
-**Status Codes Returned**  
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Retrieves the device type information successfully.
@@ -254,7 +254,7 @@ If *DeviceType* is **NULL** , then *EFI_INVALID_PARAMETER* is returned. Otherwis
      - The DeviceType is **NULL**.
 
 
-.. _efi-scsi-io-protocol-getdevicelocation-protocols-scsi-driver-models-and-bus-support:
+.. _efi-scsi-io-protocol-getdevicelocation:
 
 EFI_SCSI_IO_PROTOCOL.GetDeviceLocation()
 ########################################
@@ -298,8 +298,8 @@ If *Target* or *Lun* is **NULL** , then *EFI_INVALID_PARAMETER* is returned. Oth
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Retrieves the device location successfully.
@@ -307,7 +307,7 @@ If *Target* or *Lun* is **NULL** , then *EFI_INVALID_PARAMETER* is returned. Oth
      - Target or Lun is *NULL*.
 
 
-.. _efi-scsi-io-protocol-resetbus-protocols-scsi-driver-models-and-bus-support:
+.. _efi-scsi-io-protocol-resetbus:
 
 EFI_SCSI_IO_PROTOCOL.ResetBus() 
 ###############################
@@ -342,8 +342,8 @@ This function provides the mechanism to reset the whole SCSI bus that the specif
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -356,7 +356,7 @@ This function provides the mechanism to reset the whole SCSI bus that the specif
      - A timeout occurred while attempting to reset the SCSI bus.
 
 
-.. _efi-scsi-io-protocol-resetdevice-protocols-scsi-driver-models-and-bus-support: 
+.. _efi-scsi-io-protocol-resetdevice: 
 
 EFI_SCSI_IO_PROTOCOL.ResetDevice()
 ##################################
@@ -392,8 +392,8 @@ This function provides the mechanism to reset the SCSI Device. If the SCSI bus d
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -406,7 +406,7 @@ This function provides the mechanism to reset the SCSI Device. If the SCSI bus d
      - A timeout occurred while attempting to reset the SCSI Device.
 
 
-.. _efi-scsi-io-protocol-executescsicommand-protocols-scsi-driver-models-and-bus-support:
+.. _efi-scsi-io-protocol-executescsicommand:
 
 EFI_SCSI_IO_PROTOCOL.ExecuteScsiCommand()
 #########################################
@@ -436,7 +436,7 @@ This
   A pointer to the EFI_SCSI_IO_PROTOCOL instance. Type EFI_SCSI_IO_PROTOCOL is defined in defined in `EFI_SCSI_IO_PROTOCOL`_ .
 
 Packet
-  The SCSI request packet to send to the SCSI Device specified by the device handle. See “Related Definitions” for a description of EFI_SCSI_IO_SCSI_REQUEST_PACKET.
+  The SCSI request packet to send to the SCSI Device specified by the device handle. See "Related Definitions" for a description of EFI_SCSI_IO_SCSI_REQUEST_PACKET.
 
 Event
   If the SCSI bus where the SCSI device is attached does not support non-blocking I/O, then Event is ignored, and blocking I/O is performed. If Event is NULL, then blocking I/O is performed. If Event is not NULL and non-blocking I/O is supported, then non-blocking I/O is performed, and Event will be signaled when the SCSI Request Packet completes.
@@ -570,7 +570,7 @@ If *EFI_NOT_READY* , *EFI_INVALID_PARAMETER* or *EFI_UNSUPPORTED* is returned, t
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -589,33 +589,30 @@ If *EFI_NOT_READY* , *EFI_INVALID_PARAMETER* or *EFI_UNSUPPORTED* is returned, t
      - A timeout occurred while waiting for the SCSI Request Packet to execute. See HostAdapterStatus, TargetStatus, SenseDataLength, and SenseData in that order for additional status information.
 
 
-.. _scsi-device-paths-protocols-scsi-driver-models-and-bus-support:
+.. _scsi-device-paths:
 
 SCSI Device Paths
 -----------------
 
-An *EFI_SCSI_IO_PROTOCOL* must be installed on a handle for its services to be available to SCSI device drivers. In addition to the *EFI_SCSI_IO_PROTOCOL* , an *EFI_DEVICE_PATH_PROTOCOL* must also be installed on the same handle. See :ref:`protocols-device-path-protocol-protocols-device-path-protocol`  for detailed description of the *EFI_DEVICE_PATH_PROTOCOL* . 
+An *EFI_SCSI_IO_PROTOCOL* must be installed on a handle for its services to be available to SCSI device drivers. In addition to the *EFI_SCSI_IO_PROTOCOL* , an *EFI_DEVICE_PATH_PROTOCOL* must also be installed on the same handle. See :ref:`protocols-device-path-protocol`  for detailed description of the *EFI_DEVICE_PATH_PROTOCOL* . 
 
 The SCSI Driver Model defined in this document can support the SCSI channel generated or emulated by multiple architectures, such as Parallel SCSI, ATAPI, Fibre Channel, InfiniBand, and other future channel types. In this section, there are four example device paths provided, including SCSI device path, ATAPI device path, Fibre Channel device path and InfiniBand device path.
 
 
-.. _scsi-device-path-example-protocols-scsi-driver-models-and-bus-support:
+.. _scsi-device-path-example:
 
 SCSI Device Path Example
 ########################
 
-The Table below, :ref:`scsi-device-path-examples-protocols-scsi-driver-models-and-bus-support` , shows an example device path for a SCSI device controller on a desktop platform. This SCSI device controller is connected to a SCSI channel that is generated by a PCI SCSI host controller. The PCI SCSI host controller generates a single SCSI channel, it is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. The SCSI device controller is assigned SCSI Id 2, and its LUN is 0. 
+:numref:`scsi-device-path-examples` shows an example device path for a SCSI device controller on a desktop platform. This SCSI device controller is connected to a SCSI channel that is generated by a PCI SCSI host controller. The PCI SCSI host controller generates a single SCSI channel, it is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. The SCSI device controller is assigned SCSI Id 2, and its LUN is 0. 
 
-This sample device path consists of an ACPI Device Path Node, a PCI Device Path Node, a SCSI Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is: 
-
-
-.. code-block::
+This sample device path consists of an ACPI Device Path Node, a PCI Device Path Node, a SCSI Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is::
 
    ACPI(PNP0A03,0)/PCI(7,0)/SCSI(2,0).
 
 
 .. list-table:: SCSI Device Path Examples
-   :name: scsi-device-path-examples-protocols-scsi-driver-models-and-bus-support
+   :name: scsi-device-path-examples
    :widths: 5 5 5 30
    :class: longtable
 
@@ -685,7 +682,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Logical Unit Number (LUN)
    * - 0x1A
      - 0x01
-     - 0xff
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x1B
      - 0x01
@@ -697,12 +694,12 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Length - 0x04 bytes
 
 
-.. _atapi-device-path-example-protocols-scsi-driver-models-and-bus-support:
+.. _atapi-device-path-example:
 
 ATAPI Device Path Example
 #########################
 
-The Table below, :ref:`atapi-device-path-examples-protocols-scsi-driver-models-and-bus-support` , shows an example device path for an ATAPI device on a desktop platform. This ATAPI device is connected to the IDE bus on Primary channel, and is configured as the Master device on the channel. The IDE bus is generated by the IDE controller that is a PCI device. It is located at PCI device number 0x1F and PCI function 0x01, and is directly attached to a PCI root bridge. 
+The Table below, :ref:`atapi` , shows an example device path for an ATAPI device on a desktop platform. This ATAPI device is connected to the IDE bus on Primary channel, and is configured as the Master device on the channel. The IDE bus is generated by the IDE controller that is a PCI device. It is located at PCI device number 0x1F and PCI function 0x01, and is directly attached to a PCI root bridge. 
 
 This sample device path consists of an ACPI Device Path Node, a PCI Device Path Node, an ATAPI Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is: 
 
@@ -715,7 +712,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
 
 
 .. list-table:: ATAPI Device Path Examples
-   :name: atapi-device-path-examples-protocols-scsi-driver-models-and-bus-support
+   :name: atapi
    :widths: 5 5 5 30
    :class: longtable
 
@@ -789,7 +786,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Logical Unit Number,LUN.
    * - 0x1A
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x1B
      - 0x01
@@ -801,22 +798,20 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Length - 0x04 bytes
 
 
-.. _fibre-channel-device-path-example-protocols-scsi-driver-models-and-bus-support:
+.. _fibre-channel-device-path-example:
 
 Fibre Channel Device Path Example
 #################################
 
-The Table below, :ref:`fibre-channel-device-path-examples-protocols-scsi-driver-models-and-bus-support`  , shows an example device path for an SCSI device that is connected to a Fibre Channel Port on a desktop platform. The Fibre Channel Port is a PCI device that is located at PCI device number 0x08 and PCI function 0x00, and is directly attached to a PCI root bridge. The Fibre Channel Port is addressed by the World Wide Number, and is assigned as X (X is a 64bit value); the SCSI device’s Logical Unit Number is 0. 
+:numref:`fibre-channel-device-path` shows an example device path for a SCSI device that is connected to a Fibre Channel Port on a desktop platform. The Fibre Channel Port is a PCI device that is located at PCI device number 0x08 and PCI function 0x00, and is directly attached to a PCI root bridge. The Fibre Channel Port is addressed by the World Wide Number, and is assigned as X (X is a 64bit value); the SCSI device’s Logical Unit Number is 0.
 
-This sample device path consists of an ACPI Device Path Node, a PCI Device Path Node, a Fibre Channel Device Path Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is:
-
-.. code-block::
+This sample device path consists of an ACPI Device Path Node, a PCI Device Path Node, a Fibre Channel Device Path Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is::
 
    ACPI(PNP0A03,0)/PCI(8,0)/Fibre(X,0).
 
 
 .. list-table:: Fibre Channel Device Path Examples
-   :name: fibre-channel-device-path-examples-protocols-scsi-driver-models-and-bus-support
+   :name: fibre-channel-device-path-examples
    :widths: 5 5 5 30
    :class: longtable
 
@@ -890,7 +885,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Fibre Channel Logical Unit Number (LUN).
    * - 0x2A
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x2B
      - 0x01
@@ -902,12 +897,12 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Length - 0x04 bytes
 
 
-.. _infiniband-device-path-example-protocols-scsi-driver-models-and-bus-support:
+.. _infiniband-device-path-example:
 
 InfiniBand Device Path Example
 ##############################
 
-The Table below, :ref:`infiniband-device-path-examples-protocols-scsi-driver-models-and-bus-support` , shows an example device path for a SCSI device in an InfiniBand Network. This SCSI device is connected to a single SCSI channel generated by a SCS Host Adapter, and the SCSI Host Adapter is an end node in the InfiniBand Network. The SCSI Host Adapter is a PCI device that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. The SCSI device is addressed by the (IOU X, IOC Y, DeviceId Z) in the InfiniBand Network. (X, Y, Z are EUI-64 compliant identifiers). 
+The Table below, :ref:`infiniband` , shows an example device path for a SCSI device in an InfiniBand Network. This SCSI device is connected to a single SCSI channel generated by a SCS Host Adapter, and the SCSI Host Adapter is an end node in the InfiniBand Network. The SCSI Host Adapter is a PCI device that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. The SCSI device is addressed by the (IOU X, IOC Y, DeviceId Z) in the InfiniBand Network. (X, Y, Z are EUI-64 compliant identifiers). 
 
 This sample device path consists of an ACPI Device Path Node, a PCI Device Path Node, an InfiniBand Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is: 
 
@@ -918,7 +913,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
 
 
 .. list-table:: InfiniBand Device Path Examples
-   :name: infiniband-device-path-examples-protocols-scsi-driver-models-and-bus-support
+   :name: infiniband
    :widths: 5 5 5 30
    :class: longtable
 
@@ -996,7 +991,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - 64bit persistent ID of the device.
    * - 0x32
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x33
      - 0x01
@@ -1008,26 +1003,22 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
      - Length - 0x04 bytes
 
 
-.. _scsi-pass-thru-device-paths-protocols-scsi-driver-models-and-bus-support:
+.. _scsi-pass-thru-device-paths:
 
 SCSI Pass Thru Device Paths
 ---------------------------
 
-An `EFI_EXT_SCSI_PASS_THRU_PROTOCOL`_  must be installed on a handle for its services to be available to UEFI drivers and applications. In addition to the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* , :ref:`efi-device-path-protocol-protocols-device-path-protocol`  must also be installed on the same handle. See :ref:`Protocols-Device-path-protocol-Protocols-Device-path-protocol`  for a detailed description of the *EFI_DEVICE_PATH_PROTOCOL* . 
+An `EFI_EXT_SCSI_PASS_THRU_PROTOCOL`_  must be installed on a handle for its services to be available to UEFI drivers and applications. In addition to the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* , :ref:`efi-device-path-protocol`  must also be installed on the same handle. See :ref:`Protocols-Device-path-protocol`  for a detailed description of the *EFI_DEVICE_PATH_PROTOCOL* . 
 
 A device path describes the location of a hardware component in a system from the processor’s point of view. This includes the list of busses that lie between the processor and the SCSI controller. The EFI Specification takes advantage of the ACPI Specification to name system components. For the following set of examples, a PCI SCSI controller is assumed. The examples will show a SCSI controller on the root PCI bus, and a SCSI controller behind a PCI-PCI bridge. In addition, an example of a multichannel SCSI controller will be shown. 
 
-See :ref:`single-channel-pci-scsi-controller-protocols-scsi-driver-models-and-bus-support`  shows an example device path for a single channel PCI SCSI controller that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node, a PCI Device Path Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is: 
-
-
-.. code-block::
+See :ref:`single-channel-pci-scsi-controller`  shows an example device path for a single channel PCI SCSI controller that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node, a PCI Device Path Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is::
 
    ACPI(PNP0A03,0)/PCI(7,0).
 
 
-
 .. list-table:: Single Channel PCI SCSI Controller
-   :name: single-channel-pci-scsi-controller-protocols-scsi-driver-models-and-bus-support
+   :name: single-channel-pci-scsi-controller
    :widths: 5 5 5 30
    :class: longtable
 
@@ -1077,7 +1068,7 @@ See :ref:`single-channel-pci-scsi-controller-protocols-scsi-driver-models-and-bu
      - PCI Device
    * - 0x12
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x13
      - 0x01
@@ -1089,16 +1080,13 @@ See :ref:`single-channel-pci-scsi-controller-protocols-scsi-driver-models-and-bu
      - Length - 0x04 bytes
 
 
-The Table below, :ref:`single-channel-pci-scsi-controller-behind-a-pci-bridge-protocols-scsi-driver-models-and-bus-support` , shows an example device path for a single channel PCI SCSI controller that is located behind a PCI to PCI bridge at PCI device number 0x07 and PCI function 0x00. The PCI to PCI bridge is directly attached to a PCI root bridge, and it is at PCI device number 0x05 and PCI function 0x00. This device path consists of an ACPI Device Path Node, two PCI Device Path Nodes, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root
-Bridge. The shorthand notation for this device path is:
-
-.. code-block::
+The Table below, :ref:`single-channel-pci-scsi-controller-behind-a-pci-bridge` , shows an example device path for a single channel PCI SCSI controller that is located behind a PCI to PCI bridge at PCI device number 0x07 and PCI function 0x00. The PCI to PCI bridge is directly attached to a PCI root bridge, and it is at PCI device number 0x05 and PCI function 0x00. This device path consists of an ACPI Device Path Node, two PCI Device Path Nodes, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is::
 
    ACPI(PNP0A03,0)/PCI(5,0)/PCI(7,0).
 
 
 .. list-table:: Single Channel PCI SCSI Controller Behind a PCI Bridge
-   :name: single-channel-pci-scsi-controller-behind-a-pci-bridge-protocols-scsi-driver-models-and-bus-support
+   :name: single-channel-pci-scsi-controller-behind-a-pci-bridge
    :widths: 5 5 5 30
    :class: longtable
 
@@ -1168,7 +1156,7 @@ Bridge. The shorthand notation for this device path is:
      - PCI Device
    * - 0x18
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x19
      - 0x01
@@ -1180,11 +1168,7 @@ Bridge. The shorthand notation for this device path is:
      - Length - 0x04 bytes
 
 
-The Table below shows an example device path for channel #3 of a four channel PCI SCSI controller that is located behind a PCI to PCI bridge at PCI device number 0x07 and PCI function 0x00. The PCI to PCI bridge is directly attached to a PCI root bridge, and it is at PCI device number 0x05 and PCI function 0x00. This device path consists of an ACPI Device Path Node, two PCI Device Path Nodes, a Controller Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation of the device paths for all four of the SCSI channels are listed below.  The Table, below, *Channel #3 of a PCI SCSI Controller behind a PCIBridge*  shows the last device path listed.
-
-.. TODO check link at start of above paragraph
-
-.. code-block::
+:numref:`channel-3-pci-scsi-controller-behind-a-pci-bridge` shows an example device path for channel #3 of a four channel PCI SCSI controller that is located behind a PCI to PCI bridge at PCI device number 0x07 and PCI function 0x00. The PCI to PCI bridge is directly attached to a PCI root bridge, and it is at PCI device number 0x05 and PCI function 0x00. This device path consists of an ACPI Device Path Node, two PCI Device Path Nodes, a Controller Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation of the device paths for all four of the SCSI channels are listed below::
 
    ACPI(PNP0A03,0)/PCI(5,0)/PCI(7,0)/Ctrl(0)
    ACPI(PNP0A03,0)/PCI(5,0)/PCI(7,0)/Ctrl(1)
@@ -1192,9 +1176,10 @@ The Table below shows an example device path for channel #3 of a four channel PC
    ACPI(PNP0A03,0)/PCI(5,0)/PCI(7,0)/Ctrl(3)
 
 
+The following table shows the last device path listed.
 
 .. list-table:: Channel #3 of a PCI SCSI Controller behind a PCIBridge
-   :name: channel-3-pci-scsi-controller-behind-a-pci-bridge-protocols-scsi-driver-models-and-bus-support
+   :name: channel-3-pci-scsi-controller-behind-a-pci-bridge
    :widths: 5 5 5 30
    :class: longtable
 
@@ -1280,7 +1265,7 @@ The Table below shows an example device path for channel #3 of a four channel PC
      - Controller Number
    * - 0x20
      - 0x01
-     - 0xFF
+     - 0x7F
      - Generic Device Path Header - Type End of Hardware Device Path
    * - 0x21
      - 0x01
@@ -1300,7 +1285,7 @@ Extended SCSI Pass Thru Protocol
 This section defines the Extended SCSI Pass Thru Protocol. This protocol allows information about a SCSI channel to be collected, and allows SCSI Request Packets to be sent to any SCSI devices on a SCSI channel even if those devices are not boot devices. This protocol is attached to the device handle of each SCSI channel in a system that the protocol supports, and can be used for diagnostics. It may also be used to build a Block I/O driver for SCSI hard drives and SCSI CD-ROM or DVD drives to allow those devices to become boot devices. As ATAPI cmds are derived from SCSI cmds, the above statements also are applicable for ATAPI devices attached to a ATA controller. Packet-based commands(ATAPI cmds) would be sent to ATAPI devices only through the Extended SCSI Pass Thru Protocol.
 
 
-.. _efi-ext-scsi-pass-thru-protocol-protocols-scsi-driver-models-and-bus-support:
+.. _efi-ext-scsi-pass-thru-protocol:
 
 EFI_EXT_SCSI_PASS_THRU_PROTOCOL
 ###############################
@@ -1342,7 +1327,7 @@ Provides services that allow SCSI Pass Thru commands to be sent to SCSI devices 
 **Parameters**
 
 Mode
-  A pointer to the *EFI_EXT_SCSI_PASS_THRU_MODE* data for this SCSI channel. *EFI_EXT_SCSI_PASS_THRU_MODE* is defined in “Related Definitions” below.
+  A pointer to the *EFI_EXT_SCSI_PASS_THRU_MODE* data for this SCSI channel. *EFI_EXT_SCSI_PASS_THRU_MODE* is defined in "Related Definitions" below.
 
 PassThru
   Sends a SCSI Request Packet to a SCSI device that is Connected to the SCSI channel. See the `EFI_EXT_SCSI_PASS_THRU_PROTOCOL.PassThru()`_ function description.
@@ -1371,7 +1356,7 @@ AdapterId
   The Target ID of the host adapter on the SCSI channel.
 
 Attributes
-  Additional information on the attributes of the SCSI channel. See “Related Definitions” below for the list of possible attributes.
+  Additional information on the attributes of the SCSI channel. See "Related Definitions" below for the list of possible attributes.
 
 IoAlign
   Supplies the alignment requirement for any buffer used in a data transfer. *IoAlign* values of 0 and 1 mean that the buffer can be placed anywhere in memory. Otherwise, *IoAlign* must be a power of 2, and the requirement is that the start address of a buffer must be evenly divisible by *IoAlign* with no remainder.
@@ -1461,7 +1446,7 @@ Lun
   The LUN of the SCSI device to send the SCSI Request Packet.
 
 Packet
-  A pointer to the SCSI Request Packet to send to the SCSI device specified by *Target* and *Lun* . See “Related Definitions” below for a description of *EFI_EXT_SCSI_PASS_THRU_SCSI_REQUEST_PACKET* .
+  A pointer to the SCSI Request Packet to send to the SCSI device specified by *Target* and *Lun* . See "Related Definitions" below for a description of *EFI_EXT_SCSI_PASS_THRU_SCSI_REQUEST_PACKET* .
 
 Event
   If nonblocking I/O is not supported then *Event* is ignored, and blocking I/O is performed. If *Event* is *NULL* , then blocking I/O is performed. If *Event* is not *NULL* and non blocking I/O is supported, then nonblocking I/O is performed, and *Event* will be signaled when the SCSI Request Packet completes.
@@ -1603,7 +1588,7 @@ If *EFI_NOT_READY, EFI_INVALID_PARAMETER* or *EFI_UNSUPPORTED* is returned, then
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1622,7 +1607,7 @@ If *EFI_NOT_READY, EFI_INVALID_PARAMETER* or *EFI_UNSUPPORTED* is returned, then
      - A timeout occurred while waiting for the SCSI Request Packet to execute. See *HostAdapterStatus, TargetStatus, SenseDataLength,* and *SenseData* in that order for additional status information.
 
 
-.. _efi-ext-scsi-pass-thru-protocol-getnexttargetlun-protocols-scsi-driver-models-and-bus-support:
+.. _efi-ext-scsi-pass-thru-protocol-getnexttargetlun:
 
 
 EFI_EXT_SCSI_PASS_THRU_PROTOCOL.GetNextTargetLun()
@@ -1672,8 +1657,8 @@ If *Target* and *Lun* are the Target ID and LUN of the last SCSI device on the S
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1684,7 +1669,7 @@ If *Target* and *Lun* are the Target ID and LUN of the last SCSI device on the S
      - *Target array* is not all *0xFF* ’s, and *Target* and *Lun* were not returned on a previous call to *GetNextTargetLun()* .
 
 
-.. _efi-ext-scsi-pass-thru-protocol-builddevicepath-protocols-scsi-driver-models-and-bus-support:
+.. _efi-ext-scsi-pass-thru-protocol-builddevicepath:
 
 
 EFI_EXT_SCSI_PASS_THRU_PROTOCOL.BuildDevicePath()
@@ -1732,8 +1717,8 @@ The *EFI_EXT_SCSI_PASS_THRU_PROTOCOL.BuildDevicePath()* function allocates and b
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1746,7 +1731,7 @@ The *EFI_EXT_SCSI_PASS_THRU_PROTOCOL.BuildDevicePath()* function allocates and b
      - There are not enough resources to allocate DevicePath.
 
 
-.. _efi-ext-scsi-pass-thru-protocol-gettargetlun-protocols-scsi-driver-models-and-bus-support:
+.. _efi-ext-scsi-pass-thru-protocol-gettargetlun:
 
 
 EFI_EXT_SCSI_PASS_THRU_PROTOCOL.GetTargetLun()
@@ -1800,8 +1785,8 @@ If *DevicePath* is a device path node type that the SCSI Pass Thru driver suppor
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1818,7 +1803,7 @@ If *DevicePath* is a device path node type that the SCSI Pass Thru driver suppor
      - A valid translation from *DevicePath* to a Target ID and LUN  does not exist.
 
 
-.. _efi-ext-scsi-pass-thru-protocol-resetchannel-protocols-scsi-driver-models-and-bus-support:
+.. _efi-ext-scsi-pass-thru-protocol-resetchannel:
 
 EFI_EXT_SCSI_PASS_THRU_PROTOCOL.ResetChannel()
 ##############################################
@@ -1857,8 +1842,8 @@ If a timeout occurs during the execution of the channel reset operation, then *E
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1871,7 +1856,7 @@ If a timeout occurs during the execution of the channel reset operation, then *E
      - A timeout occurred while attempting to reset the SCSI channel.
 
 
-.. _efi-ext-scsi-pass-thru-protocol-resettargetlun-protocols-scsi-driver-models-and-bus-support:
+.. _efi-ext-scsi-pass-thru-protocol-resettargetlun:
 
 EFI_EXT_SCSI_PASS_THRU_PROTOCOL.ResetTargetLun()
 ################################################
@@ -1922,8 +1907,8 @@ If the logical unit reset operation is completed, then *EFI_SUCCESS* is returned
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The SCSI device specified by *Target* and *Lun* was reset
@@ -1937,7 +1922,7 @@ If the logical unit reset operation is completed, then *EFI_SUCCESS* is returned
      - A timeout occurred while attempting to reset the SCSI device  specified by *Target* and *Lun* .
 
 
-.. _efi-ext-scsi-pass-thru-protocol-getnexttarget-protocols-scsi-driver-models-and-bus-support:
+.. _efi-ext-scsi-pass-thru-protocol-getnexttarget:
 
 EFI_EXT_SCSI_PASS_THRU_PROTOCOL.GetNextTarget()
 ###############################################
@@ -1982,8 +1967,8 @@ If *Target* is the Target ID of the last SCSI device on the SCSI channel, then *
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

@@ -1,10 +1,9 @@
-
-.. _protocols-iscsi-boot-protocols-iscsi-boot:
+.. _protocols-iscsi-boot:
 
 Protocols — iSCSI Boot 
 =======================
 
-.. _overview-protocols-iscsi-boot
+.. _protocols-iscsi-boot-overview:
 
 Overview
 --------
@@ -14,7 +13,7 @@ The iSCSI protocol defines a transport for SCSI data over TCP/IP. It also provid
 Similar to other existing mass storage protocols like Fibre Channel and parallel SCSI, boot over iSCSI is an important functionality. This document will attempt to capture the various cases for iSCSI boot and common up with generic EFI protocol changes to address them.
 
 
-.. _iscsi-uefi-driver-layering-protocols-iscsi-boot:
+.. _iscsi-uefi-driver-layering:
 
 iSCSI UEFI Driver Layering
 ##########################
@@ -38,7 +37,7 @@ EFI iSCSI Initiator Name Protocol
 This protocol sets and obtains the iSCSI Initiator Name. The iSCSI Initiator Name protocol builds a default iSCSI name. The iSCSI name configures using the programming interfaces defined below. Successive configuration of the iSCSI initiator name overwrites the previously existing name. Once overwritten, the previous name will not be retrievable. Setting an iSCSI name string that is zero length is illegal. The maximum size of the iSCSI Initiator Name is 224 bytes (including the **NULL** terminator).
 
 
-.. _efi-iscsi-initiator-name-protocol-protocols-iscsi-boot:
+.. _efi_iscsi_initiator_name_protocol:
 
 EFI_ISCSI_INITIATOR_NAME_PROTOCOL
 #################################
@@ -82,7 +81,7 @@ Set
 The *EFI_ISCSI_INIT_NAME_PROTOCOL* provides the ability to get and set the iSCSI Initiator Name.
 
 
-.. _efi-iscsi-initiator-name-protocol-get-protocols-iscsi-boot:
+.. _efi-iscsi-initiator-name-protocol-get:
 
 EFI_ISCSI_INITIATOR_NAME_PROTOCOL. Get()
 ########################################
@@ -125,7 +124,7 @@ This function will retrieve the iSCSI Initiator Name from Non-volatile memory.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -140,7 +139,7 @@ This function will retrieve the iSCSI Initiator Name from Non-volatile memory.
      - The iSCSI initiator name could not be retrieved due to a hardware error.
 
 
-.. _efi-iscsi-initiator-name-protocol-set-protocols-iscsi-boot:
+.. _efi-iscsi-initiator-name-protocol-set:
 
 
 EFI_ISCSI_INITIATOR_NAME_PROTOCOL.Set()
@@ -183,8 +182,8 @@ This function will set the iSCSI Initiator Name into Non-volatile memory.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

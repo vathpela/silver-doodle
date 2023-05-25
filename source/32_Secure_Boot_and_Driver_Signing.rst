@@ -1,9 +1,7 @@
-
-.. _secure-boot-and-driver-signing-secure-boot-and-driver-signing:
+.. _secure-boot-and-driver-signing:
 
 Secure Boot and Driver Signing
 ==============================
-
 
 .. _secure-bootsecure-boot-and-driver-signing:
 
@@ -13,7 +11,7 @@ Secure Boot
 This protocol is intended to provide access for generic authentication information associated with specific device paths. The authentication information is configurable using the defined interfaces. Successive configuration of the authentication information will overwrite the previously configured information. Once overwritten, the previous authentication information will not be retrievable. 
 
 
-.. _efi-authentication-info-protocol-secure-boot-and-driver-signing:
+.. _efi-authentication-info-protocol:
 
 EFI_AUTHENTICATION_INFO_PROTOCOL
 ################################
@@ -57,7 +55,7 @@ Set()
 The *EFI_AUTHENTICATION_INFO_PROTOCOL* provides the ability to get and set the authentication information associated with the controller handle.
 
 
-.. _efi-authentication-info-protocol-get-secure-boot-and-driver-signing:
+.. _efi-authentication-info-protocol-get:
 
 EFI_AUTHENTICATION_INFO_PROTOCOL.Get()
 ######################################
@@ -98,10 +96,10 @@ Buffer
 This function retrieves the Authentication Node for a given controller handle.   
 
 
-**Status Codes Returned**    
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -112,7 +110,7 @@ This function retrieves the Authentication Node for a given controller handle.
      - The authentication information could not be retrieved due to a hardware error.
 
 
-.. _efi-authentication-info-protocol-set-secure-boot-and-driver-signing:
+.. _efi-authentication-info-protocol-set:
 
 EFI_AUTHENTICATION_INFO_PROTOCOL.Set()
 ######################################
@@ -155,8 +153,8 @@ This function sets the authentication information for a given controller handle.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Successfully set the Authentication node information for the given *ControllerHandle*.
@@ -169,7 +167,7 @@ This function sets the authentication information for a given controller handle.
 
 
 
-.. _authentication-node-structure-secure-boot-and-driver-signing
+.. _authentication-nodes:
 
 Authentication Nodes
 ####################
@@ -177,7 +175,7 @@ Authentication Nodes
 The authentication node is associated with specific controller paths. There can be various types of authentication nodes, each describing a particular authentication method and associated properties.
 
 
-.. _generic-authentication-node-structure-secure-boot-and-driver-signing
+.. _generic-authentication-node-structures:
 
 Generic Authentication Node Structures
 ######################################
@@ -211,7 +209,11 @@ An authentication node is a variable length binary structure that is made up of 
 
 All Authentication Nodes are byte-packed data structures that may appear on any byte boundary. All code references to Authentication Nodes must assume all fields are UNALIGNED. Since every Authentication Node contains a length field in a known place, it is possible to traverse Authentication Node of unknown type.
 
+
+.. _chap-using-radius-authentication-node:
+
 CHAP (using RADIUS) Authentication Node
+#######################################
 
 This Authentication Node type defines the CHAP authentication using RADIUS information.
 
@@ -228,8 +230,8 @@ This Authentication Node type defines the CHAP authentication using RADIUS infor
 **Node Definition**
 
 .. list-table:: CHAP Authentication Node Structure using RADIUS
-   :widths:15 15 15 45
-   :name: chap-authentication-node-structure-using-radius-secure-boot-and-driver-signing
+   :widths: 20,15,15,50
+   :name: chap-authentication-node-structure-using-radius
    :class: longtable
 
    * - **Mnemonic**
@@ -330,13 +332,9 @@ This Authentication Node type defines CHAP using local database information.
 
 **Node Definition**
 
-.. _chap-authentication-node-structure-using-local-database:
-
-
-
 .. list-table:: CHAP Authentication Node Structure using Local Database
    :widths: 15 15 15 45
-   :name: chap-authentication-node-structure-using-local-database-secure-boot-and-driver-signing
+   :name: chap-authentication-node-structure-using-local-database
    :class: longtable
 
    * - Mnemonic
@@ -421,7 +419,7 @@ This Authentication Node type defines CHAP using local database information.
 | Reverse CHAP Secret Reverse CHAP secret 
 
 
-.. _uefi-driver-signing-overview-secure-boot-and-driver-signing:
+.. _uefi-driver-signing-overview:
 
 UEFI Driver Signing Overview
 ----------------------------
@@ -429,7 +427,7 @@ UEFI Driver Signing Overview
 This section describes a means of generating a digital signature for a UEFI executable, embedding that digital signature within the UEFI executable and verifying that the digital signature is from an authorized source. The UEFI specification provides a standard format for executables. These executables may be located on un-secured media (such as a hard drive or unprotected flash device) or may be delivered via a un-secured transport layer (such as a network) or originate from a un-secured port (such as ExpressCard device or USB device). In each of these cases, the system provider may decide to authenticate either the origin of the executable or its integrity (i.e., it has not been tampered with). This section describes a means of doing so.
 
 
-.. _digital-signatures-secure-boot-and-driver-signing:
+.. _digital-signatures:
 
 Digital Signatures
 ##################
@@ -439,7 +437,7 @@ As a rule, digital signatures require two pieces: the data (often referred to as
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-2.png
    :width: 80% 
-   :name: creating-a-digital-signature-secure-boot-and-driver-signing
+   :name: creating-a-digital-signature
 
    Creating A Digital Signature
 
@@ -450,12 +448,12 @@ In order to verify a signature, two pieces of data are required: the original me
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-3.png 
    :width: 80%
-   :name: veriying-a-digital-signature-secure-boot-and-driver-signing
+   :name: veriying-a-digital-signature
 
    Veriying a Digital Signature
 
 
-.. _embedded-signatures-secure-boot-and-driver-signing:
+.. _embedded-signatures:
 
 Embedded Signatures
 ###################
@@ -464,8 +462,8 @@ The signatures used for digital signing of UEFI executables are embedded directl
 
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-4.png
-   :width: 120%
-   :name: embedded-digital-certificates-secure-boot-and-driver-signing
+   :width: 75%
+   :name: embedded-digital-certificates
 
    Embedded Digital Certificates
 
@@ -473,7 +471,7 @@ The signatures used for digital signing of UEFI executables are embedded directl
 Within the PE/COFF optional header is a data directory. The 5th entry, if filled, points to a list of certificates. Normally, these certificates are appended to the end of the file.
 
 
-.. _creating-image-digests-from-images-secure-boot-and-driver-signing:
+.. _creating-image-digests-from-images:
 
 Creating Image Digests from Images
 ##################################
@@ -481,7 +479,7 @@ Creating Image Digests from Images
 One of the pieces required for creating a digital signature is the image digest. For a detailed description on how to create image digests from PE/COFF images, refer to the "Creating the PE Image Hash" section of the Microsoft Authenticode Format specification (see References). 
 
 
-.. _code-definitions-secure-boot-and-driver-signing:
+.. _uefi-driver-signing-overview-code-definitions:
 
 Code Definitions
 ################
@@ -489,7 +487,7 @@ Code Definitions
 This section describes data structures used for signing UEFI executables.
 
 
-.. _win-certificate-secure-boot-and-driver-signing:
+.. _win-certificate:
 
 WIN_CERTIFICATE
 $$$$$$$$$$$$$$$
@@ -546,12 +544,12 @@ This structure is the certificate header. There may be zero or more certificates
 
 These certificates can be validated using the contents of the signature database described in  `Signature Database`_ . The following table illustrates the relationship between the certificates and the signature types in the database.
 
-**NOTE**: *In the case of a* WIN_CERT_TYPE_PKCS_SIGNED_DATA (*or* WIN_CERT_TYPE_EFI_GUID *where* CertType = EFI_CERT_TYPE_PKCS7_GUID) *certificate, a match can occur against an entry in the authorized signature database (or the forbidden signature database;*  `UEFI Image Variable GUID & Variable Name`_ ) *at any level of the chain of X.509 certificates present in the certificate, and matches can occur against any of the applicable signature types defined in* ( :ref:`firmware-os-key-exchange-passing-public-keys-secure-boot-and-driver-signing` .  
+**NOTE**: *In the case of a* WIN_CERT_TYPE_PKCS_SIGNED_DATA (*or* WIN_CERT_TYPE_EFI_GUID *where* CertType = EFI_CERT_TYPE_PKCS7_GUID) *certificate, a match can occur against an entry in the authorized signature database (or the forbidden signature database;*  `UEFI Image Variable GUID & Variable Name`_ ) *at any level of the chain of X.509 certificates present in the certificate, and matches can occur against any of the applicable signature types defined in* ( :ref:`firmware-os-key-exchange-passing-public-keys` .  
 
 
 
 .. list-table:: PE/COFF Certificates Types and UEFI Signature Database Certificate Types
-   :name: pe-coff-certificates-types-and-uefi-signature-database-certificate-types-secure-boot-and-driver-signing
+   :name: pe-coff-certificates-types-and-uefi-signature-database-certificate-types
    :widths: 45 45
    :class: longtable
 
@@ -586,7 +584,7 @@ These certificates can be validated using the contents of the signature database
        | In this case, the database contains the hash of the image.
 
 
-.. _win-certificate-efi-pkc51-15-secure-boot-and-driver-signing:
+.. _win-certificate-efi-pkc51-15:
 
 WIN_CERTIFICATE_EFI_PKCS1_15
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -612,7 +610,7 @@ Hdr
   This is the standard *WIN_CERTIFICATE* header, where *wCertificateType* is set to *WIN_CERT_TYPE_EFI_PKCS1_15*.
 
 HashAlgorithm
-  This is the hashing algorithm which was performed on the UEFI executable when creating the digital signature. It is one of the enumerated values pre-defined in :ref:`efi-hash-algorithms-secure-technologies`. See *EFI_HASH_ALGORITHM_x*.
+  This is the hashing algorithm which was performed on the UEFI executable when creating the digital signature. It is one of the enumerated values pre-defined in :ref:`efi-hash-algorithms`. See *EFI_HASH_ALGORITHM_x*.
 
 Signature
   This is the actual digital signature. The size of the signature is the same size as the key (2048-bit key is 256 bytes) and can be determined by subtracting the length of the other parts of this header from the total length of the certificate as found in *Hdr.dwLength*.    
@@ -624,7 +622,7 @@ The *WIN_CERTIFICATE_UEFI_PKCS1_15* structure is derived from *WIN_CERTIFICATE* 
 
 
 
-.. _win-certificate-uefi-guid-secure-boot-and-driver-signing:
+.. _win-certificate-uefi-guid:
 
 WIN_CERTIFICATE_UEFI_GUID
 $$$$$$$$$$$$$$$$$$$$$$$$$
@@ -689,7 +687,7 @@ The *WIN_CERTIFICATE_UEFI_GUID* certificate type allows new types of certificate
 -  If *CertType* is *EFI_CERT_TYPE_PKCS7_GUID* then the *CertData* component shall contain a DER-encoded PKCS #7 version 1.5 [RFC2315] *SignedData* value.
 
 
-.. _firmware-os-key-exchange-creating-trust-relationships-secure-boot-and-driver-signing:
+.. _firmware-os-key-exchange-creating-trust-relationships:
 
 Firmware/OS Key Exchange: Creating Trust Relationships
 -------------------------------------------------------
@@ -697,13 +695,10 @@ Firmware/OS Key Exchange: Creating Trust Relationships
 This section describes a means of creating a trust relationship between the platform owner, the platform firmware, and an operating system. This trust relationship enables the platform firmware and one or more operating systems to exchange information in a secure manner. The trust relationship uses two types of asymmetric key pairs:
 
 **Platform Key (PK)**
-   The platform key establishes a trust relationship between the platform owner 
-   and the platform firmware. The platform owner enrolls the public half of the key (PKpub) into the platform firmware. The platform owner can later use the private half of the key (PKpriv) to change platform ownership or to enroll a Key Exchange Key. For UEFI, the recommended Platform Key format is RSA-2048. See “Enrolling The Platform Key” and “Clearing The Platform Key” for more information. 
-
+   The platform key establishes a trust relationship between the platform owner and the platform firmware. The platform owner enrolls the public half of the key (PKpub) into the platform firmware. The platform owner can later use the private half of the key (PKpriv) to change platform ownership or to enroll a Key Exchange Key. See "Enrolling The Platform Key" and "Clearing The Platform Key" for more information. 
 
 **Key Exchange Key (KEK)**  
-   Key exchange keys establish a trust relationship between the operating system and the platform firmware. Each operating system (and potentially, each 3rd party application which need to communicate with platform firmware) enrolls a public key (KEKpub) into the platform firmware. See “Enrolling Key Exchange Keys” for more information.
-
+   Key exchange keys establish a trust relationship between the operating system and the platform firmware. Each operating system (and potentially, each 3rd party application which need to communicate with platform firmware) enrolls a public key (KEKpub) into the platform firmware. See "Enrolling Key Exchange Keys" for more information.
 
 While no Platform Key is enrolled, the SetupMode variable *shall* be equal to 1. While SetupMode == 1, the platform firmware *shall not* require authentication in order to modify the Platform Key, Key Enrollment Key, OsRecoveryOrder, OsRecovery####, and image security databases. 
 
@@ -733,72 +728,72 @@ Secure Boot Mode transitions to User Mode or Deployed Mode shall take effect imm
 
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-5.png
-   :width: 120%
-   :name: secure-boot-modes-secure-boot-and-driver-signing 
+   :width: 75%
+   :name: secure-boot-modes 
 
    Secure Boot Modes
 
 
-.. _enrolling-the-platform-key-secure-boot-and-driver-signing:
+.. _enrolling-the-platform-key:
 
 Enrolling The Platform Key
 ##########################
 
-The platform owner enrolls the public half of the Platform Key (PKpub) by calling the UEFI Boot Service *SetVariable()* as specified in :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services`. If the platform is in setup mode, then the new PKpub may be signed with its PKpriv counterpart. If the platform is in user mode, then the new PKpub must be signed with the current PKpriv. When the platform is in setup mode, a successful enrollment of a Platform Key shall cause the platform to immediately transition to user mode. 
+The platform owner enrolls the public half of the Platform Key (PKpub) by calling the UEFI Boot Service *SetVariable()* as specified in :ref:`using-the-efi-variable-authentication-3-descriptor`. If the platform is in setup mode, then the new PKpub may be signed with its PKpriv counterpart. If the platform is in user mode, then the new PKpub must be signed with the current PKpriv. When the platform is in setup mode, a successful enrollment of a Platform Key shall cause the platform to immediately transition to user mode. 
 
 The authenticated PK variable can always be read but can only be written if the platform is in setup mode, or if the platform is in user mode and the provided PKpub is signed with the current PKpriv. 
 
-The name and GUID of the Platform Key variable are specified in :ref:`globally-defined-variables-boot-manager` “Globally Defined Variables” The variable has the format of a signature database as described in “Signature Database” below, with exactly one entry. 
+The name and GUID of the Platform Key variable are specified in :ref:`globally-defined-variables` "Globally Defined Variables" The variable has the format of a signature database as described in "Signature Database" below, with exactly one entry. 
 
-The platform vendor may provide a default PKpub in the PKDefault variable described in  :ref:`globally-defined-variables-boot-manager`. This variable is formatted identically to the Platform Key variable. If present, this key may optionally be used as the public half of the Platform Key when transitioning from setup mode to user mode. If so, it may be read, placed within an *EFI_VARIABLE_AUTHENTICATION2* structure and copied to the Platform Key variable using the *SetVariable()* call.
+The platform vendor may provide a default PKpub in the PKDefault variable described in  :ref:`globally-defined-variables`. This variable is formatted identically to the Platform Key variable. If present, this key may optionally be used as the public half of the Platform Key when transitioning from setup mode to user mode. If so, it may be read, placed within an *EFI_VARIABLE_AUTHENTICATION2* structure and copied to the Platform Key variable using the *SetVariable()* call.
 
 
-.. _clearing-the-platform-key-secure-boot-and-driver-signing:
+.. _clearing-the-platform-key:
 
 Clearing The Platform Key
 #########################
 
-The platform owner clears the public half of the Platform Key (PKpub) by deleting the Platform Key variable using UEFI Runtime Service *SetVariable()*. The data buffer submitted to the *SetVariable()* must be signed with the current PKpriv;   :ref:`exception-for-machine-check-init-and-nmi-services-runtime-services` for details. The name and GUID of the Platform Key variable are specified in  :ref:`globally-defined-variables-boot-manager`, “Globally Defined Variables” The platform key may also be cleared using a secure platform-specific method. When platform key is cleared, the global variable SetupMode must also be updated to 1.
+The platform owner clears the public half of the Platform Key (PKpub) by deleting the Platform Key variable using UEFI Runtime Service *SetVariable()*. The data buffer submitted to the *SetVariable()* must be signed with the current PKpriv;   :ref:`exception-for-machine-check-init-and-nmi` for details. The name and GUID of the Platform Key variable are specified in  :ref:`globally-defined-variables`, "Globally Defined Variables" The platform key may also be cleared using a secure platform-specific method. When platform key is cleared, the global variable SetupMode must also be updated to 1.
 
 
-.. _transitioning-to-audit-mode-secure-boot-and-driver-signing:
+.. _transitioning-to-audit-mode:
 
 Transitioning to Audit Mode
 ###########################
 
 To enter Audit Mode, a new UEFI variable AuditMode is set to 1. Entering Audit Mode has the side effect of changing SetupMode == 1, PK is cleared, and the new DeployedMode == 0.
 
-**NOTE**: *The AuditMode variable is only writable before* ExitBootServices() *is called when the system is* **not** *in Deployed Mode*. See :ref:`secure-boot-modes-secure-boot-and-driver-signing`  *for more details.*
+**NOTE**: *The AuditMode variable is only writable before* ExitBootServices() *is called when the system is* **not** *in Deployed Mode*. See :ref:`secure-boot-modes`  *for more details.*
 
 
-.. _transitioning-to-deployed-mode-secure-boot-and-driver-signing:
+.. _transitioning-to-deployed-mode:
 
 Transitioning to Deployed Mode
 ##############################
 
-To enter Deployed Mode from Audit Mode, set the variable PK. To enter Deployed Mode from User Mode, set the variable DeployedMode to 1. This transition takes effect immediately with no reset required. Entering Deployed Mode has the side effect of changing SetupMode == 0, AuditMode == 0 and is made read-only, and DeployedMode == 1 and is made read-only. See :ref:`secure-boot-modes-secure-boot-and-driver-signing`  for more details.
+To enter Deployed Mode from Audit Mode, set the variable PK. To enter Deployed Mode from User Mode, set the variable DeployedMode to 1. This transition takes effect immediately with no reset required. Entering Deployed Mode has the side effect of changing SetupMode == 0, AuditMode == 0 and is made read-only, and DeployedMode == 1 and is made read-only. See :ref:`secure-boot-modes`  for more details.
 
 
-.. _enrolling-key-exchange-keys-secure-boot-and-driver-signing:
+.. _enrolling-key-exchange-keys:
 
 Enrolling Key Exchange Keys
 ###########################
 
 Key exchange keys are stored in a signature database as described in "Signature Database" below. The signature database is stored as an authenticated UEFI variable. 
 
-The platform owner enrolls the key exchange keys by either calling *SetVariable()* as specified in  :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services`  with the *EFI_VARIABLE_APPEND_WRITE* attribute set and the *Data* parameter containing the new key(s), or by reading the database using *GetVariable(),* appending the new key exchange key to the existing keys and then writing the database using *SetVariable()* as specified in  :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services`  without the *EFI_VARIABLE_APPEND_WRITE* attribute set. 
+The platform owner enrolls the key exchange keys by either calling *SetVariable()* as specified in  :ref:`using-the-efi-variable-authentication-3-descriptor`  with the *EFI_VARIABLE_APPEND_WRITE* attribute set and the *Data* parameter containing the new key(s), or by reading the database using *GetVariable(),* appending the new key exchange key to the existing keys and then writing the database using *SetVariable()* as specified in  :ref:`using-the-efi-variable-authentication-3-descriptor`  without the *EFI_VARIABLE_APPEND_WRITE* attribute set. 
 
 The authenticated UEFI variable that stores the key exchange keys (KEKs) can always be read but only be written if:
 
 -   The platform is in user mode and the provided variable data is signed with the current PK\ :sub:`priv`\ ; *or* if
 
--   The platform is in setup mode (in this case the variable can be written without a signature validation, but the *SetVariable()* call needs to be formatted in accordance with the procedure for authenticated variables in :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services`)
+-   The platform is in setup mode (in this case the variable can be written without a signature validation, but the *SetVariable()* call needs to be formatted in accordance with the procedure for authenticated variables in :ref:`using-the-efi-variable-authentication-3-descriptor`)
 
 
-The name and GUID of the Key Exchange Key variable are specified in :ref:`globally-defined-variables-boot-manager`, “Globally Defined Variables.” The platform vendor may provide a default set of Key Exchange Keys in the KEKDefault variable described in :ref:`globally-defined-variables-boot-manager`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of Key Exchange Keys. If any are to be used, they may be parsed from the variable and enrolled as described above.
+The name and GUID of the Key Exchange Key variable are specified in :ref:`globally-defined-variables`, "Globally Defined Variables." The platform vendor may provide a default set of Key Exchange Keys in the KEKDefault variable described in :ref:`globally-defined-variables`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of Key Exchange Keys. If any are to be used, they may be parsed from the variable and enrolled as described above.
 
 
-.. _platform-firmware-key-storage-requirements-secure-boot-and-driver-signing:
+.. _platform-firmware-key-storage-requirements:
 
 Platform Firmware Key Storage Requirements
 ##########################################
@@ -823,7 +818,7 @@ Key Exchange Keys:
 
 
 
-.. _firmware-os-key-exchange-passing-public-keys-secure-boot-and-driver-signing:
+.. _firmware-os-key-exchange-passing-public-keys:
 
 Firmware/OS Key Exchange: Passing Public Keys
 -----------------------------------------------
@@ -847,13 +842,12 @@ the subject of spoofing as the malicious code has access
 to the key exchange key.
 
 
-.. _signature-database-secure-boot-and-driver-signing:
+.. _signature-database:
 
 Signature Database
 ##################
 
-
-.. _efi-signature-data-secure-boot-and-driver-signing:
+.. _efi-signature-data:
 
 EFI_SIGNATURE_DATA
 $$$$$$$$$$$$$$$$$$
@@ -921,7 +915,7 @@ Each signature has an owner *SignatureOwner,* which is a GUID identifying the ag
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-6.png
    :width: 80%
-   :name: signature-lists-secure-boot-and-driver-signing
+   :name: signature-lists
 
    Signature Lists
 
@@ -983,7 +977,7 @@ This identifies a signature containing a RSA-2048 signature of a SHA-1 hash. The
      { 0x87, 0xb5, 0xab, 0x15, 0x5c, 0x2b, 0xf0, 0x72 } };
   
 
-This identifies a signature based on a DER-encoded X.509 certificate. If the signature is an X.509 certificate then verification of the signature of an image should validate the public key certificate in the image using certificate path verification, up to this X.509 certificate as a trusted root. The *SignatureHeader* size shall always be 0. The *SignatureSize* may vary but shall always be 16 (size of the *SignatureOwner* component) + the size of the certificate itself.
+This identifies a signature based on a DER-encoded X.509 certificate. If the signature is an X.509 certificate then verification of the signature of an image should validate the public key certificate in the image using certificate path verification, up to this X.509 certificate as a trusted root. If the signature is in a device signature variable, this signature is one root certificate authority (CA) certificate or an intermediate certificate for the device. The *SignatureHeader* size shall always be 0. The *SignatureSize* may vary but shall always be 16 (size of the *SignatureOwner* component) + the size of the certificate itself.
 
 **NOTE**: *This means that each certificate will normally be in a separate* EFI_SIGNATURE_LIST.
 
@@ -1044,7 +1038,7 @@ ToBeSignedHash
 TimeOfRevocation
   The time that the certificate shall be considered to be revoked. 
 
-  This identifies a signature containing the SHA256 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 48 bytes for an *EFI_CERT_X509_SHA256* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
+  This identifies a signature containing the SHA256 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. If the signature is in a device signature variable, this signature is a SHA256 hash of a root certificate authority (CA) certificate or an intermediate certificate for the device. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 48 bytes for an *EFI_CERT_X509_SHA256* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
 
 
 .. code-block::
@@ -1074,7 +1068,7 @@ ToBeSignedHash
 TimeOfRevocation
   The time that the certificate shall be considered to be revoked. 
 
-This identifies a signature containing the SHA384 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 64 bytes for an *EFI_CERT_X509_SHA384* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
+This identifies a signature containing the SHA384 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. If the signature is in a device signature variable, this signature is a SHA384 hash of a root certificate authority (CA) certificate or an intermediate certificate for the device. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 64 bytes for an *EFI_CERT_X509_SHA384* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
 
 .. code-block::
 
@@ -1104,7 +1098,7 @@ TimeOfRevocation
   The time that the certificate shall be considered to be revoked.
 
 
-This identifies a signature containing the SHA512 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 80 bytes for an *EFI_CERT_X509_SHA512* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
+This identifies a signature containing the SHA512 hash of an X.509 certificate’s To-Be-Signed contents, and a time of revocation. If the signature is in a device signature variable, this signature is a SHA512 hash of a root certificate authority (CA) certificate or an intermediate certificate for the device. The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of the *SignatureOwner* component) + 80 bytes for an *EFI_CERT_X509_SHA512* structure. If the *TimeOfRevocation* is non-zero, the certificate should be considered to be revoked from that time and onwards, and otherwise the certificate shall be considered to always be revoked.
 
 
 .. code-block::
@@ -1121,7 +1115,7 @@ When a write may be authenticated using any signature from multiple signature li
 The *SignatureHeader* size shall always be 0. The *SignatureSize* shall always be 16 (size of *SignatureOwner* component) + 1 byte. The one byte of *SignatureData* exists only for compatibility reasons; It should be written as zero, and any value read should be ignored.
 
 
-.. _image-execution-information-table-secure-boot-and-driver-signing:
+.. _image-execution-information-table:
 
 Image Execution Information Table
 #################################
@@ -1133,7 +1127,7 @@ When *AuditMode==0,* if the image’s signature is not found in the authorized d
 
 When *AuditMode==1,* *an* *EFI_IMAGE_EXECUTION_INFO* *element is created in the* *EFI_IMAGE_EXECUTION_INFO_TABLE* *for every certificate found in the certificate table of every image that is validated.* 
 
-Additionally for every image, an element will be created in the table for every EFI_CERT_SHAXXX that is supported by the platform. The contents of* *Action* *for each element are determined by comparing that specific element’s* *Signature* *(which will contain exactly 1* *EFI_SIGNATURE_DATA* *) to the currently-configured image security databases and policies, and shall be either* *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED* ,** *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED* ,* or* *EFI_IMAGE_EXECUTION_POLICY_FAILED*. 
+Additionally for every image, an element will be created in the table for every EFI_CERT_SHAXXX that is supported by the platform. The contents of* *Action* *for each element are determined by comparing that specific element’s* *Signature* *(which will contain exactly 1* *EFI_SIGNATURE_DATA* *) to the currently-configured image security databases and policies, and shall be either* *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED*, *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED*, *EFI_IMAGE_EXECUTION_AUTH_SIG_NOT_FOUND*, *EFI_IMAGE_EXECUTION_AUTH_SIG_FOUND*, or *EFI_IMAGE_EXECUTION_POLICY_FAILED*. 
 
 Finally, because the system is in Audit Mode, all modules are initialized even if they fail to authenticate, and the *EFI_IMAGE_EXECUTION_INITIALIZED* bit shall be set in *Action* for all elements.
 
@@ -1154,7 +1148,7 @@ Finally, because the system is in Audit Mode, all modules are initialized even i
 **Parameters**
 
 Action
-  Describes the action taken by the firmware regarding this image. Type EFI_IMAGE_EXECUTION_ACTION is described in “Related Definitions” below.
+  Describes the action taken by the firmware regarding this image. Type EFI_IMAGE_EXECUTION_ACTION is described in "Related Definitions" below.
 
 InfoSize
   Size of all of the entire structure.
@@ -1213,39 +1207,102 @@ The *Action* field describes what action the firmware took with regard to the im
 
 First, this field describes the results of the firmware’s attempt to authenticate the image.
 
-#. If *EFI_IMAGE_EXECUTION_AUTH_UNTESTED* is set, then no authentication attempt was made.
+.. list-table:: Authentication Attempt Status Codes
+   :name: authentication-attempt-status-codes
+   :class: longtable
+   :widths: auto
+   :header-rows: 1
 
-#. If *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED* is set, then the image had at least one digital signature and the check of the digital signatures failed.
+   * - Authentication attempt status
+     - Condition met
+   * - *EFI_IMAGE_EXECUTION_AUTH_UNTESTED*
+     - The image contained no certificates
+   * - *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED*
+     - The image has at least one certificate, and either:
+        - An image certificate is in the forbidden database, **or**
+        - A digest of an image certifcate is in the forbidden database, **or**
+        - The image signature check failed.
+   * - *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED*
+     - The image has at least one certificate, and either:
+        - An image certifcate is in authroized database.
+        - The image digest is in the authorized database.
+   * - *EFI_IMAGE_EXECUTION_AUTH_SIG_NOT_FOUND*
+     - The image has at least one certifcate, and:
+        - the image certificate is not found in the authorized database, **and**
+        - the image digest is not in the authorized database.
+   * - *EFI_IMAGE_EXECUTION_AUTH_SIG_FOUND*
+     - The image has at least one certificate, and the image digest is in the forbidden database.
+   * - *EFI_IMAGE_EXECUTION_POLICY_FAILED*
+     - Authentication failed because of (unspecified) firmware security policy.
 
-#. If *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED* is set, then the image had at least one valid digital signature and a check of that digital signature passed.
-
-#. If *EFI_IMAGE_EXECUTION_AUTH_SIG_NOT_FOUND* is set, then the image’s signature could not be found in the signature database.
-
-#. If *EFI_IMAGE_EXECUTION_AUTH_SIG_FOUND* is set, then the image’s signature was found in the signature database.
-
-#. If *EFI_IMAGE_EXECUTION_POLICY_FAILED* is set, then authentication failed because of (unspecified) firmware security policy. 
 
 Second, this field describes whether the image was initialized or not. 
 
-This table can be used by an agent which executes later to audit which images were not loaded and perhaps query other sources to discover whether the image should be authorized. If so, the agent can use the method described in “Signature Database Update” to update the Signature Database with the image’s signature. Switching the system into Audit Mode generates a more verbose table which provides additional insights to this agent. 
+This table can be used by an agent which executes later to audit which images were not loaded and perhaps query other sources to discover whether the image should be authorized. If so, the agent can use the method described in "Signature Database Update" to update the Signature Database with the image’s signature. Switching the system into Audit Mode generates a more verbose table which provides additional insights to this agent. 
 
-If an attempt to boot a legacy non-UEFI OS takes place when the system is in User Mode, the OS load shall fail and a corresponding *EFI_IMAGE_EXECUTION_INFO* entry shall be created with Action set to *EFI_IMAGE_EXECUTION_AUTH_UNTESTED,* Name set to the NULL-terminated “Description String” from the BIOS Boot Specification Device Path and DevicePath set to the BIOS Boot Specification Device Path ( :ref:`bios-boot-specification-device-path-protocols-device-path-protocol` ). 
+If an attempt to boot a legacy non-UEFI OS takes place when the system is in User Mode, the OS load shall fail and a corresponding *EFI_IMAGE_EXECUTION_INFO* entry shall be created with Action set to *EFI_IMAGE_EXECUTION_AUTH_UNTESTED,* Name set to the NULL-terminated "Description String" from the BIOS Boot Specification Device Path and DevicePath set to the BIOS Boot Specification Device Path ( :ref:`bios-boot-specification-device-path` ). 
 
 
-.. _uefi-image-validation-secure-boot-and-driver-signing:
+.. _firmware-os-crypto-algorithm-exchange:
+
+Firmware/OS Crypto Algorithm Exchange
+--------------------------------------
+
+The firmware and an Operating System may exchange information through the CryptoIndicationsSupported, CryptoIndicationsActivated and the CryptoIndications variables as follows:
+
+- The CryptoIndications variable returns an EFI_CRYPTO_INDICATION structure owned by the OS and is used to indicate which crypto algorithms the OS wants firmware to activate. The algorithm bitmap in CryptoIndications must be a subset of the algorithm bitmap in the CryptoIndicationsSupported variable. The OS will supply this data with a SetVariable()call. The OS should set one bit. If the OS sets more than one bit, then the firmware shall support all those algorithms. Because this variable can be written by any entity, the firmware shall validate the data before use it. For example, any bits beyond the supported bitmask shall be treated as illegal. The firmware may also combine other validation before accepting the new configuration, such as physical present user action, etc. If error is detected, the firmware may choose to notify end user, ignore this request, or reset to manufacture state, etc. The detailed validation process or error remediation is out of scope of this specification.
+
+- The CryptoIndicationsSupported variable returns an EFI_CRYPTO_INDICATION structure owned by the firmware and indicates which crypto algorithms are supported by the firmware supports. This variable is recreated by firmware every boot and cannot be modified by the OS.
+
+- The CryptoIndicationsActivated variable returns an EFI_CRYPTO_INDICATION structure owned by the firmware and indicates which crypto algorithms are supported by the firmware activates. The algorithm bitmap in CryptoIndicationsActivated must be a subset of the algorithm bitmap in the CryptoIndicationsSupported variable. This variable is recreated by firmware every boot and cannot be modified by the OS.
+
+**Related Definitions**
+
+.. code-block::
+
+   typedef struct {
+     UINT32     Version;
+     UINT32     Length;
+     UINT64     HashAlgorithmBitmap;
+     UINT64     AsymAlgorithmBitmap;
+   } EFI_CRYPTO_INDICATION;
+   
+   #define EFI_CRYPTO_INDICATION_VERSION_1   0x00000001
+   
+   #define EFI_CRYPTO_INDICATION_HASH_SHA_256 0x1
+   #define EFI_CRYPTO_INDICATION_HASH_SHA_384 0x2
+   
+   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 0x1
+   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072 0x2
+   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072 0x10
+   #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 0x40
+   #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 0x80
+   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_4096 0x4
+   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_4096 0x20
+
+
+   The EFI_CRYPTO_INDICATION_HASH_SHA_256 bit means SHA-256 hash algorithm.
+   The EFI_CRYPTO_INDICATION_HASH_SHA_384 bit means SHA-384 hash algorithm.
+   The EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 bit means a signature algorithm defined in section 8.2 (RSASSAPKCS1-v1_5) in RFC8017. The key size is 2048 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072 bit means a signature algorithm defined in section 8.2 (RSASSAPKCS1-v1_5) in RFC8017. The key size is 3072 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072 bit means a signature algorithm defined in section 8.1 (RSASSAPSS) in RFC8017. The key size is 3072 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 bit means a signature algorithm defined in section 6 (ECDSA) in FIPS 186-4. The key size is 256 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 bit means a signature algorithm defined in section 6 (ECDSA) in FIPS 186-4. The key size is 384 bits.
+
+.. note:: The platform firmware shall balance the security and compatibility. Supporting old algorithm such as EFI_CRYPTO_INDICATION_HASH_SHA_256 and/or EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 in CryptoIndicationsSupported variable may cause insecure configuration or potential downgrade attack. These algorithms should only be used for compatibility consideration. A secure configuration should not use any deprecated algorithms.  
+
+
+.. _uefi-image-validation:
 
 UEFI Image Validation
 ---------------------
-
-
-.. _overview-secure-boot-and-driver-signing:
 
 Overview
 ########
 
 This section describes a way to use the platform ownership model described in the previous section and the key exchange mechanism to allow the firmware to authenticate a UEFI image, such as an OS loader or an option ROM, using the digital signing mechanisms described here. 
 
-The hand-off between the platform firmware and the operating system is a critical part of ensuring secure boot. Since there are large numbers of operating systems and a large number of minor variations in the loaders for those operating systems, it is difficult to carry all possible keys or signatures within the firmware as it ships. This requires some sort of update mechanism, to identify the proper loader. But, as with any update mechanism, there is the risk of allowing malicious software to “authenticate” itself, posing as the real operating system. 
+The hand-off between the platform firmware and the operating system is a critical part of ensuring secure boot. Since there are large numbers of operating systems and a large number of minor variations in the loaders for those operating systems, it is difficult to carry all possible keys or signatures within the firmware as it ships. This requires some sort of update mechanism, to identify the proper loader. But, as with any update mechanism, there is the risk of allowing malicious software to "authenticate" itself, posing as the real operating system. 
 
 Likewise, there are a large number of potential 3rd-party UEFI applications, drivers and option ROMs and it is difficult to carry all possible keys or signatures within the firmware as it ships. 
 
@@ -1258,7 +1315,7 @@ The signature database is checked when the UEFI Boot Manager is about to start a
 If a firmware supports the *EFI_CERT_X509_SHA*_GUID* signature types, it should support the RFC3161 timestamp specification. Images whose signature matches one of these types in the forbidden signature database shall only be considered forbidden if the firmware either does not support timestamp verification, or the signature type has a time of revocation equal to zero, or the timestamp does not pass verification against the authorized timestamp and forbidden signature databases, or finally the signature type's time of revocation is less than or equal to the time recorded in the image signature's timestamp. If the timestamp's signature is authorized by the authorized timestamp database and the time recorded in the timestamp is less than the time of revocation, the image shall not be considered forbidden provided it is not forbidden by any other entry in the forbidden signature database. Finally, this requires that firmware supporting timestamp verification must support the authorized timestamp database and have a suitable time stamping authority certificate in that database. 
 
 
-.. _authorized-user-secure-boot-and-driver-signing:
+.. _authorized-user:
 
 Authorized User
 ###############
@@ -1266,31 +1323,30 @@ Authorized User
 An *authorized user* (for the purposes of UEFI image security) is one who possesses a key exchange key (KEKpriv). This key is used to sign updates to the signature databases.
 
 
-.. _signature-database-update-secure-boot-and-driver-signing:
+.. _signature-database-update:
 
 Signature Database Update
 #########################
 
-The Authorized, Forbidden, Timestamp, and Recovery signature databases are stored as UEFI authenticated variables (see Variable Services in :ref:`exception-for-machine-check-init-and-nmi-services-runtime-services`) with the GUID  
+The Authorized, Forbidden, Timestamp, and Recovery signature databases are stored as UEFI authenticated variables (see Variable Services in :ref:`exception-for-machine-check-init-and-nmi`) with the GUID  
 
 | *EFI_IMAGE_SECURITY_DATABASE_GUID* and the names 
 | *EFI_IMAGE_SECURITY_DATABASE,*
 | *EFI_IMAGE_SECURITY_DATABASE1,*
 | *EFI_IMAGE_SECURITY_DATABASE2,* and
 | *EFI_IMAGE_SECURITY_DATABASE3,* respectively.
-|
 
 These authenticated UEFI variables that store the signature databases (db, dbx, dbr, or dbt) can always be read but can only be written if:
 
--  The platform is in user mode and the provided variable data is signed with the private half of a previously enrolled key exchange key (KEKpriv *), or the platform private key (PK\ :sub:`priv`\ ); 
+- The platform is in user mode and the provided variable data is signed with the private half of a previously enrolled key exchange key (KEKpriv \*), or the platform private key (PK\ :sub:`priv`\ ); 
 
-or if
+  or if
 
--   The platform is in setup mode (in this case the variables can be written without a signature validation, but the *SetVariable()* call needs to be formatted in accordance with the procedure for authenticated variables in :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services`)
+- The platform is in setup mode (in this case the variables can be written without a signature validation, but the *SetVariable()* call needs to be formatted in accordance with the procedure for authenticated variables in :ref:`using-the-efi-variable-authentication-3-descriptor`)
 
-The signature databases are in the form of Signature Databases, as described in “Signature Database” above. 
+The signature databases are in the form of Signature Databases, as described in "Signature Database" above. 
 
-The platform vendor may provide a default set of entries for the Signature Database in the dbDefault, dbxDefault, dbtDefault, and dbrDefault variables described in :ref:`globally-defined-variables-boot-manager`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of signature database entries. If any are to be used, they may be parsed from the variable and enrolled as described below. 
+The platform vendor may provide a default set of entries for the Signature Database in the dbDefault, dbxDefault, dbtDefault, and dbrDefault variables described in :ref:`globally-defined-variables`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of signature database entries. If any are to be used, they may be parsed from the variable and enrolled as described below. 
 
 If, when adding a signature to the signature database, *SetVariable()* returns *EFI_OUT_OF_RESOURCES,* indicating there is no more room, the updater may discard the new signature or it may decide to discard one of the database entries. These authenticated UEFI variables that store the signature databases (db, or dbx, dbt, or dbr) can always be read but can only be written if: 
 
@@ -1320,13 +1376,13 @@ The following diagram illustrates the process for adding a new signature by the 
 
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-7.png
-   :width: 100%
-   :name: process-for-adding-a-new-signature-by-the-OS-secure-boot-and-driver-signing
+   :width: 60%
+   :name: process-for-adding-a-new-signature-by-the-OS
 
    Process for Adding a New Signature by the OS
 
 
-.. _using-the-efi-system-configuration-table-secure-boot-and-driver-signing:
+.. _using-the-efi-system-configuration-table:
 
 Using The Image Execution Information Table
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1343,10 +1399,10 @@ For each UEFI image, the following information is collected:
 
 -  The action taken on the device (was it initialized or why was it rejected). 
 
-For more information, see the Image Execution Information Table definition above ( :ref:`image-execution-information-table-secure-boot-and-driver-signing`).
+For more information, see the Image Execution Information Table definition above ( :ref:`image-execution-information-table`).
 
 
-.. _firmware-policy-secure-boot-and-driver-signing:
+.. _firmware-policy:
 
 Firmware Policy
 $$$$$$$$$$$$$$$
@@ -1354,7 +1410,7 @@ $$$$$$$$$$$$$$$
 The firmware may approve UEFI images for other reasons than those specified here. For example: whether the image is in the system flash, whether the device providing the UEFI image is secured (in a case, etc.) or whether the image contains another type of platform-supported digital signature.
 
 
-.. _authorization-process-secure-boot-and-driver-signing:
+.. _authorization-process:
 
 Authorization Process
 $$$$$$$$$$$$$$$$$$$$$
@@ -1364,7 +1420,7 @@ This section describes the process by which an unknown UEFI image might be autho
 
 .. figure:: Images/Secure_Boot_and_Driver_Signing-8.png
    :width: 80%
-   :name: authorization-process-flow-secure-boot-and-driver-signing
+   :name: authorization-process-flow
 
    Authorization Process Flow 
 
@@ -1384,7 +1440,7 @@ The security database *db* must either contain an entry with a hash value of the
 
 – C. Any entry with *SignatureListType* of *EFI_CERT_X509_GUID,* with *SignatureData* which contains a certificate with the same Issuer, Serial Number, and To-Be-Signed hash included in any certificate in the signing chain of the signature being verified.
 
-Multiple signatures are allowed to exist in the binary’s certificate table (as per PE/COFF Section “Attribute Certificate Table”). Only one hash or signature is required to be present in *db* in order to pass validation, so long as neither the SHA-256 hash of the binary nor any present signature is reflected in dbx.
+Multiple signatures are allowed to exist in the binary’s certificate table (as per PE/COFF Section "Attribute Certificate Table"). Only one hash or signature is required to be present in *db* in order to pass validation, so long as neither the hash of the binary nor any present signature is reflected in dbx.
 
 Then, based on this match or its own policy, the firmware can decide whether or not to launch the UEFI image.
 
@@ -1405,14 +1461,67 @@ Then, based on this match or its own policy, the firmware can decide whether or 
 #. End.
 
 
+.. _device-authentication:
 
-.. _code-definitions-1-secure-boot-and-driver-signing:
+Device Authentication
+----------------------
+
+.. _device-authentication-overview:
+
+Overview
+#########
+
+This section describes a way to use the platform ownership model to authenticate a platform device during platform boot.
+
+The platform firmware need maintain a device signature database (devdb), which includes a list of a root CA certificate or an intermediate certificate for the device. The root CA certificate or the intermediate certificate is used to authenticate the device. The device signature database is a single UEFI authenticated variable.
+
+A device root CA certificate in the device signature database may be revoked. In this case, the platform firmware should update the device signature database to remove the old certificate and add a new certificate.
+
+During the system boot, when a bus or device driver discovers a device, it follows below steps:
+
+  - The bus or device driver checks if the device authentication boot mode is enabled by reading L”devAuthBoot” variable. If the variable shows the device authentication boot mode is enabled, then the bus or device driver need perform following steps. 
+  - The bus or device driver may consult a policy to see if it need authenticate this device. The policy is platform specific. It could be all external devices, all PCI devices, devices attached on certain ports, etc.
+  - The bus or device driver gets the device identity information, such as a device certificate or certificate chain. For example, the Secure Protocol and Data Model (SPDM) GET_CERTIFICATE command.
+  - The bus or device driver verifies if the certificate chain is anchored by any root CA certificate or any intermediate certificate in the device signature database. 
+  - The bus or device driver generates a nonce and uses a challenge/response protocol to verify if the device owns the private key associated with the device certificate. For example, the SPDM CHALLENGE or KEY_EXCHANGE command. 
+  - After the bus or device driver passes all verification for the device, the bus or device driver then enables the device on the UEFI firmware environment. For example, a PCI bus driver will assign bus number, allocate PCI IO/MMIO bar, and install EFI_PCI_IO_PROTOCOL for the PCI device. 
+  - If any verification fails, the bus or device driver ignores this device and notifies the platform. The platform firmware may take a platform specific action for the device or the platform. For example, a platform may ignore the device. A platform may disconnect or disable the PCI device. Or a platform may reboot the system or halt the system.
+
+The device authentication flow only verifies the identity of the device and ensure it is a known device. But it does not verify if a device contains the latest certificate or if the device has the latest firmware.
+
+  - A device leaf certificate may be revoked. The device signature database does not need to be updated. This can be detected by the attestation. For example, if the platform enables trusted boot flow and the platform firmware extends the device certificate chain to the trust platform module (TPM) platform configuration register (PCR). A verifier can get the device certificate and check the known certificate revocation list (CRL) to see if it is revoked.
+  - A device may include an old version firmware. It is not related to the device signature database. This is also be detected by the attestation. For example, the platform firmware may extend the device firmware measurement to TPM PCR. A verifier can get the device firmware information and compare it with the known good device integrity measurement.
+  - In both above cases, a platform may define its own policy to perform more verification. For example, a platform may enroll a small set of known revoked certificate. Or a platform may enroll the minimal secure version number for some specific devices.
+
+.. _evice-authentication-authorized-user:
+
+Authorized User
+################
+
+An authorized user (for the purposes of UEFI device authentication) is one who possesses a platform key (PKpriv). This key is used to sign updates to the device signature databases.
+
+.. _device-signature-database-updated:
+
+Device Signature Database Update
+#################################
+
+The Authorized device signature databases are stored as UEFI authenticated variables (see Variable Services in Section 8.1.1) with the GUID EFI_DEVICE_SECURITY_DATABASE_GUID.
+
+These authenticated UEFI variables that store the device signature databases (devdb) can always be read but can only be written if:
+
+  - The platform is in user mode and the provided variable data is signed with the private half of the platform private key (PKpriv); or if
+  - The platform is in setup mode (in this case the variables can be written without a signature validation, but the SetVariable() call needs to be formatted in accordance with the procedure for authenticated variables in Section 8.2.1) 
+
+The platform vendor may provide a default set of entries for the Signature Database in the devdbDefault variable described in Section 3.3.
+The flow to update the device signature database (devdb) is exactly same as the flow to update the image signature databases, which is described in Section 32.5.3.
+
+
+.. _secure-boot-and-driver-signing-code-definitions:
 
 Code Definitions
 ----------------
 
-
-.. _uefi-image-variable-guid-variable-name-secure-boot-and-driver-signing:
+.. _uefi-image-variable-guid-variable-name:
 
 UEFI Image Variable GUID & Variable Name
 ########################################
@@ -1431,8 +1540,8 @@ Constants used for UEFI signature database variable access.
    #define EFI_IMAGE_SECURITY_DATABASE_GUID \  
      { 0xd719b2cb, 0x3d3a, 0x4596, \
      { 0xa3, 0xbc, 0xda, 0xd0, 0x0e, 0x67, 0x65, 0x6f }}
-   #define EFI_IMAGE_SECURITY_DATABASE L”db”
-   #define EFI_IMAGE_SECURITY_DATABASE1 L”dbx”
+   #define EFI_IMAGE_SECURITY_DATABASE L"db"
+   #define EFI_IMAGE_SECURITY_DATABASE1 L"dbx"
    #define EFI_IMAGE_SECURITY_DATABASE2 L"dbt"
    #define EFI_IMAGE_SECURITY_DATABASE3 L"dbr"
 
@@ -1449,6 +1558,36 @@ Constants used for UEFI signature database variable access.
 
 -  The *EFI_IMAGE_SECURITY_DATABASE_GUID* and *EFI_IMAGE_SECURITY_DATABASE3* are used to retrieve and change the authorized recovery signature database.
 
--  Firmware shall support the *EFI_VARIABLE_APPEND_WRITE* flag () :ref:`exception-for-machine-check-init-and-nmi-services-runtime-services` ) for the UEFI signature database variables.
+-  Firmware shall support the *EFI_VARIABLE_APPEND_WRITE* flag () :ref:`exception-for-machine-check-init-and-nmi` ) for the UEFI signature database variables.
 
 -  The signature database variables db, dbt, dbx, and dbr must be stored in tamper-resistant non-volatile storage.
+
+
+.. _uefi-device-signature-variable-guid-and-variable-name:
+
+UEFI Device Signature Variable GUID and Variable Name
+######################################################
+
+**Summary**
+
+Constants used for UEFI device signature database variable access.
+
+**Prototype**
+
+.. code-block::
+
+   #define EFI_DEVICE_SECURITY_DATABASE_GUID \
+   {0xb9c2b4f4, 0xbf5f, 0x462d, 0x8a, 0xdf, 0xc5, 0xc7, 0xa, 0xc3, 0x5d, 0xad} 
+
+  v#define EFI_DEVICE_SECURITY_DATABASE  L”devdb”
+
+**Parameters**
+
+- This GUID and name are used when calling the EFI Runtime Services GetVariable() and SetVariable().
+
+- The EFI_DEVICE_SECURITY_DATABASE_GUID and EFI_DEVICE_SECURITY_DATABASE are used to retrieve and change the authorized device signature database.
+
+- Firmware shall support the EFI_VARIABLE_APPEND_WRITE flag (see Section 8.1.1) for the UEFI device signature database variables.
+
+- The device signature database variable dbdev must be stored in tamper-resistant nonvolatile storage.
+

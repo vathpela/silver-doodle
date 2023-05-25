@@ -2,8 +2,8 @@
 
 .. _Appendix-M-formats-language-codes-and-language-code-arrays-apx-m-formats-language-codes-and-language-code-arrays:
 
-Appendix M — Formats — Language Codes and Language Code Arrays
-===============================================================
+Formats — Language Codes and Language Code Arrays
+===================================================
 
 
 This appendix lists the formats for language codes and language code arrays.
@@ -21,8 +21,9 @@ The preferred representation of a language code is done via an RFC 4646 language
 
 **Alias codes supported in addition to RFC 4646**
 
-.. list-table::
+.. list-table:: Alias Codes Supported in Addition to RFC 4646
    :widths: 15 45
+   :name: alias-codes-supported-in-addition-to-rfc-4646
 
    * - **RFC string** 
      - **Supported Alias String**
@@ -48,4 +49,4 @@ Specifying language code arrays:
 
 Native RFC 4646 format array:
 
-An array of RFC 4646 character codes is represented as a NULL terminated char8 array of RFC 4646 language code strings. Each of these strings is delimited by a semicolon (';') character. For example, an array of US English and Traditional Chinese would be represented as the NULL-terminated string "en-us;zh-Hant”. 
+An array of RFC 4646 character codes is represented as a NULL terminated char8 array of RFC 4646 language code strings. Each of these strings is delimited by a semicolon (';') character. For example, an array of US English and Traditional Chinese would be represented as the NULL-terminated string "en-us;zh-Hant". 

@@ -1,21 +1,17 @@
-
-.. _network-protocols-bluetooth-network-protocols-bluetooth:
+.. _network-protocols-bluetooth:
 
 Network Protocols — Bluetooth
 ==============================
 
-
-.. _efi-bluetooth-host-controller-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-host-controller-protocol:
 
 EFI Bluetooth Host Controller Protocol
 --------------------------------------
 
-
-.. _efi-bluetooth-hc-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-hc-protocol:
 
 EFI_BLUETOOTH_HC_PROTOCOL
 #########################
-
 
 **Summary**
 
@@ -84,7 +80,7 @@ AsyncReceiveSCOData
 **The EFI_BLUETOOTH_HC_PROTOCOL** is used to transmit or receive HCI layer data packets. For detail of different HCI packet (command, event, ACL, SCO), please refer to Bluetooth specification.
 
 
-.. _bluetooth-hc-protocol-sendcommand-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-sendcommand:
 
 BLUETOOTH_HC_PROTOCOL.SendCommand()
 ###################################
@@ -132,8 +128,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -149,7 +145,7 @@ Timeout
      - Sending HCI command packet fail due to host controller or device error.
 
 
-.. _bluetooth-hc-protocol-receiveevent-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-receiveevent:
 
 BLUETOOTH_HC_PROTOCOL.ReceiveEvent()
 ####################################
@@ -199,8 +195,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -216,7 +212,7 @@ Timeout
      - Receiving HCI event packet fail due to host controller or device error.
 
 
-.. _bluetooth-hc-protocol-asyncreceiveevent-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-asyncreceiveevent:
 
 BLUETOOTH_HC_PROTOCOL.AsyncReceiveEvent()
 #########################################
@@ -294,8 +290,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -306,7 +302,7 @@ Context
        | • If *IsNewTransfer* is *TRUE,* and an asynchronous receive request already exists.
 
 
-.. _bluetooth-hc-protocol-sendacldata-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-sendacldata:
 
 BLUETOOTH_HC_PROTOCOL.SendACLData()
 ###################################
@@ -356,8 +352,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -373,7 +369,7 @@ Timeout
      - Sending HCI ACL data packet fail due to host controller or device error.
 
 
-.. _bluetooth-hc-protocol-receiveacldata-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-receiveacldata:
 
 BLUETOOTH_HC_PROTOCOL.ReceiveACLData()
 ######################################
@@ -421,8 +417,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -438,7 +434,7 @@ Timeout
      - Receiving HCI ACL data packet fail due to host controller or device error.
 
 
-.. _bluetooth-hc-protocol-asyncreceiveacldata-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-asyncreceiveacldata:
 
 BLUETOOTH_HC_PROTOCOL.AsyncReceiveACLData()
 ############################################
@@ -494,8 +490,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -506,7 +502,7 @@ Context
        | • If *IsNewTransfer* is *TRUE,* and an asynchronous receive request already exists.
 
 
-.. _bluetooth-hc-protocol-sendscodata-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-sendscodata:
 
 BLUETOOTH_HC_PROTOCOL.SendSCOData()
 ###################################
@@ -554,8 +550,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -573,7 +569,7 @@ Timeout
      - Sending HCI SCO data packet fail due to host controller or device error.
 
 
-.. _bluetooth-hc-protocol-receivescodata-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-receivescodata:
 
 BLUETOOTH_HC_PROTOCOL.ReceiveSCOData()
 ######################################
@@ -621,8 +617,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -638,7 +634,7 @@ Timeout
      - Receiving HCI SCO data packet fail due to host controller or device error.
 
 
-.. _bluetooth-hc-protocol-asyncreceivescodata-network-protocols-bluetooth:
+.. _bluetooth-hc-protocol-asyncreceivescodata:
 
 BLUETOOTH_HC_PROTOCOL.AsyncReceiveSCOData()
 ###########################################
@@ -693,8 +689,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -705,13 +701,13 @@ Context
        | • If *IsNewTransfer* is *TRUE,* and an asynchronous receive request already exists.
 
 
-.. _efi-bluetooth-bus-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-bus-protocol:
 
 EFI Bluetooth Bus Protocol
 --------------------------
 
 
-.. _efi-bluetooth-io-service-binding-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-io-service-binding-protocol:
 
 EFI_BLUETOOTH_IO_SERVICE_BINDING_PROTOCOL
 #########################################
@@ -736,7 +732,7 @@ The EFI Bluetooth IO Service Binding Protocol is used to locate EFI Bluetooth IO
 The Bluetooth IO consumer need locate *EFI_BLUETOOTH_IO_SERVICE_BINDING_PROTOCOL* and call *CreateChild()* to create a new child of *EFI_BLUETOOTH_IO_PROTOCOL* instance. Then use *EFI_BLUETOOTH_IO_PROTOCOL* for Bluetooth communication. After use, the Bluetooth IO consumer need call *DestroyChild()* to destroy it.
 
 
-.. _efi-bluetooth-io-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-io-protocol:
 
 EFI_BLUETOOTH_IO_PROTOCOL
 #########################
@@ -772,12 +768,10 @@ This protocol provides service for Bluetooth L2CAP (Logical Link Control and Ada
      EFI_BLUETOOTH_IO_L2CAP_CONNECT             L2CapConnect;
      EFI_BLUETOOTH_IO_L2CAP_DISCONNECT          L2CapDisconnect;
      EFI_BLUETOOTH_IO_L2CAP_REGISTER_SERVICE\   L2CapRegisterService;
-   }   EFI_BLUETOOTH_IO_PROTOCOL;
-
-.. TODO: check line breaks in code above with Dick
+   }
+   EFI_BLUETOOTH_IO_PROTOCOL;
 
 **Parameters**
-
 
 GetDeviceInfo
  Get Bluetooth device Information. See theGetDeviceInfo()* function description.
@@ -818,7 +812,7 @@ L2CapRegisterService
 The *EFI_BLUETOOTH_IO_PROTOCOL* provides services in L2CAP protocol and SDP protocol. For detail of L2CAP packet format, and SDP service, please refer to Bluetooth specification.
 
 
-.. _bluetooth-io-protocol-getdeviceinfo-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-getdeviceinfo:
 
 BLUETOOTH_IO_PROTOCOL.GetDeviceInfo
 ###################################
@@ -914,8 +908,8 @@ ExtendedInquiryResponse
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -924,7 +918,7 @@ ExtendedInquiryResponse
      - A hardware error occurred trying to retrieve the Bluetooth device information.
 
 
-.. _bluetooth-io-protocol-getsdpinfo-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-getsdpinfo:
 
 BLUETOOTH_IO_PROTOCOL.GetSdpInfo
 #################################
@@ -968,8 +962,8 @@ SdpInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -978,7 +972,7 @@ SdpInfo
      - A hardware error occurred trying to retrieve the Bluetooth SDP information.
 
 
-.. _bluetooth-io-protocol-l2caprawsend-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2caprawsend:
 
 BLUETOOTH_IO_PROTOCOL.L2CapRawSend
 ##################################
@@ -1015,34 +1009,34 @@ Buffer
  A pointer to the buffer of data that will be transmitted to Bluetooth L2CAP layer.
 
 Timeout
- Indicating the transfer should be completed within this time frame. The units are in milliseconds. If *Timeout* is 0, then the caller must wait for the function to be completed until *EFI_SUCCESS* or *EFI_DEVICE_ERROR* is returned.
+ Indicating the transfer should be completed within this time frame. The units are in milliseconds. If Timeout is 0, then the caller must wait for the function to be completed until EFI_SUCCESS or EFI_DEVICE_ERROR is returned.
 
 
 **Description**
 
-**The L2CapRawSend() function** sends L2CAP layer message (including L2CAP header). *Buffer* holds the whole *L2CAP message, including Length, ChannelID, and information payload. (see in Bluetooth specification, L2CAP Data Packet Format for more detail)
+:ref:`efi-iscsi-initiator-name-protocol` sends L2CAP layer message (including L2CAP header). Buffer holds the whole L2CAP message, including Length, ChannelID, and information payload. (See the Bluetooth specification, L2CAP Data Packet Format for more details.)
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
      - The L2CAP message is sent successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:
-       | • *BufferSize* is NULL.
-       | • * *BufferSize* is 0.
-       | • *Buffer* is NULL.
+     - | One or more of the following conditions is TRUE:
+       | • BufferSize is NULL.
+       | • BufferSize is 0.
+       | • Buffer is NULL.
    * - EFI_TIMEOUT
      - Sending L2CAP message fail due to timeout.
    * - EFI_DEVICE_ERROR
      - Sending L2CAP message fail due to host controller or device error.
 
 
-.. _bluetooth-io-protocol-l2caprawreceive-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2caprawreceive:
 
 BLUETOOTH_IO_PROTOCOL.L2CapRawReceive
 #####################################
@@ -1054,7 +1048,6 @@ Receive L2CAP message (including L2CAP header).
 
 
 **Prototype**
-
 
 .. code-block:: 
   
@@ -1092,8 +1085,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1109,7 +1102,7 @@ Timeout
      - Receiving L2CAP message fail due to host controller or device error.
 
 
-.. _bluetooth-io-protocol-l2caprawasyncreceive-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2caprawasyncreceive:
 
 BLUETOOTH_IO_PROTOCOL.L2CapRawAsyncReceive
 ##########################################
@@ -1193,8 +1186,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1205,7 +1198,7 @@ Context
        | • If *IsNewTransfer* is *TRUE,* and an asynchronous receive request already exists.
 
 
-.. _bluetooth-io-protocol-l2capsend-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2capsend:
 
 BLUETOOTH_IO_PROTOCOL.L2CapSend
 ###############################
@@ -1251,14 +1244,12 @@ Timeout
 
 **Description**
 
-**The L2CapSend() function** sends L2CAP layer message (excluding L2CAP header) to Bluetooth channel indicated by *Handle*. *Buffer* only holds information payload. (See in Bluetooth specification, L2CAP Data Packet Format for more detail.) Handle
-
-.. TODO is the paragraph above cut off??
+**The L2CapSend() function** sends L2CAP layer message (excluding L2CAP header) to Bluetooth channel indicated by *Handle*. *Buffer* only holds information payload. (See in Bluetooth specification, L2CAP Data Packet Format for more detail.)
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1276,11 +1267,10 @@ Timeout
      - Sending L2CAP message fail due to host controller or device error.
 
 
-.. _bluetooth-io-protocol-l2capreceive-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2capreceive:
 
 BLUETOOTH_IO_PROTOCOL.L2CapReceive
 ##################################
-
 
 **Summary**
 
@@ -1328,8 +1318,8 @@ Timeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1347,7 +1337,7 @@ Timeout
      - Receiving L2CAP message fail due to host controller or device error.
 
 
-.. _bluetooth-io-protocol-l2capasyncreceive-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2capasyncreceive:
 
 BLUETOOTH_IO_PROTOCOL.L2CapAsyncReceive
 #######################################
@@ -1415,8 +1405,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1429,7 +1419,7 @@ Context
        | • If an asynchronous receive request already exists on same *Handle*.
 
 
-.. _bluetooth-io-protocol-l2capconnect-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2capconnect:
 
 BLUETOOTH_IO_PROTOCOL.L2CapConnect
 ##################################
@@ -1485,8 +1475,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1498,7 +1488,7 @@ Context
      - A hardware error occurred trying to do Bluetooth L2CAP connection.
 
 
-.. _bluetooth-io-protocol-l2capdisconnect-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2capdisconnect:
 
 BLUETOOTH_IO_PROTOCOL.L2CapDisconnect
 #####################################
@@ -1537,8 +1527,8 @@ Handle
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1549,7 +1539,7 @@ Handle
      - A hardware error occurred trying to do Bluetooth L2CAP disconnection.
 
 
-.. _bluetooth-io-protocol-l2capregisterservice-network-protocols-bluetooth:
+.. _bluetooth-io-protocol-l2capregisterservice:
 
 BLUETOOTH_IO_PROTOCOL.L2CapRegisterService
 ##########################################
@@ -1603,8 +1593,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1615,13 +1605,13 @@ Context
      - The callback function does not exist when unregister.
 
 
-.. _efi-bluetooth-configuration-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-configuration-protocol:
 
 EFI Bluetooth Configuration Protocol
 ------------------------------------
 
 
-.. _efi-bluetooth-config-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-config-protocol:
 
 EFI_BLUETOOTH_CONFIG_PROTOCOL
 #############################
@@ -1702,7 +1692,7 @@ RegisterLinkConnectCompleteCallback
 **The EFI_BLUETOOTH_CONFIG_PROTOCOL** abstracts the Bluetooth configuration. User can use Bluetooth configuration to interactive with Bluetooth bus driver.
 
 
-.. _bluetooth-config-protocol-init-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-init:
 
 BLUETOOTH_CONFIG_PROTOCOL.Init
 ##############################
@@ -1737,8 +1727,8 @@ The *Init()* function initializes Bluetooth host controller and local device.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1747,7 +1737,7 @@ The *Init()* function initializes Bluetooth host controller and local device.
      - A hardware error occurred trying to initialize the Bluetooth host controller and local device.
 
 
-.. _bluetooth-config-protocol-scan-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-scan:
 
 BLUETOOTH_CONFIG_PROTOCOL.Scan
 ##############################
@@ -1834,8 +1824,8 @@ CallbackInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1844,7 +1834,7 @@ CallbackInfo
      - A hardware error occurred trying to scan the Bluetooth device.
 
 
-.. _bluetooth-config-protocol-connect-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-connect:
 
 
 BLUETOOTH_CONFIG_PROTOCOL.Connect
@@ -1884,8 +1874,8 @@ BD_ADDR
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1898,7 +1888,7 @@ BD_ADDR
      - A hardware error occurred trying to connect the Bluetooth device.
 
 
-.. _bluetooth-config-protocol-disconnect-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-disconnect:
 
 BLUETOOTH_CONFIG_PROTOCOL.Disconnect
 ####################################
@@ -1941,8 +1931,8 @@ Reason
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1955,7 +1945,7 @@ Reason
      - A hardware error occurred trying to disconnect the Bluetooth device.
 
 
-.. _bluetooth-config-protocol-getdata-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-getdata:
 
 BLUETOOTH_CONFIG_PROTOCOL.GetData
 #################################
@@ -2067,25 +2057,25 @@ EfiBluetoothConfigDataTypeAvailableDeviceList
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
      - The Bluetooth configuration data is returned successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**: 
-       | • *DataSize* is NULL.
-       | • * *DataSize* is not 0 and Data is NULL
+     - | One or more of the following conditions is TRUE: 
+       | • DataSize is NULL.
+       | • \* DataSize is not 0 and Data is NULL
    * - EFI_UNSUPPORTED
-     - The *DataType* is unsupported.
+     - The DataType is unsupported.
    * - EFI_NOT_FOUND
-     - The *DataType* is not found.
+     - The DataType is not found.
    * - EFI_BUFFER_TOO_SMALL
-     - The buffer is too small to hold the buffer.  *DataSize has been updated with the size needed to complete the request.
+     - The buffer is too small to hold the buffer. DataSize has been updated with the size needed to complete the request.
 
 
-.. _bluetooth-config-protocol-setdata-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-setdata:
 
 BLUETOOTH_CONFIG_PROTOCOL.SetData
 #################################
@@ -2134,8 +2124,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2150,7 +2140,7 @@ Data
      - Cannot set configuration data.
 
 
-.. _bluetooth-config-protocol-getremotedata-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-getremotedata:
 
 BLUETOOTH_CONFIG_PROTOCOL.GetRemoteData
 #######################################
@@ -2201,25 +2191,25 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
      - The remote Bluetooth device configuration data is returned successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**: 
-       | • *DataSize* is NULL.
-       | • *DataSize is not 0 and Data is NULL
+     - | One or more of the following conditions is TRUE: 
+       | • DataSize is NULL.
+       | • \* DataSize is not 0 and Data is NULL
    * - EFI_UNSUPPORTED
-     - The *DataType* is unsupported.
+     - The DataType is unsupported.
    * - EFI_NOT_FOUND
-     - The *DataType* is not found.
+     - The DataType is not found.
    * - EFI_BUFFER_TOO_SMALL
-     - The buffer is too small to hold the buffer.  *DataSize has been updated with the size needed to complete the request.
+     - The buffer is too small to hold the buffer. DataSize has been updated with the size needed to complete the request.
 
 
-.. _bluetooth-config-protocol-registerpincallback-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-registerpincallback:
 
 BLUETOOTH_CONFIG_PROTOCOL.RegisterPinCallback
 #############################################
@@ -2325,14 +2315,14 @@ EfiBluetoothCallbackTypePinCodeRequest
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    
    * - EFI_SUCCESS
      - The PIN callback function is registered successfully. 
 
 
-.. _bluetooth-config-protocol-registergetlinkkeycallback-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-registergetlinkkeycallback:
 
 
 BLUETOOTH_CONFIG_PROTOCOL.RegisterGetLinkKeyCallback
@@ -2376,19 +2366,17 @@ Context
 
 **Related Definitions**
 
-.. code-block:: 
+:: 
 
-  
    typedef
    EFI_STATUS
-   (EFIAPI    *EFI_BLUETOOTH_CONFIG_REGISTER_GET_LINK_KEY_CALLBACK_FUNCTION) (
-     IN EFI_BLUETOOTH_CONFIG_PROTOCOL              *This,
-   IN VOID                                         *Context,
-   IN BLUETOOTH_ADDRESS                            *BDAddr,
-     OUT UINT8                                     LinkKey[BLUETOOTH_HCI_LINK_KEY_SIZE]
+   (EFIAPI    *EFI_BLUETOOTH_CONFIG_REGISTER_GET_LINK_KEY_CALLBACK_FUNCTION)
+     (
+     IN EFI_BLUETOOTH_CONFIG_PROTOCOL  *This,
+     IN VOID                           *Context,
+     IN BLUETOOTH_ADDRESS              *BDAddr,
+     OUT UINT8                         LinkKey[BLUETOOTH_HCI_LINK_KEY_SIZE]
      );
-  
-.. TODO is there something missing in the code above? See original
 
 This
  Pointer to the *EFI_BLUETOOTH_CONFIG_PROTOCOL* instance.
@@ -2408,14 +2396,14 @@ LinkKey
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The link key callback function is registered successfully.
   
 
-.. _bluetooth-config-protocol-registersetlinkkeycallback-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-registersetlinkkeycallback:
 
 BLUETOOTH_CONFIG_PROTOCOL.RegisterSetLinkKeyCallback
 ####################################################
@@ -2488,14 +2476,14 @@ LinkKey
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The link key callback function is registered successfully.
 
 
-.. _bluetooth-config-protocol-registerlinkconnectcompletecallback-network-protocols-bluetooth:
+.. _bluetooth-config-protocol-registerlinkconnectcompletecallback:
 
 BLUETOOTH_CONFIG_PROTOCOL.RegisterLinkConnectCompleteCallback
 #############################################################
@@ -2598,8 +2586,8 @@ EfiBluetoothConnCallbackTypeEncrypted
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The link connect complete callback function is registered successfully.
@@ -2611,7 +2599,7 @@ EFI Bluetooth Attribute Protocol
 --------------------------------
 
 
-.. _efi-bluetooth-attribute-protocol-network-protocols-bluetooth:
+.. _efi_bluetooth_attribute_protocol:
 
 EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL
 ################################
@@ -2645,10 +2633,10 @@ This protocol provides service for Bluetooth ATT (Attribute Protocol) and GATT (
 **Parameters**
 
 SendRequest
- Send a “REQUEST” or “COMMAND” message to remote server and receive a “RESPONSE” message for “REQUEST” from remote server according to Bluetooth attribute protocol data unit (PDU). See the SendRequest() function description.
+ Send a "REQUEST" or "COMMAND" message to remote server and receive a "RESPONSE" message for "REQUEST" from remote server according to Bluetooth attribute protocol data unit (PDU). See the SendRequest() function description.
 
 RegisterForServerNotification
- Register or unregister a server initiated PDU, such as “NOTIFICATION” or “INDICATION” on a characteristic value on remote server. See the RegisterForServerInitiatedMessage() function description.
+ Register or unregister a server initiated PDU, such as "NOTIFICATION" or "INDICATION" on a characteristic value on remote server. See the RegisterForServerInitiatedMessage() function description.
 
 GetServiceInfo
  Get discovered service data information from connected remote device. See GetServiceInfo() function description.
@@ -2662,14 +2650,14 @@ GetDeviceInfo
 **The EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL** provides services in ATT protocol and GATT profile. For detail of ATT protocol, and GATT profile, please refer to Bluetooth specification.
 
 
-.. _bluetooth-attribute-protocol-sendrequest-network-protocols-bluetooth:
+.. _bluetooth-attribute-protocol-sendrequest:
 
 BLUETOOTH_ATTRIBUTE_PROTOCOL.SendRequest
 ########################################
 
 **Summary**
 
-Send a “REQUEST” or “COMMAND” message to remote server and receive a “RESPONSE” message for “REQUEST” from remote server according to Bluetooth attribute protocol data unit (PDU).
+Send a "REQUEST" or "COMMAND" message to remote server and receive a "RESPONSE" message for "REQUEST" from remote server according to Bluetooth attribute protocol data unit (PDU).
 
 
 **Prototype**
@@ -2708,7 +2696,7 @@ Context
 
 **Description**
 
-**The SendRequest() function** sends a “REQUEST” or “COMMAND” message to remote server and receive a “RESPONSE” message for “REQUEST” from remote server according to Bluetooth attribute protocol data unit (PDU). In most cases, this interface is used to read attributes from remote device, or write attributes to remote device.
+**The SendRequest() function** sends a "REQUEST" or "COMMAND" message to remote server and receive a "RESPONSE" message for "REQUEST" from remote server according to Bluetooth attribute protocol data unit (PDU). In most cases, this interface is used to read attributes from remote device, or write attributes to remote device.
 
 
 **Related Definitions**
@@ -2718,13 +2706,11 @@ Context
    typedef
    EFI_STATUS 
    (EFIAPI *EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_FUNCTION) (
-   IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL       *This,
-   IN VOID                                   *Data,
-   IN UINTN                                  DataLength,
-   IN VOID                                   *Context
-   );
-
-.. TODO should the 5 bottom lines above be indented? Not done in original. 
+     IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL       *This,
+     IN VOID                                   *Data,
+     IN UINTN                                  DataLength,
+     IN VOID                                   *Context
+     );
 
 This 
  Pointer to the EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL instance.
@@ -2741,8 +2727,8 @@ Context
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2762,7 +2748,7 @@ Context
 
 
 
-.. _bluetooth-attribute-protocol-registerforservernotification-network-protocols-bluetooth:
+.. _bluetooth-attribute-protocol-registerforservernotification:
 
 BLUETOOTH_ATTRIBUTE_PROTOCOL.RegisterForServerNotification
 ##########################################################
@@ -2777,18 +2763,15 @@ code-block::
 
    typedef
    EFI_STATUS
-   (EFIAPI *EFI_BLUETOOTH_ATTRIBUTE_REGISTER_FOR_SERVER_NOTIFICATION)(
-   IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL             *This,
-   IN EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER   *CallbackParameter,
-   IN EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_FUNCTION    Callback,
-   IN VOID                                         *Context
+   (EFIAPI   *EFI_BLUETOOTH_ATTRIBUTE_REGISTER_FOR_SERVER_NOTIFICATION)
+   (
+     IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL             *This,
+     IN EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER   *CallbackParameter,
+     IN EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_FUNCTION    Callback,
+     IN VOID                                         *Context
    );
 
-
-.. TODO: check the code above. No discernable indents in the original
-
 **Parameters**
-
 
 This
  Pointer to the EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL instance.
@@ -2802,11 +2785,9 @@ Callback
 Context
  Data passed into Callback function. It is optional parameter and may be NULL.
 
-
 **Description**
 
 **The RegisterForServerNotification() function** can be issued to request Bluetooth to register or unregister a server initiated message, such as notification or indication, on a characteristic value on remote server. It can only be done if the characteristic supports that operation.
-
 
 **Related Definitions**
 
@@ -2814,21 +2795,18 @@ Context
 
    typedef struct {
      UINT16               AttributeHandle;
-   } EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_NOTIFICATION;
+   }                      EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_NOTIFICATION;
    typedef struct {
      UINT16               AttributeHandle;
-   } EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_INDICATION;
+   }                      EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_INDICATION;
    typedef struct {
      UINT32               Version;
      UINT8                AttributeOpCode;
-    union {
-    EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_NOTIFICATION    Notification;
-    EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_INDICATION    Indication;
-    } Parameter;
-   } EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER;
-
-
-.. TODO:: check above code, indents barely discernable
+     union {
+       EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_NOTIFICATION    Notification;
+       EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER_INDICATION      Indication;
+     } Parameter;
+   }                      EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER;
 
 Version
  The version of the structure. A value of zero represents the EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_PARAMETER structure as defined here. Future version of this specification may extend this data structure in a backward compatible way and increase the value of Version.
@@ -2842,8 +2820,8 @@ AttributeHandle
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
 
@@ -2861,7 +2839,7 @@ AttributeHandle
      - The attribute does not support notification 
 
 
-.. _bluetooth-attribute-protocol-getserviceinfo-network-protocols-bluetooth:
+.. _bluetooth-attribute-protocol-getserviceinfo:
 
 BLUETOOTH_ATTRIBUTE_PROTOCOL.GetServiceInfo
 ###########################################
@@ -2918,8 +2896,7 @@ ServiceInfo
   
 
 Length
- The length of Bluetooth UUID data. The valid
-value is 2, 4, or 16.
+ The length of Bluetooth UUID data. The valid value is 2, 4, or 16.
 
 Uuid16
  The 16-bit Bluetooth UUID data.
@@ -2929,8 +2906,8 @@ Uuid32
 
 Uuid128
  The 128-bit Bluetooth UUID data.
-  
- 
+
+
 .. code-block::
   
    typedef struct {
@@ -2940,7 +2917,6 @@ Uuid128
      EFI_BLUETOOTH_ATTRIBUTE_PERMISSION   AttributePermission;
    }  EFI_BLUETOOTH_ATTRIBUTE_HEADER;
 
-  
 Type
  The type of this structure. It must be EFI_BLUETOOTH_UUID. See Bluetooth GATT definition. Primary Service is 0x2800. Secondary Service is 0x2801. Include Service is 0x2802. Characteristic is 0x2803. Characteristic Descriptor is 0x2900.
 
@@ -2985,12 +2961,10 @@ ReadEncryption
  The encryption is required on read.
 
 ReadAuthentication
- The authentication is required on
-read.
+ The authentication is required on read.
 
 ReadAuthorization
- The authorization is required on
-read.
+ The authorization is required on read.
 
 ReadKeySize
  The size of key in bytes on read.
@@ -3002,12 +2976,10 @@ WriteEncryption
  The encryption is required on write.
 
 WriteAuthentication
- The authentication is required on
-write.
+ The authentication is required on write.
 
 WriteAuthorization
- The authorization is required on
-write.
+ The authorization is required on write.
 
 WriteKeySize
  The size of key in bytes on write.
@@ -3028,7 +3000,7 @@ EndGroupHandle
 Header
  The header of this structure.
 
-.. code-block::
+::
 
    typedef struct {
      EFI_BLUETOOTH_ATTRIBUTE_HEADER     Header;
@@ -3037,12 +3009,10 @@ Header
      EFI_BLUETOOTH_UUID                 ServiceUuid;
    }  EFI_BLUETOOTH_GATT_INCLUDE_SERVICE_INFO;
 
-  
 Header
  The header of this structure.
 
-
-.. code-block::
+::
   
    typedef struct {
     EFI_BLUETOOTH_ATTRIBUTE_HEADER       Header;
@@ -3051,14 +3021,10 @@ Header
     EFI_BLUETOOTH_UUID                   CharacteristicUuid;
    } EFI_BLUETOOTH_GATT_CHARACTERISTIC_INFO;
 
-
-.. TODO: chnged haracteristicUuid (as shown in original) above to CharacteristicUuid okay?
-                 
 Header
  The header of this structure.
-  
 
-.. code-block::
+::
   
    typedef struct {
      EFI_BLUETOOTH_ATTRIBUTE_HEADER         Header;
@@ -3072,8 +3038,8 @@ Header
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3082,7 +3048,7 @@ Header
      - A hardware error occurred trying to retrieve the Bluetooth discovered service information.
 
 
-.. _bluetooth-attribute-protocol-getdeviceinfo-network-protocols-bluetooth:
+.. _bluetooth-attribute-protocol-getdeviceinfo:
 
 BLUETOOTH_ATTRIBUTE_PROTOCOL.GetDeviceInfo
 ##########################################
@@ -3103,9 +3069,7 @@ Get Bluetooth device information.
      IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL      *This,
      OUT UINTN                                *DeviceInfoSize,
      OUT VOID                                 **DeviceInfo
-     );
-  
-.. TODO: please check correctness of indents above - hard to discern in the original
+   );
 
 **Parameters**
 
@@ -3164,8 +3128,8 @@ AdvertisementData
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3174,7 +3138,7 @@ AdvertisementData
      - A hardware error occurred trying to retrieve the Bluetooth device information.
 
 
-.. _efi-bluetooth-attribute-service-binding-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-attribute-service-binding-protocol:
 
 EFI_BLUETOOTH_ATTRIBUTE_SERVICE_BINDING_PROTOCOL
 ################################################
@@ -3201,13 +3165,13 @@ The EFI Bluetooth ATTRIBUTE Service Binding Protocol is used to locate EFI Bluet
 The Bluetooth ATTRIBUTE consumer need locate EFI_BLUETOOTH_ATTRIBUTE_SERVICE_BINDING_PROTOCOL and call CreateChild() to create a new child of EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL instance. Then use EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL for Bluetooth communication. After use, the Bluetooth ATTRIBUTE consumer need call DestroyChild() to destroy it.
 
 
-.. _efi-bluetooth-le-configuration-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-le-configuration-protocol:
 
 EFI Bluetooth LE Configuration Protocol
 ---------------------------------------
 
 
-.. _efi-bluetooth-le-config-protocol-network-protocols-bluetooth:
+.. _efi-bluetooth-le-config-protocol:
 
 EFI_BLUETOOTH_LE_CONFIG_PROTOCOL
 ################################
@@ -3292,7 +3256,7 @@ RegisterLinkConnectCompleteCallback
 **The EFI_BLUETOOTH_LE_CONFIG_PROTOCOL** abstracts the BluetoothLE configuration. User can use BluetoothLE configuration to interactive with BluetoothLE bus driver.
 
 
-.. _bluetooth-le-config-protocol-init-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-init:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.Init
 #################################
@@ -3327,8 +3291,8 @@ The *Init()* function initializes BluetoothLE host controller and local device.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45 
+.. list-table::
+   :widths: 35 70 
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3337,7 +3301,7 @@ The *Init()* function initializes BluetoothLE host controller and local device.
      - A hardware error occurred trying to initialize the BluetoothLE host controller and local device.
 
 
-.. _bluetooth-le-config-protocol-scan-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-scan:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.Scan
 #################################
@@ -3463,8 +3427,8 @@ CallbackInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3473,7 +3437,7 @@ CallbackInfo
      - A hardware error occurred trying to scan the Bluetooth device.
 
 
-.. _bluetooth-le-config-protocol-connect-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-connect:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.Connect
 ####################################
@@ -3562,8 +3526,8 @@ SupervisionTimeout
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3576,7 +3540,7 @@ SupervisionTimeout
      - A hardware error occurred trying to connect the BluetoothLE device.
 
 
-.. _bluetooth-le-config-protocol-disconnect-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-disconnect:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.Disconnect
 #######################################
@@ -3617,8 +3581,8 @@ Reason
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3631,7 +3595,7 @@ Reason
      - A hardware error occurred trying to disconnect the BluetoothLE device.
 
 
-.. _bluetooth-le-config-protocol-getdata-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-getdata:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.GetData
 ####################################
@@ -3678,8 +3642,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3697,7 +3661,7 @@ Data
      - The buffer is too small to hold the buffer.
 
 
-.. _bluetooth-le-config-protocol-setdata-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-setdata:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.SetData
 ####################################
@@ -3744,8 +3708,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3760,7 +3724,7 @@ Data
      - Cannot set configuration data.
 
 
-.. _bluetooth-le-config-protocol-getremotedata-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-getremotedata:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.GetRemoteData
 ##########################################
@@ -3812,8 +3776,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3831,7 +3795,7 @@ Data
      - The buffer is too small to hold the buffer.
 
 
-.. _bluetooth-le-config-protocol-registersmpauthcallback-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-registersmpauthcallback:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.RegisterSmpAuthCallback
 ####################################################
@@ -3938,8 +3902,8 @@ EfiBlutoothSmpNumericComparisonEvent
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3950,7 +3914,7 @@ EfiBlutoothSmpNumericComparisonEvent
      - A callback function is not registered on the same attribute opcode and attribute handle, when the Callback is NULL.
 
 
-.. _bluetooth-le-config-protocol-sendsmpauthdata-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-sendsmpauthdata:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.SendSmpAuthData
 ############################################
@@ -4001,8 +3965,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS   
      - The SMP authorization data is sent successfully.
@@ -4010,7 +3974,7 @@ Data
      - SMP is not in the correct state to receive the auth data
 
 
-.. _bluetooth-le-config-protocol-registersmpgetdatacallback-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-registersmpgetdatacallback:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.RegisterSmpGetDataCallback
 #######################################################
@@ -4171,8 +4135,8 @@ EfiBluetoothSmpPeerAddressList
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4183,7 +4147,7 @@ EfiBluetoothSmpPeerAddressList
      - A callback function is not registered on the same attribute opcode and attribute handle, when the Callback is NULL.
 
 
-.. _bluetooth-le-config-protocol-registersmpsetdatacallback-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-registersmpsetdatacallback:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.RegisterSmpSetDataCallback
 #######################################################
@@ -4261,8 +4225,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4273,7 +4237,7 @@ Data
      - A callback function is not registered on the same attribute opcode and attribute handle, when the Callback is NULL.
 
 
-.. _bluetooth-le-config-protocol-registerlinkconnectcompletecallback-network-protocols-bluetooth:
+.. _bluetooth-le-config-protocol-registerlinkconnectcompletecallback:
 
 BLUETOOTH_LE_CONFIG_PROTOCOL.RegisterLinkConnectCompleteCallback
 ################################################################
@@ -4351,8 +4315,8 @@ InputBufferSize
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

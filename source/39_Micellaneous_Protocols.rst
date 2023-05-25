@@ -134,8 +134,8 @@ EndValue
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -222,7 +222,7 @@ This
   A pointer to the :ref:`efi-reset-notification-protocol-micellaneous-protocols`  instance.
 
 ResetFunction
-  Points to the function to be called when a :ref:`resetsystem-services-runtime-services` is executed.
+  Points to the function to be called when a :ref:`resetsystem` is executed.
 
 
 **Description**
@@ -236,8 +236,8 @@ The list of registered reset notification functions are processed if *ResetSyste
 
 **Status Codes Returned**
 
-.. list-table::    
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -288,9 +288,9 @@ The UnregisterResetNotify() function removes the previously registered notificat
 
 
 **Status Codes Returned**
-   
-.. list-table:: 
-   :widths: 15 75
+
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

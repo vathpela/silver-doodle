@@ -1,11 +1,11 @@
 
-.. _secure-technologies-secure-technologies:
+.. _secure-technologies:
 
 Secure Technologies
 ===================
 
 
-.. _hash-overview-secure-technologies:
+.. _hash-overview:
 
 Hash Overview
 -------------
@@ -15,7 +15,7 @@ For the purposes of this specification, a hash function takes a variable length 
 This specification describes a protocol which allows a driver to produce a protocol which supports zero or more hash functions. 
 
 
-.. _hash-references-secure-technologies:
+.. _hash-references:
 
 Hash References
 ###############
@@ -26,11 +26,11 @@ Secure Hash Standard (SHS) (FIPS PUB 180-3), National Institute of Standards and
 
 For more information
 
--  see “Links to UEFI-Related Documents” at http://uefi.org/uefi under the heading “Archived FIPS publication”.
--  see “Links to UEFI-Related Documents”  at http://uefi.org/uefi under the heading “MD5 Message-Digest Algorithm”. EFI Hash Protocols
+-  see "Links to UEFI-Related Documents" at http://uefi.org/uefi under the heading "Archived FIPS publication".
+-  see "Links to UEFI-Related Documents"  at http://uefi.org/uefi under the heading "MD5 Message-Digest Algorithm". EFI Hash Protocols
 
 
-.. _efi-hash-service-binding-protocol-secure-technologies:
+.. _efi-hash-service-binding-protocol:
 
 EFI_HASH_SERVICE_BINDING_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -40,7 +40,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The EFI Hash Service Binding Protocol is used to locate hashing services support provided by a driver and create and destroy instances of the EFI Hash Protocol so that a multiple drivers can use the underlying hashing services.
 
-The EFI Service Binding Protocol that is defined in :ref:`efi-services-binding-overview` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the EFI Hash Protocol.
+The EFI Service Binding Protocol that is defined in :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the EFI Hash Protocol.
 
 
 **GUID**
@@ -63,7 +63,7 @@ Once obtained, the driver may use the *EFI_HASH_PROTOCOL* instance for any numbe
 Before a driver or application terminates execution, every successful call to the *EFI_HASH_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_HASH_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
-.. _efi-hash-protocol-secure-technologies:
+.. _efi-hash-protocol:
 
 EFI_HASH_PROTOCOL
 $$$$$$$$$$$$$$$$$
@@ -112,7 +112,7 @@ This protocol allows creating a hash of an arbitrary message digest using one or
 None.
 
 
-.. _efi-hash-protocol-gethashsize-secure-technologies:
+.. _efi-hash-protocol-gethashsize:
 
 EFI_HASH_PROTOCOL.GetHashSize()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -160,8 +160,8 @@ None
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Hash size returned successfully.
@@ -171,7 +171,7 @@ None
      - The algorithm specified by *HashAlgorithm* is not supported by this driver.
 
 
-.. _efi-hash-protocol-hash-secure-technologies:
+.. _efi-hash-protocol-hash:
 
 EFI_HASH_PROTOCOL.Hash()
 $$$$$$$$$$$$$$$$$$$$$$$$$
@@ -244,8 +244,8 @@ EFI_HASH_OUTPUT
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - *Hash* returned successfully.
@@ -257,13 +257,13 @@ EFI_HASH_OUTPUT
      - *Extend* is **TRUE** and the algorithm doesn’t support extending the hash.
 
 
-.. _other-code-definitions-secure-technologies:
+.. _other-code-definitions:
 
 Other Code Definitions
 ######################
 
 
-.. _efi-sha1-hash-efi-sha224-hash-efi-sha256-hash-efi-sha384-hash-efi_sha512hash-efi-md5-hash-secure-technologies:
+.. _efi-sha1-hash-efi-sha224-hash-efi-sha256-hash-efi-sha384-hash-efi_sha512hash-efi-md5-hash:
 
 EFI_SHA1_HASH, EFI_SHA224_HASH, EFI_SHA256_HASH,EFI_SHA384_HASH, EFI_SHA512HASH, EFI_MD5_HASH
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -304,7 +304,7 @@ These prototypes describe the expected hash output values from the *Hash* functi
 None
   
 
-.. _efi-hash-algorithms-secure-technologies:
+.. _efi-hash-algorithms:
 
 EFI Hash Algorithms
 $$$$$$$$$$$$$$$$$$$
@@ -329,7 +329,7 @@ deprecated*.
 
 
 .. list-table:: EFI Hash Algorithms
-   :name: efi-hash-algorithms-1-secure-technologies
+   :name: efi-hash-algorithms-1
    :widths: 15 45 45
    :class: longtable
 
@@ -355,13 +355,13 @@ deprecated*.
 -  Callers using these algorithms may consult the aforementioned Secure Hash Standard for details on how to perform proper padding.
 
 
-.. _hash2-protocols-secure-technologies:
+.. _hash2-protocols:
 
 Hash2 Protocols
 ---------------
 
 
-.. _efi-hash2-service-binding-protocol-secure-technologies:
+.. _efi-hash2-service-binding-protocol:
 
 EFI Hash2 Service Binding Protocol
 ##################################
@@ -376,7 +376,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The EFI Hash2 Service Binding Protocol is used to locate *EFI_HASH2_PROTOCOL* hashing services support provided by a driver and create and destroy instances of the *EFI_HASH2_PROTOCOL* Protocol so that a multiple drivers can use the underlying hashing services. 
 
-The EFI Service Binding Protocol that is defined in :ref:`efi-services-binding-overview` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the EFI Hash Protocol.
+The EFI Service Binding Protocol that is defined in :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the EFI Hash Protocol.
 
 
 **GUID**
@@ -399,7 +399,7 @@ Once obtained, the driver may use the *EFI_HASH2_PROTOCOL* instance for any numb
 Before a driver or application using the instance terminates execution, every successful call to the *EFI_HASH_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_HASH_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
 
 
-.. _efi-hash2-protocol-secure-technologies:
+.. _efi-hash2-protocol:
 
 EFI Hash2 Protocol
 ##################
@@ -492,22 +492,22 @@ None
 
 
 .. list-table:: Identical Hash Results
-   :name: identical-hash-results-secure-technologies
+   :name: identical-hash-results
    :widths: 30 30 30
    :class: longtable
 
-   * - *Hash(“ABCDEF”)* 
+   * - *Hash("ABCDEF")* 
      - *HashInit()*           
      - *HashInit ()*
    * - 
-     - *HashUpdate(“ABCDEF”)*
-     - *HashUpdate (“ABC”)*
+     - *HashUpdate("ABCDEF")*
+     - *HashUpdate ("ABC")*
    * - 
      - *HashFinal()*
-     - *HashUpdate (“DE”)*
+     - *HashUpdate ("DE")*
    * - 
      - 
-     - *HashUpdate (“F”)*
+     - *HashUpdate ("F")*
    * - 
      - 
      - *HashFinal ()*
@@ -515,11 +515,12 @@ None
 
 .. figure:: Images/Secure_Technologies-2.png
    :width: 85%
+   :name: hash-workflow
 
    **Hash workflow**
 
 
-.. _efi-hash2-protocol-gethashsize-secure-technologies:
+.. _efi-hash2-protocol-gethashsize:
 
 EFI_HASH2_PROTOCOL.GetHashSize()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -552,7 +553,7 @@ This
   Points to this instance of *EFI_HASH2_PROTOCOL.*
 
 HashAlgorithm
-  Points to the *EFI_GUID* which identifies the algorithm to use. See :ref:`other-code-definitions-1-secure-technologies` . 
+  Points to the *EFI_GUID* which identifies the algorithm to use. See :ref:`other-code-definitions-1` . 
 
 .. TODO check reference above, two almost exactly the same except for -1 in the  bookmark
 
@@ -572,8 +573,8 @@ None
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -584,7 +585,7 @@ None
      - The algorithm specified by *HashAlgorithm* is not supported by this driver or, *HashAlgorithm* is **NULL**.
 
 
-.. _efi_hash2_protocol.hash-secure-technologies:
+.. _efi_hash2_protocol.hash:
 
 EFI_HASH2_PROTOCOL.Hash()
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -617,7 +618,7 @@ This
   Points to this instance of *EFI_HASH2_PROTOCOL.*
 
 HashAlgorithm
-  Points to the *EFI_GUID* which identifies the algorithm to use.  See Table, :ref:`algorithms-that-may-be-used-with-efi-hash2-protocol-secure-technologies`.
+  Points to the *EFI_GUID* which identifies the algorithm to use.  See Table, :ref:`algorithms-that-may-be-used-with-efi-hash2-protocol`.
 
 Message
   Points to the start of the message.
@@ -641,8 +642,8 @@ This function creates the hash of specified single block message text based on t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 30 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -655,7 +656,7 @@ This function creates the hash of specified single block message text based on t
      - Some resource required by the function is not available or *MessageSize* is greater than platform maximum.
 
 
-.. _efi-hash2-protocol-hashinit-secure-technologies:
+.. _efi-hash2-protocol-hashinit:
 
 EFI_HASH2_PROTOCOL.HashInit()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -685,7 +686,7 @@ This
   Points to instance of *EFI_HASH2_PROTOCOL.*
 
 HashAlgorithm
-  Points to the *EFI_GUID* which identifies the algorithm to use. See Table, :ref:`algorithms-that-may-be-used-with-efi-hash2-protocol-secure-technologies`  
+  Points to the *EFI_GUID* which identifies the algorithm to use. See Table, :ref:`algorithms-that-may-be-used-with-efi-hash2-protocol`  
 
 
 **Description**
@@ -698,8 +699,8 @@ This function
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -714,7 +715,7 @@ This function
      - This function is called when the operation in progress is still in processing *Hash(),* or *HashInit()* is already called before and not terminated by *HashFinal()* yet on the same instance.
 
 
-.. _efi-hash2-protocol-hashupdate-secure-technologies:
+.. _efi-hash2-protocol-hashupdate:
 
 EFI_HASH2_PROTOCOL.HashUpdate()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -760,8 +761,8 @@ This function extends the hash of ongoing hash operation with the supplied messa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -774,7 +775,7 @@ This function extends the hash of ongoing hash operation with the supplied messa
      - This call was not preceded by a valid call to *HashInit()*, or the operation in progress was terminated by a call to *Hash()* or *HashFinal()* on the same instance.
 
 
-.. _efi-hash2-protocol-hashfinal-secure-technologies:
+.. _efi-hash2-protocol-hashfinal:
 
 EFI_HASH2_PROTOCOL.HashFinal()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -819,8 +820,8 @@ This function finalizes the hash of a hash operation in progress. The resulting 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -832,8 +833,8 @@ This function finalizes the hash of a hash operation in progress. The resulting 
 
 
 .. list-table:: Algorithms that may be used with *EFI_HASH2_PROTOCOL*
-   :name: algorithms-that-may-be-used-with-efi-hash2-protocol-secure-technologies
-   :widths: 5 45 45
+   :name: algorithms-that-may-be-used-with-efi-hash2-protocol
+   :widths: 10 45 40
    :class: longtable
 
    * - 
@@ -862,13 +863,13 @@ This function finalizes the hash of a hash operation in progress. The resulting 
 **NOTE**: *SHA-1 and MD5 are included for backwards compatibility. New driver implementations are encouraged to consider stronger algorithms.* 
 
 
-.. _other-code-definitions-1-secure-technologies:
+.. _other-code-definitions-1:
 
 Other Code Definitions
 ######################
 
 
-.. _efi-hash2-output-secure-technologies:
+.. _efi-hash2-output:
 
 EFI_HASH2_OUTPUT
 $$$$$$$$$$$$$$$$
@@ -901,7 +902,7 @@ Data structure which holds the result of the hash operation from *EFI_HASH2_PROT
 
 **Description**
 
-These prototypes describe the expected hash output values from the hashing functions of the *EFI_HASH2_PROTOCOL.*
+These prototypes describe the expected hash output values from the hashing functions of the *EFI_HASH2_PROTOCOL*.
 
 
 **Related Definitions**
@@ -909,16 +910,16 @@ These prototypes describe the expected hash output values from the hashing funct
 None
   
 
-.. _key-management-service-secure-technologies:
+.. _key-management-service:
 
 Key Management Service
 ----------------------
 
 
-.. _efi-key-management-service-protocol-secure-technologies:
+.. _efi-key-management-service-protocol:
 
 EFI_KEY_MANAGEMENT_SERVICE_PROTOCOL
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+###################################
 
 
 **Summary**
@@ -1084,7 +1085,7 @@ KeyFormatsCount
   The number of key format/size GUIDs returned in the *KeyFormats* field.
 
 KeyFormats
-  A pointer to an array of *EFI_GUID* values which specify key formats/sizes supported by this KMS. Each format/size pair will be specified by a separate *EFI_GUID* . At least one key format/size must be supported. All formats/sizes with the same hashing algorithm must be contiguous in the array, and for each hashing algorithm, the key sizes must be in ascending order. See “Related Definitions” for GUIDs which identify supported key formats/sizes. 
+  A pointer to an array of *EFI_GUID* values which specify key formats/sizes supported by this KMS. Each format/size pair will be specified by a separate *EFI_GUID* . At least one key format/size must be supported. All formats/sizes with the same hashing algorithm must be contiguous in the array, and for each hashing algorithm, the key sizes must be in ascending order. See "Related Definitions" for GUIDs which identify supported key formats/sizes. 
 
   'This list of GUIDs supported by the KMS is not required to be exhaustive, and the KMS may provide support for additional key formats/sizes. Users may request key information using an arbitrary GUID, but any GUID not recognized by the implementation or not supported by the KMS will return an error code of *EFI_UNSUPPORTED*.
 
@@ -1287,8 +1288,8 @@ The encryption algorithms defined above have the following properties
 
 
 .. list-table:: Encryption Algorithm Properties
-   :widths: 15 30 30 5
-   :name: encryption-algorithm-properties-secure-technologies
+   :widths: 25,35,30,10
+   :name: encryption-algorithm-properties
    :class: longtable
 
    * - EFI_KMS_FORMAT
@@ -1357,8 +1358,8 @@ KeyStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1473,8 +1474,8 @@ KeyAttributeStatus
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
    
    * - EFI_SUCCESS
@@ -1512,7 +1513,7 @@ While this protocol is intended to abstract the functions associated with storin
 The *EFI_KMS_SERVICE_PROTOCOL* provides the capability for the caller to pass arbitrary data to the KMS or to receive such data back from the KMS via parameters on most functions. The use of such data is at the discretion of the caller, but it should only be used sparingly as it reduces the interoperability of the caller’s software.
 
 
-.. _efi-kms-protocol-getservicestatus-secure-technologies:
+.. _efi-kms-protocol-getservicestatus:
 
 EFI_KMS_PROTOCOL.GetServiceStatus()
 ###################################
@@ -1549,8 +1550,8 @@ If the connection to the KMS has not yet been established by the system firmware
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1567,7 +1568,7 @@ If the connection to the KMS has not yet been established by the system firmware
      - *This* is **NULL**.
 
 
-.. _efi-kms-protocol-registerclient-secure-technologies:
+.. _efi-kms-protocol-registerclient:
 
 EFI_KMS_PROTOCOL.RegisterClient()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1623,8 +1624,8 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1645,7 +1646,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
      - The KMS does not support the use of client identifiers.
 
 
-.. _efi_kms_protocol.createkey-secure-technologies:
+.. _efi_kms_protocol.createkey:
 
 EFI_KMS_PROTOCOL.CreateKey()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1715,7 +1716,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *CreateKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1736,7 +1737,7 @@ The *CreateKey()* function will return a status which indicates the overall stat
      - One or more *EFI_KMS_KEY_DESCRIPTOR* structures could not be processed properly. *KeyDescriptorCount* contains the number of structures which were successfully processed. Individual structures will reflect the status of the processing for that structure.
 
 
-.. _efi_kms_protocol.getkey-secure-technologies:
+.. _efi_kms_protocol.getkey:
 
 EFI_KMS_PROTOCOL.GetKey()
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1779,12 +1780,11 @@ KeyDescriptors
   Pointer to an array of *EFI_KMS_KEY_DESCRIPTOR* structures which describe the keys to be retrieved from the KMS. On input, the *KeyIdentifierSize* and the *KeyIdentifier* must specify an identifier to be used to retrieve a specific key. All other fields in the descriptor should be *NULL* *.* On output, the *KeyIdentifierSize* and *KeyIdentifier* fields will be unchanged, while the *KeyFormat* and *KeyValue* fields will be updated values associated with this key identifier. Memory for the *KeyValue* field will be allocated with the *BOOT_SERVICES_DATA* type and must be freed by the caller when it is no longer needed. Also, the *KeyStatus* field will reflect the result of the request relative to the individual key descriptor.
 
 ClientDataSize
-  Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL** in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values **ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS.
+  Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL** in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values \**ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS.
 
 ClientData
-  Pointer to a pointer to an arbitrary block of data of * *ClientDataSize* that is to be passed directly to the KMS if it supports the use of client data. This parameter may be **NULL** if and only if the *ClientDataSize* parameter is also **NULL.** Upon return to the caller, * *ClientData* points to a block of data of * *ClientDataSize* that was returned from the KMS. If the returned value for * *ClientDataSize* is zero, then the returned value for * *ClientData* must be **NULL** and should be ignored by the caller. The KMS protocol consumer is responsible for freeing all valid buffers used for client data regardless of whether they are allocated by the caller for input to the function or by the implementation for output back to the caller. 
+  Pointer to a pointer to an arbitrary block of data of * *ClientDataSize* that is to be passed directly to the KMS if it supports the use of client data. This parameter may be **NULL** if and only if the *ClientDataSize* parameter is also **NULL.** Upon return to the caller, * *ClientData* points to a block of data of * *ClientDataSize* that was returned from the KMS. If the returned value for \**ClientDataSize* is zero, then the returned value for \**ClientData* must be **NULL** and should be ignored by the caller. The KMS protocol consumer is responsible for freeing all valid buffers used for client data regardless of whether they are allocated by the caller for input to the function or by the implementation for output back to the caller. 
 
-.. TODO check to see if the bolding issues above have cleared
 
 **Description**
 
@@ -1802,7 +1802,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1825,7 +1825,7 @@ The *GetKey()* function will return a status which indicates the overall status 
      - The implementation/KMS does not support this function
 
 
-.. _efi_kms_protocol.addkey-secure-technologies:
+.. _efi_kms_protocol.addkey:
 
 EFI_KMS_PROTOCOL.AddKey()
 $$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1867,10 +1867,10 @@ KeyDescriptors
   Pointer to an array of *EFI_KMS_KEY_DESCRIPTOR* structures which describe the keys to be added. On input, the *KeyId* field for first key must contain valid identifier data to be used for adding a key to the KMS. The values for these fields in this key definition will be considered default values for subsequent keys requested in this operation. A value of 0 in any subsequent *KeyId* field will be replaced with the current default value. The *KeyFormat* and *KeyValue* fields for each key to be added must contain consistent values to be associated with the given *KeyId.* On return, the *KeyStatus* field will reflect the result of the operation for each key request.
 
 ClientDataSize
-  Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL**, in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values **ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS.
+  Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL**, in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values \**ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS.
 
 ClientData
-  Pointer to a pointer to an arbitrary block of data of * *ClientDataSize* that is to be passed directly to the KMS if it supports the use of client data. This parameter may be **NULL** if and only if the *ClientDataSize* parameter is also **NULL.** Upon return to the caller, * *ClientData* points to a block of data of * *ClientDataSize* that was returned from the KMS. If the returned value for * *ClientDataSize* is zero, then the returned value for * *ClientData* must be **NULL** and should be ignored by the caller. The KMS protocol consumer is responsible for freeing all valid buffers used for client data regardless of whether they are allocated by the caller for input to the function or by the implementation for output back to the caller.
+  Pointer to a pointer to an arbitrary block of data of \**ClientDataSize* that is to be passed directly to the KMS if it supports the use of client data. This parameter may be **NULL** if and only if the *ClientDataSize* parameter is also **NULL.** Upon return to the caller, \**ClientData* points to a block of data of \**ClientDataSize* that was returned from the KMS. If the returned value for \**ClientDataSize* is zero, then the returned value for \**ClientData* must be **NULL** and should be ignored by the caller. The KMS protocol consumer is responsible for freeing all valid buffers used for client data regardless of whether they are allocated by the caller for input to the function or by the implementation for output back to the caller.
 
 
 **Description**
@@ -1889,7 +1889,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *AddKey()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1912,7 +1912,7 @@ The *AddKey()* function will return a status which indicates the overall status 
      - The implementation/KMS does not support this function
 
 
-.. _efi-kms-protocol-deletekey-secure-technologies:
+.. _efi-kms-protocol-deletekey:
 
 EFI_KMS_PROTOCOL.DeleteKey()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1954,10 +1954,10 @@ KeyDescriptors
   Pointer to an array of *EFI_KMS_KEY_DESCRIPTOR* structures which describe the keys to be deleted. On input, the KeyId field for first key must contain valid identifier data to be used for adding a key to the KMS. The values for these fields in this key definition will be considered default values for subsequent keys requested in this operation. A value of 0 in any subsequent *KeyId* field will be replaced with the current default value. The *KeyFormat* and *KeyValue* fields are ignored, but should be 0. On return, the *KeyStatus* field will reflect the result of the operation for each key request.
 
 ClientDataSize
-  Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL**, in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values **ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS. 
+  Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL**, in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values \**ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS. 
 
 ClientData
-  Pointer to a pointer to an arbitrary block of data of * *ClientDataSize* that is to be passed directly to the KMS if it supports the use of client data. This parameter may be **NULL** if and only if the *ClientDataSize* parameter is also **NULL.** Upon return to the caller, * *ClientData* points to a block of data of * *ClientDataSize* that was returned from the KMS. If the returned value for * *ClientDataSize* is zero, then the returned value for * *ClientData* must be **NULL** and should be ignored by the caller. The KMS protocol consumer is responsible for freeing all valid buffers used for client data regardless of whether they are allocated by the caller for input to the function or by the implementation for output back to the caller. 
+  Pointer to a pointer to an arbitrary block of data of \**ClientDataSize* that is to be passed directly to the KMS if it supports the use of client data. This parameter may be **NULL** if and only if the *ClientDataSize* parameter is also **NULL.** Upon return to the caller, \**ClientData* points to a block of data of \**ClientDataSize* that was returned from the KMS. If the returned value for \**ClientDataSize* is zero, then the returned value for \**ClientData* must be **NULL** and should be ignored by the caller. The KMS protocol consumer is responsible for freeing all valid buffers used for client data regardless of whether they are allocated by the caller for input to the function or by the implementation for output back to the caller. 
 
 
 **Description**
@@ -1978,7 +1978,7 @@ The *DeleteKey()* function will return a status which indicates the overall stat
 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1999,7 +1999,7 @@ The *DeleteKey()* function will return a status which indicates the overall stat
      - The implementation/KMS does not support this function
 
 
-.. _efi_kms_protocol.getkeyattributes-secure-technologies:
+.. _efi_kms_protocol.getkeyattributes:
 
 EFI_KMS_PROTOCOL.GetKeyAttributes()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2071,7 +2071,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKeyAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2094,7 +2094,7 @@ The *GetKeyAttributes()* function will return a status which indicates the overa
      - The implementation/KMS does not support this function
 
 
-.. _efi_kms_protocol.addkeyattributes-secure-technologies:
+.. _efi_kms_protocol.addkeyattributes:
 
 EFI_KMS_PROTOCOL.AddKeyAttributes()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2169,7 +2169,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *AddKeyAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests. Status codes returned for *AddKeyAttributes()* are:
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2192,7 +2192,7 @@ The *AddKeyAttributes()* function will return a status which indicates the overa
      - The implementation/KMS does not support this function
 
 
-.. _efi_kms_protocol.deletekeyattributes-secure-technologies:
+.. _efi_kms_protocol.deletekeyattributes:
 
 EFI_KMS_PROTOCOL.DeleteKeyAttributes()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2270,7 +2270,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The DeleteKeyAttributes() function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual key attribute requests. Status codes returned for the method are: 
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2291,7 +2291,7 @@ The DeleteKeyAttributes() function will return a status which indicates the over
      - The implementation/KMS does not support this function
 
 
-.. _efi_kms_protocol.getkeybyattributes-secure-technologies:
+.. _efi_kms_protocol.getkeybyattributes:
 
 EFI_KMS_PROTOCOL.GetKeyByAttributes()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2342,10 +2342,10 @@ KeyDescriptors
   Pointer to an array of *EFI_KMS_KEY_DESCRIPTOR* structures which describe the keys from the KMS having the *KeyAttribute(s)* specified. On input, this pointer will be **NULL**. On output, the array will contain an *EFI_KMS_KEY_DESCRIPTOR* structure for each key meeting the search criteria. Memory for the array and all *KeyValue* fields will be allocated with the *EfiBootServicesData* type and must be freed by the caller when it is no longer needed. Also, the *KeyStatus* field of each descriptor will reflect the result of the request relative to that key descriptor.
 
 ClientDataSize
-  Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL**, in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values **ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS.
+  Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL**, in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values \**ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS.
 
 ClientData
-  Pointer to a pointer to an arbitrary block of data of * *ClientDataSize* that is to be passed directly to the KMS if it supports the use of client data. This parameter may be **NULL** if and only if the *ClientDataSize* parameter is also **NULL.** Upon return to the caller, * *ClientData* points to a block of data of * *ClientDataSize* that was returned from the KMS. If the returned value for * *ClientDataSize* is zero, then the returned value for * *ClientData* must be **NULL** and should be ignored by the caller. The KMS protocol consumer is responsible for freeing all valid buffers used for client data regardless of whether they are allocated by the caller for input to the function or by the implementation for output back to the caller. 
+  Pointer to a pointer to an arbitrary block of data of \**ClientDataSize* that is to be passed directly to the KMS if it supports the use of client data. This parameter may be **NULL** if and only if the *ClientDataSize* parameter is also **NULL.** Upon return to the caller, \**ClientData* points to a block of data of \**ClientDataSize* that was returned from the KMS. If the returned value for \**ClientDataSize* is zero, then the returned value for \**ClientData* must be **NULL** and should be ignored by the caller. The KMS protocol consumer is responsible for freeing all valid buffers used for client data regardless of whether they are allocated by the caller for input to the function or by the implementation for output back to the caller. 
 
 
 **Description**
@@ -2366,7 +2366,7 @@ The *ClientDataSize* and *ClientData* parameters allow the caller to pass an arb
 The *GetKeyByAttributes()* function will return a status which indicates the overall status of the request. Note that this may be different from the status reported for individual keys.
 
 .. list-table:: 
-   :widths: 15 75
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2389,18 +2389,15 @@ The *GetKeyByAttributes()* function will return a status which indicates the ove
      - The implementation/KMS does not support this function
 
 
-.. _pkcs7-verify-protocol-secure-technologies:
+.. _pkcs7-verify-protocol:
 
 PKCS7 Verify Protocol
 ---------------------
 
-
-.. _efi-pkcs7-verify-protocol-secure-technologies:
-
+.. _efi-pkcs7-verify-protocol:
 
 EFI_PKCS7_VERIFY_PROTOCOL
 #########################
-
 
 **Summary**
 
@@ -2412,7 +2409,6 @@ Drivers that supply PKCS7 verification function should publish the
 | *EFI_PKCS7_VERIFY_PROTOCOL.* Drivers wishing to use the 
 | *EFI_PKCS7_VERIFY_PROTOCOL* may get a reference with *LocateProtocol().*
 
-
 **GUID**
 
 .. code-block::
@@ -2420,7 +2416,6 @@ Drivers that supply PKCS7 verification function should publish the
    #define EFI_PKCS7_VERIFY_PROTOCOL_GUID \
      { 0x47889fb2, 0xd671, 0x4fab,\
        { 0xa0, 0xca, 0xdf, 0xe, 0x44,\ 0xdf, 0x70, 0xd6 }}
-
 
 **Protocol Interface Structure**
 
@@ -2440,15 +2435,13 @@ VerifyBuffer
 VerifySignature
   Examine a DER-encoded PKCS7-signed memory buffer with signature and, using caller-supplied hash value for signed data, verify using supplied signature lists. 
 
-
 **Description**
 
-The *EFI_PKCS7_VERIFY_PROTOCOL* is used to verify data signed using PKCS7 structure. PKCS7 is a general-purpose cryptographic standard (see references). The PKCS7 data to be verified must be ASN.1 (DER) encoded. Implementation must support SHA256 as digest algorithm with RSA digest encryption. Support of other hash algorithms is optional. See the Table below.
-
+The *EFI_PKCS7_VERIFY_PROTOCOL* is used to verify data signed using PKCS7 structure. PKCS7 is a general-purpose cryptographic standard (see references). The PKCS7 data to be verified must be ASN.1 (DER) encoded. See the Table below.
 
 .. list-table:: Details of Supported Signature Format
    :widths: 15 75
-   :name: details-of-supported-signature-format-secure-technologies
+   :name: details-of-supported-signature-format
    :class: longtable
 
    * - **Signature Buffer Format Details**
@@ -2462,9 +2455,9 @@ The *EFI_PKCS7_VERIFY_PROTOCOL* is used to verify data signed using PKCS7 struct
    * - Embedded Data Type
      - Typically ‘Data’ (1.2.840.113549.1.7.1) or other defined OID type (however caller should not depend upon specialized OID processing during PKCS validation.)
    * - Digest (Hash) Algorithm ( *VerifyBuffer* function)
-     - Support of SHA-256 (2.16.840.1.101.3.4.2.1) is required, other algorithms are optional
+     - See [RFC2315] and OID definition by different standard bodies.
    * - Digest Encryption
-     - RSA (1.2.840.113549.1.1.1)
+     - See [RFC2315] and OID definition by different standard bodies.
    * - Certificate validity dates
      - See *TimeStampDb* description
    * - Signature authenticatedAttributes
@@ -2475,9 +2468,9 @@ The *EFI_PKCS7_VERIFY_PROTOCOL* is used to verify data signed using PKCS7 struct
 
 **References**
 
- PKCS7 is defined by RFC2315. For more information see “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the heading “RFC2315 (defines PKCS7)”.
+ PKCS7 is defined by RFC2315. For more information see "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the heading "RFC2315 (defines PKCS7)".
 
-.. _efi_pkcs7_verify_protocol.verifybuffer-secure-technologies:
+.. _efi_pkcs7_verify_protocol.verifybuffer:
 
 EFI_PKCS7_VERIFY_PROTOCOL.VerifyBuffer()
 ########################################
@@ -2554,7 +2547,7 @@ The *VerifyBuffer()* function performs several steps. First, the buffer containi
 
 When *TimeStampDb* list is present this information modifies the processing of revoked certificates found in both *AllowedDb* and *RevokedDb.* When PCKS7 signings that are time-stamped by trusted signer in *TimeStampDb* list, and which time-stamping occurred prior to the time of certificate revocation noted in certificate in *RevokedDb* list, the signing will be allowed and return *EFI_SUCCESS.* *TimeStampDb* parameter is optional and may be NULL or a pointer to NULL when not used. Except in the processing of certificates found in both *AllowedDb* and *RevokedDb,* *TimeStampDb* is not used and time-stamping is not otherwise required for signings verified by certificate only in *AllowedDb.* 
 
-**NOTE:** *This method is intended to be suitable to implement Secure Boot image validation, and as such the contents of* AllowedDb, RevokedDb, *and* TimeStampDb *must also conform with the requirements of* :ref:`authorization-process-secure-boot-and-driver-signing` , *bullet item 3 (UEFI Image Validation Succeeded)*.
+**NOTE:** *This method is intended to be suitable to implement Secure Boot image validation, and as such the contents of* AllowedDb, RevokedDb, *and* TimeStampDb *must also conform with the requirements of* :ref:`authorization-process` , *bullet item 3 (UEFI Image Validation Succeeded)*.
 
 ..  TODO had to enter chapter name for ref both above and in the chapter bookmark, otherwise did not work
 
@@ -2572,8 +2565,8 @@ None
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2599,7 +2592,7 @@ None
 
 
 
-.. _efi_pkcs7_verify_protocol.verifysignature-secure-technologies:
+.. _efi_pkcs7_verify_protocol.verifysignature:
 
 EFI_PKCS7_VERIFY_PROTOCOL.VerifySignature()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2609,7 +2602,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This function processes a buffer containing binary DER-encoded detached PKCS7 signature. The hash of the signed data content is calculated and passed by the caller. Function verifies the signature of the content is valid and signing certificate was not revoked and is contained within a list of trusted signers. 
 
-**NOTE:** *the current UEFI specification allows for a variety of hashes. In order to be secure, the users of this protocol should loop over each hash to see if the binary signature is authorized.*   
+.. note:: The current UEFI specification allows for a variety of hashes. In order to be secure, the users of this protocol should loop over each hash to see if the binary signature is authorized.
 
 
 **Prototype**
@@ -2671,9 +2664,9 @@ When *TimeStampDb* list is present this information modifies the processing of r
 
 The *VerifySignature()* function performs several steps. First, the buffer containing the user-provided signature is parsed, (any embedded content is ignored), and the PKCS7 signature of hash data is verified by decrypting the hash calculated at time of signing. Match of caller provided hash with decrypted hash provides indication the signed data has not been modified since signing. Next the protocol function attempts to match the signing certificate included within the signed data again the members of an (optional) list of caller-provided revoked certificates ( *RevokedDb* ). The hash of the data is also compared against any hash items contained in *RevokedDb* list. Next the signing certificate is matched against the caller-provided list of trusted signatures. If the signature is valid, the certificate or hash are not in the revoked list, and the certificate is in the trusted list, the file passes verification. 
 
-**NOTE:** *When a signing certificate is matched to* AllowedDb *or* RevokedDb *lists, a match can occur against an entry in the list at any level of the chain of X.509 certificates present in the PCKS certificate list. This supports signing with a certificate that chains to one of the certificates in the* AllowedDb *or* RevokedDb *lists. 
+.. note:: When a signing certificate is matched to AllowedDb or RevokedDb lists, a match can occur against an entry in the list at any level of the chain of X.509 certificates present in the PCKS certificate list. This supports signing with a certificate that chains to one of the certificates in the AllowedDb or RevokedDb lists.
 
-**NOTE:** *Because this function uses hashes and the specification contains a variety of hash choices, you should be aware that the check against the* RevokedDb *list will improperly succeed if the signature is revoked using a different hash algorithm. For this reason, you should either cycle through all UEFI supported hashes to see if one is forbidden, or rely on a single hash choice only if the UEFI signature authority only signs and revokes with a single hash (at time of writing, this hash choice is SHA256).*   
+.. note:: Because this function uses hashes and the specification contains a variety of hash choices, you should be aware that the check against the RevokedDb list will improperly succeed if the signature is revoked using a different hash algorithm. For this reason, you should either cycle through all UEFI supported hashes to see if one is forbidden, or rely on a single hash choice only if the UEFI signature authority only signs and revokes with a single hash. 
 
 
 **Related Definitions**
@@ -2683,8 +2676,8 @@ None
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2702,7 +2695,7 @@ None
 
 
 
-.. _random-number-generator-protocol-secure-technologies:
+.. _random-number-generator-protocol:
 
 Random Number Generator Protocol
 --------------------------------
@@ -2712,7 +2705,7 @@ This section defines the Random Number Generator (RNG) protocol. This protocol i
 When a Deterministic Random Bit Generator (DRBG) is used on the output of a (raw) entropy source, its security level must be at least 256 bits.  
 
 
-.. _efi-rng-protocol-secure-technologies:
+.. _efi-rng-protocol:
 
 EFI_RNG_PROTOCOL
 ################
@@ -2756,7 +2749,7 @@ GetRNG
 This protocol allows retrieval of RNG values from an UEFI driver. The *GetInfo* service returns information about the RNG algorithms the driver supports. The *GetRNG* service creates a RNG value using an (optionally specified) RNG algorithm. 
 
 
-.. _efi-rng-protocol-getinfo-secure-technologies:
+.. _efi-rng-protocol-getinfo:
 
 EFI_RNG_PROTOCOL.GetInfo
 #########################
@@ -2809,8 +2802,8 @@ A driver implementing the RNG protocol need not support more than one RNG algori
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2823,7 +2816,7 @@ A driver implementing the RNG protocol need not support more than one RNG algori
      - The buffer *RNGAlgorithmList* is too small to hold the result.
 
 
-.. _efi-rng-protocol-getrng-secure-technologies:
+.. _efi-rng-protocol-getrng:
 
 EFI_RNG_PROTOCOL.GetRNG
 ########################
@@ -2870,8 +2863,8 @@ This function fills the RNGValue buffer with random bytes from the specified RNG
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2886,7 +2879,7 @@ This function fills the RNGValue buffer with random bytes from the specified RNG
      - RNGValue is null or RNGValueLength is zero.
 
 
-.. _efi-rng-algorithm-definitions-secure-technologies:
+.. _efi-rng-algorithm-definitions:
 
 EFI RNG Algorithm Definitions
 #############################
@@ -2896,7 +2889,7 @@ EFI RNG Algorithm Definitions
 
 This sub-section provides *EFI_GUID* values for a selection of *EFI_RNG_PROTOCOL* algorithms. The algorithms listed are optional, not meant to be exhaustive and may be augmented by vendors or other industry standards. 
 
-The “raw” algorithm, when supported, is intended to provide entropy directly from the source, without it going through some deterministic random bit generator.   
+The "raw" algorithm, when supported, is intended to provide entropy directly from the source, without it going through some deterministic random bit generator.   
 
 
 **Prototype**
@@ -2928,17 +2921,17 @@ The “raw” algorithm, when supported, is intended to provide entropy directly
       {0xb7, 0x84, 0x7f, 0xfd, 0xc4, 0xb6, 0x85, 0x61}}
   
 
-.. _rng-references-secure-technologies:
+.. _rng-references:
 
 RNG References
 ##############
 
-NIST SP 800-90, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” March 2007. See “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the heading “Recommendation for Random Number Generation Using Deterministic Random Bit Generators”. 
+NIST SP 800-90, "Recommendation for Random Number Generation Using Deterministic Random Bit Generators," March 2007. See "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the heading "Recommendation for Random Number Generation Using Deterministic Random Bit Generators". 
 
-NIST, “Recommended Random Number Generator Based on ANSI X9.31 Appendix A.2.4 Using the 3-Key Triple DES and AES Algorithms,” January 2005. See “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the heading “Recommended Random Number Generator Based on ANSI X9.31”.
+NIST, "Recommended Random Number Generator Based on ANSI X9.31 Appendix A.2.4 Using the 3-Key Triple DES and AES Algorithms," January 2005. See "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the heading "Recommended Random Number Generator Based on ANSI X9.31".
 
 
-.. _smart-card-reader-and-smart-card-edge-protocols-secure-technologies:
+.. _smart-card-reader-and-smart-card-edge-protocols:
 
 Smart Card Reader and Smart Card Edge Protocol
 ----------------------------------------------
@@ -2946,13 +2939,13 @@ Smart Card Reader and Smart Card Edge Protocol
 The UEFI Smart Card Reader Protocol provides an abstraction for device to provide smart card reader support. This protocol is very close to Part 5 of PC/SC workgroup specifications and provides an API to applications willing to communicate with a smart card or a smart card reader.
 
 
-.. _smart-card-reader-protocol-secure-technologies:
+.. _smart-card-reader-protocol:
 
 Smart Card Reader Protocol
 ##########################
 
 
-.. _efi-smart-card-reader-protocol-summary-secure-technologies:
+.. _efi-smart-card-reader-protocol-summary:
 
 EFI_SMART_CARD_READER_PROTOCOL Summary
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3014,7 +3007,7 @@ This protocol allows UEFI applications to communicate and get/set all necessary 
 
 This document aims at defining a standard way for UEFI applications to use a smart card. The key points are:
 
--  Provide an API as close as possible to Part 5 of the existing PC/SC interface. See “Links to UEFI-Related Documents” ( http://uefi.org/uefi ) under the heading “PC/SC Workgroup Specifications”.
+-  Provide an API as close as possible to Part 5 of the existing PC/SC interface. See "Links to UEFI-Related Documents" ( http://uefi.org/uefi ) under the heading "PC/SC Workgroup Specifications".
 
 -  Remove any unnecessary complexity of PC/SC implementation in a classic OS:
 
@@ -3036,7 +3029,7 @@ Main differences with existing PC/SC implementation on Linux/MacOS/Windows:
    | —  In UEFI, reader list is available via OpenProtocol/ScardStatus calls
 
 
-.. _efi-smart-card-reader-protocol-scardconnect-secure-technologies:
+.. _efi-smart-card-reader-protocol-scardconnect:
 
 EFI_SMART_CARD_READER_PROTOCOL.SCardConnect()
 ##############################################
@@ -3067,7 +3060,7 @@ This
   Indicates a pointer to the calling context. Type *EFI_SMART_CARD_READER_PROTOCOL* is defined in the *EFI_SMART_CARD_READER_PROTOCOL* description.
 
 AccessMode
-  See “related definitions” below.
+  See "Related Definitions" below.
 
 CardAction
   | *SCARD_CA_NORESET,* 
@@ -3075,10 +3068,10 @@ CardAction
   | *SCARD_CA_WARMRESET.*
 
 PreferredProtocols
-  Bitmask of acceptable protocols. See “related definitions” below.
+  Bitmask of acceptable protocols. See "Related Definitions" below.
 
 ActiveProtocol
-  A flag that indicates the active protocol. See “related definitions” below. 
+  A flag that indicates the active protocol. See "Related Definitions" below. 
 
 
 **Related Definitions**
@@ -3114,10 +3107,10 @@ The *SCardConnect* function requests access to the smart card or the reader. Upo
 If *AccessMode* is set to *SCARD_AM_READER,* *PreferredProtocols* must be set to *SCARD_PROTOCOL_UNDEFINED* and *CardAction* to *SCARD_CA_NORESET* else function fails with *EFI_INVALID_PARAMETER.*   
 
 
-**Status Codes Returned**    
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3142,7 +3135,7 @@ If *AccessMode* is set to *SCARD_AM_READER,* *PreferredProtocols* must be set to
      - Any other error condition, typically a reader removal.
 
 
-.. _efi-smart-card-reader-rotocol-scarddisconnect-secure-technologies:
+.. _efi-smart-card-reader-rotocol-scarddisconnect:
 
 EFI_SMART_CARD_READER_PROTOCOL.SCardDisconnect()
 ################################################
@@ -3171,7 +3164,7 @@ This
   Indicates a pointer to the calling context. Type *EFI_SMART_CARD_READER_PROTOCOL* is defined in the *EFI_SMART_CARD_READER_PROTOCOL* description.
 
 CardAction
-  See “related definitions” for *CardAction* in *SCardConnect* description. 
+  See "Related Definitions" for *CardAction* in *SCardConnect* description. 
 
 
 **Description**
@@ -3181,8 +3174,8 @@ The *SCardDisconnect* function releases the lock previously taken by *SCardConne
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3197,7 +3190,7 @@ The *SCardDisconnect* function releases the lock previously taken by *SCardConne
      - Any other error condition, typically a reader removal.
 
 
-.. _efi-smart-card-reader-protocol-scardstatus-secure-technologies:
+.. _efi-smart-card-reader-protocol-scardstatus:
 
 
 EFI_SMART_CARD_READER_PROTOCOL.SCardStatus()
@@ -3239,10 +3232,10 @@ ReaderNameLength
   | On output, the required size, in bytes, for *ReaderName.*
 
 State
-  Current state of the smart card reader. See “related definitions” below.
+  Current state of the smart card reader. See "Related Definitions" below.
 
 CardProtocol
-  Current protocol used to communicate with the smart card. See “related definitions” in *SCardConnect.*
+  Current protocol used to communicate with the smart card. See "Related Definitions" in *SCardConnect.*
 
 Atr
   A pointer to retrieve the ATR of the smart card.
@@ -3277,8 +3270,8 @@ If *EFI_SUCCESS* is not returned, *ReaderName* and *Atr* contents shall not be c
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3297,7 +3290,7 @@ If *EFI_SUCCESS* is not returned, *ReaderName* and *Atr* contents shall not be c
      - Any other error condition, typically a reader removal.
 
 
-.. _efi-smart-card-reader-protocol-scardtransmit-secure-technologies:
+.. _efi-smart-card-reader-protocol-scardtransmit:
 
 EFI_SMART_CARD_READER_PROTOCOL.SCardTransmit()
 ###############################################
@@ -3353,8 +3346,8 @@ In case *RAPDULength* indicates a buffer too small to hold the response APDU, th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3379,7 +3372,7 @@ In case *RAPDULength* indicates a buffer too small to hold the response APDU, th
      - Any other error condition, typically a reader removal.
 
 
-.. _efi-smart-card-reader-protocol-scardcontrol-secure-technologies:
+.. _efi-smart-card-reader-protocol-scardcontrol:
 
 EFI_SMART_CARD_READER_PROTOCOL.SCardControl()
 ##############################################
@@ -3413,7 +3406,7 @@ This
   Indicates a pointer to the calling context. Type *EFI_SMART_CARD_READER_PROTOCOL* is defined in the *EFI_SMART_CARD_READER_PROTOCOL* description.
 
 ControlCode
-  The control code for the operation to perform. See “related definitions” below.
+  The control code for the operation to perform. See "Related Definitions" below.
 
 InBuffer
   A pointer to the input parameters.
@@ -3436,7 +3429,7 @@ driver or the reader.
 
 The *ControlCode* to use is vendor dependant; the only standard
 code defined is the one to get PC/SC part 10 features. See
-“related definitions” below.
+"Related Definitions" below.
 
 *InBuffer* and *Outbuffer* may be NULL when *ControlCode*
 operation does not require them.
@@ -3457,8 +3450,8 @@ operation does not require them.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3490,7 +3483,7 @@ operation does not require them.
      - Any other error condition, typically a reader removal.
 
 
-.. _efi-smart-card-reader-protocol-scardgetattrib-secure-technologies:
+.. _efi-smart-card-reader-protocol-scardgetattrib:
 
 EFI_SMART_CARD_READER_PROTOCOL.SCardGetAttrib()
 ################################################
@@ -3521,7 +3514,7 @@ This
   Indicates a pointer to the calling context. Type *EFI_SMART_CARD_READER_PROTOCOL* is defined in the *EFI_SMART_CARD_READER_PROTOCOL* description.
 
 Attrib
-  Identifier for the attribute to retrieve. See “related definitions” below. Note that all attributes might not be implemented.
+  Identifier for the attribute to retrieve. See "Related Definitions" below. Note that all attributes might not be implemented.
 
 OutBuffer
   A pointer to a buffer that will contain attribute data.
@@ -3533,7 +3526,7 @@ OutBufferLength
 
 **Related Definitions**
   
-Possibly supported attrib values are listed in the *PC/SC Specification,* Part 3. See :ref:`appendix-q-references-Apx-Q-references` for document access.
+Possibly supported attrib values are listed in the PC/SC Specification, Part 3. See :ref:`appendix-q-references` for document link.
 
 
 **Description**
@@ -3543,8 +3536,8 @@ The *SCardGetAttrib* function retrieves an attribute from the reader driver.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3569,7 +3562,7 @@ The *SCardGetAttrib* function retrieves an attribute from the reader driver.
      - Any other error condition, typically a reader removal.
 
 
-.. _smart-card-edge-protocol-secure-technologies:
+.. _smart-card-edge-protocol:
 
 Smart Card Edge Protocol
 ########################
@@ -3577,7 +3570,7 @@ Smart Card Edge Protocol
 The Smart Card Edge Protocol provides an abstraction for device to provide Smart Card support. 
 
 
-.. _efi-smart-card-edge-protocol-secure-technologies:
+.. _efi-smart-card-edge-protocol:
 
 EFI_SMART_CARD_EDGE_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3680,7 +3673,7 @@ Consequently this protocol focused on those points:
    | — Decrypt data
    | — Get certificates
 
--  With an API that is enough close with PKCS#11 API that it could be considered as a brick to build a “tiny PKCS#11”.
+-  With an API that is enough close with PKCS#11 API that it could be considered as a brick to build a "tiny PKCS#11".
 
 -  An implementation of the protocol can be dedicated to a specific Smart Card or a specific set of Smart Card.
 
@@ -3691,7 +3684,7 @@ Consequently this protocol focused on those points:
 Typically an implementation of this protocol will lean on a Smart Card reader protocol ( *EFI_SMART_CARD_READER_PROTOCOL* ).
 
 
-.. _efi-smart-card-edge-protocol-getcontext-secure-technologies:
+.. _efi-smart-card-edge-protocol-getcontext:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.GetContext()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3791,8 +3784,8 @@ In case of Smart Card removal the internal CSN list is immediately updated, even
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3803,7 +3796,7 @@ In case of Smart Card removal the internal CSN list is immediately updated, even
      - NumberSCPresent Is **NULL.**
 
 
-.. _efi-smart-card-edge-protocol-connect-secure-technologies:
+.. _efi-smart-card-edge-protocol-connect:
 
 EFI_SMART_CARD_EDGE_PROTOCOL. Connect()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3859,8 +3852,8 @@ After a successful connect the *SCardHandle* will remain existing even in case S
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3873,7 +3866,7 @@ After a successful connect the *SCardHandle* will remain existing even in case S
      - No Smart Card supported by protocol is present, Smart Card with CSN *ScardCsn* or Reader has been removed. A Disconnect should be performed.
 
 
-.. _efi-smart-card-edge-protocol-disconnect-secure-technologies:
+.. _efi-smart-card-edge-protocol-disconnect:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.Disconnect()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3912,8 +3905,8 @@ The *Disconnect* function releases the connection previously established by a *C
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3925,7 +3918,7 @@ The *Disconnect* function releases the connection previously established by a *C
 
 
 
-.. _efi-smart-card-edge-protocol-getcsn-secure-technologies:
+.. _efi-smart-card-edge-protocol-getcsn:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.GetCsn
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3970,8 +3963,8 @@ The *GetCsn* function returns the 16 bytes Smart Card Serial number.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3984,7 +3977,7 @@ The *GetCsn* function returns the 16 bytes Smart Card Serial number.
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
 
 
-.. _efi-smart-card-edge-protocol-getreadername-secure-technologies:
+.. _efi-smart-card-edge-protocol-getreadername:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.GetReaderName
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4032,8 +4025,8 @@ The *GetReaderName* function returns the name of the Smart Card reader used for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4048,7 +4041,7 @@ The *GetReaderName* function returns the name of the Smart Card reader used for 
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
 
 
-.. _efi-smart-card-edge-protocol-verifypin-secure-technologies:
+.. _efi-smart-card-edge-protocol-verifypin:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.VerifyPin()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4117,8 +4110,8 @@ In *PinCode* buffer, the PIN value is always given in plaintext, in case of secu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4137,7 +4130,7 @@ In *PinCode* buffer, the PIN value is always given in plaintext, in case of secu
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
 
 
-.. _efi-smart-card-edge-protocol-getpinremaining-secure-technologies:
+.. _efi-smart-card-edge-protocol-getpinremaining:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.GetPinRemaining()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4183,8 +4176,8 @@ This function will retrieve the number of remaining possible attempts.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4199,7 +4192,7 @@ This function will retrieve the number of remaining possible attempts.
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
 
 
-.. _efi-smart-card-edge-protocol-getdata-secure-technologies:
+.. _efi-smart-card-edge-protocol-getdata:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.GetData()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4251,8 +4244,8 @@ This function returns a data from Smart Card. The function is generic for any ki
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4277,7 +4270,7 @@ This function returns a data from Smart Card. The function is generic for any ki
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
 
 
-.. _efi-smart-card-edge-protocol-getcredentials-secure-technologies:
+.. _efi-smart-card-edge-protocol-getcredentials:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.GetCredentials()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4384,8 +4377,8 @@ Numeric multi-bytes values are on big endian format, most significant byte first
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4404,7 +4397,7 @@ Numeric multi-bytes values are on big endian format, most significant byte first
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
 
 
-.. _efi-smart-card-edge-protocol-signdata-secure-technologies:
+.. _efi-smart-card-edge-protocol-signdata:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.SignData()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4502,8 +4495,8 @@ This function signs data, actually it is the hash of these data that is given to
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4534,7 +4527,7 @@ This function signs data, actually it is the hash of these data that is given to
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
 
 
-.. _efi-smart-card-edge-protocol-decryptdata-secure-technologies:
+.. _efi-smart-card-edge-protocol-decryptdata:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.DecryptData()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4644,8 +4637,8 @@ The *KeyId* must reference a key of type SC_EDGE_RSA_EXCHANGE.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4680,7 +4673,7 @@ The *KeyId* must reference a key of type SC_EDGE_RSA_EXCHANGE.
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
 
 
-.. _efi-smart-card-edge-protocol-builddhagreement-secure-technologies:
+.. _efi-smart-card-edge-protocol-builddhagreement:
 
 EFI_SMART_CARD_EDGE_PROTOCOL.BuildDHAgreement()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4739,8 +4732,8 @@ The *KeyId* must reference a key of one of the types: *SC_EDGE_ECDH_256,* *SC_ED
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4761,3 +4754,234 @@ The *KeyId* must reference a key of one of the types: *SC_EDGE_ECDH_256,* *SC_ED
      - Operation not performed, conditions not fulfilled. PIN not verified.
    * - EFI_NO_MEDIA
      - Smart Card or Reader of *SCardHandle* connection has been removed. A *Disconnect* should be performed.
+
+.. _memory-protection:
+
+Memory Protection 
+-----------------
+
+
+.. _efi-memory-attribute-protocol:
+
+
+EFI_MEMORY_ATTRIBUTE PROTOCOL
+#############################
+
+
+**Summary**
+
+This protocol abstracts the memory attributes setting or getting in UEFI environment.
+
+**GUID**
+
+.. code-block:: 
+
+  #define EFI_MEMORY_ATTRIBUTE_PROTOCOL_GUID \ 
+    {0xf4560cf6, 0x40ec, 0x4b4a, 0xa1, 0x92, 0xbf, 0x1d, 0x57, 0xd0, 
+  0xb1, 0x89}
+
+**Protocol Interface Structure**
+
+.. code-block::
+
+  typedef struct _EFI_MEMORY_ATTRIBUTE_PROTOCOL { 
+    EFI_GET_MEMORY_ATTRIBUTES          GetMemoryAttributes;
+    EFI_SET_MEMORY_ATTRIBUTES          SetMemoryAttributes;
+    EFI_CLEAR_MEMORY_ATTRIBUTES        ClearMemoryAttributes;
+  } EFI_MEMORY_ATTRIBUTE_PROTOCOL;
+
+
+**Parameters**
+
+``GetMemoryAttributes``
+  Get the memory attributes for a memory region. See the ``GetMemoryAttrbutes()`` function description.
+
+``SetMemoryAttributes``
+  Set the memory attributes for a memory region. See the ``SetMemoryAttrbutes()`` function description.
+
+``ClearMemoryAttributes``
+  Clear the memory attributes for a memory region. See the ``ClearMemoryAttrbutes()`` function description.
+
+**Description**
+
+The ``EFI_MEMORY_ATTRIBUTE_PROTOCOL`` is used to abstract memory attribute access for a memory region.
+
+
+.. _efi-memory-attribute-protocol-getmemoryattributes:
+
+EFI_MEMORY_ATTRIBUTE_PROTOCOL.GetMemoryAttributes
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+**Summary**
+
+This service retrieves the memory attributes of a memory region.
+
+**Prototype**
+
+.. code-block::
+
+  typedef
+  EFI_STATUS
+  (EFIAPI *EFI_GET_MEMORY_ATTRIBUTES)(
+    IN EFI_MEMORY_ATTRIBUTE_PROTOCOL  *This,
+    IN EFI_PHYSICAL_ADDRESS           BaseAddress,
+    IN UINT64                         Length,
+    OUT UINT64                        *Attributes
+    );
+
+**Parameters**
+
+``This``
+  The protocol interface pointer.
+
+``BaseAddress``
+  The physical address that is the start address of a memory region.
+
+``Length``
+  The size in bytes of the memory region.
+
+``Attributes``
+  Pointer to the bit mask of memory attributes returned. The bit mask of attributes is defined in the ``GetMemoryMap()`` function description in the UEFI 2.0 specification. The valid ``Attributes`` is ``EFI_MEMORY_R``, ``EFI_MEMORY_XP``, and ``EFI_MEMORY_RO``.
+
+**Description**
+
+This function retrieves the attributes of the memory region specified by BaseAddress and Length. If different attributes are got from different part of the memory region, EFI_NO_MAPPING will be returned.
+
+**Status Code Returned**
+
+.. list-table::
+   :widths: 35 70
+   :class: longtable
+
+   * - EFI_SUCCESS
+     - The attributes are got for the memory region.
+   * - EFI_INVALID_PARAMETER
+     - ``Length`` is zero. ``Attributes`` is NULL.
+   * - EFI_NO_MAPPING
+     - Attributes are not consistent across the memory region.
+   * - EFI_UNSUPPORTED
+     - The processor does not support one or more bytes of the memory resource range specified by ``BaseAddress`` and ``Length``.
+
+.. _efi-memory-attribute-protocol-setmemoryattributes:
+
+EFI_MEMORY_ATTRIBUTE_PROTOCOL.SetMemoryAttributes
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+**Summary**
+
+This service sets the memory attributes of a memory region.
+
+**Prototype**
+
+.. code-block::
+
+  typedef
+  EFI_STATUS
+  (EFIAPI *EFI_SET_MEMORY_ATTRIBUTES)(
+    IN EFI_MEMORY_ATTRIBUTE_PROTOCOL  *This,
+    IN EFI_PHYSICAL_ADDRESS           BaseAddress,
+    IN UINT64                         Length,
+    IN UINT64                         Attributes
+    );
+
+
+**Parameters**
+
+``This``
+  The protocol interface pointer.
+
+``BaseAddress``
+  The physical address that is the start address of a memory region.
+
+``Length``
+  The size in bytes of the memory region.
+
+``Attributes``
+  The bit mask of memory attributes. The bit mask of attributes is defined in the ``GetMemoryMap()`` function description in the UEFI 2.0 specification. The valid ``Attributes`` is ``EFI_MEMORY_RP``, ``EFI_MEMORY_XP``, and ``EFI_MEMORY_RO``.
+
+**Description**
+
+This function sets the given attributes of the memory region specified by ``BaseAddress`` and ``Length``. 
+This function only adds new attributes with the bit mask 1 and ignores the attributes with the bit mask 0.
+
+
+**Status Codes Returned**
+
+.. list-table::
+   :widths: 35 70
+   :class: longtable
+
+   * - EFI_SUCCESS
+     - The attributes are set for the memory region.
+   * - EFI_INVALID_PARAMETER
+     - ``Length`` is zero. ``Attributes`` specified an illegal combination of attributes that cannot be set together..
+   * - EFI_UNSUPPORTED
+     - The processor does not support one or more bytes of the memory resource range specified by ``BaseAddress`` and ``Length``. The bit mask of attributes is not supported for the memory resource range specified by ``BaseAddress`` and ``Length``.
+   * - EFI_OUT_OF_RESOURCES
+     - Requested attributes cannot be applied due to luck of system resources.
+   * - EFI_ACCESS_DENIED
+     - Attributes for the requested memory region are controlled by system firmware and cannot be updated via the protocol.
+
+
+.. _efi-memory-attribute-protocol-clearmemoryattributes:
+
+
+
+EFI_MEMORY_ATTRIBUTE_PROTOCOL.ClearMemoryAttributes
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+**Summary**
+
+This service clears the memory attributes of a memory region.
+
+**Prototype**
+
+.. code-block::
+
+  typedef
+  EFI_STATUS
+  (EFIAPI *EFI_CLEAR_MEMORY_ATTRIBUTES)(
+    IN EFI_MEMORY_ATTRIBUTE_PROTOCOL  *This,
+    IN EFI_PHYSICAL_ADDRESS           BaseAddress,
+    IN UINT64                         Length,
+    IN UINT64                         Attributes
+    );
+
+
+**Parameters**
+
+``This``
+  The protocol interface pointer.
+
+``BaseAddress``
+  The physical address that is the start address of a memory region.
+
+``Length``
+  The size in bytes of the memory region.
+
+``Attributes``
+  The bit mask of memory attributes. The bit mask of attributes is defined in the ``GetMemoryMap()`` function description in the UEFI 2.0 specification. The valid ``Attributes`` is ``EFI_MEMORY_RP``, ``EFI_MEMORY_XP``, and ``EFI_MEMORY_RO``.
+
+**Description**
+
+This function clears the given attributes of the memory region specified by ``BaseAddress`` and ``Length``. 
+This function only removes new attributes with the bit mask 1 and ignore the attributes with the bit mask 0.
+
+**Status Codes Returned**
+
+.. list-table::
+   :widths: 35 70
+   :class: longtable
+
+   * - EFI_SUCCESS
+     - The attributes are cleared for the memory region.
+   * - EFI_INVALID_PARAMETER
+     - ``Length`` is zero. ``Attributes`` specified an illegal combination of attributes that cannot be cleared together..
+   * - EFI_UNSUPPORTED
+     - The processor does not support one or more bytes of the memory resource range specified by ``BaseAddress`` and ``Length``. The bit mask of attributes is not supported for the memory resource range specified by ``BaseAddress`` and ``Length``.
+   * - EFI_OUT_OF_RESOURCES
+     - Requested attributes cannot be applied due to luck of system resources.
+   * - EFI_ACCESS_DENIED
+     - Attributes for the requested memory region are controlled by system firmware and cannot be updated via the protocol.
+
+

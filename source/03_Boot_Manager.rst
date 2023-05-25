@@ -1,5 +1,4 @@
-
-.. _boot-manager-boot-manager:
+.. _boot-manager:
 
 Boot Manager
 ============
@@ -18,23 +17,25 @@ The boot sequence for UEFI consists of the following:
   
 The NVRAM can also contain load options that are passed directly to the UEFI image. The platform firmware has no knowledge of what is contained in the load options. The load options are set by higher level software when it writes to a global NVRAM variable to set the platform firmware boot policy. This information could be used to define the location of the OS kernel if it was different than the location of the UEFI OS loader.
 
-.. _firmware-boot-manager-boot-manager:
+
+.. _firmware:
 
 Firmware Boot Manager
 ---------------------
 
 The boot manager is a component in firmware conforming to this specification that determines which drivers and applications should be explicitly loaded and when. Once compliant firmware is initialized, it passes control to the boot manager. The boot manager is then responsible for determining what to load and any interactions with the user that may be required to make such a decision.
 
-The actions taken by the boot manager depend upon the system type and the policies set by the system designer. For systems that allow the installation of new Boot Variables ( See :ref:`boot-option-recovery-boot-manager` ), the Boot Manager must automatically or upon the request of the loaded item, initialize at least one system console, as well as perform all required initialization of the device indicated within the primary boot target. For such systems, the Boot Manager is also required to honor the priorities set in BootOrder variable.
+The actions taken by the boot manager depend upon the system type and the policies set by the system designer. For systems that allow the installation of new Boot Variables ( See :ref:`boot-option-recovery` ), the Boot Manager must automatically or upon the request of the loaded item, initialize at least one system console, as well as perform all required initialization of the device indicated within the primary boot target. For such systems, the Boot Manager is also required to honor the priorities set in BootOrder variable.
 
 In particular, likely implementation options might include any console interface concerning boot, integrated platform management of boot selections, and possible knowledge of other internal applications or recovery drivers that may be integrated into the system through the boot manager.
 
-.. _boot-manager-programming-boot-manager:
+
+.. _boot-manager-programming:
 
 Boot Manager Programming
 ########################
 
-Programmatic interaction with the boot manager is accomplished through globally defined variables. On initialization the boot manager reads the values which comprise all of the published load options among the UEFI environment variables. By using the :ref:`setvariable-services-runtime-services`  function the data that contain these environment variables can be modified. Such modifications are guaranteed to take effect after the next system boot commences. However, boot manager implementations may choose to improve on this guarantee and have changes take immediate effect for all subsequent accesses to the variables that affect boot manager behavior without requiring any form of system reset.
+Programmatic interaction with the boot manager is accomplished through globally defined variables. On initialization the boot manager reads the values which comprise all of the published load options among the UEFI environment variables. By using the :ref:`setvariable`  function the data that contain these environment variables can be modified. Such modifications are guaranteed to take effect after the next system boot commences. However, boot manager implementations may choose to improve on this guarantee and have changes take immediate effect for all subsequent accesses to the variables that affect boot manager behavior without requiring any form of system reset.
 
 Each load option entry resides in a *Boot####*, *Driver####*, *SysPrep####*, *OsRecovery####* or *PlatformRecovery####* variable where *####* is replaced by a unique option number in printable hexadecimal representation using the digits 0-9, and the upper case versions of the characters A-F (0000-FFFF).
 
@@ -42,38 +43,40 @@ The *####* must always be four digits, so small numbers must use leading zeros. 
 
 For example, to add a new boot option, a new *Boot####* variable would be added. Then the option number of the new *Boot####* variable would be added to the *BootOrder* ordered list and the *BootOrder* variable would be rewritten. To change boot option on an existing *Boot####* , only the *Boot####* variable would need to be rewritten. A similar operation would be done to add, remove, or modify the driver load list.
 
-If the boot via *Boot####* returns with a status of *EFI_SUCCESS* , platform firmware supports boot manager menu, and if firmware is configured to boot in an interactive mode, the boot manager will stop processing the *BootOrder* variable and present a boot manager menu to the user. If any of the above-mentioned conditions is not satisfied, the next *Boot####* in the *BootOrder* variable will be tried until all possibilities are exhausted. In this case, boot option recovery must be performed (  See :ref:`boot-option-recovery-boot-manager` ).
+If the boot via *Boot####* returns with a status of *EFI_SUCCESS* , platform firmware supports boot manager menu, and if firmware is configured to boot in an interactive mode, the boot manager will stop processing the *BootOrder* variable and present a boot manager menu to the user. If any of the above-mentioned conditions is not satisfied, the next *Boot####* in the *BootOrder* variable will be tried until all possibilities are exhausted. In this case, boot option recovery must be performed (  See :ref:`boot-option-recovery` ).
 
-The boot manager may perform automatic maintenance of the database variables. For example, it may remove unreferenced load option variables or any load option variables that cannot be parsed, and it may rewrite any ordered list to remove any load options that do not have corresponding load option variables. The boot manager can also, at its own discretion, provide an administrator with the ability to invoke manual maintenance operations as well. Examples include choosing the order of any or all load options, activating or deactivating load options, initiating OS-defined or platform-defined recovery, etc. In addition, if a platform intends to create *PlatformRecovery####* , before attempting to load and execute any *DriverOrder* or *BootOrder* entries, the firmware must create any and all *PlatformRecovery####* variables (  See :ref:`platform-defined-boot-option-recovery-boot-manager` ). The firmware should not, under normal operation, automatically remove any correctly formed Boot#### variable currently referenced by the *BootOrder* or *BootNext* variables. Such removal should be limited to scenarios where the firmware is guided by direct user interaction.
+The boot manager may perform automatic maintenance of the database variables. For example, it may remove unreferenced load option variables or any load option variables that cannot be parsed, and it may rewrite any ordered list to remove any load options that do not have corresponding load option variables. The boot manager can also, at its own discretion, provide an administrator with the ability to invoke manual maintenance operations as well. Examples include choosing the order of any or all load options, activating or deactivating load options, initiating OS-defined or platform-defined recovery, etc. In addition, if a platform intends to create *PlatformRecovery####* , before attempting to load and execute any *DriverOrder* or *BootOrder* entries, the firmware must create any and all *PlatformRecovery####* variables (  See :ref:`platform-defined-boot-option-recovery` ). The firmware should not, under normal operation, automatically remove any correctly formed Boot#### variable currently referenced by the *BootOrder* or *BootNext* variables. Such removal should be limited to scenarios where the firmware is guided by direct user interaction.
 
 The contents of *PlatformRecovery####* represent the final recovery options the firmware would have attempted had recovery been initiated during the current boot, and need not include entries to reflect contingencies such as significant hardware reconfiguration, or entries corresponding to specific hardware that the firmware is not yet aware of.
 
-The behavior of the UEFI Boot Manager is impacted when Secure Boot is enabled,  :ref:`firmware-os-key-exchange-passing-public-keys-secure-boot-and-driver-signing`.
+The behavior of the UEFI Boot Manager is impacted when Secure Boot is enabled,  :ref:`firmware-os-key-exchange-passing-public-keys`.
 
-.. _load-option-processing-boot-manager:
+
+.. _load-option-processing:
 
 Load Option Processing
 ######################
 
-The boot manager is required to process the Driver load option entries before the Boot load option entries. If the *EFI_OS_INDICATIONS_START_OS_RECOVERY* bit has been set in *OsIndications* , the firmware shall attempt OS-defined recovery (  See :ref:`os-defined-boot-option-recovery-boot-manager` ) rather than normal boot processing. If the *EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY* bit has been set in *OsIndications* , the firmware shall attempt platform-defined recovery (  See  :ref:` platform-defined-boot-option-recovery_boot_manager` ) rather than normal boot processing or handling of the *EFI_OS_INDICATIONS_START_OS_RECOVERY* bit. In either case, both bits should be cleared.
+The boot manager is required to process the Driver load option entries before the Boot load option entries. If the *EFI_OS_INDICATIONS_START_OS_RECOVERY* bit has been set in *OsIndications* , the firmware shall attempt OS-defined recovery (See :ref:`os-defined-boot-option-recovery` ) rather than normal boot processing. If the *EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY* bit has been set in *OsIndications* , the firmware shall attempt platform-defined recovery (  See  :ref:`platform-defined-boot-option-recovery` ) rather than normal boot processing or handling of the *EFI_OS_INDICATIONS_START_OS_RECOVERY* bit. In either case, both bits should be cleared.
 
 Otherwise, the boot manager is also required to initiate a boot of the boot option specified by the *BootNext* variable as the first boot option on the next boot, and only on the next boot. The boot manager removes the *BootNext* variable before transferring control to the *BootNext* boot option. After the *BootNext* boot option is tried, the normal *BootOrder* list is used. To prevent loops, the boot manager deletes *BootNext* before transferring control to the preselected boot option.
 
-If all entries of *BootNext* and *BootOrder* have been exhausted without success, or if the firmware has been instructed to attempt boot order recovery, the firmware must attempt boot option recovery (  See :ref:`boot-option-recovery-boot-manager` ).
+If all entries of *BootNext* and *BootOrder* have been exhausted without success, or if the firmware has been instructed to attempt boot order recovery, the firmware must attempt boot option recovery (  See :ref:`boot-option-recovery` ).
 
-The boot manager must call :ref:`efi-boot-services-loadimage-services-boot-services`  which supports at least  :ref:`efi-simple-file-system-protocol-protocols-media-access` and :ref:`efi-load-file-protocol-protocols-media-access` for resolving load options. If *LoadImage()* succeeds, the boot manager must enable the watchdog timer for 5 minutes by using the :ref:`efi-boot-services-setwatchdogtimer-services-boot-services`  boot service prior to calling :ref:`efi-boot-services-startimage-services-boot-services`. If a boot option returns control to the boot manager, the boot manager must disable the watchdog timer with an additional call to the *SetWatchdogTimer()* boot service.
+The boot manager must call :ref:`efi_boot_services-loadimage`  which supports at least  :ref:`efi-simple-file-system-protocol` and :ref:`efi-load-file-protocol` for resolving load options. If *LoadImage()* succeeds, the boot manager must enable the watchdog timer for 5 minutes by using the :ref:`efi-boot-services-setwatchdogtimer`  boot service prior to calling :ref:`efi-boot-services-startimage`. If a boot option returns control to the boot manager, the boot manager must disable the watchdog timer with an additional call to the *SetWatchdogTimer()* boot service.
 
-If the boot image is not loaded via  :ref:`efi-boot-services-loadimage-services-boot-services`  the boot manager is required to check for a default application to boot. Searching for a default application to boot happens on both removable and fixed media types. This search occurs when the device path of the boot image listed in any boot option points directly to an *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* device and does not specify the exact file to load. The file discovery method is explained in  :ref:`boot-option-recovery-boot-manager`. The default media boot case of a protocol other than *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* is handled by the   :ref:`efi-load-file-protocol-protocols-media-access`  for the target device path and does not need to be handled by the boot manager.
+If the boot image is not loaded via  :ref:`efi_boot_services-loadimage`  the boot manager is required to check for a default application to boot. Searching for a default application to boot happens on both removable and fixed media types. This search occurs when the device path of the boot image listed in any boot option points directly to an *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* device and does not specify the exact file to load. The file discovery method is explained in  :ref:`boot-option-recovery`. The default media boot case of a protocol other than *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* is handled by the   :ref:`efi-load-file-protocol`  for the target device path and does not need to be handled by the boot manager.
 
-The UEFI boot manager must support booting from a short-form device path that starts with the first element being a USB WWID ( :ref:`usb-wwid-device-path-protocols-device-path-protocol` ) or a USB Class ( :ref:`usb-class-device-path-protocols-device-path-protocol` ) device path. For USB WWID, the boot manager must use the device vendor ID, device product id, and serial number, and must match any USB device in the system that contains this information. If more than one device matches the USB WWID device path, the boot manager will pick one arbitrarily. For USB Class, the boot manager must use the vendor ID, Product ID, Device Class, Device Subclass, and Device Protocol, and must match any USB device in the system that contains this information. If any of the ID, Product ID, Device Class, Device Subclass, or Device Protocol contain all F's (0xFFFF or 0xFF), this element is skipped for the purpose of matching. If more than one device matches the USB Class device path, the boot manager will pick one arbitrarily.
+The UEFI boot manager must support booting from a short-form device path that starts with the first element being a USB WWID ( :ref:`usb-wwid-device-path` ) or a USB Class ( :ref:`usb-class-device-path` ) device path. For USB WWID, the boot manager must use the device vendor ID, device product id, and serial number, and must match any USB device in the system that contains this information. If more than one device matches the USB WWID device path, the boot manager will pick one arbitrarily. For USB Class, the boot manager must use the vendor ID, Product ID, Device Class, Device Subclass, and Device Protocol, and must match any USB device in the system that contains this information. If any of the ID, Product ID, Device Class, Device Subclass, or Device Protocol contain all F's (0xFFFF or 0xFF), this element is skipped for the purpose of matching. If more than one device matches the USB Class device path, the boot manager will pick one arbitrarily.
 
-The boot manager must also support booting from a short-form device path that starts with the first element being a hard drive media device path (:ref:`hard-drive-media-device-path-protocols-device-path-protocol` ). The boot manager must use the GUID or signature and partition number in the hard drive device path to match it to a device in the system. If the drive supports the GPT partitioning scheme the GUID in the hard drive media device path is compared with the *UniquePartitionGuid* field of the GUID Partition Entry (  :ref:`gpt-partition-entry-guid-partition-table-format` ). If the drive supports the PC-AT MBR scheme the signature in the hard drive media device path is compared with the *UniqueMBRSignature* in the Legacy Master Boot Record (  :ref:`legacy-mbr-guid-partition-table-format` ). If a signature match is made, then the partition number must also be matched. The hard drive device path can be appended to the matching hardware device path and normal boot behavior can then be used. If more than one device matches the hard drive device path, the boot manager will pick one arbitrarily. Thus the operating system must ensure the uniqueness of the signatures on hard drives to guarantee deterministic boot behavior.
+The boot manager must also support booting from a short-form device path that starts with the first element being a hard drive media device path (:ref:`hard-drive-media-device-path` ). The boot manager must use the GUID or signature and partition number in the hard drive device path to match it to a device in the system. If the drive supports the GPT partitioning scheme the GUID in the hard drive media device path is compared with the *UniquePartitionGuid* field of the GUID Partition Entry (  :ref:`gpt-partition-entry` ). If the drive supports the PC-AT MBR scheme the signature in the hard drive media device path is compared with the *UniqueMBRSignature* in the Legacy Master Boot Record (  :ref:`legacy-mbr` ). If a signature match is made, then the partition number must also be matched. The hard drive device path can be appended to the matching hardware device path and normal boot behavior can then be used. If more than one device matches the hard drive device path, the boot manager will pick one arbitrarily. Thus the operating system must ensure the uniqueness of the signatures on hard drives to guarantee deterministic boot behavior.
 
-The boot manager must also support booting from a short-form device path that starts with the first element being a File Path Media Device Path (:ref:`file-path-media-device-path-protocols-device-path-protocol` ). When the boot manager attempts to boot a short-form File Path Media Device Path, it will enumerate all removable media devices, followed by all fixed media devices, creating boot options for each device. The boot option FilePathList[0] is constructed by appending short-form File Path Media Device Path to the device path of a media. The order within each group is undefined. These new boot options must not be saved to non volatile storage, and may not be added to *BootOrder*. The boot manager will then attempt to boot from each boot option. If a device does not support the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* , but supports the *EFI_BLOCK_IO_PROTOCOL* protocol, then the EFI Boot Service *ConnectController* must be called for this device with *DriverImageHandle* and *RemainingDevicePath* set to NULL and the Recursive flag is set to *TRUE*. The firmware will then attempt to boot from any child handles produced using the algorithms outlined above.
+The boot manager must also support booting from a short-form device path that starts with the first element being a File Path Media Device Path (:ref:`file-path-media-device-path` ). When the boot manager attempts to boot a short-form File Path Media Device Path, it will enumerate all removable media devices, followed by all fixed media devices, creating boot options for each device. The boot option FilePathList[0] is constructed by appending short-form File Path Media Device Path to the device path of a media. The order within each group is undefined. These new boot options must not be saved to non volatile storage, and may not be added to *BootOrder*. The boot manager will then attempt to boot from each boot option. If a device does not support the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* , but supports the *EFI_BLOCK_IO_PROTOCOL* protocol, then the EFI Boot Service *ConnectController* must be called for this device with *DriverImageHandle* and *RemainingDevicePath* set to NULL and the Recursive flag is set to *TRUE*. The firmware will then attempt to boot from any child handles produced using the algorithms outlined above.
 
-The boot manager must also support booting from a short-form device path that starts with the first element being a URI Device Path ( :ref:`uri-device-path-protocols-device-path-protocol` ). When the boot manager attempts to boot a short-form URI Device Path, it could attempt to connect any device which will produce a device path protocol including a URI device path node until it matches a device, or fail to match any device. The boot manager will enumerate all *LoadFile* protocol instances, and invoke *LoadFile* protocol with *FilePath* set to the short-form device path during the matching process.
+The boot manager must also support booting from a short-form device path that starts with the first element being a URI Device Path ( :ref:`uri-device-path` ). When the boot manager attempts to boot a short-form URI Device Path, it could attempt to connect any device which will produce a device path protocol including a URI device path node until it matches a device, or fail to match any device. The boot manager will enumerate all *LoadFile* protocol instances, and invoke *LoadFile* protocol with *FilePath* set to the short-form device path during the matching process.
 
-.. _load-options-boot-manager:
+
+.. _load-options:
 
 Load Options
 ############
@@ -92,11 +95,10 @@ fields.
      // UINT8                          OptionalData[];
    }   EFI_LOAD_OPTION;
  
-
 **Parameters**
 
 Attributes
-  The attributes for this load option entry. All  unused bits must be zero and are reserved by the UEFI specification for future growth. See “Related  Definitions.”
+  The attributes for this load option entry. All  unused bits must be zero and are reserved by the UEFI specification for future growth. See "Related  Definitions."
 
 FilePathListLength
   Length in bytes of the FilePathList. OptionalData starts  at offset sizeof(UINT32) + sizeof(UINT16)  + StrSize(Description) + FilePathListLength of the EFI_LOAD_OPTION descriptor.
@@ -109,6 +111,8 @@ FilePathList
 
 OptionalData
   The remaining bytes in the load option  descriptor are a binary data buffer that is passed  to the loaded image. If the field is zero bytes long,  a NULL pointer is passed to the loaded image. The  number of bytes in OptionalData can be computed  by subtracting the starting offset of OptionalData  from total size in bytes of the EFI_LOAD_OPTION.
+
+.. note:: Each device path in the FilePathList can be a single instance or a multi-instance device path.
 
 **Related Definitions**
 
@@ -125,11 +129,10 @@ OptionalData
    #define LOAD_OPTION_CATEGORY_BOOT         0x00000000
    #define LOAD_OPTION_CATEGORY_APP          0x00000100  
    // All values 0x00000200-0x00001F00 are reserved
-  
 
 **Description**
 
-Calling  :ref:`setvariable-services-runtime-services`  creates a load option. The size of the load option is the same as the size of the *DataSize* argument to the *SetVariable()* call that created the variable. When creating a new load option, all undefined attribute bits must be written as zero. When updating a load option, all undefined attribute bits must be preserved.
+Calling  :ref:`setvariable`  creates a load option. The size of the load option is the same as the size of the *DataSize* argument to the *SetVariable()* call that created the variable. When creating a new load option, all undefined attribute bits must be written as zero. When updating a load option, all undefined attribute bits must be preserved.
 
 If a load option is marked as *LOAD_OPTION_ACTIVE,* the boot manager will attempt to boot automatically using the device path information in the load option. This provides an easy way to disable or enable load options without needing to delete and re-add them.
 
@@ -150,7 +153,7 @@ Boot options with reserved category values, will be ignored by the boot manager.
 If any *Boot####* load option is marked as *LOAD_OPTION_HIDDEN* , then the load option will not appear in the menu (if any) provided by the boot manager for load option selection.
 
 
-.. _boot-manager-capabilities-boot-manager:
+.. _boot-manager-capabilities:
 
 Boot Manager Capabilities
 #########################
@@ -169,17 +172,17 @@ If *EFI_BOOT_OPTION_SUPPORT_KEY* is set then the boot manager supports launching
 The value specified in *EFI_BOOT_OPTION_SUPPORT_COUNT* describes the maximum number of key presses which the boot manager supports in the *EFI_KEY_OPTION* *.KeyData.InputKeyCount*. This value is only valid if *EFI_BOOT_OPTION_SUPPORT_KEY* is set. Key sequences with more keys specified are ignored.
 
 
-.. _launching-boot-applications-boot-manager:
+.. _launching-boot-applications:
 
 Launching Boot#### Applications
 ###############################
 
 The boot manager may support a separate category of *Boot####* load option for applications. The boot manager indicates that it supports this separate category by setting the *EFI_BOOT_OPTION_SUPPORT_APP* in the *BootOptionSupport* global variable.
 
-When an application’s *Boot####* option is being added to the *BootOrder* , the installer should clear *LOAD_OPTION_ACTIVE* so that the boot manager does not attempt to automatically “boot” the application. If the boot manager indicates that it supports a separate application category, as described above, the installer should set *LOAD_OPTION_CATEGORY_APP*. If not, it should set *LOAD_OPTION_CATEGORY_BOOT*.
+When an application’s *Boot####* option is being added to the *BootOrder* , the installer should clear *LOAD_OPTION_ACTIVE* so that the boot manager does not attempt to automatically "boot" the application. If the boot manager indicates that it supports a separate application category, as described above, the installer should set *LOAD_OPTION_CATEGORY_APP*. If not, it should set *LOAD_OPTION_CATEGORY_BOOT*.
 
 
-.. _launching-boot-load-options-using-hot-keys-boot-manager:
+.. _launching-boot-load-options-using-hot-keys:
 
 Launching Boot#### Load Options Using Hot Keys
 ##############################################
@@ -208,7 +211,7 @@ The *Key####* variables have the following format:
 **Parameters**
 
 KeyData
-  Specifies options about how the key will be processed. Type EFI_BOOT_KEY_DATA is defined in “Related  Definitions” below.
+  Specifies options about how the key will be processed. Type EFI_BOOT_KEY_DATA is defined in "Related  Definitions" below.
 
 BootOptionCrc
   The CRC-32 which should match the CRC-32 of the entire EFI_LOAD_OPTION to which BootOption refers. If the  CRC-32s do not match this value, then this key option  is ignored.
@@ -218,8 +221,6 @@ BootOption
 
 Keys
   The key codes to compare against those returned by the EFI_SIMPLE_TEXT_INPUT and EFI_SIMPLE_TEXT_INPUT_EX protocols. The number of key codes (0-3) is specified  by the EFI_KEY_CODE_COUNT field in KeyOptions.
-
-
 
 **Related Definitions**
 
@@ -271,7 +272,7 @@ InputKeyCount
   | Example #3: CTRL-F1. *KeyData.PackedValue* = *0x40000200*.
 
 
-.. _required-system-preparation-applications-boot-manager:
+.. _required-system-preparation-applications:
 
 Required System Preparation Applications
 ########################################
@@ -284,15 +285,15 @@ When launched, the platform is required to provide the application loaded by S *
 
 The Attributes option *LOAD_OPTION_FORCE_RECONNECT* is ignored for *SysPrep####* variables, and in the event that an application so launched performs some action that adds to the available hardware or drivers, the system preparation application shall itself utilize appropriate calls to *ConnectController()* or *DisconnectController()* to revise connections between drivers and hardware
 
-After all *SysPrep####* variables have been launched and exited, the platform shall notify *EFI_EVENT_GROUP_READY_TO_BOOT* and EFI_EVENT_GROUP_AFTER_READY_TO_BOOT event groups and begin to evaluate *Boot####* variables with Attributes set to *LOAD_OPTION_CATEGORY_BOOT* according to the order defined by BootOrder. The FilePathList of variables marked *LOAD_OPTION_CATEGORY_BOOT* shall not be evaluated prior to the completion of *EFI_EVENT_GROUP_AFTER_READY_TO_BOOT* event group processing.
+After all *SysPrep####* variables have been launched and exited, the platform shall notify *EFI_EVENT_GROUP_READY_TO_BOOT* and EFI_EVENT_GROUP_AFTER_READY_TO_BOOT event groups. This should happen when the Boot Manager is about to load and execute *Boot####* variables with Attributes set to *LOAD_OPTION_CATEGORY_BOOT* according to the order defined by BootOrder.
 
 
-.. _boot-manager-policy-protocol-boot-manager:
+.. _boot-manager-policy-protocol:
 
 Boot Manager Policy Protocol
 ----------------------------
 
-.. _efi-boot-manager-policy-protocol-boot-manager:
+.. _efi-policy-protocol:
 
 EFI_BOOT_MANAGER_POLICY_PROTOCOL
 ################################
@@ -308,8 +309,6 @@ This protocol is used by EFI Applications to request the UEFI Boot Manager to co
    #define EFI_BOOT_MANAGER_POLICY_PROTOCOL_GUID \ 
      { 0xFEDF8E0C, 0xE147, 0x11E3,\
      { 0x99, 0x03, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } } 
-
-
 
 **Protocol Interface Structure**
 
@@ -329,12 +328,9 @@ ConnectDevicePath
 ConnectDeviceClass
   Connect a class of devices, named by EFI_GUID, following the platforms UEFI Boot Manager policy.
 
-
 **Description**
 
-The EFI_BOOT_MANAGER_POLICY_PROTOCOL is produced by the platform firmware to expose Boot Manager policy and platform specific EFI_BOOT_SERVICES.ConnectController()  :ref:`efi-boot-services-connectcontroller-services-boot-services` behavior.  
-
-
+The EFI_BOOT_MANAGER_POLICY_PROTOCOL is produced by the platform firmware to expose Boot Manager policy and platform specific EFI_BOOT_SERVICES.ConnectController()  :ref:`efi-boot-services-connectcontroller` behavior.  
 
 **Related Definitions**
 
@@ -343,12 +339,10 @@ The EFI_BOOT_MANAGER_POLICY_PROTOCOL is produced by the platform firmware to exp
    #define EFI_BOOT_MANAGER_POLICY_PROTOCOL_REVISION 0x00010000
 
 
-
-.. _efi_boot_manager_policy_protocol.connectdevicepath-boot-manager:
+.. _efi_boot_manager_policy_protocol.connectdevicepath:
 
 EFI_BOOT_MANAGER_POLICY_PROTOCOL.ConnectDevicePath()
 ####################################################
-
 
 **Summary**
 
@@ -382,11 +376,10 @@ The *ConnectDevicePath()* function allows the caller to connect a *DevicePath* u
 
 If *Recursive* is **TRUE** , then *ConnectController()* is called recursively until the entire tree of controllers below the controller specified by *DevicePath* have been created. If *Recursive* is **FALSE**, then the tree of controllers is only expanded one level. If *DevicePath* is NULL then *Recursive* is ignored.
 
-
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -401,7 +394,7 @@ If *Recursive* is **TRUE** , then *ConnectController()* is called recursively un
      - The current TPL is not *TPL_APPLICATION*. 
 
 
-.. _efi_boot_manager_policy_protocol.connectdeviceclass-boot-manager:
+.. _efi_boot_manager_policy_protocol.connectdeviceclass:
 
 EFI_BOOT_MANAGER_POLICY_PROTOCOL.ConnectDeviceClass()
 #####################################################
@@ -429,16 +422,15 @@ This
 Class 
   A pointer to an *EFI_GUID* that represents a class of devices that will be connected using the Boot Manager’s platform policy.
 
-
 **Description**
 
 The *ConnectDeviceClass()* function allows the caller to request that the Boot Manager connect a class of devices.
 
 If *Class* is *EFI_BOOT_MANAGER_POLICY_CONSOLE_GUID* then the Boot Manager will use platform policy to connect consoles. Some platforms may restrict the number of consoles connected as they attempt to fast boot, and calling *ConnectDeviceClass()* with a *Class* value of *EFI_BOOT_MANAGER_POLICY_CONSOLE_GUID* must connect the set of consoles that follow the Boot Manager platform policy, and the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* , *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* , and the *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* are produced on the connected handles. The Boot Manager may restrict which consoles get connect due to platform policy, for example a security policy may require that a given console is not connected.
 
-If *Class* is *EFI_BOOT_MANAGER_POLICY_NETWORK_GUID* then the Boot Manager will connect the protocols the platform supports for UEFI general purpose network applications on one or more handles. The protocols associated with UEFI general purpose network applications are defined in  :ref:`platform-specific-elements-overview` , list item number 7. If more than one network controller is available a platform will connect, one, many, or all of the networks based on platform policy. Connecting UEFI networking protocols, like *EFI_DHCP4_PROTOCOL* , does not establish connections on the network. The UEFI general purpose network application that called *ConnectDeviceClass()* may need to use the published protocols to establish the network connection. The Boot Manager can optionally have a policy to establish a network connection.
+If *Class* is *EFI_BOOT_MANAGER_POLICY_NETWORK_GUID* then the Boot Manager will connect the protocols the platform supports for UEFI general purpose network applications on one or more handles. The protocols associated with UEFI general purpose network applications are defined in  :ref:`platform-specific-elements` , list item number 7. If more than one network controller is available a platform will connect, one, many, or all of the networks based on platform policy. Connecting UEFI networking protocols, like *EFI_DHCP4_PROTOCOL* , does not establish connections on the network. The UEFI general purpose network application that called *ConnectDeviceClass()* may need to use the published protocols to establish the network connection. The Boot Manager can optionally have a policy to establish a network connection.
 
-If *Class* is *EFI_BOOT_MANAGER_POLICY_CONNECT_ALL_GUID* then the Boot Manager will connect all UEFI drivers using the UEFI Boot Service  :ref:`efi-boot-services-connectcontroller-services-boot-services`. If the Boot Manager has policy associated with connect all UEFI drivers this policy will be used.
+If *Class* is *EFI_BOOT_MANAGER_POLICY_CONNECT_ALL_GUID* then the Boot Manager will connect all UEFI drivers using the UEFI Boot Service  :ref:`efi-boot-services-connectcontroller`. If the Boot Manager has policy associated with connect all UEFI drivers this policy will be used.
 
 A platform can also define platform specific *Class* values as a properly generated *EFI_GUID* would never conflict with this specification.
 
@@ -456,11 +448,10 @@ A platform can also define platform specific *Class* values as a properly genera
       { 0x113B2126, 0xFC8A, 0x11E3,\
         { 0xBD, 0x6C, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } } 
 
-
-**Status Codes Returned** 
+**Status Codes Returned**
 
 .. list-table::
-   :widths: 15 45  
+   :widths: 35 70  
    :class: longtable     
 
    * - EFI_SUCCESS
@@ -473,12 +464,12 @@ A platform can also define platform specific *Class* values as a properly genera
      - The current TPL is not *TPL_APPLICATION*.  
 
  
-.. _globally-defined-variables-boot-manager:
+.. _globally-defined-variables:
 
 Globally Defined Variables
 --------------------------
 
-This section defines a set of variables that have architecturally defined meanings. In addition to the defined data content, each such variable has an architecturally defined attribute that indicates when the data variable may be accessed. The variables with an attribute of NV are nonvolatile. This means that their values are persistent across resets and power cycles. The value of any environment variable that does not have this attribute will be lost when power is removed from the system and the state of firmware reserved memory is not otherwise preserved. The variables with an attribute of BS are only available before :ref:`efi-boot-services-exitbootservices-services-boot-services`  is called. This means that these environment variables can only be retrieved or modified in the preboot environment. They are not visible to an operating system. Environment variables with an attribute of RT are available before and after *ExitBootServices()* is called. Environment variables of this type can be retrieved and modified in the preboot environment, and from an operating system. The variables with an attribute of AT are variables with a time-based authenticated write access defined in   :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services`. All architecturally defined variables use the *EFI_GLOBAL_VARIABLE* *VendorGuid*. 
+This section defines a set of variables that have architecturally defined meanings. In addition to the defined data content, each such variable has an architecturally defined attribute that indicates when the data variable may be accessed. The variables with an attribute of NV are nonvolatile. This means that their values are persistent across resets and power cycles. The value of any environment variable that does not have this attribute will be lost when power is removed from the system and the state of firmware reserved memory is not otherwise preserved. The variables with an attribute of BS are only available before :ref:`efi-boot-services-exitbootservices`  is called. This means that these environment variables can only be retrieved or modified in the preboot environment. They are not visible to an operating system. Environment variables with an attribute of RT are available before and after *ExitBootServices()* is called. Environment variables of this type can be retrieved and modified in the preboot environment, and from an operating system. The variables with an attribute of AT are variables with a time-based authenticated write access defined in   :ref:`using-the-efi-variable-authentication-3-descriptor`. All architecturally defined variables use the *EFI_GLOBAL_VARIABLE* *VendorGuid*. 
 
 .. code-block:: 
 
@@ -488,12 +479,9 @@ This section defines a set of variables that have architecturally defined meanin
     
 To prevent name collisions with possible future globally defined variables, other internal firmware data variables that are not defined here must be saved with a unique *VendorGuid* other than *EFI_GLOBAL_VARIABLE* or any other GUID defined by the UEFI Specification. Implementations must only permit the creation of variables with a UEFI Specification-defined *VendorGuid* when these variables are documented in the UEFI Specification. 
 
-
-
-
 .. list-table:: Global Variables
    :widths: 15 15 45 
-   :name: global-variables-boot-manager  
+   :name: global-variables  
    :class: longtable
 
    * - **Variable Name**
@@ -529,6 +517,15 @@ To prevent name collisions with possible future globally defined variables, othe
    * - ConOutDev
      - BS, RT
      - The device path of all possible console output devices.
+   * - CryptoIndications
+     - NV, BS, RT
+     - Allows the OS to request the crypto algorithm to BIOS. 
+   * - CryptoIndicationsSupported
+     - BS, RT
+     - Allows the firmware to indicate supported crypto algorithm to OS.
+   * - CryptoIndicationsActivated
+     - BS, RT
+     - Allows the firmware to indicate activated crypto algorithm to OS. 
    * - dbDefault
      - BS, RT
      - The OEM's default secure boot signature store. Should be treated as read-only.
@@ -544,6 +541,12 @@ To prevent name collisions with possible future globally defined variables, othe
    * - DeployedMode
      - BS, RT
      - Whether the system is operating in Deployed Mode (1) or not (0). All other values are reserved. Should be treated as read-only when its value is 1. Always becomes read-only after ExitBootServices() is called.
+   * - devAuthBoot
+     - BS, RT
+     - Whether the platform firmware is operating in device authentication boot mode (1) or not (0). All other values are reserved. Should be treated as read-only.
+   * - devdbDefault
+     - BS, RT
+     - The OEM's default device authentication signature store. Should be treated as read-only.
    * - Driver####
      - NV, BS, RT
      - A driver load option. #### is a printed hex value.
@@ -620,7 +623,6 @@ To prevent name collisions with possible future globally defined variables, othe
      - BS, RT
      - Whether the system is configured to use only vendor-provided keys or not. Should be treated as read-only.
 
-
 The *PlatformLangCodes* variable contains a null- terminated ASCII string representing the language codes that the firmware can support. At initialization time the firmware computes the supported languages and creates this data variable. Since the firmware creates this value on each initialization, its contents are not stored in nonvolatile memory. This value is considered read-only. *PlatformLangCodes* is specified in Native RFC 4646 format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`. *LangCodes* is deprecated and may be provided for backwards compatibility.
 
 The *PlatformLang* variable contains a null- terminated ASCII string language code that the machine has been configured for. This value may be changed to any value supported by *PlatformLangCodes*. If this change is made in the preboot environment, then the change will take effect immediately. If this change is made at OS runtime, then the change does not take effect until the next boot. If the language code is set to an unsupported value, the firmware will choose a supported default at initialization and set *PlatformLang* to a supported value. *PlatformLang* is specified in Native RFC 4646 array format.  :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays` . *Lang* is deprecated and may be provided for backwards compatibility.
@@ -629,15 +631,15 @@ The *PlatformLang* variable contains a null- terminated ASCII string language co
 
 *Langcodes* has been deprecated. If the platform supports this variable, it must map any changes in the *Langcodes* variable into *PlatformLang* in the appropriate format.
 
-The *Timeout* variable contains a binary *UINT16* that supplies the number of seconds that the firmware will wait before initiating the original default boot selection. A value of 0 indicates that the default boot selection is to be initiated immediately on boot. If the value is not present, or contains the value of 0xFFFF then firmware will wait for user input before booting. This means the default boot selection is not automatically started by the firmware.  
+The *Timeout* variable contains a binary *UINT16* that supplies the number of seconds that the firmware will wait before initiating the original default boot selection. A value of 0 indicates that the default boot selection is to be initiated immediately on boot. If the value is not present, or contains the value of 0xFFFF then firmware will wait for user input before booting. This means the default boot selection is not automatically started by the firmware.
 
-The *ConIn* , *ConOut* , and *ErrOut* variables each contain an :ref:`efi-device-path-protocol-protocols-device-path-protocol`  descriptor that defines the default device to use on boot. Changes to these values made in the preboot environment take effect immediately. Changes to these values at OS runtime do not take effect until the next boot. If the firmware cannot resolve the device path, it is allowed to automatically replace the values, as needed, to provide a console for the system. If the device path starts with a USB Class device path ( :ref:`usb-class-device-path-protocols-device-path-protocol` ), then any input or output device that matches the device path must be used as a console if it is supported by the firmware.
+The *ConIn* , *ConOut* , and *ErrOut* variables each contain an :ref:`efi-device-path-protocol`  descriptor that defines the default device to use on boot. Changes to these values made in the preboot environment take effect immediately. Changes to these values at OS runtime do not take effect until the next boot. If the firmware cannot resolve the device path, it is allowed to automatically replace the values, as needed, to provide a console for the system. If the device path starts with a USB Class device path ( :ref:`usb-class-device-path` ), then any input or output device that matches the device path must be used as a console if it is supported by the firmware.
 
 The *ConInDev* , *ConOutDev* , and *ErrOutDev* variables each contain an *EFI_DEVICE_PATH_PROTOCOL* descriptor that defines all the possible default devices to use on boot. These variables are volatile, and are set dynamically on every boot. *ConIn* , *ConOut* , and *ErrOut* are always proper subsets of *ConInDev* , *ConOutDev* , and *ErrOutDev* .
 
-Each *Boot####* variable contains an *EFI_LOAD_OPTION*. Each *Boot####* variable is the name “Boot” appended with a unique four digit hexadecimal number. For example, Boot0001, Boot0002, Boot0A02, etc.
+Each *Boot####* variable contains an *EFI_LOAD_OPTION*. Each *Boot####* variable is the name "Boot" appended with a unique four digit hexadecimal number. For example, Boot0001, Boot0002, Boot0A02, etc.
 
-The *OsRecoveryOrder* variable contains an array of *EFI_GUID* structures. Each *EFI_GUID* structure specifies a namespace for variables containing OS-defined recovery entries (  See :ref:`os-defined-boot-option-recovery-boot-manager` ). Write access to this variable is controlled by the security key database dbr ( :ref:`using-the-efi-variable-authentication-3-descriptor-services-runtime-services` ).
+The *OsRecoveryOrder* variable contains an array of *EFI_GUID* structures. Each *EFI_GUID* structure specifies a namespace for variables containing OS-defined recovery entries (  See :ref:`os-defined-boot-option-recovery` ). Write access to this variable is controlled by the security key database dbr ( :ref:`using-the-efi-variable-authentication-3-descriptor` ).
 
 *PlatformRecovery####* variables share the same structure as Boot#### variables. These variables are processed when the system is performing recovery of boot options.
 
@@ -645,9 +647,15 @@ The *BootOrder* variable contains an array of *UINT16* ’s that make up an orde
 
 The *BootNext* variable is a single *UINT16* that defines the *Boot####* option that is to be tried first on the next boot. After the *BootNext* boot option is tried the normal *BootOrder* list is used. To prevent loops, the boot manager deletes this variable before transferring control to the preselected boot option.
 
-The *BootCurrent* variable is a single *UINT16* that defines the *Boot####* option that was selected on the current boot.
+The *BootCurrent* variable is a single *UINT16* that defines the *Boot####* option that was selected on the current boot. The platform sets this variable before signaling EFI_EVENT_GROUP_READY_TO_BOOT. This variable is not set when attempting to launch OsRecovery### or PlatformRecovery### options.
 
 The *BootOptionSupport* variable is a *UINT32* that defines the types of boot options supported by the boot manager.
+
+The CryptoIndicationsSupported variable indicates which crypto algorithms the firmware supports. This variable is recreated by firmware every boot, and cannot be modified by the OS (see SetVariable()Attributes usage rules once ExitBootServices() is performed).
+
+The CryptoIndicationsActivated variable indicates which crypto algorithms the firmware activates. This variable is recreated by firmware every boot, and cannot be modified by the OS (see SetVariable()Attributes usage rules once ExitBootServices() is performed). It must be a subset of CryptoIndicationsSupported.
+
+The CryptoIndications variable is used to indicate which crypto algorithms the OS wants firmware to activate in the next boot. It must be a subset of CryptoIndicationsSupported. The OS will supply this data with a SetVariable() call. See Section 8.5.4 for the variable definition. Once the data is consulted by the firmware and synced to CryptoIndicationsActivated, the firmware must delete this variable.
 
 Each *Driver####* variable contains an *EFI_LOAD_OPTION*. Each load option variable is appended with a unique number, for example Driver0001, Driver0002, etc.
 
@@ -655,7 +663,7 @@ The *DriverOrder* variable contains an array of *UINT16* ’s that make up an or
 
 The *Key####* variable associates a key press with a single boot option. Each *Key####* variable is the name "Key" appended with a unique four digit hexadecimal number. For example, Key0001, Key0002, Key00A0, etc.
 
-The *HwErrRecSupport* variable contains a binary UINT16 that supplies the level of support for Hardware Error Record Persistence (:ref:`hardware-error-record-persistence-services-runtime-services` ) that is implemented by the platform. If the value is not present, then the platform implements no support for Hardware Error Record Persistence. A value of zero indicates that the platform implements no support for Hardware Error Record Persistence. A value of 1 indicates that the platform implements Hardware Error Record Persistence as defined in  :ref:`hardware-error-record-persistence-services-runtime-services`. Firmware initializes this variable. All other values are reserved for future use.
+The *HwErrRecSupport* variable contains a binary UINT16 that supplies the level of support for Hardware Error Record Persistence (:ref:`hardware-error-record-persistence` ) that is implemented by the platform. If the value is not present, then the platform implements no support for Hardware Error Record Persistence. A value of zero indicates that the platform implements no support for Hardware Error Record Persistence. A value of 1 indicates that the platform implements Hardware Error Record Persistence as defined in  :ref:`hardware-error-record-persistence`. Firmware initializes this variable. All other values are reserved for future use.
 
 The *SetupMode* variable is an 8-bit unsigned integer that defines whether the system is should require authentication (0) or not (1) on *SetVariable()* requests to Secure Boot Policy Variables. Secure Boot Policy Variables include:
 
@@ -691,24 +699,28 @@ The *dbxDefault* variable, if present, contains the platform-defined secure boot
 
 The *SignatureSupport* variable returns an array of GUIDs, with each GUID representing a type of signature which the platform firmware supports for images and other data. The different signature types are described in "Signature Database".
 
-The *SecureBoot* variable is an 8-bit unsigned integer that defines whether the platform firmware is operating with Secure Boot enabled. A value of 1 indicates that platform firmware performs driver and boot application signature verification as specified in  :ref:`uefi-image-validation-secure-boot-and-driver-signing`  during the current boot. A value of 0 indicates that driver and boot application signature verification is not active during the current boot. The SecureBoot variable is initialized prior to Secure Boot image authentication and thereafter should be treated as read-only and immutable. Its initialization value is determined by platform policy but must be 0 if the platform is in Setup Mode or Audit Mode during its initialization.
+The *SecureBoot* variable is an 8-bit unsigned integer that defines whether the platform firmware is operating with Secure Boot enabled. A value of 1 indicates that platform firmware performs driver and boot application signature verification as specified in  :ref:`uefi-image-validation`  during the current boot. A value of 0 indicates that driver and boot application signature verification is not active during the current boot. The SecureBoot variable is initialized prior to Secure Boot image authentication and thereafter should be treated as read-only and immutable. Its initialization value is determined by platform policy but must be 0 if the platform is in Setup Mode or Audit Mode during its initialization.
 
 The *OsIndicationsSupported* variable indicates which of the OS indication features and actions that the firmware supports. This variable is recreated by firmware every boot, and cannot be modified by the OS (see *SetVariable()* Attributes usage rules once *ExitBootServices()* is performed).
 
-The *OsIndications* variable is used to indicate which features the OS wants firmware to enable or which actions the OS wants the firmware to take. The OS will supply this data with a *SetVariable()* call.  :ref:`exchanging-information-between-the-os-and-firmware-services-runtime-services` for the variable definition.  
+The *OsIndications* variable is used to indicate which features the OS wants firmware to enable or which actions the OS wants the firmware to take. The OS will supply this data with a *SetVariable()* call.  :ref:`exchanging-information-between-the-os-and-firmware` for the variable definition.
+
+The devAuthBoot variable is an 8-bit unsigned integer that defines whether the platform firmware is operating with device authentication boot enabled. A value of 1 indicates that platform firmware performs device authentication as specified in Device Authentication during the current boot. A value of 0 indicates that device authentication is not active during the current boot. The devAuthBoot variable is initialized prior to device authentication and thereafter should be treated as read-only and immutable. Its initialization value is determined by platform policy.
+
+The devdbDefault variable, if present, contains the platform-defined device authentication signature database. This is not used at runtime but is provided in order to allow the OS to recover the OEM's default key setup. The contents of this variable do not include an EFI_VARIABLE_AUTHENTICATION2 structure.
 
 
-.. _boot-option-recovery-boot-manager:
+.. _boot-option-recovery:
 
 Boot Option Recovery
 --------------------
 
-Boot option recovery consists of two independent parts, operating system-defined recovery and platform-defined recovery. OS-defined recovery is an attempt to allow installed operating systems to recover any needed boot options, or to launch full operating system recovery. Platform-defined recovery includes any remedial actions performed by the platform as a last resort when no operating system is found, such as the Default Boot Behavior ( :ref:`boot-option-variables-default-boot-behavior-boot-manager` ). This could include behaviors such as warranty service reconfiguration or diagnostic options. 
+Boot option recovery consists of two independent parts, operating system-defined recovery and platform-defined recovery. OS-defined recovery is an attempt to allow installed operating systems to recover any needed boot options, or to launch full operating system recovery. Platform-defined recovery includes any remedial actions performed by the platform as a last resort when no operating system is found, such as the Default Boot Behavior ( :ref:`boot-option-variables-default-boot-behavior` ). This could include behaviors such as warranty service reconfiguration or diagnostic options. 
 
 In the event that boot option recovery must be performed, the boot manager must first attempt OS-defined recovery, re-attempt normal booting via *Boot####* and *BootOrder* variables, and finally attempt platform-defined recovery if no options have succeeded.
 
 
-.. _os-defined-boot-option-recovery-boot-manager:
+.. _os-defined-boot-option-recovery:
 
 OS-Defined Boot Option Recovery
 ###############################
@@ -719,12 +731,12 @@ OS-defined recovery uses the *OsRecoveryOrder* variable, as well as variables cr
 
 To process these variables, the boot manager iterates over the array of EFI_GUID structures in the *OsRecoveryOrder* variable, and each GUID specified is treated as a *VendorGuid* associated with a series of variable names. For each GUID, the firmware attempts to load and execute, in hexadecimal sort order, every variable with that GUID and a name following the pattern *OsRecovery####*. These variables have the same format as *Boot####* variables, and the boot manager must verify that each variable it attempts to load was created with a public key that is associated with a certificate chaining to one listed in the authorized recovery signature database *dbr* and not in the forbidden signature database, or is created by a key in the Key Exchange Key database *KEK* or the current Platform Key *PK* .
 
-If the boot manager finishes processing *OsRecovery####* options without  :ref:`efi-boot-services-exitbootservices-services-boot-services`  or  :ref:`resetsystem-services-runtime-services`  having been called, it must attempt to process *BootOrder* a second time. If booting does not succeed during that process, OS-defined recovery has failed, and the boot manager must attempt platform-based recovery.
+If the boot manager finishes processing *OsRecovery####* options without  :ref:`efi-boot-services-exitbootservices`  or  :ref:`resetsystem`  having been called, it must attempt to process *BootOrder* a second time. If booting does not succeed during that process, OS-defined recovery has failed, and the boot manager must attempt platform-based recovery.
 
 If, while processing *OsRecovery####* variables, the boot manager encounters an entry which cannot be loaded or executed due to a security policy violation, it must ignore that variable.
 
 
-.. _platform-defined-boot-option-recovery-boot-manager:
+.. _platform-defined-boot-option-recovery:
 
 Platform-Defined Boot Option Recovery
 #####################################
@@ -732,19 +744,19 @@ Platform-Defined Boot Option Recovery
 If the *EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY* bit is set in *OsIndications* , or if OS-defined recovery has failed, the system firmware must commence with platform-specific recovery by iterating its *PlatformRecovery####* variables in the same manner as *OsRecovery####* , but must stop processing if any entry is successful. In the case where platform-specific recovery is entered due to *OsIndications* , *SysPrepOrder* and *SysPrep####* variables should not be processed.
 
 
-.. _boot-option-variables-default-boot-behavior-boot-manager:
+.. _boot-option-variables-default-boot-behavior:
 
 Boot Option Variables Default Boot Behavior
 ###########################################
 
 The default state of globally-defined variables is firmware vendor specific. However the boot options require a standard default behavior in the exceptional case that valid boot options are not present on a platform. The default behavior must be invoked any time the *BootOrder* variable does not exist or only points to nonexistent boot options, or if no entry in *BootOrder* can successfully be executed.
 
-If system firmware supports boot option recovery as described in  :ref:`boot-option-recovery-boot-manager` , system firmware must include a *PlatformRecovery####* variable specifying a short-form File Path Media Device Path (  :ref:`load-option-processing-boot-manager` ) containing the platform default file path for removable media ( :ref:`uefi-image-types-boot-manager` ). It is recommended for maximal compatibility with prior versions of this specification that this entry be the first such variable, though it may be at any position within the list.
+If system firmware supports boot option recovery as described in  :ref:`boot-option-recovery` , system firmware must include a *PlatformRecovery####* variable specifying a short-form File Path Media Device Path (  :ref:`load-option-processing` ) containing the platform default file path for removable media ( :ref:`uefi-image-types` ). It is recommended for maximal compatibility with prior versions of this specification that this entry be the first such variable, though it may be at any position within the list.
 
 It is expected that this default boot will load an operating system or a maintenance utility. If this is an operating system setup program it is then responsible for setting the requisite environment variables for subsequent boots. The platform firmware may also decide to recover or set to a known set of boot options.
 
 
-.. _boot-mechanisms-boot-manager:
+.. _boot-mechanisms:
 
 Boot Mechanisms
 ---------------
@@ -752,31 +764,28 @@ Boot Mechanisms
 EFI can boot from a device using the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* or the *EFI_LOAD_FILE_PROTOCOL*. A device that supports the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* must materialize a file system protocol for that device to be bootable. If a device does not wish to support a complete file system it may produce an *EFI_LOAD_FILE_PROTOCOL* which allows it to materialize an image directly. The Boot Manager will attempt to boot using the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* first. If that fails, then the *EFI_LOAD_FILE_PROTOCOL* will be used.
 
 
-.. _boot-via-the-simple-file-protocol-boot-manager:
+.. _boot-via-the-simple-file-protocol:
 
 Boot via the Simple File Protocol
 #################################
 
 When booting via the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* , the *FilePath* will start with a device path that points to the device that implements the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* or the *EFI_BLOCK_IO_PROTOCOL*. The next part of the *FilePath* may point to the file name, including subdirectories, which contain the bootable image. If the file name is a null device path, the file name must be generated from the rules defined below.
 
-If the *FilePathList[0]* device does not support the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* , but supports the *EFI_BLOCK_IO_PROTOCOL* protocol, then the EFI Boot Service  :ref:`efi-boot-services-connectcontroller-services-boot-services` must be called for *FilePathList[0]* with *DriverImageHandle* and *RemainingDevicePath* set to *NULL* and the *Recursive* flag is set to *TRUE*.The firmware will then attempt to boot from any child handles produced using the algorithms outlined below.
+If the *FilePathList[0]* device does not support the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* , but supports the *EFI_BLOCK_IO_PROTOCOL* protocol, then the EFI Boot Service  :ref:`efi-boot-services-connectcontroller` must be called for *FilePathList[0]* with *DriverImageHandle* and *RemainingDevicePath* set to *NULL* and the *Recursive* flag is set to *TRUE*.The firmware will then attempt to boot from any child handles produced using the algorithms outlined below.
 
-The format of the file system specified is contained in  :ref:`file-system-format-protocols-media-access`. While the firmware must produce an *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* that understands the UEFI file system, any file system can be abstracted with the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* interface.
+The format of the file system specified is contained in  :ref:`file-system-format`. While the firmware must produce an *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* that understands the UEFI file system, any file system can be abstracted with the *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* interface.
 
 
-.. _removable-media-boot-behavior-boot-manager:
+.. _removable-media-boot-behavior:
 
 Removable Media Boot Behavior
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-To generate a file name when none is present in the *FilePath* , the firmware must append a default file name in the form *\\EFI\BOOT\BOOT{machine type short-name}.EFI* where machine type short-name defines a PE32+ image format architecture. Each file only contains one UEFI image type, and a system may support booting from one or more images types.  :ref:`uefi-image-types-boot-manager` lists the UEFI image types.
-
-
-
+To generate a file name when none is present in the *FilePath* , the firmware must append a default file name in the form *\\EFI\BOOT\BOOT{machine type short-name}.EFI* where machine type short-name defines a PE32+ image format architecture. Each file only contains one UEFI image type, and a system may support booting from one or more images types.  :ref:`uefi-image-types` lists the UEFI image types.
 
 .. list-table:: UEFI Image Types
    :widths: 30 30 30
-   :name: uefi-image-types-boot-manager
+   :name: uefi-image-types
    :class: longtable 
 
    * - |
@@ -806,28 +815,38 @@ To generate a file name when none is present in the *FilePath* , the firmware mu
    * - RISC-V 128-bit architecture
      - BOOTRISCV128.EFI
      - 0x5128 
+   * - LoongArch32 architecture
+     - BOOTLOONGARCH32.EFI
+     - 0x6232
+   * - LoongArch64 architecture
+     - BOOTLOONGARCH64.EFI
+     - 0x6264
+
 
 **Note**: *The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
 
 Media may support multiple architectures by simply having a \\EFI\BOOT\BOOT{machine type short-name}.EFI file of each possible machine type.
 
-.. _boot-via-the-load-file-protocol-boot-manager:
+
+.. _boot-via-the-load-file-protocol:
 
 Boot via the Load File Protocol
 ###############################
 
-When booting via the  :ref:`efi-load-file-protocol-protocols-media-access`  protocol, the *FilePath* is a device path that points to a device that “speaks” the *EFI_LOAD_FILE_PROTOCOL*. The image is loaded directly from the device that supports the *EFI_LOAD_FILE_PROTOCOL*. The remainder of the *FilePath* will contain information that is specific to the device. Firmware passes this device-specific data to the loaded image, but does not use it to load the image. If the remainder of the *FilePath* is a null device path it is the loaded image's responsibility to implement a policy to find the correct boot device.
+When booting via the  :ref:`efi-load-file-protocol`  protocol, the *FilePath* is a device path that points to a device that "speaks" the *EFI_LOAD_FILE_PROTOCOL*. The image is loaded directly from the device that supports the *EFI_LOAD_FILE_PROTOCOL*. The remainder of the *FilePath* will contain information that is specific to the device. Firmware passes this device-specific data to the loaded image, but does not use it to load the image. If the remainder of the *FilePath* is a null device path it is the loaded image's responsibility to implement a policy to find the correct boot device.
 
 The *EFI_LOAD_FILE_PROTOCOL* is used for devices that do not directly support file systems. Network devices commonly boot in this model where the image is materialized without the need of a file system.
 
-.. _network-booting-boot-manager:
+
+.. _network-booting:
 
 Network Booting
 $$$$$$$$$$$$$$$
 
-Network booting is described by the *Preboot eXecution Environment (PXE) BIOS Support Specification* that is part of the *Wired for Management Baseline specification*. PXE specifies UDP, DHCP, and TFTP network protocols that a booting platform can use to interact with an intelligent system load server. UEFI defines special interfaces that are used to implement PXE. These interfaces are contained in the :ref:`efi-pxe-base-code-protocol-network-protocols-snp-pxe-bis` .
+Network booting is described by the *Preboot eXecution Environment (PXE) BIOS Support Specification*. PXE specifies UDP, DHCP, and TFTP network protocols that a booting platform can use to interact with an intelligent system load server. UEFI defines special interfaces that are used to implement PXE. These interfaces are contained in the :ref:`efi-pxe-base-code-protocol` .
 
-.. _future-boot-media-boot-manager:
+
+.. _future-boot-media:
 
 Future Boot Media
 $$$$$$$$$$$$$$$$$

@@ -1,13 +1,20 @@
+.. raw:: latex
+  
+  \setcounter{table}{0}
+  \renewcommand{\thetable}{\Alph{chapter}.\arabic{table}}
+  \setcounter{figure}{0}
+  \renewcommand{\thefigure}{\Alph{chapter}.\arabic{figure}}
+
 .. _appendix-a-guid-and-time-formats-apx-a-guid-and-time-formats:
 
-APPENDIX A — GUID and Time Formats
-==================================
+GUID and Time Formats
+======================
 
 All EFI GUIDs (Globally Unique Identifiers) have the format described in RFC 4122 and comply with the referenced algorithms for generating GUIDs. It should also be noted that TimeLow, TimeMid, TimeHighAndVersion fields in the EFI are encoded as little endian. The following table defines the format of an EFI GUID (128 bits).
 
 .. list-table:: EFI GUID Format
    :name: efi-guid-format-apxA-guid-and-time-formats
-   :widths: 15 5 5 75
+   :widths: 15 10 10 65
    :class: longtable
 
    * - **Mnemonic**
@@ -42,7 +49,7 @@ All EFI GUIDs (Globally Unique Identifiers) have the format described in RFC 412
 
 This appendix for GUID defines a 60-bit timestamp format that is used to generate the GUID. All EFI time information is stored in 64-bit structures that contain the following format: The timestamp is a 60-bit value containing a count of 100-nanosecond intervals since 00:00:00.00, 15 October 1582 (the date of Gregorian reform to the Christian calendar). This time value will not roll over until the year 3400 AD. It is assumed that a future version of the EFI specification can deal with the year-3400 issue by extending this format if necessary. 
 
-This specification also defines a standard text representation of the GUID. This format is also sometimes called the “registry format”. It consists of 36 characters, as follows:
+This specification also defines a standard text representation of the GUID. This format is also sometimes called the "registry format". It consists of 36 characters, as follows:
 
 .. code-block::
 

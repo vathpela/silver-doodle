@@ -1,11 +1,11 @@
 
-.. _network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis:
+.. _network-protocols-snp-pxe-bis-and-http-boot:
 
 Network Protocols — SNP, PXE, BIS and HTTP Boot
 ================================================
 
 
-.. _simple-network-protocol-network-protocols-snp-pxe-bis:
+.. _simple-network-protocol:
 
 Simple Network Protocol
 -----------------------
@@ -14,7 +14,7 @@ This section defines the Simple Network Protocol. This protocol
 provides a packet level interface to a network adapter.
 
 
-.. _efi-simple-network-protocol-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-protocol:
 
 EFI_SIMPLE_NETWORK_PROTOCOL
 ###########################
@@ -113,10 +113,10 @@ Receive
   Retrieves a packet from the receive queue, along with the status flags that describe the packet type. See the  `EFI_SIMPLE_NETWORK.Receive()`_ function description.
 
 WaitForPacket
-  Event used with :ref:`efi-boot-services-waitforevent-services-boot-services`  to wait for a packet to be received.
+  Event used with :ref:`efi-boot-services-waitforevent`  to wait for a packet to be received.
 
 Mode
-  Pointer to the EFI_SIMPLE_NETWORK_MODE data for the device. See “Related Definitions” below.
+  Pointer to the EFI_SIMPLE_NETWORK_MODE data for the device. See "Related Definitions" below.
 
 
 **Related Definitions**
@@ -178,7 +178,7 @@ ReceiveFilterMask
   The multicast receive filter settings supported by the network interface.
 
 ReceiveFilterSetting
-  The current multicast receive filter settings. See “Bit Mask  Values for *ReceiveFilterSetting* ” below.
+  The current multicast receive filter settings. See "Bit Mask  Values for *ReceiveFilterSetting* " below.
 
 MaxMCastFilterCount
   The maximum number of multicast address receive filters supported by the driver. If this value is zero, then ReceiveFilters() cannot modify the multicast address receive filters. This field may be less than MAX_MCAST_FILTER_CNT (see below).
@@ -199,7 +199,7 @@ PermanentAddress
   The permanent HW MAC address for the network interface.
 
 IfType
-  The interface type of the network interface. See RFC 3232, section “Number Hardware Type.”
+  The interface type of the network interface. See RFC 3232, section "Number Hardware Type."
 
 MacAddressChangeable
   **TRUE** if the HW MAC address can be changed.
@@ -251,7 +251,7 @@ The EFI_SIMPLE_NETWORK_PROTOCOL protocol is used to initialize access to a netwo
 **NOTE** *The same handle can have an instance of the* EFI_ADAPTER_INFORMATION_PROTOCOL *with a EFI_ADAPTER_INFO_MEDIA_STATE type structure*.
 
 
-.. _efi-simple-network-start-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-start:
 
 EFI_SIMPLE_NETWORK.Start()
 ##########################
@@ -260,7 +260,7 @@ EFI_SIMPLE_NETWORK.Start()
 **Summary**
 
 
-Changes the state of a network interface from “stopped” to “started.”
+Changes the state of a network interface from "stopped" to "started."
 
 
 **Prototype**
@@ -287,8 +287,8 @@ This function starts a network interface. If the network interface successfully 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The network interface was started.
@@ -302,7 +302,7 @@ This function starts a network interface. If the network interface successfully 
      - This function is not supported by the network interface.
 
 
-.. _efi-simple-network-stop-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-stop:
 
 
 EFI_SIMPLE_NETWORK.Stop()
@@ -311,7 +311,7 @@ EFI_SIMPLE_NETWORK.Stop()
 
 **Summary**
 
-Changes the state of a network interface from “started” to “stopped.”
+Changes the state of a network interface from "started" to "stopped."
 
 
 **Prototype**
@@ -338,8 +338,8 @@ This function stops a network interface. This call is only valid if the network 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -354,7 +354,7 @@ This function stops a network interface. This call is only valid if the network 
      - This function is not supported by the network interface.
 
 
-.. _efi-simple-network-initialize-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-initialize:
 
 
 EFI_SIMPLE_NETWORK.Initialize()
@@ -398,8 +398,8 @@ This function allocates the transmit and receive buffers required by the network
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -416,7 +416,7 @@ This function allocates the transmit and receive buffers required by the network
      - The increased buffer size feature is not supported.
 
 
-.. _efi-simple-network-reset-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-reset:
 
 
 EFI_SIMPLE_NETWORK.Reset()
@@ -456,8 +456,8 @@ This function resets a network adapter and reinitializes it with the parameters 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -472,7 +472,7 @@ This function resets a network adapter and reinitializes it with the parameters 
      - This function is not supported by the network interface.
 
 
-.. _efi-simple-network-shutdown-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-shutdown:
 
 EFI_SIMPLE_NETWORK.Shutdown()
 #############################
@@ -507,8 +507,8 @@ This function releases the memory buffers assigned in the `EFI_SIMPLE_NETWORK.In
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -521,7 +521,7 @@ This function releases the memory buffers assigned in the `EFI_SIMPLE_NETWORK.In
      - The command could not be sent to the network interface.
 
 
-.. _efi-simple-network-receivefilters-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-receivefilters:
 
 EFI_SIMPLE_NETWORK.ReceiveFilters()
 ###################################
@@ -593,7 +593,7 @@ After enabling or disabling receive filter settings, software should verify the 
 
 **Note**: *To disable all receive filter hardware, the network driver must be Shutdown() and Stopped(). Calling ReceiveFilters() with Disable set to Snp->Mode->ReceiveFilterSettings will make it so no more packets are returned by the Receive() function, but the receive hardware may still be moving packets into system memory before inspecting and discarding them. Unexpected system errors, reboots and hangs can occur if an OS is loaded and the network devices are not Shutdown() and Stopped()*. 
 
-If *ResetMCastFilter* is *TRUE,* then the multicast receive filter list on the network interface will be reset to the default multicast receive filter list. If *ResetMCastFilter* is **FALSE**, and this network interface allows the multicast receive filter list to be modified, then the *MCastFilterCnt* and *MCastFilter* are used to update the current multicast receive filter list. The modified receive filter list settings can be found in the *MCastFilter* field of EFI_SIMPLE_NETWORK_MODE in :ref:`network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis`. If the network interface does not allow the multicast receive filter list to be modified, then EFI_INVALID_PARAMETER will be returned. If the driver has not been initialized, EFI_DEVICE_ERROR will be returned. 
+If *ResetMCastFilter* is *TRUE,* then the multicast receive filter list on the network interface will be reset to the default multicast receive filter list. If *ResetMCastFilter* is **FALSE**, and this network interface allows the multicast receive filter list to be modified, then the *MCastFilterCnt* and *MCastFilter* are used to update the current multicast receive filter list. The modified receive filter list settings can be found in the *MCastFilter* field of EFI_SIMPLE_NETWORK_MODE in :ref:`network-protocols-snp-pxe-bis-and-http-boot`. If the network interface does not allow the multicast receive filter list to be modified, then EFI_INVALID_PARAMETER will be returned. If the driver has not been initialized, EFI_DEVICE_ERROR will be returned. 
 
 
 If the receive filter mask and multicast receive filter list have been successfully updated on the network interface, EFI_SUCCESS will be returned.
@@ -601,8 +601,8 @@ If the receive filter mask and multicast receive filter list have been successfu
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -627,7 +627,7 @@ If the receive filter mask and multicast receive filter list have been successfu
      - This function is not supported by the network interface.
 
 
-.. _efi-simple-network-stationaddress-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-stationaddress:
 
 EFI_SIMPLE_NETWORK.StationAddress()
 ###################################
@@ -670,8 +670,8 @@ This function modifies or resets the current station address of a network interf
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -690,7 +690,7 @@ This function modifies or resets the current station address of a network interf
      - The NIC does not support changing the network interface’s station address.
 
 
-.. _efi-simple-network-statistics-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-statistics:
 
 EFI_SIMPLE_NETWORK.Statistics()
 ###############################
@@ -726,7 +726,7 @@ StatisticsSize
   On input the size, in bytes, of StatisticsTable. On output the size, in bytes, of the resulting table of statistics.
 
 StatisticsTable
-  A pointer to the EFI_NETWORK_STATISTICS in :ref:`network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis` structure that contains the statistics. Type EFI_NETWORK_STATISTICS is defined in “Related Definitions” below.
+  A pointer to the EFI_NETWORK_STATISTICS in :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure that contains the statistics. Type EFI_NETWORK_STATISTICS is defined in "Related Definitions" below.
 
 
 **Related Definitions**
@@ -861,8 +861,8 @@ If *Reset* is **TRUE**, then all of the supported statistics counters on this ne
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -883,7 +883,7 @@ If *Reset* is **TRUE**, then all of the supported statistics counters on this ne
      - The NIC does not support collecting statistics from the network interface.
 
 
-.. _efi-simple-network-mcastiptomac-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-mcastiptomac:
 
 EFI_SIMPLE_NETWORK.MCastIPtoMAC()
 #################################
@@ -930,8 +930,8 @@ This function converts a multicast IP address to a multicast HW MAC address for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -950,7 +950,7 @@ This function converts a multicast IP address to a multicast HW MAC address for 
      - *IPv6* is *TRUE* and the implementation does not support IPv6 multicast to MAC address conversion.
 
 
-.. _efi-simple-network-nvdata-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-nvdata:
 
 EFI_SIMPLE_NETWORK.NvData()
 ###########################
@@ -985,7 +985,7 @@ ReadWrite
    **TRUE** for read operations, **FALSE** for write operations.
 
 Offset
-  Byte offset in the NVRAM device at which to start the read or write operation. This must be a multiple of NvRamAccessSize and less than *NvRamSize*. (See EFI_SIMPLE_NETWORK_MODE in :ref:`network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis` .
+  Byte offset in the NVRAM device at which to start the read or write operation. This must be a multiple of NvRamAccessSize and less than *NvRamSize*. (See EFI_SIMPLE_NETWORK_MODE in :ref:`network-protocols-snp-pxe-bis-and-http-boot` .
 
 
 BufferSize
@@ -1005,13 +1005,13 @@ This function performs read and write operations on the NVRAM device attached to
 
 If any of the above conditions is not met, then EFI_INVALID_PARAMETER will be returned. 
 
-If all the conditions are met and the operation is “read,” the NVRAM device attached to the network interface will be read into *Buffer* and EFI_SUCCESS will be returned. If this is a write operation, the contents of *Buffer* will be used to update the contents of the NVRAM device attached to the network interface and EFI_SUCCESS will be returned.
+If all the conditions are met and the operation is "read," the NVRAM device attached to the network interface will be read into *Buffer* and EFI_SUCCESS will be returned. If this is a write operation, the contents of *Buffer* will be used to update the contents of the NVRAM device attached to the network interface and EFI_SUCCESS will be returned.
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1032,7 +1032,7 @@ If all the conditions are met and the operation is “read,” the NVRAM device 
      - This function is not supported by the network interface.
 
 
-.. _efi-simple-network-getstatus-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-getstatus:
 
 EFI_SIMPLE_NETWORK.GetStatus()
 ##############################
@@ -1063,7 +1063,7 @@ This
   A pointer to the `EFI_SIMPLE_NETWORK_PROTOCOL`_  instance.
 
 InterruptStatus
-  A pointer to the bit mask of the currently active interrupts (see “Related Definitions”). If this is NULL, the interrupt status will not be read from the device. If this is not NULL, the interrupt status will be read from the device. When the interrupt status is read, it will also be cleared. Clearing the transmit interrupt does not empty the recycled transmit buffer array.
+  A pointer to the bit mask of the currently active interrupts (see "Related Definitions"). If this is NULL, the interrupt status will not be read from the device. If this is not NULL, the interrupt status will be read from the device. When the interrupt status is read, it will also be cleared. Clearing the transmit interrupt does not empty the recycled transmit buffer array.
 
 TxBuf
   Recycled transmit buffer address. The network interface will not transmit if its internal recycled transmit buffer array is full. Reading the transmit buffer does not clear the transmit interrupt. If this is NULL, then the transmit buffer status will not be read. If there are no transmit buffers to recycle and *TxBuf* is not NULL, * *TxBuf* will be set to NULL.
@@ -1090,8 +1090,8 @@ This function gets the current interrupt and recycled transmit buffer status fro
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1104,7 +1104,7 @@ This function gets the current interrupt and recycled transmit buffer status fro
      - The command could not be sent to the network interface.
 
 
-.. _efi-simple-network-transmit-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-transmit:
 
 EFI_SIMPLE_NETWORK.Transmit()
 #############################
@@ -1153,7 +1153,7 @@ DestAddr
   The destination HW MAC address. If *HeaderSize* is zero, then this parameter is ignored. 
 
 Protocol
-  The type of header to build. If *HeaderSize* is zero, then this parameter is ignored. See RFC 3232, section “Ether Types,” for examples.
+  The type of header to build. If *HeaderSize* is zero, then this parameter is ignored. See RFC 3232, section "Ether Types," for examples.
 
 
 **Description**
@@ -1167,8 +1167,8 @@ If the driver has not been initialized, EFI_DEVICE_ERROR will be returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1187,7 +1187,7 @@ If the driver has not been initialized, EFI_DEVICE_ERROR will be returned.
      - This function is not supported by the network interface.
 
 
-.. _efi-simple-network-receive-network-protocols-snp-pxe-bis:
+.. _efi-simple-network-receive:
 
 EFI_SIMPLE_NETWORK.Receive()
 ############################
@@ -1236,7 +1236,7 @@ DestAddr
   The destination HW MAC address. If this parameter is NULL, the HW MAC destination address will not be extracted from the media header.
 
 Protocol
-  The media header type. If this parameter is NULL, then the protocol will not be extracted from the media header. See RFC 1700 section “Ether Types” for examples.
+  The media header type. If this parameter is NULL, then the protocol will not be extracted from the media header. See RFC 1700 section "Ether Types" for examples.
 
 
 **Description**
@@ -1246,8 +1246,8 @@ This function retrieves one packet from the receive queue of a network interface
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1268,7 +1268,7 @@ This function retrieves one packet from the receive queue of a network interface
      - The command could not be sent to the network interface.
 
 
-.. _network-interface-identifier-protocol-network-protocols-snp-pxe-bis:
+.. _network-interface-identifier-protocol:
 
 Network Interface Identifier Protocol
 -------------------------------------
@@ -1278,7 +1278,7 @@ This is an optional protocol that is used to describe details about the software
 An instance of the Network Interface Identifier protocol must be created for each physical external network interface that is controlled by the !PXE structure. The !PXE structure is defined in the 32/64-bit UNDI Specification in Appendix E.
 
 
-.. _efi-network-interface-identifier-protocol-network-protocols-snp-pxe-bis:
+.. _efi-network-interface-identifier-protocol:
 
 EFI_NETWORK_INTERFACE_IDENTIFIER_PROTOCOL
 #########################################
@@ -1370,10 +1370,10 @@ ImageSize
   *ImageSize* contains zero.
 
 StringId 
-  A four-character ASCII string that is sent in the class identifier field of option 60 in DHCP. For a Type of EfiNetworkInterfaceUndi, this field is “UNDI.”
+  A four-character ASCII string that is sent in the class identifier field of option 60 in DHCP. For a Type of EfiNetworkInterfaceUndi, this field is "UNDI."
 
 Type 
-  Network interface type. This will be set to one of the values in EFI_NETWORK_INTERFACE_TYPE (see “Related Definitions” below).
+  Network interface type. This will be set to one of the values in EFI_NETWORK_INTERFACE_TYPE (see "Related Definitions" below).
 
 MajorVer 
   Major version number.
@@ -1418,18 +1418,18 @@ IfNum
 
 **Description**
 
-The EFI_NETWORK_INTERFACE_IDENTIFIER_PROTOCOL is used by :ref:`efi-pxe-base-code-protocol-network-protocols-snp-pxe-bis`  and OS loaders to identify the type of the underlying network interface and to locate its initial entry point.
+The EFI_NETWORK_INTERFACE_IDENTIFIER_PROTOCOL is used by :ref:`efi-pxe-base-code-protocol`  and OS loaders to identify the type of the underlying network interface and to locate its initial entry point.
 
 
-.. _pxe-base-code-protocol-network-protocols-snp-pxe-bis:
+.. _pxe-base-code-protocol:
 
 PXE Base Code Protocol
 ----------------------
 
-This section defines the Preboot Execution Environment (PXE) Base Code protocol, which is used to access PXE-compatible devices for network access and network booting. For more information about PXE, see “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “Preboot Execution Environment (PXE) Specification”.
+This section defines the Preboot Execution Environment (PXE) Base Code protocol, which is used to access PXE-compatible devices for network access and network booting. For more information about PXE, see "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Preboot Execution Environment (PXE) Specification".
 
 
-.. _efi-pxe-base-code-protocol-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol:
 
 
 EFI_PXE_BASE_CODE_PROTOCOL
@@ -1438,7 +1438,7 @@ EFI_PXE_BASE_CODE_PROTOCOL
 
 **Summary**
 
-The *EFI_PXE_BASE_CODE_PROTOCOL* is used to control PXE-compatible devices. The features of these devices are defined in the Preboot Execution Environment (PXE) Specification. An *EFI_PXE_BASE_CODE_PROTOCOL* will be layered on top of an *EFI_MANAGED_NETWORK_PROTOCOL* protocol in order to perform packet level transactions. The *EFI_PXE_BASE_CODE_PROTOCOL* handle also supports the  See :ref:`efi-load-file-protocol-protocols-media-access`  protocol. This provides a clean way to obtain control from the boot manager if the boot path is from the remote device.
+The *EFI_PXE_BASE_CODE_PROTOCOL* is used to control PXE-compatible devices. The features of these devices are defined in the Preboot Execution Environment (PXE) Specification. An *EFI_PXE_BASE_CODE_PROTOCOL* will be layered on top of an *EFI_MANAGED_NETWORK_PROTOCOL* protocol in order to perform packet level transactions. The *EFI_PXE_BASE_CODE_PROTOCOL* handle also supports the  See :ref:`efi-load-file-protocol`  protocol. This provides a clean way to obtain control from the boot manager if the boot path is from the remote device.
 
 
 **GUID**
@@ -1521,7 +1521,7 @@ SetPackets
   Updates the contents of the cached DHCP and Discover packets. See the  `EFI_PXE_BASE_CODE_PROTOCOL.SetPackets()`_ function description.
 
 Mode
-  Pointer to the EFI_PXE_BASE_CODE_MODE for this device. The EFI_PXE_BASE_CODE_MODE structure is defined in “Related Definitions” below.
+  Pointer to the EFI_PXE_BASE_CODE_MODE for this device. The EFI_PXE_BASE_CODE_MODE structure is defined in "Related Definitions" below.
 
 
 
@@ -1632,10 +1632,10 @@ MakeCallbacks
   When **FALSE**, callbacks will not be made. When **TRUE**, make callbacks to the PXE Base Code Callback Protocol. This field is reset to **FALSE** by the Start() function if the PXE Base Code Callback Protocol is not available. It is reset to **TRUE** by the Start() function if the PXE Base Code Callback Protocol is available.
 
 TTL
-  The “time to live” field of the IP header. This field is initialized to DEFAULT_TTL (See “Related Definitions”) by the *Start()* function and can be modified by the `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ function.
+  The "time to live" field of the IP header. This field is initialized to DEFAULT_TTL (See "Related Definitions") by the *Start()* function and can be modified by the `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ function.
 
 ToS
-  The type of service field of the IP header. This field is initialized to DEFAULT_ToS (See “Related Definitions”) by `EFI_PXE_BASE_CODE_PROTOCOL.Start()`_ , and can be modified with the `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ function.
+  The type of service field of the IP header. This field is initialized to DEFAULT_ToS (See "Related Definitions") by `EFI_PXE_BASE_CODE_PROTOCOL.Start()`_ , and can be modified with the `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ function.
 
 StationIp
   The device’s current IP address. This field is initialized to a zero address by *Start()*. This field is set when the `EFI_PXE_BASE_CODE_PROTOCOL.Dhcp()`_ function completes successfully. This field can also be set by the `EFI_PXE_BASE_CODE_PROTOCOL.SetStationIp()`_ function. This field must be set to a valid IP address by either Dhcp() or SetStationIp() before the `EFI_PXE_BASE_CODE_PROTOCOL.Discover()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.Mtftp()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.UdpRead()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.UdpWrite()`_ and `EFI_PXE_BASE_CODE_PROTOCOL.Arp()`_ functions are called.
@@ -1717,7 +1717,7 @@ TftpError
    } EFI_MAC_ADDRESS;
   
 
-.. _dhcp-packet-data-types-network-protocols-snp-pxe-bis:
+.. _dhcp-packet-data-types:
 
 DHCP Packet Data Types
 ######################
@@ -1796,7 +1796,7 @@ This section defines the data types for DHCP packets, ICMP error packets, and TF
    }   EFI_PXE_BASE_CODE_TFTP_ERROR;
 
 
-.. _ip-receive-filter-settings-network-protocols-snp-pxe-bis:
+.. _ip-receive-filter-settings:
 
 IP Receive Filter Settings
 ##########################
@@ -1824,7 +1824,7 @@ This section defines the data types for IP receive filter settings.
    #define EFI_PXE_BASE_CODE_IP_FILTER_PROMISCUOUS_MULTICAST  0x0008
 
 
-.. _arp-cache-entries-network-protocols-snp-pxe-bis:
+.. _arp-cache-entries:
 
 ARP Cache Entries
 #################
@@ -1852,7 +1852,7 @@ and route table entries.
    }   EFI_PXE_BASE_CODE_ROUTE_ENTRY;
 
 
-.. _filter-operations-for-udp-readwrite-functions-network-protocols-snp-pxe-bis:
+.. _filter-operations-for-udp-readwrite-functions:
 
 Filter Operations for UDP Read/Write Functions
 ##############################################
@@ -1871,12 +1871,11 @@ This section defines the types of filter operations that can be used with the  `
    #define DEFAULT_ToS                                      0
 
 
-The following table defines values for the PXE DHCP and Bootserver Discover packet tags that are specific to the UEFI environment. Complete definitions of all PXE tags are defined in  the Table, below,  “PXE DHCP Options (Full List),” in the PXE Specification.
-
+The following table defines values for the PXE DHCP and Bootserver Discover packet tags that are specific to the UEFI environment. Complete definitions of all PXE tags are defined in the Table below, "PXE DHCP Options (Full List)," in the PXE Specification.
 
 
 .. list-table:: PXE Tag Definitions for EFI
-   :name: pxe-tag-definitions-for-efi-network-protocols-snp-pxe-bis
+   :name: pxe-tag-definitions-for-efi
    :widths: 5 5 5 45
 
    * - Tag Name
@@ -1891,7 +1890,7 @@ The following table defines values for the PXE DHCP and Bootserver Discover pack
        | Type  
        | UNDI (1) = 0x01  
        | Versions  
-       | WfM-1.1a 16-bit UNDI: MajorVer = 0x02. MinorVer = 0x00  
+       | 16-bit UNDI: MajorVer = 0x02. MinorVer = 0x00
        | PXE-2.0 16-bit UNDI: MajorVer = 0x02, MinorVer = 0x01  
        | 32/64-bit UNDI & H/W UNDI: MajorVer = 0x03, MinorVer = 0x00
    * - Client System Architecture
@@ -1899,7 +1898,7 @@ The following table defines values for the PXE DHCP and Bootserver Discover pack
      - 2 [0x02]
      - | Type (2)  
        | Type is a two byte, network order, field that identifies the processor and programming environment of the client system.  
-       | For the various architecture type encodings, see the table "Processor Architecture Types" at “Links to UEFI-Related Documents” (*http:// uefi.org/uefi)* under the heading “Processor Architecture Types”
+       | For the various architecture type encodings, see the table "Processor Architecture Types" at "Links to UEFI-Related Documents" (*http:// uefi.org/uefi)* under the heading "Processor Architecture Types"
    * - Class Identifier
      - 60 [0x3C]
      - 32 [0x20]
@@ -1921,10 +1920,10 @@ The DHCP Option for the Client System Architecture is used to inform the DHCP se
 
 The DHCP Option for Client Network Interface Identifier is used to inform the DHCP server of the client underlying network interface information. If the NII protocol is present, such information will be acquired by this protocol. Otherwise, Type = 0x01, MajorVer=0x03, MinorVer=0x00 will be the default value. 
 
-A handle that supports `EFI_PXE_BASE_CODE_PROTOCOL`_  is required to support  :ref:`efi-load-file-protocol-protocols-media-access`  . The *EFI_LOAD_FILE_PROTOCOL* function is used by the firmware to load files from devices that do not support file system type accesses. Specifically, the firmware’s boot manager invokes LoadFile() with *BootPolicy* being **TRUE** when attempting to boot from the device. The firmware then loads and transfers control to the downloaded PXE boot image. Once the remote image is successfully loaded, it may utilize the EFI_PXE_BASE_CODE_PROTOCOL interfaces, or even the `EFI_SIMPLE_NETWORK_PROTOCOL`_  interfaces, to continue the remote process.
+A handle that supports `EFI_PXE_BASE_CODE_PROTOCOL`_  is required to support  :ref:`efi-load-file-protocol`  . The *EFI_LOAD_FILE_PROTOCOL* function is used by the firmware to load files from devices that do not support file system type accesses. Specifically, the firmware’s boot manager invokes LoadFile() with *BootPolicy* being **TRUE** when attempting to boot from the device. The firmware then loads and transfers control to the downloaded PXE boot image. Once the remote image is successfully loaded, it may utilize the EFI_PXE_BASE_CODE_PROTOCOL interfaces, or even the `EFI_SIMPLE_NETWORK_PROTOCOL`_  interfaces, to continue the remote process.
 
 
-.. _efi-pxe-base-code-protocol-start-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-start:
 
 EFI_PXE_BASE_CODE_PROTOCOL.Start()
 ##################################
@@ -2003,8 +2002,8 @@ This function enables the use of the PXE Base Code Protocol functions. If the *S
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2021,7 +2020,7 @@ This function enables the use of the PXE Base Code Protocol functions. If the *S
      - Could not allocate enough memory or other resources to start the PXE Base Code Protocol.
 
 
-.. _efi-pxe-base-code-protocol-stop-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-stop:
 
 EFI_PXE_BASE_CODE_PROTOCOL.Stop()
 #################################
@@ -2056,8 +2055,8 @@ This function stops all activity on the network device. All the resources alloca
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2070,7 +2069,7 @@ This function stops all activity on the network device. All the resources alloca
      - The network device encountered an error during this operation.
 
 
-.. _efi-pxe-base-code-protocol-dhcp-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-dhcp:
 
 EFI_PXE_BASE_CODE_PROTOCOL.Dhcp()
 #################################
@@ -2116,8 +2115,8 @@ If the Callback Protocol does not return EFI_PXE_BASE_CODE_CALLBACK_STATUS_CONTI
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2140,7 +2139,7 @@ If the Callback Protocol does not return EFI_PXE_BASE_CODE_CALLBACK_STATUS_CONTI
      - Valid PXE offer was not received.
 
 
-.. _efi-pxe-base-code-protocol-discover-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-discover:
 
 EFI_PXE_BASE_CODE_PROTOCOL.Discover()
 #####################################
@@ -2173,7 +2172,7 @@ This
   Pointer to the `EFI_PXE_BASE_CODE_PROTOCOL`_ instance.
 
 Type
-  The type of bootstrap to perform. See “Related Definitions” below.
+  The type of bootstrap to perform. See "Related Definitions" below.
 
 Layer
   Pointer to the boot server layer number to discover, which must be PXE_BOOT_LAYER_INITIAL when a new server type is being discovered. This is the only layer type that will perform multicast and broadcast discovery. All other layer types will only perform unicast discovery. If the boot server changes *Layer,* then the new *Layer* will be returned.
@@ -2248,7 +2247,7 @@ Info
 
 **Description**
 
-This function attempts to complete the PXE Boot Server and/or boot image discovery sequence. If this sequence is completed, then EFI_SUCCESS is returned, and the *PxeDiscoverValid,* *PxeDiscover,* *PxeReplyReceived,* and *PxeReply* fields of the EFI_PXE_BASE_CODE_MODE in :ref:`network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis`  structure are filled in. If *UseBis* is **TRUE**, then the *PxeBisReplyReceived* and *PxeBisReply* fields of the EFI_PXE_BASE_CODE_MODE structure will also be filled in. If *UseBis* is **FALSE**, then *PxeBisReplyValid* will be set to **FALSE**. 
+This function attempts to complete the PXE Boot Server and/or boot image discovery sequence. If this sequence is completed, then EFI_SUCCESS is returned, and the *PxeDiscoverValid,* *PxeDiscover,* *PxeReplyReceived,* and *PxeReply* fields of the EFI_PXE_BASE_CODE_MODE in :ref:`network-protocols-snp-pxe-bis-and-http-boot`  structure are filled in. If *UseBis* is **TRUE**, then the *PxeBisReplyReceived* and *PxeBisReply* fields of the EFI_PXE_BASE_CODE_MODE structure will also be filled in. If *UseBis* is **FALSE**, then *PxeBisReplyValid* will be set to **FALSE**. 
 
 
 In the structure referenced by parameter *Info,* the PXE Boot Server list, *SrvList[],* has two uses: It is the Boot Server IP address list used for unicast discovery (if the *UseUCast* field is **TRUE**), and it is the list used for Boot Server verification (if the *MustUseList* field is **TRUE**). Also, if the *MustUseList* field in that structure is **TRUE** and the *AcceptAnyResponse* field in the *SrvList[]* array is **TRUE**, any Boot Server reply of that type will be accepted. If the *AcceptAnyResponse* field is **FALSE**, only responses from Boot Servers with matching IP addresses will be accepted. 
@@ -2260,8 +2259,8 @@ If the Callback Protocol does not return EFI_PXE_BASE_CODE_CALLBACK_STATUS_CONTI
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2288,7 +2287,7 @@ If the Callback Protocol does not return EFI_PXE_BASE_CODE_CALLBACK_STATUS_CONTI
      - An ICMP error packet was received during the PXE discovery session. The ICMP error packet has been cached in the *EFI_PXE_BASE_CODE_MODE.* *IcmpError* packet structure. Information about ICMP packet contents can be found in RFC 792.
 
 
-.. _efi-pxe-base-code-protocol-mtftp-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-mtftp:
 
 EFI_PXE_BASE_CODE_PROTOCOL.Mtftp()
 ##################################
@@ -2325,7 +2324,7 @@ This
   Pointer to the `EFI_PXE_BASE_CODE_PROTOCOL`_ instance.
 
 Operation
-  The type of operation to perform. See “Related Definitions” below for the list of operation types.
+  The type of operation to perform. See "Related Definitions" below for the list of operation types.
 
 BufferPtr
   A pointer to the data buffer. Ignored for read file if *DontUseBuffer* is **TRUE**.
@@ -2346,7 +2345,7 @@ Filename
   A Null-terminated ASCII string that specifies a directory name or a file name. This is ignored by MTFTP read directory.
 
 Info
-  Pointer to the MTFTP information. This information is required to start or join a multicast TFTP session. It is also required to perform the “get file size” and “read directory” operations of MTFTP. See “Related Definitions” below for the description of this data structure.
+  Pointer to the MTFTP information. This information is required to start or join a multicast TFTP session. It is also required to perform the "get file size" and "read directory" operations of MTFTP. See "Related Definitions" below for the description of this data structure.
 
 DontUseBuffer
   Set to **FALSE** for normal TFTP and MTFTP read file operation. Setting this to **TRUE** will cause TFTP and MTFTP read file operations to function without a receive buffer, and all of the received packets are passed to the Callback Protocol which is responsible for storing them. This field is only used by TFTP and MTFTP read file.
@@ -2407,19 +2406,19 @@ For read operations, the return data will be placed in the buffer specified by *
 
 For write operations, the data to be sent is in the buffer specified by *BufferPtr*. *BufferSize* specifies the number of bytes to send. If the write operation completes successfully, then EFI_SUCCESS will be returned. 
 
-For TFTP “get file size” operations, the size of the requested file or directory is returned in *BufferSize,* and EFI_SUCCESS will be returned. If the TFTP server does not support options, the file will be downloaded into a bit bucket and the length of the downloaded file will be returned. For MTFTP “get file size” operations, if the MTFTP server does not support the “get file size” option, EFI_UNSUPPORTED will be returned. 
+For TFTP "get file size" operations, the size of the requested file or directory is returned in *BufferSize,* and EFI_SUCCESS will be returned. If the TFTP server does not support options, the file will be downloaded into a bit bucket and the length of the downloaded file will be returned. For MTFTP "get file size" operations, if the MTFTP server does not support the "get file size" option, EFI_UNSUPPORTED will be returned. 
 
 This function can take up to 10 seconds to timeout and return control to the caller. If the TFTP sequence does not complete, EFI_TIMEOUT will be returned. 
 
 If the Callback Protocol does not return EFI_PXE_BASE_CODE_CALLBACK_STATUS_CONTINUE, then the TFTP sequence is stopped and EFI_ABORTED will be returned. 
 
-The format of the data returned from a TFTP read directory operation is a null-terminated filename followed by a null-terminated information string, of the form “size year-month-day hour:minute:second” (i.e., %d %d-%d-%d %d:%d:%f - note that the seconds field can be a decimal number), where the date and time are UTC. For an MTFTP read directory command, there is additionally a null-terminated multicast IP address preceding the filename of the form %d.%d.%d.%d for IP v4. The final entry is itself null-terminated, so that the final information string is terminated with two null octets.
+The format of the data returned from a TFTP read directory operation is a null-terminated filename followed by a null-terminated information string, of the form "size year-month-day hour:minute:second" (i.e., %d %d-%d-%d %d:%d:%f - note that the seconds field can be a decimal number), where the date and time are UTC. For an MTFTP read directory command, there is additionally a null-terminated multicast IP address preceding the filename of the form %d.%d.%d.%d for IP v4. The final entry is itself null-terminated, so that the final information string is terminated with two null octets.
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2452,7 +2451,7 @@ The format of the data returned from a TFTP read directory operation is a null-t
      - An ICMP error packet was received during the MTFTP session. The ICMP error packet has been cached in the *EFI_PXE_BASE_CODE_MODE.* *IcmpError* packet structure. Information about ICMP packet contents can be found in RFC 792.
 
 
-.. _efi-pxe-base-code-protocol-udpwrite-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-udpwrite:
 
 EFI_PXE_BASE_CODE_PROTOCOL.UdpWrite()
 #####################################
@@ -2527,8 +2526,8 @@ This function writes a UDP packet specified by the (optional *HeaderPtr* and) *B
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2558,7 +2557,7 @@ This function writes a UDP packet specified by the (optional *HeaderPtr* and) *B
      - An ICMP error packet was received during the UDP write session. The ICMP error packet has been cached in the *EFI_PXE_BASE_CODE_MODE.* *IcmpError* packet structure. Information about ICMP packet contents can be found in RFC 792.
 
 
-.. _efi-pxe-base-code-protocol-udpread-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-udpread:
 
 EFI_PXE_BASE_CODE_PROTOCOL.UdpRead()
 ####################################
@@ -2629,9 +2628,9 @@ This function reads a UDP packet from a network interface. The data contents are
 
 **Destination IP Filter Operation**
 
-.. list-table:: 
+.. list-table:: Destination IP Filter Operation
    :name: destination-ip-filter-operation
-   :widths: 5 5 5 45
+   :widths: 20,20,10,50
    :class: longtable
 
    * - **OpFlags USE_FILTER**
@@ -2666,8 +2665,8 @@ This function reads a UDP packet from a network interface. The data contents are
 
 
 .. list-table:: Destination UDP Port Filter Operation
-   :name: destination-udp-port-filter-operation-network-protocols-snp-pxe-bis
-   :widths: 5 5 30
+   :name: destination-udp-port-filter-operation
+   :widths: 25,15,60
    :class: longtable
 
    * - **OpFlags ANY_DEST_PORT**
@@ -2689,8 +2688,8 @@ This function reads a UDP packet from a network interface. The data contents are
 
 
 .. list-table:: Source IP Filter Operation
-   :name: source-ip-filter-operation-network-protocols-snp-pxe-bis
-   :widths: 5 5 30
+   :name: source-ip-filter-operation
+   :widths: 15,15,70
    :class: longtable
 
    * - **OpFlags ANY_SRC_IP**
@@ -2713,8 +2712,8 @@ This function reads a UDP packet from a network interface. The data contents are
 
 
 .. list-table:: Source UDP Port Filter Operation
-   :name: source-udp-port-filter-operation-network-protocols-snp-pxe-bis
-   :widths: 5 5 30
+   :name: source-udp-port-filter-operation
+   :widths: 25,15,60
    :class: longtable
 
    * - **OpFlags ANY_SRC_PORT**
@@ -2736,8 +2735,8 @@ This function reads a UDP packet from a network interface. The data contents are
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75  
+.. list-table::
+   :widths: 35 70  
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2763,7 +2762,7 @@ This function reads a UDP packet from a network interface. The data contents are
      - The UDP Read operation timed out.
 
 
-.. _efi-pxe-base-code-protocol-setipfilter-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-setipfilter:
 
 EFI_PXE_BASE_CODE_PROTOCOL.SetIpFilter()
 ########################################
@@ -2797,7 +2796,7 @@ NewFilter
 
 **Description**
 
-The *NewFilter* field is used to modify the network device’s current IP receive filter settings and to enable a software filter. This function updates the *IpFilter* field of the EFI_PXE_BASE_CODE_MODE  in :ref:`network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis` structure with the contents of *NewIpFilter*. The software filter is used when the USE_FILTER in *OpFlags* is set to  `EFI_PXE_BASE_CODE_PROTOCOL.UdpRead()`_ . The current hardware filter remains in effect no matter what the settings of *OpFlags* are, so that the meaning of ANY_DEST_IP set in *OpFlags* to UdpRead() is from those packets whose reception is enabled in hardware - physical NIC address (unicast), broadcast address, logical address or addresses (multicast), or all (promiscuous). UdpRead() does not modify the IP filter settings. 
+The *NewFilter* field is used to modify the network device’s current IP receive filter settings and to enable a software filter. This function updates the *IpFilter* field of the EFI_PXE_BASE_CODE_MODE  in :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure with the contents of *NewIpFilter*. The software filter is used when the USE_FILTER in *OpFlags* is set to  `EFI_PXE_BASE_CODE_PROTOCOL.UdpRead()`_ . The current hardware filter remains in effect no matter what the settings of *OpFlags* are, so that the meaning of ANY_DEST_IP set in *OpFlags* to UdpRead() is from those packets whose reception is enabled in hardware - physical NIC address (unicast), broadcast address, logical address or addresses (multicast), or all (promiscuous). UdpRead() does not modify the IP filter settings. 
 
 
 `EFI_PXE_BASE_CODE_PROTOCOL.Dhcp()`_ ,  `EFI_PXE_BASE_CODE_PROTOCOL.Discover()`_ , and  `EFI_PXE_BASE_CODE_PROTOCOL.Mtftp()`_ set the IP filter, and return with the IP receive filter list emptied and the filter set to EFI_PXE_BASE_CODE_IP_FILTER_STATION_IP. If an application or driver wishes to preserve the IP receive filter settings, it will have to preserve the IP receive filter settings before these calls, and use  `EFI_PXE_BASE_CODE_PROTOCOL.SetIpFilter()`_ to restore them after the calls. If incompatible filtering is requested (for example, PROMISCUOUS with anything else) or if the device does not support a requested filter setting and it cannot be accommodated in software (for example, PROMISCUOUS not supported), EFI_INVALID_PARAMETER will be returned. The IPlist field is used to enable IPs other than the StationIP. They may be multicast or unicast. If IPcnt is set as well as EFI_PXE_BASE_CODE_IP_FILTER_STATION_IP, then both the StationIP and the IPs from the IPlist will be used.
@@ -2806,8 +2805,8 @@ The *NewFilter* field is used to modify the network device’s current IP receiv
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2823,7 +2822,7 @@ The *NewFilter* field is used to modify the network device’s current IP receiv
 
 
 
-.. _efi-pxe-base-code-protocol-arp-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-arp:
 
 EFI_PXE_BASE_CODE_PROTOCOL.Arp()
 ################################
@@ -2853,7 +2852,7 @@ This
   Pointer to the `EFI_PXE_BASE_CODE_PROTOCOL`_ instance.
 
 IpAddr
-  Pointer to the IP address that is used to resolve a MAC address. When the MAC address is resolved, the *ArpCacheEntries* and *ArpCache* fields of the EFI_PXE_BASE_CODE_MODE in :ref:`network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis` structure are updated.
+  Pointer to the IP address that is used to resolve a MAC address. When the MAC address is resolved, the *ArpCacheEntries* and *ArpCache* fields of the EFI_PXE_BASE_CODE_MODE in :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure are updated.
 
 
 MacAddr
@@ -2871,8 +2870,8 @@ If the PXE Base Code protocol is in the stopped state, then EFI_NOT_STARTED is r
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2894,7 +2893,7 @@ If the PXE Base Code protocol is in the stopped state, then EFI_NOT_STARTED is r
      - When Mode->UsingIpv6 is *TRUE* because the Arp is a concept special for IPv4.
 
 
-.. _efi-pxe-base-code-protocol-setparameters-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-setparameters:
 
 EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()
 ##########################################
@@ -2933,10 +2932,10 @@ NewSendGUID
   If not NULL, a pointer to a value that specifies whether to replace the current value of *SendGUID*. **TRUE** to send the SystemGUID (if there is one) as the client hardware address in DHCP; **FALSE** to send client NIC MAC address. If NULL, this parameter is ignored. If *NewSendGUID* is **TRUE** and there is no SystemGUID, then EFI_INVALID_PARAMETER is returned.
 
 NewTTL
-  If not NULL, a pointer to be used in place of the current value of *TTL,* the “time to live” field of the IP header. If NULL, this parameter is ignored.
+  If not NULL, a pointer to be used in place of the current value of *TTL,* the "time to live" field of the IP header. If NULL, this parameter is ignored.
 
 NewToS
-  If not NULL, a pointer to be used in place of the current value of *ToS,* the “type of service” field of the IP header. If NULL, this parameter is ignored.
+  If not NULL, a pointer to be used in place of the current value of *ToS,* the "type of service" field of the IP header. If NULL, this parameter is ignored.
 
 NewMakeCallback
   If not NULL, a pointer to a value that specifies whether to replace the current value of the *MakeCallback* field of the Mode structure. If NULL, this parameter is ignored. If the Callback Protocol is not available EFI_INVALID_PARAMETER is returned.
@@ -2944,7 +2943,7 @@ NewMakeCallback
 
 **Description**
 
-This function sets parameters that affect the operation of the PXE Base Code Protocol. The parameter specified by *NewAutoArp* is used to control the generation of ARP protocol packets. If *NewAutoArp* is **TRUE**, then ARP Protocol packets will be generated as required by the PXE Base Code Protocol. If *NewAutoArp* is **FALSE**, then no ARP Protocol packets will be generated. In this case, the only mappings that are available are those stored in the *ArpCache* of the EFI_PXE_BASE_CODE_MODE in  :ref:`network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis` structure. If there are not enough mappings in the *ArpCache* to perform a PXE Base Code Protocol service, then the service will fail. This function updates the *AutoArp* field of the EFI_PXE_BASE_CODE_MODE structure to *NewAutoArp*. 
+This function sets parameters that affect the operation of the PXE Base Code Protocol. The parameter specified by *NewAutoArp* is used to control the generation of ARP protocol packets. If *NewAutoArp* is **TRUE**, then ARP Protocol packets will be generated as required by the PXE Base Code Protocol. If *NewAutoArp* is **FALSE**, then no ARP Protocol packets will be generated. In this case, the only mappings that are available are those stored in the *ArpCache* of the EFI_PXE_BASE_CODE_MODE in  :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure. If there are not enough mappings in the *ArpCache* to perform a PXE Base Code Protocol service, then the service will fail. This function updates the *AutoArp* field of the EFI_PXE_BASE_CODE_MODE structure to *NewAutoArp*. 
 
 
 The  `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ call must be invoked after a Callback Protocol is installed to enable the use of callbacks. 
@@ -2952,8 +2951,8 @@ The  `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ call must be invoked after a 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2968,7 +2967,7 @@ The  `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ call must be invoked after a 
      - The PXE Base Code Protocol is not in the started state.
 
 
-.. _efi-pxe-base-code-protocol-setstationip-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-setstationip:
 
 EFI_PXE_BASE_CODE_PROTOCOL.SetStationIp()
 #########################################
@@ -3008,7 +3007,7 @@ NewSubnetMask
 
 This function updates the station IP address and/or subnet mask values of a network device. 
 
-The *NewStationIp* field is used to modify the network device’s current IP address. If *NewStationIP* is NULL, then the current IP address will not be modified. Otherwise, this function updates the *StationIp* field of the EFI_PXE_BASE_CODE_MODE in  :ref:`network-protocols-snp-pxe-bis-and-http-boot-network-protocols-snp-pxe-bis` structure with *NewStationIp*. 
+The *NewStationIp* field is used to modify the network device’s current IP address. If *NewStationIP* is NULL, then the current IP address will not be modified. Otherwise, this function updates the *StationIp* field of the EFI_PXE_BASE_CODE_MODE in  :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure with *NewStationIp*. 
 
 
 The *NewSubnetMask* field is used to modify the network device’s current subnet mask. If *NewSubnetMask* is NULL, then the current subnet mask will not be modified. Otherwise, this function updates the *SubnetMask* field of the EFI_PXE_BASE_CODE_MODE structure with *NewSubnetMask*.
@@ -3016,8 +3015,8 @@ The *NewSubnetMask* field is used to modify the network device’s current subne
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3032,7 +3031,7 @@ The *NewSubnetMask* field is used to modify the network device’s current subne
      - The PXE Base Code Protocol is not in the started state.
 
 
-.. _efi-pxe-base-code-protocol-setpackets-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-protocol-setpackets:
 
 EFI_PXE_BASE_CODE_PROTOCOL.SetPackets()
 #######################################
@@ -3116,8 +3115,8 @@ The pointers to the new packets are used to update the contents of the cached pa
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3130,7 +3129,7 @@ The pointers to the new packets are used to update the contents of the cached pa
      - The PXE Base Code Protocol is not in the started state.
 
 
-.. _netboot6-network-protocols-snp-pxe-bis:
+.. _netboot6:
 
 Netboot6
 ########
@@ -3181,10 +3180,10 @@ In IPv6-based PXE, or ‘netboot6’, there are the following PXE related option
 The BootFileURL option is used to deliver the next server address or the next server address with NBP file name. 
 
 As an example where the next server address delivered only:            
-”tftp://[FEDC:BA98:7654:3210:FEDC:BA98:7654:3210];mode=octet”. 
+"tftp://[FEDC:BA98:7654:3210:FEDC:BA98:7654:3210];mode=octet". 
 
 As an example where the next server address and BOOTFILE_NAME delivered both:        
-“tftp://[FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]/ BOOTFILE_NAME ;mode=octet”. 
+"tftp://[FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]/ BOOTFILE_NAME ;mode=octet". 
 
 The BootFileParameters option is used to deliver the NBP file size with the unit of 512-octet blocks. The maximum of the NBP file size is 65535 * 512 bytes.
 
@@ -3193,7 +3192,7 @@ As an example where the NBP file size is 1600 * 512 bytes:
 .. code-block::
 
    para-len 1 = 4
-   parameter 1 = “1600”
+   parameter 1 = "1600"
 
 
 The VendorClass option is used to deliver the PXE client tag.
@@ -3203,7 +3202,7 @@ As an example where the client architecture is EFI-X64 and the client network in
 .. code-block::
 
    Enterprise-number = (343)
-   Vendor-class-data = “PXEClient:Arch:00006:UNDI:003016”
+   Vendor-class-data = "PXEClient:Arch:00006:UNDI:003016"
 
    #define DUID-UUID 4
 
@@ -3220,13 +3219,11 @@ As PXE 2.1 specification describes step-by-step synopsis of the IPv4-based PXE p
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-2.png
-   :width: 100%
-   :name: IPv6-based-PXE-Boot-network-protocols-snp-pxe-bis 
+   :width: 60%
+   :name: IPv6-based-PXE-Boot-diagram
 
    IPv6-based PXE Boot
 
-
-.. _step-1-network-protocols-snp-pxe-bis:
 
 Step 1.
 %%%%%%%
@@ -3236,26 +3233,17 @@ The client multicasts a SOLICIT message to the standard DHCP6 port (547). It con
 -  A tag for client UNDI version.
 -  A tag for the client system architecture.
 -  A tag for PXE client, Vendor Class data set to
--  “PXEClient:Arch:xxxxx:UNDI:yyyzzz”.
-
-
-.. _step-2-network-protocols-snp-pxe-bis:
+-  "PXEClient:Arch:xxxxx:UNDI:yyyzzz".
 
 Step 2.
 %%%%%%%
 
 The DHCP6 or Proxy DHCP6 service responds by sending a ADVERTISE message to the client on the standard DHCP6 reply port (546). If this is a Proxy DHCP6 service, the next server (Boot Server) address is delivered by Boot File URL option. If this is a DHCP6 service, the new assigned client address is delivered by IA option. The extension tags information will be conveyed via the VENDOR OPTS field.
 
-
-.. _steps-3-and-4-network-protocols-snp-pxe-bis:
-
 Steps 3 and 4.
 %%%%%%%%%%%%%%
 
 If the client selects an address from a DHCP6 service, then it must complete the standard DHCP6 process by sending a REQUEST for the address back to the service and then waiting for an REPLY from the service.
-
-
-.. _step-5-network-protocols-snp-pxe-bis:
 
 Step 5.
 %%%%%%%
@@ -3265,10 +3253,7 @@ The client multicasts a REQUEST message to the Boot Server port 4011, it contain
 -  A tag for client UNDI version.
 -  A tag for the client system architecture.
 -  A tag for PXE client, Vendor Class option, set to
--  “PXEClient:Arch:xxxxx:UNDI:yyyzzz”.
-
-
-.. _step-6-network-protocols-snp-pxe-bis:
+-  "PXEClient:Arch:xxxxx:UNDI:yyyzzz".
 
 Step 6.
 %%%%%%%
@@ -3278,16 +3263,10 @@ The Boot Server unicasts a REPLY message back to the client on the client port. 
 -  A tag for NBP file name.
 -  A tag for NBP file size if needed.
 
-
-.. _step-7-network-protocols-snp-pxe-bis:
-
 Step 7.
 %%%%%%%
 
 The client requests the NBP file using TFTP (port 69).
-
-
-.. _step-8-network-protocols-snp-pxe-bis:
 
 Step 8.
 %%%%%%%
@@ -3295,31 +3274,31 @@ Step 8.
 The NBP file, dependent on the client’s CPU architecture, is downloaded into client’s memory.
 
 
-.. _proxy-dhcp6-network-protocols-snp-pxe-bis:
+.. _proxy-dhcp6:
 
 Proxy DHCP6
 $$$$$$$$$$$
 
-The netboot6 DHCP6 options may be supplied by the DHCP6 service or a Proxy DHCP6 service. This Proxy DHCP6 service may reside on the same server as the DHCP6 service, or it ma be located on a separate server. A Proxy DHCP6 service on the same server as the DHCP6 service is illustrated in Figure 2. In this case, the Proxy DHCP6 service is listening to UDP port (4011), and communication with the Proxy DHCP6 service occurs after completing the standard DHCP6 process. Proxy DHCP6 uses port (4011) because is cannot share port (547) with the DHCP6 service. The netboot6 client knows how to interrogate the Proxy DHCP6 service because the ADVERTISE from the DHCP6 service contains a VendorClass option “PXEClient” tag without a BootFileURL option (including NBP file name). The client will not request option 16 ( *OPTION_VENDOR_CLASS* ) in ORO, but server must still reply with "PXEClient" in order to inform the client to start the Proxy DHCPv6 mode. The client will accept just the string "PXEClient" as sufficient, the server need not echo back the entire *OPTION_VENDOR_CLASS*.\ 
+The netboot6 DHCP6 options may be supplied by the DHCP6 service or a Proxy DHCP6 service. This Proxy DHCP6 service may reside on the same server as the DHCP6 service, or it ma be located on a separate server. A Proxy DHCP6 service on the same server as the DHCP6 service is illustrated in Figure 2. In this case, the Proxy DHCP6 service is listening to UDP port (4011), and communication with the Proxy DHCP6 service occurs after completing the standard DHCP6 process. Proxy DHCP6 uses port (4011) because is cannot share port (547) with the DHCP6 service. The netboot6 client knows how to interrogate the Proxy DHCP6 service because the ADVERTISE from the DHCP6 service contains a VendorClass option "PXEClient" tag without a BootFileURL option (including NBP file name). The client will not request option 16 ( *OPTION_VENDOR_CLASS* ) in ORO, but server must still reply with "PXEClient" in order to inform the client to start the Proxy DHCPv6 mode. The client will accept just the string "PXEClient" as sufficient, the server need not echo back the entire *OPTION_VENDOR_CLASS*.\ 
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-3.png
-   :width: 100%
-   :name: netboot6-DHCP6-and-ProxyDHCP6-reside-on-the-same-server-network-protocols-snp-pxe-bis
+   :width: 60%
+   :name: netboot6-DHCP6-and-ProxyDHCP6-reside-on-the-same-server
 
    Netboot6 (DHCP6 and ProxyDHCP6 reside on the same server)
 
-The Figure below, :ref:`IPv6-based-PXE-boot-DHCP6-and-ProxyDHCP6reside-on-the-different-server-network-protocols-snp-pxe-bis`  illustrates the case of a Proxy DHCP6 service and the DHCP6 service on different servers. In this case, the Proxy DHCP6 service listens to UDP port (547) and responds in parallel with DHCP6 service.
+The Figure below, :ref:`IPv6-based-PXE-boot-DHCP6-and-ProxyDHCP6reside-on-the-different-server`  illustrates the case of a Proxy DHCP6 service and the DHCP6 service on different servers. In this case, the Proxy DHCP6 service listens to UDP port (547) and responds in parallel with DHCP6 service.
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-4.png
-   :width: 100%
-   :name: IPv6-based-PXE-boot-DHCP6-and-ProxyDHCP6reside-on-the-different-server-network-protocols-snp-pxe-bis
+   :width: 60%
+   :name: IPv6-based-PXE-boot-DHCP6-and-ProxyDHCP6reside-on-the-different-server
 
    IPv6-based PXE boot (DHCP6 and ProxyDHCP6reside on the different server)
 
 
-.. _pxe-base-code-callback-protocol-network-protocols-snp-pxe-bis:
+.. _pxe-base-code-callback-protocol:
 
 PXE Base Code Callback Protocol
 -------------------------------
@@ -3327,7 +3306,7 @@ PXE Base Code Callback Protocol
 This protocol is a specific instance of the PXE Base Code Callback Protocol that is invoked when the PXE Base Code Protocol is about to transmit, has received, or is waiting to receive a packet. The PXE Base Code Callback Protocol must be on the same handle as the PXE Base Code Protocol.
 
 
-.. _efi-pxe-base-code-callback-protocol-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-callback-protocol:
 
 EFI_PXE_BASE_CODE_CALLBACK_PROTOCOL
 ###################################
@@ -3374,7 +3353,7 @@ Callback
   Callback routine used by the PXE Base Code  `EFI_PXE_BASE_CODE_PROTOCOL.Dhcp()`_ ,  `EFI_PXE_BASE_CODE_PROTOCOL.Discover()`_ ,  `EFI_PXE_BASE_CODE_PROTOCOL.Mtftp()`_ ,  `EFI_PXE_BASE_CODE_PROTOCOL.UdpWrite()`_ , and  `EFI_PXE_BASE_CODE_PROTOCOL.Arp()`_ functions.
 
 
-.. _efi-pxe-base-code-callback-callback-network-protocols-snp-pxe-bis:
+.. _efi-pxe-base-code-callback-callback:
 
 EFI_PXE_BASE_CODE_CALLBACK.Callback()
 #####################################
@@ -3403,7 +3382,7 @@ Callback function that is invoked when the PXE Base Code Protocol is about to tr
 **Parameters**
 
 This
-  Pointer to the  See :ref:`efi-pxe-base-code-protocol-network-protocols-snp-pxe-bis`  instance.
+  Pointer to the  See :ref:`efi-pxe-base-code-protocol`  instance.
 
 Function
   The PXE Base Code Protocol function that is waiting for an event.
@@ -3455,17 +3434,17 @@ This function is invoked when the PXE Base Code Protocol is about to transmit, h
 The  `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ function must be called after a Callback Protocol is installed to enable the use of callbacks.
 
 
-.. _boot-integrity-services-protocol-network-protocols-snp-pxe-bis:
+.. _boot-integrity-services-protocol:
 
 Boot Integrity Services Protocol
 --------------------------------
 
-This section defines the Boot Integrity Services (BIS) protocol, which is used to check a digital signature of a data block against a digital certificate for the purpose of an integrity and authorization check. BIS is primarily used by the Preboot Execution Environment (PXE) Base Code protocol  See :ref:`efi-pxe-base-code-protocol-network-protocols-snp-pxe-bis`  to check downloaded network boot images before executing them. BIS is a UEFI Boot Service Driver, so its services are also available to applications written to this specification until the time of :ref:`efi-boot-services-exitbootservices-services-boot-services` . More information about BIS can be found in the Boot Integrity Services Application Programming Interface Version 1.0. 
+This section defines the Boot Integrity Services (BIS) protocol, which is used to check a digital signature of a data block against a digital certificate for the purpose of an integrity and authorization check. BIS is primarily used by the Preboot Execution Environment (PXE) Base Code protocol  See :ref:`efi-pxe-base-code-protocol`  to check downloaded network boot images before executing them. BIS is a UEFI Boot Service Driver, so its services are also available to applications written to this specification until the time of :ref:`efi-boot-services-exitbootservices` . More information about BIS can be found in the Boot Integrity Services Application Programming Interface Version 1.0. 
 
 This section defines the Boot Integrity Services Protocol. This protocol is used to check a digital signature of a data block against a digital certificate for the purpose of an integrity and authorization check.
 
 
-.. _efi-bis-protocol-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol:
 
 EFI_BIS_PROTOCOL
 ################
@@ -3521,7 +3500,7 @@ GetBootObjectAuthorizationCheckFlag
   Retrieves the current setting of the authorization check flag that indicates whether or not authorization checks are required for boot objects. See the  `EFI_BIS_PROTOCOL.GetBootObjectAuthorizationCheckFlag()`_ function description.
 
 GetBootObjectAuthorizationUpdateToken
-  Retrieves an uninterpreted token whose value gets included and signed in a subsequent request to alter the configuration parameters, to protect against attempts to “replay” such a request. See the  `EFI_BIS_PROTOCOL.GetBootObjectAuthorizationUpdateToken()`_ function description.
+  Retrieves an uninterpreted token whose value gets included and signed in a subsequent request to alter the configuration parameters, to protect against attempts to "replay" such a request. See the  `EFI_BIS_PROTOCOL.GetBootObjectAuthorizationUpdateToken()`_ function description.
 
 GetSignatureInfo
   Retrieves information about the digital signature algorithms supported and the identity of the installed authorization certificate, if any. See the  `EFI_BIS_PROTOCOL.GetSignatureInfo()`_ function description.
@@ -3541,7 +3520,7 @@ VerifyObjectWithCredential
 The EFI_BIS_PROTOCOL provides a set of functions as defined in this section. There is no physical device associated with these functions, however, in the context of UEFI every protocol operates on a device. Accordingly, BIS installs and operates on a single abstract device that has only a software representation.
 
 
-.. _efi-bis-protocol-initialize-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol-initialize:
 
 EFI_BIS_PROTOCOL.Initialize()
 #############################
@@ -3574,13 +3553,13 @@ This
   A pointer to the `EFI_BIS_PROTOCOL`_   object. The protocol implementation may rely on the actual pointer value and object location, so the caller must not copy the object to a new location.
 
 AppHandle
-  The function writes the new BIS_APPLICATION_HANDLE if successful, otherwise it writes *NULL*. The caller must eventually destroy this handle by calling  `EFI_BIS_PROTOCOL.Shutdown()`_ . Type *BIS_APPLICATION_HANDLE* is defined in “Related Definitions” below.
+  The function writes the new BIS_APPLICATION_HANDLE if successful, otherwise it writes *NULL*. The caller must eventually destroy this handle by calling  `EFI_BIS_PROTOCOL.Shutdown()`_ . Type *BIS_APPLICATION_HANDLE* is defined in "Related Definitions" below.
 
 InterfaceVersion
-  On input, the caller supplies the major version number of the interface version desired. The minor version number supplied on input is ignored since interface compatibility is determined solely by the major version number. On output, both the major and minor version numbers are updated with the major and minor version numbers of the interface (and underlying implementation). This update is done whether or not the initialization was successful. Type *EFI_BIS_VERSION* is defined in “Related Definitions” below.
+  On input, the caller supplies the major version number of the interface version desired. The minor version number supplied on input is ignored since interface compatibility is determined solely by the major version number. On output, both the major and minor version numbers are updated with the major and minor version numbers of the interface (and underlying implementation). This update is done whether or not the initialization was successful. Type *EFI_BIS_VERSION* is defined in "Related Definitions" below.
 
 TargetAddress
-  Indicates a network or device address of the BIS platform to connect to. Local-platform BIS implementations require that the caller sets *TargetAddress.Data* to *NULL,* but otherwise ignores this parameter. BIS implementations that redirect calls to an agent at a remote address must define their own format and interpretation of this parameter outside the scope of this document. For all implementations, if the *TargetAddress* is an unsupported value, the function fails with the error *EFI_UNSUPPORTED*. Type *EFI_BIS_DATA* is defined in “Related Definitions” below.
+  Indicates a network or device address of the BIS platform to connect to. Local-platform BIS implementations require that the caller sets *TargetAddress.Data* to *NULL,* but otherwise ignores this parameter. BIS implementations that redirect calls to an agent at a remote address must define their own format and interpretation of this parameter outside the scope of this document. For all implementations, if the *TargetAddress* is an unsupported value, the function fails with the error *EFI_UNSUPPORTED*. Type *EFI_BIS_DATA* is defined in "Related Definitions" below.
 
 
 **Related Definitions**
@@ -3593,9 +3572,9 @@ TargetAddress
    typedef VOID   *BIS_APPLICATION_HANDLE;  
    
 This type is an opaque handle representing an initialized instance of the BIS interface. A *BIS_APPLICATION_HANDLE* value
-is returned by the *Initialize()* function as an “out”
+is returned by the *Initialize()* function as an "out"
 parameter. Other BIS functions take a *BIS_APPLICATION_HANDLE*
-as an “in” parameter to identify the BIS instance.  
+as an "in" parameter to identify the BIS instance.  
 
 .. code-block::
 
@@ -3613,7 +3592,7 @@ Major
 Minor
   This describes a minor BIS version number. This version number is increased whenever a new BIS implementation is built that is fully interface compatible with the previous BIS implementation. This number may be reset when the major version number is increased.
 
-This type represents a version number of the BIS interface. This is used as an “in out” parameter of the *Initialize()* function for a simple form of negotiation of the BIS interface version between the caller and the BIS implementation.
+This type represents a version number of the BIS interface. This is used as an "in out" parameter of the *Initialize()* function for a simple form of negotiation of the BIS interface version between the caller and the BIS implementation.
 
 .. code-block::
   
@@ -3648,7 +3627,7 @@ Length
 Data
   A pointer to the raw data buffer.
 
-This type defines a structure that describes a buffer. BIS uses this type to pass back and forth most large objects such as digital certificates, strings, etc. Several of the BIS functions allocate a *EFI_BIS_DATA** and return it as an “out” parameter. The caller must eventually free any allocated *EFI_BIS_DATA** using the `EFI_BIS_PROTOCOL.Free()`_ function.
+This type defines a structure that describes a buffer. BIS uses this type to pass back and forth most large objects such as digital certificates, strings, etc. Several of the BIS functions allocate a *EFI_BIS_DATA** and return it as an "out" parameter. The caller must eventually free any allocated *EFI_BIS_DATA** using the `EFI_BIS_PROTOCOL.Free()`_ function.
  
 
 **Description**
@@ -3661,8 +3640,8 @@ There is no penalty for calling *Initialize()* multiple times. Each call passes 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3685,7 +3664,7 @@ There is no penalty for calling *Initialize()* multiple times. Each call passes 
        | The *TargetAddress* parameter supplied by the caller is *NULL* or an invalid memory reference.
 
 
-.. _efi-bis-protocol-shutdown-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol-shutdown:
 
 EFI_BIS_PROTOCOL.Shutdown()
 ###########################
@@ -3724,8 +3703,8 @@ The caller must free all memory resources associated with this *AppHandle* that 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3739,7 +3718,7 @@ The caller must free all memory resources associated with this *AppHandle* that 
      - The function failed due to lack of memory or other resources.
 
 
-.. _efi-bis-protocol-free-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol-free:
 
 EFI_BIS_PROTOCOL.Free()
 #######################
@@ -3781,8 +3760,8 @@ Callers of other BIS functions that allocate memory in the form of an *EFI_BIS_D
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3795,7 +3774,7 @@ Callers of other BIS functions that allocate memory in the form of an *EFI_BIS_D
      - The function failed due to lack of memory or other resources.
 
 
-.. _efi-bis-protocol-getbootobjectauthorizationcertificate-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol-getbootobjectauthorizationcertificate:
 
 EFI_BIS_PROTOCOL.GetBootObjectAuthorizationCertificate()
 ########################################################
@@ -3834,8 +3813,8 @@ This function retrieves the certificate that has been configured as the identity
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3850,7 +3829,7 @@ This function retrieves the certificate that has been configured as the identity
      - The *Certificate* parameter supplied by the caller is *NULL* or an invalid memory reference.
 
 
-.. _efi-bis-protocol-getbootobjectauthorizationcheckflag-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol-getbootobjectauthorizationcheckflag:
 
 EFI_BIS_PROTOCOL.GetBootObjectAuthorizationCheckFlag()
 ######################################################
@@ -3890,8 +3869,8 @@ This function retrieves the current status of the Boot Authorization Check Flag 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3904,7 +3883,7 @@ This function retrieves the current status of the Boot Authorization Check Flag 
      - The *CheckIsRequired* parameter supplied by the caller is *NULL* or an invalid memory reference.
 
 
-.. _efi_bis_protocol.getbootobjectauthorizationupdatetoken-network-protocols-snp-pxe-bis:
+.. _efi_bis_protocol.getbootobjectauthorizationupdatetoken:
 
 EFI_BIS_PROTOCOL.GetBootObjectAuthorizationUpdateToken()
 ########################################################
@@ -3943,8 +3922,8 @@ This function retrieves a unique token value to be included in the request crede
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3959,7 +3938,7 @@ This function retrieves a unique token value to be included in the request crede
      - The *UpdateToken* parameter supplied by the caller is *NULL* or an invalid memory reference.
 
 
-.. _efi_bis_protocol.getsignatureinfo-network-protocols-snp-pxe-bis:
+.. _efi_bis_protocol.getsignatureinfo:
 
 EFI_BIS_PROTOCOL.GetSignatureInfo()
 ###################################
@@ -3988,7 +3967,7 @@ AppHandle
   An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 SignatureInfo
-  The function writes an allocated *EFI_BIS_DATA** containing the array of *EFI_BIS_SIGNATURE_INFO* structures representing the supported digital certificate identifier, algorithm, and key length combinations. The caller must eventually free the memory allocated by this function using the function  `EFI_BIS_PROTOCOL.Free()`_ . Type EFI_BIS_DATA  is defined in the *Initialize()* function description. Type *EFI_BIS_SIGNATURE_INFO* is defined in “Related Definitions” below.
+  The function writes an allocated *EFI_BIS_DATA** containing the array of *EFI_BIS_SIGNATURE_INFO* structures representing the supported digital certificate identifier, algorithm, and key length combinations. The caller must eventually free the memory allocated by this function using the function  `EFI_BIS_PROTOCOL.Free()`_ . Type EFI_BIS_DATA  is defined in the *Initialize()* function description. Type *EFI_BIS_SIGNATURE_INFO* is defined in "Related Definitions" below.
 
 
 **Related Definitions**
@@ -4005,10 +3984,10 @@ SignatureInfo
    }   EFI_BIS_SIGNATURE_INFO;
   
 CertificateID
-  A shortened value identifying the platform’s currently configured Boot Object Authorization Certificate, if one is currently configured. The shortened value is derived from the certificate as defined in the Related Definition for *BIS_CERT_ID* below. If there is no certificate currently configured, the value is one of the reserved *BIS_CERT_ID_XXX* values defined below. Type *BIS_CERT_ID* and its predefined reserved values are defined in “Related Definitions” below.
+  A shortened value identifying the platform’s currently configured Boot Object Authorization Certificate, if one is currently configured. The shortened value is derived from the certificate as defined in the Related Definition for *BIS_CERT_ID* below. If there is no certificate currently configured, the value is one of the reserved *BIS_CERT_ID_XXX* values defined below. Type *BIS_CERT_ID* and its predefined reserved values are defined in "Related Definitions" below.
 
 AlgorithmID
-  A predefined constant representing a particular digital signature algorithm. Often this represents a combination of hash algorithm and encryption algorithm, however, it may also represent a standalone digital signature algorithm. Type *BIS_ALG_ID* and its permitted values are defined in “Related Definitions” below.
+  A predefined constant representing a particular digital signature algorithm. Often this represents a combination of hash algorithm and encryption algorithm, however, it may also represent a standalone digital signature algorithm. Type *BIS_ALG_ID* and its permitted values are defined in "Related Definitions" below.
 
 KeyLength
   The length of the public key, in bits, supported by this digital signature algorithm.
@@ -4062,7 +4041,7 @@ This macro returns a pointer to the *EFI_BIS_SIGNATURE_INFO* array contained in 
    typedef UINT32      BIS_CERT_ID;
 
 
-This type represents a shortened value that identifies the platform’s currently configured Boot Object Authorization Certificate. The value is the first four bytes, in “little-endian” order, of the SHA-1 hash of the certificate, except that the most-significant bits of the second and third bytes are reserved, and must be set to zero regardless of the outcome of the hash function. This type is included in the array of values returned from the *GetSignatureInfo()* function to indicate the required source of a signature for a boot object or a configuration update request. There are a few predefined reserved values with special meanings as described below.
+This type represents a shortened value that identifies the platform’s currently configured Boot Object Authorization Certificate. The value is the first four bytes, in "little-endian" order, of the SHA-1 hash of the certificate, except that the most-significant bits of the second and third bytes are reserved, and must be set to zero regardless of the outcome of the hash function. This type is included in the array of values returned from the *GetSignatureInfo()* function to indicate the required source of a signature for a boot object or a configuration update request. There are a few predefined reserved values with special meanings as described below.
 
 
 .. code-block::
@@ -4091,7 +4070,7 @@ These C preprocessor symbols provide values for the *BIS_CERT_ID* type. These va
    #define BIS_CERT_ID_MASK (0xFF7F7FFF)
 
 
-This C preprocessor symbol may be used as a bit-wise “AND” value to transform the first four bytes (in little-endian order) of a SHA-1 hash of a certificate into a certificate ID with the “reserved” bits properly set to zero.
+This C preprocessor symbol may be used as a bit-wise "AND" value to transform the first four bytes (in little-endian order) of a SHA-1 hash of a certificate into a certificate ID with the "reserved" bits properly set to zero.
 
 
 .. code-block::
@@ -4111,8 +4090,8 @@ This type represents a digital signature algorithm. A digital signature algorith
    //*******************************************************
    // BIS_ALG_ID predefined values
    //  Currently defined values for EFI_BIS_SIGNATURE_INFO.
-   //  AlgorithmID. The exact numeric values come from “Common
-   //  Data Security Architecture (CDSA) Specification.”
+   //  AlgorithmID. The exact numeric values come from "Common
+   //  Data Security Architecture (CDSA) Specification."
    //*******************************************************
    #define BIS_ALG_DSA  (41)   //CSSM_ALGID_DSA
    #define BIS_ALG_RSA_MD5  (42)   //CSSM_ALGID_MD5_WITH_RSA
@@ -4132,8 +4111,8 @@ The retrieved list is in order of preference. A digital signature algorithm for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4149,7 +4128,7 @@ The retrieved list is in order of preference. A digital signature algorithm for 
      - The *SignatureInfo* parameter supplied by the caller is *NULL* or an invalid memory reference.
 
 
-.. _efi-bis-protocol-updatebootobjectauthorization-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol-updatebootobjectauthorization:
 
 EFI_BIS_PROTOCOL.UpdateBootObjectAuthorization()
 ################################################
@@ -4198,7 +4177,7 @@ NewUpdateToken
    //**********************************************************
 
 
-The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts, along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single “space” character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
+The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts, along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
 
 Note that the manifest file and signer’s information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
 
@@ -4224,8 +4203,8 @@ The manifest file must include a section referring to a memory-type data object 
    X-Intel-BIS-ParameterSet: (base-64 representation of BootObjectAuthorizationSetGUID)
    X-Intel-BIS-ParameterSetToken: (base-64 representation of the current update token)
    X-Intel-BIS-ParameterId: (base-64 representation of
-   “BootObjectAuthorizationCertificate” or
-   “BootAuthorizationCheckFlag”)
+   "BootObjectAuthorizationCertificate" or
+   "BootAuthorizationCheckFlag")
    X-Intel-BIS-ParameterValue: (base-64 representation of certificate or
    single-byte boolean flag)
 
@@ -4249,13 +4228,13 @@ The left-hand string must appear exactly as shown. The right-hand string must be
 
    Name: memory:UpdateRequestParameters
 
-This identifies the manifest section that carries a dummy zero-length data object serving as the collection point for the attribute values appearing later in this manifest section (lines prefixed with “ *X-Intel-BIS-* ”). The string “ *memory:UpdateRequestParameters* ” must appear exactly as shown.
+This identifies the manifest section that carries a dummy zero-length data object serving as the collection point for the attribute values appearing later in this manifest section (lines prefixed with " *X-Intel-BIS-* "). The string " *memory:UpdateRequestParameters* " must appear exactly as shown.
 
 .. code-block::
    
    Digest-Algorithms: SHA-1
 
-This enumerates the digest algorithms for which integrity data is included for the data object. These are required even though the data object is zero-length. For systems with DSA signing, SHA-1 hash, and 1024-bit key length, the digest algorithm must be “ *SHA-1*.” For systems with RSA signing, MD5 hash, and 512-bit key length, the digest algorithm must be “ *MD5*.” Multiple algorithms can be specified as a whitespace-separated list. For every digest algorithm *XXX* listed, there must also be a corresponding *XXX-Digest* line.
+This enumerates the digest algorithms for which integrity data is included for the data object. These are required even though the data object is zero-length. For systems with DSA signing, SHA-1 hash, and 1024-bit key length, the digest algorithm must be " *SHA-1*." For systems with RSA signing, MD5 hash, and 512-bit key length, the digest algorithm must be " *MD5*." Multiple algorithms can be specified as a whitespace-separated list. For every digest algorithm *XXX* listed, there must also be a corresponding *XXX-Digest* line.
 
 
 .. code-block::
@@ -4271,7 +4250,7 @@ Gives the corresponding digest value for the dummy zero-length data object. The 
 
 A named attribute value that distinguishes updates of BIS parameters from updates of other parameters. The left-hand attribute-name keyword must appear exactly as shown. The GUID value for the right-hand side is always the same, and can be found under the preprocessor symbol *BOOT_OBJECT_AUTHORIZATION_PARMSET_GUIDVALUE*. The representation inserted into the manifest is base-64 encoded.
 
-Note the “ *X-Intel-BIS-* ” prefix on this and the following attributes. The “ *X-* ” part of the prefix was chosen to avoid collisions with future reserved keywords defined by future versions of the signed manifest specification. The “ *Intel-BIS-* ” part of the prefix was chosen to avoid collisions with other user-defined attribute names within the user-defined attribute name space.
+Note the " *X-Intel-BIS-* " prefix on this and the following attributes. The " *X-* " part of the prefix was chosen to avoid collisions with future reserved keywords defined by future versions of the signed manifest specification. The " *Intel-BIS-* " part of the prefix was chosen to avoid collisions with other user-defined attribute names within the user-defined attribute name space.
 
 
 .. code-block::
@@ -4284,8 +4263,8 @@ A named attribute value that makes this update of BIS parameters different from 
 .. code-block::
 
    X-Intel-BIS-ParameterId: (base-64 representation of
-   “BootObjectAuthorizationCertificate” or
-   “BootAuthorizationCheckFlag”)
+   "BootObjectAuthorizationCertificate" or
+   "BootAuthorizationCheckFlag")
 
 A named attribute value that indicates which BIS parameter is to be updated. The left-hand attribute-name keyword must appear exactly as shown. The value for the right-hand side is the base-64 encoded representation of one of the two strings shown.
 
@@ -4296,7 +4275,7 @@ A named attribute value that indicates which BIS parameter is to be updated. The
    certificate or
    single-byte boolean flag)
 
-A named attribute value that indicates the new value to be set for the indicated parameter. The left-hand attribute-name keyword must appear exactly as shown. The value for the right-hand side is the appropriate base-64 encoded new value to be set. In the case of the Boot Object Authorization Certificate, the value is the new digital certificate raw data. A zero-length value removes the certificate altogether. In the case of the Boot Authorization Check Flag, the value is a single-byte Boolean value, where a nonzero value “turns on” the check and a zero value “turns off” the check.
+A named attribute value that indicates the new value to be set for the indicated parameter. The left-hand attribute-name keyword must appear exactly as shown. The value for the right-hand side is the appropriate base-64 encoded new value to be set. In the case of the Boot Object Authorization Certificate, the value is the new digital certificate raw data. A zero-length value removes the certificate altogether. In the case of the Boot Authorization Check Flag, the value is a single-byte Boolean value, where a nonzero value "turns on" the check and a zero value "turns off" the check.
 
 
 .. code-block::
@@ -4350,7 +4329,7 @@ The left-hand string must appear exactly as shown. The right-hand string must ap
 
    Name: memory:UpdateRequestParameters
 
-This identifies the section in the signer’s information file corresponding to the section with the same name in the manifest file described earlier. The string “ *memory:UpdateRequestParameters* ” must appear exactly as shown.
+This identifies the section in the signer’s information file corresponding to the section with the same name in the manifest file described earlier. The string " *memory:UpdateRequestParameters* " must appear exactly as shown.
 
 
 .. code-block::
@@ -4365,7 +4344,7 @@ This enumerates the digest algorithms for which integrity data is included for t
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the corresponding manifest section)
 
 
-Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening “ *Name:* ” keyword and continues up to, but not including, the next section’s “ *Name:* ” keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next “ *Name:* ” keyword or end-of-file.
+Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section’s " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
 
 
 .. code-block::
@@ -4380,7 +4359,7 @@ A signature block file is a raw binary file (not base-64 encoded) that is a PKCS
 -  DSA signature algorithm (which uses SHA-1 hash): extension is DSA.
 -  RSA signature algorithm with MD5 hash: extension is RSA.
 
-So for example with a signer’s information file name of “myinfo.SF,” the corresponding DSA signature block file name would be “myinfo.DSA.”
+So for example with a signer’s information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
 
 The format of a signature block file is defined in [PKCS].
 
@@ -4389,8 +4368,8 @@ The format of a signature block file is defined in [PKCS].
 
 
    //**********************************************************
-   // “X-Intel-BIS-ParameterSet” Attribute value
-   // Binary Value of “X-Intel-BIS-ParameterSet” Attribute.
+   // "X-Intel-BIS-ParameterSet" Attribute value
+   // Binary Value of "X-Intel-BIS-ParameterSet" Attribute.
    // (Value is Base-64 encoded in actual signed manifest).
    //**********************************************************
 
@@ -4408,8 +4387,8 @@ This function updates one of the configurable parameters of the Boot Object Auth
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4435,13 +4414,13 @@ This function updates one of the configurable parameters of the Boot Object Auth
        | The new certificate supplied had an unsupported combination of key algorithm and key length, or  
        | The new check flag value supplied is the wrong length (1 byte), or 
        | The signed manifest supplied as the *RequestCredential* parameter did not include a signer certificate, or 
-       | The signed manifest supplied as the *RequestCredential* parameter did not include the manifest section named “  *memory:UpdateRequestParameters,*” or  
+       | The signed manifest supplied as the *RequestCredential* parameter did not include the manifest section named "  *memory:UpdateRequestParameters,*" or  
        | The signed manifest supplied as the *RequestCredential* parameter had a signing certificate with an unsupported public-key algorithm, or  
        | The manifest section named 
-       | “*memory:UpdateRequestParameters* ” did not include a digest with a digest algorithm corresponding to the signing certificate’s public key algorithm, or 
+       | "*memory:UpdateRequestParameters* " did not include a digest with a digest algorithm corresponding to the signing certificate’s public key algorithm, or 
        | The zero-length data object referenced by the manifest section named 
-       | “*memory:UpdateRequestParameters*” did not verify with the digest supplied in that manifest section, or 
-       | The signed manifest supplied as the *RequestCredential* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value “ * BIS_UpdateManifestSignerInfoName,*” or 
+       | "*memory:UpdateRequestParameters*" did not verify with the digest supplied in that manifest section, or 
+       | The signed manifest supplied as the *RequestCredential* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value " * BIS_UpdateManifestSignerInfoName,*" or 
        | There were no signers associated with the identified signer’s information file, or 
        | There was more than one signer associated with the identified signer’s information file, or 
        | Any other unspecified security violation occurred.
@@ -4455,7 +4434,7 @@ This function updates one of the configurable parameters of the Boot Object Auth
        | The *NewUpdateToken* parameter supplied by the caller is *NULL* or an invalid memory reference.
 
 
-.. _efi-bis-protocol-verifybootobject-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol-verifybootobject:
 
 EFI_BIS_PROTOCOL.VerifyBootObject()
 ###################################
@@ -4505,7 +4484,7 @@ IsVerified
    //**********************************************************
 
 
-The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single “space” character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
+The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
 
 Note that the manifest file and signer’s information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
 
@@ -4550,14 +4529,14 @@ The left-hand string must appear exactly as shown. The right-hand string must be
 
    Name: memory:BootObject
 
-This identifies the section that carries the integrity data for the Boot Object. The string “ *memory:BootObject* ” must appear exactly as shown. Note that the Boot Object cannot be found directly from this manifest. A caller verifying the Boot Object integrity must load the Boot Object into memory and specify its memory location explicitly to this verification function through the *DataObject* parameter.
+This identifies the section that carries the integrity data for the Boot Object. The string " *memory:BootObject* " must appear exactly as shown. Note that the Boot Object cannot be found directly from this manifest. A caller verifying the Boot Object integrity must load the Boot Object into memory and specify its memory location explicitly to this verification function through the *DataObject* parameter.
 
 
 .. code-block::
 
    Digest-Algorithms: SHA-1
 
-This enumerates the digest algorithms for which integrity data is included for the data object. For systems with DSA signing, SHA-1 hash, and 1024-bit key length, the digest algorithm must be “ *SHA-1*.” For systems with RSA signing, MD5 hash, and 512-bit key length, the digest algorithm must be “ *MD5*.” Multiple algorithms can be specified as a whitespace-separated list. For every digest algorithm *XXX* listed, there must also be a corresponding *XXX-Digest* line.
+This enumerates the digest algorithms for which integrity data is included for the data object. For systems with DSA signing, SHA-1 hash, and 1024-bit key length, the digest algorithm must be " *SHA-1*." For systems with RSA signing, MD5 hash, and 512-bit key length, the digest algorithm must be " *MD5*." Multiple algorithms can be specified as a whitespace-separated list. For every digest algorithm *XXX* listed, there must also be a corresponding *XXX-Digest* line.
 
 
 .. code-block::
@@ -4617,7 +4596,7 @@ The left-hand string must appear exactly as shown. The right-hand string must ap
 
    Name: memory:BootObject
 
-This identifies the section in the signer’s information file corresponding to the section with the same name in the manifest file described earlier. The string “ *memory:BootObject* ” must appear exactly as shown.
+This identifies the section in the signer’s information file corresponding to the section with the same name in the manifest file described earlier. The string " *memory:BootObject* " must appear exactly as shown.
 
 
 .. code-block::
@@ -4632,7 +4611,7 @@ This enumerates the digest algorithms for which integrity data is included for t
   SHA-1-Digest: (base-64 representation of a SHA-1 digest of the corresponding manifest section) 
 
 
-Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening “ *Name:* ” keyword and continues up to, but not including, the next section’s “ *Name:* ” keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next “ *Name:* ” keyword or end-of-file.
+Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section’s " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
 
 
 .. code-block::
@@ -4646,7 +4625,7 @@ A signature block file is a raw binary file (not base-64 encoded) that is a PKCS
 -  DSA signature algorithm (which uses SHA-1 hash): extension   is DSA.
 -  RSA signature algorithm with MD5 hash: extension is RSA.
 
-So for example with a signer’s information file name of “myinfo.SF,” the corresponding DSA signature block file name would be “myinfo.DSA.”
+So for example with a signer’s information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
 
 The format of a signature block file is defined in [PKCS].
 
@@ -4657,34 +4636,34 @@ This function verifies the integrity and authorization of the indicated data obj
 
 If a Boot Authorization Check is not currently required on this platform, no authorization check is performed. However, the following rules are applied for an integrity check:
 
--  In this case, the credentials are optional. If they are not supplied ( *Credentials.Data* is *NULL* ), no integrity check is performed, and the function returns immediately with a “success” indication and *IsVerified* is *TRUE*.
+-  In this case, the credentials are optional. If they are not supplied ( *Credentials.Data* is *NULL* ), no integrity check is performed, and the function returns immediately with a "success" indication and *IsVerified* is *TRUE*.
 -  If the credentials are supplied ( *Credentials.Data* is other than *NULL* ), integrity checks are performed as follows:
 
    —  Verify the credentials - The credentials parameter is a valid signed Manifest, with a single signer. The signer’s identity is included in the credential as a certificate.
 
-   — Verify the data object - The Manifest must contain a section named “ *memory:BootObject,*” with associated verification information (in other words, hash value). The hash value from this Manifest section must match the hash value computed over the specified *DataObject* data.
+   — Verify the data object - The Manifest must contain a section named " *memory:BootObject,*" with associated verification information (in other words, hash value). The hash value from this Manifest section must match the hash value computed over the specified *DataObject* data.
 
-   —If these checks succeed, the function returns with a “success” indication and * IsVerified* is *TRUE*. Otherwise, *IsVerified* is *FALSE* and the function returns with a “security violation” indication. 
+   —If these checks succeed, the function returns with a "success" indication and * IsVerified* is *TRUE*. Otherwise, *IsVerified* is *FALSE* and the function returns with a "security violation" indication. 
 
 If a Boot Authorization Check is currently required on this platform, authorization and integrity checks are performed. The integrity check is the same as in the case above, except that it is required. The following rules are applied:
 
 -  Verify the credentials - The credentials parameter is required in this case ( *Credentials.Data* must be other than *NULL* ). The credentials parameter is a valid Signed Manifest, with a single signer. The signer’s identity is included in the credential as a certificate.
--  Verify the data object - The Manifest must contain a section named “ *memory:BootObject,*” with associated verification information (in other words, hash value). The hash value from this Manifest section must match the hash value computed over the specified *DataObject* data.
+-  Verify the data object - The Manifest must contain a section named " *memory:BootObject,*" with associated verification information (in other words, hash value). The hash value from this Manifest section must match the hash value computed over the specified *DataObject* data.
 -  Do Authorization check — This happens one of two ways depending on whether or not the platform currently has a Boot Object Authorization Certificate configured.
 
    — If a Boot Object Authorization Certificate is not currently configured, this function interacts with the user in a platform-specific way to determine whether the operation should succeed.
 
    — If a Boot Object Authorization Certificate is currently configured, this function uses the Boot Object Authorization Certificate to determine whether the operation should succeed. The public key certified by the signer’s certificate must match the public key in the Boot Object Authorization Certificate configured for this platform. The match must be direct, that is, the signature authority cannot be delegated along a certificate chain.
 
-   — If these checks succeed, the function returns with a “success” indication and *IsVerified* is *TRUE*. Otherwise, *IsVerified* is *FALSE* and the function returns with a “security violation” indication. 
+   — If these checks succeed, the function returns with a "success" indication and *IsVerified* is *TRUE*. Otherwise, *IsVerified* is *FALSE* and the function returns with a "security violation" indication. 
 
 Note that if a Boot Authorization Check is currently required on this platform this function always performs an authorization check, either through platform-specific user interaction or through a signature generated with the private key corresponding to the public key in the platform’s Boot Object Authorization Certificate. 
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 75 
+.. list-table::
+   :widths: 35 70 
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4714,20 +4693,20 @@ Note that if a Boot Authorization Check is currently required on this platform t
        | or 
        | The signed manifest supplied as the *Credentials* parameter did not include a signer certificate, or
    * - EFI_SECURITY_VIOLATION
-     - | The signed manifest supplied as the *Credentials* parameter did not include the manifest section named “ *memory:BootObject,*” 
+     - | The signed manifest supplied as the *Credentials* parameter did not include the manifest section named " *memory:BootObject,*" 
        | or 
        | The signed manifest supplied as the *Credentials* parameter had a signing certificate with an unsupported public-key algorithm, 
        | or 
-       | The manifest section named “ *memory:BootObject* ” did not include a digest with a digest algorithm corresponding to the signing certificate’s public key algorithm, 
+       | The manifest section named " *memory:BootObject* " did not include a digest with a digest algorithm corresponding to the signing certificate’s public key algorithm, 
        | or 
-       | The data object supplied as the *DataObject* parameter and referenced by the manifest section named “ *memory:BootObject* ” did not verify with the digest supplied in that manifest section, 
+       | The data object supplied as the *DataObject* parameter and referenced by the manifest section named " *memory:BootObject* " did not verify with the digest supplied in that manifest section, 
        | or 
-       | The signed manifest supplied as the *Credentials* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value “ *BI S_VerifiableObjectSignerInfoName,*” or 
+       | The signed manifest supplied as the *Credentials* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value " *BI S_VerifiableObjectSignerInfoName,*" or 
        | There were no signers associated with the identified signer’s information file, 
        | or 
        | There was more than one signer associated with the identified signer’s information file, 
        | or 
-       | The platform’s check flag is “on” (requiring authorization checks) but the *Credentials.Data* supplied by the caller is *NULL,* 
+       | The platform’s check flag is "on" (requiring authorization checks) but the *Credentials.Data* supplied by the caller is *NULL,* 
        | or 
        | Any other unspecified security violation occurred.
    * - EFI_DEVICE_ERROR
@@ -4736,7 +4715,7 @@ Note that if a Boot Authorization Check is currently required on this platform t
        | An unexpected internal error occurred in a cryptographic software module.
 
 
-.. _efi-bis-protocol-verifyobjectwithcredential-network-protocols-snp-pxe-bis:
+.. _efi-bis-protocol-verifyobjectwithcredential:
 
 EFI_BIS_PROTOCOL.VerifyObjectWithCredential()
 #############################################
@@ -4794,7 +4773,7 @@ IsVerified
   // Manifest Syntax
   //**********************************************************
 
-The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single “space” character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
+The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
 
 Note that the manifest file and signer’s information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
 
@@ -4817,7 +4796,6 @@ The manifest file must include a section referring to a memory-type data object 
    Digest-Algorithms: SHA-1
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the data object)
 
-.. code-block::
 
 A line-by-line description of this manifest file is as follows.
 
@@ -4838,14 +4816,14 @@ The left-hand string must appear exactly as shown. The right-hand string must be
 
    Name: (a memory-type data object name)
 
-This identifies the section that carries the integrity data for the target Data Object. The right-hand string must obey the syntax for memory-type references, that is, it is of the form “ *memory:SomeUniqueName*.” The “ *memory:* ” part of this string must appear exactly. The “ *SomeUniqueName* ” part is chosen by the caller. It must be unique within the section names in this manifest file. The entire “ *memory:SomeUniqueName* ” string must match exactly the corresponding string in the signer’s information file described below. Furthermore, this entire string must match the value given for the *SectionName* parameter to this function. Note that the target Data Object cannot be found directly from this manifest. A caller verifying the Data Object integrity must load the Data Object into memory and specify its memory location explicitly to this verification function through the *DataObject* parameter.
+This identifies the section that carries the integrity data for the target Data Object. The right-hand string must obey the syntax for memory-type references, that is, it is of the form " *memory:SomeUniqueName*." The " *memory:* " part of this string must appear exactly. The " *SomeUniqueName* " part is chosen by the caller. It must be unique within the section names in this manifest file. The entire " *memory:SomeUniqueName* " string must match exactly the corresponding string in the signer’s information file described below. Furthermore, this entire string must match the value given for the *SectionName* parameter to this function. Note that the target Data Object cannot be found directly from this manifest. A caller verifying the Data Object integrity must load the Data Object into memory and specify its memory location explicitly to this verification function through the *DataObject* parameter.
 
 
 .. code-block::
 
    Digest-Algorithms: SHA-1
 
-This enumerates the digest algorithms for which integrity data is included for the data object. For systems with DSA signing, SHA-1 hash, and 1024-bit key length, the digest algorithm must be “ *SHA-1*.” For systems with RSA signing, MD5 hash, and 512-bit key length, the digest algorithm must be “ *MD5*.” Multiple algorithms can be specified as a whitespace-separated list. For every digest algorithm *XXX* listed, there must also be a corresponding *XXX-Digest* line.
+This enumerates the digest algorithms for which integrity data is included for the data object. For systems with DSA signing, SHA-1 hash, and 1024-bit key length, the digest algorithm must be " *SHA-1*." For systems with RSA signing, MD5 hash, and 512-bit key length, the digest algorithm must be " *MD5*." Multiple algorithms can be specified as a whitespace-separated list. For every digest algorithm *XXX* listed, there must also be a corresponding *XXX-Digest* line.
 
 .. code-block::
 
@@ -4914,7 +4892,7 @@ This enumerates the digest algorithms for which integrity data is included for t
 
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the corresponding manifest section)
 
-Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening “ *Name:* ” keyword and continues up to, but not including, the next section’s “ *Name:* ” keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next “ *Name:* ” keyword or end-of-file.
+Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section’s " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
 
 
 .. code-block::
@@ -4928,7 +4906,7 @@ A signature block file is a raw binary file (not base-64 encoded) that is a PKCS
 -  DSA signature algorithm (which uses SHA-1 hash): extension is DSA.
 -  RSA signature algorithm with MD5 hash: extension is RSA.
 
-So for example with a signer’s information file name of “myinfo.SF,” the corresponding DSA signature block file name would be “myinfo.DSA.”
+So for example with a signer’s information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
 
 The format of a signature block file is defined in [PKCS].
 
@@ -4945,15 +4923,15 @@ The authorization check is optional. It is performed only if the *AuthorityCerti
 -  The *AuthorityCertificate* parameter is a valid digital certificate. There is no requirement regarding the signer (issuer) of this certificate.
 -  The public key certified by the signer’s certificate must match the public key in the *AuthorityCertificate*. The match must be direct, that is, the signature authority cannot be delegated along a certificate chain.
 
-If all of the integrity and authorization check rules are met, the function returns with a “success” indication and *IsVerified* is *TRUE*. Otherwise, it returns with a nonzero
+If all of the integrity and authorization check rules are met, the function returns with a "success" indication and *IsVerified* is *TRUE*. Otherwise, it returns with a nonzero
 specific error code and *IsVerified* is *FALSE*.
 
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4984,7 +4962,7 @@ specific error code and *IsVerified* is *FALSE*.
        | The manifest section named according to *SectionName* did not include a digest with a digest algorithm corresponding to the signing certificate’s public key algorithm, or 
        | The data object supplied as the *DataObject* parameter and referenced by the manifest section named according to *SectionName* did not verify with the digest supplied in that manifest section, or
    * - EFI_SECURITY_VIOLATION
-     - | The signed manifest supplied as the *Credentials* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value “ *BI S_VerifiableObjectSignerInfoName,*” or 
+     - | The signed manifest supplied as the *Credentials* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value " *BI S_VerifiableObjectSignerInfoName,*" or 
        | There were no signers associated with the identified signer’s information file, or 
        | There was more than one signer associated with the identified signer’s information file, or 
        | Any other unspecified security violation occurred.
@@ -4993,7 +4971,7 @@ specific error code and *IsVerified* is *FALSE*.
        | An unexpected internal error occurred in a cryptographic software module.
 
 
-.. _dhcp-options-for-iscsi-on-ipv6-network-protocols-snp-pxe-bis:
+.. _dhcp-options-for-iscsi-on-ipv6:
 
 DHCP options for ISCSI on IPV6
 ------------------------------
@@ -5009,18 +4987,18 @@ Option 60 is the DHCP Server address.
 This is formatted the same as parameter 1 in OPT_BOOTFILE_PARAM (60) of the IPv6 address of the DHCP server (IETF RFC 5970). See ` <https://uefi.org/uefi>__` a link to this document.*
 
 
-.. _http-boot-network-protocols-snp-pxe-bis:
+.. _http-boot:
 
 HTTP Boot
 ---------
 
 
-.. _boot-from-url-network-protocols-snp-pxe-bis:
+.. _boot-from-url:
 
 Boot from URL
 #############
 
-Elsewhere in this specification there is defined a discoverable network boot using DHCP as a control channel allowing a firmware client machine export its architecture type, and then have the boot server response with a binary image. For the UEFI architecture types defined in “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “IANA DHCPv6 parameters”, the binary image on the boot service is a UEFI-formatted executable with a machine subsystem type that corresponds to the UEFI firmware on the client machine, or it could be mounted as a RAM disk which contains a UEFI-compliant file system (  See :ref:`file-system-format-protocols-media-access` ). This binary image is often referred to as a “Network Boot Program” (NBP). The UEFI client machine that downloads the NBP uses the IPV4 or IPV6 TFTP protocol to address the indicated server, depending upon if DHCP4 or DHCP6 was used initially, in order to download images such as 64-bit UEFI (type 0x07). 
+Elsewhere in this specification there is defined a discoverable network boot using DHCP as a control channel allowing a firmware client machine export its architecture type, and then have the boot server response with a binary image. For the UEFI architecture types defined in "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "IANA DHCPv6 parameters", the binary image on the boot service is a UEFI-formatted executable with a machine subsystem type that corresponds to the UEFI firmware on the client machine, or it could be mounted as a RAM disk which contains a UEFI-compliant file system (  See :ref:`file-system-format` ). This binary image is often referred to as a "Network Boot Program" (NBP). The UEFI client machine that downloads the NBP uses the IPV4 or IPV6 TFTP protocol to address the indicated server, depending upon if DHCP4 or DHCP6 was used initially, in order to download images such as 64-bit UEFI (type 0x07). 
 
 This section defines a related method indicated by other codes in the DHCP options, in which the name and path of the NBP are specified as a URI string in one of several formats specifying protocol and unique name identifying the NBP for the specified protocol. In this method the NBP will be downloaded via IPV4 or IPV6 HTTP protocol if the tag indicates x64 UEFI HTTP Boot (type code 0x0f for x86 and 0x10 for x64). 
 
@@ -5062,7 +5040,7 @@ The following RFC documents documents should be consulted for network message de
 #. RFC2246 - TLS protocol Version 1.0
 
 
-.. _concept-configuration-for-a-typical-http-boot-scenario-network-protocols-snp-pxe-bis:
+.. _concept-configuration-for-a-typical-http-boot-scenario:
 
 Concept configuration for a typical HTTP Bootscenario
 #####################################################
@@ -5071,15 +5049,15 @@ HTTP Boot is client-server communication based application. It combines the DHCP
 methods of network deployment.
 
 
-.. _use-in-corporate-environment-network-protocols-snp-pxe-bis:
+.. _use-in-corporate-environment:
 
 Use in Corporate environment
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-5.png
-   :width: 100%
-   :name: http-boot-network-topology-concept-corporate-environment-network-protocols-snp-pxe-bis
+   :width: 60%
+   :name: http-boot-network-topology-concept-corporate-environment
 
    HTTP Boot Network Topology Concept -Corporate Environment
 
@@ -5090,12 +5068,12 @@ A typical network configuration which supports UEFI HTTP Boot may involve one or
 
 -   **DHCP server with HTTPBoot extension** for boot service discovery. Besides the standard host configuration information (such as address/subnet/gateway/name-server, etc...), the DHCP server with the extensions can also provide the discovery of URI locations for boot images on the HTTP server.
 
--   **HTTP server** could be located either inside the corporate environment or across networks, such as on the Internet. The boot resource itself is deployed on the HTTP server. In this example, “http://webserver/boot/boot.efi” is used as the boot resource. Such an application is also called a Network Boot Program (NBP). NBPs are used to setup the client system, which may include installation of an operating system, or running a service OS for maintenance and recovery tasks.
+-   **HTTP server** could be located either inside the corporate environment or across networks, such as on the Internet. The boot resource itself is deployed on the HTTP server. In this example, "http://webserver/boot/boot.efi" is used as the boot resource. Such an application is also called a Network Boot Program (NBP). NBPs are used to setup the client system, which may include installation of an operating system, or running a service OS for maintenance and recovery tasks.
 
 -   **DNS server** is optional; and provides standard domain name resolution service.
 
 
-.. _use-case-in-home-environment-network-protocols-snp-pxe-bis:
+.. _use-case-in-home-environment:
 
 Use case in Home environment
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -5104,8 +5082,8 @@ In a corporate environment, a standard DHCP server can be enhanced to support th
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-6.png
-   :width: 100%
-   :name: HTTP-Boot-Network-Topology-Concept2-Homeenvironments-network-protocols-snp-pxe-bis
+   :width: 85%
+   :name: HTTP-Boot-Network-Topology-Concept2-Homeenvironments
 
    HTTP Boot Network Topology Concept2 — Homeenvironments
 
@@ -5117,7 +5095,7 @@ In a corporate environment, a standard DHCP server can be enhanced to support th
 **DNS Server** is optional, and provides standard domain name resolution service.
 
 
-.. _protocol-layout-for-uefi-http-boot-client-concept-configuration-for-a-typical-http-boot-scenario-network-protocols-snp-pxe-bis:
+.. _protocol-layout-for-uefi-http-boot-client-concept-configuration-for-a-typical-http-boot-scenario:
 
 Protocol Layout for UEFI HTTP Boot Clientconcept configuration for a typical HTTP Boot scenario
 ###############################################################################################
@@ -5125,7 +5103,7 @@ Protocol Layout for UEFI HTTP Boot Clientconcept configuration for a typical HTT
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-7.png
    :width: 80%
-   :name: uefi-http-boot-protocol-layout-network-protocols-snp-pxe-bis
+   :name: uefi-http-boot-protocol-layout
 
    UEFI HTTP Boot Protocol Layout
 
@@ -5134,7 +5112,7 @@ This figure illustrates the UEFI network layers related to how the HTTP Boot wor
 
 The HTTP Boot driver is layered on top of a UEFI Network stack implementation. It consumes DHCP service to do the Boot service discovery, and DNS service to do domain name resolution if needed. It also consumes HTTP serviced to retrieve images from the HTTP server. The functionality needed in the HTTP Boot scenario is limited to client initiated requests to download the boot image. 
 
-TLS is consumed if HTTPS functionality is needed. The TLS design is covered in :ref:`efi-tls-protocol-network-protocols-tcp-ip-and-configuration`. 
+TLS is consumed if HTTPS functionality is needed. The TLS design is covered in :ref:`efi-tls-protocol`. 
 
 The HTTP Boot driver produces *LoadFile* protocol and device path protocol. BDS will provide the boot options for the HTTP Boot. Once a boot option for HTTP boot is executed, a particular network interface is selected. HTTP Boot driver will perform all steps on that interface and it is not required to use other interfaces.
 
@@ -5186,10 +5164,10 @@ Once the HTTP Boot driver retrieves the BootURI information from the short-form 
 
 Once the HTTP Boot driver retrieves the BootURI information from a boot option which includes a URI device path node, it should retrieve the IP address configuration from the IP device path node of the same boot option. If the IP address configuration or BootURI information is empty, the HTTP Boot driver could retrieve the required information from DHCP server. If the IP address configuration or BootURI information is not empty but invalid, the HTTP boot process will fail. 
 
-The HTTP Boot block diagram ( :ref:`uefi-http-boot-protocol-layout-network-protocols-snp-pxe-bis` ) describes a suggested implementation for HTTP Boot. Other implementation can create their own HTTP Netboot Driver which meets the requirements for their netboot methodology 
+The HTTP Boot block diagram ( :ref:`uefi-http-boot-protocol-layout` ) describes a suggested implementation for HTTP Boot. Other implementation can create their own HTTP Netboot Driver which meets the requirements for their netboot methodology 
 
 
-.. _concept-of-message-exchange-in-a-typical-http-boot-scenario-ipv4-in-corporate-environment-network-protocols-snp-pxe-bis:
+.. _concept-of-message-exchange-in-a-typical-http-boot-scenario-ipv4-in-corporate-environment:
 
 Concept of Message Exchange in a typical HTTPBoot scenario (IPv4 in Corporate Environment)
 ###########################################################################################
@@ -5200,13 +5178,13 @@ The concept of HTTP Boot message exchange sequence is as follows. The client ini
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-8.png
-   :width: 120% 
-   :name: http-boot-overall-flow-network-protocols-snp-pxe-bis
+   :width: 75% 
+   :name: http-boot-overall-flow
 
    HTTP Boot Overall Flow 
 
 
-.. _message-exchange-between-efi-client-and-dhcp-server-using-dhcp-client-extensions-network-protocols-snp-pxe-bis:
+.. _message-exchange-between-efi-client-and-dhcp-server-using-dhcp-client-extensions:
 
 Message exchange between EFI Client and DHCPserver using DHCP Client Extensions
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -5239,10 +5217,10 @@ An option field in this packet contains the following:
 
    –  0x10 - x64 UEFI HTTP Boot
 
--  A DHCP option 60, Vendor Class ID, set to “HTTPClient:Arch:XXXX:UNDI:YYYZZZ”
+-  A DHCP option 60, Vendor Class ID, set to "HTTPClient:Arch:XXXX:UNDI:YYYZZZ"
 
 
-.. _dhcp-server-response-network-protocols-snp-pxe-bis:
+.. _dhcp-server-response:
 
 **DHCP server response**
 
@@ -5252,7 +5230,7 @@ The DHCP server responds by sending DHCPOFFER message on standard DHCP reply por
 
 The HTTP Boot Client may possibly receive multiple DHCPOFFER packets from different sources of DHCP Services, possibly from DHCP Services which recognize the HTTP extensions or from Standard DHCP Services. 
 
-A service recognizing HTTP extensions must respond with an offer that has Option 60 (Vendor class identifier) parameter set to “HTTPClient”, in response to the Vendor class identifier requested in option 55 in the DHCP Discover message. 
+A service recognizing HTTP extensions must respond with an offer that has Option 60 (Vendor class identifier) parameter set to "HTTPClient", in response to the Vendor class identifier requested in option 55 in the DHCP Discover message. 
 
 Each message contains standard DHCP parameters: an IP address for the client and any other parameters that the administrator might have configured on the DHCP or Proxy DHCP Service. The DHCP service or Proxy DHCP which recognizes the HTTPBoot extension will provide DHCPOFFER with HTTPClient extensions. If this is a Proxy DHCP service, then the client IP address field is (0.0.0.0). If this is from a DHCP service, then the returned client IP address field is valid. 
 
@@ -5267,7 +5245,7 @@ From the received DHCPOFFER(s), the client records the information as follows:
    - **Priority**: Among all the received DHCPOFFERs, the Priority is considered as follows:
 
 
-.. _priority1-network-protocols-snp-pxe-bis:
+.. _priority1:
 
 Priority1
 #########
@@ -5287,7 +5265,7 @@ If Boot URI and IP address configuration provided in different DHCPOFFER, Using 
 Then,
 
 
-.. _priority2-network-protocols-snp-pxe-bis:
+.. _priority2:
 
 Priority2
 #########
@@ -5297,7 +5275,7 @@ Choose the DHCPOFFER from different packet, firstly find out URI info represente
 In this example, the chosen DHCPOFFER packet is packet4 + packet1 / packet 2 (packet 1/2 take same priority, implementation can make its own implementation choice)
 
 
-.. _priority3-network-protocols-snp-pxe-bis:
+.. _priority3:
 
 Priority3
 #########
@@ -5309,7 +5287,7 @@ In this example, the chosen DHCPOFFER packet is packet3 / packet5 + packet1
 **NOTE**: *If packet5, then client IP address assigned by Packet5 will be override by IP address in packet1.*
 
 
-.. _priority4-network-protocols-snp-pxe-bis:
+.. _priority4:
 
 Priority4
 #########
@@ -5329,7 +5307,7 @@ In the URL example, Port is optional if web service is provided through port 80 
 After retrieving the boot URI through `Device Path`_ , if IP address (either IPv4 or IPv6 address) is provided, the HTTP Boot Client can directly use that address for next step HTTP transfer. If a reg-name is provided in the URI, the HTTP Boot Client driver need initiate DNS process ( See `Message in DNS Query/Reply`_ ) to resolve its IP address.
 
 
-.. _dhcp-request-network-protocols-snp-pxe-bis:
+.. _dhcp-request:
 
 **DHCP Request**
 
@@ -5338,7 +5316,7 @@ After retrieving the boot URI through `Device Path`_ , if IP address (either IPv
 The HTTP Boot Client selects an IP address offered by a DHCP Service, and then it completes the standard DHCP protocol by sending a DHCP Request packet for the address to the DHCP Server and waiting for acknowledgement from the DHCP server.
 
 
-.. _dhcp-ack-network-protocols-snp-pxe-bis:
+.. _dhcp-ack:
 
 **DHCP ACK**
 
@@ -5346,7 +5324,7 @@ The HTTP Boot Client selects an IP address offered by a DHCP Service, and then i
 
 The server acknowledges the IP address by sending DHCP ACK packet to the client.
 
-.. _message-exchange-between-uefi-client-and-dhcp-server-not-using-dhcp-client-extensions-network-protocols-snp-pxe-bis:
+.. _message-exchange-between-uefi-client-and-dhcp-server-not-using-dhcp-client-extensions:
 
 Message exchange between UEFI Client and DHCPserver not using DHCP Client Extensions
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -5358,7 +5336,7 @@ The message exchange between the EFI Client and DHCP server will be standard DHC
 In the case of a home environment without a DHCP server, the above message exchange is not needed, and the UEFI HTTP Boot Client will have the <IP address, Name-server> provisioned by OEM or input by the end user through Setup Options.
 
 
-.. _message-in-dns-queryreply-network-protocols-snp-pxe-bis:
+.. _message-in-dns-queryreply:
 
 Message in DNS Query/Reply
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -5366,7 +5344,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$
 The DNS Query/Reply is a standard process defined in DNS Protocol [RFC 1034, RFC 1035]. Multiple IP address might be retrieved from the DNS process. It’s the HTTP Boot Client driver’s responsibility to select proper IP address automatically or expose user interface for customer to decide proper IP address.
 
 
-.. _message-in-http-download-1-network-protocols-snp-pxe-bis:
+.. _message-in-http-download-1:
 
 Message in HTTP Download
 $$$$$$$$$$$$$$$$$$$$$$$$
@@ -5374,19 +5352,19 @@ $$$$$$$$$$$$$$$$$$$$$$$$
 In the HTTP Boot scenario, HTTP GET message is used to get image from the Web server.
 
 
-.. _concept-of-message-exchange-in-http-boot-scenario-ipv6-network-protocols-snp-pxe-bis:
+.. _concept-of-message-exchange-in-http-boot-scenario-ipv6:
 
 Concept of Message Exchange in HTTP Bootscenario (IPv6)
 #######################################################
 
 
-.. _message-exchange-between-efi-client-and-dhcpv6-server-with-dhcp-client-extensions-network-protocols-snp-pxe-bis:
+.. _message-exchange-between-efi-client-and-dhcpv6-server-with-dhcp-client-extensions:
 
 Message exchange between EFI Client andDHCPv6 server with DHCP Client extensions
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-.. _client-multicast-a-dhcpv6-solicit-message-to-the-standard-dhcpv6-port-547-network-protocols-snp-pxe-bis:
+.. _client-multicast-a-dhcpv6-solicit-message-to-the-standard-dhcpv6-port-547:
 
 Client multicast a DHCPv6 Solicit messageto the standard DHCPv6 port (547)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -5400,7 +5378,7 @@ Besides the options required for address auto-configuration, option field in thi
 
 -  A DHCPv6 option 1, Client identifier
 
--  A DHCPv6 option 16, Vendor Class ID, set to “HTTPClient:Arch:XXXX:UNDI:YYYZZZ”
+-  A DHCPv6 option 16, Vendor Class ID, set to "HTTPClient:Arch:XXXX:UNDI:YYYZZZ"
 
 -  A DHCPv6 option 61: the client system architecture (Refer [Arch-Type])
 
@@ -5413,7 +5391,7 @@ Besides the options required for address auto-configuration, option field in thi
    — If support UNDI, fill this option (Refer RFC5970)
 
 
-.. _server-unicast-dhcpv6-advertisement-to-the-client-to-the-dhcpv6-port-546-network-protocols-snp-pxe-bis:
+.. _server-unicast-dhcpv6-advertisement-to-the-client-to-the-dhcpv6-port-546:
 
 Server unicast DHCPv6 Advertisement to theClient to the DHCPv6 port (546)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -5421,7 +5399,7 @@ Server unicast DHCPv6 Advertisement to theClient to the DHCPv6 port (546)
 
 The HTTP Boot Client will receive multiple advertisements from different sources of DHCPv6 Services, possibly from DHCPv6 Services which recognize the HTTP extensions or from Standard DHCPv6 Services. 
 
-A DHCPv6 service recognizing HTTP extensions must respond with an Advertisement that has Option 16 (OPTION_VENDOR_CLASS) parameter set to “HTTPClient”, in response to the OPTION_VENDOR_CLASS requested in Option 6 in the DHCPv6 Solicit message. 
+A DHCPv6 service recognizing HTTP extensions must respond with an Advertisement that has Option 16 (OPTION_VENDOR_CLASS) parameter set to "HTTPClient", in response to the OPTION_VENDOR_CLASS requested in Option 6 in the DHCPv6 Solicit message. 
 
 Each message contains standard DHCP parameters: Identify Association (IA) option which conveys information including <IP address, lifetime, etc...>. Name server option conveys the DNS server address. The DHCP service or Proxy DHCP which recognizes the HTTPBoot extension will provide DHCPv6 Advertisement with HTTPClient extensions, including Boot URI and Optional Boot Parameters. 
 
@@ -5433,7 +5411,7 @@ From the received DHCPOFFER(s), the client records the information as follows:
 -  Optional Name-server information provided through option 23, if URI is displayed using domain-name.
 
 
-.. _client-multicast-dhcpv6-request-to-the-selected-dhcp-advertisement-to-confirm-the-ip-address-assigned-by-that-server-network-protocols-snp-pxe-bis:
+.. _client-multicast-dhcpv6-request-to-the-selected-dhcp-advertisement-to-confirm-the-ip-address-assigned-by-that-server:
 
 Client multicast DHCPv6 Request to the selected DHCP Advertisement to confirm the IPaddress assigned by that server
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -5441,25 +5419,25 @@ Client multicast DHCPv6 Request to the selected DHCP Advertisement to confirm th
 This packet is the same with the DHCPv6 Solicit packet except for the message type is Request.
 
 
-.. _server-unicast-the-dhcpv6-reply-to-acknowledge-the-client-ip-address-for-the-uefi-http-client-network-protocols-snp-pxe-bis:
+.. _server-unicast-the-dhcpv6-reply-to-acknowledge-the-client-ip-address-for-the-uefi-http-client:
 
 Server unicast the DHCPv6 Reply toacknowledge the Client IP address for the UEFI HTTPClient
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-.. _message-exchange-between-uefi-client-and-dhcpv6-server-not-using-dhcp-client-extensions-network-protocols-snp-pxe-bis:
+.. _message-exchange-between-uefi-client-and-dhcpv6-server-not-using-dhcp-client-extensions:
 
 Message exchange between UEFI Client andDHCPv6 server not using DHCP Client Extensions
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-In a home environment, the Boot URI Information will not be provided by the DHCPv6 Offers, we need other channels to provide this information. Like what is described in :ref:`Message-exchange-between-UEFI-Client-and-DHCP-server-not-using-DHCP-Client-Extensions-network-protocols-snp-pxe-bis` , the implementation suggestion is provisioning this information by OEM or input by end user through Setup Options, henceforth, the UEFI Boot Client already know the Boot URI before contacting the DHCP server. 
+In a home environment, the Boot URI Information will not be provided by the DHCPv6 Offers, we need other channels to provide this information. Like what is described in :ref:`Message-exchange-between-UEFI-Client-and-DHCP-server-not-using-DHCP-Client-Extensions` , the implementation suggestion is provisioning this information by OEM or input by end user through Setup Options, henceforth, the UEFI Boot Client already know the Boot URI before contacting the DHCP server. 
 
 The message exchange between the EFI Client and DHCP server will be standard DHCP S.A.R.R. to obtain <IP address, Name-server>. 
 
 In the case of a home environment without a DHCPv6 server, the above message exchange is not needed, and the UEFI HTTP Boot Client will have the <IP address, Name-server> provisioned by OEM or input by the end user through Setup Options.
 
 
-.. _message-exchange-between-uefi-client-and-dns6-server-network-protocols-snp-pxe-bis:
+.. _message-exchange-between-uefi-client-and-dns6-server:
 
 Message exchange between UEFI Client and DNS6server
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -5467,14 +5445,14 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 The DNS Query/Reply for domain name resolution is the same process as described in  See `Message in DNS Query/Reply`_.
 
 
-.. _message-in-http-download-2-network-protocols-snp-pxe-bis:
+.. _message-in-http-download-2:
 
 Message in HTTP Download
 $$$$$$$$$$$$$$$$$$$$$$$$
 
-HTTP Download process is the same process as described in :ref:`message-in-http-download-1-network-protocols-snp-pxe-bis` .
+HTTP Download process is the same process as described in :ref:`message-in-http-download-1` .
 
-.. _efi-http-boot-callback-protocol-network-protocols-snp-pxe-bis:
+.. _efi-http-boot-callback-protocol:
 
 EFI HTTP Boot Callback Protocol
 ###############################
@@ -5482,7 +5460,7 @@ EFI HTTP Boot Callback Protocol
 This section defines the EFI HTTP Boot Callback Protocol that is invoked when the HTTP Boot driver is about to transmit or has received a packet. The EFI HTTP Boot Callback Protocol must be installed on the same handle as the Load File Protocol for the HTTP Boot. 
 
 
-.. _efi-http-boot-callback-protocol-1-network-protocols-snp-pxe-bis:
+.. _efi-http-boot-callback-protocol-1:
 
 
 EFI_HTTP_BOOT_CALLBACK_PROTOCOL
@@ -5517,7 +5495,7 @@ Callback
   Callback routine used by the HTTP Boot driver.
 
 
-.. _efi-http-boot-callback-protocol-callback-network-protocols-snp-pxe-bis:
+.. _efi-http-boot-callback-protocol-callback:
 
 EFI_HTTP_BOOT_CALLBACK_PROTOCOL.Callback()
 ##########################################
@@ -5601,8 +5579,8 @@ This function is invoked when the HTTP Boot driver is about to transmit or has r
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

@@ -1,594 +1,492 @@
-.. Rubric:: **List of Tables**
+.. only:: html
+
+	List of Tables
+	----------------
+
+
+.. only:: latex
+
+	**List of Tables**
+
 
 .. chapter 1
 
-- :numref:`hardware-type-vs-os-type-interaction` :ref:`hardware-type-vs-os-type-interaction`
+.. :numref:`link` :ref:`link`
 
-.. chapter 2
+**Chapter 1**
 
-- :numref:`summary-of-global-power-states` :ref:`summary-of-global-power-states`
-- :numref:`summary-of-device-power-states` :ref:`summary-of-device-power-states`
+- :numref:`si-prefixes` :ref:`si-prefixes`
+- :numref:`binary-prefixes` :ref:`binary-prefixes`
 
-.. chapter 3
+**Chapter 2**
 
-- :numref:`low-battery-levels-table` :ref:`low-battery-levels-table`
-- :numref:`implementable-platform-types` :ref:`implementable-platform-types`
+- :numref:`uefi-image-memory-types` :ref:`uefi-image-memory-types`
+- :numref:`uefi-runtime-services` :ref:`uefi-runtime-services`
+- :numref:`common-uefi-data-types` :ref:`common-uefi-data-types`
+- :numref:`modifiers-for-common-uefi-data-types` :ref:`modifiers-for-common-uefi-data-types`
+- :numref:`map-efi-cacheability-attributes-to-aarch64-memory-types` :ref:`map-efi-cacheability-attributes-to-aarch64-memory-types`
+- :numref:`map-uefi-permission-attributes-to-arm-paging-attributes` :ref:`map-uefi-permission-attributes-to-arm-paging-attributes`
+- :numref:`RV32-datatype-alignment` :ref:`RV32-datatype-alignment`
+- :numref:`RV64-datatype-alignment` :ref:`RV64-datatype-alignment`
+- :numref:`register-name-and-abi-name` :ref:`register-name-and-abi-name`
+- :numref:`uefi-protocols` :ref:`uefi-protocols`
+- :numref:`required-uefi-implementation-elements` :ref:`required-uefi-implementation-elements`
 
-.. chapter 4
+**Chapter 3**
 
-- :numref:`feature-programming-model-summary` :ref:`feature-programming-model-summary`
-- :numref:`pm1-event-registers` :ref:`pm1-event-registers`
-- :numref:`pm1-control-registers` :ref:`pm1-control-registers`
-- :numref:`pm2-control-register` :ref:`pm2-control-register`
-- :numref:`pm-timer-register` :ref:`pm-timer-register`
-- :numref:`processor-control-registers` :ref:`processor-control-registers`
-- :numref:`general-purpose-event-registers` :ref:`general-purpose-event-registers`
-- :numref:`power-button-support` :ref:`power-button-support`
-- :numref:`sleep-button-support` :ref:`sleep-button-support`
-- :numref:`alarm-field-decodings-within-the-fadt` :ref:`alarm-field-decodings-within-the-fadt`
-- :numref:`pm1-status-registers-fixed-hardware-feature-status-bits` :ref:`pm1-status-registers-fixed-hardware-feature-status-bits`
-- :numref:`pm1-enable-registers-fixed-hardware-feature-enable-bits` :ref:`pm1-enable-registers-fixed-hardware-feature-enable-bits`
-- :numref:`pm1-control-registers-fixed-hardware-feature-control-bits` :ref:`pm1-control-registers-fixed-hardware-feature-control-bits`
-- :numref:`pm-timer-bits` :ref:`pm-timer-bits`
-- :numref:`pm2-control-register-bits` :ref:`pm2-control-register-bits`
-- :numref:`processor-control-register-bits` :ref:`processor-control-register-bits`
-- :numref:`processor-lvl2-register-bits` :ref:`processor-lvl2-register-bits`
-- :numref:`processor-lvl3-register-bits` :ref:`processor-lvl3-register-bits`
-- :numref:`sleep-control-register` :ref:`sleep-control-register`
-- :numref:`sleep-status-register` :ref:`sleep-status-register`
+- :numref:`global-variables` :ref:`global-variables`
+- :numref:`uefi-image-types` :ref:`uefi-image-types`
 
-.. chapter 5
+**Chapter 4**
 
-- :numref:`generic-address-structure-gas` :ref:`generic-address-structure-gas`
-- :numref:`address-space-format` :ref:`address-space-format`
-- :numref:`rsdp-structure` :ref:`rsdp-structure`
-- :numref:`description-header-fields` :ref:`description-header-fields`
-- :numref:`description-header-signatures-for-tables-defined-by-acpi` :ref:`description-header-signatures-for-tables-defined-by-acpi`
-- :numref:`description-header-signatures-for-tables-reserved-by-acpi` :ref:`description-header-signatures-for-tables-reserved-by-acpi`
-- :numref:`root-system-description-table-fields-rsdt` :ref:`root-system-description-table-fields-rsdt`
-- :numref:`extended-system-description-table-fields-xsdt` :ref:`extended-system-description-table-fields-xsdt`
-- :numref:`fadt-format` :ref:`fadt-format`
-- :numref:`fixed-acpi-description-table-fixed-feature-flags` :ref:`fixed-acpi-description-table-fixed-feature-flags`
-- :numref:`fixed-acpi-description-table-boot-ia-pc-boot-architecture-flags` :ref:`fixed-acpi-description-table-boot-ia-pc-boot-architecture-flags`
-- :numref:`arm-boot-architecture-flags` :ref:`arm-boot-architecture-flags`
-- :numref:`firmware-acpi-control-structure-facs-table` :ref:`firmware-acpi-control-structure-facs-table`
-- :numref:`firmware-control-structure-feature-flags` :ref:`firmware-control-structure-feature-flags`
-- :numref:`ospm-enabled-firmware-control-structure-feature-flags` :ref:`ospm-enabled-firmware-control-structure-feature-flags`
-- :numref:`global-lock-structure-within-the-facs` :ref:`global-lock-structure-within-the-facs`
-- :numref:`differentiated-system-description-table-fields-dsdt` :ref:`differentiated-system-description-table-fields-dsdt`
-- :numref:`secondary-system-description-table-fields-ssdt` :ref:`secondary-system-description-table-fields-ssdt`
-- :numref:`multiple-apic-description-table-madt-format` :ref:`multiple-apic-description-table-madt-format`
-- :numref:`multiple-apic-flags` :ref:`multiple-apic-flags`
-- :numref:`interrupt-controller-structure-types` :ref:`interrupt-controller-structure-types`
-- :numref:`processor-local-apic-structure-1` :ref:`processor-local-apic-structure-1`
-- :numref:`local-apic-flags` :ref:`local-apic-flags`
-- :numref:`io-apic-structure-1` :ref:`io-apic-structure-1`
-- :numref:`interrupt-source-override-structure-1` :ref:`interrupt-source-override-structure-1`
-- :numref:`mps-inti-flags` :ref:`mps-inti-flags`
-- :numref:`nmi-source-structure` :ref:`nmi-source-structure`
-- :numref:`local-apic-nmi-structure-1` :ref:`local-apic-nmi-structure-1`
-- :numref:`local-apic-address-override-structure-1` :ref:`local-apic-address-override-structure-1`
-- :numref:`io-sapic-structure-1` :ref:`io-sapic-structure-1`
-- :numref:`processor-local-sapic-structure` :ref:`processor-local-sapic-structure`
-- :numref:`platform-interrupt-source-structure-1` :ref:`platform-interrupt-source-structure-1`
-- :numref:`platform-interrupt-source-flags` :ref:`platform-interrupt-source-flags`
-- :numref:`processor-local-x2apic-structure-1` :ref:`processor-local-x2apic-structure-1`
-- :numref:`local-x2apic-nmi-structure-1` :ref:`local-x2apic-nmi-structure-1`
-- :numref:`gicc-structure` :ref:`gicc-structure`
-- :numref:`gicc-cpu-interface-flags` :ref:`gicc-cpu-interface-flags`
-- :numref:`gicd-structure` :ref:`gicd-structure`
-- :numref:`gic-msi-frame-structure-1` :ref:`gic-msi-frame-structure-1`
-- :numref:`gic-msi-frame-flags` :ref:`gic-msi-frame-flags`
-- :numref:`gicr-structure` :ref:`gicr-structure`
-- :numref:`gic-its-structure` :ref:`gic-its-structure`
-- :numref:`multiprocessor-wakeup-structure-table` :ref:`multiprocessor-wakeup-structure-table`
-- :numref:`multiprocessor-wakeup-mailbox-structure` :ref:`multiprocessor-wakeup-mailbox-structure`
-- :numref:`smart-battery-description-table-sbst-format` :ref:`smart-battery-description-table-sbst-format`
-- :numref:`embedded-controller-boot-resources-table-format` :ref:`embedded-controller-boot-resources-table-format`
-- :numref:`static-resource-affinity-table-format` :ref:`static-resource-affinity-table-format`
-- :numref:`processor-local-apic-sapic-affinity-structure` :ref:`processor-local-apic-sapic-affinity-structure`
-- :numref:`flags-processor-local-apicsapic-affinity-structure` :ref:`flags-processor-local-apicsapic-affinity-structure`
-- :numref:`memory-affinity-structure-1` :ref:`memory-affinity-structure-1`
-- :numref:`flags-memory-affinity-structure` :ref:`flags-memory-affinity-structure`
-- :numref:`processor-local-x2apic-affinity-structure-1` :ref:`processor-local-x2apic-affinity-structure-1`
-- :numref:`gicc-affinity-structure-1` :ref:`gicc-affinity-structure-1`
-- :numref:`flags-gicc-affinity-structure` :ref:`flags-gicc-affinity-structure`
-- :numref:`architecture-specific-affinity-structure` :ref:`architecture-specific-affinity-structure`
-- :numref:`generic-initiator-affinity-structure-1` :ref:`generic-initiator-affinity-structure-1`
-- :numref:`device-handle-acpi` :ref:`device-handle-acpi`
-- :numref:`device-handle-pci` :ref:`device-handle-pci`
-- :numref:`flags-generic-initiator-affinity-structure` :ref:`flags-generic-initiator-affinity-structure`
-- :numref:`slit-format` :ref:`slit-format`
-- :numref:`corrected-platform-error-polling-table-format` :ref:`corrected-platform-error-polling-table-format`
-- :numref:`corrected-platform-error-polling-processor-structure-1` :ref:`corrected-platform-error-polling-processor-structure-1`
-- :numref:`maximum-system-characteristics-table-msct-format` :ref:`maximum-system-characteristics-table-msct-format`
-- :numref:`maximum-proximity-domain-information-structure-1` :ref:`maximum-proximity-domain-information-structure-1`
-- :numref:`rasf-table-format` :ref:`rasf-table-format`
-- :numref:`rasf-platform-communication-channel-shared-memory-region` :ref:`rasf-platform-communication-channel-shared-memory-region`
-- :numref:`pcc-command-codes-used-by-rasf-platform-communication-channel` :ref:`pcc-command-codes-used-by-rasf-platform-communication-channel`
-- :numref:`platform-ras-capabilities-bitmap` :ref:`platform-ras-capabilities-bitmap`
-- :numref:`parameter-block-structure-for-patrol_scrub` :ref:`parameter-block-structure-for-patrol_scrub`
-- :numref:`mpst-table-structure` :ref:`mpst-table-structure`
-- :numref:`pcc-command-codes-used-by-mpst-platform-communication-channel` :ref:`pcc-command-codes-used-by-mpst-platform-communication-channel`
-- :numref:`mpst-platform-communication-channel-shared-memory-region` :ref:`mpst-platform-communication-channel-shared-memory-region`
-- :numref:`power-state-values` :ref:`power-state-values`
-- :numref:`command-status` :ref:`command-status`
-- :numref:`memory-power-node-structure-definition` :ref:`memory-power-node-structure-definition`
-- :numref:`flag-format` :ref:`flag-format`
-- :numref:`memory-power-state-structure-definition` :ref:`memory-power-state-structure-definition`
-- :numref:`memory-power-state-characteristics-structure-table` :ref:`memory-power-state-characteristics-structure-table`
-- :numref:`flag-format-of-memory-power-state-characteristics-structure` :ref:`flag-format-of-memory-power-state-characteristics-structure`
-- :numref:`platform-memory-topology-table` :ref:`platform-memory-topology-table`
-- :numref:`common-memory-device` :ref:`common-memory-device`
-- :numref:`socket-type-data` :ref:`socket-type-data`
-- :numref:`memory-controller-type-data` :ref:`memory-controller-type-data`
-- :numref:`dimm-type-specific-data` :ref:`dimm-type-specific-data`
-- :numref:`vendor-specific-type-data` :ref:`vendor-specific-type-data`
-- :numref:`boot-graphics-resource-table-fields` :ref:`boot-graphics-resource-table-fields`
-- :numref:`firmware-performance-data-table-fpdt-format` :ref:`firmware-performance-data-table-fpdt-format`
-- :numref:`performance-record-structure` :ref:`performance-record-structure`
-- :numref:`fpdt-performance-record-types-table` :ref:`fpdt-performance-record-types-table`
-- :numref:`runtime-performance-record-types-table` :ref:`runtime-performance-record-types-table`
-- :numref:`firmware-basic-boot-performance-table-pointer-record-1` :ref:`firmware-basic-boot-performance-table-pointer-record-1`
-- :numref:`s3-performance-table-pointer-record-1` :ref:`s3-performance-table-pointer-record-1`
-- :numref:`firmware-basic-boot-performance-table-header` :ref:`firmware-basic-boot-performance-table-header`
-- :numref:`firmware-basic-boot-performance-data-record-table` :ref:`firmware-basic-boot-performance-data-record-table`
-- :numref:`s3-performance-table-header` :ref:`s3-performance-table-header`
-- :numref:`basic-s3-resume-performance-record` :ref:`basic-s3-resume-performance-record`
-- :numref:`basic-s3-suspend-performance-record` :ref:`basic-s3-suspend-performance-record`
-- :numref:`gtdt-table-structure` :ref:`gtdt-table-structure`
-- :numref:`flag-definitions-secure-el1-timer-non-secure-el1-timer-el2-timer-virtual-el1-timer-and-virtual-el2-timer` :ref:`flag-definitions-secure-el1-timer-non-secure-el1-timer-el2-timer-virtual-el1-timer-and-virtual-el2-timer`
-- :numref:`platform-timer-type-structures` :ref:`platform-timer-type-structures`
-- :numref:`gt-block-structure-format` :ref:`gt-block-structure-format`
-- :numref:`gt-block-timer-structure-format` :ref:`gt-block-timer-structure-format`
-- :numref:`flag-definitions-gt-block-physical-timers-and-virtual-timers` :ref:`flag-definitions-gt-block-physical-timers-and-virtual-timers`
-- :numref:`flag-definitions-common-flags` :ref:`flag-definitions-common-flags`
-- :numref:`arm-generic-watchdog-structure-format` :ref:`arm-generic-watchdog-structure-format`
-- :numref:`flag-definitions-arm-generic-watchdog-timer` :ref:`flag-definitions-arm-generic-watchdog-timer`
-- :numref:`nvdimm-firmware-interface-table-nfit-table` :ref:`nvdimm-firmware-interface-table-nfit-table`
-- :numref:`nfit-structure-types` :ref:`nfit-structure-types`
-- :numref:`spa-range-structure` :ref:`spa-range-structure`
-- :numref:`nvdimm-region-mapping-structure-1` :ref:`nvdimm-region-mapping-structure-1`
-- :numref:`interleave-structure-index-and-interleave-ways-definition` :ref:`interleave-structure-index-and-interleave-ways-definition`
-- :numref:`interleave-structure-table` :ref:`interleave-structure-table`
-- :numref:`smbios-management-information-structure-1` :ref:`smbios-management-information-structure-1`
-- :numref:`nvdimm-control-region-structure-mark` :ref:`nvdimm-control-region-structure-mark`
-- :numref:`nvdimm-block-data-windows-region-structure` :ref:`nvdimm-block-data-windows-region-structure`
-- :numref:`flush-hint-address-structure-1` :ref:`flush-hint-address-structure-1`
-- :numref:`platform-capabilities-structure-table` :ref:`platform-capabilities-structure-table`
-- :numref:`sdev-acpi-table` :ref:`sdev-acpi-table`
-- :numref:`secure-device-structures-table` :ref:`secure-device-structures-table`
-- :numref:`acpi_namespace_device-based-secure-device-structure-1` :ref:`acpi_namespace_device-based-secure-device-structure-1`
-- :numref:`secure-access-component-types` :ref:`secure-access-component-types`
-- :numref:`identification-based-secure-access-component` :ref:`identification-based-secure-access-component`
-- :numref:`memory-based-secure-access-component` :ref:`memory-based-secure-access-component`
-- :numref:`pcie-endpoint-device-based-device-structure-table` :ref:`pcie-endpoint-device-based-device-structure-table`
-- :numref:`pcie-endpoint-device-based-device-structure-example` :ref:`pcie-endpoint-device-based-device-structure-example`
-- :numref:`heterogeneous-memory-attribute-table-header` :ref:`heterogeneous-memory-attribute-table-header`
-- :numref:`hmat-structure-types` :ref:`hmat-structure-types`
-- :numref:`memory-proximity-domain-attributes-structure-table` :ref:`memory-proximity-domain-attributes-structure-table`
-- :numref:`system-locality-latency-and-bandwidth-information-structure-1` :ref:`system-locality-latency-and-bandwidth-information-structure-1`
-- :numref:`memory-side-cache-information-structure-table` :ref:`memory-side-cache-information-structure-table`
-- :numref:`pdtt-structure` :ref:`pdtt-structure`
-- :numref:`pdtt-platform-communication-channel-identifier-structure` :ref:`pdtt-platform-communication-channel-identifier-structure`
-- :numref:`type-5-platform-communication-channel-shared-memory`, :ref:`type-5-platform-communication-channel-shared-memory`
-- :numref:`pcc-commands-codes-used-by-platform-debug-trigger-table` :ref:`pcc-commands-codes-used-by-platform-debug-trigger-table`
-- :numref:`pdtt-platform-communication-channel` :ref:`pdtt-platform-communication-channel`
-- :numref:`example-platform-with-4-debug-triggers-table` :ref:`example-platform-with-4-debug-triggers-table`
-- :numref:`processor-properties-topology-table` :ref:`processor-properties-topology-table`
-- :numref:`processor-hierarchy-node-structure` :ref:`processor-hierarchy-node-structure`
-- :numref:`processor-structure-flags` :ref:`processor-structure-flags`
-- :numref:`cache-type-structure-table` :ref:`cache-type-structure-table`
-- :numref:`cache-structure-flags` :ref:`cache-structure-flags`
-- :numref:`phat-format-table` :ref:`phat-format-table`
-- :numref:`platform-health-assessment-record-format-table` :ref:`platform-health-assessment-record-format-table`
-- :numref:`platform-health-assessment-record-type-format-table` :ref:`platform-health-assessment-record-type-format-table`
-- :numref:`phat-version-element` :ref:`phat-version-element`
-- :numref:`firmware-version-data-record` :ref:`firmware-version-data-record`
-- :numref:`firmware-health-data-record-structure-table` :ref:`firmware-health-data-record-structure-table`
-- :numref:`namespaces-defined-under-the-namespace-root` :ref:`namespaces-defined-under-the-namespace-root`
-- :numref:`operation-region-address-space-identifiers` :ref:`operation-region-address-space-identifiers`
-- :numref:`ipmi-status-codes` :ref:`ipmi-status-codes`
-- :numref:`accsessor-type-values` :ref:`accsessor-type-values`
-- :numref:`acpi-event-programming-model-components-table` :ref:`acpi-event-programming-model-components-table`
-- :numref:`fixed-acpi-events` :ref:`fixed-acpi-events`
-- :numref:`device-object-notification-values` :ref:`device-object-notification-values`
-- :numref:`system-bus-notification-values` :ref:`system-bus-notification-values`
-- :numref:`control-method-battery-device-notification-values` :ref:`control-method-battery-device-notification-values`
-- :numref:`power-source-object-notification-values` :ref:`power-source-object-notification-values`
-- :numref:`thermal-zone-object-notification-values` :ref:`thermal-zone-object-notification-values`
-- :numref:`control-method-power-button-notification-values` :ref:`control-method-power-button-notification-values`
-- :numref:`control-method-sleep-button-notification-values` :ref:`control-method-sleep-button-notification-values`
-- :numref:`control-method-lid-notification-values` :ref:`control-method-lid-notification-values`
-- :numref:`nvdimm-root-device-notification-values` :ref:`nvdimm-root-device-notification-values`
-- :numref:`nvdimm-device-notification-values` :ref:`nvdimm-device-notification-values`
-- :numref:`processor-device-notification-values` :ref:`processor-device-notification-values`
-- :numref:`user-presence-device-notification-values` :ref:`user-presence-device-notification-values`
-- :numref:`ambient-light-sensor-device-notification-values` :ref:`ambient-light-sensor-device-notification-values`
-- :numref:`power-meter-object-notification-values` :ref:`power-meter-object-notification-values`
-- :numref:`processor-aggregator-device-notification-values` :ref:`processor-aggregator-device-notification-values`
-- :numref:`error-device-notification-values` :ref:`error-device-notification-values`
-- :numref:`fan-device-notification-values` :ref:`fan-device-notification-values`
-- :numref:`memory-device-notification-values` :ref:`memory-device-notification-values`
-- :numref:`acpi-device-ids` :ref:`acpi-device-ids`
-- :numref:`predefined-acpi-names` :ref:`predefined-acpi-names`
-- :numref:`predefined-object-names` :ref:`predefined-object-names`
-- :numref:`predefined-operating-system-vendor-string-prefixes` :ref:`predefined-operating-system-vendor-string-prefixes`
-- :numref:`standard-acpi-defined-feature-group-strings` :ref:`standard-acpi-defined-feature-group-strings`
-- :numref:`devicelockinfo-package-values` :ref:`devicelockinfo-package-values`
-
-.. chapter 6
-
-- :numref:`device-identification-objects-table` :ref:`device-identification-objects-table`
-- :numref:`adr-object-address-encodings` :ref:`adr-object-address-encodings`
-- :numref:`additional-language-id-alias-strings` :ref:`additional-language-id-alias-strings`
-- :numref:`buffer-0-return-value` :ref:`buffer-0-return-value`
-- :numref:`pld-back-panel-example-settings` :ref:`pld-back-panel-example-settings`
-- :numref:`device-configuration-objects-table` :ref:`device-configuration-objects-table`
-- :numref:`hpp-package-contents` :ref:`hpp-package-contents`
-- :numref:`pci-setting-record-content` :ref:`pci-setting-record-content`
-- :numref:`pci-x-setting-record-content` :ref:`pci-x-setting-record-content`
-- :numref:`pci-express-setting-record-content` :ref:`pci-express-setting-record-content`
-- :numref:`pci-express-descriptor-setting-record-content` :ref:`pci-express-descriptor-setting-record-content`
-- :numref:`pci-express-register-descriptor` :ref:`pci-express-register-descriptor`
-- :numref:`platform-wide-osc-capabilities-dword-2` :ref:`platform-wide-osc-capabilities-dword-2`
-- :numref:`ospm-usb-support-field` :ref:`ospm-usb-support-field`
-- :numref:`ospm-usb-control-field` :ref:`ospm-usb-control-field`
-- :numref:`mapping-fields` :ref:`mapping-fields`
-- :numref:`example-relative-distances-between-proximity-domains` :ref:`example-relative-distances-between-proximity-domains`
-- :numref:`example-system-locality-information-table` :ref:`example-system-locality-information-table`
-- :numref:`example-relative-distances-between-proximity-domains-5-node` :ref:`example-relative-distances-between-proximity-domains-5-node`
-- :numref:`device-insertion-removal-and-status-objects-table` :ref:`device-insertion-removal-and-status-objects-table`
-- :numref:`ost-source-event-codes` :ref:`ost-source-event-codes`
-- :numref:`general-processing-status-codes` :ref:`general-processing-status-codes`
-- :numref:`operating-system-shutdown-processing` :ref:`operating-system-shutdown-processing`
-- :numref:`ejection-request-ejection-processing` :ref:`ejection-request-ejection-processing`
-- :numref:`insertion-processing` :ref:`insertion-processing`
-- :numref:`small-resource-data-type-tag-bit-definitions` :ref:`small-resource-data-type-tag-bit-definitions`
-- :numref:`small-resource-items` :ref:`small-resource-items`
-- :numref:`irq-descriptor-definition` :ref:`irq-descriptor-definition`
-- :numref:`dma-descriptor-definition` :ref:`dma-descriptor-definition`
-- :numref:`start-dependent-functions-descriptor-definition` :ref:`start-dependent-functions-descriptor-definition`
-- :numref:`start-dependent-function-priority-byte-definition` :ref:`start-dependent-function-priority-byte-definition`
-- :numref:`end-dependent-functions-descriptor-definition` :ref:`end-dependent-functions-descriptor-definition`
-- :numref:`io-port-descriptor-definition` :ref:`io-port-descriptor-definition`
-- :numref:`fixed-location-io-port-descriptor-definition` :ref:`fixed-location-io-port-descriptor-definition`
-- :numref:`fixed-dma-resource-descriptor` :ref:`fixed-dma-resource-descriptor`
-- :numref:`vendor-defined-resource-descriptor-definition` :ref:`vendor-defined-resource-descriptor-definition`
-- :numref:`end-tag-definition` :ref:`end-tag-definition`
-- :numref:`large-resource-data-type-tag-bit-definitions` :ref:`large-resource-data-type-tag-bit-definitions`
-- :numref:`large-resource-items` :ref:`large-resource-items`
-- :numref:`24-bit-memory-range-descriptor-definition` :ref:`24-bit-memory-range-descriptor-definition`
-- :numref:`large-vendor-defined-resource-descriptor-definition` :ref:`large-vendor-defined-resource-descriptor-definition`
-- :numref:`32-bit-memory-range-descriptor-definition` :ref:`32-bit-memory-range-descriptor-definition`
-- :numref:`32-bit-Fixed-Location-Memory-Range-Descriptor-Definition` :ref:`32-bit-Fixed-Location-Memory-Range-Descriptor-Definition`
-- :numref:`Valid-Combination-of-Address-Space-Descriptor-Fields` :ref:`Valid-Combination-of-Address-Space-Descriptor-Fields`
-- :numref:`Qword-Address-Space-Descriptor-Definition` :ref:`Qword-Address-Space-Descriptor-Definition`
-- :numref:`Dword-address-space-descriptor-definition` :ref:`Dword-address-space-descriptor-definition`
-- :numref:`Word-address-space-descriptor-definition` :ref:`Word-address-space-descriptor-definition`
-- :numref:`Extended-Address-Space-Descriptor-Definition` :ref:`Extended-Address-Space-Descriptor-Definition`
-- :numref:`memory-resource-flag-resource-type-0-definitions` :ref:`memory-resource-flag-resource-type-0-definitions`
-- :numref:`io-resource-flag-resource-type-1-definitions` :ref:`io-resource-flag-resource-type-1-definitions`
-- :numref:`bus-number-range-resource-flag-resource-type-2-definitions` :ref:`bus-number-range-resource-flag-resource-type-2-definitions`
-- :numref:`extended-interrupt-descriptor-definition` :ref:`extended-interrupt-descriptor-definition`
-- :numref:`Generic-Register-Descriptor-Definition` :ref:`Generic-Register-Descriptor-Definition`
-- :numref:`gpio-connection-descriptor-definition` :ref:`gpio-connection-descriptor-definition`
-- :numref:`genericserialbus-connection-descriptors-table` :ref:`genericserialbus-connection-descriptors-table`
-- :numref:`i2c-serial-bus-connection-descriptor-table` :ref:`i2c-serial-bus-connection-descriptor-table`
-- :numref:`spi-serial-bus-connection-descriptor-table` :ref:`spi-serial-bus-connection-descriptor-table`
-- :numref:`uart-serial-bus-connection-descriptor-table` :ref:`uart-serial-bus-connection-descriptor-table`
-- :numref:`csi2-connection-resource-descriptor-table` :ref:`csi2-connection-resource-descriptor-table`
-- :numref:`pin-function-description-definition` :ref:`pin-function-description-definition`
-- :numref:`pin-configuration-descriptor-definition` :ref:`pin-configuration-descriptor-definition`
-- :numref:`pin-group-descriptor-definition` :ref:`pin-group-descriptor-definition`
-- :numref:`pin-group-function-descriptor-definition` :ref:`pin-group-function-descriptor-definition`
-- :numref:`pin-group-configuration-descriptor-description` :ref:`pin-group-configuration-descriptor-description`
-- :numref:`other-objects-and-methods` :ref:`other-objects-and-methods`
-- :numref:`ospm-ini-object-actions` :ref:`ospm-ini-object-actions`
-- :numref:`nvdimm-label-methods-table` :ref:`nvdimm-label-methods-table`
-- :numref:`lsi-return-package-values` :ref:`lsi-return-package-values`
-- :numref:`lsr-return-package-values` :ref:`lsr-return-package-values`
-- :numref:`cbr-return-package-values`, :ref:`cbr-return-package-values`
-
-.. chapter 7
-
-- :numref:`power-resource-object-provisions-for-information-and-control` :ref:`power-resource-object-provisions-for-information-and-control`
-- :numref:`power-resource-methods` :ref:`power-resource-methods`
-- :numref:`device-power-management-child-objects` :ref:`device-power-management-child-objects`
-- :numref:`psc-device-state-codes` :ref:`psc-device-state-codes`
-- :numref:`power-resource-requirements-package` :ref:`power-resource-requirements-package`
-- :numref:`s1-action-result-table` :ref:`s1-action-result-table`
-- :numref:`s2-action-result-table` :ref:`s2-action-result-table`
-- :numref:`s3-action-result-table` :ref:`s3-action-result-table`
-- :numref:`s4-action-result-table` :ref:`s4-action-result-table`
-- :numref:`bios-supplied-control-methods-for-system-level-functions` :ref:`bios-supplied-control-methods-for-system-level-functions`
-- :numref:`system-state-package` :ref:`system-state-package`
-
-.. chapter 8
-
-- :numref:`cstate-tstate-pstate-coordination-types` :ref:`cstate-tstate-pstate-coordination-types`
-- :numref:`cstate-package-values` :ref:`cstate-package-values`
-- :numref:`cstatedependency-package-values` :ref:`cstatedependency-package-values`
-- :numref:`processor-container-device-objects` :ref:`processor-container-device-objects`
-- :numref:`valid-local-state-combinations-in-preceding-example-system` :ref:`valid-local-state-combinations-in-preceding-example-system`
-- :numref:`os-initiated-flow` :ref:`os-initiated-flow`
-- :numref:`example-of-incorrect-platform-state-without-dependency-check` :ref:`example-of-incorrect-platform-state-without-dependency-check`
-- :numref:`os-initiated-request-semantics-with-dependency-check` :ref:`os-initiated-request-semantics-with-dependency-check`
-- :numref:`example-of-incorrect-platform-state-without-hierarchy-parameter` :ref:`example-of-incorrect-platform-state-without-hierarchy-parameter`
-- :numref:`os-initiated-request-semantics-with-hierarchy-parameter` :ref:`os-initiated-request-semantics-with-hierarchy-parameter`
-- :numref:`local-power-states-for-the-parent-processor-or-processor-container` :ref:`local-power-states-for-the-parent-processor-or-processor-container`
-- :numref:`extended-lpi-fields-table` :ref:`extended-lpi-fields-table`
-- :numref:`flags-for-lpi-states` :ref:`flags-for-lpi-states`
-- :numref:`enabled-parent-state-values-for-example-system` :ref:`enabled-parent-state-values-for-example-system`
-- :numref:`entry-method-example` :ref:`entry-method-example`
-- :numref:`rdi-package-return-values` :ref:`rdi-package-return-values`
-- :numref:`ptc-package-values` :ref:`ptc-package-values`
-- :numref:`tstate-package-values` :ref:`tstate-package-values`
-- :numref:`tstatedependency-package-values` :ref:`tstatedependency-package-values`
-- :numref:`pct-package-values` :ref:`pct-package-values`
-- :numref:`pstate-package-values` :ref:`pstate-package-values`
-- :numref:`pstatedependency-package-values` :ref:`pstatedependency-package-values`
-- :numref:`continuous performance-control-package-values` :ref:`continuous performance-control-package-values`
-- :numref:`performance-limited-register-status-bits` :ref:`performance-limited-register-status-bits`
-- :numref:`pcc-command-codes-used-by-collaborative-processor-performance-control` :ref:`pcc-command-codes-used-by-collaborative-processor-performance-control`
-- :numref:`processor-aggregator-device-objects` :ref:`processor-aggregator-device-objects`
-
-.. chapter 9
-
-- :numref:`system-indicator-control-methods` :ref:`system-indicator-control-methods`
-- :numref:`control-method-ambient-light-sensor-device` :ref:`control-method-ambient-light-sensor-device`
-- :numref:`control-method-lid-device-definition` :ref:`control-method-lid-device-definition`
-- :numref:`ata-specific-objects` :ref:`ata-specific-objects`
-- :numref:`gtm-method-result-codes` :ref:`gtm-method-result-codes`
-- :numref:`tape-presence` :ref:`tape-presence`
-- :numref:`acpi-floppy-drive-information` :ref:`acpi-floppy-drive-information`
-- :numref:`mbm-package-details` :ref:`mbm-package-details`
-- :numref:`msm-result-encoding` :ref:`msm-result-encoding`
-- :numref:`memory-device-_osc-capabilities-dword-number-2` :ref:`memory-device-_osc-capabilities-dword-number-2`
-- :numref:`upc-return-package-values` :ref:`upc-return-package-values`
-- :numref:`user-presence-detection-device-table` :ref:`user-presence-detection-device-table`
-- :numref:`time-and-alarm-device-table` :ref:`time-and-alarm-device-table`
-- :numref:`generic-buttons-device-child-objects` :ref:`generic-buttons-device-child-objects`
-- :numref:`usage-types-and-interrupt-polarity` :ref:`usage-types-and-interrupt-polarity`
-- :numref:`common-hid-button-usages` :ref:`common-hid-button-usages`
-- :numref:`nvdimm-root-device-function-index` :ref:`nvdimm-root-device-function-index`
-- :numref:`status-and-extended-status-field-generic-interpretations` :ref:`status-and-extended-status-field-generic-interpretations`
-- :numref:`query-ars-capabilities-input-buffer` :ref:`query-ars-capabilities-input-buffer`
-- :numref:`query-ars-capabilities-output-buffer` :ref:`query-ars-capabilities-output-buffer`
-- :numref:`start-ars-input-buffer` :ref:`start-ars-input-buffer`
-- :numref:`start-ars-output-buffer` :ref:`start-ars-output-buffer`
-- :numref:`query-ars-status-output-buffer` :ref:`query-ars-status-output-buffer`
-- :numref:`ars-data` :ref:`ars-data`
-- :numref:`ars-error-record-format` :ref:`ars-error-record-format`
-- :numref:`clear-uncorrectable-error-input-buffer` :ref:`clear-uncorrectable-error-input-buffer`
-- :numref:`clear-uncorrectable-error-output-buffer` :ref:`clear-uncorrectable-error-output-buffer`
-- :numref:`translate-spa-input-payload-format` :ref:`translate-spa-input-payload-format`
-- :numref:`translate-spa-output-payload-format` :ref:`translate-spa-output-payload-format`
-- :numref:`translate-spa-translated-nvdimm-device-list-output-payload-format` :ref:`translate-spa-translated-nvdimm-device-list-output-payload-format`
-- :numref:`ars-error-inject-input-format` :ref:`ars-error-inject-input-format`
-- :numref:`ars-error-inject-output-format` :ref:`ars-error-inject-output-format`
-- :numref:`ars-error-inject-clear-input-format` :ref:`ars-error-inject-clear-input-format`
-- :numref:`ars-error-inject-clear-output-format` :ref:`ars-error-inject-clear-output-format`
-- :numref:`ars-error-inject-status-query-output-format` :ref:`ars-error-inject-status-query-output-format`
-- :numref:`ars-error-inject-status-query-error-record-format` :ref:`ars-error-inject-status-query-error-record-format`
-- :numref:`ars-error-inject-options-support` :ref:`ars-error-inject-options-support`
-- :numref:`nvdimm-device-method-return-status-code` :ref:`nvdimm-device-method-return-status-code`
-- :numref:`nch-return-value` :ref:`nch-return-value`
-- :numref:`nbs-return-value` :ref:`nbs-return-value`
-- :numref:`nic-output-buffer` :ref:`nic-output-buffer`
-- :numref:`nih-input-buffer` :ref:`nih-input-buffer`
-- :numref:`nih-output-buffer` :ref:`nih-output-buffer`
-- :numref:`nig-output-buffer` :ref:`nig-output-buffer`
-
-.. chapter 10
-
-- :numref:`example-smbus-device-slave-addresses` :ref:`example-smbus-device-slave-addresses`
-- :numref:`smart-battery-objects-table` :ref:`smart-battery-objects-table`
-- :numref:`battery-control-methods-table` :ref:`battery-control-methods-table`
-- :numref:`bif-return-package-values` :ref:`bif-return-package-values`
-- :numref:`bix-return-package-values` :ref:`bix-return-package-values`
-- :numref:`bmd-return-package-values` :ref:`bmd-return-package-values`
-- :numref:`bpc-return-package-values` :ref:`bpc-return-package-values`
-- :numref:`battery-power-threshold-support-capability` :ref:`battery-power-threshold-support-capability`
-- :numref:`bps-return-package-values-table` :ref:`bps-return-package-values-table`
-- :numref:`bst-return-package-values` :ref:`bst-return-package-values`
-- :numref:`control-method-battery-osc-capabilities-dword2-bit-definitions` :ref:`control-method-battery-osc-capabilities-dword2-bit-definitions`
-- :numref:`power-source-objects` :ref:`power-source-objects`
-- :numref:`pif-method-result-codes` :ref:`pif-method-result-codes`
-- :numref:`power-meter-objects` :ref:`power-meter-objects`
-- :numref:`pmc-method-result-codes` :ref:`pmc-method-result-codes`
-- :numref:`wireless-power-calibration` :ref:`wireless-power-calibration`
-- :numref:`wireless-power-control-notification-values` :ref:`wireless-power-control-notification-values`
+- :numref:`usage-of-memory-attribute-definitions` :ref:`usage-of-memory-attribute-definitions`
 
 
-.. chapter 11
+**Chapter 5**
 
-- :numref:`fan-specific-objects` :ref:`fan-specific-objects`
-- :numref:`fif-package-details` :ref:`fif-package-details`
-- :numref:`fps-fanpstate-package-details` :ref:`fps-fanpstate-package-details`
-- :numref:`fst-package-details` :ref:`fst-package-details`
-- :numref:`thermal-objects-table` :ref:`thermal-objects-table`
-- :numref:`thermal-relationship-package-values-1` :ref:`thermal-relationship-package-values-1`
-- :numref:`thermal-relationship-package-values-2` :ref:`thermal-relationship-package-values-2`
+- :numref:`legacy-mbr` :ref:`legacy-mbr`
+- :numref:`legacy-mbr-partition-record` :ref:`legacy-mbr-partition-record`
+- :numref:`protective-mbr-1` :ref:`protective-mbr-1`
+- :numref:`protective-mbr-partition-record-protecting-the-entire-disk` :ref:`protective-mbr-partition-record-protecting-the-entire-disk`
+- :numref:`gpt-partition-entry` :ref:`gpt-partition-entry`
+- :numref:`defined-gpt-partition-entry-partition-type-guids` :ref:`defined-gpt-partition-entry-partition-type-guids`
+- :numref:`defined-gpt-partition-entry-attributes` :ref:`defined-gpt-partition-entry-attributes`
 
-.. chapter 12
+**Chapter 6**
 
-- :numref:`read-only-register-table` :ref:`read-only-register-table`
-- :numref:`embedded-controller-commands` :ref:`embedded-controller-commands`
-- :numref:`events-for-which-embedded-controller-must-generate-scis` :ref:`events-for-which-embedded-controller-must-generate-scis`
-- :numref:`read-command-3-bytes` :ref:`read-command-3-bytes`
-- :numref:`write-command-3-bytes` :ref:`write-command-3-bytes`
-- :numref:`query-command-2-bytes` :ref:`query-command-2-bytes`
-- :numref:`burst-enable-command-2-bytes` :ref:`burst-enable-command-2-bytes`
-- :numref:`burst-disable-command-1-byte` :ref:`burst-disable-command-1-byte`
-- :numref:`status-register-smb-sts` :ref:`status-register-smb-sts`
-- :numref:`smbus-status-codes` :ref:`smbus-status-codes`
-- :numref:`protocol-register-smb-prtcl-table` :ref:`protocol-register-smb-prtcl-table`
-- :numref:`address-register-smb-addr-table` :ref:`address-register-smb-addr-table`
-- :numref:`command-regisgter-smb-cmd-table` :ref:`command-regisgter-smb-cmd-table`
-- :numref:`data-register-array-smb-data-i-0-31` :ref:`data-register-array-smb-data-i-0-31`
-- :numref:`block-count-register-smb-bcnt` :ref:`block-count-register-smb-bcnt`
-- :numref:`alarm-address-register-smb-alrm-addr-table` :ref:`alarm-address-register-smb-alrm-addr-table`
-- :numref:`alarm-data-registers-smb-alrm-data-0-smb-alrm-data-1` :ref:`alarm-data-registers-smb-alrm-data-0-smb-alrm-data-1`
-- :numref:`smb-ec-interface` :ref:`smb-ec-interface`
-- :numref:`embedded-controller-device-object-control-methods` :ref:`embedded-controller-device-object-control-methods`
-- :numref:`ec-smbus-hc-device-objects` :ref:`ec-smbus-hc-device-objects`
+**Chapter 7**
 
-.. chapter 13
+- :numref:`event-timer-and-task-priority-functions` :ref:`event-timer-and-task-priority-functions`
+- :numref:`tpl-usage` :ref:`tpl-usage`
+- :numref:`tpl-restrictions` :ref:`tpl-restrictions`
+- :numref:`memory-allocation-functions` :ref:`memory-allocation-functions`
+- :numref:`memory-type-usage-before-exitbootservices` :ref:`memory-type-usage-before-exitbootservices`
+- :numref:`memory-type-usage-after-exitbootservices` :ref:`memory-type-usage-after-exitbootservices`
+- :numref:`protocol-interface-functions` :ref:`protocol-interface-functions`
+- :numref:`image-type-differences-summary` :ref:`image-type-differences-summary`
+- :numref:`image-functions` :ref:`image-functions`
+- :numref:`miscellaneous-boot-services-functions` :ref:`miscellaneous-boot-services-functions`
 
-- :numref:`smbus-protocol-types` :ref:`smbus-protocol-types`
+**Chapter 8**
 
-.. chapter 14
+- :numref:`rules-for-reentry-into-runtime-services` :ref:`rules-for-reentry-into-runtime-services`
+- :numref:`rules-for-reentry-into-runtime-services` :ref:`rules-for-reentry-into-runtime-services`
+- :numref:`functions-that-may-be-called-after-machine-check-init-and-nmi` :ref:`functions-that-may-be-called-after-machine-check-init-and-nmi`
+- :numref:`variable-services-functions` :ref:`variable-services-functions`
+- :numref:`hardware-error-record-persistence-variables` :ref:`hardware-error-record-persistence-variables`
+- :numref:`time-services-functions` :ref:`time-services-functions`
+- :numref:`virtual-memory-functions` :ref:`virtual-memory-services`
+- :numref:`miscellaneous-runtime-services-1` :ref:`miscellaneous-runtime-services-1`
+- :numref:`flag-firmware-behavior` :ref:`flag-firmware-behavior`
+- :numref:`variables-using-efi-capsule-report-guid` :ref:`variables-using-efi-capsule-report-guid`
 
-- :numref:`platform-communications-channel-table-pcct` :ref:`platform-communications-channel-table-pcct`
-- :numref:`platform-communications-channel-global-flags-table` :ref:`platform-communications-channel-global-flags-table`
-- :numref:`generic-pcc-subspace-structure` :ref:`generic-pcc-subspace-structure`
-- :numref:`pcc-subspace-structure-type-0-generic-communications-subspace` :ref:`pcc-subspace-structure-type-0-generic-communications-subspace`
-- :numref:`pcc-subspace-structure-type-1-hw-reduced-communications-subspace` :ref:`pcc-subspace-structure-type-1-hw-reduced-communications-subspace`
-- :numref:`pcc-subspace-structure-type-2-hw-reduced-communications-subspace` :ref:`pcc-subspace-structure-type-2-hw-reduced-communications-subspace`
-- :numref:`pcc-subspace-structure-type-3-and-type-4` :ref:`pcc-subspace-structure-type-3-and-type-4`
-- :numref:`hw-registers-based-communications-subspace-structure-type-5-table` :ref:`hw-registers-based-communications-subspace-structure-type-5-table`
-- :numref:`generic-communications-channel-shared-memory-region-table` :ref:`generic-communications-channel-shared-memory-region-table`
-- :numref:`generic-communications-channel-command-field-table` :ref:`generic-communications-channel-command-field-table`
-- :numref:`generic-communications-channel-status-field-table` :ref:`generic-communications-channel-status-field-table`
-- :numref:`master-slave-communications-channel-shared-memory-region` :ref:`master-slave-communications-channel-shared-memory-region`
-- :numref:`master-slave-communications-channel-flags` :ref:`master-slave-communications-channel-flags`
-- :numref:`reduced-pcc-subspace-shared-memory-region-table` :ref:`reduced-pcc-subspace-shared-memory-region-table` 
+**Chapter 9**
 
-.. chapter 15
 
-- :numref:`address-range-types` :ref:`address-range-types`
-- :numref:`input-to-the-int-15h-e820h-call` :ref:`input-to-the-int-15h-e820h-call`
-- :numref:`output-from-the-int-15h-e820h-call` :ref:`output-from-the-int-15h-e820h-call`
-- :numref:`address-range-descriptor-structure` :ref:`address-range-descriptor-structure`
-- :numref:`extended-attributes-for-address-range-descriptor-structure` :ref:`extended-attributes-for-address-range-descriptor-structure`
-- :numref:`uefi-memory-types-and-mapping-to-acpi-address-range-types` :ref:`uefi-memory-types-and-mapping-to-acpi-address-range-types`
-- :numref:`sample-memory-map` :ref:`sample-memory-map`
+**Chapter 10**
 
-.. chapter 18
+- :numref:`generic-device-path-node-structure` :ref:`generic-device-path-node-structure`
+- :numref:`device-path-end-structures` :ref:`device-path-end-structures`
+- :numref:`pci-device-path-1` :ref:`pci-device-path-1`
+- :numref:`pccard-device-path-1` :ref:`pccard-device-path-1`
+- :numref:`memory-mapped-device-path-1` :ref:`memory-mapped-device-path-1`
+- :numref:`vendor-defined-device-path` :ref:`vendor-defined-device-path`
+- :numref:`controller-device-path-1` :ref:`controller-device-path-1`
+- :numref:`bmc-device-path-1` :ref:`bmc-device-path-1`
+- :numref:`acpi-device-path-1` :ref:`acpi-device-path-1`
+- :numref:`expanded-acpi-device-path` :ref:`expanded-acpi-device-path`
+- :numref:`acpi-adr-device-path-1` :ref:`acpi-adr-device-path-1`
+- :numref:`nvdimm-device-path-1` :ref:`nvdimm-device-path-1`
+- :numref:`atapi-device-path-1` :ref:`atapi-device-path-1`
+- :numref:`scsi-device-path-1` :ref:`scsi-device-path-1`
+- :numref:`fibre-channel-device-path-1` :ref:`fibre-channel-device-path-1`
+- :numref:`fibre-channel-ex-device-path` :ref:`fibre-channel-ex-device-path`
+- :numref:`fibre-channel-ex-device-path-example` :ref:`fibre-channel-ex-device-path-example`
+- :numref:`1394-device-path-1` :ref:`1394-device-path-1`
+- :numref:`usb-device-paths-1` :ref:`usb-device-paths-1`
+- :numref:`usb-device-path-examples` :ref:`usb-device-path-examples`
+- :numref:`another-usb-device-path-example` :ref:`another-usb-device-path-example`
+- :numref:`sata-device-path-1` :ref:`sata-device-path-1`
+- :numref:`usb-wwid-device-path` :ref:`usb-wwid-device-path`
+- :numref:`device-logical-unit-1` :ref:`device-logical-unit-1`
+- :numref:`usb-class-device-path` :ref:`usb-class-device-path`
+- :numref:`i2o-device-path-1` :ref:`i2o-device-path-1`
+- :numref:`mac-address-device-path-1` :ref:`mac-address-device-path-1`
+- :numref:`ipv4-device-path-1` :ref:`ipv4-device-path-1`
+- :numref:`ipv6-device-path-1` :ref:`ipv6-device-path-1`
+- :numref:`infiniband-device-path-1` :ref:`infiniband-device-path-1`
+- :numref:`uart-device-path-1` :ref:`uart-device-path-1`
+- :numref:`vendor-defined-messaging-device-path-1` :ref:`vendor-defined-messaging-device-path-1`
+- :numref:`uart-flow-control-messaging-device-path` :ref:`uart-flow-control-messaging-device-path`
+- :numref:`sas-messaging-device-path-structure` :ref:`sas-messaging-device-path-structure`
+- :numref:`sas-extended-messaging-device-path-structure` :ref:`sas-extended-messaging-device-path-structure`
+- :numref:`iscsi-device-path-1` :ref:`iscsi-device-path-1`
+- :numref:`ipv4-configuration` :ref:`ipv4-configuration`
+- :numref:`ipv6-configuration` :ref:`ipv6-configuration`
+- :numref:`nvm-express-namespace-device-path-1` :ref:`nvm-express-namespace-device-path-1`
+- :numref:`uri-device-path` :ref:`uri-device-path`
+- :numref:`ufs-device-path` :ref:`ufs-device-path`
+- :numref:`sd-device-path` :ref:`sd-device-path`
+- :numref:`efi-bluetooth-device-path-1` :ref:`efi-bluetooth-device-path-1`
+- :numref:`wifi-device-path` :ref:`wifi-device-path`
+- :numref:`emmc-device-path` :ref:`emmc-device-path`
+- :numref:`efi-bluetoothle-device-path-1` :ref:`efi-bluetoothle-device-path-1`
+- :numref:`dns-device-path-1` :ref:`dns-device-path-1`
+- :numref:`nvdimm-namespace-device-path` :ref:`nvdimm-namespace-device-path`
+- :numref:`hard-drive-media-device-path` :ref:`hard-drive-media-device-path`
+- :numref:`cd-rom-media-device-path-1` :ref:`cd-rom-media-device-path-1`
+- :numref:`vendor-defined-media-device-path-1` :ref:`vendor-defined-media-device-path-1`
+- :numref:`file-path-media-device-path-1` :ref:`file-path-media-device-path-1`
+- :numref:`media-protocol-media-device-path` :ref:`media-protocol-media-device-path`
+- :numref:`piwg-firmware-file-device-path-1` :ref:`piwg-firmware-file-device-path-1`
+- :numref:`piwg-firmware-volume-device-path-1` :ref:`piwg-firmware-volume-device-path-1`
+- :numref:`relative-offset-range-1` :ref:`relative-offset-range-1`
+- :numref:`ram-disk-device-path` :ref:`ram-disk-device-path`
+- :numref:`bios-boot-specification-device-path-1` :ref:`bios-boot-specification-device-path-1`
+- :numref:`acpi-crs-to-efi-device-path-mapping` :ref:`acpi-crs-to-efi-device-path-mapping`
+- :numref:`efi-device-path-option-parameter-values` :ref:`efi-device-path-option-parameter-values`
+- :numref:`device-node-table` :ref:`device-node-table`
 
-- :numref:`boot-error-record-table-bert` :ref:`boot-error-record-table-bert`
-- :numref:`hardware-error-source-table-hest` :ref:`hardware-error-source-table-hest`
-- :numref:`ia-32-architecture-machine-check-exception-structure` :ref:`ia-32-architecture-machine-check-exception-structure`
-- :numref:`ia-32-architecture-machine-check-error-bank-structure` :ref:`ia-32-architecture-machine-check-error-bank-structure`
-- :numref:`ia-32-architecture-corrected-machine-check-structure` :ref:`ia-32-architecture-corrected-machine-check-structure`
-- :numref:`ia-32-architecture-nmi-error-structure` :ref:`ia-32-architecture-nmi-error-structure`
-- :numref:`pci-express-root-port-aer-structure-table` :ref:`pci-express-root-port-aer-structure-table`
-- :numref:`pci-express-device-aer-structure-table` :ref:`pci-express-device-aer-structure-table`
-- :numref:`pci-express-pcix-bridge-aer-structure-table` :ref:`pci-express-pcix-bridge-aer-structure-table`
-- :numref:`generic-hardware-error-source-structure` :ref:`generic-hardware-error-source-structure`
-- :numref:`generic-error-status-block` :ref:`generic-error-status-block`
-- :numref:`generic-error-data-entry` :ref:`generic-error-data-entry`
-- :numref:`generic-hardware-error-source-version-2-ghesv2-structure` :ref:`generic-hardware-error-source-version-2-ghesv2-structure`
-- :numref:`hardware-error-notification-structure` :ref:`hardware-error-notification-structure`
-- :numref:`ia32-architecture-deferred-machine-check-structure` :ref:`ia32-architecture-deferred-machine-check-structure`
-- :numref:`error-record-serialization-table` :ref:`error-record-serialization-table`
-- :numref:`error-record-serialization-actions-table` :ref:`error-record-serialization-actions-table`
-- :numref:`command-status-serialization-actions` :ref:`command-status-serialization-actions`
-- :numref:`serialization-instruction-entry` :ref:`serialization-instruction-entry`
-- :numref:`serialization-instructions` :ref:`serialization-instructions`
-- :numref:`instruction-flags` :ref:`instruction-flags`
-- :numref:`error-record-serialization-info` :ref:`error-record-serialization-info`
-- :numref:`error-injection-table` :ref:`error-injection-table`
-- :numref:`error-injection-actions` :ref:`error-injection-actions`
-- :numref:`injection-instruction-entry` :ref:`injection-instruction-entry`
-- :numref:`instruction-flags-table` :ref:`instruction-flags-table`
-- :numref:`injection-instructions-table` :ref:`injection-instructions-table`
-- :numref:`command-status-definition` :ref:`command-status-definition`
-- :numref:`error-type-definition` :ref:`error-type-definition`
-- :numref:`set_error_type_with_address-data-structure` :ref:`set_error_type_with_address-data-structure`
-- :numref:`vendor-error-type-extension-structure` :ref:`vendor-error-type-extension-structure`
-- :numref:`trigger-error-action` :ref:`trigger-error-action`
+**Chapter 11**
 
-.. chapter 19
 
-- :numref:`asl-grammar-notation-table` :ref:`asl-grammar-notation-table`
-- :numref:`named-object-reference-encodings` :ref:`named-object-reference-encodings`
-- :numref:`definition-block-name-modifier-encodings` :ref:`definition-block-name-modifier-encodings`
-- :numref:`asl-escape-sequences` :ref:`asl-escape-sequences`
-- :numref:`summary-of-asl-data-types` :ref:`summary-of-asl-data-types`
-- :numref:`data-types-and-type-conversions-table` :ref:`data-types-and-type-conversions-table`
-- :numref:`object-conversion-rules` :ref:`object-conversion-rules`
-- :numref:`object-storing-and-copying-rules` :ref:`object-storing-and-copying-rules`
-- :numref:`reading-from-argx-objects` :ref:`reading-from-argx-objects`
-- :numref:`writing-to-argx-objects` :ref:`writing-to-argx-objects`
-- :numref:`reading-from-localx-objects` :ref:`reading-from-localx-objects`
-- :numref:`writing-to-localx-objects` :ref:`writing-to-localx-objects`
-- :numref:`reading-from-named-objects` :ref:`reading-from-named-objects`
-- :numref:`writing-to-named-objects` :ref:`writing-to-named-objects`
-- :numref:`asl-operators-summary-list` :ref:`asl-operators-summary-list`
-- :numref:`asl-compiler-controls` :ref:`asl-compiler-controls`
-- :numref:`acpi-table-management` :ref:`acpi-table-management`
-- :numref:`misc-named-object-creation` :ref:`misc-named-object-creation`
-- :numref:`operation-regions-and-fields` :ref:`operation-regions-and-fields`
-- :numref:`buffer-fields` :ref:`buffer-fields`
-- :numref:`synchronization` :ref:`synchronization`
-- :numref:`object-references` :ref:`object-references`
-- :numref:`integer-arithmetic` :ref:`integer-arithmetic`
-- :numref:`logical-operators` :ref:`logical-operators`
-- :numref:`method-execution-control` :ref:`method-execution-control`
-- :numref:`data-type-conversion-and-manipulation` :ref:`data-type-conversion-and-manipulation`
-- :numref:`resource-descriptor-macros` :ref:`resource-descriptor-macros`
-- :numref:`constants` :ref:`constants`
-- :numref:`control-method-objects` :ref:`control-method-objects`
-- :numref:`concatenate-data-types` :ref:`concatenate-data-types`
-- :numref:`concatenate-object-types` :ref:`concatenate-object-types`
-- :numref:`debug-object-display-formats` :ref:`debug-object-display-formats`
-- :numref:`field-unit-list-entries` :ref:`field-unit-list-entries`
-- :numref:`operationregion-address-spaces-and-access-types` :ref:`operationregion-address-spaces-and-access-types`
-- :numref:`match-term-operator-meanings` :ref:`match-term-operator-meanings`
-- :numref:`values-returned-by-the-objecttype-operator` :ref:`values-returned-by-the-objecttype-operator`
-- :numref:`pin-configuration-types-and-values` :ref:`pin-configuration-types-and-values`
-- :numref:`pin-group-configuration-types-and-values` :ref:`pin-group-configuration-types-and-values`
-- :numref:`pld-keywords-and-assignment-types` :ref:`pld-keywords-and-assignment-types`
-- :numref:`pld-keywords-and-assignable-string-values` :ref:`pld-keywords-and-assignable-string-values`
-- :numref:`uuid-buffer-format` :ref:`uuid-buffer-format`
-- :numref:`UARTSerialBusV2-table` :ref:`UARTSerialBusV2-table`
+**Chapter 12**
 
-.. chapter 20
+- :numref:`supported-unicode-control-characters` :ref:`supported-unicode-control-characters`
+- :numref:`efi-scan-codes-for-efi-simple-text-input-protocol` :ref:`efi-scan-codes-for-efi-simple-text-input-protocol`
+- :numref:`efi-scan-codes-for-efi-simple-text-input-ex-protocol` :ref:`efi-scan-codes-for-efi-simple-text-input-ex-protocol`
+- :numref:`efi-cursor-location-advance-rules` :ref:`efi-cursor-location-advance-rules`
+- :numref:`ps2-mouse-device-path` :ref:`ps2-mouse-device-path`
+- :numref:`serial-mouse-device-path` :ref:`serial-mouse-device-path`
+- :numref:`usb-mouse-device-path` :ref:`usb-mouse-device-path`
+- :numref:`blt-operation-table` :ref:`blt-operation-table`
+- :numref:`attributes-definition-table` :ref:`attributes-definition-table`
 
-- :numref:`aml-grammar-notation-conventions` :ref:`aml-grammar-notation-conventions`
-- :numref:`aml-byte-stream-byte-values-table` :ref:`aml-byte-stream-byte-values-table`
+**Chapter 13**
 
-.. Appendix A
+- :numref:`tape-header-formats` :ref:`tape-header-formats`
+- :numref:`pata-device-mapping-to-ports-and-portmultiplier-ports` :ref:`pata-device-mapping-to-ports-and-portmultiplier-ports`
+- :numref:`special-programming-considerations` :ref:`special-programming-considerations`
 
-- :ref:`Table A-1: Default Power State Definitions<default-device-class>`
-- :ref:`Table A-2: Default Power Management Policy<default-power-management-policy>`
-- :ref:`Table A-3: Audio Device Power State Definitions<audio-device-class>`
-- :ref:`Table A-4: Audio Device Power Management Policy<audio-device-power-management-policy>`
-- :ref:`Table A-5: COM Port Device Power State Definitions<com-port-power-state-definitions>`
-- :ref:`Table A-6: COM Port Device Power Management Policy<com-port-power-management-policy>`
-- :ref:`Table A-7: CRT Monitors Power State Definitions<crt-monitors-power-state-definitions>`
-- :ref:`Table A-8: Internal Flat Panel Displays Power State Definitions<internal-flat-panel-displays-power-state-definitions>`
-- :ref:`Table A-9: External Digital Displays Power State Definitions<external-digital-displays-power-state-definitions>`
-- :ref:`Table A-10: Standard TV Devices and Analog HDTVs Power State Definitions<standard-tv-devices-and-analong-hdtvs-power-state-definitions>`
-- :ref:`Table A-11: Other (new) Full Screen Display Devices Power State Definitions<other-new-full-screen-display-devices>`
-- :ref:`Table A-12: Video Controllers (Graphics Adapters) Power State Definitions<video-controllers-power-state-definitions>`
-- :ref:`Table A-13: Display Device Power Management Policy<display-device-power-management-policy>`
-- :ref:`Table A-14: Input Device Power State Definitions<input-device-power-state-definitions>`
-- :ref:`Table A-15: Input Device Power Management Policy<input-device-power-management-policy>`
-- :ref:`Table A-16: Modem Device Power State Definitions<modem-device-power-state-definitions>`
-- :ref:`Table A-17: Modem Device Power Management Policy<modem-device-power-management-policy>`
-- :ref:`Table A-18: Network Device Power State Definitions<network-device-power-state-definitions>`
-- :ref:`Table A-19: Network Device Power Management Policy<network-device-power-management-policy>`
-- :ref:`Table A-20: PC Card Controller Power State Definitions<pc-card-controller-device-power-state-definitions>`
-- :ref:`Table A-21: PC Card Controller Power Management Policy<pc-card-controller-device-power-management-policy>`
-- :ref:`Table A-22: Hard Disk, CD-ROM and IDE/ATAPI Removable Storage Devices Power State Definitions<storage-device-power-state-definitions>`
-- :ref:`Table A-23: Floppy Disk Devices Power State Definitions<storage-device-power-state-definitions>`
-- :ref:`Table A-24: IDE Channel Devices Power State Definitions<storage-device-power-state-definitions>`
-- :ref:`Table A-25: Hard Disk, Floppy Disk, CD-ROM and IDE/ATAPI Removable Storage Devices Power Management Policy<storage-device-power-management-policy>`
-- :ref:`Table A-26: IDE Channel Devices Power Management Policy<storage-device-power-management-policy>`
+**Chapter 14**
 
-.. Appendix B
+- :numref:`pci-configuration-address` :ref:`pci-configuration-address`
+- :numref:`qword-address-space-descriptor-1` :ref:`qword-address-space-descriptor-1`
+- :numref:`end-tag-1` :ref:`end-tag-1`
+- :numref:`pci-root-bridge-device-path-for-a-desktop-system` :ref:`pci-root-bridge-device-path-for-a-desktop-system`
+- :numref:`pci-root-bridge-device-path-for-bridge-0-in-server-system` :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-system`
+- :numref:`pci-root-bridge-device-path-for-bridge-1-in-server-system` :ref:`pci-root-bridge-device-path-for-bridge-1-in-server-system`
+- :numref:`pci-root-bridge-device-path-for-bridge-2-in-server-system` :ref:`pci-root-bridge-device-path-for-bridge-2-in-server-system`
+- :numref:`pci-root-bridge-device-path-for-bridge-3-in-server-system` :ref:`pci-root-bridge-device-path-for-bridge-3-in-server-system`
+- :numref:`qword-address-space-descriptor-2` :ref:`qword-address-space-descriptor-2`
+- :numref:`end-tag-2` :ref:`end-tag-2`
+- :numref:`pci-device-7-function-0-on-pci-root-bridge-0` :ref:`pci-device-7-function-0-on-pci-root-bridge-0`
+- :numref:`pci-device-7-function-0-behind-pci-to-pcibridge` :ref:`pci-device-7-function-0-behind-pci-to-pcibridge`
+- :numref:`standard-pci-expansion-rom-header` :ref:`standard-pci-expansion-rom-header`
+- :numref:`pci-expansion-rom-code-types` :ref:`pci-expansion-rom-code-types`
+- :numref:`efi-pci-expansion-rom-header` :ref:`efi-pci-expansion-rom-header`
+- :numref:`device-path-for-an-efi-driver-loaded-from-pci-option-rom` :ref:`device-path-for-an-efi-driver-loaded-from-pci-option-rom`
+- :numref:`recommended-pci-device-driver-layout` :ref:`recommended-pci-device-driver-layout`
 
-- :ref:`Table B-1: Video Extension Object Requirements<video-extension-object-requirements>`
-- :ref:`Table B-2: Video Output Device Attributes<video-output-device-attributes>`
-- :ref:`Table B-3: Example Device IDs<example-device-ids>`
-- :ref:`Table B-4: Notifications for Display Devices<notifications-for-display-devices>`
-- :ref:`Table B-5: Output Device Status<dcs-return-the-status-of-output-device>`
-- :ref:`Table B-6: Device State for \_DGS<dgs-query-graphics-state>`
-- :ref:`Table B-7: Device State for \_DSS<dss-device-set-state>`
-- :ref:`Table B-8: Notification Values for Output Devices<notifications-specific-to-output-devices>`
+
+**Chapter 15**
+
+- :numref:`scsi-device-path-examples` :ref:`scsi-device-path-examples`
+- :numref:`atapi` :ref:`atapi`
+- :numref:`fibre-channel-device-path-examples` :ref:`fibre-channel-device-path-examples`
+- :numref:`infiniband` :ref:`infiniband`
+- :numref:`single-channel-pci-scsi-controller-behind-a-pci-bridge` :ref:`single-channel-pci-scsi-controller-behind-a-pci-bridge`
+- :numref:`channel-3-pci-scsi-controller-behind-a-pci-bridge` :ref:`channel-3-pci-scsi-controller-behind-a-pci-bridge`
+
+**Chapter 16**
+
+**Chapter 17**
+
+- :numref:`usb-hub-port-status-bitmap` :ref:`usb-hub-port-status-bitmap`
+- :numref:`hub-port-change-status-bitmap` :ref:`hub-port-change-status-bitmap`
+- :numref:`usb-port-features` :ref:`usb-port-features`
+- :numref:`payload-associated-messages-and-descriptions` :ref:`payload-associated-messages-and-descriptions`
+
+**Chapter 18**
+
+- :numref:`debugport-messaging-device-path` :ref:`debugport-messaging-device-path`
+
+**Chapter 19**
+
+- :numref:`block-header-fields-protocols` :ref:`block-header-fields-protocols`
+
+
+**Chapter 20**
+
+**Chapter 21**
+
+**Chapter 22**
+
+- :numref:`general-purpose-vm-registers-efi-byte-code-virtual-machine` :ref:`general-purpose-vm-registers-efi-byte-code-virtual-machine`
+- :numref:`dedicated-vm-registers-efi-byte-code-virtual-machine` :ref:`dedicated-vm-registers-efi-byte-code-virtual-machine`
+- :numref:`vm-flags-register-efi-byte-code-virtual-machine` :ref:`vm-flags-register-efi-byte-code-virtual-machine`
+- :numref:`index-encoding-efi-byte-code-virtual-machine` :ref:`index-encoding-efi-byte-code-virtual-machine`
+- :numref:`index-size-in-index-encoding-efi-byte-code-virtual-machine` :ref:`index-size-in-index-encoding-efi-byte-code-virtual-machine`
+- :numref:`opcode-byte-encoding-efi-byte-code-virtual-machine` :ref:`opcode-byte-encoding-efi-byte-code-virtual-machine`
+- :numref:`operand-byte-encoding-efi-byte-code-virtual-machine` :ref:`operand-byte-encoding-efi-byte-code-virtual-machine`
+- :numref:`add-instruction-encoding-efi-byte-code-virtual-machine` :ref:`add-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`and-instruction-encoding-efi-byte-code-virtual-machine` :ref:`and-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`ashr-instruction-encoding-efi-byte-code-virtual-machine` :ref:`ashr-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`vm-version-format-efi-byte-code-virtual-machine` :ref:`vm-version-format-efi-byte-code-virtual-machine`
+- :numref:`break-instruction-encoding-efi-byte-code-virtual-machine` :ref:`break-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`call-instruction-encoding-efi-byte-code-virtual-machine` :ref:`call-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`cmp-instruction-encoding-efi-byte-code-virtual-machine` :ref:`cmp-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`cmpi-instruction-encoding-efi-byte-code-virtual-machine` :ref:`cmpi-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`div-instruction-encoding` :ref:`div-instruction-encoding`
+- :numref:`divu-instruction-encoding-efi-byte-code-virtual-machine` :ref:`divu-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`extndb-instruction-encoding-efi-byte-code-virtual-machine` :ref:`extndb-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`extndd-instruction-encoding-efi-byte-code-virtual-machine` :ref:`extndd-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`extndd-instruction-encoding-efi-byte-code-virtual-machine` :ref:`extndd-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`extndw-instruction-encoding` :ref:`extndw-instruction-encoding`
+- :numref:`jmp-instruction-encoding-efi-byte-code-virtual-machine` :ref:`jmp-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`jmp8-instruction-encoding-efi-byte-code-virtual-machine` :ref:`jmp8-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`loadsp-instruction-encoding-efi-byte-code-virtual-machine` :ref:`loadsp-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`mod-instruction-encoding-efi-byte-code-virtual-machine` :ref:`mod-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`modu-instruction-encoding-efi-byte-code-virtual-machine` :ref:`modu-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`mov-instruction-encoding-efi-byte-code-virtual-machine` :ref:`mov-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`movi-instruction-encoding-efi-byte-code-virtual-machine` :ref:`movi-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`movin-instruction-encoding-efi-byte-code-virtual-machine` :ref:`movin-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`movn-instruction-encoding-efi-byte-code-virtual-machine` :ref:`movn-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`movrel-instruction-encoding-efi-byte-code-virtual-machine` :ref:`movrel-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`movsn-instruction-encoding-efi-byte-code-virtual-machine` :ref:`movsn-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`mul-instruction-encoding-efi-byte-code-virtual-machine` :ref:`mul-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`mulu-instruction-encoding-efi-byte-code-virtual-machine` :ref:`mulu-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`neg-instruction-encoding` :ref:`neg-instruction-encoding`
+- :numref:`not-instruction-encoding-efi-byte-code-virtual-machine` :ref:`not-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`efi-byte-code-virtual-machine-or-instruction-encoding` :ref:`efi-byte-code-virtual-machine-or-instruction-encoding`
+- :numref:`pop-instruction-encoding` :ref:`pop-instruction-encoding`
+- :numref:`popn-instruction-encoding-efi-byte-code-virtual-machine` :ref:`popn-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`push-instruction-encoding-efi-byte-code-virtual-machine` :ref:`push-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`pushn-instruction-encoding-efi-byte-code-virtual-machine` :ref:`pushn-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`ret-instruction-encoding-efi-byte-code-virtual-machine` :ref:`ret-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`shl-instruction-encoding-efi-byte-code-virtual-machine` :ref:`shl-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`shr-instruction-encoding-efi-byte-code-virtual-machine` :ref:`shr-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`storesp-instruction-encoding-efi-byte-code-virtual-machine` :ref:`storesp-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`sub-instruction-encoding-efi-byte-code-virtual-machine` :ref:`sub-instruction-encoding-efi-byte-code-virtual-machine`
+- :numref:`xor-instruction-encoding-efi-byte-code-virtual-machine` :ref:`xor-instruction-encoding-efi-byte-code-virtual-machine`
+
+
+**Chapter 23**
+
+- :numref:`push_guid-instruction-encoding` :ref:`push_guid-instruction-encoding`
+- :numref:`push_version-instruction-encoding` :ref:`push_version-instruction-encoding`
+- :numref:`declare_version_name-instruction-encoding` :ref:`declare_version_name-instruction-encoding`
+- :numref:`and-instruction-encoding` :ref:`and-instruction-encoding`
+- :numref:`firmware-update-and-reporting-or-instruction-encoding` :ref:`firmware-update-and-reporting-or-instruction-encoding`
+- :numref:`not-instruction-encoding` :ref:`not-instruction-encoding`
+- :numref:`true-instruction-encoding` :ref:`true-instruction-encoding`
+- :numref:`false-instruction-encoding` :ref:`false-instruction-encoding`
+- :numref:`eq-instruction-encoding` :ref:`eq-instruction-encoding`
+- :numref:`gt-instruction-encoding` :ref:`gt-instruction-encoding`
+- :numref:`gte-instruction-encoding` :ref:`gte-instruction-encoding`
+- :numref:`lt-instruction-encoding` :ref:`lt-instruction-encoding`
+- :numref:`lte-instruction-encoding` :ref:`lte-instruction-encoding`
+- :numref:`end-instruction-encoding` :ref:`end-instruction-encoding`
+- :numref:`declare_length-instruction-encoding` :ref:`declare_length-instruction-encoding`
+- :numref:`esrt-and-fmp-fields` :ref:`esrt-and-fmp-fields`
+
+
+**Chapter 24**
+
+- :numref:`pxe-tag-definitions-for-efi` :ref:`pxe-tag-definitions-for-efi`
+- :numref:`destination-ip-filter-operation` :ref:`destination-ip-filter-operation`
+- :numref:`destination-udp-port-filter-operation` :ref:`destination-udp-port-filter-operation`
+- :numref:`source-ip-filter-operation` :ref:`source-ip-filter-operation`
+- :numref:`source-udp-port-filter-operation` :ref:`source-udp-port-filter-operation`
+
+
+**Chapter 25**
+
+
+**Chapter 26**
+
+
+**Chapter 27**
+
+
+**Chapter 28**
+
+
+**Chapter 29**
+
+- :numref:`dhcp4-enumerations` :ref:`dhcp4-enumerations`
+- :numref:`field-descriptions` :ref:`field-descriptions`
+- :numref:`callback-return-values` :ref:`callback-return-values`
+
+**Chapter 30**
+
+- :numref:`descriptions-of-parameters-in-mtftpv4-packetstructures` :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures`
+- :numref:`descriptions-of-parameters-in-mtftpv6-packetstructures` :ref:`descriptions-of-parameters-in-mtftpv6-packetstructures`
+- :numref:`mtftp-packet-opcode-descriptions` :ref:`mtftp-packet-opcode-descriptions`
+- :numref:`mtftp-error-packet-errorcode-descriptions` :ref:`mtftp-error-packet-errorcode-descriptions`
+
+
+**Chapter 31**
+
+
+**Chapter 32**
+
+- :numref:`generic-authentication-node-structure` :ref:`generic-authentication-node-structure`
+- :numref:`chap-authentication-node-structure-using-radius` :ref:`chap-authentication-node-structure-using-radius`
+- :numref:`chap-authentication-node-structure-using-local-database` :ref:`chap-authentication-node-structure-using-local-database`
+- :numref:`pe-coff-certificates-types-and-uefi-signature-database-certificate-types` :ref:`pe-coff-certificates-types-and-uefi-signature-database-certificate-types`
+- :numref:`authentication-attempt-status-codes` :ref:`authentication-attempt-status-codes`
+
+**Chapter 33**
+
+- :numref:`localization-issues` :ref:`localization-issues`
+- :numref:`information-for-types-of-storage` :ref:`information-for-types-of-storage`
+- :numref:`common-control-codes-for-font-display-information` :ref:`common-control-codes-for-font-display-information`
+- :numref:`guidelines-for-uefi-system-fonts` :ref:`guidelines-for-uefi-system-fonts`
+- :numref:`truth-table-mapping-a-single-question-to-three-configuration-settings` :ref:`truth-table-mapping-a-single-question-to-three-configuration-settings`
+- :numref:`multiple-configuration-settings-example-2` :ref:`multiple-configuration-settings-example-2`
+- :numref:`values-1` :ref:`values-1`
+- :numref:`package-types` :ref:`package-types`
+- :numref:`block-types` :ref:`block-types`
+- :numref:`ifr-opcodes` :ref:`ifr-opcodes`
+- :numref:`varstoretype-descriptions` :ref:`varstoretype-descriptions`
+- :numref:`animation-block-types` :ref:`animation-block-types`
+
+**Chapter 34**
+
+
+
+**Chapter 35**
+
+- :numref:`callback-behavior-hii-configuration-processing-and-browser-protocol` :ref:`callback-behavior-hii-configuration-processing-and-browser-protocol`
+
+**Callback 36**
+
+- :numref:`record-values-and-descriptions-table` :ref:`record-values-and-descriptions-table`
+- :numref:`standard-values-for-access-to-configure-the-platform-table` :ref:`standard-values-for-access-to-configure-the-platform-table`
+
+**Chapter 37**
+
+- :numref:`efi-hash-algorithms-1` :ref:`efi-hash-algorithms-1`
+- :numref:`identical-hash-results` :ref:`identical-hash-results`
+- :numref:`algorithms-that-may-be-used-with-efi-hash2-protocol` :ref:`algorithms-that-may-be-used-with-efi-hash2-protocol`
+- :numref:`encryption-algorithm-properties` :ref:`encryption-algorithm-properties`
+- :numref:`details-of-supported-signature-format` :ref:`details-of-supported-signature-format`
+
+
+**Appendix A**
+
+- :numref:`efi-guid-format-apxA-guid-and-time-formats` :ref:`efi-guid-format-apxA-guid-and-time-formats`
+- :numref:`text-representation-relationships-apxA-guid-and-time-formats` :ref:`text-representation-relationships-apxA-guid-and-time-formats`
+
+
+**Appendix B**
+
+- :numref:`efi-scan-codes-for-efi-simple-text-input-protocol` :ref:`efi-scan-codes-for-efi-simple-text-input-protocol`
+- :numref:`efi-scan-codes-for-efi-simple-text-input-ex-protocol` :ref:`efi-scan-codes-for-efi-simple-text-input-ex-protocol`
+- :numref:`control-sequences-to-implement-efi-simple-text-input-protocol` :ref:`control-sequences-to-implement-efi-simple-text-input-protocol`
+
+**Appendix C**
+
+- :numref:`legacy-floppy-device-path` :ref:`legacy-floppy-device-path`
+- :numref:`ide-disk-device-path` :ref:`ide-disk-device-path`
+- :numref:`secondary-root-pci-bus-with-pci-to-pci-bridge-device-path` :ref:`secondary-root-pci-bus-with-pci-to-pci-bridge-device-path`
+
+
+**Appendix D**
+
+- :numref:`efi-status-code-ranges-apx-d-status-codes` :ref:`efi-status-code-ranges-apx-d-status-codes`
+- :numref:`efi-status-success-codes-high-bit-clear-apx-d-status-codes` :ref:`efi-status-success-codes-high-bit-clear-apx-d-status-codes`
+- :numref:`efi-status-error-codes-high-bit-set-apx-d-status-codes` :ref:`efi-status-error-codes-high-bit-set-apx-d-status-codes`
+- :numref:`efi-status-warning-codes-high-bit-clear-apx-d-status-codes` :ref:`efi-status-warning-codes-high-bit-clear-apx-d-status-codes`
+
+
+**Appendix E**
+
+- :numref:`definitions-apx-e` :ref:`definitions-apx-e`
+- :numref:`referenced-specifications-1` :ref:`referenced-specifications-1`
+- :numref:`driver-types-pros-and-cons` :ref:`driver-types-pros-and-cons`
+- :numref:`pxe-structure-field-definitions-1` :ref:`pxe-structure-field-definitions-1`
+- :numref:`undi-cdb-field-definitions` :ref:`undi-cdb-field-definitions`
+
+**Appendix F**
+
+**Appendix G**
+
+**Appendix H**
+
+**Appendix I**
+
+**Appendix J**
+
+- :numref:`ebc-virtual-machine-opcode-summary` :ref:`ebc-virtual-machine-opcode-summary`
+
+**Appendix K**
+
+**Appendix L**
+
+- :numref:`protocol-name-changes` :ref:`protocol-name-changes`
+- :numref:`revision-identifier-name-changes` :ref:`revision-identifier-name-changes`
+
+
+**Appendix M**
+
+- :numref:`alias-codes-supported-in-addition-to-rfc-4646` :ref:`alias-codes-supported-in-addition-to-rfc-4646`
+
+**Appendix N**
+
+- :numref:`error-record-header` :ref:`error-record-header`
+- :numref:`error-record-header-flags` :ref:`error-record-header-flags`
+- :numref:`error-status-fields` :ref:`error-status-fields`
+- :numref:`error-types` :ref:`error-types`
+- :numref:`section-descriptor-format` :ref:`section-descriptor-format`
+- :numref:`processor-generic-error-section` :ref:`processor-generic-error-section`
+- :numref:`processor-error-record` :ref:`processor-error-record`
+- :numref:`ia32x64-processor-error-information-structure-1` :ref:`ia32x64-processor-error-information-structure-1`
+- :numref:`ia32-x64-cache-check-structure-1` :ref:`ia32-x64-cache-check-structure-1`
+- :numref:`ia32-x64-tlb-check-structure-1` :ref:`ia32-x64-tlb-check-structure-1`
+- :numref:`ia32-x64-bus-check-structure-1` :ref:`ia32-x64-bus-check-structure-1`
+- :numref:`ia32-x64-ms-check-field-description-1` :ref:`ia32-x64-ms-check-field-description-1`
+- :numref:`ia32-x64-processor-context-information` :ref:`ia32-x64-processor-context-information`
+- :numref:`ia32-register-state` :ref:`ia32-register-state`
+- :numref:`x64-register-state` :ref:`x64-register-state`
+- :numref:`arm-processor-error-section-format` :ref:`arm-processor-error-section-format`
+- :numref:`arm-processor-error-information-structure` :ref:`arm-processor-error-information-structure`
+- :numref:`arm-tlb-error-structure` :ref:`arm-tlb-error-structure`
+- :numref:`arm-bus-error-structure` :ref:`arm-bus-error-structure`
+- :numref:`arm-processor-error-context-information-headerstructure` :ref:`arm-processor-error-context-information-headerstructure`
+- :numref:`armv8-aarch32-gprs-type` :ref:`armv8-aarch32-gprs-type`
+- :numref:`arm-aarch32-el1-context-system-registers-type-1` :ref:`arm-aarch32-el1-context-system-registers-type-1`
+- :numref:`arm-aarch32-el2-context-system-registers-type-2` :ref:`arm-aarch32-el2-context-system-registers-type-2`
+- :numref:`arm-aarch32-secure-context-system-registers-type-3` :ref:`arm-aarch32-secure-context-system-registers-type-3`
+- :numref:`armv8-aarch64-gprs-type-4` :ref:`armv8-aarch64-gprs-type-4`
+- :numref:`arm-aarch64-el1-context-system-registers-type-5` :ref:`arm-aarch64-el1-context-system-registers-type-5`
+- :numref:`arm-aarch64-el2-context-system-registers-type-6` :ref:`arm-aarch64-el2-context-system-registers-type-6`
+- :numref:`arm-aarch64-el3-context-system-registers-type-7` :ref:`arm-aarch64-el3-context-system-registers-type-7`
+- :numref:`arm-misc.-context-system-register-(type-8)---singleregister-entry` :ref:`arm-misc.-context-system-register-(type-8)---singleregister-entry`
+- :numref:`memory-error-record` :ref:`memory-error-record`
+- :numref:`memory-error-record-2` :ref:`memory-error-record-2`
+- :numref:`pci-express-error-record` :ref:`pci-express-error-record`
+- :numref:`pci/pci-x-bus-error-section` :ref:`pci/pci-x-bus-error-section`
+- :numref:`pci/pci-x-component-error-section` :ref:`pci/pci-x-component-error-section`
+- :numref:`firmware-error-record-reference-format` :ref:`firmware-error-record-reference-format`
+- :numref:`dmar-generic-errors` :ref:`dmar-generic-errors`
+- :numref:`intel®-vt-for-directed-i/o-specific-dmar-errors` :ref:`intel®-vt-for-directed-i/o-specific-dmar-errors`
+- :numref:`iommu-specific-dmar-errors` :ref:`iommu-specific-dmar-errors`
+- :numref:`ccix-per-log-error-record` :ref:`ccix-per-log-error-record`
+- :numref:`cxl-protocol-error-section` :ref:`cxl-protocol-error-section`
+- :numref:`cxl-component-event-log-record` :ref:`cxl-component-event-log-record`
+
+**Appendix O**
+
+- :numref:`uefi-table-structure-apx-o-uefi-acpi-table` :ref:`uefi-table-structure-apx-o-uefi-acpi-table`
+- :numref:`smm-communication-acpi-table-apx-o-uefi-acpi-table` :ref:`smm-communication-acpi-table-apx-o-uefi-acpi-table`
+
+**Appendix P**
+
+**Appendix Q**
+
+**Appendix R**
 
 .. raw:: latex
 

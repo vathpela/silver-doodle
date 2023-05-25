@@ -1,21 +1,19 @@
-
-
 .. _protocols-compression-algorithm-specification:
 
 Protocols — Compression Algorithm Specification
 ================================================
-
 
 In EFI firmware storage, binary codes/data are often compressed to save storage space. These compressed codes/data are extracted into memory for execution at boot time. This demands an efficient lossless compression/decompression algorithm. The compressor must produce small compressed images, and the decompressor must operate fast enough to avoid delays at boot time. 
 
 This chapter describes in detail the UEFI compression/decompression algorithm, as well as the EFI Decompress Protocol. The EFI Decompress Protocol provides a standard decompression interface for use at boot time.
 
 
-.. _algorithm-overview-protocols-compression-algorithm-specification
+.. _algorithm-overview:
 
 Algorithm Overview
 -------------------
-In this chapter, the term “character” denotes a single byte and the term “string” denotes a series of concatenated characters.
+
+In this chapter, the term "character" denotes a single byte and the term "string" denotes a series of concatenated characters.
  
 The compression/decompression algorithm used in EFI firmware storage is a combination of the LZ77 algorithm and Huffman Coding. The LZ77 algorithm replaces a repeated string with a pointer to the previous occurrence of the string. Huffman Coding encodes symbols in a way that the more frequently a symbol appears in a text, the shorter the code that is assigned to it. 
 
@@ -25,7 +23,7 @@ The compression process contains two steps:
 
    Beginning with the first character, the compressor scans the source data and determines if the characters starting at the current position can form a string previously appearing in the text. If a long enough matching string is found, the compressor will output a pointer to the string. If the pointer occupies more space than the string itself, the compressor will output the original character at the current position in the source data. Then the compressor advances to the next position and repeats the process. To speed up the compression process, the compressor dynamically maintains a **String Info Log** to record the positions and lengths of strings encountered, so that string comparisons are performed quickly by looking up the String Info Log. 
 
-   Because a compressor cannot have unlimited resources, as the compression continues the compressor removes “old” string information. This prevents the String Info Log from becoming too large. As a result, the algorithm can only look up repeated strings within the range of a fixed-sized “sliding window” behind the current position. 
+   Because a compressor cannot have unlimited resources, as the compression continues the compressor removes "old" string information. This prevents the String Info Log from becoming too large. As a result, the algorithm can only look up repeated strings within the range of a fixed-sized "sliding window" behind the current position. 
 
    In this way, a stream of intermediate data is produced which contains two types of symbols: the **Original Characters** (to be preserved in the decompressed data), and the **Pointers** (representing a previous string). A Pointer consists of two elements: the **String Position** and the **String Length**, representing the location and the length of the target string, respectively. 
 
@@ -35,14 +33,14 @@ The compression process contains two steps:
 
    In each Block, two symbol sets are defined for Huffman Coding. The Char&Len Set consists of the Original Characters plus the String Lengths and the Position Set consists of String Positions (Note that the two elements of a Pointer belong to separate symbol sets). The Huffman Coding schemes applied on these two symbol sets are independent. 
 
-   The algorithm uses “canonical” Huffman Coding so a Huffman tree can be represented as an array of code lengths in the order of the symbols in the symbol set. This code length array represents the Huffman Coding scheme for the symbol set. Both the Char&Len Set code length array and the Position Set code length array appear in the Block Header. 
+   The algorithm uses "canonical" Huffman Coding so a Huffman tree can be represented as an array of code lengths in the order of the symbols in the symbol set. This code length array represents the Huffman Coding scheme for the symbol set. Both the Char&Len Set code length array and the Position Set code length array appear in the Block Header. 
 
    Huffman coding is used on the code length array of the Char&Len Set to define a third symbol set. The Extra Set is defined based on the code length values in the Char&Len Set code length array. The code length array for the Huffman Coding of Extra Set also appears in the Block Header together with the other two code length arrays. For exact format of the Block Header,   `Block Header`_. 
 
 The decompression process is straightforward given that the compression process is known. The decompressor scans the compressed data and decodes the symbols one by one, according to the Huffman code mapping tables generated from code length arrays. Along the process, if it encounters an original character, it outputs it; if it encounters a pointer, it looks it up in the already decompressed data and outputs the associated string.
 
 
-.. _data-format-protocols-compression-algorithm-specification:
+.. _data-format:
 
 Data Format
 -----------
@@ -50,17 +48,17 @@ Data Format
 This section describes in detail the format of the compressed data produced by the compressor. The compressed data serves as input to the decompressor and can be fully extracted to the original source data.
 
 
-.. _bit-order-protocols-compression-algorithm-specification:
+.. _bit-order:
 
 Bit Order
 #########
 
-In computer data representation, a byte is the minimum unit and there is no differentiation in the order of bits within a byte. However, the compressed data is a sequence of bits rather than a sequence of bytes and as a result the order of bits in a byte needs to be defined. In a compressed data stream, the higher bits are defined to precede the lower bits in a byte. The Figure, below, :ref:`bit-sequence-of-compressed-data-protocols-compression-algorithm-specification` illustrates a compressed data sequence written as bytes from left to right. For each byte, the bits are written in an order with bit 7 (the highest bit) at the left and bit 0 (the lowest bit) at the right. Concatenating the bytes from left to right forms a bit sequence.
+In computer data representation, a byte is the minimum unit and there is no differentiation in the order of bits within a byte. However, the compressed data is a sequence of bits rather than a sequence of bytes and as a result the order of bits in a byte needs to be defined. In a compressed data stream, the higher bits are defined to precede the lower bits in a byte. The Figure, below, :ref:`bit-sequence-of-compressed-data-protocols` illustrates a compressed data sequence written as bytes from left to right. For each byte, the bits are written in an order with bit 7 (the highest bit) at the left and bit 0 (the lowest bit) at the right. Concatenating the bytes from left to right forms a bit sequence.
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-2.png
-   :width: 100%
-   :name: bit-sequence-of-compressed-data-protocols-compression-algorithm-specification
+   :width: 60%
+   :name: bit-sequence-of-compressed-data-protocols
 
    Bit Sequence of Compressed Data
 
@@ -68,21 +66,21 @@ In computer data representation, a byte is the minimum unit and there is no diff
 The bits of the compressed data are actually formed by a sequence of data units. These data units have variable bit lengths. The bits of each data unit are arranged so that the higher bit of the data unit precedes the lower bit of the data unit.
 
 
-.. _overall-structure-protocols-compression-algorithm-specification:
+.. _overall-structure:
 
 Overall Structure
 #################
 
 The compressed data begins with two 32-bit numerical fields: the compressed size and the original size. The compressed data following these two fields is composed of one or more Blocks. Each Block is a unit for Huffman Coding with a coding scheme independent of the other Blocks. Each Block is composed of a Block Header containing the Huffman code trees for this Block and a Block Body with the data encoded using the coding scheme defined by the Huffman trees. The compressed data is terminated by an additional byte of zero. 
 
-The overall structure of the compressed data is shown in   :ref:`compressed-data-structure-protocols-compression-algorithm-specification` .
+The overall structure of the compressed data is shown in   :ref:`compressed-data-structure-protocols` .
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-3.png
-   :width: 100%
-   :name: compressed-data-structure-protocols-compression-algorithm-specification
+   :width: 60%
+   :name: compressed-data-structure-protocols
 
-   Compressed Data Structure
+   **Compressed Data Structure**
 
 
 Note the following:
@@ -97,43 +95,39 @@ Note the following:
 
 -  Original Size is the size in bytes of original data.
 
--  Both Compressed Size and Original Size are “little endian” (starting from the least significant byte).
+-  Both Compressed Size and Original Size are "little endian" (starting from the least significant byte).
 
 
-.. _block-structure-protocols-compression-algorithm-specification:
+.. _block-structure:
 
 Block Structure
 ###############
 
-A Block is composed of a Block Header and a Block Body, as
-shown in the Figure, below.
-These two parts are packed tightly (there are no padding bits
-between them). The lengths in bits of Block Header and Block
+A Block is composed of a Block Header and a Block Body, as shown in the figure below. These two parts are packed tightly (there are no padding bits between them). The lengths in bits of Block Header and Block
 Body are not necessarily divisible by eight.
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-4.png
    :width: 400px
-   :name: block-structure-protocols-compression-algorithm-specification
+   :name: block-structure-protocols
 
-   Block Structure
+   **Block Structure**
 
 
-.. _block-header-protocols-compression-algorithm-specification:
+.. _block-header:
 
 Block Header
 $$$$$$$$$$$$
 
-The Block Header contains the Huffman encoding information for this block. Since “canonical” Huffman Coding is being used, a Huffman tree is represented as an array of code lengths in increasing order of the symbols in the symbol set. Code lengths are limited to be less than or equal to 16 bits. This requires some extra handling of Huffman codes in the compressor, which is described in  `Block Structure`_ . 
+The Block Header contains the Huffman encoding information for this block. Since "canonical" Huffman Coding is being used, a Huffman tree is represented as an array of code lengths in increasing order of the symbols in the symbol set. Code lengths are limited to be less than or equal to 16 bits. This requires some extra handling of Huffman codes in the compressor, which is described in  `Block Structure`_ . 
 
 There are three code length arrays for three different symbol sets in the Block Header: one for the Extra Set, one for the Char&Len Set, and one for the Position Set. 
 
-The Block Header is composed of the tightly packed (no padding bits) fields described in the Table, below, :ref:`block-header-fields-protocols-compression-algorithm-specification` .
+The Block Header is composed of the tightly packed (no padding bits) fields described in the Table, below, :ref:`block-header-fields-protocols` .
 
 
 .. list-table:: Block Header Fields
-   :widths: 10 5 45
-   :name: block-header-fields-protocols-compression-algorithm-specification
+   :name: block-header-fields-protocols
    :class: longtable
 
    * - **Field Name**
@@ -144,7 +138,7 @@ The Block Header is composed of the tightly packed (no padding bits) fields desc
      - | The size of this Block. Block Size is defined as the number of original characters plus the number of pointers that appear in the Block Body:
        |
        | Block Size = Number of Original Characters in the Block Body
-       | + Number of Pointers in the Block Body.
+       | \+ Number of Pointers in the Block Body.
    * - Extra Set Code Length Array Size
      - 5
      - | The number of code lengths in the Extra Set Code Length Array.
@@ -161,13 +155,13 @@ The Block Header is composed of the tightly packed (no padding bits) fields desc
        | The concatenation of Code lengths are encoded as follows:  
        | If a code length is less than 7, then it is encoded as a 3-bit value;  
        | 
-       | If a code length is equal to or greater than 7, then it is encoded as a series of “1”s followed by a terminating “0.” The number of “1”s = Code length - 4. For example, code length “ten” is encoded as “1111110”; code length “seven” is encoded as “1110.”  
+       | If a code length is equal to or greater than 7, then it is encoded as a series of "1"s followed by a terminating "0." The number of "1"s = Code length - 4. For example, code length "ten" is encoded as "1111110"; code length "seven" is encoded as "1110."  
        | 
        | After the third length of the code length concatenation, a 2-bit value is used to indicate the number of consecutive zero lengths immediately after the third length. (Note this 2-bit value only appears once after the third length, and does NOT appear multiple times after every 3rd length.)
        | 
-       | This 2-bit value ranges from 0 to 3. For example, if the 2-bit value is “00,” then it means there are no zero lengths at the point, and following encoding starts from the fourth code length; 
+       | This 2-bit value ranges from 0 to 3. For example, if the 2-bit value is "00," then it means there are no zero lengths at the point, and following encoding starts from the fourth code length; 
        |
-       | if the 2-bit value is “10” then it means the fourth and fifth length are zero and following encoding starts from the sixth code length.
+       | if the 2-bit value is "10" then it means the fourth and fifth length are zero and following encoding starts from the sixth code length.
    * - Position Set Code Length Array Size
      - 4
      - | The number of code lengths in the Position Set Code Length Array. 
@@ -184,19 +178,19 @@ The Block Header is composed of the tightly packed (no padding bits) fields desc
        | 
        | Step 1:  
        |
-       | If a code length is not zero, then it is encoded as “code length + 2”;  
+       | If a code length is not zero, then it is encoded as "code length + 2";  
        | If a code length is zero, then the number of consecutive zero lengths starting from this code length is counted —
        |
-       | • If the count is equal to or less than 2, then the code “0” is used for each zero length;
-       | • if the count is greater than 2 and less than 19, then the code “1” followed by a 4-bit value of “count - 3” is used for these consecutive zero lengths; 
-       | • if the count is equal to 19, then it is treated as “1 + 18,” and a code “0” and a code “1” followed by a 4-bit value of “15” are used for these consecutive zero lengths; 
-       | • if the count is greater than 19, then the code “2” followed by a 9-bit value of “count - 20” is used for these consecutive zero lengths.  
+       | • If the count is equal to or less than 2, then the code "0" is used for each zero length;
+       | • if the count is greater than 2 and less than 19, then the code "1" followed by a 4-bit value of "count - 3" is used for these consecutive zero lengths; 
+       | • if the count is equal to 19, then it is treated as "1 + 18," and a code "0" and a code "1" followed by a 4-bit value of "15" are used for these consecutive zero lengths; 
+       | • if the count is greater than 19, then the code "2" followed by a 9-bit value of "count - 20" is used for these consecutive zero lengths.  
        | 
        | Step 2:  
        |
        | The second step encoding is a Huffman encoding of the codes produced by first step. 
        | 
-       | (While encoding codes “1” and “2,” their appended values are not encoded and preserved in the resulting text). 
+       | (While encoding codes "1" and "2," their appended values are not encoded and preserved in the resulting text). 
        | The code lengths of generated Huffman tree are just the contents of the Extra Set Code Length Array.
    * - Position Set Code Length Array Size
      - 4
@@ -215,10 +209,10 @@ The Block Header is composed of the tightly packed (no padding bits) fields desc
        | 
        | If a code length is less than 7, then it is encoded as a normal 3-bit value;  
        |
-       | If a code length is equal to or greater than 7, then it is encoded as a series of “1”s followed by a terminating “0.” The number of “1”s = Code length - 4. For example, code length “10” is encoded as “1111110”; code length “7” is encoded as “1110.”
+       | If a code length is equal to or greater than 7, then it is encoded as a series of "1"s followed by a terminating "0." The number of "1"s = Code length - 4. For example, code length "10" is encoded as "1111110"; code length "7" is encoded as "1110."
 
 
-.. _block-body-protocols-compression-algorithm-specification:
+.. _block-body:
 
 Block Body
 $$$$$$$$$$
@@ -227,20 +221,20 @@ The Block Body is simply a mixture of Original Characters and Pointers, while ea
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-5.png
-   :width: 1000px
-   :name: block-body-protocols-compression-algorithm-specification
+   :width: 60%
+   :name: block-body-protocols
 
    **Block Body**
 
 
 The Original Characters, String Lengths and String Positions are all Huffman coded using the Huffman trees presented in the Block Header, with some additional variations. The exact format is described below: 
 
-An Original Character is a byte in the source data. A String Length is a value that is greater than 3 and less than 257 (this range should be ensured by the compressor). By calculating “(String Length - 3) \| 0x100,” a value set is obtained that ranges from 256 to 509. By combining this value set with the value set of Original Characters (0 ~ 255), the Char&Len Set (ranging from 0 to 509) is generated for Huffman Coding. 
+An Original Character is a byte in the source data. A String Length is a value that is greater than 3 and less than 257 (this range should be ensured by the compressor). By calculating "(String Length - 3) \| 0x100," a value set is obtained that ranges from 256 to 509. By combining this value set with the value set of Original Characters (0 ~ 255), the Char&Len Set (ranging from 0 to 509) is generated for Huffman Coding. 
 
-A String Position is a value that indicates the distance between the current position and the target string. The String Position value is defined as “Current Position - Starting Position of the target string - 1.” The String Position value ranges from 0 to 8190 (so 8192 is the “sliding window” size, and this range should be ensured by the compressor). The lengths of the String Position values (in binary form) form a value set ranging from 0 to 13 (it is assumed that value 0 has length of 0). This value set is the Position Set for Huffman Coding. The full representation of a String Position value is composed of two consecutive parts: one is the Huffman code for the value length; the other is the actual String Position value of “length - 1” bits (excluding the highest bit since the highest bit is always “1”). For example, String Position value 18 is represented as: Huffman code for “5” followed by “0010.” If the value length is 0 or 1, then no value is appended to the Huffman code. This kind of representation favors small String Position values, which is a hint for compressor design. 
+A String Position is a value that indicates the distance between the current position and the target string. The String Position value is defined as "Current Position - Starting Position of the target string - 1." The String Position value ranges from 0 to 8190 (so 8192 is the "sliding window" size, and this range should be ensured by the compressor). The lengths of the String Position values (in binary form) form a value set ranging from 0 to 13 (it is assumed that value 0 has length of 0). This value set is the Position Set for Huffman Coding. The full representation of a String Position value is composed of two consecutive parts: one is the Huffman code for the value length; the other is the actual String Position value of "length - 1" bits (excluding the highest bit since the highest bit is always "1"). For example, String Position value 18 is represented as: Huffman code for "5" followed by "0010." If the value length is 0 or 1, then no value is appended to the Huffman code. This kind of representation favors small String Position values, which is a hint for compressor design. 
 
 
-.. _compressor-design-protocols-compression-algorithm-specification:
+.. _compressor-design:
 
 Compressor Design
 -----------------
@@ -248,7 +242,7 @@ Compressor Design
 The compressor takes the source data as input and produces a compressed image. This section describes the design used in one possible implementation of a compressor that follows the UEFI Compression Algorithm. The source code that illustrates an implementation of this specific design is listed in Appendix H.
 
 
-.. _overall-process-protocols-compression-algorithm-specification:
+.. _overall-process:
 
 Overall Process
 ###############
@@ -311,7 +305,7 @@ The Output() is the function that is responsible for generating Huffman codes an
    ENDIF
 
 
-.. _string-info-log-protocols-protocols-compression-algorithm-specification:
+.. _string-info-log-protocols:
 
 String Info Log
 ###############
@@ -324,82 +318,82 @@ The provision of the String Info Log is to speed up the process of finding match
 Data Structures
 $$$$$$$$$$$$$$$
 
-The String Info Log is implemented as a set of search trees. These search trees are dynamically updated as the compression proceeds through the source data. The structure of a typical search tree is depicted in  the Figure, below, :ref:`string-info-log-search-tree-protocols-compression-algorithm-specification` .
+The String Info Log is implemented as a set of search trees. These search trees are dynamically updated as the compression proceeds through the source data. The structure of a typical search tree is depicted in  the Figure, below, :ref:`string-info-log-search-tree-protocols` .
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-6.png
-   :width: 100%
-   :name: string-info-log-search-tree-protocols-compression-algorithm-specification
+   :width: 60%
+   :name: string-info-log-search-tree-protocols
 
    String Info Log Search Tree
 
 
-There are three types of nodes in a search tree: the root node, internal nodes, and leaves. The root node has a “character” attribute, which represents the starting character of a string. Each edge also has a “character” attribute, which represents the next character in the string. Each internal node has a “level” attribute, which indicates the character on any edge that leads to its child nodes is the “level + 1”th character in the string. Each internal node or leaf has a “position” attribute that indicates the string’s starting position in the source data. 
+There are three types of nodes in a search tree: the root node, internal nodes, and leaves. The root node has a "character" attribute, which represents the starting character of a string. Each edge also has a "character" attribute, which represents the next character in the string. Each internal node has a "level" attribute, which indicates the character on any edge that leads to its child nodes is the "level + 1"th character in the string. Each internal node or leaf has a "position" attribute that indicates the string’s starting position in the source data. 
 
 To speed up the tree searching, a hash function is used. Given the parent node and the edge-character, the hash function will quickly find the expected child node.
 
 
-.. _searching-the-tree-protocols-compression-algorithm-specification:
+.. _searching-the-tree:
 
 Searching the Tree
 $$$$$$$$$$$$$$$$$$
 
 Traversing the search tree is performed as follows:
 
-The following example uses the search tree shown in the Figure, above,  :ref:`string-info-log-search-tree-protocols-compression-algorithm-specification` . Assume that the current position in the source data contains the string “camxrsxpj....”
+The following example uses the search tree shown in the Figure, above,  :ref:`string-info-log-search-tree-protocols` . Assume that the current position in the source data contains the string "camxrsxpj...."
 
-#. The starting character “c” is used to find the root of the tree. The next character “a” is used to follow the edge from node 1 to node 2. The “position” of node 2 is 500, so a string starting with “ca” can be found at position 500. The string at the current position is compared with the string starting at position 500.
+#. The starting character "c" is used to find the root of the tree. The next character "a" is used to follow the edge from node 1 to node 2. The "position" of node 2 is 500, so a string starting with "ca" can be found at position 500. The string at the current position is compared with the string starting at position 500.
 
 #. Node 2 is at Level 3; so at most three characters are compared. Assume that the three-character comparison passes. 
 
-#. The fourth character “x” is used to follow the edge from Node 2 to Node 5. The position value of node 5 is 400, which means there is a string located in position 400 that starts with “cam” and the character at position 403 is an “x.”
+#. The fourth character "x" is used to follow the edge from Node 2 to Node 5. The position value of node 5 is 400, which means there is a string located in position 400 that starts with "cam" and the character at position 403 is an "x."
 
 #. Node 5 is at Level 8, so the fifth to eighth characters of the source data are compared with the string starting at position 404. Assume the strings match. 
 
-#. At this point, the ninth character “p” has been reached. It is used to follow the edge from Node 5 to Node 7.
+#. At this point, the ninth character "p" has been reached. It is used to follow the edge from Node 5 to Node 7.
 
 #. This process continues until a mismatch occurs, or the length of the matching strings exceeds the predefined MAX_MATCH_LENGTH. The most recent matching string (which is also the longest) is the desired matching string.
 
 
-.. _adding-string-info-protocols-compression-algorithm-specification:
+.. _adding-string-info:
 
 Adding String Info
 $$$$$$$$$$$$$$$$$$
 
 String info needs to be added to the String Info Log for each position in the source data. Each time a search for a matching string is performed, the new string info is inserted for the current position. There are several cases that can be discussed:
 
-#. No root is found for the first character. A new tree is created with the root node labeled with the starting character and a child leaf node with its edge to the root node labeled with the second character in the string. The “position” value of the child node is set to the current position.
+#. No root is found for the first character. A new tree is created with the root node labeled with the starting character and a child leaf node with its edge to the root node labeled with the second character in the string. The "position" value of the child node is set to the current position.
 
-#. One root node matches the first character, but the second character does not match any edge extending from the root node. A new child leaf node is created with its edge labeled with the second character. The “position” value of the new leaf child node is set to the current position. 
+#. One root node matches the first character, but the second character does not match any edge extending from the root node. A new child leaf node is created with its edge labeled with the second character. The "position" value of the new leaf child node is set to the current position. 
 
-#. A string comparison succeeds with an internal node, but a matching edge for the next character does not exist. This is similar to (2) above. A new child leaf node is created with its edge labeled with the character that does not exist. The “position” value of the new leaf child node is set to the current position.
+#. A string comparison succeeds with an internal node, but a matching edge for the next character does not exist. This is similar to (2) above. A new child leaf node is created with its edge labeled with the character that does not exist. The "position" value of the new leaf child node is set to the current position.
 
-#. A string comparison exceeds MAX_MATCH_LENGTH. Note: This only happens with leaf nodes. For this case, the “position” value in the leaf node is updated with the current position. 
+#. A string comparison exceeds MAX_MATCH_LENGTH. Note: This only happens with leaf nodes. For this case, the "position" value in the leaf node is updated with the current position. 
 
-#. If a string comparison with an internal node or leaf node fails (mismatch occurs before the “Level + 1”th character is reached or MAX_MATCH_LENGTH is exceeded), then a “split” operation is performed as follows:
+#. If a string comparison with an internal node or leaf node fails (mismatch occurs before the "Level + 1"th character is reached or MAX_MATCH_LENGTH is exceeded), then a "split" operation is performed as follows:
    
-   Suppose a comparison is being performed with a level 9 Node, at position 350, and the current position is 1005. If the sixth character at position 350 is an “x” and the sixth character at position 1005 is a “y,” then a mismatch will occur. In this case, a new internal node and a new child node are inserted into the tree, as depicted in  :ref:`node-split-protocols-compression-algorithm-specification` .
+   Suppose a comparison is being performed with a level 9 Node, at position 350, and the current position is 1005. If the sixth character at position 350 is an "x" and the sixth character at position 1005 is a "y," then a mismatch will occur. In this case, a new internal node and a new child node are inserted into the tree, as depicted in  :ref:`node-split-protocols` .
 
 
 .. figure:: Images/Protocols_Compression_Algorithm_Specification-7.png
    :width: 85% 
-   :name: node-split-protocols-compression-algorithm-specification
+   :name: node-split-protocols
 
    Node Split
 
 
-   The b) portion of :ref:`node-split-protocols-compression-algorithm-specification`   has two new inserted nodes, which reflects the new string information that was found at the current position. The process splits the old node into two child nodes, and that is why this operation is called a “split.”
+   The b) portion of :ref:`node-split-protocols`   has two new inserted nodes, which reflects the new string information that was found at the current position. The process splits the old node into two child nodes, and that is why this operation is called a "split."
 
 
-.. _deleting-string-info-protocols-compression-algorithm-specification:
+.. _deleting-string-info:
 
 Deleting String Info
 $$$$$$$$$$$$$$$$$$$$
 
-The String Info Log will grow as more and more string information is logged. The size of the String Info Log must be limited, so outdated information must be removed on a regular basis. A sliding window is maintained behind the current position, and the searches are always limited within the range of the sliding window. Each time the current position is advanced, outdated string information that falls outside the sliding window should be removed from the tree. The search for outdated string information is simplified by always updating the nodes’ “position” attribute when searching for matching strings.
+The String Info Log will grow as more and more string information is logged. The size of the String Info Log must be limited, so outdated information must be removed on a regular basis. A sliding window is maintained behind the current position, and the searches are always limited within the range of the sliding window. Each time the current position is advanced, outdated string information that falls outside the sliding window should be removed from the tree. The search for outdated string information is simplified by always updating the nodes’ "position" attribute when searching for matching strings.
 
 
-.. _huffman-code-generation-protocols-compression-algorithm-specification:
+.. _huffman-code-generation:
 
 Huffman Code Generation
 #######################
@@ -408,14 +402,14 @@ Another major component of the compressor design is generation of the Huffman Co
 
 Huffman Coding is applied to the Char&Len Set, the Position Set, and the Extra Set. The Huffman Coding used here has the following features: 
 
--  The Huffman tree is represented as an array of code lengths (“canonical” Huffman Coding); 
+-  The Huffman tree is represented as an array of code lengths ("canonical" Huffman Coding); 
 
 -  The maximum code length is limited to 16 bits. 
 
 The Huffman code generation process can be divided into three steps. These are the generation of Huffman tree, the adjustment of code lengths, and the code generation.
 
 
-.. _huffman-tree-generation-protocols-compression-algorithm-specification:
+.. _huffman-tree-generation:
 
 Huffman Tree Generation
 $$$$$$$$$$$$$$$$$$$$$$$
@@ -423,12 +417,12 @@ $$$$$$$$$$$$$$$$$$$$$$$
 This process generates a typical Huffman tree. First, the frequency of each symbol is counted, and a list of nodes is generated with each node containing a symbol and the symbol’s frequency. The two nodes with the lowest frequency values are merged into a single node. This new node becomes the parent node of the two nodes that are merged. The frequency value of this new parent node is the sum of the two child nodes’ frequency values. The node list is updated to include the new parent node but exclude the two child nodes that are merged. This process is repeated until there is a single node remaining that is the root of the generated tree.
 
 
-.. _code-length-adjustment-protocols-compression-algorithm-specification:
+.. _code-length-adjustment:
 
 Code Length Adjustment
 $$$$$$$$$$$$$$$$$$$$$$
 
-The leaf nodes of the tree generated by the previous step represent all the symbols that were generated. Traditionally the code for each symbol is found by traversing the tree from the root node to the leaf node. Going down a left edge generates a “0,” and going down a right edge generates a “1.” However, a different approach is used here. The number of codes of each code length is counted. This generates a 16-element LengthCount array, with LengthCount[i] = Number Of Codes whose Code Length is i. Since a code length may be longer than 16 bits, the sixteenth entry of the LengthCount array is set to the Number Of Codes whose Code Length is greater than or equal to 16. 
+The leaf nodes of the tree generated by the previous step represent all the symbols that were generated. Traditionally the code for each symbol is found by traversing the tree from the root node to the leaf node. Going down a left edge generates a "0," and going down a right edge generates a "1." However, a different approach is used here. The number of codes of each code length is counted. This generates a 16-element LengthCount array, with LengthCount[i] = Number Of Codes whose Code Length is i. Since a code length may be longer than 16 bits, the sixteenth entry of the LengthCount array is set to the Number Of Codes whose Code Length is greater than or equal to 16. 
 
 The LengthCount array goes through further adjustment described by following code:
 
@@ -455,7 +449,7 @@ The LengthCount array goes through further adjustment described by following cod
    }
    
 
-.. _code-generation-protocols-compression-algorithm-specification:
+.. _code-generation:
 
 Code Generation
 $$$$$$$$$$$$$$$
@@ -482,7 +476,7 @@ In the previous step, the count of each length was obtained. Now, each symbol is
 The code length adjustment process ensures that no code longer than the designated length will be generated. As long as the decompressor has the CodeLength array at hand, it can regenerate the codes.
 
 
-.. _decompressor-design-protocols-compression-algorithm-specification:
+.. _decompressor-design:
 
 Decompressor Design
 -------------------
@@ -512,12 +506,12 @@ The following pseudo code describes the algorithm used in the design of a decomp
        Transform C to be the actual String Length value;
        Get next code and look it up in the Position Set code mapping table, and 
        with some additional transformation, store the result as P;
-       Output C characters starting from the position “Current Position - P”;
+       Output C characters starting from the position "Current Position - P";
      ENDIF
    ENDWHILE
 
 
-.. _decompress-protocol-protocols-compression-algorithm-specification:
+.. _decompress-protocol:
 
 Decompress Protocol
 -------------------
@@ -525,7 +519,7 @@ Decompress Protocol
 This section provides a detailed description of the *EFI_DECOMPRESS_PROTOCOL*.
 
 
-.. _efi-decompress-protocol-protocols-compression-algorithm-specification:
+.. _efi-decompress-protocol:
 
 EFI_DECOMPRESS_PROTOCOL
 #######################
@@ -569,7 +563,7 @@ Decompress
 The *EFI_DECOMPRESS_PROTOCOL* provides a decompression service that allows a compressed source buffer in memory to be decompressed into a destination buffer in memory. It also requires a temporary scratch buffer to perform the decompression. The *GetInfo()* function retrieves the size of the destination buffer and the size of the scratch buffer that the caller is required to allocate. The *Decompress()* function performs the decompression. The scratch buffer can be freed after the decompression is complete.
 
 
-.. _efi-decompress-protocol-getinfo-protocols-compression-algorithm-specification:
+.. _efi-decompress-protocol-getinfo:
 
 EFI_DECOMPRESS_PROTOCOL.GetInfo()
 #################################
@@ -617,13 +611,13 @@ ScratchSize
 
 The *GetInfo()* function retrieves the size of the uncompressed buffer and the temporary scratch buffer required to decompress the buffer specified by *Source* and *SourceSize*. If the size of the uncompressed buffer or the size of the scratch buffer cannot be determined from the compressed data specified by *Source* and *SourceData*, then *EFI_INVALID_PARAMETER* is returned. Otherwise, the size of the uncompressed buffer is returned in *DestinationSize*, the size of the scratch buffer is returned in *ScratchSize*, and *EFI_SUCCESS* is returned. 
 
-The *GetInfo()* function does not have scratch buffer available to perform a thorough checking of the validity of the source data. It just retrieves the “Original Size” field from the beginning bytes of the source data and output it as *DestinationSize*. And *ScratchSize* is specific to the decompression implementation.
+The *GetInfo()* function does not have scratch buffer available to perform a thorough checking of the validity of the source data. It just retrieves the "Original Size" field from the beginning bytes of the source data and output it as *DestinationSize*. And *ScratchSize* is specific to the decompression implementation.
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
 
@@ -633,7 +627,7 @@ The *GetInfo()* function does not have scratch buffer available to perform a tho
      - The size of the uncompressed data or the size of the scratch buffer cannot be determined from the compressed data specified by *Source* and *SourceSize*.
 
 
-.. _efi-decompress-protocol-decompress-protocols-compression-algorithm-specification:
+.. _efi-decompress-protocol-decompress:
 
 EFI_DECOMPRESS_PROTOCOL.Decompress()
 ####################################
@@ -689,15 +683,15 @@ ScratchSize
 
 The *Decompress()* function extracts decompressed data to its original form. 
 
-This protocol is designed so that the decompression algorithm can be implemented without using any memory services. As a result, the Decompress() function is not allowed to call  :ref:`efi-boot-services-allocatepool-services-boot-services`  or :ref:`efi-boot-services-allocatepages-services-boot-services` in its implementation. It is the caller’s responsibility to allocate and free the Destination and Scratch buffers. 
+This protocol is designed so that the decompression algorithm can be implemented without using any memory services. As a result, the Decompress() function is not allowed to call  :ref:`efi-boot-services-allocatepool`  or :ref:`efi-boot-services-allocatepages` in its implementation. It is the caller’s responsibility to allocate and free the Destination and Scratch buffers. 
 
 If the compressed source data specified by *Source* and *SourceSize* is successfully decompressed into *Destination*, then *EFI_SUCCESS* is returned. If the compressed source data specified by *Source* and *SourceSize* is not in a valid compressed data format, then *EFI_INVALID_PARAMETER* is returned.
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 30
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - Decompression completed successfully, and the uncompressed buffer is returned in *Destination*.

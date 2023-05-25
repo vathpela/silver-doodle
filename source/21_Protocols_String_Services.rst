@@ -128,8 +128,8 @@ This function performs a case-insensitive comparison between the string s1 and t
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 5 78
+.. list-table::
+   :widths: 35 70
 
    * - 0   
      - s1 is equivalent to s2.
@@ -194,19 +194,19 @@ Following is an example pattern for English:
 
 .. code-block::
 
-   *.FW                          Matches all strings that end in “.FW” or .fw” or “.Fw” or “.fW.”
+   *.FW                          Matches all strings that end in ".FW" or .fw" or ".Fw" or ".fW."
    [a-z]                         Match any letter in the alphabet.
    [!@#$%^&*()]                  Match any one of these symbols.
-   z                             Match the character “z” or “Z.”
-   D?.*                          Match the character “D” or “d” 
+   z                             Match the character "z" or "Z."
+   D?.*                          Match the character "D" or "d" 
                                  followed by any character 
-                                 followed by a “.” followed by any string. 
+                                 followed by a "." followed by any string. 
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - **TRUE**  
      - Pattern was found in String.
@@ -382,7 +382,7 @@ This function converts the characters from *String* into legal FAT characters in
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - **TRUE**
      - One or more conversions failed and were substituted with ‘_’.
@@ -475,36 +475,36 @@ Pattern
   A pointer to a NULL terminated string that represents the regular expression.
 
 SyntaxType
-  A pointer to the *EFI_REGEX_SYNTAX_TYPE* that identifies the regular expression syntax type to use. May be NULL in which case the function will use its default regular expression syntax type.
+  A pointer to the EFI_REGEX_SYNTAX_TYPE that identifies the regular expression syntax type to use. May be NULL in which case the function will use its default regular expression syntax type.
 
 Result
-  On return, points to **TRUE** if *String* fully matches against the regular expression *Pattern* using the regular expression *SyntaxType* . Otherwise, points to **FALSE** .
+  On return, points to TRUE if String fully matches against the regular expression Pattern using the regular expression SyntaxType . Otherwise, points to FALSE .
 
 Captures
-  A Pointer to an array of *EFI_REGEX_CAPTURE* objects to receive the captured groups in the event of a match. The full sub-string match is put in *Captures* [0], and the results of N capturing groups are put in *Captures* [1:N]. If *Captures* is NULL, then this function doesn’t allocate the memory for the array and does not build up the elements. It only returns the number of matching patterns in *CapturesCount* . If *Captures* is not NULL, this function returns a pointer to an array and builds up the elements in the array. *CapturesCount* is also updated to the number of matching patterns found. It is the caller’s responsibility to free the memory pool in *Captures* and in each *CapturePtr* in the array elements.
+  A Pointer to an array of EFI_REGEX_CAPTURE objects to receive the captured groups in the event of a match. The full sub-string match is put in Captures [0], and the results of N capturing groups are put in Captures [1:N]. If Captures is NULL, then this function doesn’t allocate the memory for the array and does not build up the elements. It only returns the number of matching patterns in CapturesCount . If Captures is not NULL, this function returns a pointer to an array and builds up the elements in the array. CapturesCount is also updated to the number of matching patterns found. It is the caller’s responsibility to free the memory pool in Captures and in each CapturePtr in the array elements.
 
 CapturesCount
-  On output, *CapturesCount* is the number of matching patterns found in String. Zero means no matching patterns were found in the string.
+  On output, CapturesCount is the number of matching patterns found in String. Zero means no matching patterns were found in the string.
 
 
 **Description**
 
-The *MatchString()* function performs a matching of a Null-terminated input string with the NULL terminated pattern string. The pattern string syntax type is optionally identified in *SyntaxType* . 
+The MatchString() function performs a matching of a Null-terminated input string with the NULL terminated pattern string. The pattern string syntax type is optionally identified in SyntaxType . 
 
-This function checks to see if *String* fully matches against the regular expression described by Pattern. The pattern check is performed using regular expression rules that are supported by this implementation, as indicated in the return value of *GetInfo* function. If the pattern match succeeds, then *TRUE* is returned in *Result* . Otherwise **FALSE** is returned.
+This function checks to see if String fully matches against the regular expression described by Pattern. The pattern check is performed using regular expression rules that are supported by this implementation, as indicated in the return value of GetInfo function. If the pattern match succeeds, then TRUE is returned in Result . Otherwise FALSE is returned.
 
 
 **Related Definitions**
 
 .. code-block:: 
-  
+
    typedef struct {  
      CONST CHAR16       *CapturePtr;  
      UINTN              Length;  
    }  EFI_REGEX_CAPTURE;
 
 
-*CapturePtr
+\*CapturePtr
   Pointer to the start of the captured sub-expression within matched String.
   
 Length
@@ -513,8 +513,8 @@ Length
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -524,14 +524,13 @@ Length
    * - EFI_DEVICE_ERROR
      - The regular expression string matching failed due to a hardware or firmware error.
    * - EFI_INVALID_PARAMETER
-     - *String,* *Pattern,* *Result,* or *CapturesCount* is NULL.
+     - String, Pattern, Result, or CapturesCount is NULL.
 
 
 .. _efi-regular-expression-protocol-getinfo:
 
 EFI_REGULAR_EXPRESSION_PROTOCOL.GetInfo()
 #########################################
-
 
 **Summary**
 
@@ -577,9 +576,8 @@ This function returns information about supported regular expression syntax type
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -657,4 +655,4 @@ For regular expression rules specified in the ECMA 262 Specification, where the 
        { 0xEA, 0xB7, 0x11, 0xB0, 0x67, 0xD4, 0x9B, 0x9A }}
 
 
-(See :ref:`appendix-q-references-Apx-Q-references` for more information.)
+See :ref:`appendix-q-references` for more information.

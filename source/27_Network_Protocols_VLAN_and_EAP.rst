@@ -1,17 +1,17 @@
-
-.. _network-protocols-vlan-eap-wi-fi-and-supplicant-network-protocols-vlan-and-eap:
+2876
+.. _network-protocols-vlan-eap-wi-fi-and-supplicant:
 
 Network Protocols — VLAN, EAP, Wi-Fi and Supplicant
 ====================================================
 
 
-.. _vlan-configuration-protocol-network-protocols-vlan-and-eap:
+.. _vlan-configuration-protocol:
 
 VLAN Configuration Protocol
 ---------------------------
 
 
-.. _efi-vlan-config-protocol-network-protocols-vlan-and-eap:
+.. _efi_vlan_config_protocol:
 
 EFI_VLAN_CONFIG_PROTOCOL
 ########################
@@ -59,7 +59,7 @@ Remove
 This protocol is to provide manageability interface for VLAN setting. The intended VLAN tagging implementation is IEEE802.1Q.
 
 
-.. _efi-vlan-config-protocol-set-network-protocols-vlan-and-eap:
+.. _efi-vlan-config-protocol-set:
 
 EFI_VLAN_CONFIG_PROTOCOL.Set()
 ##############################
@@ -115,8 +115,8 @@ registration, then *EFI_OUT_OF_RESOURCES* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -130,7 +130,7 @@ registration, then *EFI_OUT_OF_RESOURCES* is returned.
      - There is not enough system memory to perform the registration.
 
 
-.. _efi-vlan-config-protocol-find-network-protocols-vlan-and-eap:
+.. _efi-vlan-config-protocol-find:
 
 EFI_VLAN_CONFIG_PROTOCOL.Find()
 ###############################
@@ -197,8 +197,8 @@ Priority
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -211,7 +211,7 @@ Priority
      - No matching VLAN is found
 
 
-.. _efi-vlan-config-protocol-remove-network-protocols-vlan-and-eap:
+.. _efi-vlan-config-protocol-remove:
 
 EFI_VLAN_CONFIG_PROTOCOL.Remove()
 ##################################
@@ -249,8 +249,8 @@ The *Remove()* function is used to remove the specified VLAN device. If the Vlan
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -263,7 +263,7 @@ The *Remove()* function is used to remove the specified VLAN device. If the Vlan
      - The to-be-removed VLAN does not exist
 
 
-.. _eap-protocol-network-protocols-vlan-and-eap:
+.. _eap-protocol:
 
 EAP Protocol
 ------------
@@ -271,7 +271,7 @@ EAP Protocol
 This section defines the EAP protocol. This protocol is designed to make the EAP framework configurable and extensible. It is intended for the supplicant side.
 
 
-.. _efi-eap-protocol-network-protocols-vlan-and-eap:
+.. _efi-eap-protocol:
 
 EFI_EAP_PROTOCOL
 ################
@@ -326,7 +326,7 @@ RegisterAuthMethod
    typedef VOID * EFI_PORT_HANDLE;
 
 
-.. _efi-eap-setdesiredauthmethod-network-protocols-vlan-and-eap:
+.. _efi-eap-setdesiredauthmethod:
 
 EFI_EAP.SetDesiredAuthMethod()
 ##############################
@@ -355,7 +355,7 @@ This
  A pointer to the *EFI_EAP_PROTOCOL* instance that indicates the calling context. Type *EFI_EAP_PROTOCOL* is defined in Section 1.1.
 
 EapAuthType
- The type of the desired EAP authentication method for the Port. It should be the type value defined by RFC. See RFC 2284 for details. Current valid values are defined in “Related Definitions”.
+ The type of the desired EAP authentication method for the Port. It should be the type value defined by RFC. See RFC 2284 for details. Current valid values are defined in "Related Definitions".
 
 
 **Related Definitions**
@@ -376,13 +376,11 @@ If *EapAuthType* is an invalid EAP authentication type, then *EFI_INVALID_PARAME
 
 If the EAP authentication method of *EapAuthType* is unsupported, then it will return *EFI_UNSUPPORTED.*
 
-The cryptographic strength of *EFI_EAP_TYPE_TLS* shall be at least of hash strength SHA-256 and RSA key length of at least 2048 bits.
-
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -393,7 +391,7 @@ The cryptographic strength of *EFI_EAP_TYPE_TLS* shall be at least of hash stren
      - The EAP authentication method of EapAuthType is unsupported by the Port.
 
 
-.. _efi-eap-registerauthmethod-network-protocols-vlan-and-eap:
+.. _efi-eap-registerauthmethod:
 
 EFI_EAP.RegisterAuthMethod()
 ############################
@@ -425,7 +423,7 @@ EapAuthType
  The type of the EAP authentication method to register. It should be the type value defined by RFC. See RFC 2284 for details. Current valid values are defined in the *SetDesiredAuthMethod()* function description.
 
 Handler
- The handler of the EAP authentication method to register. Type *EFI_EAP_BUILD_RESPONSE_PACKET* is defined in “Related Definitions”.
+ The handler of the EAP authentication method to register. Type *EFI_EAP_BUILD_RESPONSE_PACKET* is defined in "Related Definitions".
 
 
 **Related Definitions**
@@ -471,8 +469,8 @@ If there is not enough system memory to perform the registration, then *EFI_OUT_
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -483,7 +481,7 @@ If there is not enough system memory to perform the registration, then *EFI_OUT_
      - There is not enough system memory to perform the registration.
 
 
-.. _eapmanagement-protocol-network-protocols-vlan-and-eap:
+.. _eapmanagement-protocol:
 
 EAPManagement Protocol
 ######################
@@ -491,7 +489,7 @@ EAPManagement Protocol
 This section defines the EAP management protocol. This protocol is designed to provide ease of management and ease of test for EAPOL state machine. It is intended for the supplicant side. It conforms to IEEE 802.1x specification.
 
 
-.. _efi-eap-management-protocol-network-protocols-vlan-and-eap:
+.. _efi-eap-management-protocol:
 
 EFI_EAP_MANAGEMENT_PROTOCOL
 ###########################
@@ -559,7 +557,7 @@ GetSupplicantStatistics
 The *EFI_EAP_MANAGEMENT* protocol is used to control, configure and monitor EAPOL state machine on a Port. EAPOL state machine is built on a per-Port basis. Herein, a Port means a NIC. For the details of EAPOL, please refer to IEEE 802.1x specification.
 
 
-.. _efi-eap-management-getsystemconfiguration-network-protocols-vlan-and-eap:
+.. _efi-eap-management-getsystemconfiguration:
 
 
 EFI_EAP_MANAGEMENT.GetSystemConfiguration()
@@ -592,7 +590,7 @@ SystemAuthControl
  Returns the value of the SystemAuthControl parameter of the System. *TRUE* means Enabled. *FALSE* means Disabled.
 
 PortInfo
- Returns *EFI_EAPOL_PORT_INFO* structure to describe the Port's information. This parameter can be NULL to ignore reading the Port’s information. Type *EFI_EAPOL_PORT_INFO* is defined in “Related Definitions”.
+ Returns *EFI_EAPOL_PORT_INFO* structure to describe the Port's information. This parameter can be NULL to ignore reading the Port’s information. Type *EFI_EAPOL_PORT_INFO* is defined in "Related Definitions".
 
 
 **Related Definitions**
@@ -631,8 +629,8 @@ If *SystemAuthControl* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -641,7 +639,7 @@ If *SystemAuthControl* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
      - SystemAuthControl is NULL.
 
 
-.. _efi-eap-management-setsystemconfiguration-network-protocols-vlan-and-eap:
+.. _efi-eap-management-setsystemconfiguration:
 
 EFI_EAP_MANAGEMENT.SetSystemConfiguration()
 ###########################################
@@ -680,14 +678,14 @@ The *SetSystemConfiguration()* function sets the value of the SystemAuthControl 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The system configuration information of the Port is set successfully.
 
 
-.. _efi-eap-management-initializeport-network-protocols-vlan-and-eap:
+.. _efi-eap-management-initializeport:
 
 EFI_EAP_MANAGEMENT.InitializePort()
 ###################################
@@ -722,14 +720,14 @@ The InitializePort() function causes the EAPOL state machines for the Port.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The Port is initialized successfully.
 
 
-.. _efi-eap-management-userlogon-network-protocols-vlan-and-eap:
+.. _efi-eap-management-userlogon:
 
 EFI_EAP_MANAGEMENT.UserLogon()
 ###############################
@@ -764,14 +762,14 @@ The UserLogon() function notifies the EAPOL state machines for the Port.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The Port is notified successfully.
 
 
-.. _efi-eap-management-userlogoff-network-protocols-vlan-and-eap:
+.. _efi-eap-management-userlogoff:
 
 EFI_EAP_MANAGEMENT.UserLogoff()
 ###############################
@@ -806,14 +804,14 @@ The UserLogoff() function notifies the EAPOL state machines for the Port.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The Port is notified successfully.
 
 
-.. _efi-eap-management-getsupplicantstatus-network-protocols-vlan-and-eap:
+.. _efi-eap-management-getsupplicantstatus:
 
 EFI_EAP_MANAGEMENT.GetSupplicantStatus()
 ########################################
@@ -843,10 +841,10 @@ This
  A pointer to the *EFI_EAP_MANAGEMENT_PROTOCOL* instance that indicates the calling context. Type *EFI_EAP_MANAGEMENT_PROTOCOL* is defined in  `EAPManagement Protocol`_ .
 
 CurrentState
- Returns the current state of the Supplicant PAE state machine for the Port. Type *EFI_EAPOL_SUPPLICANT_PAE_STATE* is defined in “Related Definitions”.
+ Returns the current state of the Supplicant PAE state machine for the Port. Type *EFI_EAPOL_SUPPLICANT_PAE_STATE* is defined in "Related Definitions".
 
 Configuration
- Returns the configuration of the operational parameters of the Supplicant PAE state machine for the Port as required. This parameter can be *NULL* to ignore reading the configuration. On input, *Configuration.* *ValidFieldMask* specifies the operational parameters to be read. On output, *Configuration* returns the configuration of the required operational parameters. Type *EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION* is defined in “Related Definitions”.
+ Returns the configuration of the operational parameters of the Supplicant PAE state machine for the Port as required. This parameter can be *NULL* to ignore reading the configuration. On input, *Configuration.* *ValidFieldMask* specifies the operational parameters to be read. On output, *Configuration* returns the configuration of the required operational parameters. Type *EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION* is defined in "Related Definitions".
 
 
 **Related Definitions**
@@ -905,8 +903,8 @@ If *CurrentState* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -915,7 +913,7 @@ If *CurrentState* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
      - *CurrentState* is *NULL.*
 
 
-.. _efi-eap-management-setsupplicantconfiguration-network-protocols-vlan-and-eap:
+.. _efi-eap-management-setsupplicantconfiguration:
 
 EFI_EAP_MANAGEMENT.SetSupplicantConfiguration()
 ###############################################
@@ -956,8 +954,8 @@ If Configuration is NULL, then EFI_INVALID_PARAMETER is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -966,7 +964,7 @@ If Configuration is NULL, then EFI_INVALID_PARAMETER is returned.
      - *Configuration* is *NULL.*
 
 
-.. _efi-eap-management-getsupplicantstatistics-network-protocols-vlan-and-eap:
+.. _efi-eap-management-getsupplicantstatistics:
 
 EFI_EAP_MANAGEMENT.GetSupplicantStatistics()
 ############################################
@@ -994,7 +992,7 @@ Read the statistical information regarding the operation of the Supplicant assoc
 This
  A pointer to the *EFI_EAP_MANAGEMENT_PROTOCOL* instance that indicates the calling context. Type *EFI_EAP_MANAGEMENT_PROTOCOL* is defined in  `EAPManagement Protocol`_ .
 Statistics 
- Returns the statistical information regarding the operation of the Supplicant for the Port. Type *EFI_EAPOL_SUPPLICANT_PAE_STATISTICS* is defined in “Related Definitions”.
+ Returns the statistical information regarding the operation of the Supplicant for the Port. Type *EFI_EAPOL_SUPPLICANT_PAE_STATISTICS* is defined in "Related Definitions".
 
 
 **Related Definitions**
@@ -1065,8 +1063,8 @@ If *Statistics* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1075,7 +1073,7 @@ If *Statistics* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
      - *Statistics* is *NULL.*
 
 
-.. _efi-eap-management2-protocol-network-protocols-vlan-and-eap:
+.. _efi-eap-management2-protocol:
 
 EFI EAP Management2 Protocol
 ############################
@@ -1119,7 +1117,7 @@ GetKey
 The *EFI_EAP_MANAGEMENT2_PROTOCOL* is used to control, configure and monitor EAPOL state machine on a Port, and return information of the Port. EAPOL state machine is built on a per-Port basis. Herein, a Port means a NIC. For the details of EAPOL, please refer to IEEE 802.1x specification.
 
 
-.. _efi-eap-management2-protocol-getkey-network-protocols-vlan-and-eap:
+.. _efi-eap-management2-protocol-getkey:
 
 EFI_EAP_MANAGEMENT2_PROTOCOL.GetKey()
 #####################################
@@ -1170,8 +1168,8 @@ The *GetKey()* function return the key generated through EAP process, so that th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1186,7 +1184,7 @@ The *GetKey()* function return the key generated through EAP process, so that th
      - MSK and EMSK are not generated in current session yet.
 
 
-.. _efi-eap-configuration-protocol-network-protocols-vlan-and-eap:
+.. _efi-eap-configuration-protocol:
 
 EFI EAP Configuration Protocol
 ##############################
@@ -1233,7 +1231,7 @@ GetData
 The *EFI_EAP_CONFIGURATION_PROTOCOL* is designed to provide a way to set and get EAP configuration, such as Certificate, private key file.
 
 
-.. _efi-eap-configuration-protocol-setdata-network-protocols-vlan-and-eap:
+.. _efi-eap-configuration-protocol-setdata:
 
 EFI_EAP_CONFIGURATION_PROTOCOL.SetData()
 ########################################
@@ -1334,8 +1332,8 @@ The *SetData()* function sets EAP configuration to non-volatile storage or volat
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1350,7 +1348,7 @@ The *SetData()* function sets EAP configuration to non-volatile storage or volat
      - Required system resources could not be allocated.
 
 
-.. _efi-eap-configuration-protocol-getdata-network-protocols-vlan-and-eap:
+.. _efi-eap-configuration-protocol-getdata:
 
 EFI_EAP_CONFIGURATION_PROTOCOL.GetData()
 ########################################
@@ -1402,8 +1400,8 @@ The *GetData()* function gets EAP configuration.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS                        
@@ -1421,7 +1419,7 @@ The *GetData()* function gets EAP configuration.
 
 
 
-.. _efi-wireless-mac-connection-protocol-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-protocol:
 
 EFI Wireless MAC Connection Protocol
 ------------------------------------
@@ -1480,7 +1478,7 @@ Deauthenticate
 The *EFI_WIRELESS_MAC_CONNECTION_PROTOCOL* is designed to provide management service interfaces for the EFI wireless network stack to establish wireless connection with AP. An EFI Wireless MAC Connection Protocol instance will be installed on each communication device that the EFI wireless network stack runs on.
 
 
-.. _efi-wireless-mac-connection-protocol-scan-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-protocol-scan:
 
 EFI_WIRELESS_MAC_CONNECTION_PROTOCOL.Scan()
 ###########################################
@@ -1509,7 +1507,7 @@ This
     Pointer to the *EFI_WIRELESS_MAC_CONNECTION_PROTOCOL*
 
 Data
-    Pointer to the scan token. Type EFI_80211_SCAN_DATA_TOKEN is defined in “Related Definitions” below.
+    Pointer to the scan token. Type EFI_80211_SCAN_DATA_TOKEN is defined in "Related Definitions" below.
 
 
 **Description**
@@ -1580,40 +1578,40 @@ The *EFI_80211_SCAN_DATA_TOKEN* structure is defined to support the process of d
    }   EFI_80211_SCAN_DATA;
 
 BSSType
-  Determines whether infrastructure BSS, IBSS, MBSS, or all, are   included in the scan. Type *EFI_80211_BSS_TYPE* is defined below.
+  Determines whether infrastructure BSS, IBSS, MBSS, or all, are   included in the scan. Type EFI_80211_BSS_TYPE is defined below.
 
 BSSId
-  Indicates a specific or wildcard BSSID. Use all binary 1s to   represent all SSIDs. Type *EFI_80211_MAC_ADDRESS* is defined below.
+  Indicates a specific or wildcard BSSID. Use all binary 1s to represent all SSIDs. Type EFI_80211_MAC_ADDRESS is defined below.
 
 SSIdLen
-  Length in bytes of the *SSId.* If *zero,* ignore *SSId* field.
+  Length in bytes of the SSId. If zero, ignore the SSId field.
 
 SSId
-  Specifies the desired SSID or the wildcard SSID. Use NULL to   represent all SSIDs.
+  Specifies the desired SSID or the wildcard SSID. Use NULL to represent all SSIDs.
 
 PassiveMode
-  Indicates passive scanning if *TRUE.*
+  Indicates passive scanning if TRUE.
 
 ProbeDelay
-  The delay in microseconds to be used prior to transmitting a Probe   frame during active scanning. If *zero,* the value can be overridden   by an im *plementation-dependent default value.*
+  The delay in microseconds to be used prior to transmitting a Probe frame during active scanning. If zero, the value can be overridden by an implementation-dependent default value.
 
 ChannelList
-  Specifies a list of channels that are examined when scanning for a   BSS. If set to NULL, all valid channels will be scanned.
+  Specifies a list of channels that are examined when scanning for a BSS. If set to NULL, all valid channels will be scanned.
 
 MinChannelTime
-  Indicates the minimum time in TU to spend on each channel when   scanning. If *zero,* the value can be overridden by an   implementation-dependent default value.
+  Indicates the minimum time in TU to spend on each channel when scanning. If zero, the value can be overridden by an implementation-dependent default value.
 
 MaxChannelTime
-  Indicates the maximum time in TU to spend on each channel when   scanning. If *zero,* the value can be overridden by an   implementation-dependent default value.
+  Indicates the maximum time in TU to spend on each channel when scanning. If zero, the value can be overridden by an implementation-dependent default value.
 
 RequestInformation
-  Points to an optionally present element. This is an optional   parameter and may be NULL. Type *EFI_80211_ELEMENT_REQ* is defined   below.
+  Points to an optionally present element. This is an optional parameter and may be NULL. Type EFI_80211_ELEMENT_REQ is defined below.
 
 SSIDList
-  Indicates one or more SSID elements that are optionally present. This   is an optional parameter and may be NULL. Type *EFI_80211_ELEMENT_SSID  * is defined below.
+  Indicates one or more SSID elements that are optionally present. This is an optional parameter and may be NULL. Type EFI_80211_ELEMENT_SSID is defined below.
 
 AccessNetworkType
-  Specifies a desired specific access network type or the wildcard   access network type. Use 15 as wildcard access network type. Type *  EFI_80211_ACC_NET_TYPE* is defined below.
+  Specifies a desired specific access network type or the wildcard   access network type. Use 15 as wildcard access network type. Type EFI_80211_ACC_NET_TYPE is defined below.
 
 VendorSpecificInfo
   Specifies zero or more elements. This is an optional parameter and   may be NULL.
@@ -1643,9 +1641,7 @@ The EFI_80211_BSS_TYPE is defined to enumerate BSS type.
    }   EFI_80211_MAC_ADDRESS;
 
 
-
 The EFI_80211_MAC_ADDRESS is defined to record a 48-bit MAC address.
-
 
 .. code-block::
 
@@ -2096,8 +2092,8 @@ Data
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2113,7 +2109,7 @@ Data
      - The scan operation is already started.
 
 
-.. _efi-wireless-mac-connection-protocol-associate-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-protocol-associate:
 
 EFI_WIRELESS_MAC_CONNECTION_PROTOCOL.Associate()
 ################################################
@@ -2362,8 +2358,8 @@ Value
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2386,7 +2382,7 @@ Value
 
 
 
-.. _efi-wireless-mac-connection-protocol-disassociate-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-protocol-disassociate:
 
 EFI_WIRELESS_MAC_CONNECTION_PROTOCOL.Disassociate()
 ###################################################
@@ -2518,8 +2514,8 @@ DisassociateInvalidParameters
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2538,7 +2534,7 @@ DisassociateInvalidParameters
      - Required system resources could not be allocated.
 
 
-.. _efi-wireless-mac-connection-protocol-authenticate-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-protocol-authenticate:
 
 EFI_WIRELESS_MAC_CONNECTION_PROTOCOL.Authenticate()
 ###################################################
@@ -2732,8 +2728,8 @@ VendorSpecificInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2753,7 +2749,7 @@ VendorSpecificInfo
      - Required system resources could not be allocated.
 
 
-.. _efi-wireless-mac-connection-protocol-deauthenticate-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-protocol-deauthenticate:
 
 EFI_WIRELESS_MAC_CONNECTION_PROTOCOL.Deauthenticate()
 #####################################################
@@ -2846,8 +2842,8 @@ VendorSpecificInfo
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2875,7 +2871,7 @@ EFI Wireless MAC Connection II Protocol
 This section provides a detailed description of EFI Wireless MAC Connection II Protocol.
 
 
-.. _efi-wireless-mac-connection-ii-protocol-network-protocols-vlan-and-eap:
+.. _efi_wireless_mac_connection_ii_protocol:
 
 EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL
 #######################################
@@ -2923,7 +2919,7 @@ DisconnectNetwork
 The *EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL* is designed to provide management service interfaces for the EFI wireless network stack to establish relationship with a wireless network (identified by *EFI_80211_NETWORK* defined below). An EFI Wireless MAC Connection II Protocol instance will be installed on each communication device that the EFI wireless network stack runs on.
 
 
-.. _efi-wireless-mac-connection-ii-protocol-getnetworks-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-ii-protocol-getnetworks:
 
 EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL.GetNetworks()
 #####################################################
@@ -3178,8 +3174,8 @@ CipherSuiteList
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3196,7 +3192,7 @@ CipherSuiteList
      - Required system resources could not be allocated.
 
 
-.. _efi-wireless-mac-connection-ii-protocol-connectnetwork-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-ii-protocol-connectnetwork:
 
 EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL.ConnectNetwork()
 ########################################################
@@ -3324,8 +3320,8 @@ ConnectFailedReasonUnspecified
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 75
+.. list-table::
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -3344,7 +3340,7 @@ ConnectFailedReasonUnspecified
      - Required system resources could not be allocated. 
 
 
-.. _efi-wireless-mac-connection-ii-protocol-disconnectnetwork-network-protocols-vlan-and-eap:
+.. _efi-wireless-mac-connection-ii-protocol-disconnectnetwork:
 
 EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL.DisconnectNetwork()
 ############################################################
@@ -3402,10 +3398,10 @@ Status
    | EFI_ACCESS_DENIED: The operation is not completed due to some underlying hardware or software state.  
 
 
-**Status Codes Returned**  
+**Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3422,7 +3418,7 @@ Status
      - Required system resources could not be allocated.  
 
 
-.. _efi-supplicant-protocol-network-protocols-vlan-and-eap:
+.. _efi-supplicant-protocol:
 
 EFI Supplicant Protocol
 -----------------------
@@ -3431,13 +3427,13 @@ EFI Supplicant Protocol
 This section defines the EFI Supplicant Protocol.
 
 
-.. _supplicant-service-binding-protocol-network-protocols-vlan-and-eap:
+.. _supplicant-service-binding-protocol:
 
 Supplicant Service Binding Protocol
 ###################################
 
 
-.. _efi-supplicant-service-binding-protocol-network-protocols-vlan-and-eap:
+.. _efi-supplicant-service-binding-protocol:
 
 EFI_SUPPLICANT_SERVICE_BINDING_PROTOCOL
 #######################################
@@ -3462,7 +3458,7 @@ The EFI Supplicant Service Binding Protocol is used to locate EFI Supplicant Pro
 A module that requires supplicant services can call one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search devices that publish an EFI Supplicant Service Binding Protocol GUID. Such device supports the EFI Supplicant Protocol and may be available for use. After a successful call to the *EFI_SUPPLICANT_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI Supplicant Protocol driver is in an un-configured state; it is not ready to do any operation until configured via SetData(). Every successful call to the *EFI_SUPPLICANT_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_SUPPLICANT_SERVICE_BINDING_PROTOCOL.DestroyChild()* function to release the protocol driver.
 
 
-.. _supplicant-protocol-network-protocols-vlan-and-eap:
+.. _supplicant-protocol:
 
 Supplicant Protocol
 ###################
@@ -3471,7 +3467,7 @@ Supplicant Protocol
 .. _efi_supplicant_protocol_network_protocols_vlan_and-eap:
 
 EFI_SUPPLICANT_PROTOCOL
-######################
+########################
 
 
 **Summary**
@@ -3520,7 +3516,7 @@ GetData
 The *EFI_SUPPLICANT_PROTOCOL* is designed to provide unified place for WIFI and EAP security management. Both PSK authentication and 802.1X EAP authentication can be managed via this protocol and driver or application as a consumer can only focus on about packet transmitting or receiving. For 802.1X EAP authentication, an instance of *EFI_EAP_CONFIGURATION_PROTOCOL* must be installed to the same handle as the EFI Supplicant Protocol.
 
 
-.. _efi-supplicant-protocol-buildresponsepacket-network-protocols-vlan-and-eap:
+.. _efi-supplicant-protocol-buildresponsepacket:
 
 EFI_SUPPLICANT_PROTOCOL.BuildResponsePacket()
 #############################################
@@ -3571,8 +3567,8 @@ The consumer calls *BuildResponsePacket()* when it receives the security frame. 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 10 75
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3590,7 +3586,7 @@ The consumer calls *BuildResponsePacket()* when it receives the security frame. 
      - Current EAPOL session state is NOT ready to build *ResponsePacket.*
 
 
-.. _efi-supplicant-protocol-processpacket-network-protocols-vlan-and-eap:
+.. _efi-supplicant-protocol-processpacket:
 
 EFI_SUPPLICANT_PROTOCOL.ProcessPacket()
 #######################################
@@ -3675,8 +3671,8 @@ EfiSupplicantDecrypt
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3694,7 +3690,7 @@ EfiSupplicantDecrypt
      - This API is not supported.
 
 
-.. _efi-supplicant-protocol-setdata-network-protocols-vlan-and-eap:
+.. _efi-supplicant-protocol-setdata:
 
 EFI_SUPPLICANT_PROTOCOL.SetData()
 #################################
@@ -4000,8 +3996,8 @@ Both
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4016,7 +4012,7 @@ Both
      - Required system resources could not be allocated.
 
 
-.. _efi-supplicant-protocol-getdata-network-protocols-vlan-and-eap:
+.. _efi-supplicant-protocol-getdata:
 
 EFI_SUPPLICANT_PROTOCOL.GetData()
 #################################
@@ -4062,17 +4058,17 @@ The *GetData()* function gets Supplicant configuration. The typical example is P
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
      - The Supplicant configuration data is got successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is TRUE:
-       | • *This* is NULL.
-       | • *DataSize* is NULL.
-       | • *Data* is NULL if **DataSize* is not zero.
+       | • This is NULL.
+       | • DataSize is NULL.
+       | • Data is NULL if DataSize is not zero.
    * - EFI_UNSUPPORTED
      - The *DataType* is unsupported.
    * - EFI_NOT_FOUND

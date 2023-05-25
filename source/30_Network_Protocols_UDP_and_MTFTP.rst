@@ -1,10 +1,10 @@
-.. _network-protocols-udp-and-mtftp-network-protocols-udp-and-mtftp:
+.. _network-protocols-udp-and-mtftp:
 
 Network Protocols — UDP and MTFTP
 ==================================
 
 
-.. _efi-udp-protocol-network-protocols-udp-and-mtftp:
+.. _efi-udp-protocol:
 
 EFI UDP Protocol 
 ----------------
@@ -12,13 +12,13 @@ EFI UDP Protocol
 This chapter defines the EFI UDP (User Datagram Protocol) Protocol that interfaces over the EFI IP Protocol, and the EFI MTFTP Protocol interface that is built upon the EFI UDP Protocol. Protocols for version 4 and version 6 of UDP and MTFTP are included.
 
 
-.. _udp4-service-binding-protocol-network-protocols-udp-and-mtftp:
+.. _udp4-service-binding-protocol:
 
 UDP4 Service Binding Protocol
 #############################
 
 
-.. _efi-udp4-service-binding-protocol-network-protocols-udp-and-mtftp:
+.. _efi-udp4-service-binding-protocol:
 
 EFI_UDP4_SERVICE_BINDING_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -45,13 +45,13 @@ After a successful call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL* *.CreateChild
 Before a network application terminates execution every successful call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function must be matched with a call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
 
 
-.. _udp4-protocol-network-protocols-udp-and-mtftp:
+.. _udp4-protocol:
 
 UDP4 Protocol
 #############
 
 
-.. _efi-udp4-protocol-network-protocols-udp-and-mtftp:
+.. _efi-udp4-protocol:
 
 EFI_UDP4_PROTOCOL
 $$$$$$$$$$$$$$$$$
@@ -121,7 +121,7 @@ The *EFI_UDP4_PROTOCOL* defines an EFI UDPv4 Protocol session that can be used b
 **NOTE**: *In this document, all IPv4 addresses and incoming/outgoing packets are stored in network byte order. All other parameters in the functions and data structures that are defined in this document are stored in host byte order*.
 
 
-.. _efi-udp4-protocol-getmodedata-network-protocols-udp-and-mtftp:
+.. _efi-udp4-protocol-getmodedata:
 
 EFI_UDP4_PROTOCOL.GetModeData()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -153,7 +153,7 @@ This
   Pointer to the *EFI_UDP4_PROTOCOL* instance.
 
 Udp4ConfigData
-  Pointer to the buffer to receive the current configuration data. Type *EFI_UDP4_CONFIG_DATA* is defined in “Related Definitions” below.
+  Pointer to the buffer to receive the current configuration data. Type *EFI_UDP4_CONFIG_DATA* is defined in "Related Definitions" below.
 
 Ip4ModeData*
   Pointer to the EFI IPv4 Protocol mode data structure. Type *EFI_IP4_MODE_DATA* is defined in *EFI_IP4_PROTOCOL* *.GetModeData()*.
@@ -247,8 +247,8 @@ RemotePort
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -259,7 +259,7 @@ RemotePort
      - *This* is **NULL**.
 
 
-.. _efi-udp4-protocol-configure-network-protocols-udp-and-mtftp:
+.. _efi-udp4-protocol-configure:
 
 EFI_UDP4_PROTOCOL.Configure()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -306,8 +306,8 @@ With different parameters in *UdpConfigData*, *Configure()* can be used to bind 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -329,8 +329,8 @@ With different parameters in *UdpConfigData*, *Configure()* can be used to bind 
    * - EFI_DEVICE_ERROR
      - An unexpected network or system error occurred and this instance was not opened.
 
-| 
-.. _efi-udp4-protocol-groups-network-protocols-udp-and-mtftp:
+
+.. _efi-udp4-protocol-groups:
 
 EFI_UDP4_PROTOCOL.Groups()
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -375,8 +375,8 @@ If the *JoinFlag* is **FALSE** and the *MulticastAddress* is **NULL**, then all 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -388,19 +388,19 @@ If the *JoinFlag* is **FALSE** and the *MulticastAddress* is **NULL**, then all 
    * - EFI_OUT_OF_RESOURCES
      - Could not allocate resources to join the group.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:
-       | • *This* is **NULL**.
-       | • *JoinFlag* is **TRUE** and *MulticastAddress* is **NULL**.
-       | • *JoinFlag* is **TRUE** and **MulticastAddress* is not a valid multicast address.
+     - | One or more of the following conditions is TRUE:
+       | • This is NULL.
+       | • JoinFlag is TRUE and MulticastAddress is NULL.
+       | • JoinFlag is TRUE and \*MulticastAddress is not a valid multicast address.
    * - EFI_ALREADY_STARTED
-     - The group address is already in the group table (when *JoinFlag* is **TRUE**).
+     - The group address is already in the group table (when JoinFlag is TRUE).
    * - EFI_NOT_FOUND
-     - The group address is not in the group table (when *JoinFlag* is **FALSE**).
+     - The group address is not in the group table (when JoinFlag is FALSE).
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
 
 
-.. _efi-udp4-protocol-routes-network-protocols-udp-and-mtftp:
+.. _efi-udp4-protocol-routes:
 
 EFI_UDP4_PROTOCOL.Routes()
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -461,8 +461,8 @@ Each instance of the EFI UDPv4 Protocol has its own independent routing table. I
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -488,7 +488,7 @@ Each instance of the EFI UDPv4 Protocol has its own independent routing table. I
      - The route is already defined in the routing table.
 
 
-.. _efi-udp4-protocol-transmit-network-protocols-udp-and-mtftp:
+.. _efi-udp4-protocol-transmit:
 
 EFI_UDP4_PROTOCOL.Transmit()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -517,7 +517,7 @@ This
   Pointer to the *EFI_UDP4_PROTOCOL* instance.
 
 Token
-  Pointer to the completion token that will be placed into the transmit queue. Type *EFI_UDP4_COMPLETION_TOKEN* is defined in “Related Definitions” below. 
+  Pointer to the completion token that will be placed into the transmit queue. Type *EFI_UDP4_COMPLETION_TOKEN* is defined in "Related Definitions" below. 
 
 
 **Description**
@@ -696,8 +696,8 @@ The EFI UDPv4 Protocol client must fill this data structure before sending a pac
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -731,8 +731,8 @@ The EFI UDPv4 Protocol client must fill this data structure before sending a pac
    * - EFI_NO_MEDIA
      - There was a media error.
 
-|
-.. _efi-udp4-protocol-receive-network-protocols-udp-and-mtftp:
+
+.. _efi_udp4_protocol-receive:
 
 EFI_UDP4_PROTOCOL.Receive()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -773,8 +773,8 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -800,7 +800,7 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
      - There was a media error.
 
 
-.. _efi-udp4-protocol-cancel-network-protocols-udp-and-mtftp:
+.. _efi-udp4-protocol-cancel:
 
 EFI_UDP4_PROTOCOL.Cancel()
 $$$$$$$$$$$$$$$$$$$$$$$$$$ 
@@ -838,8 +838,8 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -854,7 +854,7 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
      - When *Token* is not **NULL**, the asynchronous I/O request was not found in the transmit or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*.
 
 
-.. _efi-udp4-protocol-poll-network-protocols-udp-and-mtftp:
+.. _efi-udp4-protocol-poll:
 
 EFI_UDP4_PROTOCOL.Poll()
 $$$$$$$$$$$$$$$$$$$$$$$$ 
@@ -891,8 +891,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -905,7 +905,7 @@ In some systems, the periodic timer event in the managed network driver may not 
      - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate.
 
 
-.. _efi-udpv6-protocol-network-protocols-udp-and-mtftp:
+.. _efi-udpv6-protocol:
 
 EFI UDPv6 Protocol
 ------------------
@@ -913,13 +913,13 @@ EFI UDPv6 Protocol
 This section defines the EFI UDPv6 (User Datagram Protocol version 6) Protocol that interfaces over the EFI IPv6 Protocol.
 
 
-.. _udp6-service-binding-protocol-network-protocols-udp-and-mtftp:
+.. _udp6-service-binding-protocol:
 
 UDP6 Service Binding Protocol
 #############################
 
 
-.. _efi-udp6-service-binding-protocol-network-protocols-udp-and-mtftp:
+.. _efi-udp6-service-binding-protocol:
 
 EFI_UDP6_SERVICE_BINDING_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -948,22 +948,19 @@ After a successful call to the *EFI_UDP6_SERVICE_BINDING_PROTOCOL.CreateChild()*
 Before a network application terminates execution, every successful call to the *EFI_UDP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_UDP6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
-.. _efi-udp6-protocol-network-protocols-udp-and-mtftp:
+.. _efi-udp6-protocol-section:
 
 EFI UDP6 Protocol
 #################
-
 
 .. _efi-udp6-protocol:
 
 EFI_UDP6_PROTOCOL
 $$$$$$$$$$$$$$$$$
 
-
 **Summary**
 
 The EFI UDPv6 Protocol provides simple packet-oriented services to transmit and receive UDP packets.
-
 
 **GUID**
 
@@ -972,7 +969,6 @@ The EFI UDPv6 Protocol provides simple packet-oriented services to transmit and 
    #define EFI_UDP6_PROTOCOL_GUID \
      {0x4f948815, 0xb4b9, 0x43cb,\
        {0x8a, 0x33, 0x90, 0xe0, 0x60, 0xb3, 0x49, 0x55}}
-
 
 **Protocol Interface Structure**
 
@@ -1012,16 +1008,14 @@ Cancel
 Poll
   Polls for incoming data packets and processes outgoing data packets. See the *Poll()* function description.
 
-
-
 **Description**
 
 The *EFI_UDP6_PROTOCOL* defines an EFI UDPv6 Protocol session that can be used by any network drivers, applications, or daemons to transmit or receive UDP packets. This protocol instance can either be bound to a specified port as a service or connected to some remote peer as an active client. Each instance has its own settings, such as group table, that are independent from each other.
 
-**NOTE**: *Byte Order: In this document, all IPv6 addresses and incoming/outgoing packets are stored in network byte order. All other parameters in the functions and data structures that are defined in this document are stored in host byte order*.
+.. note:: Byte Order: In this document, all IPv6 addresses and incoming/outgoing packets are stored in network byte order. All other parameters in the functions and data structures that are defined in this document are stored in host byte order.
 
 
-.. _efi-udp6-protocol-getmodedata-network-protocols-udp-and-mtftp:
+.. _efi-udp6-protocol-getmodedata:
 
 EFI_UDP6_PROTOCOL.GetModeData()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1139,8 +1133,8 @@ RemotePort
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1151,7 +1145,7 @@ RemotePort
      - *This* is **NULL**.                          
 
 
-.. _efi-udp6-protocol-configure-network-protocols-udp-and-mtftp:
+.. _efi-udp6-protocol-configure:
 
 EFI_UDP6_PROTOCOL.Configure()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1198,8 +1192,8 @@ With different parameters in *UdpConfigData*, *Configure()* can be used to bind 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1221,7 +1215,7 @@ With different parameters in *UdpConfigData*, *Configure()* can be used to bind 
      - An unexpected network or system error occurred and this instance was not opened.
 
 
-.. _efi-udp6-protocol-groups-network-protocols-udp-and-mtftp:
+.. _efi-udp6-protocol-groups:
 
 EFI_UDP6_PROTOCOL.Groups()
 $$$$$$$$$$$$$$$$$$$$$$$$$$ 
@@ -1266,8 +1260,8 @@ If the *JoinFlag* is **FALSE** and the *MulticastAddress* is **NULL**, then all 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1280,7 +1274,7 @@ If the *JoinFlag* is **FALSE** and the *MulticastAddress* is **NULL**, then all 
      - | One or more of the following conditions is **TRUE**:
        | *This* is **NULL**.
        | *JoinFlag* is **TRUE** and *MulticastAddress* is ***NULL***.
-       | *JoinFlag* is **TRUE** and **MulticastAddress* is not a valid multicast address.
+       | *JoinFlag* is **TRUE** and \**MulticastAddress* is not a valid multicast address.
    * - EFI_ALREADY_STARTED
      - The group address is already in the group table (when *JoinFlag* is **TRUE**).
    * - EFI_NOT_FOUND
@@ -1289,10 +1283,10 @@ If the *JoinFlag* is **FALSE** and the *MulticastAddress* is **NULL**, then all 
      - An unexpected system or network error occurred.
 
 
-.. _efi-dp6-protocol-transmit-network-protocols-udp-and-mtftp:
+.. _efi-dp6-protocol-transmit:
 
-*FI_UDP6_PROTOCOL.Transmit()
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$ 
+EFI_UDP6_PROTOCOL.Transmit()
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 **Summary**
@@ -1485,8 +1479,8 @@ The EFI UDPv6 Protocol client must fill this data structure before sending a pac
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1524,7 +1518,7 @@ The EFI UDPv6 Protocol client must fill this data structure before sending a pac
      - There was a media error.
 
 
-.. _efi-udp6-protocol-receive-network-protocols-udp-and-mtftp:
+.. _efi-udp6-protocol-receive:
 
 EFI_UDP6_PROTOCOL.Receive()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$ 
@@ -1565,8 +1559,8 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1592,7 +1586,7 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
      - There was a media error.
 
 
-.. _efi-udp6-protocol-cancel-network-protocols-udp-and-mtftp:
+.. _efi-udp6-protocol-cancel:
 
 EFI_UDP6_PROTOCOL.Cancel()
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1631,8 +1625,8 @@ The Cancel() function is used to abort a pending transmit or receive request. If
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1645,7 +1639,7 @@ The Cancel() function is used to abort a pending transmit or receive request. If
      - When *Token* is not **NULL**, the asynchronous I/O request was not found in the transmit or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*.
 
 
-.. _efi-udp6-protocol-poll-network-protocols-udp-and-mtftp:
+.. _efi-udp6-protocol-poll:
 
 EFI_UDP6_PROTOCOL.Poll()
 $$$$$$$$$$$$$$$$$$$$$$$$
@@ -1682,8 +1676,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1696,7 +1690,7 @@ In some systems, the periodic timer event in the managed network driver may not 
      - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate.
 
 
-.. _efi-mtftpv4-protocol-network-protocols-udp-and-mtftp:
+.. _efi-mtftpv4-protocol:
 
 EFI MTFTPv4 Protocol
 --------------------
@@ -1704,7 +1698,7 @@ EFI MTFTPv4 Protocol
 The following sections defines the EFI MTFTPv4 Protocol interface that is built upon the EFI UDPv4 Protocol. 
 
 
-.. _efi-mtftp4-service-binding-protocol-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-service-binding-protocol:
 
 EFI_MTFTP4_SERVICE_BINDING_PROTOCOL
 ####################################
@@ -1735,7 +1729,7 @@ Before a network application terminates execution, every successful call to the 
 Each instance of the EFI MTFTPv4 Protocol driver can support one file transfer operation at a time. To download two files at the same time, two instances of the EFI MTFTPv4 Protocol driver will need to be created.
 
 
-.. _efi-mtftp4-protocol-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-protocol:
 
 EFI_MTFTP4_PROTOCOL
 ###################
@@ -1792,7 +1786,7 @@ WriteFile
   Uploads a file to an MTFTPv4 server. This function may be unsupported in some EFI implementations. See the *WriteFile()* function description.
 
 ReadDirectory
-  Downloads a related file “directory” from an MTFTPv4 server. This function may be unsupported in some EFI implementations. See the *ReadDirectory()* function description.
+  Downloads a related file "directory" from an MTFTPv4 server. This function may be unsupported in some EFI implementations. See the *ReadDirectory()* function description.
 
 Poll
   Polls for incoming data packets and processes outgoing data packets. See the *Poll()* function description. 
@@ -1803,7 +1797,7 @@ Poll
 The *EFI_MTFTP4_PROTOCOL* is designed to be used by UEFI drivers and applications to transmit and receive data files. The EFI MTFTPv4 Protocol driver uses the underlying EFI UDPv4 Protocol driver and EFI IPv4 Protocol driver.
 
 
-.. _efi_mtftp4-protocol-getmodedata-network-protocols-udp-and-mtftp:
+.. _efi_mtftp4-protocol-getmodedata:
 
 EFI_MTFTP4_PROTOCOL.GetModeData()
 #################################
@@ -1832,7 +1826,7 @@ This
   Pointer to the *EFI_MTFTP4_PROTOCOL* instance.
 
 ModeData
-  Pointer to storage for the EFI MTFTPv4 Protocol driver mode data. Type *EFI_MTFTP4_MODE_DATA* is defined in “Related Definitions” below. 
+  Pointer to storage for the EFI MTFTPv4 Protocol driver mode data. Type *EFI_MTFTP4_MODE_DATA* is defined in "Related Definitions" below. 
 
 
 **Description**
@@ -1921,8 +1915,8 @@ The *EFI_MTFTP4_CONFIG_DATA* structure is used to report and change MTFTPv4 sess
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1933,7 +1927,7 @@ The *EFI_MTFTP4_CONFIG_DATA* structure is used to report and change MTFTPv4 sess
      - *This* is **NULL** or *ModeData* is **NULL**.
 
 
-.. _efi-mtftp4-protocol-configure-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-protocol-configure:
 
 EFI_MTFTP4_PROTOCOL.Configure()
 ###############################
@@ -1972,8 +1966,8 @@ The *Configure()* function is used to set and change the configuration data for 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1997,7 +1991,7 @@ The *Configure()* function is used to set and change the configuration data for 
      - An unexpected system or network error occurred. The EFI MTFTPv4 Protocol driver instance is not configured.
 
 
-.. _efi-mtftp4-protocol-getinfo-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-protocol-getinfo:
 
 EFI_MTFTP4_PROTOCOL.GetInfo()
 #############################
@@ -2032,25 +2026,25 @@ This
   Pointer to the *EFI_MTFTP4_PROTOCOL* instance.
 
 OverrideData
-  Data that is used to override the existing parameters. If **NULL**, the default parameters that were set in the *EFI_MTFTP4_PROTOCOL* *.Configure()* function are used. Type *EFI_MTFTP4_OVERRIDE_DATA* is defined in “Related Definitions” below.
+  Data that is used to override the existing parameters. If **NULL**, the default parameters that were set in the *EFI_MTFTP4_PROTOCOL* *.Configure()* function are used. Type *EFI_MTFTP4_OVERRIDE_DATA* is defined in "Related Definitions" below.
 
 Filename
   Pointer to a null-terminated ASCII file name string.
 
 ModeStr
-  Pointer to a null-terminated ASCII mode string. If **NULL**, “octet” will be used.
+  Pointer to a null-terminated ASCII mode string. If **NULL**, "octet" will be used.
 
 OptionCount
   Number of option/value string pairs in *OptionList*.
 
 OptionList
-  Pointer to array of option/value string pairs. Ignored if *OptionCount* is zero. Type *EFI_MTFTP4_OPTION* is defined in “Related Definitions” below.
+  Pointer to array of option/value string pairs. Ignored if *OptionCount* is zero. Type *EFI_MTFTP4_OPTION* is defined in "Related Definitions" below.
 
 PacketLength
   The number of bytes in the returned packet.
 
 Packet
-  The pointer to the received packet. This buffer must be freed by the caller. Type *EFI_MTFTP4_PACKET* is defined in “Related Definitions” below. 
+  The pointer to the received packet. This buffer must be freed by the caller. Type *EFI_MTFTP4_PACKET* is defined in "Related Definitions" below. 
 
 
 **Description**
@@ -2196,7 +2190,7 @@ ValueStr
    #pragma pack()
 
 
-Table, below, :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures-network-protocols-udp-and-mtftp` describes the parameters that are listed in the MTFTPv4 packet structure definitions above. All the above structures are byte packed. The pragmas may vary from compiler to compiler. The MTFTPv4 packet structures are also used by the following functions:
+Table, below, :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures` describes the parameters that are listed in the MTFTPv4 packet structure definitions above. All the above structures are byte packed. The pragmas may vary from compiler to compiler. The MTFTPv4 packet structures are also used by the following functions:
 
 - *EFI_MTFTP4_PROTOCOL* *.ReadFile()*
 - *EFI_MTFTP4_PROTOCOL* *.WriteFile()*
@@ -2208,8 +2202,8 @@ Table, below, :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures-netwo
 
 
 .. list-table:: Descriptions of Parameters in MTFTPv4 PacketStructures
-   :widths: 15 30 45
-   :name: descriptions-of-parameters-in-mtftpv4-packetstructures-network-protocols-udp-and-mtftp
+   :widths: 35,15,50
+   :name: descriptions-of-parameters-in-mtftpv4-packetstructures
    :class: longtable
 
    * - **Data Structure**
@@ -2327,7 +2321,7 @@ Table, below, :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures-netwo
 Following is a description of the fields in the above definition.
 
 .. list-table:: 
-   :widths: 15 45
+   :widths: 33,66
    :class: longtable
 
    * - *EFI_MTFTP4_OPCODE_RRQ*
@@ -2370,7 +2364,7 @@ Following is a description of the fields in the above definition.
    #define EFI_MTFTP4_ERRORCODE_REQUEST_DENIED      8
    
 .. list-table:: 
-   :widths: 15 45 
+   :widths: 60,40
    :class: longtable   
    
    * - *EFI_MTFTP4_ERRORCODE_NOT_DEFINED*
@@ -2395,8 +2389,8 @@ Following is a description of the fields in the above definition.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2441,7 +2435,7 @@ Following is a description of the fields in the above definition.
      - There was a media error.
 
 
-.. _efi-mtftp4-protocol-parseoptions-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-protocol-parseoptions:
 
 EFI_MTFTP4_PROTOCOL.ParseOptions()
 ##################################
@@ -2489,19 +2483,19 @@ OptionList
 
 The *ParseOptions()* function parses the option fields in an MTFTPv4 OACK packet and returns the number of options that were found and optionally a list of pointers to the options in the packet.
 
-If one or more of the option fields are not valid, then *EFI_PROTOCOL_ERROR* is returned and **OptionCount* and **OptionList* stop at the last valid option.
+If one or more of the option fields are not valid, then *EFI_PROTOCOL_ERROR* is returned and \**OptionCount* and \**OptionList* stop at the last valid option.
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
      - The OACK packet was valid and the *OptionCount* and *OptionList* parameters have been updated.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:  
+     - | One or more of the following conditions is **TRUE**:
        | • *PacketLen* is 0.
        | • *Packet* is **NULL** or *Packet* is not a valid MTFTPv4 packet.
        | • *OptionCount* is **NULL**.
@@ -2513,7 +2507,7 @@ If one or more of the option fields are not valid, then *EFI_PROTOCOL_ERROR* is 
      - One or more of the option fields is invalid.
 
 
-.. _efi-mtftp4-protocol-readfile-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-protocol-readfile:
 
 EFI_MTFTP4_PROTOCOL.ReadFile()
 ##############################
@@ -2542,7 +2536,7 @@ This
   Pointer to the *EFI_MTFTP4_PROTOCOL* instance.
 
 Token
-  Pointer to the token structure to provide the parameters that are used in this operation. Type *EFI_MTFTP4_TOKEN* is defined in “Related Definitions” below. 
+  Pointer to the token structure to provide the parameters that are used in this operation. Type *EFI_MTFTP4_TOKEN* is defined in "Related Definitions" below. 
 
 
 **Description**
@@ -2594,7 +2588,7 @@ Filename
   Pointer to the null-terminated ASCII file name string.
 
 ModeStr
-  Pointer to the null-terminated ASCII mode string. If **NULL**, “octet” is used.
+  Pointer to the null-terminated ASCII mode string. If **NULL**, "octet" is used.
 
 OptionCount
   Number of option/value string pairs.
@@ -2625,8 +2619,8 @@ The *EFI_MTFTP4_TOKEN* structure is used for both the MTFTPv4 reading and writin
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2738,13 +2732,13 @@ Buffer
   Pointer to the buffer where the data is stored.
 
 
-*EFI_MTFTP4_PACKET_NEEDED* is a callback function that the caller provides to feed data to the *EFI_MTFTP4_PROTOCOL* *.WriteFile()* function. *EFI_MTFTP4_PACKET_NEEDED* provides another mechanism for the caller to provide data to upload other than a static buffer. The EFI MTFTP4 Protocol driver always calls *EFI_MTFTP4_PACKET_NEEDED* to get packet data from the caller if no static buffer was given in the initial call to *EFI_MTFTP4_PROTOCOL.WriteFile()* function. Setting **Length* to zero signals the end of the session. Returning a status code other than *EFI_SUCCESS* aborts the session.
+*EFI_MTFTP4_PACKET_NEEDED* is a callback function that the caller provides to feed data to the *EFI_MTFTP4_PROTOCOL* *.WriteFile()* function. *EFI_MTFTP4_PACKET_NEEDED* provides another mechanism for the caller to provide data to upload other than a static buffer. The EFI MTFTP4 Protocol driver always calls *EFI_MTFTP4_PACKET_NEEDED* to get packet data from the caller if no static buffer was given in the initial call to *EFI_MTFTP4_PROTOCOL.WriteFile()* function. Setting \**Length* to zero signals the end of the session. Returning a status code other than *EFI_SUCCESS* aborts the session.
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2776,7 +2770,7 @@ Buffer
      - There was a media error.
 
 
-.. _efi-mtftp4-protocol-writefile-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-protocol-writefile:
 
 EFI_MTFTP4_PROTOCOL.WriteFile()
 ###############################
@@ -2822,8 +2816,8 @@ With the user-provided buffer, the *Token.BufferSize* field indicates the length
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2857,7 +2851,7 @@ With the user-provided buffer, the *Token.BufferSize* field indicates the length
      - There was a media error.
 
 
-.. _efi-mtftp4-protocol-readdirectory-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-protocol-readdirectory:
 
 EFI_MTFTP4_PROTOCOL.ReadDirectory()
 ###################################
@@ -2865,7 +2859,7 @@ EFI_MTFTP4_PROTOCOL.ReadDirectory()
 
 **Summary** 
 
-Downloads a data file “directory” from an MTFTPv4 server. May be unsupported in some EFI implementations.
+Downloads a data file "directory" from an MTFTPv4 server. May be unsupported in some EFI implementations.
 
 
 **Prototype**
@@ -2907,8 +2901,8 @@ The next field of each directory entry is the file name and the last field is th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2921,7 +2915,7 @@ The next field of each directory entry is the file name and the last field is th
        | • *Token* is **NULL**.
        | • *Token.Filename* is **NULL**.
        | • *Token.OptionCount* is not zero and *Token.OptionList* is **NULL**.
-       | • One or more options in *Token.OptionList* have wrong format.  *Token.Buffer* and *Token.CheckPacket* are both **NULL*.
+       | • One or more options in *Token.OptionList* have wrong format.  *Token.Buffer* and *Token.CheckPacket* are both \**NULL*.
        | • One or more IPv4 addresses in *Token.OverrideData* are not valid unicast IPv4 addresses if *Token.OverrideData* is not **NULL** and the addresses are not set to all zero.
    * - EFI_UNSUPPORTED
      - One or more options in the *Token.OptionList* are in the unsupported list of structure *EFI_MTFTP4_MODE_DATA*.
@@ -2941,7 +2935,7 @@ The next field of each directory entry is the file name and the last field is th
      - There was a media error.
 
 
-.. _efi-mtftp4-protocol-poll-network-protocols-udp-and-mtftp:
+.. _efi-mtftp4-protocol-poll:
 
 EFI_MTFTP4_PROTOCOL.POLL()
 ##########################
@@ -2978,8 +2972,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -2996,7 +2990,7 @@ In some systems, the periodic timer event in the managed network driver may not 
      - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate.
 
 
-.. _efi-mtftpv6-protocol-network-protocols-udp-and-mtftp:
+.. _efi-mtftpv6-protocol:
 
 EFI MTFTPv6 Protocol
 --------------------
@@ -3004,13 +2998,13 @@ EFI MTFTPv6 Protocol
 This section defines the EFI MTFTPv6 Protocol interface that is built upon the EFI UDPv6 Protocol.
 
 
-.. _mtftp6-service-binding-protocol-network-protocols-udp-and-mtftp:
+.. _mtftp6-service-binding-protocol:
 
 MTFTP6 Service Binding Protocol
 ###############################
 
 
-.. _efi-mtftp6-service-binding-protocol-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-service-binding-protocol:
 
 EFI_MTFTP6_SERVICE_BINDING_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3041,13 +3035,13 @@ Before a network application terminates execution, every successful call to the 
 Each instance of the EFI MTFTPv6 Protocol driver can support one file transfer operation at a time. To download two files at the same time, two instances of the EFI MTFTPv6 Protocol driver need to be created.
 
 
-.. _mtftp6-protocol-network-protocols-udp-and-mtftp:
+.. _mtftp6-protocol:
 
 MTFTP6 Protocol
 ###############
 
 
-.. _efi-mtftp6-protocol-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol:
 
 EFI_MTFTP6_PROTOCOL
 $$$$$$$$$$$$$$$$$$$
@@ -3112,7 +3106,7 @@ Poll
 The *EFI_MTFTP6_PROTOCOL* is designed to be used by UEFI drivers and applications to transmit and receive data files. The EFI MTFTPv6 Protocol driver uses the underlying EFI UDPv6 Protocol driver and EFI IPv6 Protocol driver.
 
 
-.. _efi-mtftp6-protocol-getmodedata-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol-getmodedata:
 
 EFI_MTFTP6_PROTOCOL.GetModeData()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3212,8 +3206,8 @@ The *EFI_MTFTP6_CONFIG_DATA* structure is used to retrieve and change MTFTPv6 se
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3224,7 +3218,7 @@ The *EFI_MTFTP6_CONFIG_DATA* structure is used to retrieve and change MTFTPv6 se
      - *This* is **NULL** or *ModeData* is **NULL**.
 
 
-.. _efi-mtftp6-protocol-configure-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol-configure:
 
 EFI_MTFTP6_PROTOCOL.Configure()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3263,8 +3257,8 @@ The *Configure* () function is used to set and change the configuration data for
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3285,7 +3279,7 @@ The *Configure* () function is used to set and change the configuration data for
      - An unexpected system or network error occurred. The EFI MTFTPv6 Protocol driver instance is not configured.
 
 
-.. _efi-mtftp6-protocol-getinfo-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol-getinfo:
 
 EFI_MTFTP6_PROTOCOL.GetInfo()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3491,7 +3485,7 @@ Table 1 below describes the parameters that are listed in the MTFTPv6 packet str
 
 .. list-table:: Descriptions of Parameters in MTFTPv6 PacketStructures
    :widths: 30 15 45
-   :names: descriptions-of-parameters-in-mtftpv6-packetstructures-network-protocols-udp-and-mtftp
+   :name: descriptions-of-parameters-in-mtftpv6-packetstructures
    :class: longtable
 
    * - **Data Structure**
@@ -3597,8 +3591,8 @@ Following is a description of the fields in the above definition.
 
 
 .. list-table:: MTFTP Packet OpCode Descriptions
-   :widths: 15 45
-   :names: mtftp-packet-opcode-descriptions-network-protocols-udp-and-mtftp
+   :widths: 33,66
+   :name: mtftp-packet-opcode-descriptions
    :class: longtable
 
    * - **MTFTP Packet OpCode**
@@ -3645,7 +3639,7 @@ Following is a description of the fields in the above definition.
 
 .. list-table:: MTFTP ERROR Packet ErrorCode Descriptions
    :widths: 45 45
-   :name: mtftp-error-packet-errorcode-descriptions-network-protocols-udp-and-mtftp
+   :name: mtftp-error-packet-errorcode-descriptions
    :class: longtable
 
    * - **MTFTP ERROR Packet ErrorCodes**
@@ -3673,8 +3667,8 @@ Following is a description of the fields in the above definition.
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3717,7 +3711,7 @@ Following is a description of the fields in the above definition.
      - An unexpected network error or system error occurred.
 
 
-.. _efi-mtftp6-protocol-parseoptions-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol-parseoptions:
 
 
 EFI_MTFTP6_PROTOCOL.ParseOptions()
@@ -3771,8 +3765,8 @@ If one or more of the option fields are not valid, then *EFI_PROTOCOL_ERROR* is 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3790,7 +3784,7 @@ If one or more of the option fields are not valid, then *EFI_PROTOCOL_ERROR* is 
      - One or more of the option fields is invalid.
 
 
-.. _efi-mtftp6-protocol-readfile-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol-readfile:
 
 EFI_MTFTP6_PROTOCOL.ReadFile()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -3903,10 +3897,10 @@ The EFI_MTFTP6_TOKEN structure is used for both the MTFTPv6 reading and writing 
 The caller uses this structure to pass parameters and indicate the operation context. After the reading or writing operation completes, the EFI MTFTPv6 Protocol driver updates the Status parameter and the Event is signaled if it is not NULL. The following table lists the status codes that are returned in the Status parameter.
 
 
-**Status Codes Returne in the Status Parameter**
+**Status Codes Returned in the Status Parameter**
 
 .. list-table:: 
-   :widths: 15 45
+   :widths: 33,66
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4019,13 +4013,13 @@ Length
 Buffer
   Pointer to the buffer where the data is stored.
 
-*EFI_MTFTP6_PACKET_NEEDED* is a callback function that the caller provides to feed data to the *EFI_MTFTP6_PROTOCOL.WriteFile()* function. *EFI_MTFTP6_PACKET_NEEDED* provides another mechanism for the caller to provide data to upload other than a static buffer. The EFI MTFTP6 Protocol driver always calls *EFI_MTFTP6_PACKET_NEEDED* to get packet data from the caller if no static buffer was given in the initial call to *EFI_MTFTP6_PROTOCOL.WriteFile()* function. Setting **Length* to zero signals the end of the session. Returning a status code other than *EFI_SUCCESS* aborts the session.
+*EFI_MTFTP6_PACKET_NEEDED* is a callback function that the caller provides to feed data to the *EFI_MTFTP6_PROTOCOL.WriteFile()* function. *EFI_MTFTP6_PACKET_NEEDED* provides another mechanism for the caller to provide data to upload other than a static buffer. The EFI MTFTP6 Protocol driver always calls *EFI_MTFTP6_PACKET_NEEDED* to get packet data from the caller if no static buffer was given in the initial call to *EFI_MTFTP6_PROTOCOL.WriteFile()* function. Setting \**Length* to zero signals the end of the session. Returning a status code other than *EFI_SUCCESS* aborts the session.
 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4057,7 +4051,7 @@ Buffer
      - There was a media error.
 
 
-.. _efi-mtftp6-protocol-writefile-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol-writefile:
 
 EFI_MTFTP6_PROTOCOL.WriteFile()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4103,8 +4097,8 @@ With the user-provided buffer, the *Token.BufferSize* field indicates the length
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -4138,7 +4132,7 @@ With the user-provided buffer, the *Token.BufferSize* field indicates the length
      - There was a media error.
 
 
-.. _efi-mtftp6-protocol-readdirectory-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol-readdirectory:
 
 EFI_MTFTP6_PROTOCOL.ReadDirectory()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4188,8 +4182,8 @@ The next field of each directory entry is the file name and the last field is th
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable 
 
    * - EFI_SUCCESS
@@ -4221,7 +4215,7 @@ The next field of each directory entry is the file name and the last field is th
      - An unexpected network error or system error occurred.
 
 
-.. _efi-mtftp6-protocol-poll-network-protocols-udp-and-mtftp:
+.. _efi-mtftp6-protocol-poll:
 
 EFI_MTFTP6_PROTOCOL.Poll()
 $$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -4257,8 +4251,8 @@ In some systems, the periodic timer event in the managed network driver may not 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS

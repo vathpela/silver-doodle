@@ -1,5 +1,8 @@
+.. _introduction:
 
-.. _introduction-introduction:
+.. raw:: latex
+
+    \pagenumbering{arabic}
 
 Introduction
 ============
@@ -14,14 +17,23 @@ Using this formal definition, a shrink-wrap OS intended to run on platforms comp
 
 Furthermore, an abstract specification opens a route to replace legacy devices and firmware code over time. New device types and associated code can provide equivalent functionality through the same defined abstract interface, again without impact on the OS boot support code.
 
-The specification is applicable to a full range of hardware platforms from mobile systems to servers. The specification provides a core set of services along with a selection of protocol interfaces. The selection of protocol interfaces can evolve over time to be optimized for various platform market segments. At the same time, the specification allows maximum extensibility and customization abilities for OEMs to allow differentiation. In this, the purpose of UEFI is to define an evolutionary path from the traditional “PC-AT”-style boot world into a legacy-API free environment.
+The specification is applicable to a full range of hardware platforms from mobile systems to servers. The specification provides a core set of services along with a selection of protocol interfaces. The selection of protocol interfaces can evolve over time to be optimized for various platform market segments. At the same time, the specification allows maximum extensibility and customization abilities for OEMs to allow differentiation. In this, the purpose of UEFI is to define an evolutionary path from the traditional "PC-AT"-style boot world into a legacy-API free environment.
 
-.. _uefi-driver-model-extensions-introduction:
+
+.. _principle-of-inclusive-terminology:
+
+Principle of Inclusive Terminology
+------------------------------------
+
+The UEFI Forum follows a Principle of Inclusive Terminology in building and maintaining content for specifications. This means that efforts are made to ensure that all wording is perceived or likely to be perceived as welcoming by everyone regardless of personal characteristics. In some cases, the Forum acknowledges that wording derived from earlier work, for example references to legacy specifications not controlled by the Forum, may not follow this principle. In order to preserve compatibility for code that reads on legacy specifications, particularly where that specification is no longer under maintenance or development, language in this specification may appear out of sync with the Principle. The Forum is resolved to work with other standards development bodies to eliminate such examples over time. In the meanwhile, by acknowledging and calling attention to this issue the hope is to promote discussion and action towards more complete use of Inclusive Language reflective of the diverse and innovative population of the technical community that works on standards.
+
+
+.. _uefi-driver-model-extensions:
 
 UEFI Driver Model Extensions
 ----------------------------
 
-Access to boot devices is provided through a set of protocol interfaces. One purpose of the UEFI *Driver Model* is to provide a replacement for “PC-AT”-style option ROMs. It is important to point out that drivers written to the UEFI *Driver Model* are designed to access boot devices in the preboot environment. They are not designed to replace the high-performance, OS-specific drivers.
+Access to boot devices is provided through a set of protocol interfaces. One purpose of the UEFI *Driver Model* is to provide a replacement for "PC-AT"-style option ROMs. It is important to point out that drivers written to the UEFI *Driver Model* are designed to access boot devices in the preboot environment. They are not designed to replace the high-performance, OS-specific drivers.
 
 The UEFI *Driver Model* is designed to support the execution of modular pieces of code, also known as drivers, that run in the preboot environment. These drivers may manage or control hardware buses and devices on the platform, or they may provide some software-derived, platform-specific service.
 
@@ -34,7 +46,7 @@ One of the design goals in the *UEFI Specification* is keeping the driver images
 The information contained in the *UEFI Specification* can be used by OSVs, IHVs, OEMs, and firmware vendors to design and implement firmware conforming to this specification, drivers that produce standard protocol interfaces, and operating system loaders that can be used to boot UEFI-compliant operating systems.
 
 
-.. _organization-introduction:
+.. _organization:
 
 Organization
 ------------
@@ -43,7 +55,7 @@ The high-level organization of this specification is as follows:
 
 .. list-table:: Organization of this specification
    :widths: 15 45
-   :name: Organization-of-this-specification-introduction
+   :name: Organization-of-this-specification
    :class: longtable
 
    * - **Section(s)**
@@ -122,22 +134,22 @@ The high-level organization of this specification is as follows:
      - Provides an index to the key terms and concepts in the specification.                    
 
 
-.. _goals-introduction:
+.. _introduction-goals:
 
 Goals
 -----
 
-The “PC-AT” boot environment presents significant challenges to innovation within the industry. Each new platform capability or hardware innovation requires firmware developers to craft increasingly complex solutions, and often requires OS developers to make changes to their boot code before customers can benefit from the innovation. This can be a time-consuming process requiring a significant investment of resources.
+The "PC-AT" boot environment presents significant challenges to innovation within the industry. Each new platform capability or hardware innovation requires firmware developers to craft increasingly complex solutions, and often requires OS developers to make changes to their boot code before customers can benefit from the innovation. This can be a time-consuming process requiring a significant investment of resources.
 
 The primary goal of the UEFI specification is to define an alternative boot environment that can alleviate some of these considerations. In this goal, the specification is similar to other existing boot specifications. The main properties of this specification can be summarized by these attributes: 
 
 -   *Coherent, scalable platform environment*. The specification defines a complete solution for the firmware to describe all platform features and surface platform capabilities to the OS during the boot process. The definitions are rich enough to cover a range of contemporary processor designs.
 
--   *Abstraction of the OS from the firmware*. The specification defines interfaces to platform capabilities. Through the use of abstract interfaces, the specification allows the OS loader to be constructed with far less knowledge of the platform and firmware that underlie those interfaces. The interfaces represent a well-defined and stable boundary between the underlying platform and firmware implementation and the OS loader. Such a boundary allows the underlying firmware and the OS loader to change provided both limit their interactions to the defined interfaces.
+-   *Abstraction of the OS from the firmware*. The specification defines interfaces to platform capabilities. Through the use of abstract interfaces, the specification allows the OS loader to be constructed with far less knowledge of the platform and firmware that underlie those interfaces. The interfaces represent a well-defined and stable boundary between the underlying platform and firmware implementation and the OS loader. Such a boundary allows the underlying firmware and the OS loader to change provided both limit their interactions to the defined interfaces. The standard interfaces defined in this specification may be complemented by companion OS/firmware interfaces such as those defined by the ACPI specification. On the other hand, firmware-internal interfaces, such as those defined by the PI Specification, are produced and consumed by firmware only, and are not considered interfaces that a UEFI aware OS can connect to, interact with, or depend on.
 
--   *Reasonable device abstraction free of legacy interfaces*. “PC-AT” BIOS interfaces require the OS loader to have specific knowledge of the workings of certain hardware devices. This specification provides OS loader developers with something different: abstract interfaces that make it possible to build code that works on a range of underlying hardware devices without having explicit knowledge of the specifics for each device in the range.
+-   *Reasonable device abstraction free of legacy interfaces*. "PC-AT" BIOS interfaces require the OS loader to have specific knowledge of the workings of certain hardware devices. This specification provides OS loader developers with something different: abstract interfaces that make it possible to build code that works on a range of underlying hardware devices without having explicit knowledge of the specifics for each device in the range.
 
--   *Abstraction of Option ROMs from the firmware*. This specification defines interfaces to platform capabilities including standard bus types such as PCI, USB, and SCSI. The list of supported bus types may grow over time, so a mechanism to extend to future bus types is included. These defined interfaces, and the ability to extend to future bus types, are components of the UEFI *Driver Model*. One purpose of the UEFI *Driver Model* is to solve a wide range of issues that are present in existing “PC-AT” option ROMs. Like OS loaders, drivers use the abstract interfaces so device drivers and bus drivers can be constructed with far less knowledge of the platform and firmware that underlie those interfaces.
+-   *Abstraction of Option ROMs from the firmware*. This specification defines interfaces to platform capabilities including standard bus types such as PCI, USB, and SCSI. The list of supported bus types may grow over time, so a mechanism to extend to future bus types is included. These defined interfaces, and the ability to extend to future bus types, are components of the UEFI *Driver Model*. One purpose of the UEFI *Driver Model* is to solve a wide range of issues that are present in existing "PC-AT" option ROMs. Like OS loaders, drivers use the abstract interfaces so device drivers and bus drivers can be constructed with far less knowledge of the platform and firmware that underlie those interfaces.
 
 -   *Architecturally shareable system partition*. Initiatives to expand platform capabilities and add new devices often require software support. In many cases, when these platform innovations are activated before the OS takes control of the platform, they must be supported by code that is specific to the platform rather than to the customer’s choice of OS. The traditional approach to this problem has been to embed code in the platform during manufacturing (for example, in flash memory devices). Demand for such persistent storage is increasing at a rapid rate. This specification defines persistent store on large mass storage media types for use by platform support code extensions to supplement the traditional approach. The definition of how this works is made clear in the specification to ensure that firmware developers, OEMs, operating system vendors, and perhaps even third parties can share the space safely while adding to platform capability. 
 
@@ -145,14 +157,14 @@ Defining a boot environment that delivers these attributes could be accomplished
 
 -   *Evolutionary, not revolutionary*. The interfaces and structures in the specification are designed to reduce the burden of an initial implementation as much as possible. While care has been taken to ensure that appropriate abstractions are maintained in the interfaces themselves, the design also ensures that reuse of BIOS code to implement the interfaces is possible with a minimum of additional coding effort. In other words, on PC-AT platforms the specification can be implemented initially as a thin interface layer over an underlying implementation based on existing code. At the same time, introduction of the abstract interfaces provides for migration away from legacy code in the future. Once the abstraction is established as the means for the firmware and OS loader to interact during boot, developers are free to replace legacy code underneath the abstract interfaces at leisure. A similar migration for hardware legacy is also possible. Since the abstractions hide the specifics of devices, it is possible to remove underlying hardware, and replace it with new hardware that provides improved functionality, reduced cost, or both. Clearly this requires that new platform firmware be written to support the device and present it to the OS loader via the abstract interfaces. However, without the interface abstraction, removal of the legacy device might not be possible at all.
 
--   *Compatibility by design*. The design of the system partition structures also preserves all the structures that are currently used in the “PC-AT” boot environment. Thus, it is a simple matter to construct a single system that is capable of booting a legacy OS or an EFI-aware OS from the same disk.
+-   *Compatibility by design*. The design of the system partition structures also preserves all the structures that are currently used in the "PC-AT" boot environment. Thus, it is a simple matter to construct a single system that is capable of booting a legacy OS or an EFI-aware OS from the same disk.
 
--   *Simplifies addition of OS-neutral platform value-add*. The specification defines an open, extensible interface that lends itself to the creation of platform “drivers.” These may be analogous to OS drivers, providing support for new device types during the boot process, or they may be used to implement enhanced platform capabilities, such as fault tolerance or security. Furthermore, this ability to extend platform capability is designed into the specification from the outset. This is intended to help developers avoid many of the frustrations inherent in trying to squeeze new code into the traditional BIOS environment. As a result of the inclusion of interfaces to add new protocols, OEMs or firmware developers have an infrastructure to add capability to the platform in a modular way. Such drivers may potentially be implemented using high-level coding languages because of the calling conventions and environment defined in the specification. This in turn may help to reduce the difficulty and cost of innovation. The option of a system partition provides an alternative to nonvolatile memory storage for such extensions. 
+-   *Simplifies addition of OS-neutral platform value-add*. The specification defines an open, extensible interface that lends itself to the creation of platform "drivers." These may be analogous to OS drivers, providing support for new device types during the boot process, or they may be used to implement enhanced platform capabilities, such as fault tolerance or security. Furthermore, this ability to extend platform capability is designed into the specification from the outset. This is intended to help developers avoid many of the frustrations inherent in trying to squeeze new code into the traditional BIOS environment. As a result of the inclusion of interfaces to add new protocols, OEMs or firmware developers have an infrastructure to add capability to the platform in a modular way. Such drivers may potentially be implemented using high-level coding languages because of the calling conventions and environment defined in the specification. This in turn may help to reduce the difficulty and cost of innovation. The option of a system partition provides an alternative to nonvolatile memory storage for such extensions. 
 
 -   *Built on existing investment*. Where possible, the specification avoids redefining interfaces and structures in areas where existing industry specifications provide adequate coverage. For example, the ACPI specification provides the OS with all the information necessary to discover and configure platform resources. Again, this philosophical choice for the design of the specification is intended to keep barriers to its adoption as low as possible.
 
 
-.. _target-audience-introduction:
+.. _target-audience:
 
 Target Audience
 ---------------
@@ -168,18 +180,18 @@ This document is intended for the following readers:
 -  Operating system developers who will be adapting their shrink-wrap operating system products to run on supported processor-based platforms.
 
 
-.. _uefi-design-overview-introduction:
+.. _uefi-design-overview:
 
 UEFI Design Overview
 --------------------
 
 The design of UEFI is based on the following fundamental elements:
 
--   *Reuse of existing table-based interfaces*. In order to preserve investment in existing infrastructure support code, both in the OS and firmware, a number of existing specifications that are commonly implemented on platforms compatible with supported processor specifications must be implemented on platforms wishing to comply with the UEFI specification. (For additional  information, see :ref:`appendix-q-references-Apx-Q-references`.)
+-   *Reuse of existing table-based interfaces*. In order to preserve investment in existing infrastructure support code, both in the OS and firmware, a number of existing specifications that are commonly implemented on platforms compatible with supported processor specifications must be implemented on platforms wishing to comply with the UEFI specification. (For additional  information, see :ref:`appendix-q-references`.)
 
 -   *System partition*. The System partition defines a partition and file system that are designed to allow safe sharing between multiple vendors, and for different purposes. The ability to include a separate, sharable system partition presents an opportunity to increase platform value-add without significantly growing the need for nonvolatile platform memory.
 
--   *Boot services*. Boot services provide interfaces for devices and system functionality that can be used during boot time. Device access is abstracted through “handles” and “protocols.” This facilitates reuse of investment in existing BIOS code by keeping underlying implementation requirements out of the specification without burdening the consumer accessing the device.
+-   *Boot services*. Boot services provide interfaces for devices and system functionality that can be used during boot time. Device access is abstracted through "handles" and "protocols." This facilitates reuse of investment in existing BIOS code by keeping underlying implementation requirements out of the specification without burdening the consumer accessing the device.
 
 -   *Runtime services*.  A minimal set of runtime services is presented to ensure appropriate abstraction of base platform hardware resources that may be needed by the OS during its normal operations.
 
@@ -187,10 +199,9 @@ The Figure below shows the principal components of UEFI and their relationship t
 
 
 .. figure:: Images/Introduction-2.png  
-   :width: 100%
-   :name: uefi-conceptual-overview-introduction
+   :name: uefi-conceptual-overview
 
-   UEFI Conceptual Overview
+   **UEFI Conceptual Overview**
 
 
 
@@ -201,7 +212,7 @@ The platform firmware is able to retrieve the OS loader image from the System Pa
 Once started, the OS loader continues to boot the complete operating system. To do so, it may use the EFI boot services and interfaces defined by this or other required specifications to survey, comprehend, and initialize the various platform components and the OS software that manages them. EFI runtime services are also available to the OS loader during the boot phase.
 
 
-.. _uefi-driver-model-introduction:
+.. _introduction-uefi-driver-model:
 
 UEFI Driver Model
 -----------------
@@ -210,7 +221,8 @@ This section describes the goals of a driver model for firmware conforming to th
 
 As hardware architectures continue to evolve, the number and types of buses present in platforms are increasing. This trend is especially true in high-end servers. However, a more diverse set of bus types is being designed into desktop and mobile systems and even some embedded systems. This increasing complexity means that a simple method for describing and managing all the buses and devices in a platform is required in the preboot environment. The UEFI *Driver Model* provides this simple method in the form of protocols services and boot services.
 
-.. _uefi-driver-model-goals-introduction:
+
+.. _uefi-driver-model-goals:
 
 UEFI Driver Model Goals
 #######################
@@ -229,7 +241,8 @@ The UEFI *Driver Model* has the following goals:
 -   *Small driver footprint* — The size of executables produced by the UEFI *Driver Model* must be minimized to reduce the  overall platform cost. While flexibility and extensibility are goals, the additional overhead required to support these must be kept to a minimum to prevent the size of firmware components from becoming unmanageable.
 -   *Address legacy option rom issues* — The UEFI *Driver Model* must directly address and solve the constraints and limitations of legacy option ROMs. Specifically, it must be possible to build add-in cards that support both UEFI drivers and legacy option ROMs, where such cards can execute in both legacy BIOS systems and UEFI-conforming platforms, without modifications to the code carried on the card. The solution must provide an evolutionary path to migrate from legacy option ROMs driver to UEFI drivers.
 
-.. _legacy-option-rom-issues-introduction:
+
+.. _introduction-legacy-option-rom-issues:
 
 Legacy Option ROM Issues
 ########################
@@ -237,7 +250,7 @@ Legacy Option ROM Issues
 This idea of supporting a driver model came from feedback on the *UEFI Specification* that provided a clear, market-driven requirement for an alternative to the legacy option ROM (sometimes also referred to as an expansion ROM). The perception is that the advent of the *UEFI Specification* represents a chance to escape the limitations implicit in the construction and operation of legacy option ROM images by replacing them with an alternative mechanism that works within the framework of the *UEFI Specification* .
 
 
-.. _migration-requirements-introduction:
+.. _migration-requirements:
 
 Migration Requirements
 ----------------------
@@ -248,17 +261,17 @@ Migration requirements cover the transition period from initial implementation o
 
 -  The ability to implement UEFI on existing platforms by reusing as much existing firmware code to keep development resource and time requirements to a minimum.
 
-.. _legacy-operating-system-support-introduction:
+.. _legacy-operating-system-support:
 
 Legacy Operating System Support
 ###############################
 
 The UEFI specification represents the preferred means for a shrink-wrap OS and firmware to communicate during the boot process. However, choosing to make a platform that complies with this specification in no way precludes a platform from also supporting existing legacy OS binaries that have no knowledge of the UEFI specification.
 
-The UEFI specification does not restrict a platform designer who chooses to support both the UEFI specification and a more traditional “PC-AT” boot infrastructure. If such a legacy infrastructure is to be implemented, it should be developed in accordance with existing industry practice that is defined outside the scope of this specification. The choice of legacy operating systems that are supported on any given platform is left to the manufacturer of that platform.
+The UEFI specification does not restrict a platform designer who chooses to support both the UEFI specification and a more traditional "PC-AT" boot infrastructure. If such a legacy infrastructure is to be implemented, it should be developed in accordance with existing industry practice that is defined outside the scope of this specification. The choice of legacy operating systems that are supported on any given platform is left to the manufacturer of that platform.
 
 
-.. _supporting-the-uefi-specification-on-a-legacy-platform-introduction:
+.. _supporting-the-uefi-specification-on-a-legacy-platform:
 
 Supporting the UEFI Specification on a Legacy Platform
 ######################################################
@@ -268,7 +281,7 @@ The UEFI specification has been carefully designed to allow for existing systems
 For example, to accomplish such support on an existing and supported 32-bit-based platform that uses traditional BIOS to support operating system boot, an additional layer of firmware code would need to be provided. This extra code would be required to translate existing interfaces for services and devices into support for the abstractions defined in this specification.
 
 
-.. _conventions-used-in-this-document-introduction:
+.. _conventions-used-in-this-document:
 
 Conventions Used in this Document
 ---------------------------------
@@ -276,17 +289,17 @@ Conventions Used in this Document
 This document uses typographic and illustrative conventions described below.
 
 
-.. _data-structure-descriptions-introduction:
+.. _data-structure-descriptions:
 
 Data Structure Descriptions
 ###########################
 
-Supported processors are “little endian” machines. This distinction means that the low-order byte of a multibyte data item in memory is at the lowest address, while the high-order byte is at the highest address. Some supported 64-bit processors may be configured for both “little endian” and “big endian” operation. All implementations designed to conform to this specification use “little endian” operation.
+Supported processors are "little endian" machines. This distinction means that the low-order byte of a multibyte data item in memory is at the lowest address, while the high-order byte is at the highest address. Some supported 64-bit processors may be configured for both "little endian" and "big endian" operation. All implementations designed to conform to this specification use "little endian" operation.
 
 In some memory layout descriptions, certain fields are marked *reserved* . Software must initialize such fields to zero and ignore them when read. On an update operation, software must preserve any reserved field.
 
 
-.. _protocol-descriptions-introduction:
+.. _protocol-descriptions:
 
 Protocol Descriptions
 #####################
@@ -299,7 +312,7 @@ A protocol description generally has the following format:
 
 **GUID:** The 128-bit Globally Unique Identifier (GUID) for the protocol interface.
 
-**Protocol Interface Structure:** A “C-style” data structure definition containing the procedures and data fields produced by this protocol interface.
+**Protocol Interface Structure:** A "C-style" data structure definition containing the procedures and data fields produced by this protocol interface.
 
 **Parameters:** A brief description of each field in the protocol interface structure.
 
@@ -308,7 +321,7 @@ A protocol description generally has the following format:
 **Related Definitions:** The type declarations and constants that are used in the protocol interface structure or any of its procedures.
 
 
-.. _procedure-descriptions-introduction:
+.. _procedure-descriptions:
 
 Procedure Descriptions
 ######################
@@ -319,7 +332,7 @@ A procedure description generally has the following format:
 
 **Summary:** A brief description of the procedure.
 
-**Prototype:** A “C-style” procedure header defining the calling sequence.
+**Prototype:** A "C-style" procedure header defining the calling sequence.
 
 **Parameters:** A brief description of each field in the procedure prototype.
 
@@ -330,7 +343,7 @@ A procedure description generally has the following format:
 **Status Codes Returned:** A description of any codes returned by the interface. The procedure is required to implement any status codes listed in this table. Additional error codes may be returned, but they will not be tested by standard compliance tests, and any software that uses the procedure cannot depend on any of the extended error codes that an implementation may provide.
 
 
-.. _instruction-descriptions-introduction:
+.. _instruction-descriptions:
 
 Instruction Descriptions
 ########################
@@ -348,7 +361,7 @@ An instruction description for EBC instructions generally has the following form
 **Behaviors and Restrictions:** An item-by-item description of the behavior of each operand involved in the instruction and any restrictions that apply to the operands or the instruction.
 
 
-.. _pseudo-code-conventions-introduction:
+.. _pseudo-code-conventions:
 
 Pseudo-Code Conventions
 #######################
@@ -360,7 +373,7 @@ In describing variables, a *list* is an unordered collection of homogeneous obje
 Pseudo code is presented in a C-like format, using C conventions where appropriate. The coding style, particularly the indentation style, is used for readability and does not necessarily comply with an implementation of the *UEFI Specification* .
 
 
-.. _typographic-conventions-introduction:
+.. _typographic-conventions:
 
 Typographic Conventions
 #######################
@@ -400,7 +413,7 @@ Plain text (blue)
   In code or in text, words in *Italic Monospace* indicate placeholder names for variable information that must be supplied (i.e., arguments).
 
 
-.. _number-formats-introduction:
+.. _number-formats:
 
 Number formats
 ##############
@@ -409,7 +422,7 @@ A binary number is represented in this standard by any sequence of digits consis
 
 Underscores or spaces may be included between characters in binary number representations to increase readability or delineate field boundaries (e.g., 0 0101 1010b or 0_0101_1010b).
 
-.. _hexadecimal-introduction:
+.. _hexadecimal:
 
 Hexadecimal
 $$$$$$$$$$$
@@ -418,7 +431,7 @@ A hexadecimal number is represented in this standard by 0x preceding any sequenc
 
 Underscores or spaces may be included between characters in hexadecimal number representations to increase readability or delineate field boundaries (e.g., 0xB FD8C FA23 or 0xB_FD8C_FA23).
 
-.. _decimal-introduction:
+.. _decimal:
 
 Decimal
 $$$$$$$
@@ -433,18 +446,20 @@ This standard uses the following conventions for representing decimal numbers:
 
 * the thousands separator is used in the integer portion and is not used in the fraction portion of a number.
 
-.. _binary-prefixes-introduction:
 
-Binary prefixes
-###############
+.. _si-binary-prefixes:
 
-This standard uses the prefixes defined in the International System of Units (SI) for values that are powers of ten. See “Links to UEFI-Related Documents” (http://uefi.org/uefi) under the heading "SI Binary Prefixes”.
+SI & Binary prefixes
+#####################
+
+This standard uses the prefixes defined in the International System of Units (SI) for values that are powers of ten. See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "SI Binary Prefixes".
 
 **SI prefixes**
 
-.. list-table:: 
+.. list-table:: SI Prefixes
    :widths: 15 30 15 15
-   :class: longtable  
+   :class: longtable 
+   :name: si-prefixes  
 
    * - 10\ :sup:`3`\ 
      - 1,000
@@ -466,9 +481,10 @@ This standard uses the binary prefixes defined in ISO/IEC 80000-13 Quantities an
 **Binary prefixes**
 
 
-.. list-table:: 
+.. list-table:: Binary Prefixes
    :widths: 15 30 15 45
-   :class: longtable   
+   :class: longtable
+   :name: binary-prefixes  
 
    * - **Factor** 
      - **Factor**
@@ -491,7 +507,7 @@ This standard uses the binary prefixes defined in ISO/IEC 80000-13 Quantities an
 For example, 4 KB means 4,000 bytes and 4 KiB means 4,096 bytes.
 
 
-.. _revision-numbers-introduction:
+.. _revision-numbers:
 
 Revision Numbers
 ################

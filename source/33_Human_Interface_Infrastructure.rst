@@ -1,5 +1,4 @@
-
-.. _human-interface-infrastructure-overview-human-interface-infrastructure:
+.. _human-interface-infrastructure-overview:
 
 Human Interface Infrastructure Overview
 =======================================
@@ -11,7 +10,7 @@ This section defines the core code and services that are required for an impleme
 -  Provides code definitions for the HII-related protocols, functions, and type definitions that are architecturally required by the UEFI Specification
 
 
-.. _goals-human-interface-infrastructure:
+.. _goals:
 
 Goals
 -----
@@ -51,24 +50,24 @@ Support user-interface on a wide range of display devices:
 Support automated configuration without a display.
 
 
-.. _design-discussion-human-interface-infrastructure:
+.. _hii-design-discussion:
 
 Design Discussion
 -----------------
 
 This section describes the basic concepts behind the Human Interface Infrastructure. This is a set of protocols that allow a UEFI driver to provide the ability to register user interface and configuration content with the platform firmware. Unlike legacy option ROMs, the configuration of drivers and controllers is delayed until a platform management utility chooses to use the services of these protocols. UEFI drivers are not allowed to perform setup-like operations outside the context of these protocols. This means that a driver is not allowed to interact with the user outside the context of this protocol. 
 
-The following example shows a basic platform configuration or “setup” model. The drivers and applications install elements (such as fonts, strings, images and forms) into the HII Database, which acts as a central repository for the entire platform. The Forms Browser uses these elements to render the user interface on the display devices and receive information from the user via HID devices. When complete, the changes made by the user in the Forms Browser are saved, either to the UEFI global variable storage--( *GetVariable()* and *SetVariable()--* or to variable storage provided by the individual drivers.
+The following example shows a basic platform configuration or "setup" model. The drivers and applications install elements (such as fonts, strings, images and forms) into the HII Database, which acts as a central repository for the entire platform. The Forms Browser uses these elements to render the user interface on the display devices and receive information from the user via HID devices. When complete, the changes made by the user in the Forms Browser are saved, either to the UEFI global variable storage--( *GetVariable()* and *SetVariable()--* or to variable storage provided by the individual drivers.
 
 
 .. figure:: Images/HII-2.png
    :width: 80%
-   :name: platform-configuration-overview-human-interface-infrastructure
+   :name: platform-configuration-overview
 
    Platform Configuration Overview
 
 
-.. _drivers-and-applications-human-interface-infrastructure:
+.. _drivers-and-applications:
 
 Drivers And Applications
 ########################
@@ -79,8 +78,8 @@ If they are stored as resources, then an editor can be used to modify the user i
 
 
 .. figure:: Images/HII-3.png
-   :width: 100%
-   :name: hii-resources-in-drivers-and-applications-human-interface-infrastructure
+   :width: 60%
+   :name: hii-resources-in-drivers-and-applications
 
    HII Resources In Drivers & Applications 
 
@@ -90,7 +89,7 @@ The means by which the string, font, image and form resources are created is bey
 
 .. figure:: Images/HII-4.png
    :width: 35%  
-   :name: creating-ui-resources-with-resource-files-human-interface-infrastructure
+   :name: creating-ui-resources-with-resource-files
 
    Creating UI Resources With Resource Files
 
@@ -100,13 +99,13 @@ The means by which the string, font, image and form resources are created is bey
 
 .. figure:: Images/HII-5.png 
    :width: 35%
-   :name: creating-ui-resources-with-Intermediate-Source-Representation-human-interface-infrastructure            
+   :name: creating-ui-resources-with-Intermediate-Source-Representation            
 
    Creating UI Resources With Intermediate Source Representation
 
 
 
-.. _platform-and-driver-configuration-human-interface-infrastructure:
+.. _platform-and-driver-configuration:
 
 Platform and Driver Configuration
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -116,12 +115,12 @@ The intent is for this specification to enable the configuration of various targ
 
 .. figure:: Images/HII-6.png
    :width: 85%
-   :name: Platform-and-Standard-User-Interactions-human-interface-infrastructure
+   :name: Platform-and-Standard-User-Interactions
 
    The Platform and Standard User Interactions
 
 
-.. _pre-os-applications-human-interface-infrastructure:
+.. _pre-os-applications:
 
 Pre-O/S applications
 $$$$$$$$$$$$$$$$$$$$
@@ -130,13 +129,13 @@ There are various scenarios where a platform component must interact in some fas
 
 
 .. figure:: Images/HII-7.png
-   :width: 100%
-   :name: User-and-Platform-Component-Interaction-human-interface-infrastructure
+   :width: 60%
+   :name: User-and-Platform-Component-Interaction
 
    User and Platform Component Interaction
 
 
-.. _description-of-user-interface-human-interface-infrastructure:
+.. _description-of-user-interface:
 
 Description of User Interface Components
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -145,12 +144,12 @@ Various components listed in this specification are described in greater detail 
 
 
 .. figure:: Images/HII-8.png
-   :width: 100%
-   :name: user-interface-components-human-interface-infrastructure
+   :width: 60%
+   :name: user-interface-components
 
    User Interface Components
 
-.. _forms-human-interface-infrastructure:
+.. _forms:
 
 Forms
 $$$$$
@@ -158,7 +157,7 @@ $$$$$
 This component describes what type of content needs to be displayed to the user by means of a binary encoding (i.e., Internal Forms Representation) and also has added context information such as how to validate certain input and further describes where to store such input if it is intended to be non-volatile. Applications such as a browser or script engine may use the information with the forms to validate configuration setting values with or without a user interface.
 
 
-.. _strings-human-interface-infrastructure:
+.. _strings:
 
 Strings
 $$$$$$$
@@ -166,7 +165,7 @@ $$$$$$$
 The strings are the text-based (UCS-2 encoded) representations of the information typically being referenced by the forms. The intent of this infrastructure is also to seamlessly enable multiple language support. To that end the strings have the appropriate language designators to differentiate one language from another.
 
 
-.. _imagesfonts-human-interface-infrastructure:
+.. _imagesfonts:
 
 Images/Fonts
 $$$$$$$$$$$$
@@ -174,7 +173,7 @@ $$$$$$$$$$$$
 Since most content is typically intended to have the ability to be rendered on the local system, the human interface infrastructure also supports the ability for images and fonts to be accepted and used by the underlying user interface components.
 
 
-.. _consumers-of-the-user-interface-data-human-interface-infrastructure:
+.. _consumers-of-the-user-interface-data:
 
 Consumers of the user interface data
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -182,7 +181,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 The ultimate consumer of the user interface information will be some type of forms browser or forms processor. There are several usage scenarios which should be supported by this specification. These are illustrated below:
 
 
-.. _connected-forms-browserprocessor-human-interface-infrastructure:
+.. _connected-forms-browserprocessor:
 
 Connected forms browser/processor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -191,13 +190,13 @@ The ability to have the forms processing engine render content when directly con
 
 
 .. figure:: Images/HII-9.png
-   :width: 100%
-   :name: connected-forms-browser-processor-human-interface-infrastructure
+   :width: 60%
+   :name: connected-forms-browser-processor
 
    Connected Forms Browser/Processor
 
 
-.. _disconnected-forms-browserprocessor-human-interface-infrastructure:
+.. _disconnected-forms-browserprocessor:
 
 Disconnected Forms Browser/Processor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -206,13 +205,13 @@ By enabling the ability to import and export a platform’s settings, this infra
 
 
 .. figure:: Images/HII-10.png
-   :width: 100%
-   :name: disconnected-forms-browser-processor-human-interface-infrastructure
+   :width: 60%
+   :name: disconnected-forms-browser-processor
 
    Disconnected Forms Browser/Processor
 
 
-.. _os-present-forms-browserprocessor-human-interface-infrastructure:
+.. _os-present-forms-browserprocessor:
 
 O/S-Present Forms Browser/Processor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -221,13 +220,13 @@ When it is desired that the forms data be used in the presence of an O/S, this s
 
 
 .. figure:: Images/HII-11.png
-   :width: 100%
-   :name: OS-Present-Forms-Browser-Processor-human-interface-infrastructure
+   :width: 60%
+   :name: OS-Present-Forms-Browser-Processor
 
    O/S-Present Forms Browser/Processor
 
 
-.. _where-are-the-results-stored-human-interface-infrastructure:
+.. _where-are-the-results-stored:
 
 Where are the Results Stored
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -236,13 +235,13 @@ The forms data encodes how to store the changes per configuration question. The 
 
 
 .. figure:: Images/HII-12.png
-   :width: 130%  
-   :name: platform-data-storge-human-interface-infrastructure 
+   :width: 75%  
+   :name: platform-data-storage 
 
    **Platform Data Storage**
 
 
-.. _localization-human-interface-infrastructure:
+.. _localization:
 
 Localization
 ############
@@ -253,7 +252,7 @@ Localization is the process by which the interface is adapted to a particular la
 
 .. list-table:: Localization Issues
    :widths: 15 15 15 45
-   :name: localization-issues-human-interface-infrastructure
+   :name: localization-issues
    :class: longtable 
 
    * - **Issue**
@@ -282,7 +281,7 @@ Localization is the process by which the interface is adapted to a particular la
      - This solution is gaining acceptance around the world as more people use computers.
 
 
-.. _user-input-human-interface-infrastructure:
+.. _user-input:
 
 User Input
 ##########
@@ -326,28 +325,27 @@ The scan codes for these keys do not vary from language to language. These keys 
 Additional data can be provided to enable a richer set of input characters. This input is necessary to support features such as arbitrary text input and passwords.
 
 
-.. _keyboard-layout-human-interface-infrastructure:
+.. _keyboard-layout:
 
 Keyboard Layout
 ###############
 
-
-.. _keyboard-mapping-human-interface-infrastructure:
+.. _keyboard-mapping:
 
 Keyboard Mapping
 $$$$$$$$$$$$$$$$
 
 UEFI’s keyboard mapping loosely based definitions on ISO 9995. It bases the naming mechanism on the figure below. The keys highlighted in brown are the keys that nearly all keyboard layouts use for customizations. However, customization does not necessarily mean that all the keys are different. In fact, most of the keys are likely to be the same. When modifying the mapping, one can normally reference the keys in brown as the likely candidates (for whom to create modifications).
 
-.. _keyboard-layout-1-human-interface-infrastructure:
 
 .. figure:: Images/HII-13.png
-   :width: 120%
+   :name: keyboard-layout-image
+   :width: 75%
 
-   Keyboard Layout
+   **Keyboard Layout**
 
 
-Instead of referencing keys in hardware-specific ways such as scan codes, the HII specification defines an *EFI_KEY* enumeration that allows for a simple method of referencing this hardware abstraction. Type *EFI_KEY* is defined in  :ref:`efi-hii-database-protocol-getkeyboardlayout-hii-protocols`. It also provides a way to update the keyboard layout with a great deal of flexibility. Any of the keys can be mapped to any 16-bit Unicode character code or control code value. 
+Instead of referencing keys in hardware-specific ways such as scan codes, the HII specification defines an *EFI_KEY* enumeration that allows for a simple method of referencing this hardware abstraction. Type *EFI_KEY* is defined in  :ref:`efi-hii-database-protocol-getkeyboardlayout`. It also provides a way to update the keyboard layout with a great deal of flexibility. Any of the keys can be mapped to any 16-bit Unicode character code or control code value. 
 
 When defining the values for a particular key, there are six elements that are pertinent to the key:
 
@@ -381,7 +379,7 @@ An example of this exception would be the numeric keypad’s insert key. The def
 This key is one of the few keys that, under normal circumstances, prints something out but also has a special function. These special functions are generally limited to the numeric keypad; however, this general limitation does not prevent someone from having the flexibility of defining these types of variations. 
 
 
-.. _modifier-keys-human-interface-infrastructure:
+.. _modifier-keys:
 
 Modifier Keys
 $$$$$$$$$$$$$
@@ -402,10 +400,10 @@ An example of a few descriptor entries would be as follows:
    }
 
 
-See "Related Definitions" in  :ref:`efi-hii-database-protocol-getkeyboardlayout-hii-protocols` for the defined modifier values. 
+See "Related Definitions" in  :ref:`efi-hii-database-protocol-getkeyboardlayout` for the defined modifier values. 
 
 
-.. _non-spacing-keys-human-interface-infrastructure:
+.. _non-spacing-keys:
 
 Non-Spacing Keys
 $$$$$$$$$$$$$$$$
@@ -456,7 +454,7 @@ In the above example, a key located at E0 is designated as a dead key. Using a c
 The results of the *Layout* definition provided above would allow for the production of the following characters: âÂêÊîÎôÔûÛ.
 
 
-.. _forms-1-human-interface-infrastructure:
+.. _forms-1:
 
 Forms
 #####
@@ -466,24 +464,26 @@ This specification describes how a UEFI driver or application may present a form
 
 .. figure:: Images/HII-14.png
    :width: 70%
+   :name: forms-based-interface-example
 
    **Forms-based Interface Example**
 
 
 The forms are stored in the HII database, along with the strings, fonts and images. The various attributes of the forms and questions are encoded in IFR (Internal Forms Representation)--with each object and attribute a byte stream. 
 
-Other applications (so-called “Forms Processors”) may use the information within the forms to validate configuration setting values without a user interface at all. 
+Other applications (so-called "Forms Processors") may use the information within the forms to validate configuration setting values without a user interface at all. 
 
 The Forms Browser provides a forms-based user interface which understands how to read the contents of the forms, interact with the user, and save the resulting values. The Forms Browser uses forms data installed by an application or driver during initialization in the HII database. The Forms Browser organizes the forms so that a user may navigate between the forms, select the individual questions and change the values using the HID and display devices. When the user has finished making modifications, the Forms Browser saves the values, either to the global EFI variable store or else to a private variable store provided by the driver or application.
 
 
 .. figure:: Images/HII-15.png
-   :width: 100% 
+   :width: 60% 
+   :name: platform-configuration-overview-2
 
    **Platform Configuration Overview**
 
 
-.. _form-sets-human-interface-infrastructure:
+.. _form-sets:
 
 Form Sets
 $$$$$$$$$
@@ -511,13 +511,13 @@ Each forms set has the following attributes:
 
 **Description**
 
-Within a form set, there is one parent form and zero or more child forms. The parent form is the first enabled, visible form in the form set. The child forms are the second or later enabled, visible forms in the form set. In general, the Forms Browser will provide a means to navigate to the parent form. A cross-reference (`Cross-Reference`_ ) is used to navigate between forms within a form set or between forms in different form sets. 
+Within a form set, there is one parent form and zero or more child forms. The parent form is the first enabled, visible form in the form set. The child forms are the second or later enabled, visible forms in the form set. In general, the Forms Browser will provide a means to navigate to the parent form. A :ref:`Cross-Reference` is used to navigate between forms within a form set or between forms in different form sets. 
 
 Variable stores are declared within a form set. Variable stores describe the means for retrieval and storage of configuration settings, and location information within that variable store. For more information, see `Storage`_. 
 
 Default stores are declared within a form set. Default stores group together different types of default settings (normal, manufacturing, etc.) and give them a name. See `Defaults`_ for more information. 
 
-The form set can control whether or not to process an individual form by nesting it inside of an *EFI_IFR_DISABLE_IF* expression. :ref:`enabledisable-1-human-interface-infrastructure` for more information. The form set can control whether or not to display an individual form by nesting it inside of an *EFI_IFR_SUPPRESS_IF* expression.
+The form set can control whether or not to process an individual form by nesting it inside of an *EFI_IFR_DISABLE_IF* expression. :ref:`enabledisable-1` for more information. The form set can control whether or not to display an individual form by nesting it inside of an *EFI_IFR_SUPPRESS_IF* expression.
 
 
 **Syntax**
@@ -564,7 +564,7 @@ Optional title animation for the form set.
 
 **Modal** — If a form is modal, then the on-form interaction must be completed prior to navigating to another form. See "User Interaction",  `User Interaction`_.
 
-The form can control whether or not to process a statement by nesting it inside of an *EFI_IFR_DISABLE_IF* expression. See :ref:`enabledisable-2-human-interface-infrastructure` for more information. 
+The form can control whether or not to process a statement by nesting it inside of an *EFI_IFR_DISABLE_IF* expression. See :ref:`enabledisable-2` for more information. 
 
 .. TODO: please make sure the above ref is correct. renamed enabledisable to 1 and 2 since there were 2 with the same heading
 
@@ -609,7 +609,7 @@ The form consists of an *EFI_IFR_FORM* object, where the body consists of:
 Other unknown opcodes are permitted, but will be ignored.
 
 
-.. _enabledisable-1-human-interface-infrastructure:
+.. _enabledisable-1:
 
 Enable/Disable-1
 %%%%%%%%%%%%%%%%
@@ -621,7 +621,7 @@ Disabled forms will not be processed at all by a Forms Processor. Forms are enab
 -  The disabling of forms is evaluated during Forms Processor initialization and is not re-evaluated.
 
 
-.. _modifiability-human-interface-infrastructure:
+.. _modifiability:
 
 Modifiability
 %%%%%%%%%%%%%
@@ -631,7 +631,7 @@ Forms can be locked so that a Forms Editor will not change it. Forms are unlocke
 -  The form has an *EFI_IFR_LOCKED* in its scope. The locking of statement is evaluated only during Forms Editor initialization.
 
 
-.. _visibility-human-interface-infrastructure:
+.. _visibility:
 
 Visibility
 %%%%%%%%%%
@@ -642,7 +642,7 @@ Suppressed forms will not be displayed. Forms are visible unless:
 -  The form is nested inside an *EFI_IFR_SUPPRESS_IF* expression which evaluates to **FALSE**.
 
 
-.. _statements-human-interface-infrastructure:
+.. _statements:
 
 Statements
 $$$$$$$$$$
@@ -682,7 +682,7 @@ Other than Questions, there are three types of statements:
    EFI_IFR_ANIMATION
 
 
-.. _display-human-interface-infrastructure:
+.. _display:
 
 Display
 %%%%%%%
@@ -692,7 +692,7 @@ Statement display depends on the Forms Browser. Statements do not describe how t
 The Forms Browser may use the visibility ( `Visibility-1`_ ) or selectability ( `Evaluation Of Selectable Statements`_ ) of the statements to change the way the item is displayed. The *EFI_IFR_GRAY_OUT_IF* expression explicitly requires that nested statements have visual differentiation from normal statements.
 
 
-.. _enabledisable-2-human-interface-infrastructure:
+.. _enabledisable-2:
 
 Enable/Disable-2
 %%%%%%%%%%%%%%%%
@@ -715,7 +715,7 @@ Suppressed statements will not be displayed. Statements are displayed unless:
 
 -  The parent statement or question is suppressed.
 
--  The statement is disabled :ref:`enabledisable-1-human-interface-infrastructure` 
+-  The statement is disabled :ref:`enabledisable-1` 
 
 .. TODO this is the other enabledisable header please check
 
@@ -724,7 +724,7 @@ Suppressed statements will not be displayed. Statements are displayed unless:
 The suppression of the statements is evaluated during Forms Browser initialization. Subsequently, the suppression of statements is reevaluated each time a value in any question on the selected form has changed.
 
 
-.. _evaluation-of-selectable-statements-human-interface-infrastructure:
+.. _evaluation-of-selectable-statements:
 
 Evaluation of Selectable Statements
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -733,7 +733,7 @@ A user in a Forms Browser can choose statements which are selectable. Statements
 
 -  The parent statement or question is not selectable.
 
--  The statement is suppressed :ref:`enabledisable-2-human-interface-infrastructure` 
+-  The statement is suppressed :ref:`enabledisable-2` 
 
 -  The statement is nested inside an *EFI_IFR_GRAY_OUT_IF* expression which evaluated to **FALSE**.
 
@@ -754,7 +754,7 @@ A statement can be locked so that a Forms Editor will not change it. Statements 
 The locking of a statement is evaluated only during Forms Editor initialization.
 
 
-.. _static-textimage-human-interface-infrastructure:
+.. _static-textimage:
 
 Static Text/Image
 %%%%%%%%%%%%%%%%%
@@ -769,7 +769,7 @@ The Forms Browser displays the specified prompt, the specified text and (optiona
    static-text:= EFI_IFR_TEXT statement-tag-list
 
 
-.. _subtitle-human-interface-infrastructure:
+.. _subtitle:
 
 Subtitle
 %%%%%%%%
@@ -784,7 +784,7 @@ The subtitle is a means of visually grouping questions by providing a separator,
    subtitle:= EFI_IFR_SUBTITLE statement-tag-list
 
 
-.. _reset-button-human-interface-infrastructure:
+.. _reset-button:
 
 Reset Button
 %%%%%%%%%%%%
@@ -805,7 +805,7 @@ Reset Buttons have the following attributes:
    reset button : = EFI_IFR_RESET_BUTTON statement-tag-list
 
 
-.. _questions-human-interface-infrastructure:
+.. _questions:
 
 Questions
 $$$$$$$$$
@@ -869,7 +869,7 @@ Questions have the following attributes (in addition to those of statements):
 Other unknown opcodes are permitted but are ignored.
 
 
-.. _value-human-interface-infrastructures:
+.. _values:
 
 Values
 %%%%%%
@@ -888,8 +888,8 @@ When a question value is retrieved, the following process is used:
 
 
 .. figure:: Images/HII-16.png 
-   :width: 70% 
-   :name: question-value-retrieval-process-human-interface-infrastructure
+   :width: 65% 
+   :name: question-value-retrieval-process
 
    Question Value Retrieval Process
 
@@ -905,12 +905,12 @@ When a question value is changed, the following process is used:
 
 .. figure:: Images/HII-17.png
    :width: 70% 
-   :name: question-value-change-process-human-interface-infrastructure
+   :name: question-value-change-process
 
    Question Value Change Process
 
 
-.. _storage-requirements-human-interface-infrastructure:
+.. _storage-requirements:
 
 Storage Requirements
 %%%%%%%%%%%%%%%%%%%%
@@ -918,7 +918,7 @@ Storage Requirements
 Question storage requirements describe the type and size of storage for the value. These storage requirements describe whether the question’s value will be stored as an EFI global variable or using driver local storage. It also describes whether the value is packed together with other values in a buffer, or passed as a name-value pair. See `Storage`_ for more information.
 
 
-.. _display-1-human-interface-infrastructure:
+.. _display-1:
 
 Display
 %%%%%%%
@@ -926,7 +926,7 @@ Display
 Question display depends on the Forms Browser. Questions do not describe how the question must be displayed. Instead, questions provide resources (such as text and images) and information about visibility and the ability to edit the question. The Forms Browser uses these to create the necessary user interface. Questions can have prompt text, help text and (optionally) an image. The prompt text usually describes the nature of the question. Help text is displayed either in a special display area or only at the request of the user. Questions can also have hints which describe how to visually organize the information
 
 
-.. _action-button-human-interface-infrastructure:
+.. _action-button:
 
 Action Button
 %%%%%%%%%%%%%
@@ -949,7 +949,7 @@ Action buttons have no additional attributes other than the common question attr
 
    action-button:= EFI_IFR_ACTION question-tag-list
 
-.. _boolean-human-interface-infrastructure:
+.. _boolean:
 
 Boolean
 %%%%%%%
@@ -976,7 +976,7 @@ If the boolean question uses Buffer storage or EFI Variable (see `Storage`_ ), t
    boolean := EFI_IFR_CHECKBOX question-option-list
 
 
-.. _date-human-interface-infrastructure:
+.. _date:
 
 Date
 %%%%
@@ -1012,7 +1012,7 @@ The date value is stored an *EFI_HII_TIME* structure. The TimeZone field is alwa
    date := EFI_IFR_DATE question-option-list
 
 
-.. _number-human-interface-infrastructure:
+.. _number:
 
 Number
 %%%%%%
@@ -1044,7 +1044,7 @@ Number questions have the following attributes:
    number := EFI_IFR_NUMERIC question-option-list |
    EFI_IFR_ONE_OF question-option-list
 
-.. _set-human-interface-infrastructure:
+.. _set:
 
 Set
 %%%
@@ -1093,7 +1093,7 @@ Set questions treat the default values specified by nested *EFI_IFR_DEFAULT* or 
 Default values returned from the ALTCFG section when *ExtractConfig()* is called fill the storage starting with the first container.
 
 
-.. _string-human-interface-infrastructure:
+.. _string:
 
 String
 %%%%%%
@@ -1126,7 +1126,7 @@ String questions have the following attributes:
    EFI_IFR_PASSWORD question-option-list
 
 
-.. _cross-reference-human-interface-infrastructure:
+.. _cross-reference:
 
 Cross-Reference
 %%%%%%%%%%%%%%%
@@ -1158,7 +1158,7 @@ Cross references can have the following attributes:
    *cross-reference* := *EFI_IFR_REF* *statement-tag-list*
 
 
-.. _time-human-interface-infrastructure:
+.. _time:
 
 Time
 %%%%
@@ -1194,7 +1194,7 @@ The time value is stored as part of an *EFI_HII_TIME* structure. The contents of
    time := EFI_IFR_TIME question-option-list
 
 
-.. _options-1-human-interface-infrastructure:
+.. _options-1:
 
 Options
 $$$$$$$
@@ -1228,7 +1228,7 @@ Options have the following attributes:
    option-tag:= EFI_IFR_IMAGE
    EFI_IFR_ANIMATION
 
-.. _visibility-2-human-interface-infrastructure:
+.. _visibility-2:
 
 Visibility
 %%%%%%%%%%
@@ -1241,7 +1241,7 @@ Options which have been suppressed will not be displayed. Options are displayed 
 
 The suppression of the options is evaluated each time the option is displayed.
 
-.. _storage-8-human-interface-infrastructure:
+.. _storage-8:
 
 Storage
 $$$$$$$
@@ -1269,7 +1269,7 @@ The following table summarizes the types of information needed for each type of 
 
 .. list-table:: Information for Types of Storage
    :Widths: 15 15 45
-   :name: Information-for-Types-of-Storage-human-interface-infrastructure
+   :name: Information-for-Types-of-Storage
    :class: longtable
 
    * - **Storage Type**
@@ -1283,10 +1283,13 @@ The following table summarizes the types of information needed for each type of 
      - Handle specified with *NewPackageList()* or derived from *EFI_IFR_VARSTORE_DEVICE.DevicePath*
    * - 
      - Variable ID
-     - Variable store specified by *EFI_IFR_QUESTION_HEADER.VarStoreId.* EFI_IFR_VARSTORE_DEVICE.DevicePath*
+     - | Variable store specified by 
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.* 
+       | EFI_IFR_VARSTORE_DEVICE.DevicePath*
    * - 
      - Variable Name
-     - Variable store specified by *EFI_IFR_QUESTION_HEADER.VarStoreId*
+     - | Variable store specified by 
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId*
    * - 
      - Variable Store Offset
      - Variable store offset specified by *EFI_IFR_QUESTION_HEADER.VarOffset.*
@@ -1295,16 +1298,19 @@ The following table summarizes the types of information needed for each type of 
      - Handle specified with *NewPackageList()* or derived from *EFI_IFR_VARSTORE_DEVICE.DevicePath*
    * - 
      - Variable ID
-     - Variable store specified by *EFI_IFR_QUESTION_HEADER.VarStoreId.*
+     - | Variable store specified by
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
    * - 
      - Variable Name
-     - Variable name specified by *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarName.*
+     - | Variable name specified by 
+       | *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarName.*
    * - EFI Variable Storage
      - Driver Handle
      - None
    * - 
      - Variable ID
-     - Variable store specified by *EFI_IFR_QUESTION_HEADER.VarStoreId.*
+     - | Variable store specified by 
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
    * - 
      - EFI_Variable GUID (for Variable Services)
      - EFI variable GUID specified by *EFI_IFR_VARSTORE_EFI.Guid.*
@@ -1313,7 +1319,8 @@ The following table summarizes the types of information needed for each type of 
      - EFI variable name specified by *EFI_IFR_VARSTORE_EFI.Name.*
    * - 
      - Variable Name
-     - Variable name specified by *EFI_IFR_QUESTION_HEADER.VarStoreId.*
+     - | Variable name specified by
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
    * - 
      - Variable Store Offset
      - Variable store offset specified by *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarOffset.*  
@@ -1328,7 +1335,7 @@ The following table summarizes the types of information needed for each type of 
      - None
 
 
-.. _expressions-human-interface-infrastructure:
+.. _expressions:
 
 Expressions
 $$$$$$$$$$$
@@ -1353,16 +1360,10 @@ Specified by their question identifier.
 
 All integer operations are performed at 64-bit precision.
 
-
-.. _expression-encoding-human-interface-infrastructure:
-
 Expression Encoding
 %%%%%%%%%%%%%%%%%%%
 
 Expressions are usually encoded within the scope of another binary object. If the expression consists of more than a single opcode, the first opcode should open a scope ( *Header.Scope* = 1) and use an *EFI_IFR_END* opcode to close the scope in order to make sure they can be skipped,
-
-
-.. _expression-stack-human-interface-infrastructure:
 
 Expression Stack
 %%%%%%%%%%%%%%%%
@@ -1371,17 +1372,12 @@ When evaluating expressions, the Forms Processor uses a stack to hold intermedia
 
 After evaluating an expression, there should be only one value left on the expression stack.
 
-.. _rules-human-interface-infrastructure:
-
 Rules
 %%%%%
 
 Rules are pre-defined expressions attached to the form. These rules may be used in any expression within the form’s scope. Each rule is given a unique identifier (0-255) when it is created by `EFI_IFR_RULE`_. This same identifier is used when the rule is referred to in an expression with  `EFI_IFR_RULE_REF`_.
 
 To save space, rules are intended to allow manual or automatic extraction of common sub-expressions from form expressions.
-
-
-.. _data-types-human-interface-infrastructure:
 
 Data Types
 %%%%%%%%%%
@@ -1398,7 +1394,7 @@ The expressions use five basic data types:
 
 **Undefined** — Undetermined value. Used when the value cannot be calculated or for run-time errors.
 
-Data conversion is not implicit. Explicit data conversion can be performed using the :ref:`efi-ifr-to-string-human-interface-infrastructure` ,  :ref:`efi-ifr-to-uint-human-interface-infrastructure` and  :ref:`efi-ifr-to-boolean-human-interface-infrastructure` .
+Data conversion is not implicit. Explicit data conversion can be performed using the :ref:`efi-ifr-to-string` ,  :ref:`efi-ifr-to-uint` and  :ref:`efi-ifr-to-boolean` .
 
 The Date and Time question values are converted to the *Buffer* data type filled with the *EFI_HII_DATE* and *EFI_HII_TIME* structure contents (respectively).
 
@@ -1484,7 +1480,7 @@ The Ref question values are converted to the Buffer data type and filled with th
    EFI_IFR_SPAN
 
 
-.. _defaults-1-human-interface-infrastructure:
+.. _defaults-1:
 
 Defaults
 $$$$$$$$
@@ -1503,7 +1499,7 @@ There are three standard default stores:
 
 **Manufacturing Defaults** —  These are the defaults used to prepare the system/device for manufacturing.
 
-**Safe Defaults** —  These are the defaults used to boot the system in a “safe” or low-risk mode.
+**Safe Defaults** —  These are the defaults used to boot the system in a "safe" or low-risk mode.
 
 **Attributes** —   Default stores have the following attributes:
 
@@ -1554,7 +1550,7 @@ When retrieving the default values for a question, the Forms Processor uses one 
    default-tag := EFI_IFR_VALUE |
          <empty>
 
-.. _validation-1-human-interface-infrastructure:
+.. _validation-1:
 
 Validation
 $$$$$$$$$$
@@ -1562,7 +1558,7 @@ $$$$$$$$$$
 Validation is the process of determining whether a value can be applied to a configuration setting. Validation takes place at three different points in the editing process: edit-level, question-level and form-level.
 
 
-.. _edit-level-validation-human-interface-infrastructure:
+.. _edit-level-validation:
 
 Edit-Level Validation
 %%%%%%%%%%%%%%%%%%%%%
@@ -1570,7 +1566,7 @@ Edit-Level Validation
 First, it takes place while the value is being edited with a Forms Browser. The Forms Browser may optionally reject values selected by the user which would fail Question-Level validation. For example, the Forms Browser may limit the length of strings entered so that they meet the Minimum and Maximum Length.
 
 
-.. _question-level-validation-human-interface-infrastructure:
+.. _question-level-validation:
 
 Question-Level Validation
 %%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1588,7 +1584,7 @@ Second, it takes place when the value has changed, normally when the user attemp
 -  For all questions, if an *EFI_IFR_WARNING_IF* evaluates to **TRUE**, then the Forms Processor will display the specified warning text.
 
 
-.. _form-level-validation-human-interface-infrastructure:
+.. _form-level-validation:
 
 Form-Level Validation
 %%%%%%%%%%%%%%%%%%%%%
@@ -1600,14 +1596,14 @@ Third, it takes place when exiting the form or when the values are submitted. Th
 -  If a Forms Processor such as a script processor performs Form-Level validation, where the concept of a form is not maintained, then the Form-Level validation must occur before processing question values from other forms or before completion of the configuration session.
 
 
-.. _forms-processing-human-interface-infrastructure:
+.. _forms-processing:
 
 Forms Processing
 $$$$$$$$$$$$$$$$
 
 Forms Processors interpret the IFR in order to extract information about configuration settings. This section describes how the IFR should be interpreted and how errors should be handled.
 
-.. _error-handling-human-interface-infrastructure:
+.. _error-handling:
 
 Error Handling
 %%%%%%%%%%%%%%
@@ -1625,7 +1621,7 @@ The Forms Processor may encounter problems in interpreting the IFR. This section
 **Reserved Bits Set.** — The Forms Processor should ignore all set reserved bits.
 
 
-.. _forms-editing-human-interface-infrastructure:
+.. _forms-editing:
 
 Forms Editing
 $$$$$$$$$$$$$
@@ -1633,7 +1629,7 @@ $$$$$$$$$$$$$
 This section describes considerations for Forms Editors, which are a specialized Forms Processor which can create and manipulate form lists, forms and questions in their binary form.
 
 
-.. _locking-human-interface-infrastructure:
+.. _locking:
 
 Locking
 %%%%%%%
@@ -1645,7 +1641,7 @@ UEFI-compliant Forms Editors must allow statements or questions within an image 
 **NOTE:** *This mechanism cannot prevent unauthorized modification. However, it does clearly state the intent of the driver creator that they should not be modified*.
 
 
-.. _moving-forms-human-interface-infrastructure:
+.. _moving-forms:
 
 Moving Forms
 %%%%%%%%%%%%
@@ -1659,7 +1655,7 @@ When forms are moved between form sets, the related data (such as forms, variabl
 -   *EFI_IFR_VARSTORE_x* (and all references within question headers)
 
 
-.. _moving-questions-human-interface-infrastructure:
+.. _moving-questions:
 
 Moving Questions
 %%%%%%%%%%%%%%%%
@@ -1676,7 +1672,7 @@ When questions are moved between form sets, the related data (such as images and
 When questions are moved between forms, whether in the same form list or another form list, question behavior reliant on the current form may need revision. One example is the use of `EFI_IFR_RULE_REF`_ in expressions. Here, rules are shortcuts for common expressions used in a form. If a question is moved to another form, the references to any rules in expressions must be replaced by the expression itself. 
 
 
-.. _forms-processing-security-privileges-human-interface-infrastructure:
+.. _forms-processing-security-privileges:
 
 Forms Processing & Security Privileges
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -1687,12 +1683,12 @@ Setup access security privileges are described in terms of GUIDs. The current us
 
 Forms Processors on systems with multiple setup-related user privilege levels must support report these correctly when processing the *EFI_IFR_SECURITY* opcode. 
 
-Forms Processors on systems which support the UEFI User Authentication proposal must correctly inquire from the current user profile whether or not it has security privileges on *EFI_USER_INFO_ACCESS_SETUP*  and   :ref:`user-manager-protocol-user-identification` on *EFI_USER_MANAGER_PROTOCOL.GetInfo()* ). 
+Forms Processors on systems which support the UEFI User Authentication proposal must correctly inquire from the current user profile whether or not it has security privileges on *EFI_USER_INFO_ACCESS_SETUP*  and   :ref:`user-manager-protocol` on *EFI_USER_MANAGER_PROTOCOL.GetInfo()* ). 
 
 Forms Processors on systems which support re-identification during the platform configuration process must support reevaluation of the *EFI_IFR_SUPPRESS_IF* and *EFI_IFR_GRAY_OUT_IF* upon receipt of notification that the current user profile has been changed by using the UEFI Boot Service *CreateEventEx()* and the *EFI_USER_PROFILE_CHANGED_EVENT_GUID.*
 
 
-.. _strings-1-human-interface-infrastructure:
+.. _strings-1:
 
 Strings
 #######
@@ -1704,6 +1700,7 @@ In order to facilitate localization, users reference strings by an identifier un
 
 .. figure:: Images/HII-18.png
    :width: 85%
+   :name: string-identifiers-1
 
    **String Identifiers**
 ..
@@ -1713,19 +1710,19 @@ The actual text for each language is stored separately (in a separate package), 
 Each string may have font information, including the font family name, font size and font style, associated with it. Not all platforms or displays can support fonts and styles beyond the system default font ( `Fonts`_ ), so the font information associated with the string should be viewed as a set of hints.
 
 
-.. _configuration-language-paradigm-human-interface-infrastructure:
+.. _configuration-language-paradigm:
 
 Configuration Language Paradigm
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This specification uses the RFC 4646 language naming scheme to identify the language that a given string is associated with. Since RFC 4646 allows for the same Primary language tags to contain a large variation of subtags (e.g. regions), a best matching language algorithm is defined in RFC 4647. Callers of interfaces that require RFC 4646 language codes to retrieve a Unicode string, must use the RFC 4647 algorithm to lookup the Unicode string with the closest matching RFC 4646 language code.
 
-Since the majority of strings discussed in this specification are associated with generating a user interface, the languages that are typically associated with strings have commonly defined languages such as en-US, zh-Hant, and it-IT. The RFC 4646 standard also reserves for private use languages prefixed with a value of “x”.
+Since the majority of strings discussed in this specification are associated with generating a user interface, the languages that are typically associated with strings have commonly defined languages such as en-US, zh-Hant, and it-IT. The RFC 4646 standard also reserves for private use languages prefixed with a value of "x".
 
-**NOTE**: *This specification defines for its own purposes one of these private use areas as a special-purpose language that components can use for extracting information out of. Assume that any private-use languages encountered by a compliant implementation will likely consider those languages as configuration languages, and the associated behavior when referencing those languages will be platform specific*.  :ref:`Working-with-a-UEFI-Configuration-Language-human-interface-infrastructure`  *describes an example of such a use.*
+**NOTE**: *This specification defines for its own purposes one of these private use areas as a special-purpose language that components can use for extracting information out of. Assume that any private-use languages encountered by a compliant implementation will likely consider those languages as configuration languages, and the associated behavior when referencing those languages will be platform specific*.  :ref:`Working-with-a-UEFI-Configuration-Language`  *describes an example of such a use.*
 
 
-.. _unicode-usage-human-interface-infrastructure:
+.. _unicode-usage:
 
 Unicode Usage
 $$$$$$$$$$$$$
@@ -1733,7 +1730,7 @@ $$$$$$$$$$$$$
 This section describes how different aspects of the Unicode specification related to the strings within this specification.
 
 
-.. _private-use-area-human-interface-infrastructure:
+.. _private-use-area:
 
 Private Use Area
 %%%%%%%%%%%%%%%%
@@ -1741,7 +1738,7 @@ Private Use Area
 Unicode defines a private use area of 6500 characters that may be defined for local uses. Suggested uses include Egyptian Hieroglyphics; see *Developing International Software For Windows 95\* and Windows NT\** for more information. UEFI prohibits use of this area in a UEFI environment. This is because a centralized font database accumulated from the various drivers (a valid implementation) would end up with collisions in the private use area, and, generally, an XML browser could not display these characters.
 
 
-.. _surrogate-area-human-interface-infrastructure:
+.. _surrogate-area:
 
 Surrogate Area
 %%%%%%%%%%%%%%
@@ -1749,7 +1746,7 @@ Surrogate Area
 The Unicode specification has two 16-bit character representations: UCS-2 and UTF-16. The UEFI specification uses UCS-2. The primary difference is that UTF-16 defines surrogate areas (see page 56 in *Professional XML* ) that allow for expanded character representations of the 16-bit Unicode. These character representations are very similar to Double Byte Character Set (DBCS)--2048 Unicode values split into two groups (D800-DBFF and DC00-DFFF). They are defined as having 16 additional bits of value to make up the character, for a total of about one million extra characters. UEFI does not support surrogate characters.
 
 
-.. _non-spacing-characters-human-interface-infrastructure:
+.. _non-spacing-characters:
 
 Non-Spacing Characters
 %%%%%%%%%%%%%%%%%%%%%%
@@ -1757,7 +1754,7 @@ Non-Spacing Characters
 Unicode uses the concept of a nonspacing character. These glyphs are used to add accents, and so on, to other characters by what amounts to logically OR’ing the glyph over the previous glyph. There does not appear to be any predictable range in the Unicode encoding to determine nonspacing characters, yet these characters appear in many languages. Further, these characters enable spelling of several languages including many African languages and Vietnamese.
 
 
-.. _common-control-codes-human-interface-infrastructure:
+.. _common-control-codes:
 
 Common Control Codes
 %%%%%%%%%%%%%%%%%%%%
@@ -1771,8 +1768,8 @@ In double-byte encoding, these are in the form *0xF6yy,* *0xF7zz* or *0xF8zz.* W
 
 
 .. list-table:: Common Control Codes for Font Display Information
-   :widths: 5 45 30 15 
-   :name: common-control-codes-for-font-display-information-human-interface-infrastructure
+   :widths: 10,50,20,20
+   :name: common-control-codes-for-font-display-information
    :class: longtable
 
    * - Value
@@ -1837,7 +1834,7 @@ In double-byte encoding, these are in the form *0xF6yy,* *0xF7zz* or *0xF8zz.* W
      - 0xF62B
 
 
-.. _line-breaks-human-interface-infrastructure:
+.. _line-breaks:
 
 Line Breaks
 %%%%%%%%%%%
@@ -1970,7 +1967,7 @@ The following characters force a line-break:
      - PARAGRAPH SEPARATOR
 
 
-.. _fonts-human-interface-infrastructure:
+.. _fonts:
 
 Fonts
 #####
@@ -1981,21 +1978,21 @@ UEFI describes a standard font, which is required for all systems which support 
 
 UEFI fonts are described using either the Simplified Font Package ( `Simplified Font Package`_ ) or the normal Font Package ( `Font Package`_ ).
 
-.. _font-attributes-human-interface-infrastructure:
+.. _font-attributes:
 
 Font Attributes
 $$$$$$$$$$$$$$$
 
 Fonts have the following attributes:
 
-**Font Name** —  The font name describes, in broad terms, the visual style of the font. For example, “Arial” or “Times New Roman” The standard font always has the name “sysdefault”.  
+**Font Name** —  The font name describes, in broad terms, the visual style of the font. For example, "Arial" or "Times New Roman" The standard font always has the name "sysdefault".  
 
 **Font Size** —  The font size describes the maximum height of the character cell, in p** — s. The standard font always has the font size of 19.
 
 **Font Style** —  The font style describes standard visual modifies to the base visual style of a font. Supported font styles include: bold, italic, underline, double-underline, embossed, outline and shadowed. Some font styles may also be simulated by the font rendering engine. The standard font always has no additional font styles.  
 
 
-.. _limiting-glyphs-human-interface-infrastructure:
+.. _limiting-glyphs:
 
 Limiting Glyphs
 $$$$$$$$$$$$$$$
@@ -2014,16 +2011,17 @@ In addition the standard system font and fonts extended by UEFI applications or 
 
 The figure below shows how fonts interact with the HII database and UEFI drivers, even if the font does not already exist in the database.
 
-.. _fonts-1-human-interface-infrastructure:
+.. _fonts-1:
 
 .. figure:: Images/HII-19.png 
-   :width: 100%
+   :width: 60%
+   :name: fonts-HII
 
    Fonts 
 
 ..
 
-.. _fixed-font-description-human-interface-infrastructure:
+.. _fixed-font-description:
 
 Fixed Font Description
 $$$$$$$$$$$$$$$$$$$$$$
@@ -2048,7 +2046,7 @@ The following figure illustrates the font description terms:
 
 .. figure:: Images/HII-20.png
    :width: 85%
-   :name: font-description-terms-human-interface-infrastructure
+   :name: font-description-terms
 
    Font Description Terms
 
@@ -2059,7 +2057,7 @@ This 8x19 system font example (above), follows the original VGA 8x16 definition 
 
 .. figure:: Images/HII-21.png
    :width: 85%
-   :name: 16-x-19-Font-Parameters-human-interface-infrastructure
+   :name: 16-x-19-Font-Parameters
 
    16 x 19 Font Parameters
 
@@ -2070,14 +2068,14 @@ This 16x19 font example (above) has a style of plain (single width vertical line
 
 .. figure:: Images/HII-22.png
    :width: 85%
-   :name: font-structure-layout-human-interface-infrastructure
+   :name: font-structure-layout
 
    **Font Structure Layout**
 
 ..
 
 
-.. _system-fixed-font-design-guidelines-human-interface-infrastructure:
+.. _system-fixed-font-design-guidelines:
 
 System Fixed Font Design Guidelines
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2089,7 +2087,7 @@ To allow a UEFI application or driver to extend the fixed font character set, th
 
 .. list-table:: Guidelines for UEFI System Fonts
    :widths: 15 15 15
-   :name: guidelines-for-uefi-system-fonts-human-interface-infrastructure
+   :name: guidelines-for-uefi-system-fonts
    :class: longtable
 
    * - **Term**
@@ -2115,7 +2113,7 @@ To allow a UEFI application or driver to extend the fixed font character set, th
 In the table above lists the terms in priority order. The most critical guideline to match is the baseline, followed by cap_height and x_height. The terms descender and ascender are not as critical to the aesthetic look of the font as are the other terms. These font design parameters are only guidelines. Failing to match them will not prevent reasonable operation of a UEFI driver that attempting to extend the system font. 
 
 
-.. _proportional-fonts-description-human-interface-infrastructure:
+.. _proportional-fonts-description:
 
 Proportional Fonts Description
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2127,7 +2125,7 @@ In the figure below, you can see these parameters (in ‘[...]’) for the chara
 
 .. figure:: Images/HII-23.png
    :width: 85%
-   :name: Proportional-Font-Parameters-and-Byte-Padding-human-interface-infrastructure
+   :name: Proportional-Font-Parameters-and-Byte-Padding
 
    Proportional Font Parameters and Byte Padding
 
@@ -2138,7 +2136,7 @@ To determine font *baseline,* scan all font glyphs calculating sum of Height and
 The font *line* *height* is calculated by adding *baseline* with the largest by absolute value negative Offset_Y among all the font glyphs.
 
 
-.. _aligning-glyphs-to-the-baseline-human-interface-infrastructure:
+.. _aligning-glyphs-to-the-baseline:
 
 Aligning Glyphs to the Baseline
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2155,7 +2153,7 @@ As shown in the following figure, once the baseline value is found it is added t
 
 .. figure:: Images/HII-24.png
    :width: 85%
-   :name: aligning-glyphs-human-interface-infrastructure
+   :name: aligning-glyphs
 
    Aligning Glyphs
 
@@ -2166,14 +2164,14 @@ The starting position (upper left hand corner) of the glyph is defined by (Origi
 In addition to determining the line height and baseline values; the scan of the characters also calculates the line width by totaling up all of the advance values.
 
 
-.. _proportional-font-design-guidelines-human-interface-infrastructure:
+.. _proportional-font-design-guidelines:
 
 Proportional Font Design Guidelines
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 This method of aligning glyphs to a baseline allows one to place wildly different characters correctly position on a single line. However there still is a need for the system proportional fonts to roughly adhere to overall font height (19 pixels high character cells) and the placement of the baseline at the bottom of the Caps (if applicable or about 5 pixels up from the bottom of the character cell). These guidelines are not as critical as the fixed font guidelines, since the character cell height are defined at runtime, based on what else is displayed with that character.
 
-.. _images-human-interface-infrastructure:
+.. _images:
 
 Images
 ######
@@ -2185,7 +2183,7 @@ Video memory is arranged left-to-right, and then top-to-bottom. In a 1-bit or mo
 In both the 24-bit and 32-bit TrueColor displays, the first three bytes defines the screen’s upper left most pixel. The first byte is the pixel’s blue component value, the next byte is the pixel’s green component value, and the third byte is the pixel’s red component value (B,G,R). Each color component value can vary from 0x00 (color off) to 0xFF (color full on), allowing 16.8 millions colors that can be specified. In the 32-bit TrueColor display modes, the fourth byte is a don’t care.
 
 
-.. _converting-to-a-32-bit-display-human-interface-infrastructure:
+.. _converting-to-a-32-bit-display:
 
 Converting to a 32-bit Display
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2197,7 +2195,7 @@ To display a 24-bit image into 32-bit video memory, a pixel of the image is retr
 To display any of the non-TrueColor images (1-bit, 4-bit, and 8-bit), there is an extra step of indirection through the palette definition to get the TrueColor pixel value. First retrieve the palette index value by isolating the corresponding bits, then index into the associated palette to retrieve the 24-bit (B,G,R) color entry (read DWORD value), then write it to the video memory (write DWORD value advance pixel offset by 4). For this reason, the palette color entry definition is defined exactly the same as the image color pixel (B,G,R). 
 
 
-.. _non-truecolor-displays-human-interface-infrastructure:
+.. _non-truecolor-displays:
 
 Non-TrueColor Displays
 $$$$$$$$$$$$$$$$$$$$$$
@@ -2207,25 +2205,25 @@ It is possible to display the HII database images on non-TrueColor video modes. 
 The hardware palette color definition (R,G,B) is backwards from the screen pixel definition (B,G,R), and will have to be swapped before programming. In addition, the hardware palette may only support 6-bit of magnitude per color component instead of the 8-bit defined in the palette information section; therefore the values will have to be shifted before writing.
 
 
-.. -database-human-interface-infrastructure:
+.. -database:
 
 HII Database
 ############
 
 The Human Interface Infrastructure (HII) database is the resource that serves as the repository of all the form, string, image and font data for the system. Drivers that contain information that is appropriate for the database will export this data to the HII database. 
 
-For example, one driver might contain all the motherboard-specific data (the traditional “Setup” for the system). Additionally, add-in cards may contain their own drivers, which, in turn, have their own Setup-related data. All of the drivers that contain Setup-related data would export their information to the HII database, as shown in the figure below.    
+For example, one driver might contain all the motherboard-specific data (the traditional "Setup" for the system). Additionally, add-in cards may contain their own drivers, which, in turn, have their own Setup-related data. All of the drivers that contain Setup-related data would export their information to the HII database, as shown in the figure below.    
 
 
 .. figure:: Images/HII-25.png
    :width: 85%
-   :name: hii-database-human-interface-infrastructure
+   :name: hii-database
 
    HII Database
 
 ..
 
-.. _forms-browser-human-interface-infrastructure:
+.. _forms-browser:
 
 Forms Browser
 #############
@@ -2238,13 +2236,13 @@ The figure below shows the relationship between the HII database, UEFI drivers, 
 
 .. figure:: Images/HII-26.png
    :width: 85%
-   :name: setup-browser-human-interface-infrastructure
+   :name: setup-browser
 
    Setup Browser
 
 ..
 
-.. _user-interaction-human-interface-infrastructure:
+.. _user-interaction:
 
 User Interaction
 $$$$$$$$$$$$$$$$$$
@@ -2252,12 +2250,12 @@ $$$$$$$$$$$$$$$$$$
 The Forms Browser implementer has great flexibility as to the type of actual user interface provided. For example, while required to support some forms of navigation ( :ref:`efi-form-browser2-protocol-sendform-hii-configuration-processing-and-browser-protocol` or the cross-reference question), it may optionally support additional navigation capabilities, such as a back button or a menu bar. This section describes the rules to which the Forms Browser user-interaction must conform.
 
 
-.. _forms-browser-details-human-interface-infrastructure:
+.. _forms-browser-details:
 
 Forms Browser Details
 %%%%%%%%%%%%%%%%%%%%%
 
-The forms browser maintains a collection of one or more forms. The forms browser is required to provide navigation for these forms if there is more than one ( :ref:`efi-form-browser2-protocol-hii-configuration-processing-and-browser-protocol` , “Form Browser Protocol”). 
+The forms browser maintains a collection of one or more forms. The forms browser is required to provide navigation for these forms if there is more than one ( :ref:`efi-form-browser2-protocol-hii-configuration-processing-and-browser-protocol` , "Form Browser Protocol"). 
 
 The forms browser maintains one or more *active forms*. An active form is any form where the forms browser is maintaining a set of question values. A form is considered active after all question values have been read from storage and the* *EFI_BROWSER_ACTION_FORM_OPEN* *action has been sent to all questions on the form which require callback. A form is considered inactive after all question values have been either discarded or written to storage and the* *EFI_BROWSER_ACTION_FORM_CLOSE* action has been sent to all questions on the form which require callback.
 
@@ -2265,16 +2263,16 @@ The forms browser maintains a *selected* form. The selected form contains the se
 
 The standards form navigation behaviors are:
 
-**Navigate Forms.** —  When the user chooses this required behavior, a new form is selected and, if any questions on the form are selectable ( `Evaluation of Selectable Statements`_ ), a question is selected. Forms browsers are required to provide navigation to (at least) the first form in all form sets when FormId is zero (:ref:`form-browser-protocol-hii-configuration-processing-and-browser-protocol` ). This behavior cannot be selected if the current form is modal (see :ref:`Forms-human-interface-infrastructure` , “Forms”).  
+**Navigate Forms.** —  When the user chooses this required behavior, a new form is selected and, if any questions on the form are selectable ( `Evaluation of Selectable Statements`_ ), a question is selected. Forms browsers are required to provide navigation to (at least) the first form in all form sets when FormId is zero (:ref:`form-browser-protocol-hii-configuration-processing-and-browser-protocol` ). This behavior cannot be selected if the current form is modal (see :ref:`Forms` , "Forms").  
 
-**Exit Browser/Discard All.** —  When the user chooses this optional behavior, the question values for active forms are discarded, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_EXIT.* This behavior cannot be selected if the current form is modal ( :ref:`Forms-human-interface-infrastructure` ).  
+**Exit Browser/Discard All.** —  When the user chooses this optional behavior, the question values for active forms are discarded, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_EXIT.* This behavior cannot be selected if the current form is modal ( :ref:`Forms` ).  
 
-**Exit Browser/Submit All.** —  When the user chooses optional behavior, the question values are written to storage, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_SUBMIT* or *EFI_BROWSER_ACTION_REQUEST_RESET.* This behavior cannot be selected if the current form is modal ( :ref:`Forms-human-interface-infrastructure` , “Forms”).  
+**Exit Browser/Submit All.** —  When the user chooses optional behavior, the question values are written to storage, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_SUBMIT* or *EFI_BROWSER_ACTION_REQUEST_RESET.* This behavior cannot be selected if the current form is modal ( :ref:`Forms` , "Forms").  
 
 **Default.** —  When the user chooses this optional behavior, the current question values for the questions on the focus form are updated from one of the default stores and then the *EFI_IFR_BROWSER_ACTION_REQUEST_DEFAULT_x* action is sent for each of the questions with the Callback attribute. This behavior can be initiated by a Reset Button question ( `Reset Button`_).
 
 
-.. _selected-form-human-interface-infrastructure:
+.. _selected-form:
 
 Selected Form
 %%%%%%%%%%%%%
@@ -2283,7 +2281,7 @@ When a form is made active, the forms browser sends the *EFI_BROWSER_ACTION_FORM
 
 The forms browser maintains a current question value for each question on active forms. The current question value is the last value that the forms browser read from storage/callback (`Values`_ ) or the last value committed by the user. The form is considered modified if any of the current question values are modified (see Questions, below). The forms browser refreshes the current question values of at least questions on the selected with a non-zero refresh interval. 
 
-The forms browser maintains a selected question on the selected form. The selected question is the primary focus of the user’s interaction. When a form is selected, the forms browser must choose a selectable question (   `Evaluation of Selectable Statements`_ , “Evaluation of Selectable Statements”) as the selected question, if one is present on the form.
+The forms browser maintains a selected question on the selected form. The selected question is the primary focus of the user’s interaction. When a form is selected, the forms browser must choose a selectable question (   `Evaluation of Selectable Statements`_ , "Evaluation of Selectable Statements") as the selected question, if one is present on the form.
 
 The standard active form behaviors are:
 
@@ -2310,7 +2308,7 @@ The standard active form behaviors are:
 From these basic behaviors, more complex behaviors can be constructed. For example, a forms browser might check whether the form is modified and, if so, prompt the user to select between the Exit Browser/Discard All and Exit Browser/Submit All behaviors. 
 
 
-.. _selected-question-human-interface-infrastructure:
+.. _selected-question:
 
 Selected Question
 %%%%%%%%%%%%%%%%%%
@@ -2334,7 +2332,7 @@ This behavior corresponds to the CHANGED browser action request for questions th
 **Discard** —   When the user chooses this required behavior, the forms browser places the question in the changed state.
 
 
-.. _configuration-settings-human-interface-infrastructure:
+.. _configuration-settings:
 
 Configuration Settings
 ######################
@@ -2348,14 +2346,14 @@ As shown in the figure below, when a system reset occurs, the firmware’s initi
 
 .. figure:: Images/HII-27.png
    :width: 85%
-   :name: storing-configuration-settings-human-interface-infrastructure
+   :name: storing-configuration-settings
 
    Storing Configuration Settings
 
 
 ..
 
-.. _os-runtime-utilization-human-interface-infrastructure:
+.. _os-runtime-utilization:
 
 OS Runtime Utilization
 $$$$$$$$$$$$$$$$$$$$$$
@@ -2365,7 +2363,7 @@ Due to the static nature of the data that is contained in the HII Database and t
 The figure below shows how an OS makes use of the HII database during runtime. In this case, the contents of the HII Database is exported to a buffer. The pointer to the buffer is placed in the EFI System Configuration Table, where it can be retrieved by an OS application.    
 
 
-.. _os-runtime-utilization-1-human-interface-infrastructure:
+.. _os-runtime-utilization-1:
 
 .. figure:: Images/HII-28.png
    :width: 85%
@@ -2396,7 +2394,7 @@ For those configuration settings which are stored in UEFI variables (i.e., using
 For those configuration settings which are not stored in UEFI variables, the OS application can use the UEFI UpdateCapsule runtime service to change the configuration.
 
 
-.. _working-with-a-uefi-configuration-language-human-interface-infrastructure:
+.. _working-with-a-uefi-configuration-language:
 
 Working with a UEFI Configuration Language
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2407,13 +2405,13 @@ By defining the concept of a language that may provide hints to a consumer that 
 
 .. figure:: Images/HII-29.png
    :width: 85%
-   :name: standard-application-obtaining-setting-example-human-interface-infrastructure
+   :name: standard-application-obtaining-setting-example
 
    Standard Application Obtaining Setting Example
 
 ..
 
-.. _form-callback-logic-human-interface-infrastructure:
+.. _form-callback-logic:
 
 Form Callback Logic
 ###################
@@ -2424,23 +2422,26 @@ Note that the need for the forms processor to call into an alternate component d
 
 
 .. figure:: Images/HII-30.png
-   :width: 60%  
+   :width: 60%
+   :name: typical-froms-processor-decisions-necessitating-a-callback-1  
 
    **Typical Forms Processor Decisions Necessitating a Callback (1)**
 
 
 .. figure:: Images/HII-31.png
    :width: 60%
+   :name: typical-froms-processor-decisions-necessitating-a-callback-2
 
    **Typical Forms Processor Decisions Necessitatinga Callback (2)**
 
 
 .. figure:: Images/HII-32.png
    :width: 60% 
+   :name: typical-froms-processor-decisions-necessitating-a-callback-3
 
    **Typical Forms Processor Decisions Necessitatinga Callback (3)**
 
-.. _driver-model-interaction-human-interface-infrastructure:
+.. _driver-model-interaction:
 
 Driver Model Interaction
 ########################
@@ -2452,13 +2453,13 @@ Note that the ability for a driver to provide these access protocols might be do
 
 .. figure:: Images/HII-33.png
    :width: 85%
-   :name: driver-model-interactions-human-interface-infrastructure
+   :name: driver-model-interactions
 
    Driver Model Interactions
 
 ..
 
-.. _human-interface-component-interactions-human-interface-infrastructure:
+.. _human-interface-component-interactions:
 
 Human Interface Component Interactions
 ######################################
@@ -2467,14 +2468,14 @@ The figure below depicts the model used inside a common deployment of HII to man
 
 
 .. figure:: Images/HII-34.png
-   :width: 120%
-   :name: managing-human-interface-components-human-interface-infrastructure
+   :width: 75%
+   :name: managing-human-interface-components
 
    Managing Human Interface Components
 
 ..
 
-.. _standards-map-forms-human-interface-infrastructure:
+.. _standards-map-forms:
 
 Standards Map Forms
 ###################
@@ -2487,7 +2488,7 @@ In many cases, there is a one-to-one mapping between the questions exposed by th
 
 However, in other cases, there is not a one-to-one mapping. These cases break down into three broad categories:
 
-#. Value Shift. In this case, the configuration setting has the same scope as the question exposed by aconfiguration method, but the values used to describethem are different. It may be as simple as 1=5, 2=6, 3=7,etc. or something more complicated, where “ON”=1 and“OFF”=0.**
+#. Value Shift. In this case, the configuration setting has the same scope as the question exposed by aconfiguration method, but the values used to describethem are different. It may be as simple as 1=5, 2=6, 3=7,etc. or something more complicated, where "ON"=1 and"OFF"=0.**
 
 #. One-To-Many. In this case, the configuration setting maps to two or more questions exposed by a configuration meth od. For example the configuration setting might have the following enumerated values:
 
@@ -2511,8 +2512,8 @@ So, in order to change the configuration setting to the value of 1 would require
 
 
 .. figure:: Images/HII-35.png
-   :width: 100%
-   :name: efi-ifr-form-set-configuration-human-interface-infrastructure
+   :width: 60%
+   :name: efi-ifr-form-set-configuration
 
    EFI IFR Form Set configuration
 
@@ -2541,7 +2542,8 @@ So, in order to change the configuration method to the value of 1 would require 
 
 
 .. figure:: Images/HII-36.png
-   :width: 100%
+   :width: 60%
+   :name: EFI-IFR-from-set-question-changes
 
    **EFI IFR Form Set Question Changes**
 
@@ -2553,19 +2555,19 @@ Standards map forms describe the questions exposed by these other configuration 
 The questions within standards map forms are encoded using IFR in the same fashion as those within other UEFI forms. The prompt strings for these questions are tied back to the names for those questions within the configuration method (e.g., DMTF CLP).
 
 
-.. _create-a-questions-value-by-combing-multiple-configuration-settings-human-interface-infrastructure:
+.. _create-a-questions-value-by-combing-multiple-configuration-settings:
 
 Create A Question’s Value By Combing MultipleConfiguration Settings
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Rather than reading directly from storage, these standards map questions retrieve their value using the *EFI_IFR_READ* (  `EFI_IFR_Read`_ ) operator. This operator can aggregate a value from more than one configuration settings using *EFI_IFR_GET* ( `EFI_IFR_Get`_ ). This operator can also change the type (integer, string, Boolean) of the value so that, say, a configuration setting with a type of integer can be represented in a standards map form as a string. 
 
-For example, to map a single question to three configuration settings (CS1, CS2 and CS3) as described in scenario #3 in :ref:`strings-human-interface-infrastructure` , above would have the following truth table:
+For example, to map a single question to three configuration settings (CS1, CS2 and CS3) as described in scenario #3 in :ref:`strings` , above would have the following truth table:
 
 
 .. list-table:: Truth Table: Mapping A Single Question To Three Configuration Settings 
    :widths: 30 30 30 30  
-   :name: truth-table-mapping-a-single-question-to-three-configuration-settings-human-interface-infrastructure  
+   :name: truth-table-mapping-a-single-question-to-three-configuration-settings  
    :class: longtable
 
    * - **CS1**     
@@ -2608,7 +2610,7 @@ These become the following equations:
 
 
 
-.. _changing-multiple-configuration-settings-from-one-questions-value-human-interface-infrastructure:
+.. _changing-multiple-configuration-settings-from-one-questions-value:
 
 Changing Multiple Configuration Settings FromOne Question’s Value
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2618,7 +2620,7 @@ Rather than writing directly to storage, these standards map questions change th
 For example, in example #2 above, the following table applies:
 
 
-.. _multiple-configuration-settings-example-2-human-interface-infrastructure:
+.. _multiple-configuration-settings-example-2:
 
 
 .. list-table:: Multiple Configuration Settings Example #2
@@ -2658,7 +2660,7 @@ For example, in example #2 above, the following table applies:
 
 
 
-.. _value-shifting-human-interface-infrastructure:
+.. _value-shifting:
 
 Value Shifting
 $$$$$$$$$$$$$$
@@ -2671,7 +2673,7 @@ For example, consider the following list of values
 
 .. list-table:: Values
    :widths: 5 75
-   :name: values-1-human-interface-infrastructure
+   :name: values-1
    :class: longtable
 
    * - 1  
@@ -2688,10 +2690,10 @@ For example, consider the following list of values
      - UEFI Application
 
 
-If the integer value 10 were supplied, the value “UEFI Boot Service Driver” would be returned. If the integer value 20 were supplied, Undefined would be returned. 
+If the integer value 10 were supplied, the value "UEFI Boot Service Driver" would be returned. If the integer value 20 were supplied, Undefined would be returned. 
 
 
-.. _prompts-human-interface-infrastructure:
+.. _prompts:
 
 Prompts
 $$$$$$$
@@ -2699,12 +2701,12 @@ $$$$$$$
 In standards map forms, the prompts can be used as the key words for the configuration method. They should be specified in the language i-uefi unless there are multiple translations available. Other standards may use the question identifiers as the means of identifying the standard question.
 
 
-.. _code-definitions-human-interface-infrastructure:
+.. _hii-code-definitions:
 
 Code Definitions
 ----------------
 
-This chapter describes the binary encoding of the different package types:
+This section describes the binary encoding of the different package types:
 
 -  Font Package
 -  Simplified Font Package
@@ -2716,13 +2718,13 @@ This chapter describes the binary encoding of the different package types:
 -  Forms Package
 
 
-.. _package-lists-and-package-headers-human-interface-infrastructure:
+.. _package-lists-and-package-headers:
 
 Package Lists and Package Headers
 #################################
 
 
-.. _efi-hii-package-header-human-interface-infrastructure:
+.. _efi-hii-package-header:
 
 EFI_HII_PACKAGE_HEADER
 $$$$$$$$$$$$$$$$$$$$$$
@@ -2786,8 +2788,8 @@ The range of package types starting with *EFI_HII_PACKAGE_TYPE_SYSTEM_BEGIN* thr
 
 
 .. list-table:: Package Types
-   :widths: 15 75
-   :name: package-types-human-interface-infrastructure
+   :widths: 50,50
+   :name: package-types
    :class: longtable
 
    * - Package Type
@@ -2818,7 +2820,7 @@ The range of package types starting with *EFI_HII_PACKAGE_TYPE_SYSTEM_BEGIN* thr
 
 
 
-.. _efi-package-list-header-human-interface-infrastructure:
+.. _efi-package-list-header:
 
 EFI_HII_PACKAGE_LIST_HEADER
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2853,7 +2855,7 @@ PackageLength
 This header uniquely identifies the package list and is placed in front of a list of packages. Package lists with the same *PackageListGuid* value should contain the same data set. Updated versions should have updated GUIDs.
 
 
-.. _simplified-font-package-human-interface-infrastructure:
+.. _simplified-font-package:
 
 Simplified Font Package
 #######################
@@ -2863,7 +2865,7 @@ The simplified font package describes the font glyphs for the standard 8x19 pixe
 A simplified font package consists of a header and two types of glyph structures--standard-width (narrow) and wide glyphs.
 
 
-.. _efi-simple-font-package-hdr-human-interface-infrastructure:
+.. _efi-simple-font-package-hdr:
 
 EFI_HII_SIMPLE_FONT_PACKAGE_HDR
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -2891,7 +2893,7 @@ A simplified font package consists of a font header followed by a series of glyp
 **Members**
 
 Header
-  The header contains a *Length* and *Type* field. In the case of a font package, the type will be *EFI_HII_PACKAGE_SIMPLE_FONTS* and the length will be the total size of the font package including the size of the narrow and wide glyphs. See :ref:`efi-hii-package-header-human-interface-infrastructure`.
+  The header contains a *Length* and *Type* field. In the case of a font package, the type will be *EFI_HII_PACKAGE_SIMPLE_FONTS* and the length will be the total size of the font package including the size of the narrow and wide glyphs. See :ref:`efi-hii-package-header`.
 
 NumberOfNarrowGlyphs
   The number of *NarrowGlyphs* that are included in the font package.
@@ -2977,7 +2979,7 @@ EFI_GLYPH_WIDE
   This symbol uses 16x19 formats rather than 8x19.                                   
 
 
-.. _efi-wide-glyph-human-interface-infrastructure:
+.. _efi-wide-glyph:
 
 EFI_WIDE_GLYPH
 $$$$$$$$$$$$$$
@@ -3021,7 +3023,7 @@ Pad
 Glyphs are represented via the two structures, one each for the two sizes of glyphs. The wide glyph ( *EFI_WIDE_GLYPH* ) is large enough to display logographic characters.
 
 
-.. _font-package-human-interface-infrastructure:
+.. _font-package:
 
 Font Package
 ############
@@ -3029,7 +3031,7 @@ Font Package
 The font package describes the glyphs for a single font with a single family, size and style. The package has two parts: a fixed header and the glyph blocks. All structures described here are byte packed.
 
 
-.. _fixed-header-human-interface-infrastructure:
+.. _fixed-header:
 
 Fixed Header
 $$$$$$$$$$$$
@@ -3082,7 +3084,7 @@ FontFamily
    #define EFI_HII_FONT_STYLE_DBL_UNDER    0x00100000
   
 
-.. _glyph-information-human-interface-infrastructure:
+.. _glyph-information:
 
 Glyph Information
 $$$$$$$$$$$$$$$$$
@@ -3094,7 +3096,7 @@ Each block begins with a single byte, which contains the block type.
 
 .. figure:: Images/HII-37.png
    :width: 60%
-   :name: glyph-information-encoded-in-blocks-human-interface-infrastructure  
+   :name: glyph-information-encoded-in-blocks  
 
    Glyph Information Encoded in Blocks
 
@@ -3116,7 +3118,7 @@ Each block begins with a single byte, which contains the block type.
 The following table describes the different block types:
 
 .. list-table:: 
-   :widths: 30 30 30 
+   :widths: 40,10,50
    :class: longtable
 
    * - **Name**                        
@@ -3176,8 +3178,8 @@ Glyph blocks of an unknown type should be skipped. If they cannot be skipped, th
 
 
 .. figure:: Images/HII-38.png
-   :width: 100%  
-   :name: glyph-block-processing-human-interface-infrastructure
+   :width: 60%  
+   :name: glyph-block-processing
 
    Glyph Block Processing
 
@@ -3213,7 +3215,7 @@ AdvanceX
   Number of pixels to advance to the right when moving from the *origin* of the current glyph to the origin of the next glyph.
   
 
-.. _efi-hii-gibt-defaults-human-interface-infrastructure:
+.. _efi-hii-gibt-defaults:
 
 EFI_HII_GIBT_DEFAULTS
 %%%%%%%%%%%%%%%%%%%%%
@@ -3248,7 +3250,7 @@ Cell
 Changes the default cell information used for subsequent *EFI_HII_GIBT_GLYPH_DEFAULT* and *EFI_HII_GIBT_GLYPHS_DEFAULT* glyph blocks. The cell information described by *Cell* remains in effect until the next *EFI_HII_GIBT_DEFAULTS* is found. Prior to the first *EFI_HII_GIBT_DEFAULTS* block, the cell information in the fixed header are used.
 
 
-.. _efi-hii-gibt-duplicate-human-interface-infrastructure:
+.. _efi-hii-gibt-duplicate:
 
 EFI_HII_GIBT_DUPLICATE
 %%%%%%%%%%%%%%%%%%%%%%
@@ -3284,7 +3286,7 @@ CharValue
 Indicates that the glyph with character value *CharValueCurrent* has the same glyph as a previously defined character value and increments *CharValueCurrent* by one.
 
 
-.. _efi-hii-gibt-end-human-interface-infrastructure:
+.. _efi-hii-gibt-end:
 
 EFI_HII_GIBT_END
 %%%%%%%%%%%%%%%%
@@ -3315,7 +3317,7 @@ Header
 Any glyphs with a character value greater than or equal to *CharValueCurrent* are empty.
 
 
-.. _efi-hii-gibt-ext1-efi-hii-gibt-ext2-efi-hii-gibt-ext4-human-interface-infrastructure:
+.. _efi-hii-gibt-ext1-efi-hii-gibt-ext2-efi-hii-gibt-ext4:
 
 EFI_HII_GIBT_EXT1, EFI_HII_GIBT_EXT2,EFI_HII_GIBT_EXT4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3366,7 +3368,7 @@ BlockType2
 These are reserved for future expansion, with length bytes included so that they can be easily skipped.
 
 
-.. _efi-hii-gibt-glyph-human-interface-infrastructure:
+.. _efi-hii-gibt-glyph:
 
 EFI_HII_GIBT_GLYPH
 %%%%%%%%%%%%%%%%%%
@@ -3408,7 +3410,7 @@ BitmapData
 This block provides the bitmap for the character with the value *CharValueCurrent* and increments *CharValueCurrent* by one. Each glyph contains a glyph width and height, a drawing offset, number of pixels to advance after drawing and then the encoded bitmap.
 
 
-.. _efi-hii-gibt-hii-glyphs-human-interface-infrastructure:
+.. _efi-hii-gibt-hii-glyphs:
 
 EFI_HII_GIBT_HII_GLYPHS
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -3448,7 +3450,7 @@ BitmapData
 Provides the bitmaps for the characters with the values *CharValueCurrent* through *CharValueCurrent* + *Count* -1 and increments *CharValueCurrent* by *Count.* These glyphs have identical cell information and the encoded bitmaps are exactly the same number of byes. 
 
 
-.. _efi-hii-gibt-glyph-default-human-interface-infrastructure:
+.. _efi-hii-gibt-glyph-default:
 
 EFI_HII_GIBT_GLYPH_DEFAULT
 %%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3483,7 +3485,7 @@ BitmapData
 Provides the bitmap for the character with the value *CharValueCurrent* and increments *CharValueCurrent* by 1. This glyph uses the default cell information. The default cell information is found in the font header or the most recently processed *EFI_HII_GIBT_DEFAULTS.*
 
 
-.. _efi-hii-gibt-glyphs-default-human-interface-infrastructure:
+.. _efi-hii-gibt-glyphs-default:
 
 EFI_HII_GIBT_GLYPHS_DEFAULT
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3522,7 +3524,7 @@ BitmapData
 Provides the bitmaps for the characters with the values *CharValueCurrent* through *CharValueCurrent* + *Count* -1 and increments *CharValueCurrent* by *Count.* These glyphs use the default cell information and the encoded bitmaps have exactly the same number of byes.
 
 
-.. _efi-hii-gibt-skipx-human-interface-infrastructure:
+.. _efi-hii-gibt-skipx:
 
 EFI_HII_GIBT_SKIPx
 %%%%%%%%%%%%%%%%%%
@@ -3562,7 +3564,7 @@ SkipCount
 Increments the current character value *CharValueCurrent* by the number specified.
 
 
-.. _efi-hii-gibt-glyph-variability-human-interface-infrastructure:
+.. _efi-hii-gibt-glyph-variability:
 
 EFI_HII_GIBT_GLYPH_VARIABILITY
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3614,13 +3616,13 @@ BitmapData
 
 .. figure:: Images/HII-39.png
    :width: 60%
-   :name: efi-hii-gibt-glyph-variablity-glyph-drawing-processing-human-interface-infrastructure
+   :name: efi-hii-gibt-glyph-variablity-glyph-drawing-processing
 
    EFI_HII_GIBT_GLYPH_VARIABLITY Glyph Drawing Processing 
 
 ..
 ..
-.. _device-path-package-human-interface-infrastructure: 
+.. _device-path-package: 
 
 Device Path Package
 ###################
@@ -3654,7 +3656,7 @@ DevicePath
 
 This package is created by *NewPackageList()* when the package list is first added to the HII database by locating the *EFI_DEVICE_PATH_PROTOCOL* attached to the driver handle passed in to that function.
 
-.. _guid-package-human-interface-infrastructure:
+.. _guid-package:
 
 GUID Package
 ############
@@ -3687,7 +3689,7 @@ Guid
 This is a free-form package type designed to allow extensibility by allowing the format to be specified using *Guid.*.
 
 
-.. _string-package-human-interface-infrastructure:
+.. _string-package:
 
 String Package
 ##############
@@ -3695,7 +3697,7 @@ String Package
 The Strings package record describes the mapping between string identifiers and the actual text of the strings themselves. The package consists of three parts: a fixed header, the string information and the font information.
 
 
-.. _fixed-header-1-human-interface-infrastructure:
+.. _fixed-header-1:
 
 Fixed Header
 $$$$$$$$$$$$
@@ -3742,11 +3744,11 @@ Language
 
 .. code-block::
 
-   #define UEFI_CONFIG_LANG ”x-UEFI”
-   #define UEFI_CONFIG_LANG_2 ”x-i-UEFI”
+   #define UEFI_CONFIG_LANG "x-UEFI"
+   #define UEFI_CONFIG_LANG_2 "x-i-UEFI"
 
 
-.. _string-information-human-interface-infrastructure:
+.. _string-information:
 
 String Information
 $$$$$$$$$$$$$$$$$$
@@ -3758,7 +3760,7 @@ The types of blocks are: string blocks, duplicate blocks, font blocks, and skip 
 
 .. figure:: Images/HII-40.png
    :width: 35%
-   :name: string-information-encoded-in-blocks-human-interface-infrastructure
+   :name: string-information-encoded-in-blocks
 
    String Information Encoded in Blocks
 
@@ -3777,7 +3779,7 @@ The following table describes the different block types:
 
 
 .. list-table::
-   :widths: 15 15 45
+   :widths: 25 10 40
    :class: longtable
 
    * - **Name**
@@ -3839,7 +3841,7 @@ When processing the string blocks, each block type refers and modifies the curre
 
 .. figure:: Images/HII-41.png
    :width: 85%
-   :name: string-block-processing-base-processing-human-interface-infrastructure
+   :name: string-block-processing-base-processing
 
    String Block Processing: Base Processing
 
@@ -3848,7 +3850,7 @@ When processing the string blocks, each block type refers and modifies the curre
 
 .. figure:: Images/HII-42.png
    :width: 85%
-   :name: string-block-processing-scsu-processing-human-interface-infrastructure
+   :name: string-block-processing-scsu-processing
 
    String Block Processing: SCSU Processing
 
@@ -3857,14 +3859,14 @@ When processing the string blocks, each block type refers and modifies the curre
 
 .. figure:: Images/HII-43.png
    :width: 85%
-   :name: string-block-processing-utf-processing-human-interface-infrastructure
+   :name: string-block-processing-utf-processing
 
    **String Block Processing: UTF Processing**
 
 
 
 
-.. _efi-hii-sibt-duplicate-human-interface-infrastructure:
+.. _efi-hii-sibt-duplicate:
 
 EFI_HII_SIBT_DUPLICATE
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -3899,7 +3901,7 @@ StringId
 Indicates that the string with string identifier *StringIdCurrent* is the same as a previously defined string and increments *StringIdCurrent* by one.
 
 
-.. _efi-hii-sibt-end-human-interface-infrastructure:
+.. _efi-hii-sibt-end:
 
 EFI_HII_SIBT_END
 %%%%%%%%%%%%%%%%%%
@@ -3933,7 +3935,7 @@ BlockType2
 Any strings with a string identifier greater than or equal to *StringIdCurrent* are empty.
 
 
-.. _efi-hii-sibt-ext1-efi-hii-sibt-ext2-efi-hii-sibt-ext4-human-interface-infrastructure:
+.. _efi-hii-sibt-ext1-efi-hii-sibt-ext2-efi-hii-sibt-ext4:
 
 EFI_HII_SIBT_EXT1, EFI_HII_SIBT_EXT2,EFI_HII_SIBT_EXT4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3984,7 +3986,7 @@ BlockType2
 These are reserved for future expansion, with length bytes included so that they can be easily skipped.
 
 
-.. _efi-hii-sibt-font-human-interface-infrastructure:
+.. _efi-hii-sibt-font:
 
 EFI_HII_SIBT_FONT
 %%%%%%%%%%%%%%%%%%
@@ -4020,7 +4022,7 @@ FontSize
   Character cell size, in pixels, of the font.
 
 FontStyle
-  Font style. Type *EFI_HII_FONT_STYLE* is defined in “Related Definitions” in *EFI_HII_FONT_PACKAGE_HDR.*
+  Font style. Type *EFI_HII_FONT_STYLE* is defined in "Related Definitions" in *EFI_HII_FONT_PACKAGE_HDR.*
  
 FontName
   Null-terminated font family name.
@@ -4031,7 +4033,7 @@ FontName
 Associates a font identifier *FontId* with a font name *FontName,* size *FontSize* and style *FontStyle.* This font identifier may be used with the string blocks. The font identifier 0 is the default font for those string blocks which do not specify a font identifier.
 
 
-.. _efi-hii-sibt-skip1-human-interface-infrastructure:
+.. _efi-hii-sibt-skip1:
 
 EFI_HII_SIBT_SKIP1
 %%%%%%%%%%%%%%%%%%%
@@ -4067,7 +4069,7 @@ SkipCount
 Increments the current string identifier *StringIdCurrent* by the number specified.
 
 
-.. _efi-hii-sibt-skip2-human-interface-infrastructure:
+.. _efi-hii-sibt-skip2:
 
 EFI_HII_SIBT_SKIP2
 %%%%%%%%%%%%%%%%%%%%
@@ -4104,7 +4106,7 @@ SkipCount
 Increments the current string identifier *StringIdCurrent* by the number specified.
 
 
-.. _efi-hii-sibt-string-scsu-human-interface-infrastructure:
+.. _efi-hii-sibt-string-scsu:
 
 EFI_HII_SIBT_STRING_SCSU
 %%%%%%%%%%%%%%%%%%%%%%%%
@@ -4139,7 +4141,7 @@ StringText
 This string block provides the SCSU-encoded text for the string in the default font with string identifier *StringIdCurrent* and increments *StringIdCurrent* by one.
 
 
-.. _efi-hii-sibt-string-scsu-font-human-interface-infrastructure:
+.. _efi-hii-sibt-string-scsu-font:
 
 EFI_HII_SIBT_STRING_SCSU_FONT
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4179,7 +4181,7 @@ StringText
 This string block provides the SCSU-encoded text for the string in the font specified by *FontIdentifier* with string identifier *StringIdCurrent* and increments *StringIdCurrent* by one.
 
 
-.. _efi-hii-sibt-strings-scsu-human-interface-infrastructure:
+.. _efi-hii-sibt-strings-scsu:
 
 EFI_HII_SIBT_STRINGS_SCSU
 %%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4218,7 +4220,7 @@ StringText
 This string block provides the SCSU-encoded text for *StringCount* strings which have the default font and which have sequential string identifiers. The strings are assigned the identifiers, starting with *StringIdCurrent* and continuing through *StringIdCurrent* + *StringCount - 1.* *StringIdCurrent* is incremented by *StringCount.*
 
 
-.. _efi-hii-sibt-strings-scsu-font-human-interface-infrastructure:
+.. _efi-hii-sibt-strings-scsu-font:
 
 EFI_HII_SIBT_STRINGS_SCSU_FONT
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4261,7 +4263,7 @@ StringText
 This string block provides the SCSU-encoded text for *StringCount* strings which have the font specified by *FontIdentifier* and which have sequential string identifiers. The strings are assigned the identifiers, starting with *StringIdCurrent* and continuing through *StringIdCurrent* + *StringCount* - 1. *StringIdCurrent* is incremented by *StringCount.*
 
 
-.. _efi-hii-sibt-string-ucs2-human-interface-infrastructure:
+.. _efi-hii-sibt-string-ucs2:
 
 EFI_HII_SIBT_STRING_UCS2
 %%%%%%%%%%%%%%%%%%%%%%%%
@@ -4296,7 +4298,7 @@ StringText
 This string block provides the UCS-2 encoded text for the string in the default font with string identifier *StringIdCurrent* and increments *StringIdCurrent* by one.
 
 
-.. _efi-hii-sibt-string-ucs2-font-human-interface-infrastructure:
+.. _efi-hii-sibt-string-ucs2-font:
 
 EFI_HII_SIBT_STRING_UCS2_FONT
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4335,7 +4337,7 @@ StringText
 This string block provides the UCS-2 encoded text for the string in the font specified by *FontIdentifier* with string identifier *StringIdCurrent* and increments *StringIdCurrent* by one.
 
 
-.. _efi-hii-sibt-strings-ucs2-human-interface-infrastructure:
+.. _efi-hii-sibt-strings-ucs2:
 
 EFI_HII_SIBT_STRINGS_UCS2
 %%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4375,7 +4377,7 @@ This string block provides the UCS-2 encoded text for the strings in the default
 
 
 
-.. _efi-hii-sibt-strings-ucs2-font-human-interface-infrastructure:
+.. _efi-hii-sibt-strings-ucs2-font:
 
 EFI_HII_SIBT_STRINGS_UCS2_FONT
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4426,12 +4428,12 @@ $$$$$$$$$$$$$$$
 Each of the following sections describes part of how string text is encoded.
 
 
-.. _standard-compression-scheme-for-unicode-scsu-human-interface-infrastructure:
+.. _standard-compression-scheme-for-unicode-scsu:
 
 Standard Compression Scheme for Unicode (SCSU)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-The Unicode consortium provides a standard text compression algorithm, which minimizes the amount of storage required for multiple-language strings. For more information, see “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “Unicode Compression Scheme”. 
+The Unicode consortium provides a standard text compression algorithm, which minimizes the amount of storage required for multiple-language strings. For more information, see "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Unicode Compression Scheme". 
 
 This specification extends the technique described in the following ways: 
 
@@ -4440,17 +4442,17 @@ This specification extends the technique described in the following ways:
 -  Characters between 0xF000 and 0xFCFF should be rejected.
 
 
-.. _unicode-2-byte-encoding-ucs-2-human-interface-infrastructure:
+.. _unicode-2-byte-encoding-ucs-2:
 
 Unicode 2-Byte Encoding (UCS-2)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-The Unicode consortium provides a standard encoding algorithm, which takes two bytes per character. For more information see “Links to UEFI-Related Documents” ( *http://uefi.org/uefi)* under the heading “Unicode Consortium”.
+The Unicode consortium provides a standard encoding algorithm, which takes two bytes per character. For more information see "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Unicode Consortium".
 
 Characters between 0xF000 and 0xFCFF should be rejected.
 
 
-.. _image-package-human-interface-infrastructure:
+.. _image-package:
 
 Image Package
 #############
@@ -4458,7 +4460,7 @@ Image Package
 The Image package record describes the mapping between image identifiers and the pixels of the image themselves. The package consists of three parts: a fixed header, image information and the palette information.
 
 
-.. _fixed-header-2-human-interface-infrastructure:
+.. _fixed-header-2:
 
 Fixed Header
 $$$$$$$$$$$$
@@ -4493,7 +4495,7 @@ PaletteInfoOffset
   Offset, relative to this header, of the palette information. If this is zero, then there are no palettes in the image package.
 
 
-.. _image-information-human-interface-infrastructure:
+.. _image-information:
 
 Image Information
 $$$$$$$$$$$$$$$$$
@@ -4503,12 +4505,10 @@ For each image identifier, the image information gives the bitmap and the releva
 
 
 .. figure:: Images/HII-44.png
-   :width: 50%
-   :name: image-information-encoded-in-blocks-human-interface-infrastructure       
+   :width: 60%
+   :name: image-information-encoded-in-blocks       
 
    Image Information Encoded in Blocks
-
-
 
 **Prototype**
 
@@ -4520,13 +4520,11 @@ For each image identifier, the image information gives the bitmap and the releva
    }   EFI_HII_IMAGE_BLOCK;
   
 
-  
-The following table describes the different block types:  
-
+The following table describes the different block types:
 
 .. list-table:: Block Types
    :widths: 45 15 45 
-   :name: block-types-human-interface-infrastructure
+   :name: block-types
    :class: longtable
 
    * - Name
@@ -4590,7 +4588,7 @@ In order to recreate all images, start at the first block and process them all u
 Image blocks of an unknown type should be skipped. If they cannot be skipped, then processing halts.
 
 
-.. _efi-hii-iibt-end-human-interface-infrastructure:
+.. _efi-hii-iibt-end:
 
 EFI_HII_IIBT_END
 %%%%%%%%%%%%%%%%
@@ -4626,7 +4624,7 @@ BlockType2
 Any images with an image identifier greater than or equal to *ImageIdCurrent* are empty.
 
 
-.. _efi-hii-iibt-ext1-efi-hii-iibt-ext2-efi-hii-iibt-ext4-human-interface-infrastructure:
+.. _efi-hii-iibt-ext1-efi-hii-iibt-ext2-efi-hii-iibt-ext4:
 
 EFI_HII_IIBT_EXT1, EFI_HII_IIBT_EXT2,EFI_HII_IIBT_EXT4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4683,7 +4681,7 @@ BlockType2
 Future extensions for image records which need a length-byte length use this prefix.
 
 
-.. _efi-hii-iibt-image-1bit-human-interface-infrastructure:
+.. _efi-hii-iibt-image-1bit:
 
 EFI_HII_IIBT_IMAGE_1BIT
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -4763,7 +4761,7 @@ This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* iden
 
 
 
-.. _efi-hii-iibt-image-1bit-trans-human-interface-infrastructure:
+.. _efi-hii-iibt-image-1bit-trans:
 
 EFI_HII_IIBT_IMAGE_1BIT_TRANS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4807,7 +4805,7 @@ This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* iden
 The bitmap pixel value 0 is the ‘transparency’ value and will not be written to the screen. The bitmap pixel value 1 will be translated to the color specified by Palette.
 
 
-.. _efi-hii-iibt-image-24bit-human-interface-infrastructure:
+.. _efi-hii-iibt-image-24bit:
 
 EFI_HII_IIBT_IMAGE_24BIT
 %%%%%%%%%%%%%%%%%%%%%%%%
@@ -4848,7 +4846,7 @@ Header
   Standard image header, where *Header.BlockType* = *EFI_HII_IIBT_IMAGE_24BIT.*
 
 Bitmap
-  The bitmap specifies a series of pixels, 24 bits per pixel, left-to-right, top-to-bottom. The number of bytes per bitmap can be calculated as: (Width \* 3) \* Height. Type *EFI_HII_RGB_PIXEL* is defined in “Related Definitions” below. 
+  The bitmap specifies a series of pixels, 24 bits per pixel, left-to-right, top-to-bottom. The number of bytes per bitmap can be calculated as: (Width \* 3) \* Height. Type *EFI_HII_RGB_PIXEL* is defined in "Related Definitions" below. 
 
 .. TODO the line about width / height is wrong. Not sure how to correct. 
 
@@ -4878,7 +4876,7 @@ r
 The relative intensity of red in the pixel’s color, from off (0x00) to full-on (0xFF).
 
 
-.. _efi-hii-iibt-image-24bit-trans-human-interface-infrastructure:
+.. _efi-hii-iibt-image-24bit-trans:
 
 EFI_HII_IIBT_IMAGE_24BIT_TRANS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4922,7 +4920,7 @@ This record assigns the 24-bit-per-pixel bitmap data to the *ImageIdCurrent* ide
 The bitmap pixel value 0x00, 0x00, 0x00 is the ‘transparency’ value and will not be written to the screen. All other bitmap pixel values will be written as defined to the screen. Since the ‘transparency’ value replaces true black, for image to display black they should use the color 0x00, 0x00, 0x01 (very dark red)
 
 
-.. _efi-iibt-image-4bit-human-interface-infrastructure:
+.. _efi-iibt-image-4bit:
 
 EFI_HII_IIBT_IMAGE_4BIT
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -4973,7 +4971,7 @@ Bitmap
 This record assigns the 4-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the most significant nibble of the first bitmap byte. 
 
 
-.. _efi-hii-iibt-image-4bit-trans-human-interface-infrastructure:
+.. _efi-hii-iibt-image-4bit-trans:
 
 EFI_HII_IIBT_IMAGE_4BIT_TRANS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -5016,7 +5014,7 @@ This record assigns the 4-bit-per-pixel bitmap data to the *ImageIdCurrent* iden
 The bitmap pixel value 0 is the ‘transparency’ value and will not be written to the screen. All the other bitmap pixel values will be translated to the color specified by Palette.
 
 
-.. _efi-hii-iibt-image-8bit-human-interface-infrastructure:
+.. _efi-hii-iibt-image-8bit:
 
 EFI_HII-IIBT_IMAGE_8BIT
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -5069,7 +5067,7 @@ Bitmap
 This record assigns the 8-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the first bitmap byte.
 
 
-.. _efi-hii-iibt-image-8bit-trans-human-interface-infrastructure:
+.. _efi-hii-iibt-image-8bit-trans:
 
 EFI_HII_IIBT_IMAGE_8BIT_TRANS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -5112,7 +5110,7 @@ This record assigns the 8-bit-per-pixel bitmap data to the *ImageIdCurrent* iden
 The bitmap pixel value 0 is the ‘transparency’ value and will not be written to the screen. All the other bitmap pixel values will be translated to the color specified by Palette.
 
 
-.. _efi-hii-iibt-duplicate-human-interface-infrastructure:
+.. _efi-hii-iibt-duplicate:
 
 EFI_HII_IIBT_DUPLICATE
 %%%%%%%%%%%%%%%%%%%%%%5
@@ -5149,7 +5147,7 @@ ImageId
 Indicates that the image with image ID *ImageValueCurrent* has the same image as a previously defined image ID and increments *ImageValueCurrent* by one.
 
 
-.. _efi-hii-iibt-image-jpeg-human-interface-infrastructure:
+.. _efi-hii-iibt-image-jpeg:
 
 EFI_HII_IIBT_IMAGE_JPEG
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -5189,7 +5187,7 @@ Data
 This record assigns the JPEG image data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The JPEG decoder is only required to cover the basic JPEG encoding types, which are produced by standard available paint packages (for example: MSPaint under Windows from Microsoft). This would include JPEG encoding of high (1:1:1) and medium (4:1:1) quality with only three components (R,G,B) - no support for the special gray component encoding.
 
 
-.. _efi-hii-iibt-skip1-human-interface-infrastructure:
+.. _efi-hii-iibt-skip1:
 
 EFI_HII_IIBT_SKIP1
 %%%%%%%%%%%%%%%%%%%
@@ -5227,7 +5225,7 @@ SkipCount
 Increments the current image ID *ImageIdCurrent* by the number specified.
 
 
-.. _efi_hii-iibt_skip2-human-interface-infrastructure:
+.. _efi_hii-iibt_skip2:
 
 EFI_HII_IIBT_SKIP2
 %%%%%%%%%%%%%%%%%%
@@ -5264,7 +5262,7 @@ SkipCount
 Increments the current image ID *ImageIdCurrent* by the number specified.
  
 
-.. _efi_hii-iibt_png_block-human-interface-infrastructure:
+.. _efi_hii-iibt_png_block:
 
 EFI_HII_IIBT_PNG_BLOCK
 %%%%%%%%%%%%%%%%%%%%%%
@@ -5299,7 +5297,7 @@ Data
   The raw data of the PNG image file.
 
 
-.. _palette-information-human-interface-infrastructure:
+.. _palette-information:
 
 Palette Information
 $$$$$$$$$$$$$$$$$$$$
@@ -5330,7 +5328,7 @@ PaletteCount
 This fixed header is followed by zero or more variable-length palette information records. The structures are assigned a number 1 to n.
 
 
-.. _palette-information-records-human-interface-infrastructure:
+.. _palette-information-records:
 
 Palette Information Records
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -5368,7 +5366,7 @@ A black & white 1-bit image would have the following palette structure:
 
 .. figure:: Images/HII-45.png
    :width: 45%
-   :name: palette-structure-of-a-black-and-white-one-bitimage-human-interface-infrastructure
+   :name: palette-structure-of-a-black-and-white-one-bitimage
 
    Palette Structure of a Black & White, One-BitImage
 
@@ -5379,7 +5377,7 @@ A 4-bit image would have the following palette structure:
 
 .. figure:: Images/HII-46.png
    :width: 45% 
-   :name: palette-structure-of-a-four-bitimage-human-interface-infrastructure
+   :name: palette-structure-of-a-four-bitimage
 
    Palette Structure of a Four-Bit Image
 ..
@@ -5389,7 +5387,7 @@ The image palette must only contain the palette entries specified in the bitmap.
 
 .. figure:: Images/HII-47.png
    :width: 45% 
-   :name: palette-structure-of-a-four-bit-six-color-image-human-interface-infrastructure
+   :name: palette-structure-of-a-four-bit-six-color-image
   
    Palette Structure of a Four-Bit, Six-ColorImage
 
@@ -5399,7 +5397,7 @@ The image palette must only contain the palette entries specified in the bitmap.
 Each palette entry specifies each unique color in the image. The above figure would be typical of light blue logo on a black background, with several shades of blue for anti-aliasing the blue logo on the black background.
 
 
-.. _forms-package-human-interface-infrastructure:
+.. _forms-package:
 
 Forms Package
 #############
@@ -5424,7 +5422,7 @@ Header
   The standard package header, where Header.Type = EFI_HII_PACKAGE_FORMS.
 
 OpCodeHeader
-  The header for the first of what will be a series of op-codes associated with the forms data described in this package. The syntax of the forms can be referenced in :ref:`Forms-human-interface-infrastructure` . 
+  The header for the first of what will be a series of op-codes associated with the forms data described in this package. The syntax of the forms can be referenced in :ref:`Forms` . 
 
 
 **Description**
@@ -5432,7 +5430,7 @@ OpCodeHeader
 This is a package type designed to represent Internal Forms Representation (IFR) objects as a collection of op-codes
 
 
-.. _binary-encoding-human-interface-infrastructure:
+.. _binary-encoding:
 
 Binary Encoding
 $$$$$$$$$$$$$$$$
@@ -5453,7 +5451,7 @@ The simple binary object consists of a standard header, which contains a single 
 
 .. figure:: Images/HII-48.png
    :width: 45%
-   :name: simple-binary-object-human-interface-infrastructure
+   :name: simple-binary-object
 
    Simple Binary Object
 
@@ -5462,13 +5460,13 @@ The simple binary object consists of a standard header, which contains a single 
 When the *Scope* bit is set, it marks the beginning of a new scope which applies to all subsequent opcodes until the matching *EFI_IFR_END* opcode is found to close the scope. Those opcodes may, in turn, open new scopes as well, creating nested scopes.
 
 
-.. _standard-headers-human-interface-infrastructure:
+.. _standard-headers:
 
 Standard Headers
 $$$$$$$$$$$$$$$$
 
 
-.. _efi-ifr-op-header-human-interface-infrastructure:
+.. _efi-ifr-op-header:
 
 EFI_IFR_OP_HEADER
 %%%%%%%%%%%%%%%%%
@@ -5524,7 +5522,7 @@ If *Scope* indicator is set, the scope exists until it reaches a corresponding *
    typedef UINT16 EFI_ANIMATION_ID;
   
 
-.. _efi-ifr-question-header-human-interface-infrastructure:
+.. _efi-ifr-question-header:
 
 EFI_IFR_QUESTION_HEADER
 %%%%%%%%%%%%%%%%%%%%%%%%
@@ -5560,7 +5558,7 @@ QuestionId
   The unique value that identifies the particular question being defined by the opcode. The value of zero is reserved.
 
 Flags
-  A bit-mask that determines which unique settings are active for this question. See “Related Definitions” below for the meanings of the individual bits.
+  A bit-mask that determines which unique settings are active for this question. See "Related Definitions" below for the meanings of the individual bits.
 
 VarStoreId
   Specifies the identifier of a previously declared variable store to use when storing the question’s value. A value of zero indicates no associated variable store.
@@ -5609,7 +5607,7 @@ This is the standard header for questions.
 
 
 
-.. _efi-ifr-statement-header-human-interface-infrastructure:
+.. _efi-ifr-statement-header:
 
 EFI_IFR_STATEMENT_HEADER
 %%%%%%%%%%%%%%%%%%%%%%%%%
@@ -5645,7 +5643,7 @@ Help
 This is the standard header for statements, including questions.
 
 
-.. _opcode-reference-human-interface-infrastructure:
+.. _opcode-reference:
 
 Opcode Reference
 $$$$$$$$$$$$$$$$$
@@ -5657,7 +5655,7 @@ This section describes each of the IFR opcode encodings in detail. The table bel
 
 .. list-table:: IFR Opcodes
    :widths: 45 15 45
-   :name: ifr-opcodes-human-interface-infrastructure
+   :name: ifr-opcodes
    :class: longtable
 
    * - Opcode
@@ -5970,7 +5968,7 @@ This section describes each of the IFR opcode encodings in detail. The table bel
 Each of the following sections gives a detailed description of the opcodes’ behavior.
 
 
-.. _efi-ifr-action-human-interface-infrastructure:
+.. _efi-ifr-action:
 
 EFI_IFR_ACTION
 %%%%%%%%%%%%%%
@@ -6017,7 +6015,7 @@ Creates an action question. When the question is selected, the configuration str
 If the question is marked read-only (see *EFI_IFR_QUESTION_HEADER* ) then the action question cannot be selected.
 
 
-.. _efi-ifr-animation-human-interface-infrastructure:
+.. _efi-ifr-animation:
 
 EFI_IFR_ANIMATION
 %%%%%%%%%%%%%%%%%
@@ -6053,7 +6051,7 @@ Id
 Associates an animation from the HII database with the current question, statement or form. If the specified animation does not exist in the HII database.
 
 
-.. _efi-ifr-add-human-interface-infrastructure:
+.. _efi-ifr-add:
 
 EFI_IFR_ADD
 %%%%%%%%%%%
@@ -6095,7 +6093,7 @@ This opcode performs the following actions:
 #. Push the lower 64-bits of the result. Overflow is    ignored.  
 
 
-.. _efi-ifr-and-human-interface-infrastructure:
+.. _efi-ifr-and:
 
 EFI_IFR_AND
 %%%%%%%%%%%
@@ -6134,7 +6132,7 @@ This opcode performs the following actions:
 #. If both expressions evaluate to **TRUE,** then push    **TRUE.** Otherwise, push **FALSE.**
 
 
-.. _efi-ifr-bitwise-and-human-interface-infrastructure:
+.. _efi-ifr-bitwise-and:
 
 EFI_IFR_BITWISE_AND
 %%%%%%%%%%%%%%%%%%%
@@ -6176,7 +6174,7 @@ This opcode performs the following actions:
 #. Push the result. 
 
 
-.. _efi-ifr-bitwise-not-human-interface-infrastructure:
+.. _efi-ifr-bitwise-not:
 
 EFI_IFR_BITWISE_NOT
 %%%%%%%%%%%%%%%%%%%  
@@ -6219,7 +6217,7 @@ This opcode performs the following actions:
 #. Push the result.
 
 
-.. _efi-ifr-bitwise-or-human-interface-infrastructure:
+.. _efi-ifr-bitwise-or:
 
 EFI_IFR_BITWISE_OR
 %%%%%%%%%%%%%%%%%%
@@ -6262,7 +6260,7 @@ This opcode performs the following actions:
 #. Push the result.
 
 
-.. _efi-ifr-catenate-human-interface-infrastructure:
+.. _efi-ifr-catenate:
 
 EFI_IFR_CATENATE
 %%%%%%%%%%%%%%%%
@@ -6302,7 +6300,7 @@ This opcode performs the following actions:
 #. If the left and right values are buffers, push a new buffer that contains the contents of the left buffer followed by the contents of the right buffer on to the expression stack.
 
 
-.. _efi-ifr-checkbox-human-interface-infrastructure:
+.. _efi-ifr-checkbox:
 
 EFI_IFR_CHECKBOX
 %%%%%%%%%%%%%%%%
@@ -6355,7 +6353,7 @@ An image may be associated with the question using a nested *EFI_IFR_IMAGE.* An 
    #define EFI_IFR_CHECKBOX_DEFAULT_MFG 0x02
   
 
-.. _efi-ifr-conditional-human-interface-infrastructure:
+.. _efi-ifr-conditional:
 
 EFI_IFR_CONDITIONAL
 %%%%%%%%%%%%%%%%%%%
@@ -6396,7 +6394,7 @@ This opcode performs the following actions:
 #. Otherwise, push the middle value.
 
 
-.. _efi-ifr-date-human-interface-infrastructure:
+.. _efi-ifr-date:
 
 EFI_IFR_DATE
 %%%%%%%%%%%%
@@ -6453,7 +6451,7 @@ Create a Date question ( `Date`_ ) and add it to the current form.
 There are two ways to specify defaults for this question: one or more nested *EFI_IFR_ONE_OF_OPTION* (lowest priority) or nested *EFI_IFR_DEFAULT* (highest priority). An image may be associated with the option using a nested *EFI_IFR_IMAGE* . An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*
 
 
-.. _efi-ifr-default-human-interface-infrastructure:
+.. _efi-ifr-default:
 
 EFI_IFR_DEFAULT
 %%%%%%%%%%%%%%%
@@ -6504,7 +6502,7 @@ Value
 This opcode specifies a default value for the current question. There are two forms. The first ( *EFI_IFR_DEFAULT* ) assumes that the default value is a constant, embedded directly in the Value member. The second ( *EFI_IFR_DEFAULT_2* ) assumes that the default value is specified using a nested *EFI_IFR_VALUE* opcode.
 
 
-.. _efi-ifr-defaultstore-human-interface-infrastructure:
+.. _efi-ifr-defaultstore:
 
 EFI_IFR_DEFAULTSTORE
 %%%%%%%%%%%%%%%%%%%%
@@ -6547,7 +6545,7 @@ Declares a class of default which can then have question default values associat
 An *EFI_IFR_DEFAULTSTORE* with a specified *DefaultId* must appear in the IFR before it can be referenced by an *EFI_IFR_DEFAULT.*
 
 
-.. _efi-ifr-disable-if-human-interface-infrastructure:
+.. _efi-ifr-disable-if:
 
 EFI_IFR_DISABLE_IF
 %%%%%%%%%%%%%%%%%%
@@ -6581,7 +6579,7 @@ All nested statements, questions, options or expressions will not be processed i
 When this opcode appears under a form set, the expression must only rely on constants. When this opcode appears under a form, the expression may rely on question values in the same form which are not inside of an *EFI_DISABLE_IF* expression.
 
 
-.. _efi-ifr-divide-human-interface-infrastructure:
+.. _efi-ifr-divide:
 
 EFI_IFR_DIVIDE
 %%%%%%%%%%%%%%
@@ -6622,7 +6620,7 @@ Header
 #. Push the result.
 
 
-.. _efi-ifr-dup-human-interface-infrastructure:
+.. _efi-ifr-dup:
 
 EFI_IFR_DUP
 %%%%%%%%%%%
@@ -6657,7 +6655,7 @@ Duplicate the top expression on the expression stack.
 **NOTE:** *This opcode is usually used as an optimization by the tools to help eliminate common sub-expression calculation and make smaller expressions.*
 
 
-.. _efi-ifr-end-human-interface-infrastructure:
+.. _efi-ifr-end:
 
 EFI_IFR_END
 %%%%%%%%%%%
@@ -6689,7 +6687,7 @@ Header
 Marks the end of the current scope.
 
 
-.. _efi-ifr-equal-human-interface-infrastructure:
+.. _efi-ifr-equal:
 
 EFI_IFR_EQUAL
 %%%%%%%%%%%%%
@@ -6731,7 +6729,7 @@ The opcode performs the following actions:
 #. If the two values are equal then push *TRUE* on the    expression stack. If they are not equal, push *FALSE* . 
 
 
-.. _efi-ifr-eq-id-id-human-interface-infrastructure:
+.. _efi-ifr-eq-id-id:
 
 EFI_IFR_EQ_ID_ID
 %%%%%%%%%%%%%%%%
@@ -6767,7 +6765,7 @@ QuestionId1,
 Evaluate the values of the specified questions ( *QuestionId1, QuestionId2* ). If the two values cannot be evaluated or cannot be converted to comparable types, then push Undefined. If they are equal, push **TRUE.** Otherwise push **FALSE.**
 
 
-.. _efi-ifr-eq-id-val-list-human-interface-infrastructure:
+.. _efi-ifr-eq-id-val-list:
 
 EFI_IFR_EQ_ID_VAL_LIST
 %%%%%%%%%%%%%%%%%%%%%%
@@ -6811,7 +6809,7 @@ ValueList
 Evaluate the value of the specified question ( *QuestionId* ). If the specified question cannot be evaluated as an unsigned integer, then push Undefined. If the value can be found in *ValueList,* then push **TRUE.** Otherwise push **FALSE.**
 
 
-.. _efi-ifr-eq-id-val-human-interface-infrastructure:
+.. _efi-ifr-eq-id-val:
 
 EFI_IFR_EQ_ID_VAL
 %%%%%%%%%%%%%%%%%
@@ -6850,7 +6848,7 @@ Value
 Evaluate the value of the specified question ( *QuestionId* ). If the specified question cannot be evaluated as an unsigned integer, then push Undefined. If they are equal, push **TRUE.** Otherwise push **FALSE.**
 
 
-.. _efi-ifr-false-human-interface-infrastructure:
+.. _efi-ifr-false:
 
 EFI_IFR_FALSE
 %%%%%%%%%%%%%
@@ -6882,7 +6880,7 @@ Header
 Push a **FALSE** on to the expression stack.
 
 
-.. _efi-ifr-find-human-interface-infrastructure:
+.. _efi-ifr-find:
 
 EFI_IFR_FIND
 %%%%%%%%%%%%
@@ -6937,7 +6935,7 @@ This opcode performs the following actions:
 #. Otherwise, if the string is not found or the right-hand value specifies a value which is greater-than or equal to the length of the left-hand value’s string, push 0xFFFFFFFFFFFFFFFF.
 
 
-.. _efi-ifr-form-human-interface-infrastructure:
+.. _efi-ifr-form:
 
 EFI_IFR_FORM
 %%%%%%%%%%%%
@@ -6977,7 +6975,7 @@ FormTitle
 A form is the encapsulation of what amounts to a browser page. The header defines a *FormId,* which is referenced by the form set, among others. It also defines a *FormTitle,* which is a string to be used as the title for the form.
 
 
-.. _efi-ifr-form-map-human-interface-infrastructure:
+.. _efi-ifr-form-map:
 
 EFI_IFR_FORM_MAP
 %%%%%%%%%%%%%%%%
@@ -7021,7 +7019,7 @@ MethodTitle
   The string identifier which provides the human-readable name of the configuration method for this standards map form.
 
 MethodIdentifier
-  Identifier which uniquely specifies the configuration methods associated with this standards map form. See “Related Definitions” for current identifiers. 
+  Identifier which uniquely specifies the configuration methods associated with this standards map form. See "Related Definitions" for current identifiers. 
 
 
 **Description**
@@ -7041,7 +7039,7 @@ A standards map form describes how the configuration settings are represented fo
 An *EFI_IFR_FORM_MAP* where the method identifier is *EFI_HII_STANDARD_FORM_GUID* is semantically identical to a normal *EFI_IFR_FORM.*
   
 
-.. _efi-ifr-form-set-human-interface-infrastructure:
+.. _efi-ifr-form-set:
 
 EFI_IFR_FORM_SET
 %%%%%%%%%%%%%%%%
@@ -7095,7 +7093,7 @@ ClassGuid
 The form set consists of a header and zero or more forms.
 
 
-.. _efi-ifr-get-human-interface-infrastructure:
+.. _efi-ifr-get:
 
 EFI_IFR_GET
 %%%%%%%%%%%
@@ -7148,7 +7146,7 @@ The type of value retrieved from storage depends on the setting of *VarStoreType
 
 .. list-table:: VarStoreType Descriptions 
    :widths: 45 45
-   :name: varstoretype-descriptions-human-interface-infrastructure
+   :name: varstoretype-descriptions
    :class: longtable
 
    * - **VarStoreType**
@@ -7181,7 +7179,7 @@ The type of value retrieved from storage depends on the setting of *VarStoreType
      - *EFI_HII_REF* 
 
 
-.. _efi-ifr-gray-out-if-human-interface-infrastructure:
+.. _efi-ifr-gray-out-if:
 
 EFI_IFR_GRAY_OUT_IF
 %%%%%%%%%%%%%%%%%%%
@@ -7216,7 +7214,7 @@ All nested statements or questions will be grayed out (not selectable and visual
 Different browsers may support this option to varying degrees. For example, HTML has no similar construct so it may not support this facility.
 
 
-.. _efi-ifr-greater-equal-human-interface-infrastructure:
+.. _efi-ifr-greater-equal:
 
 EFI_IFR_GREATER_EQUAL
 %%%%%%%%%%%%%%%%%%%%%
@@ -7258,7 +7256,7 @@ This opcode performs the following actions:
 #. If the left-hand value is greater than or equal to the    right-hand value, push *TRUE.* Otherwise push *FALSE* . 
 
 
-.. _efi-ifr-greater-than-human-interface-infrastructure:
+.. _efi-ifr-greater-than:
 
 EFI_IFR_GREATER_THAN
 %%%%%%%%%%%%%%%%%%%%
@@ -7300,7 +7298,7 @@ This opcode performs the following actions:
 #. If the left-hand value is greater than the right-hand value, push *TRUE.* Otherwise push *FALSE.*
 
 
-.. _efi-ifr-guid-human-interface-infrastructure:
+.. _efi-ifr-guid:
 
 EFI_IFR_GUID
 %%%%%%%%%%%%
@@ -7333,7 +7331,7 @@ Guid
   The GUID value for this op-code. This field is intended to define a particular type of special-purpose function, and the format of the data which immediately follows the Guid field (if any) is defined by that particular GUID.
 
 
-.. _efi-ifr-image-human-interface-infrastructure:
+.. _efi-ifr-image:
 
 EFI_IFR_IMAGE
 %%%%%%%%%%%%%
@@ -7365,7 +7363,7 @@ Id
 Specifies the image within the HII database.
 
 
-.. _efi-ifr-inconsistent-if-human-interface-infrastructure:
+.. _efi-ifr-inconsistent-if:
 
 EFI_IFR_INCONSISTENT_IF
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -7401,7 +7399,7 @@ Error
 This tag uses a Boolean expression to allow the IFR creator to check options in a richer manner than provided by the question tags themselves. For example, this tag might be used to validate that two options are not using the same address or that the numbers that were entered align to some pattern (such as leap years and February in a date input field). The tag provides a string to be used in a error display to alert the user to the issue. Inconsistency tags will be evaluated when the user traverses from tag to tag. The user should not be allowed to submit the results of a form inconsistency. 
 
 
-.. _efi-ifr-length-human-interface-infrastructure:
+.. _efi-ifr-length:
 
 EFI_IFR_LENGTH
 %%%%%%%%%%%%%%
@@ -7441,7 +7439,7 @@ This opcode performs the following actions:
 #. If the value can be evaluated as a string, push the length of the string, in characters. 
 
 
-.. _efi-ifr-less-equal-human-interface-infrastructure:
+.. _efi-ifr-less-equal:
 
 EFI_IFR_LESS_EQUAL
 %%%%%%%%%%%%%%%%%%%
@@ -7483,7 +7481,7 @@ This opcode performs the following actions:
 #. If the left-hand value is less than or equal to the right-hand value, push **TRUE.** Otherwise push **FALSE.**
 
 
-.. _efi-ifr-less-than-human-interface-infrastructure:
+.. _efi-ifr-less-than:
 
 EFI_IFR_LESS_THAN
 %%%%%%%%%%%%%%%%%
@@ -7525,7 +7523,7 @@ This opcode performs the following actions:
 #. If the left-hand value is less than the right-hand value, push **TRUE.** Otherwise push **FALSE.** 
 
 
-.. _efi-ifr-locked-human-interface-infrastructure:
+.. _efi-ifr-locked:
 
 EFI_IFR_LOCKED
 %%%%%%%%%%%%%%
@@ -7562,7 +7560,7 @@ None
 The presence of *EFI_IFR_LOCKED* indicates that the statement or question should not be modified by a Forms Editor.
 
 
-.. _efi-ifr-map-human-interface-infrastructure:
+.. _efi-ifr-map:
 
 EFI_IFR_MAP
 %%%%%%%%%%%
@@ -7605,7 +7603,7 @@ This opcode performs the following actions:
 #. If there is no match, then Undefined is pushed.
 
 
-.. _efi-ifr-match-human-interface-infrastructure:
+.. _efi-ifr-match:
 
 EFI_IFR_MATCH
 %%%%%%%%%%%%%
@@ -7646,7 +7644,7 @@ Header
 #. If the result is **FALSE,** then push **FALSE.**
 
 
-.. _efi-ifr-mid-human-interface-infrastructure:
+.. _efi-ifr-mid:
 
 EFI_IFR_MID
 %%%%%%%%%%%
@@ -7684,7 +7682,7 @@ Header
 #. If the left value is a buffer, then the middle value is the 0-based index of the first byte in the buffer to extract and the right value is the length of the buffer to extract. If the right value is zero or the middle value is greater than the buffer’s length, then push an empty buffer. Push the extracted buffer on the expression stack. If the right value would cause extraction to extend beyond the end of the buffer, then only the bytes up to and include the last byte of the buffer are in the pushed result. 
 
 
-.. _efi-ifr-modal-tag-human-interface-infrastructure:
+.. _efi-ifr-modal-tag:
 
 EFI_IFR_MODAL_TAG
 %%%%%%%%%%%%%%%%%
@@ -7716,11 +7714,11 @@ Header
 When this opcode is present within the scope of a form, the form is modal; if the opcode is not present, the form is not
 modal.
 
-A “modal” form is one that requires specific user interaction before it is deactivated. Examples of modal forms include error messages or confirmation dialogs.
+A "modal" form is one that requires specific user interaction before it is deactivated. Examples of modal forms include error messages or confirmation dialogs.
 
 When a modal form is activated, it is also selected. A modal form is deactivated only when one of the following occurs:
 
--  The user chooses a “Navigate To Form” behavior (defined in `Selected Form`_ , “Selected Form”). Note that this is distinct from the “Navigate Forms” behavior.
+-  The user chooses a "Navigate To Form" behavior (defined in `Selected Form`_ , "Selected Form"). Note that this is distinct from the "Navigate Forms" behavior.
 
 -  A question in the form requires callback, and the callback returns one of the following ActionRequest values (defined in *EFI_HII_CONFIG_ACCESS_PROTOCOL.CallBack()* ):
 
@@ -7742,7 +7740,7 @@ A modal form cannot be deactivated using other navigation behaviors, including:
 -  Exit Browser/Discard All/Reset Platform (except when initiated by a callback as indicated above)
  
 
-.. _efi-ifr-modulo-human-interface-infrastructure:
+.. _efi-ifr-modulo:
 
 EFI_IFR_MODULO
 %%%%%%%%%%%%%%
@@ -7782,7 +7780,7 @@ This opcode performs the following actions:
 #.  Push the difference between the left-hand value and the product of the right-hand value and the calculated quotient. 
 
 
-.. _efi-ifr-multiply-human-interface-infrastructure:
+.. _efi-ifr-multiply:
 
 EFI_IFR_MULTIPLY
 %%%%%%%%%%%%%%%%
@@ -7821,7 +7819,7 @@ This opcode performs the following actions:
 #. Zero-extend the values to 64-bits. Then, multiply the right-hand value by the left-hand value. Push the lower 64-bits of the result. 
 
 
-.. _efi-ifr-not-human-interface-infrastructure:
+.. _efi-ifr-not:
 
 EFI_IFR_NOT
 %%%%%%%%%%%
@@ -7859,7 +7857,7 @@ This opcode performs the following actions:
 #. If the value evaluates to **TRUE,** then push **FALSE.**    Otherwise, push **TRUE.**
 
 
-.. _efi-ifr-not-equal-human-interface-infrastructure:
+.. _efi-ifr-not-equal:
 
 EFI_IFR_NOT_EQUAL
 %%%%%%%%%%%%%%%%%
@@ -7902,7 +7900,7 @@ This opcode performs the following actions:
 #. If the two values are not equal then push **TRUE** on the expression stack. If they are equal, push **FALSE**.
 
 
-.. _efi-ifr-no-submit-if-human-interface-infrastructure:
+.. _efi-ifr-no-submit-if:
 
 EFI_IFR_NO_SUBMIT_IF
 %%%%%%%%%%%%%%%%%%%%
@@ -7938,7 +7936,7 @@ Error
 Creates a conditional expression which will be evaluated when the form is submitted. If the conditional evaluates to **TRUE**, then the error message Error will be displayed to the user and the user will be prevented from submitting the form.
 
 
-.. _efi-ifr-numeric-human-interface-infrastructure:
+.. _efi-ifr-numeric:
 
 EFI_IFR_NUMERIC
 %%%%%%%%%%%%%%%
@@ -7993,7 +7991,7 @@ Question
   The standard question header. xxxx See `EFI_IFR_QUESTION_HEADER`_  for more information.
 
 Flags
-  Specifies flags related to the numeric question. See “Related Definitions”
+  Specifies flags related to the numeric question. See "Related Definitions"
 
 MinValue
   The minimum value to be accepted by the browser for this opcode. The size of the data field may vary from 8 to 64 bits.
@@ -8035,7 +8033,7 @@ There are two ways to specify defaults for this question: one or more nested *EF
 **NOTE:**   *IFR expressions do not support signed types* ( `Data Types`_ Data Types). *The value of a numeric question is treated during expression evaluation as an unsigned integer even if* EFI_IFR_DISPLAY_INT_DEC *flag is specified. However, the* EFI_IFR_DISPLAY_INT_DEC *flag is taken into consideration while validating question's current or default value against* MinValue *and* MaxValue. *When* EFI_IFR_DISPLAY_INT_DEC *flag is specified, forms processor must treat* MinValue, MaxValue, *current question value, and default question value as signed integers*.
 
 
-.. _efi-ifr-one-human-interface-infrastructure:
+.. _efi-ifr-one:
 
 EFI_IFR_ONE
 %%%%%%%%%%%
@@ -8067,7 +8065,7 @@ Header
 Push a one on to the expression stack.
 
 
-.. _efi-ifr-ones-human-interface-infrastructure:
+.. _efi-ifr-ones:
 
 EFI_IFR_ONES
 %%%%%%%%%%%%
@@ -8099,7 +8097,7 @@ Header
 Push 0xFFFFFFFFFFFFFFFF on to the expression stack.
 
 
-.. _efi-ifr-one-of-human-interface-infrastructure:
+.. _efi-ifr-one-of:
 
 EFI_IFR_ONE_OF
 %%%%%%%%%%%%%%
@@ -8158,7 +8156,7 @@ Question
   The standard question header. xxxx See `EFI_IFR_QUESTION_HEADER`_  for more information.
 
 Flags
-  Specifies flags related to the numeric question. See “Related Definitions” in *EFI_IFR_NUMERIC.*
+  Specifies flags related to the numeric question. See "Related Definitions" in *EFI_IFR_NUMERIC.*
 
 MinValue
   The minimum value to be accepted by the browser for this opcode. The size of the data field may vary from 8 to 64 bits, depending on the size specified in *Flags*
@@ -8177,7 +8175,7 @@ This opcode creates a select-on-of object, where the user must select from one o
 There are two ways to specify defaults for this question: one or more nested *EFI_IFR_ONE_OF_OPTION* (lowest priority) or nested *EFI_IFR_DEFAULT* (highest priority). An image may be associated with the option using a nested *EFI_IFR_IMAGE* . An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*
 
 
-.. _efi-ifr-one-of-option-human-interface-infrastructure:
+.. _efi-ifr-one-of-option:
 
 EFI_IFR_ONE_OF_OPTION
 %%%%%%%%%%%%%%%%%%%%%
@@ -8284,7 +8282,7 @@ The value is encoded within the opcode itself, unless *EFI_IFR_TYPE_OTHER* is sp
 An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*
 
 
-.. _efi-ifr-or-human-interface-infrastructure:
+.. _efi-ifr-or:
 
 EFI_IFR_OR
 %%%%%%%%%%
@@ -8322,7 +8320,7 @@ This opcode performs the following actions:
 #. If either value evaluates to **TRUE,** then push **TRUE**. Otherwise, push **FALSE.**
 
 
-.. _efi-ifr-ordered-_list-human-interface-infrastructure:
+.. _efi-ifr-ordered-_list:
 
 EFI_IFR_ORDERED_LIST
 %%%%%%%%%%%%%%%%%%%%
@@ -8381,7 +8379,7 @@ An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An an
 These flags determine whether all entries in the list must be unique ( *EFI_IFR_UNIQUE_SET* ) and whether there can be any empty items in the ordered list ( *EFI_IFR_NO_EMPTY_SET* ).
   
 
-.. _efi-ifr-password-human-interface-infrastructure:
+.. _efi-ifr-password:
 
 EFI_IFR_PASSWORD
 %%%%%%%%%%%%%%%%
@@ -8431,7 +8429,7 @@ An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An an
 
 .. figure:: Images/HII-49.png
    :name: password-flowchart-part-one  
-   :width: 1200px    
+   :width: 100%
 
    Password Flowchart (part one)
 
@@ -8439,12 +8437,12 @@ An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An an
 
 .. figure:: Images/HII-50.png
    :name: password-flowchart-part-two
-   :width: 1200px 
+   :width: 100%
 
    Password Flowchart (part two)
 
 
-.. _efi-ifr-question-ref1-human-interface-infrastructure:
+.. _efi-ifr-question-ref1:
 
 EFI_IFR_QUESTION_REF1
 %%%%%%%%%%%%%%%%%%%%%
@@ -8480,7 +8478,7 @@ QuestionId
 Push the value of the question specified by *QuestionId* on to the expression stack. If the question’s value cannot be determined or the question does not exist, then push Undefined.
 
 
-.. _efi-ifr-question-ref2-human-interface-infrastructure:
+.. _efi-ifr-question-ref2:
 
 EFI_IFR_QUESTION_REF2
 %%%%%%%%%%%%%%%%%%%%%
@@ -8521,7 +8519,7 @@ If the popped expression cannot be evaluated as an
 unsigned integer or the value of the unsigned integer is greater than 0xFFFF, then push Undefined onto the expression stack in step 3. If the value of the question specified by the unsigned integer, after converted to a question id, cannot be determined or the question does not exist, also push Undefined onto the expression stack in step 3. 
 
 
-.. _efi-ifr-question-ref3-human-interface-infrastructure:
+.. _efi-ifr-question-ref3:
 
 EFI_IFR_QUESTION_REF3
 %%%%%%%%%%%%%%%%%%%%%
@@ -8579,7 +8577,7 @@ If the popped expression cannot be evaluated as an unsigned integer or the value
 
 This version allows question values from other forms to be referenced in expressions.
 
-.. _efi-ifr-read-human-interface-infrastructure:
+.. _efi-ifr-read:
 
 EFI_IFR_READ
 %%%%%%%%%%%%
@@ -8612,7 +8610,7 @@ Header
 After reading the value for the current question (if any storage was specified) and setting the *this* constant (see *EFI_IFR_THIS* ), this expression will be evaluated (if present) to return the value. If the *FormId* and *QuestionId* are either both not present, or are both set to zero, then the link does nothing.
 
 
-.. _efi-ifr-ref-human-interface-infrastructure:
+.. _efi-ifr-ref:
 
 EFI_IFR_REF
 %%%%%%%%%%%
@@ -8683,7 +8681,7 @@ FormSetId
   The form set to which this link is referring. If it is all zeroes or not present, and *DevicePath* is not present, then the link is to the current form set. If it is all zeroes (or not present) and the *DevicePath* is present, then the link is to the first form set associated with the *DevicePath.*
 
 DevicePath
-  The string identifier that specifies the string containing the text representation of the device path to which the form set containing the form specified by *FormId* . If this field is not present (determined by the opcode’s length) or the value is zero, then the link refers to the current page. The format of the device path string that this field references is compatible with the Text format that is specified in the Text Device Node Reference ( :ref:`text-device-node-reference-protocols-device-path-protocol` ) 
+  The string identifier that specifies the string containing the text representation of the device path to which the form set containing the form specified by *FormId* . If this field is not present (determined by the opcode’s length) or the value is zero, then the link refers to the current page. The format of the device path string that this field references is compatible with the Text format that is specified in the Text Device Node Reference ( :ref:`text-device-node-reference` ) 
 
 
 **Description**
@@ -8691,7 +8689,7 @@ DevicePath
 Creates a user-selectable link to a form or a question on a form. There are several forms of this opcode which are distinguished by the length of the opcode.
 
 
-.. _efi-ifr-refresh-human-interface-infrastructure:
+.. _efi-ifr-refresh:
 
 EFI_IFR_REFRESH
 %%%%%%%%%%%%%%%%
@@ -8727,7 +8725,7 @@ RefreshInterval
 When placed within the scope of a question, it will force the question’s value to be refreshed at least every *RefreshInterval* seconds. The value may be refreshed less often, depending on browser policy or capabilities.
 
 
-.. _efi-ifr-refresh-id-human-interface-infrastructure:
+.. _efi-ifr-refresh-id:
 
 EFI_IFR_REFRESH_ID
 %%%%%%%%%%%%%%%%%%%
@@ -8775,7 +8773,7 @@ When interpreting this op-code, a browser must do the following actions:
 -  The browser will close the event group which was previously created when the form set which contains the op-code is closed by the browser.
 
 
-.. _efi-ifr-reset-button-human-interface-infrastructure:
+.. _efi-ifr-reset-button:
 
 EFI_IFR_RESET_BUTTON
 %%%%%%%%%%%%%%%%%%%%%
@@ -8818,7 +8816,7 @@ DefaultId
 This opcode creates a user-selectable button that resets the question values for all questions on the current form to the default values specified by *DefaultId.* If *EFI_IFR_FLAGS_CALLBACK* is set in the question header, then the callback associated with the form set will be called. An image may be associated with the statement using a nested *EFI_IFR_IMAGE.* An animation may be associated with the statement using a nested *EFI_IFR_ANIMATION.*
 
 
-.. _efi-ifr-rule-human-interface-infrastructure:
+.. _efi-ifr-rule:
 
 EFI_IFR_RULE
 %%%%%%%%%%%%%
@@ -8854,7 +8852,7 @@ RuleId
 Create a rule, which associates an expression with an identifier and attaches it to the currently opened form. These rules allow common sub-expressions to be re-used within a form.
 
 
-.. _efi-ifr-rule-ref-human-interface-infrastructure:
+.. _efi-ifr-rule-ref:
 
 EFI_IFR_RULE_REF
 %%%%%%%%%%%%%%%%%
@@ -8890,7 +8888,7 @@ RuleId
 Look up the rule specified by *RuleId* and push the evaluated result on the expression stack. If the specified rule does not exist, then push Undefined.
 
 
-.. _efi-ifr-security-human-interface-infrastructure:
+.. _efi-ifr-security:
 
 EFI_IFR_SECURITY
 %%%%%%%%%%%%%%%%%
@@ -8931,7 +8929,7 @@ This opcode performs the following actions:
 #. If the current user profile contains thespecified setup access permissions, then push *TRUE.*Otherwise, push **FALSE.**
 
 
-.. _efi-ifr-set-human-interface-infrastructure:
+.. _efi-ifr-set:
 
 EFI_IFR_SET
 %%%%%%%%%%%%
@@ -8982,7 +8980,7 @@ The value is stored into the variable store identified by *VarStoreId* and *VarS
 If the value could be stored successfully, then **TRUE** is pushed on to the expression stack. Otherwise, **FALSE** is pushed on the expression stack.
 
 
-.. _efi-ifr-shift-left-human-interface-infrastructure:
+.. _efi-ifr-shift-left:
 
 EFI_IFR_SHIFT_LEFT
 %%%%%%%%%%%%%%%%%%
@@ -9020,7 +9018,7 @@ This opcode performs the following actions:
 #. Shift the left-hand value left by the number of bits specified by the right-hand value and push the result.
 
 
-.. _efi-ifr-shift-right-human-interface-infrastructure:
+.. _efi-ifr-shift-right:
 
 EFI_IFR_SHIFT_RIGHT
 %%%%%%%%%%%%%%%%%%%
@@ -9058,7 +9056,7 @@ This opcode performs the following actions:
 #. Shift the left-hand value right by the number of bits specified by the right-hand value and push the result.
 
 
-.. _efi-ifr-span-human-interface-infrastructure:
+.. _efi-ifr-span:
 
 EFI_IFR_SPAN
 %%%%%%%%%%%%
@@ -9111,7 +9109,7 @@ This opcode performs the following actions:
    #define EFI_IFR_FLAGS_FIRST_NON_MATCHING  0x01
   
 
-.. _efi-ifr-string-human-interface-infrastructure:
+.. _efi-ifr-string:
 
 EFI_IFR_STRING
 %%%%%%%%%%%%%%%
@@ -9151,7 +9149,7 @@ MaxSize
   The maximum number of characters that can be accepted for this opcode.
 
 Flags
-  Flags which control the string editing behavior. See “Related Definitions” below. 
+  Flags which control the string editing behavior. See "Related Definitions" below. 
 
 
 **Description**
@@ -9172,7 +9170,7 @@ If *EFI_IFR_STRING_MULTI_LINE* is set, it is a hint to the Forms Browser that mu
    #define EFI_IFR_STRING_MULTI_LINE 0x01
   
 
-.. _efi-ifr-string-ref1-human-interface-infrastructure:
+.. _efi-ifr-string-ref1:
 
 EFI_IFR_STRING_REF1
 %%%%%%%%%%%%%%%%%%%%
@@ -9208,7 +9206,7 @@ StringId
 Push the string specified by *StringId* on to the expression stack. If the string does not exist, then push an empty string.
 
 
-.. _efi-ifr-string-ref2-human-interface-infrastructure:
+.. _efi-ifr-string-ref2:
 
 EFI_IFR_STRING_REF2
 %%%%%%%%%%%%%%%%%%%%
@@ -9248,7 +9246,7 @@ This opcode performs the following actions:
 #. Otherwise, push the string on to the expression stack.
 
 
-.. _efi-ifr-subtitle-human-interface-infrastructure:
+.. _efi-ifr-subtitle:
 
 EFI_IFR_SUBTITLE
 %%%%%%%%%%%%%%%%
@@ -9296,7 +9294,7 @@ An image may be associated with the statement using a nested *EFI_IFR_IMAGE.* An
    #define EFI_IFR_FLAGS_HORIZONTAL 0x01
   
 
-.. _efi-ifr-subtract-human-interface-infrastructure:
+.. _efi-ifr-subtract:
 
 EFI_IFR_SUBTRACT
 %%%%%%%%%%%%%%%%
@@ -9338,7 +9336,7 @@ This opcode performs the following operations:
 #. Push the lower 64-bits of the result. 
 
 
-.. _efi-ifr-suppress-if-human-interface-infrastructure:
+.. _efi-ifr-suppress-if:
 
 EFI_IFR_SUPPRESS_IF
 %%%%%%%%%%%%%%%%%%%
@@ -9372,7 +9370,7 @@ The suppress tag causes the nested objects to be hidden from the user if the exp
 This display form is maintained until the scope for this opcode is closed.
 
 
-.. _efi-ifr-text-human-interface-infrastructure:
+.. _efi-ifr-text:
 
 EFI_IFR_TEXT
 %%%%%%%%%%%%
@@ -9414,7 +9412,7 @@ This is a static text/image statement.
 An image may be associated with the statement using a nested *EFI_IFR_IMAGE.* An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*
 
 
-.. _efi-ifr-this-human-interface-infrastructure:
+.. _efi-ifr-this:
 
 EFI_IFR_THIS
 %%%%%%%%%%%%
@@ -9446,7 +9444,7 @@ Header
 Push the current question’s value.
 
 
-.. _efi-ifr-time-human-interface-infrastructure:
+.. _efi-ifr-time:
 
 EFI_IFR_TIME
 %%%%%%%%%%%%
@@ -9500,7 +9498,7 @@ Create a Time question xxxx ( `Time`_ ) and add it to the current form.
 An image may be associated with the question using a nested *EFI_IFR_IMAGE.* An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*
 
 
-.. _efi-ifr-token-human-interface-infrastructure:
+.. _efi-ifr-token:
 
 EFI_IFR_TOKEN
 %%%%%%%%%%%%%
@@ -9543,7 +9541,7 @@ This opcode performs the following actions:
 #. The no such string exists, an empty string is pushed.
 
 
-.. _efi-ifr-to-boolean-human-interface-infrastructure:
+.. _efi-ifr-to-boolean:
 
 EFI_IFR_TO_BOOLEAN
 %%%%%%%%%%%%%%%%%%
@@ -9578,12 +9576,12 @@ This opcode performs the following actions:
 
 #. When converting from an unsigned integer, zero will be converted to **FALSE** and any other value will be converted to **TRUE.**
 
-#. When converting from a string, if case-insensitive compare with “true” is *True,* then push **TRUE.** If a case-insensitive compare with “false” is **TRUE,** then push **False.** Otherwise, push Undefined.
+#. When converting from a string, if case-insensitive compare with "true" is *True,* then push **TRUE.** If a case-insensitive compare with "false" is **TRUE,** then push **False.** Otherwise, push Undefined.
 
 #. When converting from a buffer, if the buffer is all zeroes, then push **FALSE.* Otherwise push **TRUE.**
 
 
-.. _efi-ifr-to-lower-human-interface-infrastructure:
+.. _efi-ifr-to-lower:
 
 EFI_IFR_TO_LOWER
 %%%%%%%%%%%%%%%%
@@ -9615,7 +9613,7 @@ Header
 Pop an expression from the expression stack. If the expression is Undefined or cannot be evaluated as a string, push Undefined. Otherwise, convert the string to all lower case using the *StrLwr* function of the *EFI_UNICODE_COLLATION2_PROTOCOL* and push the string on the expression stack.
 
 
-.. _efi-ifr-to-string-human-interface-infrastructure:
+.. _efi-ifr-to-string:
 
 EFI_IFR_TO_STRING
 %%%%%%%%%%%%%%%%%
@@ -9669,10 +9667,10 @@ string, push Undefined.
 
 #. Convert the value to a string. When converting from an unsigned integer, the number will be converted to a unsigned decimal string (Format = 0), signed decimal string (Format = 1) or a hexadecimal string (Format = 2 or 3).
 
-When converting from a boolean, the boolean will be converted to “True” (True) or “False” (False). When converting from a buffer, each 8-bit (Format = 0) or 16-bit (Format = 8) value will be converted into a character and appended to the string, up until the end of the buffer or a NULL character. 4. Push the result. 
+When converting from a boolean, the boolean will be converted to "True" (True) or "False" (False). When converting from a buffer, each 8-bit (Format = 0) or 16-bit (Format = 8) value will be converted into a character and appended to the string, up until the end of the buffer or a NULL character. 4. Push the result. 
 
 
-.. _efi-ifr-to-uint-human-interface-infrastructure:
+.. _efi-ifr-to-uint:
 
 EFI_IFR_TO_UINT
 %%%%%%%%%%%%%%%
@@ -9710,7 +9708,7 @@ Header
 #. Push the result.
  
 
-.. _efi-ifr-to-upper-human-interface-infrastructure:
+.. _efi-ifr-to-upper:
 
 EFI_IFR_TO_UPPER
 %%%%%%%%%%%%%%%%%
@@ -9742,7 +9740,7 @@ Header
 Pop an expression from the expression stack. If the expression is Undefined or cannot be evaluated as a string, push Undefined. Otherwise, convert the string to all upper case using the *StrUpr* function of the *EFI_UNICODE_COLLATION2_PROTOCOL* and push the string on the expression stack.
 
 
-.. _efi-ifr-true-human-interface-infrastructure:
+.. _efi-ifr-true:
 
 EFI_IFR_TRUE
 %%%%%%%%%%%%%
@@ -9774,7 +9772,7 @@ Header
 Push a **TRUE** on to the expression stack.
 
 
-.. _efi-ifr-uint8-efi-ifr-uint16-efi-ifr-uint32-efi-ifr-uint64-human-interface-infrastructure:
+.. _efi-ifr-uint8-efi-ifr-uint16-efi-ifr-uint32-efi-ifr-uint64:
 
 EFI_IFR_UINT8, EFI_IFR_UINT16,EFI_IFR_UINT32, EFI_IFR_UINT64
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -9830,7 +9828,7 @@ Value
 Push the specified unsigned integer, zero-extended to 64-bits, on to the expression stack.
 
 
-.. _efi-ifr-undefined-human-interface-infrastructure:
+.. _efi-ifr-undefined:
 
 EFI_IFR_UNDEFINED
 %%%%%%%%%%%%%%%%%%
@@ -9862,7 +9860,7 @@ Header
 Push Undefined on to the expression stack.
 
 
-.. _efi-ifr-value-human-interface-infrastructure:
+.. _efi-ifr-value:
 
 EFI_IFR_VALUE
 %%%%%%%%%%%%%%
@@ -9896,7 +9894,7 @@ Creates a value for the current question or default with no storage. The value i
 If used for a question, then the question will be read-only.
 
 
-.. _efi-ifr-varstore-human-interface-infrastructure:
+.. _efi-ifr-varstore:
 
 EFI_IFR_VARSTORE
 %%%%%%%%%%%%%%%%%
@@ -9946,7 +9944,7 @@ This opcode describes a Buffer Storage Variable Store within a form set. A quest
 An *EFI_IFR_VARSTORE* with a specified *VarStoreId* must appear in the IFR before it can be referenced by a question.
 
 
-.. _efi-ifr-varstore-name-value-human-interface-infrastructure:
+.. _efi-ifr-varstore-name-value:
 
 EFI_IFR_VARSTORE_NAME_VALUE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -9988,7 +9986,7 @@ This opcode describes a Name/Value Variable Store within a form set. A question 
 An *EFI_IFR_VARSTORE_NAME_VALUE* with a specified *VarStoreId* must appear in the IFR before it can be referenced by a question.
 
 
-.. _efi-ifr-varstore-efi-human-interface-infrastructure:
+.. _efi-ifr-varstore-efi:
 
 EFI_IFR_VARSTORE_EFI
 %%%%%%%%%%%%%%%%%%%%%
@@ -10046,7 +10044,7 @@ This opcode describes an EFI Variable Variable Store within a form set. The Guid
 -   *Name* must be converted to a CHAR16 string before it is passed to *GetVariable()* or *SetVariable().* An *EFI_IFR_VARSTORE_EFI* with a specified *VarStoreId* must appear in the IFR before it can be referenced by a question.
 
 
-.. _efi-ifr-varstore-device-human-interface-infrastructure:
+.. _efi-ifr-varstore-device:
 
 EFI_IFR_VARSTORE_DEVICE
 %%%%%%%%%%%%%%%%%%%%%%%%
@@ -10082,7 +10080,7 @@ DevicePath
 This opcode describes the device path where a variable store resides. Normally, the Forms Processor finds the variable store on the handle specified when the HII database function *NewPackageList()* was called. However, if this opcode is found in the scope of a question, the handle specified by the text device path *DevicePath* is used instead.
 
 
-.. _efi-ifr-version-human-interface-infrastructure:
+.. _efi-ifr-version:
 
 EFI_IFR_VERSION
 %%%%%%%%%%%%%%%%
@@ -10124,7 +10122,7 @@ Returns the revision level of the UEFI specification with which the Forms Proces
 |  Ones digit of the minor revision: (EFI_SYSTEM_TABLE_REVISION & 0xFFFF)%10         
 
 
-.. _efi-ifr-write-human-interface-infrastructure:
+.. _efi-ifr-write:
 
 EFI_IFR_WRITE
 %%%%%%%%%%%%%%
@@ -10157,7 +10155,7 @@ Header
 Before writing the value of the current question to storage (if any storage was specified), the *this* constant is set (see *EFI_IFR_THIS* ) and then this expression is evaluated.
 
 
-.. _efi-ifr-zero-human-interface-infrastructure:
+.. _efi-ifr-zero:
 
 EFI_IFR_ZERO
 %%%%%%%%%%%%%
@@ -10189,7 +10187,7 @@ Header
 Push a zero on to the expression stack.
 
 
-.. _efi-ifr-warning-if-human-interface-infrastructure:
+.. _efi-ifr-warning-if:
 
 EFI_IFR_WARNING_IF
 %%%%%%%%%%%%%%%%%%%
@@ -10229,7 +10227,7 @@ TimeOut
 This tag uses a Boolean expression to allow the IFR creator to check options in a question, and provide a warning message if the expression is **TRUE**. For example, this tag might be used to give a warning if the user attempts to disable a security setting, or change the value of a sensitive question. The tag provides a string to be used in a warning display to alert the user of the consequences of changing the question value. Warning tags will be evaluated when the user traverses from tag to tag. The browser must display the warning text message and not allow the form to be submitted until either the user acknowledges the message (with some key press for instance) or the number of seconds in TimeOut elapses. Unlike inconsistency tags, the user should still be allowed to submit the results of a form even if the warning expression evaluates to **TRUE**.
 
 
-.. _efi-ifr-match2-human-interface-infrastructure:
+.. _efi-ifr-match2:
 
 EFI_IFR_MATCH2
 %%%%%%%%%%%%%%%
@@ -10279,7 +10277,7 @@ This opcode performs the following actions:
 **NOTE:** *To ensure interoperability, drivers that publish HII IFR Forms packages should check the system capabilities by calling the* GetInfo *function of each* EFI_REGULAR_EXPRESSION_PROTCOL *instance during initialization. If the required regular expression syntax type is not supported, the driver may install its own instance of* EFI_REGULAR_EXPRESSION_PROTCOL *to add the support. The driver may also choose to fall back to other methods of validation, such as using* EFI_IFR_MATCH *or callbacks*.
 
 
-.. _keyboard-package-human-interface-infrastructure:
+.. _keyboard-package:
 
 Keyboard Package
 #################
@@ -10306,7 +10304,7 @@ Layout
   An array of *LayoutCount* number of keyboard layouts.
 
 
-.. _animations-package-human-interface-infrastructure:
+.. _animations-package:
 
 Animations Package
 ##################
@@ -10314,7 +10312,7 @@ Animations Package
 The Animation package record describes how, when, and which EFI images to display. The package consists of two parts: a fixed header and the animation information.
 
 
-.. _animated-images-package-human-interface-infrastructure:
+.. _animated-images-package:
 
 Animated Images Package
 $$$$$$$$$$$$$$$$$$$$$$$$
@@ -10344,7 +10342,7 @@ AnimationInfoOffset
   Offset, relative to this header, of the animation information. If this is zero, then there are no animation sequences in the package.
 
 
-.. _animation-information-human-interface-infrastructure:
+.. _animation-information:
 
 Animation Information
 $$$$$$$$$$$$$$$$$$$$$$
@@ -10373,8 +10371,8 @@ The following table describes the different block types:
 
 
 .. list-table:: Animation Block Types
-   :widths: 15 15 45
-   :name: animation-block-types-human-interface-infrastructure
+   :widths: 50,10,40
+   :name: animation-block-types
    :class: longtable
 
    * - Name
@@ -10426,7 +10424,7 @@ In order to recreate all animation sequences, start at the first block and proce
 Animation blocks of an unknown type should be skipped. If they cannot be skipped, then processing halts.
 
 
-.. _efi-aibt-end-human-interface-infrastructure:
+.. _efi-aibt-end:
 
 EFI_HII_AIBT_END
 %%%%%%%%%%%%%%%%%
@@ -10455,7 +10453,7 @@ Header
 Any animation sequences with an animation identifier greater than or equal to *AnimationIdCurrent* are empty. There is no additional data.
 
 
-.. _efi-hii-aibt-ext1-efi-hii-aibt-ext2-efi-hii-aibt-ext4-human-interface-infrastructure:
+.. _efi-hii-aibt-ext1-efi-hii-aibt-ext2-efi-hii-aibt-ext4:
 
 EFI_HII_AIBT_EXT1, EFI_HII_AIBT_EXT2,EFI_HII_AIBT_EXT4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -10498,7 +10496,7 @@ Length
   Size of the animation block, in bytes, including the animation block header.
 
 BlockType2
-  The block type, as described in `Table 33-9 :ref:`TODO LINK 81028 in HII.rst`
+  The block type, as described in :numref:`block-types`
 
 
 **Discussion**
@@ -10506,7 +10504,7 @@ BlockType2
  These records are used for variable sized animation records which need an explicit length.
 
 
-.. _efi-aibt-overlay-images-human-interface-infrastructure:
+.. _efi-aibt-overlay-images:
 
 EFI_HII_AIBT_OVERLAY_IMAGES
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -10545,7 +10543,7 @@ CellCount
   The number of *EFI_HII_ANIMATION_CELL* contained in the animation sequence.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in “Related Definitions” below. 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" below. 
 
 
 **Description**
@@ -10585,7 +10583,7 @@ Delay
 The logical window definition allows the animation to be centered, even though the first image might be way off center (bounds the sequence of images). All images will be clipped to the defined logical window, since the logical window is suppose to bound all images, normally there is nothing to clip. The *DftImageId* definition allows an alternate image to be displayed if animation is currently not supported. The *DftImageId* image is to be centered in the defined logical window.
 
 
-.. _efi-aibt-clear-images-human-interface-infrastructure:
+.. _efi-aibt-clear-images:
 
 EFI_HII_AIBT_CLEAR_IMAGES
 %%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -10635,7 +10633,7 @@ BackgndColor
   The color to clear the logical window to before displaying the indexed image.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in “Related Definitions” in *EFI_HII_AIBT_OVERLAY_IMAGES.* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES.* 
 
 
 **Description**
@@ -10645,7 +10643,7 @@ This record assigns the animation sequence data to the *AnimationIdCurrent* iden
 The header type (either BlockType in EFI_HII_ANIMATION_BLOCK or BlockType2 in EFI_HII_AIBT_EXTx_BLOCK) will be set to EFI_HII_AIBT_CLEAR_IMAGES.
 
 
-.. _efi-aibt-restore-scrn-human-interface-infrastructure:
+.. _efi-aibt-restore-scrn:
 
 EFI_HII_AIBT_RESTORE_SCRN
 %%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -10684,7 +10682,7 @@ CellCount
   The number of EFI_HII_ANIMATION_CELL contained in the animation sequence.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in “Related Definitions” in *EFI_HII_AIBT_OVERLAY_IMAGES.* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES.* 
 
 
 **Description**
@@ -10696,7 +10694,7 @@ If memory buffers are not available to save the logical window, this structure i
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_RESTORE_SCRN.*
 
 
-.. _efi-aibt-overlay-images-loop-human-interface-infrastructure:
+.. _efi-aibt-overlay-images-loop:
 
 EFI_HII_AIBT_OVERLAY_IMAGES_LOOP
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -10736,7 +10734,7 @@ CellCount
   The number of EFI_HII_ANIMATION_CELL contained in the animation sequence.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in “Related Definitions” in *EFI_HII_AIBT_OVERLAY_IMAGES* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES* 
 
 
 **Description**
@@ -10746,7 +10744,7 @@ This record assigns the animation sequence data to the *AnimationIdCurrent* iden
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_OVERLAY_IMAGES_LOOP.*
 
 
-.. _efi-aibt-clear-images-loop-human-interface-infrastructure:
+.. _efi-aibt-clear-images-loop:
 
 EFI_HII_AIBT_CLEAR_IMAGES_LOOP
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -10789,7 +10787,7 @@ BackgndColor
   The color to clear the logical window to before displaying the indexed image.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in “Related Definitions” in *EFI_HII_AIBT_OVERLAY_IMAGES* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES* 
 
 
 **Description**
@@ -10799,7 +10797,7 @@ This record assigns the animation sequence data to the *AnimationIdCurrent* iden
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_CLEAR_IMAGES_LOOP.*
 
 
-.. _efi-aibt-restore-scrn-loop-human-interface-infrastructure:
+.. _efi-aibt-restore-scrn-loop:
 
 EFI_AIBT_RESTORE_SCRN_LOOP
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -10845,7 +10843,7 @@ CellCount
   The number of *EFI_HII_ANIMATION_CELL* contained in the animation sequence.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in “Related Definitions” in *EFI_HII_AIBT_OVERLAY_IMAGES* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES* 
 
 
 **Description**
@@ -10857,7 +10855,7 @@ If memory buffers are not available to save the logical window, this structure i
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_RESTORE_SCRN_LOOP.*
 
 
-.. _efi-aibt-duplicate-human-interface-infrastructure:
+.. _efi-aibt-duplicate:
 
 EFI_HII_AIBT_DUPLICATE
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -10891,7 +10889,7 @@ Indicates that the animation sequence with animation ID *AnimationIdCurrent* has
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_DUPLICATE.*
 
 
-.. _efi-aibt-skip1-human-interface-infrastructure:
+.. _efi-aibt-skip1:
 
 EFI_HII_AIBT_SKIP1
 %%%%%%%%%%%%%%%%%%%
@@ -10921,7 +10919,7 @@ SkipCount
 
 Increments the current animation ID *AnimationIdCurrent* by the number specified. The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_SKIP1.*
 
-.. _efi-aibt-skip2-human-interface-infrastructure:
+.. _efi-aibt-skip2:
 
 EFI_HII_AIBT_SKIP2
 %%%%%%%%%%%%%%%%%%%

@@ -1,17 +1,17 @@
 
-.. _protocols-debugger-support-protocols-debugger-support:
+.. _protocols-debugger-support:
 
 Protocols — Debugger Support
 =============================
 
 This chapter describes a minimal set of protocols and associated data structures necessary to enable the creation of source level debuggers for EFI. It does not fully define a debugger design. Using the services described in this document, it should also be possible to implement a variety of debugger solutions.
 
-.. _overview-protocols-debugger-support:
+.. _overview:
 
 Overview
 --------
 
-Efficient UEFI driver and application development requires the availability of source level debugging facilities. Although completely on-target debuggers are clearly possible, UEFI debuggers are generally expected to be remotely hosted. That is to say, the debugger itself will be split between two machines, which are the host and target. A majority of debugger code runs on the host that is typically responsible for disassembly, symbol management, source display, and user interface. Similarly, a smaller piece of code runs on the target that establishes the communication to the host and proxies requests from the host. The on-target code is known as the “debug agent.” 
+Efficient UEFI driver and application development requires the availability of source level debugging facilities. Although completely on-target debuggers are clearly possible, UEFI debuggers are generally expected to be remotely hosted. That is to say, the debugger itself will be split between two machines, which are the host and target. A majority of debugger code runs on the host that is typically responsible for disassembly, symbol management, source display, and user interface. Similarly, a smaller piece of code runs on the target that establishes the communication to the host and proxies requests from the host. The on-target code is known as the "debug agent." 
 
 The debug agent design is subdivided further into two parts, which are the processor/platform abstraction and the debugger host specific communication grammar. This specification describes architectural interfaces for the former only. Specific implementations for various debugger host communication grammars can be created that make use of the facilities described in this specification. 
 
@@ -45,12 +45,12 @@ The debug-agent needs to be able to gain control of the machine when certain typ
 
 The EFI Debug Support protocol interfaces produce callback registration mechanisms which are used by the debug agent to register functions that are invoked either periodically or when specific processor exceptions. When they are invoked by the Debug Support driver, these callback functions are passed the current machine context record. The debug agent may modify this context record to change the machine context which is restored to the machine after the callback function returns. The debug agent does not run in the same context as the rest of UEFI and all modifications to the machine context are deferred until after the callback function returns. 
 
-It is expected that there will typically be two instances of the EFI Debug Support protocol in the system. One associated with the native processor instruction set (IA-32, x64, ARM, RISC-V, or Itanium processor family), and one for the EFI virtual machine that implements EFI byte code (EBC). 
+It is expected that there will typically be two instances of the EFI Debug Support protocol in the system. One associated with the native processor instruction set (IA-32, x64, ARM, RISC-V, LoongArch, or Itanium processor family), and one for the EFI virtual machine that implements EFI byte code (EBC). 
 
 While multiple instances of the EFI Debug Support protocol are expected, there must never be more than one for any given instruction set.
 
 
-.. _efi-debug-support-protocol-protocols-debugger-support:
+.. _EFI_DEBUG_SUPPORT_PROTOCOL:
 
 EFI_DEBUG_SUPPORT_PROTOCOL
 ###########################
@@ -90,7 +90,10 @@ Isa
   Declares the processor architecture for this instance of the EFI Debug Support protocol.
 
 GetMaximumProcessorIndex
-  Returns the maximum processor index value that may be used with  `EFI_DEBUG_SUPPORT_PROTOCOL.REGISTERPERIODICCALLBACK()`_   `EFI_DEBUG_SUPPORT_PROTOCOL.REGISTEREXCEPTIONCALLBACK()`_  `EFI_DEBUG_SUPPORT_PROTOCOL.GETMAXIMUMPROCESSORINDEX()`_  function description.
+  | Returns the maximum processor index value that may be used with 
+  | `EFI_DEBUG_SUPPORT_PROTOCOL.REGISTERPERIODICCALLBACK()`_,  
+  | `EFI_DEBUG_SUPPORT_PROTOCOL.REGISTEREXCEPTIONCALLBACK()`_ , 
+  | `EFI_DEBUG_SUPPORT_PROTOCOL.GETMAXIMUMPROCESSORINDEX()`_ function description.
 
 RegisterPeriodicCallback
   Registers a callback function that will be invoked periodically and asynchronously to the execution of EFI. See the RegisterPeriodicCallback()* function description. 
@@ -124,6 +127,8 @@ Refer to the Microsoft PE/COFF Specification revision 6.2 or later for *IMAGE_FI
      IsaRISCV32 = I\nMAGE_FILE_MACHINE_RISCV32  // 0x5032
      IsaRISCV64 = IMAGE_FILE_MACHINE_RISCV64  // 0x5064
      IsaRISCV128 = IMAGE_FILE_MACHINE_RISCV128  // 0x5128
+     IsaLoongArch32 = IMAGE_FILE_MACHINE_LOONGARCH32  // 0x6232
+     IsaLoongArch64 = IMAGE_FILE_MACHINE_LOONGARCH64  // 0x6264
    } EFI_INSTRUCTION_SET_ARCHITECTURE;
 
 
@@ -136,7 +141,7 @@ The driver that produces the EFI Debug Support protocol is also responsible for 
 Furthermore, if the debug agent modifies any of the code under debug (to set a software breakpoint for example), it must call the *InvalidateInstructionCache()* function for the region of memory that has been modified. 
 
 
-.. _efi-debug-support-protocol-getmaximumprocessorindex-protocols-debugger-support:
+.. _efi-debug-support-protocol-getmaximumprocessorindex:
 
 EFI_DEBUG_SUPPORT_PROTOCOL.GetMaximumProcessorIndex()
 #####################################################
@@ -178,13 +183,13 @@ It is the responsibility of the caller to insure all parameters are correct. The
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 10 30 
+   :widths: 35 70 
 
    * - EFI_SUCCESS
      - The function completed successfully.
 
 
-.. _efi-debug-support-protocol-registerperiodiccallback-protocols-debugger-support:
+.. _efi-debug-support-protocol-registerperiodiccallback:
 
 
 EFI_DEBUG_SUPPORT_PROTOCOL.RegisterPeriodicCallback()
@@ -232,15 +237,16 @@ PeriodicCallback
 
    // Universal EFI_SYSTEM_CONTEXT definition  
    typedef union {  
-      EFI_SYSTEM_CONTEXT_EBC        *SystemContextEbc;  
-      EFI_SYSTEM_CONTEXT_IA32       *SystemContextIa32;  
-      EFI_SYSTEM_CONTEXT_X64        *SystemContextX64;  
-      EFI_SYSTEM_CONTEXT_IPF        *SystemContextIpf;  
-      EFI_SYSTEM_CONTEXT_ARM        *SystemContextArm; 
-      EFI_SYSTEM_CONTEXT_AARCH64    *SystemContextAArch64;  
-      EFI_SYSTEM_CONTEXT_RISCV32    *SystemContextRiscV32;  
-      EFI_SYSTEM_CONTEXT_RISCV64    *SystemContextRiscV64;  
-      EFI_SYSTEM_CONTEXT_RISCV128   *SystemContextRiscv128;  
+      EFI_SYSTEM_CONTEXT_EBC         *SystemContextEbc;  
+      EFI_SYSTEM_CONTEXT_IA32        *SystemContextIa32;  
+      EFI_SYSTEM_CONTEXT_X64         *SystemContextX64;  
+      EFI_SYSTEM_CONTEXT_IPF         *SystemContextIpf;  
+      EFI_SYSTEM_CONTEXT_ARM         *SystemContextArm; 
+      EFI_SYSTEM_CONTEXT_AARCH64     *SystemContextAArch64;  
+      EFI_SYSTEM_CONTEXT_RISCV32     *SystemContextRiscV32;  
+      EFI_SYSTEM_CONTEXT_RISCV64     *SystemContextRiscV64;  
+      EFI_SYSTEM_CONTEXT_RISCV128    *SystemContextRiscv128;
+      EFI_SYSTEM_CONTEXT_LOONGARCH64 *SystemContextLongArch64;
    } EFI_SYSTEM_CONTEXT;
 
    // System context for virtual EBC processors  
@@ -553,6 +559,53 @@ field are unused and ignored*.
    } EFI_SYSTEM_CONTEXT_AARCH64;
 
 
+   // System context for LoongArch64 processors
+   typedef struct {
+      UINT64    R0;
+      UINT64    R1;
+      UINT64    R2;
+      UINT64    R3;
+      UINT64    R4;
+      UINT64    R5;
+      UINT64    R6;
+      UINT64    R7;
+      UINT64    R8;
+      UINT64    R9;
+      UINT64    R10;
+      UINT64    R11;
+      UINT64    R12;
+      UINT64    R13;
+      UINT64    R14;
+      UINT64    R15;
+      UINT64    R16;
+      UINT64    R17;
+      UINT64    R18;
+      UINT64    R19;
+      UINT64    R20;
+      UINT64    R21;
+      UINT64    R22;
+      UINT64    R23;
+      UINT64    R24;
+      UINT64    R25;
+      UINT64    R26;
+      UINT64    R27;
+      UINT64    R28;
+      UINT64    R29;
+      UINT64    R30;
+      UINT64    R31;
+
+      UINT64    CRMD;  // CuRrent MoDe information
+      UINT64    PRMD;  // PRe-exception MoDe information
+      UINT64    EUEN;  // Extended component Unit ENable
+      UINT64    MISC;  // MISCellaneous controller
+      UINT64    ECFG;  // Execption ConFiGuration
+      UINT64    ESTAT; // Exeption STATus
+      UINT64    ERA;   // Exception Return Address
+      UINT64    BADV;  // BAD Virtual address
+      UINT64    BADI;  // BAD Instruction
+   } EFI_SYSTEM_CONTEXT_LOONGARCH64;
+
+
 **Description**
 
 The *RegisterPeriodicCallback()* function registers and enables the on-target debug agent’s periodic entry point. To unregister and disable calling the debug agent’s periodic entry point, call *RegisterPeriodicCallback()* passing a **NULL** *PeriodicCallback* parameter. 
@@ -567,8 +620,8 @@ It is the responsibility of the caller to insure all parameters are correct. The
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -578,7 +631,7 @@ It is the responsibility of the caller to insure all parameters are correct. The
      - System has insufficient memory resources to register new callback function.
 
 
-.. _efi-debug-support-protocol-registerexceptioncallback-protocols-debugger-support:
+.. _efi-debug-support-protocol-registerexceptioncallback:
 
 EFI_DEBUG_SUPPORT_PROTOCOL.RegisterExceptionCallback()
 ######################################################
@@ -778,6 +831,53 @@ ExceptionType
    #define EXCEPT_RISCV_SUPERVISOR_EXTERNAL_INT       9
    #define EXCEPT_RISCV_MACHINE_EXTERNAL_INT          11
 
+   //
+   // LoongArch processor exception types.
+   //
+   #define EXCEPT_LOONGARCH_INT                       0
+   #define EXCEPT_LOONGARCH_PIL                       1
+   #define EXCEPT_LOONGARCH_PIS                       2
+   #define EXCEPT_LOONGARCH_PIF                       3
+   #define EXCEPT_LOONGARCH_PME                       4
+   #define EXCEPT_LOONGARCH_PNR                       5
+   #define EXCEPT_LOONGARCH_PNX                       6
+   #define EXCEPT_LOONGARCH_PPI                       7
+   #define EXCEPT_LOONGARCH_ADE                       8
+   #define EXCEPT_LOONGARCH_ALE                       9
+   #define EXCEPT_LOONGARCH_BCE                       10
+   #define EXCEPT_LOONGARCH_SYS                       11
+   #define EXCEPT_LOONGARCH_BRK                       12
+   #define EXCEPT_LOONGARCH_INE                       13
+   #define EXCEPT_LOONGARCH_IPE                       14
+   #define EXCEPT_LOONGARCH_FPD                       15
+   #define EXCEPT_LOONGARCH_SXD                       16
+   #define EXCEPT_LOONGARCH_ASXD                      17
+   #define EXCEPT_LOONGARCH_FPE                       18
+
+   //
+   // LoongArch processor Interrupt types.
+   //
+   #define EXCEPT_LOONGARCH_INT_SIP0                  0
+   #define EXCEPT_LOONGARCH_INT_SIP1                  1
+   #define EXCEPT_LOONGARCH_INT_IP0                   2
+   #define EXCEPT_LOONGARCH_INT_IP1                   3
+   #define EXCEPT_LOONGARCH_INT_IP2                   4
+   #define EXCEPT_LOONGARCH_INT_IP3                   5
+   #define EXCEPT_LOONGARCH_INT_IP4                   6
+   #define EXCEPT_LOONGARCH_INT_IP5                   7
+   #define EXCEPT_LOONGARCH_INT_IP6                   8
+   #define EXCEPT_LOONGARCH_INT_IP7                   9
+   #define EXCEPT_LOONGARCH_INT_PMC                   10
+   #define EXCEPT_LOONGARCH_INT_TIMER                 11
+   #define EXCEPT_LOONGARCH_INT_IPI                   12
+
+   //
+   // For coding convenience, define the maximum valid
+   // LoongArch interrupt.
+   //
+   #define MAX_LOONGARCH_INTERRUPT                    14
+
+
 
 **Description**
 
@@ -790,8 +890,8 @@ It is the responsibility of the caller to insure all parameters are correct. The
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -801,7 +901,7 @@ It is the responsibility of the caller to insure all parameters are correct. The
      - System has insufficient memory resources to register new callback function.
 
 
-.. _efi-debug-support-protocol-invalidateinstructioncache-protocols-debugger-support:
+.. _efi-debug-support-protocol-invalidateinstructioncache:
 
 EFI_DEBUG_SUPPORT_PROTOCOL.InvalidateInstructionCache()
 #######################################################
@@ -852,8 +952,8 @@ It is the responsibility of the caller to insure all parameters are correct. The
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS 
      - The function completed successfully.
@@ -866,7 +966,7 @@ EFI Debugport Protocol
 
 This section defines the EFI Debugport protocol. This protocol is used by debug agent to communicate with the remote debug host.
 
-.. _efi-debugport-overview-protocols-debugger-support:
+.. _efi-debugport-overview:
 
 EFI Debugport Overview
 ######################
@@ -877,10 +977,10 @@ The interface is minimal with only reset, read, write, and poll abstractions. Si
 
 Debugport selection and configuration is handled by setting defaults via an environment variable which contains a full device path to the debug port. This environment variable is used during the debugport driver’s initialization to configure the debugport correctly. The variable contains a full device path to the debugport, with the last node (prior to the terminal node) being a debugport messaging node. See  `Debugport Device Path`_ for details. 
 
-The driver must also produce an instance of the EFI Device Path protocol to indicate what hardware is being used for the debugport. This may be used by the OS to maintain the debugport across a call to  :ref:`efi-boot-services-exitbootservices-services-boot-services` . 
+The driver must also produce an instance of the EFI Device Path protocol to indicate what hardware is being used for the debugport. This may be used by the OS to maintain the debugport across a call to  :ref:`efi-boot-services-exitbootservices` . 
 
 
-.. _efi-debugport-protocol-protocols-debugger-support:
+.. _EFI_DEBUGPORT_PROTOCOL:
 
 EFI_DEBUGPORT_PROTOCOL
 ######################
@@ -934,7 +1034,7 @@ The Debugport protocol is used for byte stream communication with a debugport de
 The attributes for all UART-style debugport device interfaces are defined in the DEBUGPORT variable ( `Debugport Device Path`_ ). 
 
 
-.. _efi-debugport-protocol-reset-protocols-debugger-support:
+.. _efi-debugport-protocol-reset:
 
 EFI_DEBUGPORT_PROTOCOL.Reset()
 ##############################
@@ -970,8 +1070,8 @@ It is the responsibility of the caller to insure all parameters are valid. There
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The debugport device was reset and is in usable state.
@@ -979,7 +1079,7 @@ It is the responsibility of the caller to insure all parameters are valid. There
      - The debugport device could not be reset and is unusable.
 
 
-.. _efi-debugport-protocol-write-protocols-debugger-support:
+.. _efi-debugport-protocol-write:
 
 EFI_DEBUGPORT_PROTOCOL.Write()
 ##############################
@@ -1029,8 +1129,8 @@ It is the responsibility of the caller to insure all parameters are valid. There
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The data was written.
@@ -1040,7 +1140,7 @@ It is the responsibility of the caller to insure all parameters are valid. There
      - The data write was stopped due to a timeout.
 
 
-.. _efi-debugport-protocol-read-protocols-debugger-support:
+.. _efi-debugport-protocol-read:
 
 EFI_DEBUGPORT_PROTOCOL.Read()
 #############################
@@ -1090,8 +1190,8 @@ It is the responsibility of the caller to insure all parameters are valid. There
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 75
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The data was read.
@@ -1101,7 +1201,7 @@ It is the responsibility of the caller to insure all parameters are valid. There
      - The operation was stopped due to a timeout or overrun.
 
 
-.. _efi-debugport-protocol-poll-protocols-debugger-support:
+.. _efi-debugport-protocol-poll:
 
 EFI_DEBUGPORT_PROTOCOL.Poll()
 #############################
@@ -1136,7 +1236,7 @@ The *Poll()* function checks if there is any data available to be read from the 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 15 75
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - At least one byte of data is available to be read.
@@ -1146,7 +1246,7 @@ The *Poll()* function checks if there is any data available to be read from the 
      - The debugport device is not functioning correctly.
 
 
-.. _debugport-device-path-protocols-debugger-support:
+.. _debugport-device-path:
 
 Debugport Device Path
 #####################
@@ -1170,12 +1270,12 @@ The Vendor_GUID that defines the debugport device path is the same as the debugp
       EFI_DEBUGPORT_PROTOCOL_GUID
 
 
-The Table below,  :ref:`debugport-messaging-device-path-protocols-debugger-support`, shows all fields of the debugport device path.
+The Table below,  :ref:`debugport-messaging-device-path`, shows all fields of the debugport device path.
 
 
 .. list-table:: Debugport Messaging Device Path
    :widths: 10 5 5 30
-   :name: debugport-messaging-device-path-protocols-debugger-support
+   :name: debugport-messaging-device-path
 
    * - **Mnemonic**
      - **Byte Offset**
@@ -1199,14 +1299,14 @@ The Table below,  :ref:`debugport-messaging-device-path-protocols-debugger-suppo
      -         DEVICE_PATH_MESSA GING_DEBUGPORT.
 
 
-.. _efi-debugport-variable-protocols-debugger-support:
+.. _efi-debugport-variable:
 
 EFI Debugport Variable
 ######################
 
 Even though there may be more than one hardware device that could function as a debugport in a system, only one debugport may be active at a time. The DEBUGPORT variable is used to declare which hardware device will act as the debugport, and what communication parameters it should assume. 
 
-Like all EFI variables, the DEBUGPORT variable has both a name and a GUID. The name is “DEBUGPORT.” The GUID is the same as the *EFI_DEBUGPORT_PROTOCOL_GUID* : 
+Like all EFI variables, the DEBUGPORT variable has both a name and a GUID. The name is "DEBUGPORT." The GUID is the same as the *EFI_DEBUGPORT_PROTOCOL_GUID* : 
 
 
 .. code-block::
@@ -1237,7 +1337,7 @@ The debugport device path must be constructed to reflect the actual settings for
 If it is not possible to configure the debug port using either the settings declared in the DEBUGPORT variable or the default settings for the particular debugport type, the driver initialization must not install any protocol interfaces and must exit with an error.
 
 
-.. _efi-debug-support-table-protocols-debugger-support:
+.. _efi-debug-support-table:
 
 EFI Debug Support Table
 -----------------------
@@ -1245,12 +1345,12 @@ EFI Debug Support Table
 This chapter defines the EFI Debug Support Table which is used by the debug agent or an external debugger to determine loaded image information in a quiescent manner.
 
 
-.. _overview-1-protocols-debugger-support:
+.. _overview-1:
 
 Overview
 ########
 
-Every executable image loaded in EFI is represented by an EFI handle populated with an instance of the  :ref:`efi-loaded-image-protocol-protocols-efi-loaded-image`  protocol. This handle is known as an “image handle.” The associated Loaded Image protocol provides image information that is of interest to a source level debugger. Normal EFI executables can access this information by using EFI services to locate all instances of the Loaded Image protocol. 
+Every executable image loaded in EFI is represented by an EFI handle populated with an instance of the  :ref:`efi-loaded-image-protocol`  protocol. This handle is known as an "image handle." The associated Loaded Image protocol provides image information that is of interest to a source level debugger. Normal EFI executables can access this information by using EFI services to locate all instances of the Loaded Image protocol. 
 
 A debugger has two problems with this scenario. First, if it is an external hardware debugger, the location of the EFI system table is not known. Second, even if the location of the EFI system table is known, the services contained therein are generally unavailable to a debugger either because it is an on-target debugger that is running in interrupt context, or in the case of an external hardware debugger there is no debugger code running on the target at all. 
 
@@ -1260,17 +1360,16 @@ First, an alternate mechanism of locating the EFI system table is required. A ch
 
 Second, an *EFI_CONFIGURATION_TABLE* is published that leads to a database of pointers to all instances of the Loaded Image protocol. Several layers of indirection are used to allow dynamically managing the data as images are loaded and unloaded. Once the address of the EFI system table is known, it is possible to discover a complete and accurate list of EFI images. (Note that the EFI core itself must be represented by an instance of the Loaded Image protocol.) 
 
- :ref:`Debug-Support-Table-Indirection-and-Pointer-Usage-protocols-debugger-support`  illustrates the table indirection and pointer usage.
+ :ref:`Debug-Support-Table-Indirection-and-Pointer-Usage`  illustrates the table indirection and pointer usage.
 
 
 .. figure:: Images/Protocols_Debugger_Support-2.png
-   :width: 100%
-   :name: Debug-Support-Table-Indirection-and-Pointer-Usage-protocols-debugger-support
+   :name: Debug-Support-Table-Indirection-and-Pointer-Usage
 
    Debug Support Table Indirection and Pointer Usage 
 
 
-.. _efi-system-table-location-protocols-debugger-support:
+.. _efi-system-table-location:
 
 EFI System Table Location
 #########################
@@ -1285,7 +1384,6 @@ The EFI system table can be located by an off-target hardware debugger by search
       UINT32                      Crc32;
       } EFI_SYSTEM_TABLE_POINTER;
 
-
 Signature
   A constant UINT64 that has the value EFI_SYSTEM_TABLE_SIGNATURE (see the EFI 1.0 specification).
 
@@ -1295,7 +1393,8 @@ EfiSystemTableBase
 Crc32
   A 32-bit CRC value that is used to verify the *EFI_SYSTEM_TABLE_POINTER* structure is valid.
 
-.. _efi-image-info-protocols-debugger-support:
+
+.. _efi-image-info:
 
 EFI Image Info
 ##############

@@ -38,7 +38,7 @@ Option ROM images shall be independent of supported 32-bit and supported 64-bit 
 -  The system BIOS implements the EBC interpreter
 -  The interpreter handles 32 vs. 64 bit issues
 
-Current Option ROM technology is processor dependent and heavily reliant upon the existence of the PC-AT infrastructure. These dependencies inhibit the evolution of both hardware and software under the veil of “backward compatibility.” A solution that isolates the hardware and support infrastructure through abstraction will facilitate the uninhibited progression of technology.
+Current Option ROM technology is processor dependent and heavily reliant upon the existence of the PC-AT infrastructure. These dependencies inhibit the evolution of both hardware and software under the veil of "backward compatibility." A solution that isolates the hardware and support infrastructure through abstraction will facilitate the uninhibited progression of technology.
 
 
 .. _os-independent-efi-byte-code-virtual-machine:
@@ -216,7 +216,7 @@ The VM IP register is used as an instruction pointer and holds the address of th
 Natural Indexing
 ----------------
 
-The natural indexing mechanism is the critical functionality that enables EBC to be executed unchanged on 32- or 64-bit systems. Natural indexing is used to specify the offset of data relative to a base address. However, rather than specifying the offset as a fixed number of bytes, the offset is encoded in a form that specifies the actual offset in two parts: a constant offset, and an offset specified as a number of natural units (where one natural unit = sizeof (VOID *)). These two values are used to compute the actual offset to data at runtime. When the VM decodes an index during execution, the resultant offset is computed based on the natural processor size. The encoded indexes themselves may be 16, 32, or 64 bits in size.  The Table below describes the fields in a natural index encoding.
+The natural indexing mechanism is the critical functionality that enables EBC to be executed unchanged on 32- or 64-bit systems. Natural indexing is used to specify the offset of data relative to a base address. However, rather than specifying the offset as a fixed number of bytes, the offset is encoded in a form that specifies the actual offset in two parts: a constant offset, and an offset specified as a number of natural units (where one natural unit = sizeof (VOID \*)). These two values are used to compute the actual offset to data at runtime. When the VM decodes an index during execution, the resultant offset is computed based on the natural processor size. The encoded indexes themselves may be 16, 32, or 64 bits in size.  The Table below describes the fields in a natural index encoding.
 
 
 .. list-table:: Index Encoding
@@ -236,9 +236,9 @@ The natural indexing mechanism is the critical functionality that enables EBC to
      - Natural units (n)
 
 
-As shown in  the Table above for a given encoded index, the most significant bit (bit N) specifies the sign of the resultant offset after it has been calculated. The sign bit is followed by three bits (N-3..N-1) that are used to compute the width of the natural units field (n). The value (w) from this field is multiplied by the index size in bytes to determine the actual width (A) of the natural units field (n). Once the width of the natural units field has been determined, then the natural units (n) and constant units (c) can be extracted. The offset is then calculated at runtime according to the following equation: 
+As shown in  the Table above for a given encoded index, the most significant bit (bit N) specifies the sign of the resultant offset after it has been calculated. The sign bit is followed by three bits (N-3..N-1) that are used to compute the width of the natural units field (n). The value (w) from this field is multiplied by the index size in bytes to determine the actual width (A) of the natural units field (n). Once the width of the natural units field has been determined, then the natural units (n) and constant units (c) can be extracted. The offset is then calculated at runtime according to the following equation::
 
-Offset = (c + n * (sizeof (VOID *))) * sign
+  Offset = (c + n * (sizeof (VOID *))) * sign
 
 
 The following sections describe each of these fields in more detail.
@@ -249,7 +249,7 @@ The following sections describe each of these fields in more detail.
 Sign Bit
 ########
 
-The sign bit determines the sign of the index once the offset calculation has been performed. All index computations using “n” and “c” are done with positive numbers, and the sign bit is only used to set the sign of the final offset computed.
+The sign bit determines the sign of the index once the offset calculation has been performed. All index computations using "n" and "c" are done with positive numbers, and the sign bit is only used to set the sign of the final offset computed.
 
 .. _bits-assigned-to-natural-units-efi-byte-code-virtual-machine:
 
@@ -343,7 +343,7 @@ This form of the instruction utilizes two direct operands. For this particular i
 Indirect Operands
 #################
 
-When an indirect operand is specified, a VM register contains the address of the operand data. This is sometimes referred to as register indirect, and is indicated by prefixing the register operand with “@.” Syntactically, an example of an indirect operand mode could be this form of the ADD instruction:
+When an indirect operand is specified, a VM register contains the address of the operand data. This is sometimes referred to as register indirect, and is indicated by prefixing the register operand with "@." Syntactically, an example of an indirect operand mode could be this form of the ADD instruction:
 
 .. code-block::
 
@@ -366,7 +366,7 @@ form:
 where:
 
 -  R\ :sub:`1`\  is one of the general-purpose registers (R0-R7) which contains the base address
--  +n is a count of the number of “natural” units offset. This portion of the total offset is computed at runtime as (n * sizeof (VOID *))
+-  +n is a count of the number of "natural" units offset. This portion of the total offset is computed at runtime as (n * sizeof (VOID \*))
 -  +c is a byte offset to add to the natural offset to resolve the total offset
 
 The values of n and c can be either positive or negative, though they must both have the same sign. These values get encoded in the indexes associated with EBC instructions as shown in :ref:`index-encoding-efi-byte-code-virtual-machine`. Indexes can be 16-, 32-, or 64-bits wide depending on the instruction. An example of indirect with index syntax would be:
@@ -376,7 +376,7 @@ The values of n and c can be either positive or negative, though they must both 
 
    ADD32 R1, @R2 (+1, +8)
 
-This instruction would take the address in register R2, add (8 + 1 * sizeof (VOID *)), read the 32-bit value at the address, add the contents of R1 to the value, and store the result back to R1.
+This instruction would take the address in register R2, add (8 + 1 * sizeof (VOID \*)), read the 32-bit value at the address, add the contents of R1 to the value, and store the result back to R1.
 
 
 .. _immediate-operands-efi-byte-code-virtual-machine:
@@ -406,11 +406,11 @@ Most EBC instructions have one or more variations that modify the size of the in
 -  The addressing mode for the operands
 -  The size of index or immediate data
 -  To represent these variations syntactically in this specification the following conventions are used:
--  Natural indexes are indicated with the “Index” keyword, and may take the form of “Index16,” “Index32,” or “Index64” to indicate the size of the index value supported. Sometimes the form Index16|32|64 is used here, which is simply a shorthand notation for Index16|Index32|Index64. A natural index is encoded per :ref:`index-encoding-efi-byte-code-virtual-machine`  is resolved at runtime.
--  Immediate values are indicated with the “Immed” keyword, and may take the form of “Immed16,” “Immed32,” or “Immed64” to indicate the size of the immediate value supported. The shorthand notation Immed16|32|64 is sometimes used when different size immediate values are supported.
+-  Natural indexes are indicated with the "Index" keyword, and may take the form of "Index16," "Index32," or "Index64" to indicate the size of the index value supported. Sometimes the form Index16|32|64 is used here, which is simply a shorthand notation for Index16|Index32|Index64. A natural index is encoded per :ref:`index-encoding-efi-byte-code-virtual-machine`  is resolved at runtime.
+-  Immediate values are indicated with the "Immed" keyword, and may take the form of "Immed16," "Immed32," or "Immed64" to indicate the size of the immediate value supported. The shorthand notation Immed16|32|64 is sometimes used when different size immediate values are supported.
 -  Terms in brackets [ ] are required.
 -  Terms in braces { } are optional.
--  Alternate terms are separated by a vertical bar |.
+-  Alternate terms are separated by a vertical bar \|.
 -  The form R1 and R2 represent Operand 1 register and Operand 2 register respectfully, and can typically be any VM general-purpose register R0-R7.
 -  Within descriptions of the instructions, brackets [ ] enclosing a register and/or index indicate that the contents of the memory pointed to by the enclosed contents are used.
 
@@ -540,7 +540,7 @@ Adds two signed operands and stores the result to Operand 1. The operation can b
 
 .. list-table:: ADD Instruction Encoding
    :name: add-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 5 45
+   :widths: 5 15 35
    :class: longtable
 
    * - BYTE
@@ -620,7 +620,7 @@ Performs a logical AND operation on two operands and stores the result to Operan
 
 .. list-table:: AND Instruction Encoding
    :name: and-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
 
@@ -699,7 +699,7 @@ Performs an arithmetic right-shift of a signed 32-bit (ASHR32) or 64-bit (ASHR64
 
 .. list-table:: ASHR Instruction Encoding
    :name: ashr-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 5 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -880,7 +880,7 @@ The CALL instruction pushes the address of the following instruction on the stac
 
 .. list-table:: CALL Instruction Encoding
    :name: call-instruction-encoding-efi-byte-code-virtual-machine 
-   :widths: 5 5 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -983,7 +983,7 @@ The CMP instruction is used to compare Operand 1 to Operand 2. Supported compari
 
 .. list-table:: CMP Instruction Encoding
    :name: cmp-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 5 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1072,7 +1072,7 @@ Compares two operands, one of which is an immediate value, for =, <=, >=, unsign
 
 .. list-table:: CMPI Instruction Encoding 
    :name: cmpi-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 5 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1160,7 +1160,7 @@ Performs a divide operation on two signed operands and stores the result to Oper
 
 .. list-table:: DIV Instruction Encoding 
    :name: div-instruction-encoding
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1239,7 +1239,7 @@ Performs a divide operation on two unsigned operands and stores the result to Op
 
 .. list-table:: DIVU Instruction Encoding
    :name: divu-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1318,7 +1318,7 @@ Sign-extend a byte value and store the result to Operand 1. The byte can be sign
 
 .. list-table:: EXTNDB Instruction Encoding
    :name: extndb-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1395,7 +1395,7 @@ Sign-extend a 32-bit Operand 2 value and store the result to Operand 1. The Oper
 
 .. list-table:: EXTNDD Instruction Encoding
    :name: extndd-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1472,7 +1472,7 @@ Sign-extend a 16-bit Operand 2 value and store the result back to Operand 1. The
 
 .. list-table:: EXTNDW Instruction Encoding
    :name: extndw-instruction-encoding
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1561,7 +1561,7 @@ The JMP instruction is used to conditionally or unconditionally jump to a relati
 
 .. list-table:: JMP Instruction Encoding
    :name: jmp-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **Byte**
@@ -1654,7 +1654,7 @@ Conditionally or unconditionally jump to a relative offset and continue executio
 
 .. list-table:: JMP8 Instruction Encoding
    :name: jmp8-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1711,7 +1711,7 @@ This instruction loads a VM dedicated register with the contents of a VM general
 
 .. list-table:: LOADSP Instruction Encoding
    :name: loadsp-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1775,7 +1775,7 @@ Perform a modulus on two signed 32-bit (MOD32) or 64-bit (MOD64) operands and st
 
 .. list-table:: MOD Instruction Encoding
    :name: mod-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1852,7 +1852,7 @@ Perform a modulus on two unsigned 32-bit (MODU32) or 64-bit (MODU64) operands an
 
 .. list-table:: MODU Instruction Encoding
    :name: modu-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 45
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -1930,7 +1930,7 @@ This instruction moves data from Operand 2 to Operand 1. Both operands can be in
 
 .. list-table:: MOV Instruction Encoding
    :name: mov-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 10 15 30
    :class: longtable
 
    * - **Byte**
@@ -2028,7 +2028,7 @@ This instruction moves a signed immediate value to Operand 1. In the instruction
 
 .. list-table:: MOVI Instruction Encoding
    :name: movi-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2119,7 +2119,7 @@ This instruction moves an indexed value of form (+n,+c) to Operand 1. The index 
 
 .. list-table:: MOVIn Instruction Encoding
    :name: movin-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2205,7 +2205,7 @@ This instruction loads an unsigned natural value from Operand 2 and stores the v
 
 .. list-table:: MOVn Instruction Encoding
    :name: movn-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2292,7 +2292,7 @@ This instruction fetches data at an IP-relative immediate offset (Operand 2) and
 
 .. list-table:: MOVREL Instruction Encoding
    :name: movrel-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2378,7 +2378,7 @@ Moves a signed natural value from Operand 2 to Operand 1. Both operands can be i
 
 .. list-table:: MOVsn Instruction Encoding
    :name: movsn-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2466,7 +2466,7 @@ Perform a signed multiply of two operands and store the result back to Operand 1
 
 .. list-table:: MUL Instruction Encoding
    :name: mul-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2543,7 +2543,7 @@ Performs an unsigned multiply of two 32-bit (MULU32) or 64-bit (MULU64) operands
 
 .. list-table:: MULU Instruction Encoding
    :name: mulu-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2619,7 +2619,7 @@ Multiply Operand 2 by negative 1, and store the result back to Operand 1. Operan
 
 .. list-table:: NEG Instruction Encoding
    :name: neg-instruction-encoding
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2695,7 +2695,7 @@ Performs a logical NOT operation on Operand 2, an unsigned 32-bit (NOT32) or 64-
 
 .. list-table:: NOT Instruction Encoding
    :name: not-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2769,10 +2769,9 @@ Performs a bit-wise OR of two 32-bit (OR32) or 64-bit (OR64) operands, and store
    Operand 1 <= Operand 1 OR Operand 2
 
 
-
 .. list-table:: OR Instruction Encoding
-   :name: or-instruction-encoding
-   :widths: 5 15 30 
+   :name: efi-byte-code-virtual-machine-or-instruction-encoding
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2851,7 +2850,7 @@ This instruction pops a 32-bit (POP32) or 64-bit (POP64) value from the stack, s
 
 .. list-table:: POP Instruction Encoding
    :name: pop-instruction-encoding
-   :widths: 5 15 30 
+   :widths: 5 15 35 
    :class: longtable
 
    * - **BYTE**
@@ -2926,7 +2925,7 @@ Read an unsigned natural value from memory pointed to by stack pointer R0, adjus
 
 .. list-table:: POPn Instruction Encoding
    :name: popn-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -2999,7 +2998,7 @@ Adjust the stack pointer R0 and store a 32-bit (PUSH32) or 64-bit (PUSH64) Opera
 
 .. list-table:: PUSH Instruction Encoding
    :name: push-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3071,7 +3070,7 @@ Adjust the stack pointer R0, and store a natural value on the stack.
 
 .. list-table:: PUSHn Instruction Encoding 
    :name: pushn-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3142,7 +3141,7 @@ This instruction fetches the return address from the stack, sets the IP to the v
 
 .. list-table:: RET Instruction Encoding
    :name: ret-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3194,7 +3193,7 @@ Left-shifts Operand 1 by Operand 2 bit positions and stores the result back to O
 
 .. list-table:: SHL Instruction Encoding
    :name: shl-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3270,7 +3269,7 @@ Right-shifts unsigned Operand 1 by Operand 2 bit positions and stores the result
 
 .. list-table:: SHR Instruction Encoding 
    :name: shr-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3346,7 +3345,7 @@ This instruction transfers the contents of a dedicated register to a general-pur
 
 .. list-table:: STORESP Instruction Encoding
    :name: storesp-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3407,7 +3406,7 @@ Subtracts a 32-bit (SUB32) or 64-bit (SUB64) signed Operand 2 value from a signe
 
 .. list-table:: SUB Instruction Encoding
    :name: sub-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3483,7 +3482,7 @@ Performs a bit-wise exclusive OR of two 32-bit (XOR32) or 64-bit (XOR64) operand
 
 .. list-table:: XOR Instruction Encoding
    :name: xor-instruction-encoding-efi-byte-code-virtual-machine
-   :widths: 5 15 30
+   :widths: 5 15 35
    :class: longtable
 
    * - **BYTE**
@@ -3593,7 +3592,7 @@ This section provides a high level overview of the architectural requirements th
 EBC Image Requirements
 ######################
 
-All EBC images will be PE32+ format. Some minor additions to the format will be required to support EBC images. See the Microsoft Portable Executable and Common Object File Format Specification pointed to in :ref:`appendix-q-references-apx-q-references` for details of this image file format. 
+All EBC images will be PE32+ format. Some minor additions to the format will be required to support EBC images. See the Microsoft Portable Executable and Common Object File Format Specification pointed to in :ref:`appendix-q-references` for details of this image file format. 
 
 A given EBC image must be executable on different platforms, independent of whether it is a 32- or 64-bit processor. All EBC images should be driver implementations.
 
@@ -3749,8 +3748,8 @@ A PE32+ EBC image, like any other PE32+ image, contains an optional header that 
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3801,9 +3800,8 @@ This function is called after an EBC image has exited, but before the image is a
 
 **Status Codes Returned**
 
-
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -3840,7 +3838,7 @@ This
   A pointer to the `EFI_EBC_PROTOCOL`_  instance. This protocol is defined in :ref:`ebc-interpreter-protocol-efi-byte-code-virtual-machine`  .
 
 Flush
-  Pointer to a function of type EBC_ICACH_FLUSH. See “Related Definitions” below for a detailed description of this type.
+  Pointer to a function of type EBC_ICACH_FLUSH. See "Related Definitions" below for a detailed description of this type.
 
 
 **Related Definitions**
@@ -3870,8 +3868,8 @@ An EBC image’s original PE32+ entry point is not directly executable by the na
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 45
+.. list-table::
+   :widths: 35 70
 
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -3916,8 +3914,8 @@ This function is called to get the version of the loaded EBC interpreter. The va
 
 **Status Codes Returned**
 
-.. list-table:: 
-   :widths: 15 30
+.. list-table::
+   :widths: 35 70
    
    * - EFI_SUCCESS
      - The function completed successfully.
@@ -4032,7 +4030,7 @@ Thunking is the process by which transitions between execution of native and EBC
 Thunking EBC to Native Code
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-By definition, all external calls from within EBC are calls to native code. The EBC `CALL`_   instructions are used to make these calls. A typical application for EBC calling native code would be a simple “Hello World” driver. For a UEFI driver, the code could be written as shown below. 
+By definition, all external calls from within EBC are calls to native code. The EBC `CALL`_   instructions are used to make these calls. A typical application for EBC calling native code would be a simple "Hello World" driver. For a UEFI driver, the code could be written as shown below. 
 
 .. code-block::
 
@@ -4041,12 +4039,12 @@ By definition, all external calls from within EBC are calls to native code. The 
      IN EFI_SYSTEM_TABLE         *ST
      )
    {
-         ST->ConOut->OutputString(ST->ConOut, L”Hello World!”);
+         ST->ConOut->OutputString(ST->ConOut, L"Hello World!");
          return EFI_SUCCESS;
    }
 
 
-This C code, when compiled to EBC assembly, could result in two PUSHn instructions to push the parameters on the stack, some code to get the absolute address of the :ref:`efi-simple-text-output-protocol-outputString-protocols-console-support` function, then a CALLEX instruction to jump to native code. Typical pseudo assembly code for the function call could be something like the following: 
+This C code, when compiled to EBC assembly, could result in two PUSHn instructions to push the parameters on the stack, some code to get the absolute address of the :ref:`efi-simple-text-output-protocol-outputString` function, then a CALLEX instruction to jump to native code. Typical pseudo assembly code for the function call could be something like the following: 
 
 
 .. code-block::
@@ -4111,7 +4109,7 @@ The BREAK instruction causes the interpreter to create native thunk code elsewhe
 Thunking EBC to EBC
 $$$$$$$$$$$$$$$$$$$
 
-EBC can call EBC via function pointers or protocols. These two mechanisms are treated identically by the EBC C compiler, and are performed using EBC  `CALL`_  instructions. For EBC to call EBC, the EBC being called must have provided the address of the function. As described above, the address is actually the address of native thunk code for the actual EBC function. Therefore, when EBC calls EBC, the interpreter assumes native code is being called so prepares function arguments accordingly, and then makes the call. The native thunk code assumes native code is calling EBC, so will basically “undo” the preparation of function arguments, and then invoke the interpreter to execute the actual EBC function of interest.
+EBC can call EBC via function pointers or protocols. These two mechanisms are treated identically by the EBC C compiler, and are performed using EBC  `CALL`_  instructions. For EBC to call EBC, the EBC being called must have provided the address of the function. As described above, the address is actually the address of native thunk code for the actual EBC function. Therefore, when EBC calls EBC, the interpreter assumes native code is being called so prepares function arguments accordingly, and then makes the call. The native thunk code assumes native code is calling EBC, so will basically "undo" the preparation of function arguments, and then invoke the interpreter to execute the actual EBC function of interest.
 
 
 .. _ebc-linker-efi-byte-code-virtual-machine:
@@ -4162,9 +4160,9 @@ The ADDR32NB relocation is used internally to the linker when RVAs are emitted. 
 Image Loader
 ############
 
-The EFI image loader is responsible for loading an executable image into memory and applying relocation information so that an image can execute at the address in memory where it has been loaded prior to execution of the image. For EBC images, the image loader must also invoke the interpreter protocol to create a thunk for the image entry point and return the address of this thunk. After loading the image in this manner, the image can be executed in the standard manner. To implement this functionality, only minor changes will be made to EFI service :ref:`efi-boot-services-loadimage-services-boot-services`, and no changes should be made to :ref:`efi-boot-services-startimage-services-boot-services` . 
+The EFI image loader is responsible for loading an executable image into memory and applying relocation information so that an image can execute at the address in memory where it has been loaded prior to execution of the image. For EBC images, the image loader must also invoke the interpreter protocol to create a thunk for the image entry point and return the address of this thunk. After loading the image in this manner, the image can be executed in the standard manner. To implement this functionality, only minor changes will be made to EFI service :ref:`efi_boot_services-loadimage`, and no changes should be made to :ref:`efi-boot-services-startimage` . 
 
-After the image is unloaded, the EFI image load service must call the EBC :ref:`efi-boot-services-unloadimage-services-boot-services`  service to perform any cleanup to complete unloading of the image. Typically this will include freeing up any memory allocated for thunks for the image during load and execution.
+After the image is unloaded, the EFI image load service must call the EBC :ref:`efi-boot-services-unloadimage`  service to perform any cleanup to complete unloading of the image. Typically this will include freeing up any memory allocated for thunks for the image during load and execution.
 
 
 .. _debug-support-efi-byte-code-virtual-machine:

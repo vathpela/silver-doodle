@@ -1,8 +1,8 @@
+.. _appendix-h-compression-source-code:
 
-.. _appendix-h-compression-source-code-apx-h-compression-source-code:
+Compression Source Code
+=========================
 
-APPENDIX H — Compression Source Code
-=====================================
 
 .. code-block::
 
@@ -745,6 +745,8 @@ APPENDIX H — Compression Source Code
     mNext[r] = mPos;
 
    }
+
+.. code-block::
 
    STATIC
    VOID

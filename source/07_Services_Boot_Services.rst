@@ -1232,7 +1232,7 @@ When memory is allocated, it is "typed" according to the values in *EFI_MEMORY_T
    * - EfiPersistentMemory
      - A memory region that operates as EfiConventionalMemory. However, it happens to also support byte-addressable non-volatility.
    * - EfiUnacceptedMemoryType
-     - A memory region that represents unaccepted memory, that must be accepted by the boot target before it can be used. Unless otherwise noted, ll other EFI memory types are accepted. For platforms that support unaccepted memory, all unaccepted valid memory will be reported as unaccepted in the memory map.  Unreported physical address ranges must be treated as not-present memory. 
+     - A memory region that represents unaccepted memory, that must be accepted by the boot target before it can be used. Unless otherwise noted, all other EFI memory types are accepted. For platforms that support unaccepted memory, all unaccepted valid memory will be reported as unaccepted in the memory map.  Unreported physical address ranges must be treated as not-present memory.
 
 
 **Note:** *There is only one region of type* EfiMemoryMappedIoPortSpace *defined in the architecture for Itanium-based platforms. As a result, there should be one and only one region of type* EfiMemoryMappedIoPortSpace *in the EFI memory map of an Itanium-based platform*.

@@ -349,15 +349,17 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
    * - EFI_INVALID_PARAMETER
      - *ImageInfoSize* is not too small and *ImageInfo* is NULL.
    * - EFI_INVALID_PARAMETER
-     - *ImageInfoSize* is non-zero and *DescriptorVersion* is *NULL*.
+     - *\*ImageInfoSize* is non-zero and *DescriptorVersion* is *NULL*.
    * - EFI_INVALID_PARAMETER
-     - *ImageInfoSize* is non-zero and *DescriptorCount* is *NULL*.
+     - *\*ImageInfoSize* is non-zero and *DescriptorCount* is *NULL*.
    * - EFI_INVALID_PARAMETER
-     - *ImageInfoSize* is non-zero and *DescriptorSize* is *NULL*.
+     - *\*ImageInfoSize* is non-zero and *DescriptorSize* is *NULL*.
    * - EFI_INVALID_PARAMETER
-     - *ImageInfoSize* is non-zero and *PackageVersion* is *NULL*.
+     - *\*ImageInfoSize* is non-zero and *PackageVersion* is *NULL*.
    * - EFI_INVALID_PARAMETER
-     - *ImageInfoSize* is non-zero and *PackageVersionName* is *NULL*.
+     - *\*ImageInfoSize* is non-zero and *PackageVersionName* is *NULL*.
+   * - EFI_INVALID_PARAMETER
+     - *ImageInfoSize* is NULL.
    * - EFI_DEVICE_ERROR
      - Valid information could not be returned. Possible corrupted image.
 

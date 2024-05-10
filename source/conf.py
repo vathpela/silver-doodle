@@ -23,15 +23,15 @@ sys.path.append(os.path.abspath("./_ext"))
 # Project name displayed in upper left corner of HTML output
 project = 'UEFI Specification'
 
-copyright = '2022, UEFI Forum, Inc.'
+copyright = '2024, UEFI Forum, Inc.'
 
 # Author name displayed on PDF cover page
 author = 'UEFI Forum, Inc.'
 
 # The short X.Y version
-version = '2.10'
+version = '2.10 A'
 # The full version, including alpha/beta/rc tags
-release = '2.10'
+release = '2.10 Errata A'
 
 
 # -- General configuration ---------------------------------------------------

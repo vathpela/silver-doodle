@@ -26,6 +26,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2359 - Update the PASS_THRU_PROTOCOL to Enhance the logic for AtaPassThruGetNextPort()/AtaPassThruGetNext | :numref:`efi-ata-pass-thru-protocol-getnextdevice`
    2.10A | 2360 - Clarify that EFI_MEMORY_WB and _WT share ability attributes on AArch64 | :numref:`map-efi-cacheability-attributes-to-aarch64-memory-types`
    2.10A | 2367 - EFI_FILE_PROTOCOL.Open() suggests that a file may be opened relative to a regular file | :numref:`efi-file-protocol`, :numref:`efi-file-protocol-open`, :numref:`efi-file-protocol-close`
+   2.10A | 2368 - mixed up error codes for EFI_FILE_PROTOCOL.OpenEx() | :numref:`efi-file-protocol-writeex`
 
 
 **Changes in previous releases**

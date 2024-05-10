@@ -1172,9 +1172,9 @@ Buffer
        | *Event* will be signaled upon completion.  Returned in the token after signaling *Event*  
        | The file was opened successfully. 
    * - EFI_NOT_FOUND
-     - The device has no medium.
-   * - EFI_NO_MEDIA
      - The specified file could not be found on the device.
+   * - EFI_NO_MEDIA
+     - The device has no medium.
    * - EFI_VOLUME_CORRUPTED
      - The file system structures are corrupted.
    * - EFI_WRITE_PROTECTED

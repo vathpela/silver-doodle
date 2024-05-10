@@ -716,7 +716,7 @@ FlushEx
 
 The EFI_FILE_PROTOCOL provides file IO access to supported file systems.
 
-An EFI_FILE_PROTOCOL provides access to a file’s or directory’s contents, and is also a reference to a location in the directory tree of the file system in which the file resides. With any given file handle, other files may be opened relative to this file’s location, yielding new file handles.
+An EFI_FILE_PROTOCOL provides access to a file’s or directory’s contents, and is also a reference to a location in the directory tree of the file system in which the file resides. With any given file handle that references a directory, other files may be opened relative to that directory, yielding new file handles.
 
 On requesting the file system protocol on a device, the caller gets the *EFI_FILE_PROTOCOL* to the volume. This interface is used to open the root directory of the file system when needed. The caller must  `EFI_FILE_PROTOCOL.Close()`_ the file handle to the root directory, and any other opened file handles before exiting. While there are open files on the device, usage of underlying device protocol(s) that the file system is abstracting must be avoided. For example, when a file system that is layered on a `EFI_DISK_IO_PROTOCOL`_   `EFI_BLOCK_IO_PROTOCOL`_ , direct block access to the device for the blocks that comprise the file system must be avoided while there are open file handles to the same device. 
 
@@ -733,7 +733,7 @@ EFI_FILE_PROTOCOL.Open()
 
 **Summary**
 
-Opens a new file relative to the source file’s location.
+Opens a new file relative to the source directory’s location.
 
 
 **Prototype**
@@ -839,6 +839,8 @@ If the medium of the device changes, all accesses (including the File handle) wi
      - Not enough resources were available to open the file.
    * - EFI_VOLUME_FULL
      - The volume is full.
+   * - EFI_INVALID_PARAMETER
+     - *This* refers to a regular file, not a directory.
 
 
 .. _efi-file-protocol-close:
@@ -1095,7 +1097,7 @@ Opens a new file relative to the source directory’s location.
 **Parameters**
 
 This
- A pointer to the *EFI_FILE_PROTOCOL* instance that is the file handle to read data from. See the type *EFI_FILE_PROTOCOL* description  
+ A pointer to the *EFI_FILE_PROTOCOL* instance that is the file handle to the source location. This would typically be an open handle to a directory. See the type *EFI_FILE_PROTOCOL* description.
 
 NewHandle
  A pointer to the location to return the opened handle for the new file. See the type *EFI_FILE_PROTOCOL* description. For asynchronous I/O, this pointer must remain valid for the duration of the asynchronous operation.
@@ -1183,6 +1185,8 @@ Buffer
      - Unable to queue the request or open the file due to lack of resources.
    * - EFI_VOLUME_FULL
      - The volume is full.
+   * - EFI_INVALID_PARAMETER
+     - *This* refers to a regular file, not a directory.
 
 
 .. _efi-file-protocol-readex:

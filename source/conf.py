@@ -222,7 +222,7 @@ html_css_files = [
 ]
 
 # Turn on figure numbering
-numfig = True,
+numfig = True
 
 # Identify image file to use on PDF cover page. 
 latex_logo = 'UEFI_logo.png'

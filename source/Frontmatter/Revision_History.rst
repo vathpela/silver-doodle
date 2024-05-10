@@ -21,7 +21,20 @@ Many people have contributed to the contents of this specification, including th
    :class: longtable
    :widths: 10 60 30
 
-   **Revision** | **Mantis# - Description** | **Affected Content**
+   **Revision** | **Issue # - Description** | **Affected Content**
+   2.10A | 2016 - Compression/decompression clean up | :numref:`appendix-i-decompression-source-code-apx-i-decompression-source-code`
+   2.10A | 2359 - Update the PASS_THRU_PROTOCOL to Enhance the logic for AtaPassThruGetNextPort()/AtaPassThruGetNext | :numref:`efi-ata-pass-thru-protocol-getnextdevice`
+   2.10A | 2360 - Clarify that EFI_MEMORY_WB and _WT share ability attributes on AArch64 | :numref:`map-efi-cacheability-attributes-to-aarch64-memory-types`
+
+
+**Changes in previous releases**
+
+.. csv-table:: 
+   :delim: |
+   :class: longtable
+   :widths: 10 58 32
+
+   **Revision** | **Issue # / Description** | **Affected Content**
    2.10 | 2205 - Enabling SHA-384/SHA-512 signing scheme for Authenticated Variables | :numref:`using-the-efi-variable-authentication-2-descriptor`
    2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
    2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`
@@ -44,17 +57,6 @@ Many people have contributed to the contents of this specification, including th
    2.10 | 2337 - Code First -Add LoongArch to section UEFI Images Boot Manager PCI Option ROMs and Debugger Support sections (Li Chao) | *sections throughout*
    2.10 | 2339 - Re-add RSA 4k support for UEFI 2.10 crypto agility | :numref:`firmware-os-crypto-algorithm-exchange`
    2.10 | 2342 - GetHealthStatus: Make the statement and table consistent for EFI_UNSUPPORTED for Controller Handle Null case | :numref:`efi-driver-health-protocol-gethealthstatus-protocols-uefi-driver-model`
-   
-
-
-**Changes in previous releases**
-
-.. csv-table:: 
-   :delim: |
-   :class: longtable
-   :widths: 10 58 32
-
-   **Revision** | **Mantis # / Description** | **Affected Content**
    2.9A | 2225 - Clarify the specification requirements around processing Boot#### variable | :numref:`required-system-preparation-applications`, :numref:`global-variables`, :numref:`efi-boot-services-createeventex`
    2.9A | 2227 - Clarify NVMe device path EUI-64 byte order | :numref:`nvm-express-namespace-messaging-device-path-node`
    2.9A | 2235 - Clarify EFI_LOAD_OPTION.FilePathList[] device path definition | :numref:`load-options`

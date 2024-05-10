@@ -986,29 +986,36 @@ $$$$$$$$$$$$
 
 .. list-table:: Map EFI Cacheability Attributes to AArch64 Memory Types
    :name: map-efi-cacheability-attributes-to-aarch64-memory-types
-   :widths: 20 15 40 
+   :widths: 20 15 10 30
    :class: longtable
 
    * - **EFI Memory Type**
      - **ARM Memory Type:  MAIR attribute encoding  Attr<n> [7:4] [3:0]**
+     - **ARM Memory Shareability Attribute SH [1:0]**
      - **ARM Memory Type:  Meaning**
    * - EFI_MEMORY_UC (Not cacheable)
      - 0000 0000
+     - Not applicable
      - Device-nGnRnE  (Device non-Gathering, non-Reordering, no Early Write Acknowledgement)
    * - EFI_MEMORY_WC (Write combine)
      - 0100 0100
+     - Not applicable
      - Normal Memory  Outer non-cacheable  Inner non-cacheable
    * - EFI_MEMORY_WT (Write through)
      - 1011 1011
-     - Normal Memory  Outer Write-through non-transient  Inner Write-through non-transient
+     - 11
+     - Normal Memory  Outer Write-through non-transient  Inner Write-through non-transient, inner-shareable
    * - EFI_MEMORY_WB (Write back)
      - 1111 1111
-     - Normal Memory  Outer Write-back non-transient  Inner Write-back non-transient
+     - 11
+     - Normal Memory  Outer Write-back non-transient  Inner Write-back non-transient, inner-shareable
    * - EFI_MEMORY_UCE
-     - 
+     -
+     - Not applicable
      - Not used or defined
    * - EFI_MEMORY_ISA_MASK
      - Direct copy of the values of MAIR Attr<n> [7:4][3:0]
+     - Not used or defined
      - As defined in the ARM Architecture Reference Manual.
 
 

@@ -503,7 +503,6 @@ This standard uses the binary prefixes defined in ISO/IEC 80000-13 Quantities an
      - gibi 
      - Gi   
 
-
 For example, 4 KB means 4,000 bytes and 4 KiB means 4,096 bytes.
 
 
@@ -514,6 +513,6 @@ Revision Numbers
 
 Updates to the UEFI specification are considered either new revisions or errata as described below:
 
-* A new revision is produced when there is substantive new    content or changes that may modify existing behavior. New   revisions are designated by a major.minor version number    (e.g. xx.yy). In cases where the changes are    exceptionally minor, we may have a major.minor.minor    naming convention (e.g. xx.yy.zz). 
+* A new revision is produced when there is substantive new content or changes that may modify existing behavior. New revisions are designated by a major.minor version number (e.g. xx.yy). In cases where the changes are exceptionally minor, we may have a major.minor.minor naming convention (e.g. xx.yy.z).
 
-* Errata versions are produced when approved updates to the   specification do not include any significant new material   or modify existing behavior. Errata are designated by   adding an upper-case letter at the end of the version   number, such as xx.yy errata A. 
+* Errata versions are produced when approved updates to the specification do not include any significant new material or modify existing behavior. Errata are designated by adding an upper-case letter at the end of the version number, such as xx.yy errata A. 

@@ -28,6 +28,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2367 - EFI_FILE_PROTOCOL.Open() suggests that a file may be opened relative to a regular file | :numref:`efi-file-protocol`, :numref:`efi-file-protocol-open`, :numref:`efi-file-protocol-close`
    2.10A | 2368 - mixed up error codes for EFI_FILE_PROTOCOL.OpenEx() | :numref:`efi-file-protocol-writeex`
    2.10A | 2369 - EFI_TABLE_HEADER Revision field cannot represent version 2.10 | :numref:`revision-numbers`, :numref:`efi-table-header`
+   2.10A | 2373 - Typo in spec \EFIBOOTBOOT and \EFIBOOTBOOT{machine type short-name}.EFI type | :numref:`removable-media-boot-behavior`
 
 
 **Changes in previous releases**

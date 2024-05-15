@@ -16,7 +16,7 @@ Many people have contributed to the contents of this specification, including th
 
 **Changes in this release**
 
-.. csv-table::
+.. csv-table:: **Changes in this release**
    :delim: |
    :class: longtable
    :widths: 10 60 30
@@ -29,6 +29,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2368 - mixed up error codes for EFI_FILE_PROTOCOL.OpenEx() | :numref:`efi-file-protocol-writeex`
    2.10A | 2369 - EFI_TABLE_HEADER Revision field cannot represent version 2.10 | :numref:`revision-numbers`, :numref:`efi-table-header`
    2.10A | 2373 - Typo in spec \EFIBOOTBOOT and \EFIBOOTBOOT{machine type short-name}.EFI type | :numref:`removable-media-boot-behavior`
+   2.10A | 2376 - Update the RISC-V Platforms section for more concise language | :numref:`risc-v-platforms`, :numref:`handoff-state-5`, :numref:`enabling-paging-or-alternate-translations-in-an-application-3`, :numref:`detailed-calling-convention-2`, :numref:`loongarch-platforms`
 
 
 **Changes in previous releases**

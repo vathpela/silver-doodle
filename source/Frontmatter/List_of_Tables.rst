@@ -1,3 +1,4 @@
+
 .. only:: html
 
 	List of Tables
@@ -26,9 +27,6 @@
 - :numref:`modifiers-for-common-uefi-data-types` :ref:`modifiers-for-common-uefi-data-types`
 - :numref:`map-efi-cacheability-attributes-to-aarch64-memory-types` :ref:`map-efi-cacheability-attributes-to-aarch64-memory-types`
 - :numref:`map-uefi-permission-attributes-to-arm-paging-attributes` :ref:`map-uefi-permission-attributes-to-arm-paging-attributes`
-- :numref:`RV32-datatype-alignment` :ref:`RV32-datatype-alignment`
-- :numref:`RV64-datatype-alignment` :ref:`RV64-datatype-alignment`
-- :numref:`register-name-and-abi-name` :ref:`register-name-and-abi-name`
 - :numref:`uefi-protocols` :ref:`uefi-protocols`
 - :numref:`required-uefi-implementation-elements` :ref:`required-uefi-implementation-elements`
 

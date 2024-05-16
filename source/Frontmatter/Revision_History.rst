@@ -9,19 +9,19 @@
 
 Many people have contributed to the contents of this specification, including the following:
 
-  * UEFI Specification Working Group (USWG)
-  * Tianocore Community Members
-  * Others noted in the Revision History below
+  \* UEFI Specification Working Group (USWG)
+  \* Tianocore Community Members
+  \* Others noted in the Revision History below
 
 
 **Changes in this release**
 
-.. csv-table:: **Changes in this release**
+.. csv-table::
    :delim: |
    :class: longtable
    :widths: 10 60 30
 
-   **Revision** | **Issue # - Description** | **Affected Content**
+   **Revision** | **Issue # - Description** | **Modified or Added Content**
    2.10A | 2016 - Compression/decompression clean up | :numref:`appendix-i-decompression-source-code-apx-i-decompression-source-code`
    2.10A | 2359 - Update the PASS_THRU_PROTOCOL to Enhance the logic for AtaPassThruGetNextPort()/AtaPassThruGetNext | :numref:`efi-ata-pass-thru-protocol-getnextdevice`
    2.10A | 2360 - Clarify that EFI_MEMORY_WB and _WT share ability attributes on AArch64 | :numref:`map-efi-cacheability-attributes-to-aarch64-memory-types`
@@ -31,16 +31,17 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2373 - Typo in spec \EFIBOOTBOOT and \EFIBOOTBOOT{machine type short-name}.EFI type | :numref:`removable-media-boot-behavior`
    2.10A | 2376 - Update the RISC-V Platforms section for more concise language | :numref:`risc-v-platforms`, :numref:`handoff-state-5`, :numref:`enabling-paging-or-alternate-translations-in-an-application-3`, :numref:`detailed-calling-convention-2`, :numref:`loongarch-platforms`
    2.10A | 2408 - Recommended PCI Device Driver Layout missing RV and LoongArch | :numref:`recommended-pci-device-driver-layout`, :numref:`pci-hot-plug-events`
+   2.10A | 2411 - Fix incorrect references in the Platform-Specific Elements section. | :numref:`platform-specific-elements`
 
 
 **Changes in previous releases**
 
-.. csv-table:: 
+.. csv-table::
    :delim: |
    :class: longtable
-   :widths: 10 58 32
+   :widths: 10 60 30
 
-   **Revision** | **Issue # / Description** | **Affected Content**
+   **Revision** | **Issue # / Description** | **Modified or Added Content**
    2.10 | 2205 - Enabling SHA-384/SHA-512 signing scheme for Authenticated Variables | :numref:`using-the-efi-variable-authentication-2-descriptor`
    2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
    2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`
@@ -85,7 +86,7 @@ Many people have contributed to the contents of this specification, including th
    :class: longtable
 
    * -   Revision
-     -   Mantis # - Description
+     -   Issue # - Description
      -   Release Date 
    * -   2.9    
      -   1866 GetInfo() of Adapter  Information Protocol should have a  provision for IHV to return no data

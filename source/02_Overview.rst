@@ -1947,7 +1947,7 @@ There are a number of elements that can be added or removed depending on the spe
 
   19. If a platform supports option ROMs from devices not permanently attached to the platform and it supports the ability to authenticate those option ROMs, then it must support the option ROM validation methods described in :ref:`network-protocols-udp-and-mtftp` and the authenticated EFI variables described in :ref:`exception-for-machine-check-init-and-nmi` .
 
-  20. If a platform includes the ability to authenticate UEFI images and the platform potentially supports more than one OS loader, it must support the methods described in :ref:`network-protocols-udp-and-mtftp`  and the authenticated UEFI variables described in :ref:`exception-for-machine-check-init-and-nmi`.
+  20. If a platform includes the ability to authenticate UEFI images and the platform potentially supports more than one OS loader, it must support the methods described in :ref:`secure-boot-and-driver-signing` and the authenticated UEFI variables described in :ref:`variable-services`.
 
   21. EBC support is no longer required as of UEFI Specification version 2.8. If an EBC interpreter is implemented, then it must produce the EFI_EBC_PROTOCOL interface.
 

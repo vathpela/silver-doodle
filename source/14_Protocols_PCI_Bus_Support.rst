@@ -4118,6 +4118,11 @@ The field values for the EFI PCI Expansion ROM Header and the PCIR Data Structur
        | 0x8664  
        | 0x01c2  
        | 0xAA64
+       | 0x5032
+       | 0x5064
+       | 0x5128
+       | 0x6232
+       | 0x6264
      - | Machine type from the PCI Driver's PE/COFF Image Header 
        | IA-32 Machine Type 
        | Itanium processor type 
@@ -4125,6 +4130,11 @@ The field values for the EFI PCI Expansion ROM Header and the PCIR Data Structur
        | X64 Machine Type  
        | ARM Machine Type  
        | ARM 64-bit Machine Type
+       | 32-bit RISC-V
+       | 64-bit RISC-V
+       | 128-bit RISC-V
+       | 32-bit LoongArch
+       | 64-bit LoongArch
    * - 0x0C
      - 2
      - | XXXX 

@@ -30,6 +30,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2369 - EFI_TABLE_HEADER Revision field cannot represent version 2.10 | :numref:`revision-numbers`, :numref:`efi-table-header`
    2.10A | 2373 - Typo in spec \EFIBOOTBOOT and \EFIBOOTBOOT{machine type short-name}.EFI type | :numref:`removable-media-boot-behavior`
    2.10A | 2376 - Update the RISC-V Platforms section for more concise language | :numref:`risc-v-platforms`, :numref:`handoff-state-5`, :numref:`enabling-paging-or-alternate-translations-in-an-application-3`, :numref:`detailed-calling-convention-2`, :numref:`loongarch-platforms`
+   2.10A | 2408 - Recommended PCI Device Driver Layout missing RV and LoongArch | :numref:`recommended-pci-device-driver-layout`, :numref:`pci-hot-plug-events`
 
 
 **Changes in previous releases**

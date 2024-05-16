@@ -10,7 +10,9 @@
 Many people have contributed to the contents of this specification, including the following:
 
   \* UEFI Specification Working Group (USWG)
+
   \* Tianocore Community Members
+
   \* Others noted in the Revision History below
 
 

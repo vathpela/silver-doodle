@@ -34,6 +34,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2376 - Update the RISC-V Platforms section for more concise language | :numref:`risc-v-platforms`, :numref:`handoff-state-5`, :numref:`enabling-paging-or-alternate-translations-in-an-application-3`, :numref:`detailed-calling-convention-2`, :numref:`loongarch-platforms`
    2.10A | 2408 - Recommended PCI Device Driver Layout missing RV and LoongArch | :numref:`recommended-pci-device-driver-layout`, :numref:`pci-hot-plug-events`
    2.10A | 2411 - Fix incorrect references in the Platform-Specific Elements section. | :numref:`platform-specific-elements`
+   2.10A | 2412 - Update references and remove extraneous text. | :numref:`pci-option-roms`
 
 
 **Changes in previous releases**

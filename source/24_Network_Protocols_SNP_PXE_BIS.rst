@@ -1867,7 +1867,7 @@ This section defines the types of filter operations that can be used with the  `
    #define EFI_PXE_BASE_CODE_UDP_OPFLAGS_ANY_DEST_PORT      0x0008
    #define EFI_PXE_BASE_CODE_UDP_OPFLAGS_USE_FILTER         0x0010
    #define EFI_PXE_BASE_CODE_UDP_OPFLAGS_MAY_FRAGMENT       0x0020
-   #define DEFAULT_TTL                                      16
+   #define DEFAULT_TTL                                      64
    #define DEFAULT_ToS                                      0
 
 

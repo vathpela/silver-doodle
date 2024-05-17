@@ -23,7 +23,7 @@ Many people have contributed to the contents of this specification, including th
    :class: longtable
    :widths: 10 60 30
 
-   **Revision** | **Issue # - Description** | **Modified or Added Content**
+   **Revision** | **Issue # - Description** | **Modified/Added Content**
    2.10A | 2016 - Compression/decompression clean up | :numref:`appendix-i-decompression-source-code-apx-i-decompression-source-code`
    2.10A | 2359 - Update the PASS_THRU_PROTOCOL to Enhance the logic for AtaPassThruGetNextPort()/AtaPassThruGetNext | :numref:`efi-ata-pass-thru-protocol-getnextdevice`
    2.10A | 2360 - Clarify that EFI_MEMORY_WB and _WT share ability attributes on AArch64 | :numref:`map-efi-cacheability-attributes-to-aarch64-memory-types`
@@ -37,6 +37,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2412 - Update references and remove extraneous text. | :numref:`pci-option-roms`
    2.10A | 2415 - Update reference links in chapters 8 and 32. | :numref:`services-runtime-services`, :numref:`clearing-the-platform-key`, :numref:`signature-database-update`, :numref:`device-signature-database-update`, :numref:`uefi-image-variable-guid-variable-name`
    2.10A | 2417 - Remove old text from the VendorTable definition for the EFI_CONFIGURATION_TABLE | :numref:`efi-configuration-table`
+   2.10A | 2421 - Update DEFAULT_TTL to IANA's default value of 64. | :numref:`filter-operations-for-udp-readwrite-functions`
 
 
 **Changes in previous releases**
@@ -46,7 +47,7 @@ Many people have contributed to the contents of this specification, including th
    :class: longtable
    :widths: 10 60 30
 
-   **Revision** | **Issue # / Description** | **Modified or Added Content**
+   **Revision** | **Issue # / Description** | **Modified/Added Content**
    2.10 | 2205 - Enabling SHA-384/SHA-512 signing scheme for Authenticated Variables | :numref:`using-the-efi-variable-authentication-2-descriptor`
    2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
    2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`

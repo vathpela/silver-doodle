@@ -753,7 +753,7 @@ The platform vendor may provide a default PKpub in the PKDefault variable descri
 Clearing The Platform Key
 #########################
 
-The platform owner clears the public half of the Platform Key (PKpub) by deleting the Platform Key variable using UEFI Runtime Service *SetVariable()*. The data buffer submitted to the *SetVariable()* must be signed with the current PKpriv;   :ref:`exception-for-machine-check-init-and-nmi` for details. The name and GUID of the Platform Key variable are specified in  :ref:`globally-defined-variables`, "Globally Defined Variables" The platform key may also be cleared using a secure platform-specific method. When platform key is cleared, the global variable SetupMode must also be updated to 1.
+The platform owner clears the public half of the Platform Key (PKpub) by deleting the Platform Key variable using UEFI Runtime Service *SetVariable()*. The data buffer submitted to the *SetVariable()* must be signed with the current PKpriv - see :ref:`variable-services` for details. The name and GUID of the Platform Key variable are specified in :ref:`globally-defined-variables`. The platform key may also be cleared using a secure platform-specific method. When the platform key is cleared, the global variable *SetupMode* must also be updated to 1.
 
 
 .. _transitioning-to-audit-mode:
@@ -785,9 +785,9 @@ The platform owner enrolls the key exchange keys by either calling *SetVariable(
 
 The authenticated UEFI variable that stores the key exchange keys (KEKs) can always be read but only be written if:
 
--   The platform is in user mode and the provided variable data is signed with the current PK\ :sub:`priv`\ ; *or* if
+-   The platform is in user mode, and the provided variable data is signed with the current PK\ :sub:`priv`\ ; *or* if
 
--   The platform is in setup mode (in this case the variable can be written without a signature validation, but the *SetVariable()* call needs to be formatted in accordance with the procedure for authenticated variables in :ref:`using-the-efi-variable-authentication-3-descriptor`)
+-   The platform is in setup mode, in which case the variable can be written without a signature validation, but the *SetVariable()* call needs to be formatted in accordance with the procedure for authenticated variables in :ref:`using-the-efi-variable-authentication-3-descriptor`.
 
 
 The name and GUID of the Key Exchange Key variable are specified in :ref:`globally-defined-variables`, "Globally Defined Variables." The platform vendor may provide a default set of Key Exchange Keys in the KEKDefault variable described in :ref:`globally-defined-variables`. If present, these keys (or a subset) may optionally be used when performing the initial enrollment of Key Exchange Keys. If any are to be used, they may be parsed from the variable and enrolled as described above.
@@ -1123,7 +1123,7 @@ Image Execution Information Table
 
 **Summary**
 
-When *AuditMode==0,* if the image’s signature is not found in the authorized database, or is found in the forbidden database, the image will not be started and instead, information about it will be placed in the EFI_IMAGE_EXECUTION_INFO_TABLE (see section 32.5.3.1).  {cross-reference needed} 
+When *AuditMode==0,* if the image’s signature is not found in the authorized database, or is found in the forbidden database, the image will not be started and instead, information about it will be placed in the EFI_IMAGE_EXECUTION_INFO_TABLE (see :ref:`image-execution-information-table`).
 
 When *AuditMode==1,* *an* *EFI_IMAGE_EXECUTION_INFO* *element is created in the* *EFI_IMAGE_EXECUTION_INFO_TABLE* *for every certificate found in the certificate table of every image that is validated.* 
 
@@ -1283,13 +1283,19 @@ The firmware and an Operating System may exchange information through the Crypto
 
    The EFI_CRYPTO_INDICATION_HASH_SHA_256 bit means SHA-256 hash algorithm.
    The EFI_CRYPTO_INDICATION_HASH_SHA_384 bit means SHA-384 hash algorithm.
-   The EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 bit means a signature algorithm defined in section 8.2 (RSASSAPKCS1-v1_5) in RFC8017. The key size is 2048 bits.
-   The EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072 bit means a signature algorithm defined in section 8.2 (RSASSAPKCS1-v1_5) in RFC8017. The key size is 3072 bits.
-   The EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072 bit means a signature algorithm defined in section 8.1 (RSASSAPSS) in RFC8017. The key size is 3072 bits.
-   The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 bit means a signature algorithm defined in section 6 (ECDSA) in FIPS 186-4. The key size is 256 bits.
-   The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 bit means a signature algorithm defined in section 6 (ECDSA) in FIPS 186-4. The key size is 384 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 bit means a signature algorithm as defined in IETF RFC8017, section 8.2 (RSASSA-PKCS1-v1_5) at 
+     https://datatracker.ietf.org/doc/html/rfc8017. The key size is 2048 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072 bit means a signature algorithm as defined in IETF RFC8017, section 8.2 (RSASSA-PKCS1-v1_5) at 
+     https://datatracker.ietf.org/doc/html/rfc8017. The key size is 3072 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072 bit means a signature algorithm as defined in IETF RFC8017, section 8.1 (RSASSAPSS) at 
+     https://datatracker.ietf.org/doc/html/rfc8017. The key size is 3072 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 bit means a signature algorithm as defined in NIST FIPS 186-4, section 6 (ECDSA) at
+     https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-4.pdf. The key size is 256 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 bit means a signature algorithm as defined in NIST FIPS 186-4, section 6 (ECDSA) at
+     https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-4.pdf. The key size is 384 bits.
 
-.. note:: The platform firmware shall balance the security and compatibility. Supporting old algorithm such as EFI_CRYPTO_INDICATION_HASH_SHA_256 and/or EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 in CryptoIndicationsSupported variable may cause insecure configuration or potential downgrade attack. These algorithms should only be used for compatibility consideration. A secure configuration should not use any deprecated algorithms.  
+.. note:: 
+   The platform firmware shall balance the security and compatibility. Supporting old algorithm such as EFI_CRYPTO_INDICATION_HASH_SHA_256 and/or EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 in CryptoIndicationsSupported variable may cause insecure configuration or potential downgrade attack. These algorithms should only be used for compatibility consideration. A secure configuration should not use any deprecated algorithms.  
 
 
 .. _uefi-image-validation:
@@ -1328,7 +1334,7 @@ An *authorized user* (for the purposes of UEFI image security) is one who posses
 Signature Database Update
 #########################
 
-The Authorized, Forbidden, Timestamp, and Recovery signature databases are stored as UEFI authenticated variables (see Variable Services in :ref:`exception-for-machine-check-init-and-nmi`) with the GUID  
+The Authorized, Forbidden, Timestamp, and Recovery signature databases are stored as UEFI authenticated variables (see :ref:`variable-services`) for the GUID.
 
 | *EFI_IMAGE_SECURITY_DATABASE_GUID* and the names 
 | *EFI_IMAGE_SECURITY_DATABASE,*
@@ -1440,7 +1446,7 @@ The security database *db* must either contain an entry with a hash value of the
 
 – C. Any entry with *SignatureListType* of *EFI_CERT_X509_GUID,* with *SignatureData* which contains a certificate with the same Issuer, Serial Number, and To-Be-Signed hash included in any certificate in the signing chain of the signature being verified.
 
-Multiple signatures are allowed to exist in the binary’s certificate table (as per PE/COFF Section "Attribute Certificate Table"). Only one hash or signature is required to be present in *db* in order to pass validation, so long as neither the hash of the binary nor any present signature is reflected in dbx.
+Multiple signatures are allowed to exist in the binary’s certificate table (as per the "Attribute Certificate Table" section of the Microsoft PE/COFF Specification). Only one hash or signature is required to be present in *db* in order to pass validation, so long as neither the hash of the binary nor any present signature is reflected in dbx.
 
 Then, based on this match or its own policy, the firmware can decide whether or not to launch the UEFI image.
 
@@ -1456,7 +1462,7 @@ Then, based on this match or its own policy, the firmware can decide whether or 
 
 #. OS Application Validates UEFI Image. An OS application determines whether the image is valid.
 
-#. UEFI Image Signature Added To Signature Database. For more information, see Signature Database Update.
+#. UEFI Image Signature Added To Signature Database. For more information, see :ref:`Signature-Database-Update`.
 
 #. End.
 
@@ -1493,27 +1499,28 @@ The device authentication flow only verifies the identity of the device and ensu
   - A device may include an old version firmware. It is not related to the device signature database. This is also be detected by the attestation. For example, the platform firmware may extend the device firmware measurement to TPM PCR. A verifier can get the device firmware information and compare it with the known good device integrity measurement.
   - In both above cases, a platform may define its own policy to perform more verification. For example, a platform may enroll a small set of known revoked certificate. Or a platform may enroll the minimal secure version number for some specific devices.
 
-.. _evice-authentication-authorized-user:
+.. _device-authentication-authorized-user:
 
 Authorized User
 ################
 
 An authorized user (for the purposes of UEFI device authentication) is one who possesses a platform key (PKpriv). This key is used to sign updates to the device signature databases.
 
-.. _device-signature-database-updated:
+.. _device-signature-database-update:
 
 Device Signature Database Update
 #################################
 
-The Authorized device signature databases are stored as UEFI authenticated variables (see Variable Services in Section 8.1.1) with the GUID EFI_DEVICE_SECURITY_DATABASE_GUID.
+The Authorized device signature databases are stored as UEFI authenticated variables (see :ref:`variable-services`) for the GUID EFI_DEVICE_SECURITY_DATABASE_GUID.
 
 These authenticated UEFI variables that store the device signature databases (devdb) can always be read but can only be written if:
 
   - The platform is in user mode and the provided variable data is signed with the private half of the platform private key (PKpriv); or if
-  - The platform is in setup mode (in this case the variables can be written without a signature validation, but the SetVariable() call needs to be formatted in accordance with the procedure for authenticated variables in Section 8.2.1) 
+  - The platform is in setup mode (in this case the variables can be written without a signature validation, but the SetVariable() call needs to be formatted in accordance with the procedure for authenticated variables in the  :ref:`using-the-efi-variable-authentication-3-descriptor` section.
 
-The platform vendor may provide a default set of entries for the Signature Database in the devdbDefault variable described in Section 3.3.
-The flow to update the device signature database (devdb) is exactly same as the flow to update the image signature databases, which is described in Section 32.5.3.
+The platform vendor may provide a default set of entries for the Signature Database in the devdbDefault variable described in the :ref:`globally-defined-variables` section.
+
+The flow to update the device signature database (devdb) is exactly same as the flow to update the image signature databases, which is described in the :ref:`signature-database-update` section.
 
 
 .. _secure-boot-and-driver-signing-code-definitions:
@@ -1558,7 +1565,7 @@ Constants used for UEFI signature database variable access.
 
 -  The *EFI_IMAGE_SECURITY_DATABASE_GUID* and *EFI_IMAGE_SECURITY_DATABASE3* are used to retrieve and change the authorized recovery signature database.
 
--  Firmware shall support the *EFI_VARIABLE_APPEND_WRITE* flag () :ref:`exception-for-machine-check-init-and-nmi` ) for the UEFI signature database variables.
+-  Firmware shall support the *EFI_VARIABLE_APPEND_WRITE* flag (:ref:`variable-services`) for the UEFI signature database variables.
 
 -  The signature database variables db, dbt, dbx, and dbr must be stored in tamper-resistant non-volatile storage.
 
@@ -1587,7 +1594,7 @@ Constants used for UEFI device signature database variable access.
 
 - The EFI_DEVICE_SECURITY_DATABASE_GUID and EFI_DEVICE_SECURITY_DATABASE are used to retrieve and change the authorized device signature database.
 
-- Firmware shall support the EFI_VARIABLE_APPEND_WRITE flag (see Section 8.1.1) for the UEFI device signature database variables.
+- Firmware shall support the EFI_VARIABLE_APPEND_WRITE flag (see :ref:`variable-services`) for the UEFI device signature database variables.
 
 - The device signature database variable dbdev must be stored in tamper-resistant nonvolatile storage.
 

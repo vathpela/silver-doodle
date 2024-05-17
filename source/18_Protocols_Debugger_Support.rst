@@ -110,7 +110,9 @@ InvalidateInstructionCache
   
 Refer to the Microsoft PE/COFF Specification revision 6.2 or later for *IMAGE_FILE_MACHINE* definitions.
 
-**Note:**  At the time of publication of this specification, the latest   revision of the PE/COFF specification was 6.2. The   definition of *IMAGE_FILE_MACHINE* _EBC is not included in   revision 6.2 of the PE/COFF specification. It will be added   in a future revision of the PE/COFF specification.
+.. note::
+   The definition of IMAGE_FILE_MACHINE_EBC is not included in revision 6.2 of the PE/COFF specification. It can be found in an article about the PE/COFF format at https://learn.microsoft.com/en-us/windows/win32/debug/pe-format
+
 
 .. code-block::   
 

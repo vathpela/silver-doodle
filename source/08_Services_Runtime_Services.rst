@@ -21,7 +21,7 @@ The rest of this section discusses individual functions. Runtime Services fall i
 
 -  Runtime Rules and Restrictions ( :ref:`runtime-services-rules-and-restrictions`)
 
--  Variable Services ( :ref:`exception-for-machine-check-init-and-nmi`)
+-  Variable Services ( :ref:`variable-services`)
 
 -  Time Services ( :ref:`time-services`)
 

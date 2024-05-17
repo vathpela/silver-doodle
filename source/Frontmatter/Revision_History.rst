@@ -37,7 +37,6 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2412 - Update references and remove extraneous text. | :numref:`pci-option-roms`
    2.10A | 2415 - Update reference links in chapters 8 and 32. | :numref:`services-runtime-services`, :numref:`clearing-the-platform-key`, :numref:`signature-database-update`, :numref:`device-signature-database-updated`, :numref:`uefi-image-variable-guid-variable-name`
 
-device-signature-database-updated
 
 **Changes in previous releases**
 

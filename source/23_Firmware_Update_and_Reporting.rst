@@ -345,9 +345,9 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
    * - EFI_SUCCESS
      - The image information was successfully returned.
    * - EFI_BUFFER_TOO_SMALL
-     - The *ImageInfo* buffer was too small. The current buffer size needed to hold the image(s) information is returned in *ImageInfoSize.*
+     - The *ImageInfo* buffer was too small. The current buffer size needed to hold the image(s) information is returned in *\*ImageInfoSize.*
    * - EFI_INVALID_PARAMETER
-     - *ImageInfoSize* is not too small and *ImageInfo* is NULL.
+     - *\*ImageInfoSize* is not too small and *ImageInfo* is NULL.
    * - EFI_INVALID_PARAMETER
      - *\*ImageInfoSize* is non-zero and *DescriptorVersion* is *NULL*.
    * - EFI_INVALID_PARAMETER
@@ -359,7 +359,7 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
    * - EFI_INVALID_PARAMETER
      - *\*ImageInfoSize* is non-zero and *PackageVersionName* is *NULL*.
    * - EFI_INVALID_PARAMETER
-     - *ImageInfoSize* is NULL.
+     - *\*ImageInfoSize* is NULL.
    * - EFI_DEVICE_ERROR
      - Valid information could not be returned. Possible corrupted image.
 

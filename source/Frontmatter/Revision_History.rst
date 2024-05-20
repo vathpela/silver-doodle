@@ -39,6 +39,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2417 - Remove old text from the VendorTable definition for the EFI_CONFIGURATION_TABLE | :numref:`efi-configuration-table`
    2.10A | 2421 - Update DEFAULT_TTL to IANA's default value of 64. | :numref:`filter-operations-for-udp-readwrite-functions`
    2.10A | 2428 - Update Status Codes Returned for EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImageInfo() | :numref:`efi-firmware-mamagement-protocol-getimageinfo`
+   2.10A | 2438 - Wrong Text Device Node for NVDIMM Namespace path | :numref:`device-node-table`
 
 
 **Changes in previous releases**

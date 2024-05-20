@@ -5046,7 +5046,8 @@ This section describes the various types of option parameter values.
        | DnsServerIp is optional. It is the IP address of DNS server.
    * - | Type: 3 (Messaging Device Path)
        | SubType: 32 (NVDIMM Service)
-     - | RestService(RestExServiceType, AccessMode)
+     - | NVDIMM(UUID)
+       | Namespace Unique Identifier UUID
    * - | Type: 3 (Messaging Device Path)
        | SubType: 33 (REST Service)
      - | RestService(RestExServiceType, AccessMode)

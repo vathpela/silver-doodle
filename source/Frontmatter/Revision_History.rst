@@ -40,7 +40,8 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2421 - Update DEFAULT_TTL to IANA's default value of 64. | :numref:`filter-operations-for-udp-readwrite-functions`
    2.10A | 2428 - Update Status Codes Returned for EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImageInfo() | :numref:`efi-firmware-mamagement-protocol-getimageinfo`
    2.10A | 2438 - Wrong Text Device Node for NVDIMM Namespace path | :numref:`device-node-table`
-
+   2.10A | 2439 - Include ACPI Device Path Subtype 4 for NVDIMM Device | :numref:`device-node-table`
+   
 
 **Changes in previous releases**
 

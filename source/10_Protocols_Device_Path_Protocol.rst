@@ -4691,6 +4691,10 @@ This section describes the various types of option parameter values.
      - | AcpiAdr(DisplayDevice[, DisplayDevice...])    
        | 
        | The *DisplayDevice* parameter is an Integer. There may be one or more, separated by a comma.
+   * - | Type: 2 (ACPI Device Path) 
+       | SubType: 4 (ACPI NVDIMM Device Path)
+     - | NvdimmAcpiAdr(NFIT Device Handle)
+       | The NFIT Device Handle is an integer, the _ADR of the NVDIMM device
    * - | Type: 3 MessagingPath    (when subtype is not recognized)
      - | Msg(*subtype, data*) 
        |   

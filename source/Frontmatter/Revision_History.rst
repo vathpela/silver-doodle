@@ -41,6 +41,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2428 - Update Status Codes Returned for EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImageInfo() | :numref:`efi-firmware-mamagement-protocol-getimageinfo`
    2.10A | 2438 - Wrong Text Device Node for NVDIMM Namespace path | :numref:`device-node-table`
    2.10A | 2439 - Include ACPI Device Path Subtype 4 for NVDIMM Device | :numref:`device-node-table`
+   2.10A | 2445 - Fix typos and other cleanup | :numref:`removable-media-boot-behavior`, :numref:`delivery-of-capsules-via-file-on-mass-storage-device`, :numref:`EFI_DEBUG_SUPPORT_PROTOCOL`, :numref:`efi-dhcp6-protocol-parse`
    
 
 **Changes in previous releases**

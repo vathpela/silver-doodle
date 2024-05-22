@@ -2911,7 +2911,7 @@ This
 
 **Description**
 
-The *Stop* () function is used to stop the DHCPv6 S.A.R.R process. If this function is called successfully, all the IPv6 addresses of the configured IA will be released and the state of the configured IA will be transferred to *Dhcp6Init.*
+The *Stop()* function is used to stop the DHCPv6 S.A.R.R. process. If this function is called successfully, all the IPv6 addresses of the configured IA will be released and the state of the configured IA will be transferred to *Dhcp6Init.*
 
 
 **Status Codes Returned**
@@ -2956,16 +2956,16 @@ Parse the option data in the DHCPv6 packet.
 **Parameters**
 
 This
-  Pointer to the *EFI_DHCP6_PROTOCOL i* nstance.
+  Pointer to the *EFI_DHCP6_PROTOCOL* instance.
 
 Packet
-  \Pointer to packet to be parsed. Type *EFI_DHCP6_PACKET* is defined in *EFI_DHCP6_PROTOCOL.GetModeData().*
+  Pointer to packet to be parsed. Type *EFI_DHCP6_PACKET* is defined in ``EFI_DHCP6_PROTOCOL.GetModeData()``.
 
 OptionCount
   On input, the number of entries in the PacketOptionList. On output, the number of DHCPv6 options in the Packet.
 
 PacketOptionList
-  List of pointers to the DHCPv6 options in the *Packet.* Type *EFI_DHCP6_PACKET_OPTION* is defined in *EFI_DHCP6_PROTOCOL.Config* ure(). The *OpCode* and *OpLen* in *EFI_DHCP6_PACKET_O* PTION are both stored in network byte order.
+  List of pointers to the DHCPv6 options in the Packet. Type *EFI_DHCP6_PACKET_OPTION* is defined in ``EFI_DHCP6_PROTOCOL.Configure()``. The *OpCode* and *OpLen* in *EFI_DHCP6_PACKET_OPTION* are both stored in network byte order.
 
 
 **Description**

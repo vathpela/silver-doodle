@@ -781,7 +781,7 @@ The format of the file system specified is contained in  :ref:`file-system-forma
 Removable Media Boot Behavior
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-To generate a file name when none is present in the *FilePath* , the firmware must append a default file name in the form ``\EFI\BOOT\BOOT{machine type short-name}.EFI`` where machine type short-name defines a PE32+ image format architecture. Each file only contains one UEFI image type, and a system may support booting from one or more images types.  :ref:`uefi-image-types` lists the UEFI image types.
+To generate a file name when none is present in the FilePath, the firmware must append a default file name in the form ``\EFI\BOOT\BOOT{machine type short-name}.EFI`` where machine type short-name defines a PE32+ image format architecture. Each file only contains one UEFI image type, and a system may support booting from one or more images types.  See :numref:`uefi-image-types` for a list of the UEFI image types.
 
 .. list-table:: UEFI Image Types
    :widths: 30 30 30
@@ -823,9 +823,10 @@ To generate a file name when none is present in the *FilePath* , the firmware mu
      - 0x6264
 
 
-**Note**: *The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
+..Note: 
+  The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
 
-Media may support multiple architectures by simply having a ``\EFI\BOOT\BOOT{machine type short-name}.EFI`` file of each possible machine type.
+Media may support multiple architectures by simply having a file ``\EFI\BOOT\BOOT{machine type short-name}.EFI`` for each possible machine type.
 
 
 .. _boot-via-the-load-file-protocol:

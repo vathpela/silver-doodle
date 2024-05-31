@@ -1294,8 +1294,7 @@ The firmware and an Operating System may exchange information through the Crypto
    The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 bit means a signature algorithm as defined in NIST FIPS 186-4, section 6 (ECDSA) at
      https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-4.pdf. The key size is 384 bits.
 
-.. note:: 
-   The platform firmware shall balance the security and compatibility. Supporting old algorithm such as EFI_CRYPTO_INDICATION_HASH_SHA_256 and/or EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 in CryptoIndicationsSupported variable may cause insecure configuration or potential downgrade attack. These algorithms should only be used for compatibility consideration. A secure configuration should not use any deprecated algorithms.  
+**Note:** The platform firmware shall balance security and compatibility. A secure configuration should not use any deprecated algorithms.  
 
 
 .. _uefi-image-validation:

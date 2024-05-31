@@ -228,10 +228,8 @@ Data
    #define EFI_VARIABLE_HARDWARE_ERROR_RECORD                  0x00000008 \  
    //This attribute is identified by the mnemonic 'HR' elsewhere  
    //in this specification.  
-   #define EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS             0x00000010  
-   //NOTE: EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is deprecated  
-   //and should be considered reserved.  
-   #define EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS \0x00000020  
+   Reserved                                                    0x00000010   
+   #define EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS  0x00000020  
    #define EFI_VARIABLE_APPEND_WRITE                           0x00000040  
    #define EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS          0x00000080  
    //This attribute indicates that the variable payload begins  
@@ -246,7 +244,7 @@ Each vendor may create and manage its own variables without the risk of name con
 
 If the *Data* buffer is too small to hold the contents of the variable, the error *EFI_BUFFER_TOO_SMALL* is returned and DataSize is set to the required buffer size to obtain the data.
 
-The EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS and the EFI_VARIABLE\_ AUTHENTICATED_WRITE_ACCESS attributes may both be set in the returned *Attributes* bitmask parameter of a GetVariable() call, though it should be noted that the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS attribute is deprecated and should no longer be used. The EFI_VARIABLE_APPEND_WRITE attribute will never be set in the returned *Attributes* bitmask parameter. 
+The EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS may be set in the returned *Attributes* bitmask parameter of a GetVariable() call. The EFI_VARIABLE_APPEND_WRITE attribute will never be set in the returned *Attributes* bitmask parameter. 
 
 Variables stored with the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS attribute set will return metadata in addition to variable data when GetVariable() is called. If a GetVariable() call indicates that this attribute is set, the GetVariable() payload must be interpreted according to the metadata headers. In addition to the headers described in SetVariable(), the following header is used to indicate what certificate may be currently associated with a variable.
 
@@ -438,33 +436,6 @@ Data
 
 .. code-block::
 
-   //******************************************************
-   // Variable Attributes
-   //******************************************************
-
-   // NOTE: This interface is deprecated and should no longer be
-   used!
-   //
-   // EFI_VARIABLE_AUTHENTICATION descriptor
-   //
-   // A counter-based authentication method descriptor template
-   //
-   typedef struct {
-     UINT64                       MonotonicCount;
-     WIN_CERTIFICATE_UEFI_GUID    AuthInfo;
-   } EFI_VARIABLE_AUTHENTICATION;
-  
-         
-
-MonotonicCount
-  Included in the signature of AuthInfo. Used to ensure freshness/no replay. Incremented during each "Write" access.
-
-AuthInfo
-  Provides the authorization for the variable access. It is a signature across the variable data and the Monotonic Count value. Caller uses Private key that is associated with a public key that has been provisioned via the key exchange.
-
-
-.. code-block::
-
    //
    // EFI_VARIABLE_AUTHENTICATION_2 descriptor
    //
@@ -475,12 +446,12 @@ AuthInfo
      WIN_CERTIFICATE_UEFI_GUID     AuthInfo;
    } EFI_VARIABLE_AUTHENTICATION_2;
 
-
 TimeStamp
   Time associated with the authentication descriptor. For the *TimeStamp* value, components *Pad1*, *Nanosecond*, *TimeZone*, *Daylight* and *Pad2* shall be set to 0. This means that the time shall always be expressed in GMT.
 
 AuthInfo
   Provides the authorization for the variable access. Only a *CertType* of EFI_CERT_TYPE_PKCS7_GUID is accepted.
+
 
 .. code-block::
 
@@ -537,6 +508,7 @@ NonceSize
 Nonce (Not a formal structure member)
   Unique, random value that guarantees a signed payload cannot be shared between multiple machines or machine families. On SetVariable(), if the Nonce field is all 0’s, the host machine will try to use an internally generated random number. Will return *EFI_UNSUPPORTED* if not possible. Also, on SetVariable() if the variable already exists and the nonce is identical to the current nonce, will return EFI_INVALID_PARAMETER.
 
+
 **Description**
 
 Variables are stored by the firmware and may maintain their values across power cycles. Each vendor may create and manage its own variables without the risk of name conflicts by using a unique *VendorGuid*.
@@ -559,9 +531,7 @@ The Attributes have the following usage rules:
 
 -  Setting a data variable with no access attributes causes it to be deleted.
 
--   EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is deprecated and should not be used. Platforms should return EFI_UNSUPPORTED if a caller to SetVariable() specifies this attribute.
-
--  Unless the EFI_VARIABLE_APPEND_WRITE, EFI_VARIABLE_TIME_BASED_AUTHENTICATED _WRITE_ACCESS, or EFI_VARIABLE_ENHANCED_AUTHENTICATED_WRITE_ACCESS attribute is set, setting a data variable with zero *DataSize* specified, causes it to be deleted.
+-  Unless the EFI_VARIABLE_APPEND_WRITE, EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS, or EFI_VARIABLE_ENHANCED_AUTHENTICATED_WRITE_ACCESS attribute is set, setting a data variable with zero *DataSize* specified, causes it to be deleted.
 
 -  Runtime access to a data variable implies boot service access. Attributes that have EFI_VARIABLE_RUNTIME_ACCESS set must also have EFI_VARIABLE_BOOTSERVICE_ACCESS set. The caller is responsible for following this rule.
 
@@ -915,54 +885,6 @@ For variables with the GUID EFI_IMAGE_SECURITY_DATABASE_GUID (i.e. where the dat
 The firmware shall associate the new timestamp with the updated value (in the case when the EFI_VARIABLE_APPEND_WRITE attribute is set, this only applies if the new TimeStamp value is later than the current timestamp associated with the variable).
 
 If the variable did not previously exist, and is not one of the variables listed in step 3 above, then firmware shall associate the signer's public key with the variable for future verification purposes.
-
-
-
-
-.. _using-the-efi-variable-authentication-descriptor:
-
-Using the EFI_VARIABLE_AUTHENTICATION descriptor
-################################################
-
-**NOTE**:  *This interface is deprecated and should no longer be used! It will be removed from future versions of the spec*.
-
-When the attribute EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is set, but the EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS is not set (i.e. when the EFI_VARIABLE_AUTHENTICATION descriptor s used), then the* *Data* buffer shall begin with an instance of the authentication descriptor *AuthInfo* prior to the data payload and *DataSize* should reflect the data and descriptor size. The authentication descriptor is not part of the variable data and is not returned by the subsequent calls to *GetVariable*. The caller shall digest the Monotonic Count value and the associated data for the variable update using the SHA-256 1-way hash algorithm. The ensuing the 32-byte digest will be signed using the private key associated w/ the public 2048-bit RSA key *PublicKey* described in the EFI_CERT_BLOCK_RSA_2048_SHA256 structure.
-
-The WIN_CERTIFICATE shall be used to describe the signature of the variable \*Data. In addition, the signature will also include the MonotonicCount value to guard against replay attacks. The MonotonicCount value must be increased by the caller prior to an update of the \*Data* when the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is set.
-
-From the EFI_CERT_BLOCK_RSA_2048_SHA256, the *HashType* will be EFI_SHA256_HASH* and the ANYSIZE_ARRAY of *Signature* will be 256.The WIN_CERTIFICATE_PKCS1_15 could have been used but was not for the following reason: There are possibly various different principals to create authenticated variables, so the public key corresponding to a given principal is added to the *EFI_CERT_BLOCK_RSA_2048_SHA256* within the WIN_CERTIFICATE. This does not lend cryptographic value so much as it provides something akin to a handle for the platform firmware to use during its verification operation.
-
-The *MonotonicCount* value must be strictly greater for each successive variable update operation. This allows for ensuring freshness of the update operation and defense against replay attacks (i.e., if someone had the value of a former *AuthInfo*, such as a Man-in-the-Middle they could not re-invoke that same update session). For maintenance, the party who initially provisioned the variable (i.e., caller of SetVariable) and set the monotonic count will have to pass the credential (key-pair and monotonic count) to any party who is delegated to make successive updates to the variable with the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS set. This 3-tuple of {public key, private key, monotonic count} becomes part of the management metadata for these access-controlled items. 
-
-The responsibility of the caller that invokes the SetVariable() service with the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS attribute will do the following prior to invoking the service:
-
--   Update the Monotonic Count value.
-
--   Hash the variable contents (Data, Size, Monotonic count) using the *HashType* in the *AuthInfo* structure.
-
--   Sign the resultant hash of above step using a caller private key and create the digital signature *Signature*. Ensure that the public key associated with signing private key is in the *AuthInfo* structure.
-
--   Invoke SetVariables with *EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS* attribute set. 
-
-The responsibility of the firmware that implements the SetVariable() service and supports the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS attribute will do the following in response to being called:
-
--  The first time it uses SetVariable with the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS attribute set. Use the public key in the *AuthInfo* structure for subsequent verification.
-
--  Hash the variable contents (Data, Size, Monotonic count) using the *HashType* in the *AuthInfo* structure.
-
--  Compare the public key in the *AuthInfo* structure with the public key passed in on the first invocation.
-
--  Verify the digital signature *Signature* of the signed hash using the stored public key associated with the variable.
-
--  Compare the verification of the signature with the instance generated by the caller
-
--  If comparison fails, return EFI_SECURITY_VIOLATION. 
-
--  Compare the new monotonic count and ensure that it is greater than the last SetVariable operation with the EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS attribute set.
-
--  If new monotonic count is not strictly greater, then return EFI_SECURITY_VIOLATION.
-
-**NOTE**: *Special processing by SetVariable() for Secure Boot variables and the Platform Key is defined in* :ref:`firmware-os-key-exchange-creating-trust-relationships`.
 
 
 .. _hardware-error-record-persistence:

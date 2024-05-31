@@ -7253,13 +7253,11 @@ Free
 
    // Constants for Flags field
    #define EFI_NVDIMM_LABEL_FLAGS_ROLABEL         0x00000001
-   #define EFI_NVDIMM_LABEL_FLAGS_LOCAL           0x00000002
+   #define EFI_NVDIMM_LABEL_FLAGS_LOCAL           0x00000002                                       
    #define EFI_NVDIMM_LABEL_FLAGS_SPACOOKIE_BOUND 0x00000010
 
-   // This reserved flag is utilized on older implementations
-   // and has been deprecated. Do not use
-   #define EFI_NVDIMM_LABEL_FLAGS_RESERVED        0x00000004
-   #define EFI_NVDIMM_LABEL_FLAGS_UPDATING        0x00000008
+   Reserved                                       0x00000004
+   Reserved                                       0x00000008
 
    typedef struct EFI_NVDIMM_LABEL{
      EFI_GUID      Uuid;

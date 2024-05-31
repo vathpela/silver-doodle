@@ -42,6 +42,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2438 - Wrong Text Device Node for NVDIMM Namespace path | :numref:`device-node-table`
    2.10A | 2439 - Include ACPI Device Path Subtype 4 for NVDIMM Device | :numref:`device-node-table`
    2.10A | 2445 - Fix typos and other cleanup | :numref:`removable-media-boot-behavior`, :numref:`delivery-of-capsules-via-file-on-mass-storage-device`, :numref:`EFI_DEBUG_SUPPORT_PROTOCOL`, :numref:`efi-dhcp6-protocol-parse`
+   2.10A | 2456 - Remove deprecated content | various content and references in spec
    
 
 **Changes in previous releases**

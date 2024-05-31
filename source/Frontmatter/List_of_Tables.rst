@@ -478,7 +478,6 @@
 **Appendix O**
 
 - :numref:`uefi-table-structure-apx-o-uefi-acpi-table` :ref:`uefi-table-structure-apx-o-uefi-acpi-table`
-- :numref:`smm-communication-acpi-table-apx-o-uefi-acpi-table` :ref:`smm-communication-acpi-table-apx-o-uefi-acpi-table`
 
 **Appendix P**
 

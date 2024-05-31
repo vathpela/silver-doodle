@@ -782,52 +782,6 @@ RuntimeServicesSupported
 The address reported in the EFI configuration table entry of this type will be referenced as physical and will not be fixed up when   transitioning from preboot to runtime phase.
 
 
-.. _efi-properties-table-deprecated:
-
-EFI_PROPERTIES_TABLE (deprecated)
-#################################
-
-.. note:: This table is deprecated and should no longer be used! It will be removed from future versions of the specification.  EFI_MEMORY_ATTRIBUTES_TABLE described below provides alternative mechanism to implement runtime memory protection.
-
-This table is published if the platform meets some of the construction requirements listed in the *MemoryProtectionAttributes* .
-
-.. code-block:: 
-
-   typedef struct {
-     UINT32         Version;
-     UINT32         Length;
-     UINT64         MemoryProtectionAttribute;
-   }   EFI_PROPERTIES_TABLE;
-
-Version
-  This is revision of the table. Successive version may populate additional bits and growth the table length. In the case of the latter, the *Length* field will be adjusted appropriately
-
-.. code-block:: 
-
-   #define EFI_PROPERTIES_TABLE_VERSION 0x00010000
-
-Length
-  This is the size of the entire EFI_PROPERTIES_TABLE  structure, including the version. The initial version will be  of length 16.
-
-MemoryProtectionAttribute
-  This field is a bit mask. Any bits not defined shall be considered reserved. A set bit means that the underlying firmware has been constructed responsive to the given  property.
-
-
-.. code-block:: 
-
-   //
-   // Memory attribute (Not defined bits are reserved)
-   //
-   #define EFI_PROPERTIES_RUNTIME_MEMORY_PROTECTION_NON_EXECUTABLE_PE_DATA     0x1 
-   \
-     // BIT 0 - description - implies the runtime data is separated     from the code
-
-
-This bit implies that the UEFI runtime code and data sections of the executable image are separate and must be aligned as specified in   :ref:`calling-conventions` . This bit also implies that the data pages do not have any executable code.
-
-It is recommended not to use this attribute, especially for implementations that broke the runtime code memory map descriptors into the underlying code and data sections within UEFI modules. This splitting causes interoperability issues with operating systems that invoke *SetVirtualAddress()* without realizing that there is a relationship between these runtime descriptors.
-
-
 .. _efi-memory-attributes-table:
 
 EFI_MEMORY_ATTRIBUTES_TABLE

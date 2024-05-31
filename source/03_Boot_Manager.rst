@@ -571,12 +571,6 @@ To prevent name collisions with possible future globally defined variables, othe
    * - Key####
      - NV, BS, RT
      - Describes hot key relationship with a Boot#### load option.
-   * - Lang
-     - NV, BS, RT
-     - The language code that the system is configured for. This value is deprecated.
-   * - LangCodes
-     - BS, RT
-     - The language codes that the firmware supports. This value is deprecated.
    * - OsIndications
      - NV, BS, RT
      - Allows the OS to request the firmware to enable certain features and to take certain actions.
@@ -623,13 +617,9 @@ To prevent name collisions with possible future globally defined variables, othe
      - BS, RT
      - Whether the system is configured to use only vendor-provided keys or not. Should be treated as read-only.
 
-The *PlatformLangCodes* variable contains a null- terminated ASCII string representing the language codes that the firmware can support. At initialization time the firmware computes the supported languages and creates this data variable. Since the firmware creates this value on each initialization, its contents are not stored in nonvolatile memory. This value is considered read-only. *PlatformLangCodes* is specified in Native RFC 4646 format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`. *LangCodes* is deprecated and may be provided for backwards compatibility.
+The *PlatformLangCodes* variable contains a null- terminated ASCII string representing the language codes that the firmware can support. At initialization time the firmware computes the supported languages and creates this data variable. Since the firmware creates this value on each initialization, its contents are not stored in nonvolatile memory. This value is considered read-only. *PlatformLangCodes* is specified in Native RFC 4646 format. See :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`.
 
-The *PlatformLang* variable contains a null- terminated ASCII string language code that the machine has been configured for. This value may be changed to any value supported by *PlatformLangCodes*. If this change is made in the preboot environment, then the change will take effect immediately. If this change is made at OS runtime, then the change does not take effect until the next boot. If the language code is set to an unsupported value, the firmware will choose a supported default at initialization and set *PlatformLang* to a supported value. *PlatformLang* is specified in Native RFC 4646 array format.  :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays` . *Lang* is deprecated and may be provided for backwards compatibility.
-
-*Lang* has been deprecated. If the platform supports this variable, it must map any changes in the *Lang* variable into *PlatformLang* in the appropriate format.
-
-*Langcodes* has been deprecated. If the platform supports this variable, it must map any changes in the *Langcodes* variable into *PlatformLang* in the appropriate format.
+The *PlatformLang* variable contains a null- terminated ASCII string language code that the machine has been configured for. This value may be changed to any value supported by *PlatformLangCodes*. If this change is made in the preboot environment, then the change will take effect immediately. If this change is made at OS runtime, then the change does not take effect until the next boot. If the language code is set to an unsupported value, the firmware will choose a supported default at initialization and set *PlatformLang* to a supported value. *PlatformLang* is specified in Native RFC 4646 array format. See :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`.
 
 The *Timeout* variable contains a binary *UINT16* that supplies the number of seconds that the firmware will wait before initiating the original default boot selection. A value of 0 indicates that the default boot selection is to be initiated immediately on boot. If the value is not present, or contains the value of 0xFFFF then firmware will wait for user input before booting. This means the default boot selection is not automatically started by the firmware.
 
@@ -823,8 +813,8 @@ To generate a file name when none is present in the FilePath, the firmware must 
      - 0x6264
 
 
-..Note: 
-  The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
+.. Note:: 
+   The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
 
 Media may support multiple architectures by simply having a file ``\EFI\BOOT\BOOT{machine type short-name}.EFI`` for each possible machine type.
 

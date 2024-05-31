@@ -123,7 +123,7 @@ The high-level organization of this specification is as follows:
        | • Decompression Source Code for an implementation of the EFI Decompression Algorithm.
        | • The EFI Byte Code Virtual Machine Opcode List provides a summary of the corresponding instruction set.
        | • Alphabetic Function Lists identify all UEFI interface functions alphabetically.
-       | • EFI 1.10 Protocol Changes and Depreciation List identifies the Protocol, GUID, and revision identifier name changes and the deprecated protocols compared to the EFI Specification 1.10.
+       | • EFI 1.10 Protocol Changes identifies the Protocol, GUID, and revision identifier name changes compared to the EFI Specification 1.10.
        | • Formats: Language Codes and Language Code Arrays list the formats for language codes and language code arrays.
        | • The Common Platform Error Record describes the common platform error record format for representing platform hardware errors.
        | • The UEFI ACPI Data Table defines the UEFI ACPI table format.

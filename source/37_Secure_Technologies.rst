@@ -311,23 +311,6 @@ $$$$$$$$$$$$$$$$$$$
 
 The following table gives the *EFI_GUID* for standard hash algorithms and the corresponding ASN.1 OID (Object Identifier):
 
-**NOTE**: *Use of the following algorithms with EFI_HASH_PROTOCOL is
-deprecated*.
-
--  EFI_HASH_ALGORITHM_SHA1_GUID
-
--  EFI_HASH_ALGORITHM_SHA224_GUID
-
--  EFI_HASH_ALGORITHM_SHA256_GUID
-
--  EFI_HASH_ALGORITHM_SHA384_GUID
-
--  EFI_HASH_ALGORITHM_SHA512_GUID
-
--  EFI_HASH_ALGORTIHM_MD5_GUID
-
-
-
 .. list-table:: EFI Hash Algorithms
    :name: efi-hash-algorithms-1
    :widths: 15 45 45
@@ -344,7 +327,7 @@ deprecated*.
      - *id-sha256 OBJECT IDENTIFIER ::= { joint-iso-itu-t (2) country (16) us (840) organization (1) gov (101) csor (3) nistalgorithm (4) hashalgs (2) 1}*
 
 
-**NOTE**: *For the* EFI_HASH_ALGORITHM_SHA1_NOPAD_GUID *and the*  EFI_HASH_ALGORITHM_SHA256_NOPAD_GUID, *the following apply*:
+**Note**: For the EFI_HASH_ALGORITHM_SHA1_NOPAD_GUID and the EFI_HASH_ALGORITHM_SHA256_NOPAD_GUID, the following apply:
 
 -  The *EFI_HASH_PROTOCOL.Hash()* function does not perform padding of message data for these algorithms. Hence, *MessageSize* shall always be an integer multiple of the *HashAlgorithm* block size, and the final supplied *Message* in a sequence of invocations shall contain caller-provided padding. This will ensure that the final *Hash* output will be the correct hash of the provided message(s).
 
@@ -412,7 +395,7 @@ $$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-This protocol describes hashing functions for which the algorithm-required message padding and finalization are performed by the supporting driver. In previous versions of the specification, the algorithms supported by *EFI_HASH2_PROTOCOL* were also available for use with *EFI_HASH_PROTOCOL* but this usage has been deprecated.
+This protocol describes hashing functions for which the algorithm-required message padding and finalization are performed by the supporting driver. 
 
 
 **GUID**

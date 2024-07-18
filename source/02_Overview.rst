@@ -943,6 +943,24 @@ Mixed attribute mappings within a larger page are not allowed.
 .. note::
    This constraint allows a 64K paged based Operating System to safely map runtime services memory.
 
+
+Platform firmware must not return allocations outside of the 48-bit addressable range of memory unless:
+
+    1. that range is completely exhausted, or
+    2. that was explicitly requested via the AllocateAddress allocation type.
+
+If either of the above conditions occurs, an OS that lacks support for addresses wider than 48-bit may malfunction.
+
+.. note::
+   Platform firmware may need to allocate memory at a specific address in order to satisfy a platform-specific requirement. That behaviour is allowed by the constraints above.
+
+.. note::
+   The exception 1) above accommodates systems that have less memory, in the 48-bit addressable range, than what is required for proper system operation. The exception allows firmware to remain compliant when only memory above the 48-bit addressable range is available for allocation.
+
+.. note::
+   Systems that support FEAT_LPA/FEAT_LVA, but not FEAT_LPA2, are unable to map memory outside the 48-bit addressable range when using 4K pages. Thus, the platform firmware cannot map memory outside the 48-bit addressable range while remaining UEFI compliant. On those systems, any allocation outside the 48-bit addressable range is forbidden, even in the two scenarios listed above.
+
+
 For an operating system to use any runtime services, Runtime services must:
 
   \*  Support calls from either the EL1 or the EL2 exception levels.

@@ -27,6 +27,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2365 - New Memory Attribute for hot plug | :numref:`efi-boot-services-getmemorymap`
    2.11 | 2371 - Correct the description of EFI_KMS_PROTOCOL.DeleteKey(), KeyDescriptors | :numref:`efi-key-management-service-protocol`, :numref:`efi-kms-protocol-deletekey`
    2.11 | 2384 - Mandate the UEFI Arm implementation to allocate pages from the 48-bit address range first | :numref:`aarch64-platforms`
+   2.11 | 2386 - EFI_RNG_PROTOCOL Describe the DRBG algorithm used in the Arm RNDR instruction | :numref:`efi-rng-algorithm-definitions`
    
 
 **Changes in previous releases**

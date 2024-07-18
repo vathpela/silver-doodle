@@ -1061,7 +1061,7 @@ KeyIdVariableLenSupported
 
   **FALSE** if a fixed length key identifier is supported.
 
-KeyIdMaxLen 
+KeyIdMaxSize
   If KeyIdVariableLenSupported is **TRUE**, this is the maximum supported key identifier length in bytes. Otherwise this is the fixed length of key identifier supported. Key ids shorter than the fixed length will be padded on the right with blanks.
 
 KeyFormatsCount
@@ -1083,7 +1083,7 @@ KeyAttributeIdStringTypes
   The key attribute identifier string type(s) supported by the KMS service. If key attributes are not supported, this field will be set to *EFI_KMS_DATA_TYPE_NONE.* Otherwise, it will be set to the inclusive ‘OR’ of all key attribute identifier string types supported. *EFI_KMS_DATA_TYPE_BINARY* is not valid for this field.
 
 KeyAttributeIdMaxCount
-  The maximum number of characters allowed for the client name.
+  The maximum number of characters allowed for the *EFI_KMS_KEY_ATTRIBUTE.KeyAttributeIdentifierCount*.
 
 KeyAttributesCount
   The number of predefined *KeyAttributes* structures returned in the *KeyAttributes* parameter. If the KMS does not support predefined key attributes, or if it does not provide a method to obtain predefined key attributes data, then this field must be zero.
@@ -1315,6 +1315,7 @@ The encryption algorithms defined above have the following properties
 .. code-block::
 
    typedef struct {
+     UINT8           KeyIdentifierType;
      UINT8           KeyIdentifierSize;
      VOID            *KeyIdentifier;
      EFI_GUID        KeyFormat;
@@ -1322,6 +1323,8 @@ The encryption algorithms defined above have the following properties
      EFI_STATUS      KeyStatus;
    }   EFI_KMS_KEY_DESCRIPTOR;
 
+KeyIdentifierType
+  The data type used for the *KeyIdentifier* field. Values for this field are defined by the *EFI_KMS_DATA_TYPE* constants, except that *EFI_KMS_DATA_TYPE_BINARY* is not valid for this field.
 
 KeyIdentifierSize
   The size of the *KeyIdentifier* field in bytes. This field is limited to the range 0 to 255.
@@ -1934,7 +1937,7 @@ KeyDescriptorCount
   Pointer to a count of the number of keys to be processed by this operation. On normal returns, this number will be updated with number of keys successfully processed.
 
 KeyDescriptors
-  Pointer to an array of *EFI_KMS_KEY_DESCRIPTOR* structures which describe the keys to be deleted. On input, the KeyId field for first key must contain valid identifier data to be used for adding a key to the KMS. The values for these fields in this key definition will be considered default values for subsequent keys requested in this operation. A value of 0 in any subsequent *KeyId* field will be replaced with the current default value. The *KeyFormat* and *KeyValue* fields are ignored, but should be 0. On return, the *KeyStatus* field will reflect the result of the operation for each key request.
+  Pointer to an array of *EFI_KMS_KEY_DESCRIPTOR* structures that describe the keys to be deleted. On input, the *KeyIdentifierSize* and the *KeyIdentifier* must specify an identifier to be used to delete a specific key. All other fields in the descriptor should be *NULL*. On return, the *KeyStatus* field will reflect the result of the request relative to the individual key descriptor.
 
 ClientDataSize
   Pointer to the size, in bytes, of an arbitrary block of data specified by the *ClientData* parameter. This parameter may be **NULL**, in which case the *ClientData* parameter will be ignored and no data will be transferred to or from the KMS. If the parameter is not **NULL,** then *ClientData* must be a valid pointer. If the value pointed to is 0, no data will be transferred to the KMS, but data may be returned by the KMS. For all non-zero values \**ClientData* will be transferred to the KMS, which may also return data to the caller. In all cases, the value upon return to the caller will be the size of the data block returned to the caller, which will be zero if no data is returned from the KMS. 

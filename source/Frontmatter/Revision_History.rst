@@ -25,6 +25,7 @@ Many people have contributed to the contents of this specification, including th
 
    **Revision** | **Issue # - Description** | **Modified/Added Content**
    2.11 | 2365 - New Memory Attribute for hot plug | :numref:`efi-boot-services-getmemorymap`
+   2.11 | 2371 - Correct the description of EFI_KMS_PROTOCOL.DeleteKey(), KeyDescriptors | :numref:`efi-key-management-service-protocol`, :numref:`efi-kms-protocol-deletekey`
    
 
 **Changes in previous releases**

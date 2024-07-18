@@ -1558,6 +1558,7 @@ Attribute
    #define EFI_MEMORY_RO              0x0000000000020000
    #define EFI_MEMORY_SP              0x0000000000040000
    #define EFI_MEMORY_CPU_CRYPTO      0x0000000000080000
+   #define EFI_MEMORY_HOT_PLUGGABLE   0x0000000000100000
    #define EFI_MEMORY_RUNTIME         0x8000000000000000
    #define EFI_MEMORY_ISA_VALID       0x4000000000000000
    #define EFI_MEMORY_ISA_MASK        0x0FFFF00000000000
@@ -1600,6 +1601,9 @@ EFI_MEMORY_SP
 
 EFI_MEMORY_CPU_CRYPTO 
   If this flag is set, the memory region is capable of being protected with the CPU’s memory cryptographic capabilities. If this flag is clear, the memory region is not capable of being protected with the CPU’s memory cryptographic capabilities or the CPU does not support CPU memory cryptographic capabilities.
+  
+EFI_MEMORY_HOT_PLUGGABLE
+  If this flag is set, the memory region is present and capable of having memory dynamically removed from the platform. This attribute serves as a hint to the OS prior to its ACPI subsystem initialization to avoid allocating this memory for core OS data or code that cannot be dynamically relocated at runtime. If this flag is clear, the memory region is not capable of being dynamically removed from the platform at runtime.
 
 EFI_MEMORY_RUNTIME 
   Runtime memory attribute: The memory region needs to be given a virtual mapping by the operating system when :ref:`setvirtualaddressmap` is called (described in :ref:`Virtual-Memory-Services`.

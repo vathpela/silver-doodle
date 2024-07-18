@@ -24,6 +24,17 @@ Many people have contributed to the contents of this specification, including th
    :widths: 10 60 30
 
    **Revision** | **Issue # - Description** | **Modified/Added Content**
+   2.11 | 2365 - New Memory Attribute for hot plug | :numref:`efi-boot-services-getmemorymap`
+   
+
+**Changes in previous releases**
+
+.. csv-table::
+   :delim: |
+   :class: longtable
+   :widths: 10 60 30
+
+   **Revision** | **Issue # - Description** | **Modified/Added Content**
    2.10A | 2016 - Compression/decompression clean up | :numref:`appendix-i-decompression-source-code-apx-i-decompression-source-code`
    2.10A | 2359 - Update the PASS_THRU_PROTOCOL to Enhance the logic for AtaPassThruGetNextPort()/AtaPassThruGetNext | :numref:`efi-ata-pass-thru-protocol-getnextdevice`
    2.10A | 2360 - Clarify that EFI_MEMORY_WB and _WT share ability attributes on AArch64 | :numref:`map-efi-cacheability-attributes-to-aarch64-memory-types`
@@ -45,16 +56,6 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2447 - Undefined behavior of SetVariable(EFI_VARIABLE_APPEND_WRITE) for non-existent variable | :numref:`setvariable`
    2.10A | 2455 - Precedence of return codes for QueryVariableInfo | :numref:`queryvariableinfo`
    2.10A | 2456 - Remove deprecated content | various content and references in spec
-   
-
-**Changes in previous releases**
-
-.. csv-table::
-   :delim: |
-   :class: longtable
-   :widths: 10 60 30
-
-   **Revision** | **Issue # / Description** | **Modified/Added Content**
    2.10 | 2205 - Enabling SHA-384/SHA-512 signing scheme for Authenticated Variables | :numref:`using-the-efi-variable-authentication-2-descriptor`
    2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
    2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`

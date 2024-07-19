@@ -1965,6 +1965,37 @@ array is based on the register array size (i.e. N/10).
      - Value read from system register
 
 
+.. list-table:: ARM 128 bit translation table base registers (Type 9)
+   :name: arm-128-bit-translation-table-base-registers-type9
+   :widths: 15 15 30
+   :class: longtable
+
+   * - **Byte Offset**
+     - **Byte Length**
+     - **Field**
+   * - 0
+     - 16
+     - TTBR0_EL1
+   * - 16
+     - 16
+     - TTBR0_EL2
+   * - 32
+     - 16
+     - TTBR0_EL3
+   * - 48
+     - 16
+     - TTBR1_EL1
+   * - 64
+     - 16
+     - TTBR1_EL2
+   * - 80
+     - 16
+     - VTTBR_EL2
+
+When the above table is present, some of its registers may be invalid.
+An invalid register in this table must have all 128 bits set.
+
+
 .. _memory-error-section:
 
 Memory Error Section

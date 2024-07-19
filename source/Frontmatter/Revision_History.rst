@@ -28,6 +28,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2371 - Correct the description of EFI_KMS_PROTOCOL.DeleteKey(), KeyDescriptors | :numref:`efi-key-management-service-protocol`, :numref:`efi-kms-protocol-deletekey`
    2.11 | 2384 - Mandate the UEFI Arm implementation to allocate pages from the 48-bit address range first | :numref:`aarch64-platforms`
    2.11 | 2386 - EFI_RNG_PROTOCOL Describe the DRBG algorithm used in the Arm RNDR instruction | :numref:`efi-rng-algorithm-definitions`
+   2.11 | 2388 - Add support for Proxy Host URI in HTTP Boot | :numref:`use-in-corporate-environment`, :numref:`device-path_network_protocols_snp_pxe_bis`, :numref:`concept-of-message-exchange-in-http-boot-scenario-with-proxy-host`, :numref:`efi-http-protocol-request`
    
 
 **Changes in previous releases**

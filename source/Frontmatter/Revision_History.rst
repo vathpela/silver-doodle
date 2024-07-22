@@ -30,6 +30,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2386 - EFI_RNG_PROTOCOL Describe the DRBG algorithm used in the Arm RNDR instruction | :numref:`efi-rng-algorithm-definitions`
    2.11 | 2388 - Add support for Proxy Host URI in HTTP Boot | :numref:`use-in-corporate-environment`, :numref:`device-path_network_protocols_snp_pxe_bis`, :numref:`concept-of-message-exchange-in-http-boot-scenario-with-proxy-host`, :numref:`efi-http-protocol-request`
    2.11 | 2393 - Arm CPER processor error section, support FEAT_D128 | :numref:`arm-128-bit-translation-table-base-registers-type9`
+   2.11 | 2431 - CodeFirst: Adjust LoongArch exception and interrupt types | :numref:`efi-debug-support-protocol-registerexceptioncallback`
    
 
 **Changes in previous releases**

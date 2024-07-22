@@ -821,7 +821,6 @@ ExceptionType
    #define EXCEPT_RISCV_LOAD_PAGE_FAULT               13
    #define EXCEPT_RISCV_STORE_AMO_PAGE_FAULT          15
 
-
    ///
    /// RISC-V processor interrupt types.
    ///
@@ -833,9 +832,23 @@ ExceptionType
    #define EXCEPT_RISCV_SUPERVISOR_EXTERNAL_INT       9
    #define EXCEPT_RISCV_MACHINE_EXTERNAL_INT          11
 
-   //
-   // LoongArch processor exception types.
-   //
+   ///
+   /// LoongArch processor exception types.
+   ///
+   /// The exception types is located in the CSR ESTAT
+   /// register offset 16 bits, width 6 bits.
+   ///
+   /// If you want to register an exception hook, you can
+   /// shfit the number left by 16 bits, and the exception
+   /// handler will know the types.
+   ///
+   /// For example:
+   /// mCpu->CpuRegisterInterruptHandler (
+   ///   mCpu,
+   ///   (EXCEPT_LOONGARCH_PPI << CSR_ESTAT_EXC_SHIFT),
+   ///   PpiExceptionHandler
+   ///   );
+   ///
    #define EXCEPT_LOONGARCH_INT                       0
    #define EXCEPT_LOONGARCH_PIL                       1
    #define EXCEPT_LOONGARCH_PIS                       2
@@ -855,10 +868,22 @@ ExceptionType
    #define EXCEPT_LOONGARCH_SXD                       16
    #define EXCEPT_LOONGARCH_ASXD                      17
    #define EXCEPT_LOONGARCH_FPE                       18
+   #define EXCEPT_LOONGARCH_WPE                       19
+   #define EXCEPT_LOONGARCH_BTD                       20
+   #define EXCEPT_LOONGARCH_BTE                       21
+   #define EXCEPT_LOONGARCH_GSPR                      22
+   #define EXCEPT_LOONGARCH_HVC                       23
+   #define EXCEPT_LOONGARCH_GCXC                      24
 
-   //
-   // LoongArch processor Interrupt types.
-   //
+   ///
+   /// For coding convenience, define the maximum valid
+   /// LoongArch exception.
+   ///
+   #define MAX_LOONGARCH_EXCEPTION                    64
+
+   ///
+   /// LoongArch processor Interrupt types.
+   ///
    #define EXCEPT_LOONGARCH_INT_SIP0                  0
    #define EXCEPT_LOONGARCH_INT_SIP1                  1
    #define EXCEPT_LOONGARCH_INT_IP0                   2
@@ -873,12 +898,11 @@ ExceptionType
    #define EXCEPT_LOONGARCH_INT_TIMER                 11
    #define EXCEPT_LOONGARCH_INT_IPI                   12
 
-   //
-   // For coding convenience, define the maximum valid
-   // LoongArch interrupt.
-   //
-   #define MAX_LOONGARCH_INTERRUPT                    14
-
+   ///
+   /// For coding convenience, define the maximum valid
+   /// LoongArch interrupt.
+   ///
+   #define MAX_LOONGARCH_INTERRUPT                    16
 
 
 **Description**

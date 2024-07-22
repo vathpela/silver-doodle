@@ -5609,6 +5609,8 @@ HttpBootHttpEntityBody
 HttpBootHttpAuthInfo
   *Data* points to the authentication information to provide to the HTTP server.
 
+HttpBootTypeMax
+  This value is determined by the number of structure elements above. Currently has a value of 6. 
 
 **Description**
 

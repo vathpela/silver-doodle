@@ -34,6 +34,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2437 - CodeFirst: Add new HTTP Boot Callback Type | :numref:`efi-http-boot-callback-protocol-callback`
    2.11 | 2440 - CPER definition for FRU memory poison | :numref:`fru-memory-poison-section`
    2.11 | 2443 - Add Storage Device Class for EFI_BOOT_MANAGER_POLICY_CONNECT_DEVICE_CLASS | :numref:`efi_boot_manager_policy_protocol.connectdeviceclass`
+   2.11 | 2449 - RISC-V AP-TEE Confidential Computing Extension for UEFI | :numref:`risc-v-ap-tee`
    
 
 **Changes in previous releases**

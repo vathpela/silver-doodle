@@ -3008,3 +3008,103 @@ Refer to the Events Record Format for CXL components in the CXL Specification, R
      - 32
      - -
      - CXL Component Event Log, starting with the Common Event Record field corresponding to the Component specified by the Section Type GUID. The Length of this field may vary.
+
+
+.. _fru-memory-poison-section:
+
+FRU Memory Poison Section
+#########################
+
+This section describes a list of physical memory locations that are poisoned (should not be used by software), within a given Field Replaceable Unit (FRU). The FRU is defined by an Architecture and an Identifier.
+
+There shall be a single record for each FRU, where each record contains an array of entries, and each entry identifies a unique physical memory location using a Hardware Identifier and an Address.
+
+The Hardware Identifier refers to a specific hardware block (e.g., Memory Controller, etc.) within the FRU, and the Address can be a system physical address, a DRAM (Row/Bank/Column) address, or some other system-specific (Normalized) address.
+
+**Type: {0x5E4706C1, 0x5356, 0x48C6 {0x93, 0x0B, 0x52, 0xF2, 0x12, 0x0A, 0x44, 0x58}}**
+
+.. list-table:: FRU Memory Poison Section Table
+   :name: fru-memory-poison-section-table
+   :widths: 30 10 10 50
+   :class: longtable
+   :header-rows: 1
+
+   * - **Mnemonic**
+     - **Byte Offset**
+     - **Byte Length**
+     - **Descriptor**
+   * - Checksum
+     - 0
+     - 4
+     - This entire section body, including the Checksum field, must sum to zero.
+   * - Validation Bits
+     - 4
+     - 8
+     - | Indicates which of the following fields is valid:
+       | Bit 0 – FRU Architecture Type valid
+       | Bit 1 – FRU Architecture Value valid
+       | Bit 2 – FRU Identifier Type valid
+       | Bit 3 – FRU Identifier Value valid
+       | Bit 4 – Poison List Entries valid
+       | Bit 5 – Poison List valid
+       | Bits 6-63 – Reserved
+   * - FRU Architecture Type
+     - 12
+     - 4
+     - | 0 – x86 CPUID_Fn00000001_EAX [Family, Model, Stepping]
+       | All other values are reserved.
+   * - FRU Architecture Value
+     - 16
+     - 8
+     - Raw value of the FRU Architecture as defined by the FRU Architecture Type field.
+   * - FRU Identifier Type
+     - 24
+     - 4
+     - | 0 – x86 Protected Processor Inventory Number (PPIN)
+       | All other values are reserved.
+   * - FRU Identifier Value
+     - 28
+     - 8
+     - Raw value of the FRU Identifier as defined by the FRU Identifier Type field.
+   * - Poison List Entries
+     - 36
+     - 4
+     - Number of Memory Poison Descriptors (N)
+   * - Poison List
+     - 40
+     - N * 32
+     - Variable length array of Memory Poison Descriptors. See :numref:`fru-memory-poison-descriptor` below.
+
+
+.. list-table:: FRU Memory Poison Descriptor
+   :name: fru-memory-poison-descriptor
+   :widths: 30 10 10 50
+   :class: longtable
+   :header-rows: 1
+
+   * - **Mnemonic**
+     - **Byte Offset**
+     - **Byte Length**
+     - **Descriptor**
+   * - Poison Timestamp
+     - 0
+     - 8
+     - Timestamp of the poison event.
+   * - Hardware Identifier Type
+     - 8
+     - 4
+     - | 0 – MCA_IPID register. 
+       | All other values are reserved.
+   * - Hardware Identifier Value
+     - 12
+     - 8
+     - Raw value of the Hardware Identifier as defined by the Hardware Identifier Type field.
+   * - Address Type
+     - 20
+     - 4
+     - | 0 – MCA_ADDR register
+       | All other values are reserved.
+   * - Address Value
+     - 24
+     - 8
+     - Raw value of the Address as defined by the Address Type field.

@@ -32,6 +32,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2393 - Arm CPER processor error section, support FEAT_D128 | :numref:`arm-128-bit-translation-table-base-registers-type9`
    2.11 | 2431 - CodeFirst: Adjust LoongArch exception and interrupt types | :numref:`efi-debug-support-protocol-registerexceptioncallback`
    2.11 | 2437 - CodeFirst: Add new HTTP Boot Callback Type | :numref:`efi-http-boot-callback-protocol-callback`
+   2.11 | 2440 - CPER definition for FRU memory poison | :numref:`fru-memory-poison-section`
    
 
 **Changes in previous releases**

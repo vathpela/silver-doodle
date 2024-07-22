@@ -430,6 +430,8 @@ If *Class* is *EFI_BOOT_MANAGER_POLICY_CONSOLE_GUID* then the Boot Manager will 
 
 If *Class* is *EFI_BOOT_MANAGER_POLICY_NETWORK_GUID* then the Boot Manager will connect the protocols the platform supports for UEFI general purpose network applications on one or more handles. The protocols associated with UEFI general purpose network applications are defined in  :ref:`platform-specific-elements` , list item number 7. If more than one network controller is available a platform will connect, one, many, or all of the networks based on platform policy. Connecting UEFI networking protocols, like *EFI_DHCP4_PROTOCOL* , does not establish connections on the network. The UEFI general purpose network application that called *ConnectDeviceClass()* may need to use the published protocols to establish the network connection. The Boot Manager can optionally have a policy to establish a network connection.
 
+If *Class* is *EFI_BOOT_MANAGER_POLICY_STORAGE_GUID* then the Boot Manager will connect the protocols associated with the discoverable storage devices. These protocols may include EFI_BLOCK_IO_PROTOCOL, EFI_SIMPLE_FILE_SYSTEM_PROTOCOL, or other storage protocols relevant to the device. The platform may choose to restrict the connected devices based on its policy. For example, the platform may exclude external peripherals or only include specific, well-known devices.
+
 If *Class* is *EFI_BOOT_MANAGER_POLICY_CONNECT_ALL_GUID* then the Boot Manager will connect all UEFI drivers using the UEFI Boot Service  :ref:`efi-boot-services-connectcontroller`. If the Boot Manager has policy associated with connect all UEFI drivers this policy will be used.
 
 A platform can also define platform specific *Class* values as a properly generated *EFI_GUID* would never conflict with this specification.
@@ -444,6 +446,9 @@ A platform can also define platform specific *Class* values as a properly genera
    #define EFI_BOOT_MANAGER_POLICY_NETWORK_GUID \
       { 0xD04159DC, 0xE15F, 0x11E3,\
       { 0xB2, 0x61, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } }
+   #define EFI_BOOT_MANAGER_POLICY_STORAGE_GUID \
+      { 0xCD68FE79, 0xD3CB, 0x436E,\
+      { 0xA8, 0x50, 0xF4, 0x43, 0xC8, 0x8C, 0xFB, 0x49 } }
    #define EFI_BOOT_MANAGER_POLICY_CONNECT_ALL_GUID \
       { 0x113B2126, 0xFC8A, 0x11E3,\
         { 0xBD, 0x6C, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } } 

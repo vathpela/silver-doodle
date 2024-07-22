@@ -5577,16 +5577,17 @@ Data
 
 .. code-block:: 
   
-   //**********************************************  
-   // EFI_HTTP_BOOT_CALLBACK_DATA_TYPE  
-   //**********************************************  
-   typedef enum {  
-     HttpBootDhcp4,  
-     HttpBootDhcp6,  
-     HttpBootHttpRequest,  
-     HttpBootHttpResponse,  
-     HttpBootHttpEntityBody,  
-     HttpBootTypeMax  
+   //**********************************
+   // EFI_HTTP_BOOT_CALLBACK_DATA_TYPE
+   //**********************************
+   typedef enum {
+     HttpBootDhcp4,
+     HttpBootDhcp6,
+     HttpBootHttpRequest,
+     HttpBootHttpResponse,
+     HttpBootHttpEntityBody,
+     HttpBootHttpAuthInfo,
+     HttpBootTypeMax
    }   EFI_HTTP_BOOT_CALLBACK_DATA_TYPE;
   
 
@@ -5604,6 +5605,9 @@ HttpBootHttpResponse
 
 HttpBootHttpEntityBody
   Part of the entity body has been received from the HTTP server. *Data* points to the buffer of the entity body data.
+
+HttpBootHttpAuthInfo
+  *Data* points to the authentication information to provide to the HTTP server.
 
 
 **Description**

@@ -31,6 +31,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2388 - Add support for Proxy Host URI in HTTP Boot | :numref:`use-in-corporate-environment`, :numref:`device-path_network_protocols_snp_pxe_bis`, :numref:`concept-of-message-exchange-in-http-boot-scenario-with-proxy-host`, :numref:`efi-http-protocol-request`
    2.11 | 2393 - Arm CPER processor error section, support FEAT_D128 | :numref:`arm-128-bit-translation-table-base-registers-type9`
    2.11 | 2431 - CodeFirst: Adjust LoongArch exception and interrupt types | :numref:`efi-debug-support-protocol-registerexceptioncallback`
+   2.11 | 2437 - CodeFirst: Add new HTTP Boot Callback Type | :numref:`efi-http-boot-callback-protocol-callback`
    
 
 **Changes in previous releases**

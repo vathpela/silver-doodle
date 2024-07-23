@@ -547,40 +547,41 @@ These certificates can be validated using the contents of the signature database
 **NOTE**: *In the case of a* WIN_CERT_TYPE_PKCS_SIGNED_DATA (*or* WIN_CERT_TYPE_EFI_GUID *where* CertType = EFI_CERT_TYPE_PKCS7_GUID) *certificate, a match can occur against an entry in the authorized signature database (or the forbidden signature database;*  `UEFI Image Variable GUID & Variable Name`_ ) *at any level of the chain of X.509 certificates present in the certificate, and matches can occur against any of the applicable signature types defined in* ( :ref:`firmware-os-key-exchange-passing-public-keys` .  
 
 
-
 .. list-table:: PE/COFF Certificates Types and UEFI Signature Database Certificate Types
    :name: pe-coff-certificates-types-and-uefi-signature-database-certificate-types
-   :widths: 45 45
+   :widths: 60 40
    :class: longtable
 
-
-   * - Image Certificate Type
-     - Verified Using Signature Database Type
-   * - | *WIN_CERT_TYPE_EFI_PKCS115* 
-       | (*Signature* Size = 256 bytes)
-     - *EFI_CERT_RSA2048_GUID* (public key)
-   * - | *WIN_CERT_TYPE_EFI_GUID* 
-       | (*CertType* = E FI_CERT_TYPE_RSA2048_SHA256_GUID*)
-     - *EFI_CERT_RSA2048_GUID* (public key).
-   * - | *WIN_CERT_TYPE_EFI_GUID* 
-       | (CertType = EFI_CERT_TYPE_PKCS7_GUID)*
-     - | *EFI_CERT_X509_GUID*  
-       | *EFI_CERT_RSA2048_GUID* (when applicable)  
-       | *EFI_CERT_X509_SHA256_GUID*  (when applicable)  
-       | *EFI_CERT_X509_SHA384_GUID*  (when applicable)  
-       | *EFI_CERT_X509_SHA512_GUID*  (when applicable)
-   * - *WIN_CERT_TYPE_PKCS_SIGNED_DATA*
-     - | *EFI_CERT_X509_GUID*  
-       | *EFI_CERT_RSA2048_GUID* (when applicable)  
-       | *EFI_CERT_X509_SHA256_GUID*  (when applicable)  
-       | *EFI_CERT_X509_SHA384_GUID*  (when applicable)  
-       | *EFI_CERT_X509_SHA512_GUID*  (when applicable)
+   * - **Image Certificate Type**
+     - **Verified Using Signature Database Type**
+   * - | WIN_CERT_TYPE_EFI_PKCS115
+       | (Signature Size = 256 bytes)
+     - EFI_CERT_RSA2048_GUID          (public key)
+   * - | WIN_CERT_TYPE_EFI_GUID 
+       | (CertType = EFI_CERT_TYPE_RSA2048_SHA256_GUID)
+     - EFI_CERT_RSA2048_GUID          (public key)
+   * - | WIN_CERT_TYPE_EFI_GUID 
+       | (CertType = EFI_CERT_TYPE_PKCS7_GUID)
+     - | EFI_CERT_X509_GUID  
+       | EFI_CERT_RSA2048_GUID        (when applicable)  
+       | EFI_CERT_X509_SHA256_GUID    (when applicable)  
+       | EFI_CERT_X509_SHA384_GUID    (when applicable)  
+       | EFI_CERT_X509_SHA512_GUID    (when applicable)
+	   | EFI_CERT_X509_SM3_GUID       (when applicable)
+   * - WIN_CERT_TYPE_PKCS_SIGNED_DATA
+     - | EFI_CERT_X509_GUID
+       | EFI_CERT_RSA2048_GUID        (when applicable)  
+       | EFI_CERT_X509_SHA256_GUID    (when applicable)  
+       | EFI_CERT_X509_SHA384_GUID    (when applicable)  
+       | EFI_CERT_X509_SHA512_GUID    (when applicable)
+	   | EFI_CERT_X509_SM3_GUID       (when applicable)
    * - (Always applicable regardless of whether a certificate is present or not)
-     - | *EFI_CERT_SHA1_GUID*, 
-       | *EFI_CERT_SHA224_GUID*, 
-       | *EFI_CERT_SHA256_GUID*, 
-       | *EFI_CERT_SHA384_GUID*, 
-       | *EFI_CERT_SHA512_GUID*  
+     - | EFI_CERT_SHA1_GUID, 
+       | EFI_CERT_SHA224_GUID, 
+       | EFI_CERT_SHA256_GUID, 
+       | EFI_CERT_SHA384_GUID, 
+       | EFI_CERT_SHA512_GUID,
+	   | EFI_CERT_SM3_GUID
        | In this case, the database contains the hash of the image.
 
 
@@ -1103,6 +1104,39 @@ This identifies a signature containing the SHA512 hash of an X.509 certificateâ€
 
 .. code-block::
 
+   ///
+   /// This identifies a signature containing a SM3 hash. The SignatureHeader size shall
+   /// always be 0. The SignatureSize shall always be 16 (size of SignatureOwner component) +
+   /// 32 bytes.
+   ///
+   #define EFI_CERT_SM3_GUID \
+     { \
+       0x57347f87, 0x7a9b, 0x403a, { 0xb9, 0x3c, 0xdc, 0x4a, 0xfb, 0x7a, 0xe, 0xbc } \
+     }
+
+   ///
+   /// This identifies a signature containing the SM3 hash of an X.509 certificate's
+   /// To-Be-Signed contents, and a time of revocation. The SignatureHeader size shall
+   /// always be 0. The SignatureSize shall always be 16 (size of the SignatureOwner component)
+   /// + 32 bytes for an EFI_CERT_X509_SM3 structure. If the TimeOfRevocation is non-zero,
+   /// the certificate should be considered to be revoked from that time and onwards, and
+   /// otherwise the certificate shall be considered to always be revoked.
+   ///
+   #define EFI_CERT_X509_SM3_GUID \
+     { \
+       0x60d807e5, 0x10b4, 0x49a9, {0x93, 0x31, 0xe4, 0x4, 0x37, 0x88, 0x8d, 0x37 } \
+     }
+   typedef UINT8 EFI_SM3_HASH[32];
+   #pragma pack(1)
+   typedef struct _EFI_CERT_X509_SM3 {
+     EFI_SM3_HASH ToBeSignedHash;
+     EFI_TIME TimeOfRevocation;
+   } EFI_CERT_X509_SM3;
+   #pragma pack()
+
+
+.. code-block::
+
    #define EFI_CERT_EXTERNAL_MANAGEMENT_GUID \
      { 0x452e8ced, 0xdfff, 0x4b8c, \
      { 0xae, 0x01, 0x51, 0x18, 0x86, 0x2e, 0x68, 0x2c } };
@@ -1267,22 +1301,24 @@ The firmware and an Operating System may exchange information through the Crypto
      UINT64     AsymAlgorithmBitmap;
    } EFI_CRYPTO_INDICATION;
    
-   #define EFI_CRYPTO_INDICATION_VERSION_1   0x00000001
+   #define EFI_CRYPTO_INDICATION_VERSION_1                 0x00000001
    
-   #define EFI_CRYPTO_INDICATION_HASH_SHA_256 0x1
-   #define EFI_CRYPTO_INDICATION_HASH_SHA_384 0x2
+   #define EFI_CRYPTO_INDICATION_HASH_SHA_256              0x1
+   #define EFI_CRYPTO_INDICATION_HASH_SHA_384              0x2
+   #define EFI_CRYPTO_INDICATION_HASH_SM3                  0x4
    
-   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 0x1
-   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072 0x2
-   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072 0x10
-   #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 0x40
-   #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 0x80
-   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_4096 0x4
-   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_4096 0x20
-
+   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048          0x1
+   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072          0x2
+   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072          0x10
+   #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256  0x40
+   #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384  0x80
+   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_4096          0x4
+   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_4096          0x20
+   #define EFI_CRYPTO_INDICATION_ASYM_SM2_SA               0x100
 
    The EFI_CRYPTO_INDICATION_HASH_SHA_256 bit means SHA-256 hash algorithm.
    The EFI_CRYPTO_INDICATION_HASH_SHA_384 bit means SHA-384 hash algorithm.
+   The EFI_CRYPTO_INDICATION_HASH_SM3 means SM3 hash algorithm
    The EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 bit means a signature algorithm as defined in IETF RFC8017, section 8.2 (RSASSA-PKCS1-v1_5) at 
      https://datatracker.ietf.org/doc/html/rfc8017. The key size is 2048 bits.
    The EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072 bit means a signature algorithm as defined in IETF RFC8017, section 8.2 (RSASSA-PKCS1-v1_5) at 
@@ -1291,6 +1327,7 @@ The firmware and an Operating System may exchange information through the Crypto
      https://datatracker.ietf.org/doc/html/rfc8017. The key size is 3072 bits.
    The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 bit means a signature algorithm as defined in NIST FIPS 186-4, section 6 (ECDSA) at
      https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-4.pdf. The key size is 256 bits.
+   The EFI_CRYPTO_INDICATION_ASYM_SM2_SA means a signature algorithm defined in GB/T 23918.2-2016.
    The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 bit means a signature algorithm as defined in NIST FIPS 186-4, section 6 (ECDSA) at
      https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-4.pdf. The key size is 384 bits.
 

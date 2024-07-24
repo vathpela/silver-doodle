@@ -2108,7 +2108,7 @@ An IA which carries assigned temporary address.
    }  EFI_DHCP6_STATE;
 
 
-The Table below, :ref:`field-descriptions` , describes the fields in the above enumeration.
+The following Field Descriptions table defines the fields in the above enumeration.
 
 .. list-table:: Field Descriptions
    :widths: 15 45

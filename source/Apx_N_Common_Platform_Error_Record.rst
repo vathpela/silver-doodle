@@ -2444,7 +2444,7 @@ Type: {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA,
      - PCI Bus intended target identifier.
 
 
-.. _pcipci-x-component-error-section:
+.. _pci-pcix-component-error-section:
 
 PCI/PCI-X Component Error Section
 #################################
@@ -2452,8 +2452,8 @@ PCI/PCI-X Component Error Section
 Type: {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06,
 0x8B, 0x00, 0x13, 0x26}}
 
-.. list-table:: PCI/PCI-X Component Error Section
-   :name: pci-pcix-component-error-section
+.. list-table:: PCI/PCI-X Component Error Table
+   :name: pci-pcix-component-error-table
    :widths: 15 10 10 65
    :class: longtable
 

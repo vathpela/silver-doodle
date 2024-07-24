@@ -117,7 +117,7 @@ There are two types of UEFI drivers: boot service drivers and runtime drivers. T
 
 UEFI boot service drivers are terminated when ExitBootServices() is called, and all the memory resources consumed by the UEFI boot service drivers are released for use in the operating system environment.
 
-A runtime driver of type EFI_IMAGE_SUBSYSTEM_EFI_RUNTIME_DRIVER gets fixed up with virtual mappngs when the OS calls :ref:`setvirtualaddressmap` .
+A runtime driver of type EFI_IMAGE_SUBSYSTEM_EFI_RUNTIME_DRIVER gets fixed up with virtual mappngs when the OS calls :ref:`setvirtualaddressmap`.
 
 
 .. _firmware-core:

@@ -3217,7 +3217,7 @@ As PXE 2.1 specification describes step-by-step synopsis of the IPv4-based PXE p
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-2.png
-   :width: 60%
+   :width: 90%
    :name: IPv6-based-PXE-Boot-diagram
 
    IPv6-based PXE Boot
@@ -3281,7 +3281,7 @@ The netboot6 DHCP6 options may be supplied by the DHCP6 service or a Proxy DHCP6
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-3.png
-   :width: 60%
+   :width: 90%
    :name: netboot6-DHCP6-and-ProxyDHCP6-reside-on-the-same-server
 
    Netboot6 (DHCP6 and ProxyDHCP6 reside on the same server)
@@ -3290,7 +3290,7 @@ The Figure below, :ref:`IPv6-based-PXE-boot-DHCP6-and-ProxyDHCP6reside-on-the-di
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-4.png
-   :width: 60%
+   :width: 90%
    :name: IPv6-based-PXE-boot-DHCP6-and-ProxyDHCP6reside-on-the-different-server
 
    IPv6-based PXE boot (DHCP6 and ProxyDHCP6reside on the different server)
@@ -5054,7 +5054,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-5.png
-   :width: 60%
+   :width: 90%
    :name: http-boot-network-topology-concept-corporate-environment
 
    HTTP Boot Network Topology Concept - Corporate Environment
@@ -5072,8 +5072,9 @@ A typical network configuration which supports UEFI HTTP Boot may involve one or
 
 -   **Proxy Host** is optional. It is located within the corporate environment and acts as an intermediary between the Client and Endpoint Server.
 
+
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-5a.png
-   :width: 100%
+   :width: 90%
    :name: http-boot-network-topology-proxy-concept-corporate-environment
 
    HTTP Boot Network Topology with Proxy Concept - Corporate Environment
@@ -5088,7 +5089,7 @@ In a corporate environment, a standard DHCP server can be enhanced to support th
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-6.png
-   :width: 85%
+   :width: 90%
    :name: HTTP-Boot-Network-Topology-Concept2-Homeenvironments
 
    HTTP Boot Network Topology Concept2 — Homeenvironments
@@ -5108,7 +5109,7 @@ Protocol Layout for UEFI HTTP Boot Clientconcept configuration for a typical HTT
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-7.png
-   :width: 80%
+   :width: 60%
    :name: uefi-http-boot-protocol-layout
 
    UEFI HTTP Boot Protocol Layout
@@ -5191,7 +5192,7 @@ The concept of HTTP Boot message exchange sequence is as follows. The client ini
 
 
 .. figure:: Images/Network_Protocols_SNP_PXE_BIS-8.png
-   :width: 75% 
+   :width: 90% 
    :name: http-boot-overall-flow
 
    HTTP Boot Overall Flow 

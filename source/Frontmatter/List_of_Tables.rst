@@ -466,10 +466,10 @@
 - :numref:`memory-error-record-2` :ref:`memory-error-record-2`
 - :numref:`pci-express-error-record` :ref:`pci-express-error-record`
 - :numref:`pci/pci-x-bus-error-section` :ref:`pci/pci-x-bus-error-section`
-- :numref:`pci/pci-x-component-error-section` :ref:`pci/pci-x-component-error-section`
+- :numref:`pci-pcix-component-error-table` :ref:`pci-pcix-component-error-table`
 - :numref:`firmware-error-record-reference-format` :ref:`firmware-error-record-reference-format`
 - :numref:`dmar-generic-errors` :ref:`dmar-generic-errors`
-- :numref:`intel®-vt-for-directed-i/o-specific-dmar-errors` :ref:`intel®-vt-for-directed-i/o-specific-dmar-errors`
+- :numref:`intel-vt-for-directed-io-specific-dmar-errors` :ref:`intel-vt-for-directed-io-specific-dmar-errors`
 - :numref:`iommu-specific-dmar-errors` :ref:`iommu-specific-dmar-errors`
 - :numref:`ccix-per-log-error-record` :ref:`ccix-per-log-error-record`
 - :numref:`cxl-protocol-error-section` :ref:`cxl-protocol-error-section`

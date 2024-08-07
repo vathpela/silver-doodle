@@ -1359,10 +1359,10 @@ As described above, the processor error section contains a collection of *Proces
    * - Type
      - 4
      - 1
-     - | Bit 1 - Cache Error
-       | Bit 2 - TLB Error
-       | Bit 3 - Bus Error
-       | Bit 4 - Micro-architectural Error
+     - | Bit 0 - Cache Error
+       | Bit 1 - TLB Error
+       | Bit 2 - Bus Error
+       | Bit 3 - Micro-architectural Error
        | All other values are reserved
    * - Multiple Error (Error Count)
      - 5

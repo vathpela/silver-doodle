@@ -177,10 +177,10 @@ This function provides protocol capability information and state information.
   // 1~0xFF: CC vendor specific. Please refer to 38.4
 
 
-.. _efi_cc_protocol-geteventlog:
+.. _efi_cc_measurement_protocol-geteventlog:
 
-EFI_CC_PROTOCOL.GetEventLog
-############################
+EFI_CC_MEASUREMENT_PROTOCOL.GetEventLog
+########################################
 
 **Summary**
 

@@ -37,6 +37,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2448 - update UEFI spec version to 2.11 | Title page
    2.11 | 2449 - RISC-V AP-TEE Confidential Computing Extension for UEFI | :numref:`risc-v-ap-tee`
    2.11 | 2453 - Add SM2, SM3 crypto algorithm | :numref:`pe-coff-certificates-types-and-uefi-signature-database-certificate-types`, :numref:`signature-database`, :numref:`firmware-os-crypto-algorithm-exchange`
+   2.11 | 2462 - Fix the Type mnemonic description in the ARM Processor Error Information Structure | :numref:`arm-processor-error-information`
    2.11 | 2475 - Typo in the EFI_TABLE_HEADER "HeaderSize" field description | :numref:`efi-table-header`
    2.11 | 2476 - Correct the section header for EFI_CC_MEASUREMENT_PROTOCOL.GetEventLog | :numref:`efi_cc_measurement_protocol-geteventlog`
    

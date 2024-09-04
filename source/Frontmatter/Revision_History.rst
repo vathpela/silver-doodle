@@ -37,6 +37,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2448 - update UEFI spec version to 2.11 | Title page
    2.11 | 2449 - RISC-V AP-TEE Confidential Computing Extension for UEFI | :numref:`risc-v-ap-tee`
    2.11 | 2453 - Add SM2, SM3 crypto algorithm | :numref:`pe-coff-certificates-types-and-uefi-signature-database-certificate-types`, :numref:`signature-database`, :numref:`firmware-os-crypto-algorithm-exchange`
+   2.11 | 2457- Code-First: Changes to CPER definition for PCIe | :numref:`pci-express-error-record`, :numref:`cxl-protocol-error-section`
    2.11 | 2462 - Fix the Type mnemonic description in the ARM Processor Error Information Structure | :numref:`arm-processor-error-information`
    2.11 | 2468 - Elaborate on EFI_LOADED_IMAGE_PROTOCOL.Unload() usage | :numref:`efi-loaded-image-protocol`, :numref:`efi-loaded-image-protocol-unload`, :numref:`efi-loaded-image-device-path-protocol`
    2.11 | 2475 - Typo in the EFI_TABLE_HEADER "HeaderSize" field description | :numref:`efi-table-header`

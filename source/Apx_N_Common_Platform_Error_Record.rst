@@ -2275,20 +2275,23 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
      - | Indicates which of the following fields is valid:  
        | Bit 0 -Port Type Valid  
        | Bit 1 - Version Valid  
-       | Bit 2 - Command Status Valid  
-       | Bit 3 - Device ID Valid  
+       | Bit 2 - Command Status Valid
+       | Bit 3 - Device ID Valid (PCI Config-Space)
        | Bit 4 - Device Serial Number Valid  
        | Bit 5 - Bridge Control Status Valid  
        | Bit 6 - Capability Structure Status Valid  
        | Bit 7 - AER Info Valid  
-       | Bit 8-63 - Reserved
+       | Bit 8 - Device ID Valid (RCRB). Note: If this bit is set, then Bit 3 must be 0.
+       | Bit 9 - RCRB High Address Valid. Note: If this bit is 0, the RCRB High Address is assumed to be 0. 
+       | Bit 10-63 - Reserved
    * - Port Type
      - 8
      - 4
      - | PCIe Device/Port Type as defined in the PCI Express capabilities register:  
        | 0: PCI Express End Point  
        | 1: Legacy PCI End Point Device  
-       | 4: Root Port  5: Upstream Switch Port  
+       | 4: Root Port  
+       | 5: Upstream Switch Port  
        | 6: Downstream Switch Port  
        | 7: PCI Express to PCI/PCI-X Bridge  
        | 8: PCI/PCI-X to PCI Express Bridge  
@@ -2305,26 +2308,34 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
    * - Command Status
      - 16
      - 4
-     - | Byte0-1: PCI Command Register  
+     - | Byte0-1: PCI Command Register
        | Byte2-3: PCI Status Register
-   * - Reserved
+   * - RCRB High Address
      - 20
      - 4
-     - Must be zero
+     - Upper DWord of the MMIO base address for the RCRB
    * - Device ID
      - 24
      - 16
      - | PCIe Root Port PCI/bridge PCI compatible device number and bus number information to uniquely identify the root port or bridge. 
-       | Default values for both the bus numbers is zero.  
-       | Byte 0-1: Vendor ID  
-       | Byte 2-3: Device ID  
-       | Byte 4-6: Class Code  
-       | Byte 7: Function Number  
-       | Byte 8: Device Number  
-       | Byte 9-10: Segment Number  
+       | Default values for both the bus numbers is zero.
+       | Byte 0-1: Vendor ID
+       | Byte 2-3: Device ID
+       | Byte 4-6: Class Code
+       | 
+       | If Bit 3 is set in Validation Bits:
+       | Byte 7: Function Number
+       | Byte 8: Device Number
+       | Byte 9-10: Segment Number
+       | 
+       | Else if Bit 8 is set in Validation Bits:
+       | Byte 7-10: Lower DWord of the MMIO base address for the RCRB
+       | 
        | Byte 11: Root Port/Bridge Primary Bus Number or device bus number
        | Byte 12: Root Port/Bridge Secondary Bus Number  
-       | Byte 13-14: Bit0:2: Reserved Bit3:15 Slot Number  
+       | Byte 13-14: 
+       |   Bit 0:2: Reserved 
+       |   Bit 3:15 Slot Number  
        | Byte 15 Reserved
    * - Device Serial Number
      - 40
@@ -2874,17 +2885,17 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
    * - CXL Agent Type
      - 8
      - 1
-     - | 0 - This error was detected by a CXL 1.1 device
-       | 1 - This error was detected by a CXL 1.1 host downstream port
-       | 2 - This error was detected by CXL 2.0 device
-       | 3 - This error was detected by CXL 2.0 Logical Device
-       | 4 - This error was detected by CXL 2.0 Fabric Manager managed Logical device
-       | 5 - This error was detected by CXL 2.0 Root Port
-       | 6 - This error was detected by CXL 2.0 Downstream Switch Port
-       | 7 - This error was detected by CXL 2.0 Upstream Switch Port
+     - | 0 - This error was detected by a CXL RCD RCiEP
+       | 1 - This error was detected by a CXL RCH Downstream Port RCRB
+       | 2 - This error was detected by an Endpoint Device
+       | 3 - This error was detected by a Logical Device
+       | 4 - This error was detected by a Fabric Manager managed Logical Device
+       | 5 - This error was detected by a Root Port
+       | 6 - This error was detected by a Downstream Switch Port
+       | 7 - This error was detected by an Upstream Switch Port
        | 8-255 - Reserved
-       | In this table, the term "CXL Device" is used to refer to CXL 1.1 Device, CXL 2.0 Device, CXL 2.0 Logical Device or a CXL 2.0 Fabric Manager Managed Logical Device.
-       | In this table, the term "CXL Port" is used to refer to CXL 1.1 host downstream port, CXL Root Port, CXL Downstream Switch Port and Upstream Switch Port.
+       | In this table, the term "CXL Device" is used to refer to an RCD RCiEP Endpoint Device, CXL Logical Device, or a CXL Fabric Manager managed Logical Device. 
+       | In this table, the term "CXL Port" is used to refer to an RCH Downstream Port RCRB, CXL Root Port, CXL Downstream Switch Port, and Upstream Switch Port.
    * - Reserved
      - 9
      - 7
@@ -2892,14 +2903,14 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
    * - CXL Agent Address
      - 16
      - 8
-     - | If this CXL agent is a CXL device, CXL Root Port, CXL Downstream Switch Port or CXL Upstream Switch Port, then the PCIe compatible device/function number, bus number, and segment number information are used to uniquely identify the Component:
+     - | If this CXL agent is a CXL RCD RCiEP Endpoint Device, CXL Root Port, CXL Downstream Switch Port or CXL Upstream Switch Port, then the PCIe compatible device/function number, bus number, and segment number information are used to uniquely identify the Component:
        | Byte 0 - Function number  
        | Byte 1 - Device number  
        | Byte 2 - Bus number  
        | Bytes 3-4 - Segment number  
        | Bytes 5-7 - Reserved    
        | 
-       | If CXL agent is a CXL 1.1 host downstream port:
+       | If the CXL agent is an RCH Downstream Port RCRB:
        | Byte 0-7 - CXL Port RCRB Base address
    * - Device ID
      - 24

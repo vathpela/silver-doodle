@@ -522,15 +522,6 @@ To prevent name collisions with possible future globally defined variables, othe
    * - ConOutDev
      - BS, RT
      - The device path of all possible console output devices.
-   * - CryptoIndications
-     - NV, BS, RT
-     - Allows the OS to request the crypto algorithm to BIOS. 
-   * - CryptoIndicationsSupported
-     - BS, RT
-     - Allows the firmware to indicate supported crypto algorithm to OS.
-   * - CryptoIndicationsActivated
-     - BS, RT
-     - Allows the firmware to indicate activated crypto algorithm to OS. 
    * - dbDefault
      - BS, RT
      - The OEM's default secure boot signature store. Should be treated as read-only.
@@ -645,12 +636,6 @@ The *BootNext* variable is a single *UINT16* that defines the *Boot####* option 
 The *BootCurrent* variable is a single *UINT16* that defines the *Boot####* option that was selected on the current boot. The platform sets this variable before signaling EFI_EVENT_GROUP_READY_TO_BOOT. This variable is not set when attempting to launch OsRecovery### or PlatformRecovery### options.
 
 The *BootOptionSupport* variable is a *UINT32* that defines the types of boot options supported by the boot manager.
-
-The CryptoIndicationsSupported variable indicates which crypto algorithms the firmware supports. This variable is recreated by firmware every boot, and cannot be modified by the OS (see SetVariable()Attributes usage rules once ExitBootServices() is performed).
-
-The CryptoIndicationsActivated variable indicates which crypto algorithms the firmware activates. This variable is recreated by firmware every boot, and cannot be modified by the OS (see SetVariable()Attributes usage rules once ExitBootServices() is performed). It must be a subset of CryptoIndicationsSupported.
-
-The CryptoIndications variable is used to indicate which crypto algorithms the OS wants firmware to activate in the next boot. It must be a subset of CryptoIndicationsSupported. The OS will supply this data with a SetVariable() call. See Section 8.5.4 for the variable definition. Once the data is consulted by the firmware and synced to CryptoIndicationsActivated, the firmware must delete this variable.
 
 Each *Driver####* variable contains an *EFI_LOAD_OPTION*. Each load option variable is appended with a unique number, for example Driver0001, Driver0002, etc.
 

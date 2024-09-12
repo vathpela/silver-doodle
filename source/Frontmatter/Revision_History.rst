@@ -36,12 +36,13 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2443 - Add Storage Device Class for EFI_BOOT_MANAGER_POLICY_CONNECT_DEVICE_CLASS | :numref:`efi_boot_manager_policy_protocol.connectdeviceclass`
    2.11 | 2448 - update UEFI spec version to 2.11 | Title page
    2.11 | 2449 - RISC-V AP-TEE Confidential Computing Extension for UEFI | :numref:`risc-v-ap-tee`
-   2.11 | 2453 - Add SM2, SM3 crypto algorithm | :numref:`pe-coff-certificates-types-and-uefi-signature-database-certificate-types`, :numref:`signature-database`, :numref:`firmware-os-crypto-algorithm-exchange`
+   2.11 | 2453 - Add SM2, SM3 crypto algorithm | :numref:`pe-coff-certificates-types-and-uefi-signature-database-certificate-types`, :numref:`signature-database`
    2.11 | 2457- Code-First: Changes to CPER definition for PCIe | :numref:`pci-express-error-record`, :numref:`cxl-protocol-error-section`
    2.11 | 2462 - Fix the Type mnemonic description in the ARM Processor Error Information Structure | :numref:`arm-processor-error-information`
    2.11 | 2468 - Elaborate on EFI_LOADED_IMAGE_PROTOCOL.Unload() usage | :numref:`efi-loaded-image-protocol`, :numref:`efi-loaded-image-protocol-unload`, :numref:`efi-loaded-image-device-path-protocol`
    2.11 | 2475 - Typo in the EFI_TABLE_HEADER "HeaderSize" field description | :numref:`efi-table-header`
    2.11 | 2476 - Correct the section header for EFI_CC_MEASUREMENT_PROTOCOL.GetEventLog | :numref:`efi_cc_measurement_protocol-geteventlog`
+   2.11 | 2480 - Deprecate CryptoIndications variables | Modified :numref:`globally-defined-variables`, and removed Section 32.5 Firmware/OS Crypto Algorithm Exchange
    
 
 **Changes in previous releases**
@@ -83,7 +84,7 @@ Many people have contributed to the contents of this specification, including th
    2.10 | 2271 - Introduce UEFI Conformance Profiles | :numref:`requirements`, :numref:`efi_conformance_profile_table`
    2.10 | 2277 - Code first - Uart() UEFI DevicePath binary/text confusion issue (Samer El-Haj-Mahmoud) | :numref:`text-device-node-reference`
    2.10 | 2278 - AARCH64 binding requirement for an OS calling RT services on platforms with SME | :numref:`aarch64-platforms`, :numref:`detailed-calling-convention-1`
-   2.10 | 2291 - Support crypto agile - Address crypto agile compatibility | :numref:`globally-defined-variables`, :numref:`firmware-os-crypto-algorithm-exchange`
+   2.10 | 2291 - Support crypto agile - Address crypto agile compatibility | [deprecated in UEFI 2.11]
    2.10 | 2292 - Forward Control Flow Guard Instruction runtime indicator | :numref:`efi-memory-attributes-table`
    2.10 | 2313 - Add LoongArch architecture support to UEFI specification | :numref:`loongarch-platforms`
    2.10 | 2315 - Add NVM Express over Fabrics messaging device path AND NVMe Trademark updates | :numref:`block-translation-table-btt-background`, :numref:`nvme-over-fabric-namespace-device-path-format`, :numref:`nvme-over-fabric-namespace-device-path`, :numref:`nvme-over-fabric-namespace-device-path-example`, :numref:`device-node-table`, :numref:`efi-nvm-express-pass-thru-protocol-passthru`
@@ -93,7 +94,7 @@ Many people have contributed to the contents of this specification, including th
    2.10 | 2329 - Update the UEFI to Version 2.10 | :numref:`efi-system-table-1`
    2.10 | 2336 - Feedback on UEFI 2.10 draft | *sections throughout*
    2.10 | 2337 - Code First -Add LoongArch to section UEFI Images Boot Manager PCI Option ROMs and Debugger Support sections (Li Chao) | *sections throughout*
-   2.10 | 2339 - Re-add RSA 4k support for UEFI 2.10 crypto agility | :numref:`firmware-os-crypto-algorithm-exchange`
+   2.10 | 2339 - Re-add RSA 4k support for UEFI 2.10 crypto agility | [deprecated in UEFI 2.11]
    2.10 | 2342 - GetHealthStatus: Make the statement and table consistent for EFI_UNSUPPORTED for Controller Handle Null case | :numref:`efi-driver-health-protocol-gethealthstatus-protocols-uefi-driver-model`
    2.9A | 2225 - Clarify the specification requirements around processing Boot#### variable | :numref:`required-system-preparation-applications`, :numref:`global-variables`, :numref:`efi-boot-services-createeventex`
    2.9A | 2227 - Clarify NVMe device path EUI-64 byte order | :numref:`nvm-express-namespace-messaging-device-path-node`

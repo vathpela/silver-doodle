@@ -1,7 +1,7 @@
 .. _network-protocols-bluetooth:
 
 Network Protocols — Bluetooth
-==============================
+=============================
 
 .. _efi-bluetooth-host-controller-protocol:
 
@@ -94,7 +94,7 @@ Send HCI command packet.
 **Prototype**
 
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -119,7 +119,7 @@ Buffer
  A pointer to the buffer of data that will be transmitted to Bluetooth host controller.
 
 Timeout
- Indicating the transfer should be completed within this time frame. The units are in milliseconds. If *Timeout* is 0, then the caller must wait for the function to be completed until *EFI_SUCCESS* or *EFI_DEVICE_ERROR* is returned. 
+ Indicating the transfer should be completed within this time frame. The units are in milliseconds. If *Timeout* is 0, then the caller must wait for the function to be completed until *EFI_SUCCESS* or *EFI_DEVICE_ERROR* is returned.
 
 **Description**
 
@@ -135,9 +135,9 @@ Timeout
    * - EFI_SUCCESS
      - The HCI command packet is sent successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:  
-       | *BufferSize* is NULL.  
-       | * *BufferSize* is 0.  
+     - | One or more of the following conditions is **TRUE**:
+       | *BufferSize* is NULL.
+       | * *BufferSize* is 0.
        | *Buffer* is NULL.
    * - EFI_TIMEOUT
      - Sending HCI command packet fail due to timeout.
@@ -160,8 +160,8 @@ Receive HCI event packet.
 **Prototype**
 
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_RECEIVE_EVENT)(
@@ -202,7 +202,7 @@ Timeout
    * - EFI_SUCCESS
      - The HCI event packet is received successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:  
+     - | One or more of the following conditions is **TRUE**:
        | • *BufferSize* is NULL.
        | • * *BufferSize* is 0.
        | • *Buffer* is NULL.
@@ -225,8 +225,8 @@ Receive HCI event packet in non-blocking way.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_ASYNC_RECEIVE_EVENT) (
@@ -262,13 +262,13 @@ Context
 
 **Description**
 
-**The AsyncReceiveEvent() function** receives HCI event packet in non-blocking way. *Data* in *Callback* function holds the whole HCI event packet, including *EventCode*, parameter length, and parameters. (See in Bluetooth specification, HCI Event Packet for more detail.) 
+**The AsyncReceiveEvent() function** receives HCI event packet in non-blocking way. *Data* in *Callback* function holds the whole HCI event packet, including *EventCode*, parameter length, and parameters. (See in Bluetooth specification, HCI Event Packet for more detail.)
 
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_ASYNC_FUNC_CALLBACK) (
@@ -276,7 +276,7 @@ Context
      IN UINTN                    DataLength,
      IN VOID                     *Context
      );
-  
+
 
 Data
  Data received via asynchronous transfer.
@@ -298,7 +298,7 @@ Context
      - The HCI asynchronous receive request is submitted successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
-       | • *DataLength* is 0. 
+       | • *DataLength* is 0.
        | • If *IsNewTransfer* is *TRUE,* and an asynchronous receive request already exists.
 
 
@@ -316,8 +316,8 @@ Send HCI ACL data packet.
 **Prototype**
 
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_SEND_ACL_DATA)(
@@ -326,7 +326,7 @@ Send HCI ACL data packet.
      IN VOID                        *Buffer,
      IN UINTN                       Timeout
      );
-  
+
 
 **Parameters**
 
@@ -345,7 +345,7 @@ Timeout
 
 **Description**
 
-**The SendACLData() function** sends HCI ACL data packet. *Buffer* holds the whole HCI ACL data packet, including Handle, PB flag, BC flag, data length, and data. (See in Bluetooth specification, HCI ACL Data Packet for more detail.) 
+**The SendACLData() function** sends HCI ACL data packet. *Buffer* holds the whole HCI ACL data packet, including Handle, PB flag, BC flag, data length, and data. (See in Bluetooth specification, HCI ACL Data Packet for more detail.)
 
 **The SendACLData() function** and *ReceiveACLData()* function just send and receive data payload from application layer. In order to protect the payload data, the Bluetooth bus is required to call HCI_Set_Connection_Encryption command to enable hardware based encryption after authentication completed, according to pairing mode and host capability.
 
@@ -382,8 +382,8 @@ Receive HCI ACL data packet.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_RECEIVE_ACL_DATA)(
@@ -392,7 +392,6 @@ Receive HCI ACL data packet.
      OUT VOID                             *Buffer,
      IN UINTN                             Timeout
      );
-  
 
 
 **Parameters**
@@ -400,7 +399,7 @@ Receive HCI ACL data packet.
 This
  Pointer to the *EFI_BLUETOOTH_HC_PROTOCOL* instance.
 
-BufferSize  
+BufferSize
  On input, indicates the size, in bytes, of the data buffer specified by *Buffer*. On output, indicates the amount of data actually transferred.
 
 Buffer
@@ -426,7 +425,7 @@ Timeout
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
        | • *BufferSize* is NULL.
-       | • * *BufferSize* is 0. 
+       | • * *BufferSize* is 0.
        | • *Buffer* is NULL.
    * - EFI_TIMEOUT
      - Receiving HCI ACL data packet fail due to timeout.
@@ -437,7 +436,7 @@ Timeout
 .. _bluetooth-hc-protocol-asyncreceiveacldata:
 
 BLUETOOTH_HC_PROTOCOL.AsyncReceiveACLData()
-############################################
+###########################################
 
 
 **Summary**
@@ -447,19 +446,19 @@ Receive HCI ACL data packet in non-blocking way.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_ASYNC_RECEIVE_ACL_DATA) (
-     IN EFI_BLUETOOTH_HC_PROTOCOL               *This,   
+     IN EFI_BLUETOOTH_HC_PROTOCOL               *This,
      IN BOOLEAN                                 IsNewTransfer,
      IN UINTN                                   PollingInterval,
      IN UINTN                                   DataLength,
      IN EFI_BLUETOOTH_HC_ASYNC_FUNC_CALLBACK    Callback,
      IN VOID                                    *Context
      );
-  
+
 
 **Parameters**
 
@@ -498,7 +497,7 @@ Context
      - The HCI asynchronous receive request is submitted successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
-       | • *DataLength* is 0. 
+       | • *DataLength* is 0.
        | • If *IsNewTransfer* is *TRUE,* and an asynchronous receive request already exists.
 
 
@@ -515,8 +514,8 @@ Send HCI SCO data packet.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_SEND_SCO_DATA)(
@@ -524,7 +523,7 @@ Send HCI SCO data packet.
      IN OUT UINTN                            *BufferSize,
      IN VOID                                 *Buffer,
      IN UINTN                                Timeout
-     );  
+     );
 
 
 **Parameters**
@@ -559,7 +558,7 @@ Timeout
    * - EFI_UNSUPPORTED
      - The implementation does not support HCI SCO transfer.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**: 
+     - | One or more of the following conditions is **TRUE**:
        | • *BufferSize* is NULL.
        | • * *BufferSize* is 0.
        | • *Buffer* is NULL.
@@ -582,8 +581,8 @@ Receive HCI SCO data packet.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_RECEIVE_SCO_DATA)(
@@ -592,7 +591,7 @@ Receive HCI SCO data packet.
      OUT VOID                             *Buffer,
      IN UINTN                             Timeout
      );
-  
+
 
 **Parameters**
 
@@ -647,8 +646,8 @@ Receive HCI SCO data packet in non-blocking way.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_HC_ASYNC_RECEIVE_SCO_DATA) (
@@ -774,7 +773,7 @@ This protocol provides service for Bluetooth L2CAP (Logical Link Control and Ada
 **Parameters**
 
 GetDeviceInfo
- Get Bluetooth device Information. See theGetDeviceInfo()* function description.
+ Get Bluetooth device Information. See the *GetDeviceInfo()* function description.
 
 GetSdpInfo
   Get Bluetooth device SDP information. See the *GetSdpInfo()* function description.
@@ -827,7 +826,7 @@ Get Bluetooth device information.
 
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_GET_DEVICE_INFO)(
@@ -857,8 +856,8 @@ DeviceInfo
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef struct {
      UINT32                     Version;
      BLUETOOTH_ADDRESS          BD_ADDR;
@@ -921,7 +920,7 @@ ExtendedInquiryResponse
 .. _bluetooth-io-protocol-getsdpinfo:
 
 BLUETOOTH_IO_PROTOCOL.GetSdpInfo
-#################################
+################################
 
 
 **Summary**
@@ -931,8 +930,8 @@ Get Bluetooth SDP information.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_GET_SDP_INFO)(
@@ -985,8 +984,8 @@ Send L2CAP message (including L2CAP header).
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_RAW_SEND)(
@@ -1049,8 +1048,8 @@ Receive L2CAP message (including L2CAP header).
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_RAW_RECEIVE)(
@@ -1059,7 +1058,6 @@ Receive L2CAP message (including L2CAP header).
      OUT VOID                                   *Buffer,
      IN UINTN                                   Timeout
      );
-
 
 
 **Parameters**
@@ -1115,8 +1113,8 @@ Receive L2CAP message (including L2CAP header) in non-blocking way.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_RAW_ASYNC_RECEIVE)(
@@ -1136,7 +1134,7 @@ This
  Pointer to the *EFI_BLUETOOTH_IO_PROTOCOL* instance.
 
 IsNewTransfer
- | If *TRUE,* a new transfer will be submitted. 
+ | If *TRUE,* a new transfer will be submitted.
  | If *FALSE,* the request is deleted.
 
 PollingInterval
@@ -1159,8 +1157,8 @@ Context
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_ASYNC_FUNC_CALLBACK) (
@@ -1211,8 +1209,8 @@ Send L2CAP message (excluding L2CAP header) to a specific channel.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_SEND)(
@@ -1259,7 +1257,7 @@ Timeout
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
        | • *BufferSize* is NULL.
-       | • * *BufferSize* is 0. 
+       | • * *BufferSize* is 0.
        | • *Buffer* is NULL.
    * - EFI_TIMEOUT
      - Sending L2CAP message fail due to timeout.
@@ -1279,8 +1277,8 @@ Receive L2CAP message (excluding L2CAP header) from a specific channel.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_RECEIVE)(
@@ -1313,7 +1311,7 @@ Timeout
 
 **Description**
 
-**The L2CapReceive() function** receives L2CAP layer message (excluding L2CAP header) from Bluetooth channel indicated by *Handle*. *Buffer* only holds information payload. (See in Bluetooth specification, L2CAP Data Packet Format for more detail.) 
+**The L2CapReceive() function** receives L2CAP layer message (excluding L2CAP header) from Bluetooth channel indicated by *Handle*. *Buffer* only holds information payload. (See in Bluetooth specification, L2CAP Data Packet Format for more detail.)
 
 
 **Status Codes Returned**
@@ -1350,15 +1348,15 @@ Receive L2CAP message (including L2CAP header) in non-blocking way from a specif
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_ASYNC_RECEIVE)(
      IN EFI_BLUETOOTH_IO_PROTOCOL                  *This,
      IN EFI_HANDLE                                 Handle,
      IN EFI_BLUETOOTH_IO_CHANNEL_SERVICE_CALLBACK  Callback,
-     IN VOID                                       *Context 
+     IN VOID                                       *Context
 
 **Parameters**
 
@@ -1383,8 +1381,8 @@ Context
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_CHANNEL_SERVICE_CALLBACK) (
@@ -1433,8 +1431,8 @@ Do L2CAP connection.
 **Prototype**
 
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_CONNECT)(
@@ -1445,7 +1443,7 @@ Do L2CAP connection.
      IN EFI_BLUETOOTH_IO_CHANNEL_SERVICE_CALLBACK  Callback,
      IN VOID                                       *Context
      );
- 
+
 
 **Parameters**
 
@@ -1501,8 +1499,8 @@ Do L2CAP disconnection.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_DISCONNECT)(
@@ -1552,8 +1550,8 @@ Register L2CAP callback function for special channel.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_IO_L2CAP_REGISTER_SERVICE)(
@@ -1684,7 +1682,7 @@ RegisterSetLinkKeyCallback
  Register set link key callback function. See the *RegisterSetLinkKeyCallback()* function description.
 
 RegisterLinkConnectCompleteCallback
- Register link connect complete callback function. See the *RegisterLinkConnectCompleteCallback()* function description. 
+ Register link connect complete callback function. See the *RegisterLinkConnectCompleteCallback()* function description.
 
 
 **Description**
@@ -1705,8 +1703,8 @@ Initialize Bluetooth host controller and local device.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_INIT)(
@@ -1750,8 +1748,8 @@ Scan Bluetooth device.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_SCAN)(
@@ -1761,7 +1759,7 @@ Scan Bluetooth device.
      IN EFI_BLUETOOTH_CONFIG_SCAN_CALLBACK_FUNCTION   Callback
      IN VOID                                          *Context
      );
-  
+
 
 **Parameters**
 
@@ -1769,13 +1767,13 @@ This
  Pointer to the *EFI_BLUETOOTH_CONFIG_PROTOCOL* instance.
 
 ReScan
- If *TRUE,* a new scan request is submitted no matter there is scan result before. If *FALSE* and there is scan result, the previous scan result is returned and no scan request is submitted.  
+ If *TRUE,* a new scan request is submitted no matter there is scan result before. If *FALSE* and there is scan result, the previous scan result is returned and no scan request is submitted.
 
 ScanType
  Bluetooth scan type, Inquiry and/or Page. See Bluetooth specification for detail.
 
 Callback
- The callback function. This function is called if a Bluetooth device is found during scan process. 
+ The callback function. This function is called if a Bluetooth device is found during scan process.
 
 Context
  Data passed into *Callback* function. This is optional parameter and may be *NULL*.
@@ -1788,8 +1786,8 @@ Context
 
 **Related Definitions**
 
-.. code-block:: 
-     
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_SCAN_CALLBACK_FUNCTION) (
@@ -1848,8 +1846,8 @@ Connect a Bluetooth device.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_CONNECT)(
@@ -1901,8 +1899,8 @@ Disconnect a Bluetooth device.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_DISCONNECT)(
@@ -1910,7 +1908,7 @@ Disconnect a Bluetooth device.
      IN BLUETOOTH_ADDRESS                    *BD_ADDR,
      IN UINT8 *Reason
      );
-  
+
 
 **Parameters**
 
@@ -1958,8 +1956,8 @@ Get Bluetooth configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_GET_DATA) (
@@ -1992,8 +1990,8 @@ Data
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef enum {
      EfiBluetoothConfigDataTypeDeviceName,         /* Relevant for LE*/
      EfiBluetoothConfigDataTypeClassOfDevice,
@@ -2012,9 +2010,8 @@ Data
      EfiBluetoothConfigDataTypeEncKeySize,         /* Relevant for LE*/
      EfiBluetoothConfigDataTypeMax,
    }   EFI_BLUETOOTH_CONFIG_DATA_TYPE;
-  
 
-  
+
 EfiBluetoothConfigDataTypeAdvertisementDataReport  Advertisement report. Data structure is *UNIT8[]*.
 
 EfiBluetoothConfigDataTypeKeyType
@@ -2024,7 +2021,7 @@ EfiBluetoothConfigDataTypeDeviceName
  Local/Remote Bluetooth device name. Data structure is zero terminated *CHAR8[]*.
 
 EfiBluetoothConfigDataTypeClassOfDevice
- nLocal/Remote Bluetooth device ClassOfDevice. Data structure is *BLUETOOTH_CLASS_OF_DEVICE*.
+ Local/Remote Bluetooth device ClassOfDevice. Data structure is *BLUETOOTH_CLASS_OF_DEVICE*.
 
 EfiBluetoothConfigDataTypeRemoteDeviceState
  Remove Bluetooth device state. Data structure is *EFI_BLUETOOTH_CONFIG_REMOTE_DEVICE_STATE_TYPE*.
@@ -2038,12 +2035,11 @@ EfiBluetoothConfigDataTypeBDADDR
 EfiBluetoothConfigDataTypeDiscoverable
  Local Bluetooth discoverable state. Data structure is *UINT8*. (Page scan and/or Inquiry scan)
 
-EfiBluetoothConfigDataTypeControllerStoredPairedDeviceList  
+EfiBluetoothConfigDataTypeControllerStoredPairedDeviceList
  Local Bluetooth controller stored paired device list. Data structure is *BLUETOOTH_ADDRESS[]*.
 
 EfiBluetoothConfigDataTypeAvailableDeviceList
  Local available device list. Data structure is *BLUETOOTH_ADDRESS[]*.
-  
 
 
 .. code-block::
@@ -2064,7 +2060,7 @@ EfiBluetoothConfigDataTypeAvailableDeviceList
    * - EFI_SUCCESS
      - The Bluetooth configuration data is returned successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is TRUE: 
+     - | One or more of the following conditions is TRUE:
        | • DataSize is NULL.
        | • \* DataSize is not 0 and Data is NULL
    * - EFI_UNSUPPORTED
@@ -2089,9 +2085,9 @@ Set Bluetooth configuration data.
 **Prototype**
 
 
-.. code-block:: 
+.. code-block::
 
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_SET_DATA) (
@@ -2153,8 +2149,8 @@ Get remove Bluetooth device configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_GET_REMOTE_DATA) (
@@ -2198,7 +2194,7 @@ Data
    * - EFI_SUCCESS
      - The remote Bluetooth device configuration data is returned successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is TRUE: 
+     - | One or more of the following conditions is TRUE:
        | • DataSize is NULL.
        | • \* DataSize is not 0 and Data is NULL
    * - EFI_UNSUPPORTED
@@ -2222,8 +2218,8 @@ Register PIN callback function.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_REGISTER_PIN_CALLBACK) (
@@ -2252,8 +2248,8 @@ Context
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_REGISTER_PIN_CALLBACK_FUNCTION)   (
@@ -2265,8 +2261,8 @@ Context
      OUT VOID ** *OutputBuffer,
      OUT UINTN * *OutputBufferSize
    );
-  
-           
+
+
 This
  Pointer to the *EFI_BLUETOOTH_CONFIG_PROTOCOL* instance.
 
@@ -2289,7 +2285,7 @@ OutputBufferSize*
  Indicates the size, in bytes, of the data buffer specified by *OutputBuffer*.
 
 .. code-block::
-  
+
    typedef enum {
      EfiBluetoothCallbackTypeUserPasskeyNotification,
      EfiBluetoothCallbackTypeUserConfirmationRequest,
@@ -2299,7 +2295,6 @@ OutputBufferSize*
    } EFI_BLUETOOTH_PIN_CALLBACK_TYPE;
 
 
-  
 EfiBluetoothCallbackTypeUserPasskeyNotification
  For SSP - passkey entry. Input buffer is Passkey (4 bytes). No output buffer. See Bluetooth HCI command for detail.
 
@@ -2317,9 +2312,9 @@ EfiBluetoothCallbackTypePinCodeRequest
 
 .. list-table::
    :widths: 35 70
-   
+
    * - EFI_SUCCESS
-     - The PIN callback function is registered successfully. 
+     - The PIN callback function is registered successfully.
 
 
 .. _bluetooth-config-protocol-registergetlinkkeycallback:
@@ -2336,8 +2331,8 @@ Register get link key callback function.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_REGISTER_GET_LINK_KEY_CALLBACK) (
@@ -2345,7 +2340,7 @@ Register get link key callback function.
      IN EFI_BLUETOOTH_CONFIG_REGISTER_GET_LINK_KEY_CALLBACK_FUNCTION    Callback,
      IN VOID                                                            *Context
    );
-  
+
 
 **Parameters**
 
@@ -2366,7 +2361,7 @@ Context
 
 **Related Definitions**
 
-:: 
+::
 
    typedef
    EFI_STATUS
@@ -2401,7 +2396,7 @@ LinkKey
 
    * - EFI_SUCCESS
      - The link key callback function is registered successfully.
-  
+
 
 .. _bluetooth-config-protocol-registersetlinkkeycallback:
 
@@ -2416,8 +2411,8 @@ Register set link key callback function.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_REGISTER_SET_LINK_KEY_CALLBACK) (
@@ -2425,7 +2420,7 @@ Register set link key callback function.
      IN EFI_BLUETOOTH_CONFIG_REGISTER_SET_LINK_KEY_CALLBACK_FUNCTION    *Callback,
      IN VOID                                *Context
      );
-  
+
 
 **Parameters**
 
@@ -2441,13 +2436,13 @@ Context
 
 **Description**
 
-**The RegisterSetLinkKeyCallback() function** registers Bluetooth link key callback function. The Bluetooth configuration driver may call *RegisterSetLinkKeyCallback()* to register a callback function to get link key from Bluetooth bus driver. When Bluetooth bus driver gets Link_Key_Notification_Event, Bluetooth bus driver must call this callback function if it is registered. Then the callback function in Bluetooth configuration driver must save link key to a safe place. This link key will be used by *EFI_BLUETOOTH_CONFIG_REGISTER_GET_LINK_KEY_CALLBACK_FUNCTION* later. (See Bluetooth specification, Link_Key_Notification_Event) 
+**The RegisterSetLinkKeyCallback() function** registers Bluetooth link key callback function. The Bluetooth configuration driver may call *RegisterSetLinkKeyCallback()* to register a callback function to get link key from Bluetooth bus driver. When Bluetooth bus driver gets Link_Key_Notification_Event, Bluetooth bus driver must call this callback function if it is registered. Then the callback function in Bluetooth configuration driver must save link key to a safe place. This link key will be used by *EFI_BLUETOOTH_CONFIG_REGISTER_GET_LINK_KEY_CALLBACK_FUNCTION* later. (See Bluetooth specification, Link_Key_Notification_Event)
 
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI    *EFI_BLUETOOTH_CONFIG_REGISTER_SET_LINK_KEY_CALLBACK_FUNCTION) (
@@ -2456,7 +2451,7 @@ Context
      IN BLUETOOTH_ADDRESS                    *BDAddr,
      IN UINT8                                LinkKey[BLUETOOTH_HCI_LINK_KEY_SIZE]
      );
-  
+
 
 This
  Pointer to the *EFI_BLUETOOTH_CONFIG_PROTOCOL* instance.
@@ -2472,14 +2467,14 @@ BDAddr
 
 LinkKey
  A pointer to the buffer of link key.
- 
+
 
 **Status Codes Returned**
 
 .. list-table::
    :widths: 35 70
 
-   * - EFI_SUCCESS 
+   * - EFI_SUCCESS
      - The link key callback function is registered successfully.
 
 
@@ -2496,8 +2491,8 @@ Register link connect complete callback function.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_CONFIG_REGISTER_CONNECT_COMPLETE_CALLBACK) (
@@ -2505,7 +2500,6 @@ Register link connect complete callback function.
      IN EFI_BLUETOOTH_CONFIG_REGISTER_CONNECT_COMPLETE_CALLBACK_FUNCTION  Callback,
      IN VOID                                                              *Context
    );
-  
 
 
 **Parameters**
@@ -2515,7 +2509,7 @@ This
 
 Callback
  The callback function. *NULL* means unregister.
- to *CallbackType* defined by *EFI_BLUETOOTH_CONNECT_COMPLETE_CALLBACK_TYPE*. 
+ to *CallbackType* defined by *EFI_BLUETOOTH_CONNECT_COMPLETE_CALLBACK_TYPE*.
 
 Context
  Data passed into *Callback* function. This is optional parameter and may be *NULL*.
@@ -2527,9 +2521,9 @@ Context
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
-  
+
    typedef
    EFI_STATUS
    (EFIAPI    *EFI_BLUETOOTH_CONFIG_REGISTER_CONNECT_COMPLETE_CALLBACK_FUNCTION) (
@@ -2541,7 +2535,7 @@ Context
      IN UINTN                                         InputBufferSize
      );
 
-  
+
 This
  Pointer to the *EFI_BLUETOOTH_CONFIG_PROTOCOL* instance.
 
@@ -2558,8 +2552,8 @@ InputBuffer
  A pointer to the buffer of data that is input from callback caller.
 
 InputBufferSize
- Indicates the size, in bytes, of the data buffer specified by *InputBuffer*. 
- 
+ Indicates the size, in bytes, of the data buffer specified by *InputBuffer*.
+
 
 .. code-block::
 
@@ -2570,7 +2564,7 @@ InputBufferSize
      EfiBluetoothConnCallbackTypeEncrypted,
    } EFI_BLUETOOTH_CONNECT_COMPLETE_CALLBACK_TYPE;
 
-  
+
 EfiBluetoothConnCallbackTypeDisconnected
  This callback is called when Bluetooth receive Disconnection_Complete event. Input buffer is Event Parameters of Disconnection_Complete Event defined in Bluetooth specification.
 
@@ -2582,7 +2576,7 @@ EfiBluetoothConnCallbackTypeAuthenticated
 
 EfiBluetoothConnCallbackTypeEncrypted
  This callback is called when Bluetooth receive Encryption_Change event. Input buffer is Event Parameters of Encryption_Change Event defined in Bluetooth specification.
- 
+
 
 **Status Codes Returned**
 
@@ -2620,7 +2614,7 @@ This protocol provides service for Bluetooth ATT (Attribute Protocol) and GATT (
 
 **Protocol Interface Structure**
 
-,, code-block:: 
+,, code-block::
 
    typedef struct  _EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL {
      EFI_BLUETOOTH_ATTRIBUTE_SEND_REQUEST          SendRequest;
@@ -2704,7 +2698,7 @@ Context
 .. code-block::
 
    typedef
-   EFI_STATUS 
+   EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_ATTRIBUTE_CALLBACK_FUNCTION) (
      IN EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL       *This,
      IN VOID                                   *Data,
@@ -2712,7 +2706,7 @@ Context
      IN VOID                                   *Context
      );
 
-This 
+This
  Pointer to the EFI_BLUETOOTH_ATTRIBUTE_PROTOCOL instance.
 
 Data
@@ -2732,20 +2726,19 @@ Context
    :class: longtable
 
    * - EFI_SUCCESS
-     - The request is sent successfully. 
-   * - EFI_INVALID_PARAMETER             
-     - | One or more parameters are invalid due to following conditions:                       
-       | • The Buffer is NULL.            
-       | • The BufferLength is 0.         
-       | • The opcode in Buffer is not a valid OPCODE according to Bluetooth specification.       
-       | • The Callback is NULL.          
+     - The request is sent successfully.
+   * - EFI_INVALID_PARAMETER
+     - | One or more parameters are invalid due to following conditions:
+       | • The Buffer is NULL.
+       | • The BufferLength is 0.
+       | • The opcode in Buffer is not a valid OPCODE according to Bluetooth specification.
+       | • The Callback is NULL.
    * - EFI_DEVICE_ERROR
-     - Sending the request failed due to the host controller or the device error.                            
+     - Sending the request failed due to the host controller or the device error.
    * - EFI_NOT_READY
-     - A GATT operation is already underway for this device          
+     - A GATT operation is already underway for this device
    * - EFI_UNSUPPORTED
-     - The attribute does not support the corresponding operation       
-
+     - The attribute does not support the corresponding operation
 
 
 .. _bluetooth-attribute-protocol-registerforservernotification:
@@ -2826,17 +2819,17 @@ AttributeHandle
 
 
    * - EFI_SUCCESS
-     - The callback function is registered or unregistered successfully                   
-   * - EFI_INVALID_PARAMETER  
-     - The attribute opcode is not server initiated message opcode. See Bluetooth specification, Vol 3, Part F, Attribute Protocol.                                   
-   * - EFI_ALREADY_STARTED    
-     - A callback function is already registered on the same attribute opcode and attribute handle, when the Callback is not NULL.    
+     - The callback function is registered or unregistered successfully
+   * - EFI_INVALID_PARAMETER
+     - The attribute opcode is not server initiated message opcode. See Bluetooth specification, Vol 3, Part F, Attribute Protocol.
+   * - EFI_ALREADY_STARTED
+     - A callback function is already registered on the same attribute opcode and attribute handle, when the Callback is not NULL.
    * - EFI_NOT_STARTED
-     - A callback function is not registered on the same attribute opcode and attribute handle, when the Callback is NULL.          
+     - A callback function is not registered on the same attribute opcode and attribute handle, when the Callback is NULL.
    * - EFI_NOT_READY
-     - A GATT operation is already underway for this device                                 
+     - A GATT operation is already underway for this device
    * - EFI_UNSUPPORTED
-     - The attribute does not support notification 
+     - The attribute does not support notification
 
 
 .. _bluetooth-attribute-protocol-getserviceinfo:
@@ -2852,8 +2845,8 @@ Get Bluetooth discovered service information.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_ATTRIBUTE_GET_SERVICE_INFO)(
@@ -2861,7 +2854,7 @@ Get Bluetooth discovered service information.
      OUT UINTN                                  *ServiceInfoSize,
      OUT VOID                                   **ServiceInfo
      );
- 
+
 
 **Parameters**
 
@@ -2878,13 +2871,13 @@ ServiceInfo
 
 **Description**
 
-**The GetServiceInfo() function** returns Bluetooth discovered service information. The size of *ServiceInfo* structure should never be assumed and the value of *ServiceInfoSize* is the only valid way to know the size of *ServiceInfo*. The *ServiceInfo* buffer is a list Bluetooth service information structures defined below. 
+**The GetServiceInfo() function** returns Bluetooth discovered service information. The size of *ServiceInfo* structure should never be assumed and the value of *ServiceInfoSize* is the only valid way to know the size of *ServiceInfo*. The *ServiceInfo* buffer is a list Bluetooth service information structures defined below.
 
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef struct {
      UINT8           Length;
      union {
@@ -2893,7 +2886,7 @@ ServiceInfo
        UINT8         Uuid128[16];
      } Data;
    } EFI_BLUETOOTH_UUID;
-  
+
 
 Length
  The length of Bluetooth UUID data. The valid value is 2, 4, or 16.
@@ -2909,7 +2902,7 @@ Uuid128
 
 
 .. code-block::
-  
+
    typedef struct {
      EFI_BLUETOOTH_UUID                   Type;
      UINT16                               Length;
@@ -2931,7 +2924,7 @@ AttributePermission
 
 
 .. code-block::
-  
+
    //
    // Bluetooth Attribute Permission
    //
@@ -2953,7 +2946,7 @@ AttributePermission
     UINT32 Data32;
    } EFI_BLUETOOTH_ATTRIBUTE_PERMISSION;
 
-  
+
 Readable
  The attribute is readable.
 
@@ -2983,17 +2976,17 @@ WriteAuthorization
 
 WriteKeySize
  The size of key in bytes on write.
-  
+
 
 .. code-block::
-  
+
    typedef struct {
       EFI_BLUETOOTH_ATTRIBUTE_HEADER  Header;
       UINT16                          EndGroupHandle;
       EFI_BLUETOOTH_UUID              ServiceUuid;
    }   EFI_BLUETOOTH_GATT_PRIMARY_SERVICE_INFO;
 
-                 
+
 EndGroupHandle
  The handle of the last attribute within the service definition. See Bluetooth specification.
 
@@ -3013,7 +3006,7 @@ Header
  The header of this structure.
 
 ::
-  
+
    typedef struct {
     EFI_BLUETOOTH_ATTRIBUTE_HEADER       Header;
     UINT8                                CharacteristicProperties;
@@ -3025,16 +3018,16 @@ Header
  The header of this structure.
 
 ::
-  
+
    typedef struct {
      EFI_BLUETOOTH_ATTRIBUTE_HEADER         Header;
      EFI_BLUETOOTH_UUID                     CharacteristicDescriptorUuid;
    }  EFI_BLUETOOTH_GATT_CHARACTERISTIC_DESCRIPTOR_INFO;
-  
+
 
 Header
  The header of this structure.
- 
+
 
 **Status Codes Returned**
 
@@ -3061,8 +3054,8 @@ Get Bluetooth device information.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_ATTRIBUTE_GET_DEVICE_INFO)(
@@ -3090,14 +3083,14 @@ DeviceInfo
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef struct {
      UINT8                Address[6];
      UINT8                Type;
-   } BLUETOOTH_LE_ADDRESS;  
+   } BLUETOOTH_LE_ADDRESS;
 
-  
+
    typedef struct {
      UINT32                 Version;
      BLUETOOTH_LE_ADDRESS BD_ADDR;
@@ -3106,9 +3099,9 @@ DeviceInfo
      UINTN                  AdvertismentDataSize;
      VOID                   *AdvertismentData;
    }   EFI_BLUETOOTH_LE_DEVICE_INFO;
-  
+
 Version
- The version of the structure. A value of zero represents th* e EFI_BLUETOOTH_LE_DEVICE_INFO structure as defined here. Future version of this specification may extend this data structure in a backward compatible way and increase the value of *Version*.
+ The version of the structure. A value of zero represents the EFI_BLUETOOTH_LE_DEVICE_INFO structure as defined here. Future version of this specification may extend this data structure in a backward compatible way and increase the value of *Version*.
 
 BD_ADDR
  48bit Bluetooth device address and 1byte address type.
@@ -3146,7 +3139,7 @@ EFI_BLUETOOTH_ATTRIBUTE_SERVICE_BINDING_PROTOCOL
 
 **Summary**
 
-The EFI Bluetooth ATTRIBUTE Service Binding Protocol is used to locate EFI Bluetooth ATTRIBUTE Protocol drivers to create and destroy child of the driver to communicate with other Bluetooth device by using Bluetooth ATTRIBUTE protocol. 
+The EFI Bluetooth ATTRIBUTE Service Binding Protocol is used to locate EFI Bluetooth ATTRIBUTE Protocol drivers to create and destroy child of the driver to communicate with other Bluetooth device by using Bluetooth ATTRIBUTE protocol.
 
 
 **GUID**
@@ -3269,7 +3262,7 @@ Initialize BluetoothLE host controller and local device.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -3292,7 +3285,7 @@ The *Init()* function initializes BluetoothLE host controller and local device.
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 35 70 
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -3314,7 +3307,7 @@ Scan BluetoothLE device.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -3358,8 +3351,8 @@ Context
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef struct {
    // Scan parameter
      UINT32                Version;
@@ -3370,8 +3363,8 @@ Context
    // Scan result filter
      UINT8                 AdvertisementFlagFilter;
    }   EFI_BLUETOOTH_LE_CONFIG_SCAN_PARAMETER;
-  
-  
+
+
 Version
  The version of the structure. A value of zero represents the EFI_BLUETOOTH_LE_CONFIG_SCAN_PARAMETER structure as defined here. Future version of this specification may extend this data structure in a backward compatible way and increase the value of Version.
 
@@ -3392,7 +3385,7 @@ AdvertisementFlagFilter
 
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_CONFIG_SCAN_CALLBACK_FUNCTION) (
@@ -3402,7 +3395,6 @@ AdvertisementFlagFilter
      );
 
 
-  
 This
  Pointer to the *EFI_BLUETOOTH_LE_CONFIG_PROTOCOL* instance.
 
@@ -3411,7 +3403,7 @@ Context
 
 CallbackInfo
  Data related to scan result. *NULL* CallbackInfo means scan complete.
-  
+
 
 .. code-block::
 
@@ -3422,7 +3414,7 @@ CallbackInfo
      INT8                              RSSI;
      UINTN                             AdvertisementDataSize;
      VOID                              *AdvertisementData;
-   }   EFI_BLUETOOTH_LE_SCAN_CALLBACK_INFORMATION;  
+   }   EFI_BLUETOOTH_LE_SCAN_CALLBACK_INFORMATION;
 
 
 **Status Codes Returned**
@@ -3450,8 +3442,8 @@ Connect a BluetoothLE device.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_CONFIG_CONNECT)(
@@ -3461,7 +3453,7 @@ Connect a BluetoothLE device.
      IN EFI_BLUETOOTH_LE_CONFIG_CONNECT_PARAMETER  *ConnectParameter, OPTIONAL
      IN BLUETOOTH_LE_ADDRESS                       *BD_ADDR
      );
- 
+
 
 **Parameters**
 
@@ -3489,7 +3481,7 @@ The *Connect()* function connects a Bluetooth device. When this function is retu
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    typedef struct {
      UINT32       Version;
@@ -3501,7 +3493,7 @@ The *Connect()* function connects a Bluetooth device. When this function is retu
      UINT16       SupervisionTimeout;
    }   EFI_BLUETOOTH_LE_CONFIG_CONNECT_PARAMETER;
 
-  
+
 Version
  The version of the structure. A value of zero represents the EFI_BLUETOOTH_LE_CONFIG_CONNECT_PARAMETER structure as defined here. Future version of this specification may extend this data structure in a backward compatible way and increase the value of Version.
 
@@ -3552,8 +3544,8 @@ Disconnect a BluetoothLE device.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_CONFIG_DISCONNECT)(
@@ -3569,7 +3561,7 @@ This
  Pointer to the *EFI_BLUETOOTH_LE_CONFIG_PROTOCOL* instance.
 
 BD_ADDR
- The address of BluetoothLE device to be connected. 
+ The address of BluetoothLE device to be connected.
 Reason
  BluetoothLE disconnect reason. See Bluetooth specification for detail.
 
@@ -3608,8 +3600,8 @@ Get BluetoothLE configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_CONFIG_GET_DATA) (
@@ -3618,7 +3610,7 @@ Get BluetoothLE configuration data.
      IN OUT UINTN                            *DataSize,
      IN OUT VOID                             *Data
      );
- 
+
 
 **Parameters**
 
@@ -3632,7 +3624,7 @@ DataSize
  On input, indicates the size, in bytes, of the data buffer specified by *Data*. On output, indicates the amount of data actually returned.
 
 Data
- A pointer to the buffer of data that will be returned. 
+ A pointer to the buffer of data that will be returned.
 
 
 **Description**
@@ -3650,8 +3642,8 @@ Data
      - The BluetoothLE configuration data is returned successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
-       | • *DataSize* is NULL.  
-       | • * *DataSize* is 0.  
+       | • *DataSize* is NULL.
+       | • * *DataSize* is 0.
        | • *Data* is NULL.
    * - EFI_UNSUPPORTED
      - The *DataType* is unsupported.
@@ -3674,8 +3666,8 @@ Set BluetoothLE configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_CONFIG_SET_DATA) (
@@ -3703,7 +3695,7 @@ Data
 
 **Description**
 
-**The SetData() function** sets local BluetoothLE device configuration data. Not all DataType can be set. 
+**The SetData() function** sets local BluetoothLE device configuration data. Not all DataType can be set.
 
 
 **Status Codes Returned**
@@ -3716,7 +3708,7 @@ Data
      - The BluetoothLE configuration data is set successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
-       | • *DataSize* is 0.  
+       | • *DataSize* is 0.
        | • *Data* is NULL.
    * - EFI_UNSUPPORTED
      - The *DataType* is unsupported.
@@ -3737,8 +3729,8 @@ Get remove BluetoothLE device configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_CONFIG_GET_REMOTE_DATA) (
@@ -3748,7 +3740,6 @@ Get remove BluetoothLE device configuration data.
      IN OUT UINTN                            *DataSize,
      IN OUT VOID                             *Data
      );
-  
 
 
 **Parameters**
@@ -3771,7 +3762,7 @@ Data
 
 **Description**
 
-**The GetRemoteData() function** returns remote BluetoothLE device configuration data. 
+**The GetRemoteData() function** returns remote BluetoothLE device configuration data.
 
 
 **Status Codes Returned**
@@ -3784,8 +3775,8 @@ Data
      - The remote BluetoothLE device configuration data is returned successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
-       | • *DataSize* is NULL.  
-       | • * *DataSize* is 0.  
+       | • *DataSize* is NULL.
+       | • * *DataSize* is 0.
        | • *Data* is NULL.
    * - EFI_UNSUPPORTED
      - The *DataType* is unsupported.
@@ -3809,8 +3800,8 @@ user authentication/authorization.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_REGISTER_SMP_AUTH_CALLBACK)(
@@ -3834,12 +3825,12 @@ Context
 
 **Description**
 
-**The RegisterSmpAuthCallback() function** register Security Manager Protocol callback function for user authentication/authorization.  
+**The RegisterSmpAuthCallback() function** register Security Manager Protocol callback function for user authentication/authorization.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -3852,7 +3843,7 @@ Context
      IN VOID                                    *Data
      );
 
-  
+
 This
  Pointer to the *EFI_BLUETOOTH_LE_CONFIG_PROTOCOL* instance.
 
@@ -3870,10 +3861,10 @@ DataSize
 
 Data
  A pointer to the buffer of data.
-  
+
 
 .. code-block::
-  
+
    typedef enum {
      EfiBlutoothSmpAuthorizationRequestEvent,
      EfiBlutoothSmpPasskeyReadyEvent,
@@ -3881,9 +3872,8 @@ Data
      EfiBlutoothSmpOOBDataRequestEvent,
      EfiBlutoothSmpNumericComparisonEvent,
    }   EFI_BLUETOOTH_LE_SMP_EVENT_DATA_TYPE;
-  
 
-  
+
 EfiBlutoothSmpAuthorizationRequestEvent
  It indicates an authorization request. No data is associated with the callback input. In the output data, the application should return the authorization value. The data structure is BOOLEAN. **TRUE** means YES. **FALSE** means NO.
 
@@ -3898,7 +3888,7 @@ EfiBlutoothSmpOOBDataRequestEvent
 
 EfiBlutoothSmpNumericComparisonEvent
  In indicates that a number have been generated locally by the bus driver, and also at the remote device, and the bus driver wants to know if the two numbers match. The callback input data is the number of type UINT32. The output data is confirmation value of type BOOLEAN. **TRUE** means comparison pass. **FALSE** means comparison fail.
- 
+
 
 **Status Codes Returned**
 
@@ -3927,8 +3917,8 @@ Send user authentication/authorization to remote device.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_SEND_SMP_AUTH_DATA)(
@@ -3938,7 +3928,7 @@ Send user authentication/authorization to remote device.
      IN UINTN                                   DataSize,
      IN VOID                                    *Data
      );
- 
+
 
 **Parameters**
 
@@ -3960,7 +3950,7 @@ Data
 
 **Description**
 
-**The SendSmpAuthData() function** sends user authentication/authorization to remote device. It should be used to send these information after the caller gets the request data from the callback function by RegisterSmpAuthCallback (). 
+**The SendSmpAuthData() function** sends user authentication/authorization to remote device. It should be used to send these information after the caller gets the request data from the callback function by RegisterSmpAuthCallback ().
 
 
 **Status Codes Returned**
@@ -3968,9 +3958,9 @@ Data
 .. list-table::
    :widths: 35 70
 
-   * - EFI_SUCCESS   
+   * - EFI_SUCCESS
      - The SMP authorization data is sent successfully.
-   * - EFI_NOT_READY 
+   * - EFI_NOT_READY
      - SMP is not in the correct state to receive the auth data
 
 
@@ -3987,8 +3977,8 @@ Register a callback function to get SMP related data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI * EFI_BLUETOOTH_LE_CONFIG_REGISTER_SMP_GET_DATA_CALLBACK )(
@@ -4012,12 +4002,12 @@ Context
 
 **Description**
 
-**The RegisterSmpGetDataCallback() function** registers a callback function to get SMP related data. 
+**The RegisterSmpGetDataCallback() function** registers a callback function to get SMP related data.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -4048,16 +4038,16 @@ DataSize
 
 Data
  A pointer to the buffer of data that will be returned.
-  
 
-.. code-block::   
-  
+
+.. code-block::
+
    typedef enum {
      // For local device only
      EfiBluetoothSmpLocalIR, /* If Key hierarchy is supported   */
      EfiBluetoothSmpLocalER, /* If Key hierarchy is supported   */
      EfiBluetoothSmpLocalDHK, /* If Key hierarchy is supported.  OPTIONAL */
-    
+
      // For peer specific
      EfiBluetoothSmpKeysDistributed = 0x1000,
      EfiBluetoothSmpKeySize,
@@ -4079,55 +4069,55 @@ Data
 
 
 EfiBlutoothSmpLocalIR
- It is a 128-bit Identity Root (IR) key to generate IRK. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is supported. This type is for the local device only. 
+ It is a 128-bit Identity Root (IR) key to generate IRK. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is supported. This type is for the local device only.
 
 EfiBlutoothSmpLocalER
- It is a 128-bit Encryption Root (ER) key to generate LTK and CSRK. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is supported. This type is for the local device only. 
+ It is a 128-bit Encryption Root (ER) key to generate LTK and CSRK. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is supported. This type is for the local device only.
 
 EfiBlutoothSmpLocalDHK
- It is a 128-bit Diversifier Hiding Key (DHK) to generate EDIV. Data structure is UINT8[16].See Bluetooth specification. This is only required when Bluetooth key hierarchy is supported. This type is for the local device only. 
+ It is a 128-bit Diversifier Hiding Key (DHK) to generate EDIV. Data structure is UINT8[16].See Bluetooth specification. This is only required when Bluetooth key hierarchy is supported. This type is for the local device only.
 
 EfiBlutoothSmpKeysDistributed
- It is LE Key Distribution Format. Data structure is UINT8. See Bluetooth specification. This is the peer device specific information. 
+ It is LE Key Distribution Format. Data structure is UINT8. See Bluetooth specification. This is the peer device specific information.
 
 EfiBlutoothSmpKeySize
- It indicates the size of keys in bytes. It is the negotiated key size between local device and peer device. Data structure is UINTN. This is the peer device specific information. 
+ It indicates the size of keys in bytes. It is the negotiated key size between local device and peer device. Data structure is UINTN. This is the peer device specific information.
 
 EfiBlutoothSmpKeyType
- Indicates support for MITM/Secure connection. It is the negotiated Authentication Requirements between local device and peer device. See Bluetooth Spec 3.H.3.5.1. Data structure is UINT8. BIT0: MITM, BIT1: SC. This is the peer device specific information. 
+ Indicates support for MITM/Secure connection. It is the negotiated Authentication Requirements between local device and peer device. See Bluetooth Spec 3.H.3.5.1. Data structure is UINT8. BIT0: MITM, BIT1: SC. This is the peer device specific information.
 
 EfiBlutoothSmpPeerLTK
- It is a 128-bit Long-Term Key (LTK) to generate the contributory session key for an encrypted connection. Data structure is UINT8[16]. See Bluetooth specification. This is the peer device specific information. 
+ It is a 128-bit Long-Term Key (LTK) to generate the contributory session key for an encrypted connection. Data structure is UINT8[16]. See Bluetooth specification. This is the peer device specific information.
 
 EfiBlutoothSmpPeerIRK
- It is a 128-bit Identity Resolving Key (IRK) to generate and resolve random addresses. Data structure is UINT8[16]. See Bluetooth specification. This is the peer device specific information. 
+ It is a 128-bit Identity Resolving Key (IRK) to generate and resolve random addresses. Data structure is UINT8[16]. See Bluetooth specification. This is the peer device specific information.
 
 EfiBlutoothSmpPeerCSRK
- It is a 128-bit Connection-Signature Resolving Key (CSRK) to sign data and verify signatures on the receiving device. Data structure is UINT8[16]. See Bluetooth specification. This is the peer device specific information. 
+ It is a 128-bit Connection-Signature Resolving Key (CSRK) to sign data and verify signatures on the receiving device. Data structure is UINT8[16]. See Bluetooth specification. This is the peer device specific information.
 
 EfiBlutoothSmpPeerRand
- It is a 64-bit Random number (Rand) to identify the LTK distributed during LE legacy pairing. Data structure is UINT64. See Bluetooth specification. This is the peer device specific information. 
+ It is a 64-bit Random number (Rand) to identify the LTK distributed during LE legacy pairing. Data structure is UINT64. See Bluetooth specification. This is the peer device specific information.
 
 EfiBlutoothSmpPeerEDIV
- It is a 16-bit Encrypted Diversifier (EDIV) to identify the LTK distributed during LE legacy pairing. Data structure is UINT16. See Bluetooth specification. This is the peer device specific information. 
+ It is a 16-bit Encrypted Diversifier (EDIV) to identify the LTK distributed during LE legacy pairing. Data structure is UINT16. See Bluetooth specification. This is the peer device specific information.
 
 EfiBlutoothSmpPeerSignCounter
- It is a 32-bit Sign Counter to assist MAC generation. Data structure is UINT32. See Bluetooth specification. This is the peer device specific information. 
+ It is a 32-bit Sign Counter to assist MAC generation. Data structure is UINT32. See Bluetooth specification. This is the peer device specific information.
 
 EfiBlutoothSmpLocakLTK
- It is a 128-bit Long-Term Key (LTK) to generate the contributory session key for an encrypted connection. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is not supported. This is the peer specific local device information. 
+ It is a 128-bit Long-Term Key (LTK) to generate the contributory session key for an encrypted connection. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is not supported. This is the peer specific local device information.
 
 EfiBlutoothSmpLocalIRK
- It is a 128-bit Identity Resolving Key (IRK) to generate and resolve random addresses. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is not supported. This is the peer specific local device information. 
+ It is a 128-bit Identity Resolving Key (IRK) to generate and resolve random addresses. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is not supported. This is the peer specific local device information.
 
 EfiBlutoothSmpLocalCSRK
- It is a 128-bit Connection-Signature Resolving Key (CSRK) to sign data and verify signatures on the receiving device. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is not supported. This is the peer specific local device information. 
+ It is a 128-bit Connection-Signature Resolving Key (CSRK) to sign data and verify signatures on the receiving device. Data structure is UINT8[16]. See Bluetooth specification. This is only required when Bluetooth key hierarchy is not supported. This is the peer specific local device information.
 
 EfiBlutoothSmpLocalSignCounter
- It is a 32-bit Sign Counter to assist MAC generation. Data structure is UINT32. See Bluetooth specification. This is the peer specific local device information. 
+ It is a 32-bit Sign Counter to assist MAC generation. Data structure is UINT32. See Bluetooth specification. This is the peer specific local device information.
 
 EfiBlutoothSmpLocalDIV
- It is a 16-bit Diversifier (DIV) to be used as index to recover LTK. Data structure is UINT16. See Bluetooth specification. This is the peer specific local device information. 
+ It is a 16-bit Diversifier (DIV) to be used as index to recover LTK. Data structure is UINT16. See Bluetooth specification. This is the peer specific local device information.
 
 EfiBluetoothSmpPeerAddressList
  A list of Bluetooth peer addresses that have been connected before. The data structure is BLUETOOTH_LE_ADDRESS[]. The data size must be a multiple of sizeof(BLUETOOTH_LE_ADDRESS).
@@ -4160,8 +4150,8 @@ Register a callback function to set SMP related data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI * EFI_BLUETOOTH_LE_CONFIG_REGISTER_SMP_SET_DATA_CALLBACK  )(
@@ -4185,12 +4175,12 @@ Context
 
 **Description**
 
-**The RegisterSmpSetDataCallback() function** registers a callback function to set SMP related data. 
+**The RegisterSmpSetDataCallback() function** registers a callback function to set SMP related data.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -4202,8 +4192,8 @@ Context
      IN UINTN                                           DataSize,
      IN VOID                                            *Data
      );
-  
-              
+
+
 This
  Pointer to the *EFI_BLUETOOTH_LE_CONFIG_PROTOCOL* instance.
 
@@ -4221,7 +4211,7 @@ DataSize
 
 Data
  A pointer to the buffer of data.
- 
+
 
 **Status Codes Returned**
 
@@ -4250,8 +4240,8 @@ Register link connect complete callback function.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_BLUETOOTH_LE_CONFIG_REGISTER_CONNECT_COMPLETE_CALLBACK) (
@@ -4259,7 +4249,7 @@ Register link connect complete callback function.
      IN EFI_BLUETOOTH_LE_CONFIG_CONNECT_COMPLETE_CALLBACK     Callback,
      IN VOID                                                  *Context
      );
-  
+
 
 **Parameters**
 
@@ -4275,12 +4265,12 @@ Context
 
 **Description**
 
-**The RegisterLinkConnectCompleteCallback() function** registers Bluetooth link connect complete callback function. The Bluetooth Configuration driver may call *RegisterLinkConnectCompleteCallback()* to register a callback function. During pairing, Bluetooth bus driver must trigger this callback function to report device state, if it is registered. Then Bluetooth Configuration driver will get information on device connection, according to *CallbackType* defined by EFI_BLUETOOTH_CONNECT_COMPLETE_CALLBACK_TYPE. 
+**The RegisterLinkConnectCompleteCallback() function** registers Bluetooth link connect complete callback function. The Bluetooth Configuration driver may call *RegisterLinkConnectCompleteCallback()* to register a callback function. During pairing, Bluetooth bus driver must trigger this callback function to report device state, if it is registered. Then Bluetooth Configuration driver will get information on device connection, according to *CallbackType* defined by EFI_BLUETOOTH_CONNECT_COMPLETE_CALLBACK_TYPE.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS

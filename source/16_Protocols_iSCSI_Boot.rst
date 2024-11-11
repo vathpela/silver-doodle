@@ -1,14 +1,14 @@
 .. _protocols-iscsi-boot:
 
-Protocols — iSCSI Boot 
-=======================
+Protocols — iSCSI Boot
+======================
 
 .. _protocols-iscsi-boot-overview:
 
 Overview
 --------
 
-The iSCSI protocol defines a transport for SCSI data over TCP/IP. It also provides an interoperable solution that takes advantage of existing internet infrastructure, management facilities, and addresses distance limitations. The iSCSI protocol specification was developed by the Internet Engineering Task Force (IETF) and is SCSI Architecture Model-2 (SAM-2) compliant. iSCSI encapsulates block-oriented SCSI commands into iSCSI Protocol Data Units (PDU) that traverse the network over TCP/IP. iSCSI defines a Session, the initiator and target nexus (I-T nexus), which could be a bundle of one or more TCP connections. 
+The iSCSI protocol defines a transport for SCSI data over TCP/IP. It also provides an interoperable solution that takes advantage of existing internet infrastructure, management facilities, and addresses distance limitations. The iSCSI protocol specification was developed by the Internet Engineering Task Force (IETF) and is SCSI Architecture Model-2 (SAM-2) compliant. iSCSI encapsulates block-oriented SCSI commands into iSCSI Protocol Data Units (PDU) that traverse the network over TCP/IP. iSCSI defines a Session, the initiator and target nexus (I-T nexus), which could be a bundle of one or more TCP connections.
 
 Similar to other existing mass storage protocols like Fibre Channel and parallel SCSI, boot over iSCSI is an important functionality. This document will attempt to capture the various cases for iSCSI boot and common up with generic EFI protocol changes to address them.
 
@@ -21,15 +21,15 @@ iSCSI UEFI Driver Layering
 iSCSI UEFI Drivers may exist in two different forms:
 
 - **iSCSI UEFI Driver on a NIC**:
-       The driver will be layered on top of the networking layers. It will use the DHCP, IP, and TCP and packet level interface protocols of the UEFI networking stack. The driver will use an iSCSI software initiator. 
+       The driver will be layered on top of the networking layers. It will use the DHCP, IP, and TCP and packet level interface protocols of the UEFI networking stack. The driver will use an iSCSI software initiator.
 
-- **iSCSI UEFI Driver on a Host Bus Adapter (HBA)that may use an offloading engine such as TOE (or anyother TCP offload card):** 
-      The driver will be layered on top of the TOE TCP interfaces. It will use the DHCP, IP, TCP protocols of the TOE. The driver will present itself as a SCSI device driver using interfaces such as *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* . 
+- **iSCSI UEFI Driver on a Host Bus Adapter (HBA)that may use an offloading engine such as TOE (or any other TCP offload card):**
+      The driver will be layered on top of the TOE TCP interfaces. It will use the DHCP, IP, TCP protocols of the TOE. The driver will present itself as a SCSI device driver using interfaces such as *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* .
 
 To help in detecting iSCSI UEFI Drivers and their capabilities, the iSCSI UEFI driver handle must include an instance of the *EFI_ADAPTER_INFORMATION_PROTOCOL* with a *EFI_ADAPTER_INFO_NETWORK_BOOT* structure.
 
 
-.. _efi-iscsi-initiator-name-protocol: 
+.. _efi-iscsi-initiator-name-protocol:
 
 EFI iSCSI Initiator Name Protocol
 ---------------------------------
@@ -64,7 +64,7 @@ iSCSI Initiator Name Protocol for setting and obtaining the iSCSI Initiator Name
    typedef struct _EFI_ISCSI_INITIATOR_NAME_PROTOCOL {
      EFI_ISCSI_INITIATOR_NAME_GET                    Get;
      EFI_ISCSI_INITIATOR_NAME_SET                    Set;
-   }   EFI_ISCSI_INITIATOR_NAME_PROTOCOL; 
+   }   EFI_ISCSI_INITIATOR_NAME_PROTOCOL;
 
 
 **Parameters**
@@ -73,7 +73,7 @@ Get
   Used to retrieve the iSCSI Initiator Name.
 
 Set
-  Used to set the iSCSI Initiator Name. 
+  Used to set the iSCSI Initiator Name.
 
 
 **Description**
@@ -94,8 +94,8 @@ Retrieves the current set value of iSCSI Initiator Name.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef EFI_STATUS
    (EFIAPI *EFI_ISCSI_INITIATOR_NAME_GET) (
      IN EFI_ISCSI_INITIATOR_NAME_PROTOCOL    *This,
@@ -153,8 +153,8 @@ Sets the iSCSI Initiator Name.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef EFI_STATUS
    (EFIAPI *EFI_ISCSI_INITIATOR_NAME_SET) (
      IN EFI_ISCSI_INITIATOR_NAME_PROTOCOL       *This,
@@ -165,7 +165,7 @@ Sets the iSCSI Initiator Name.
 
 **Parameters**
 
-This   
+This
   Pointer to the *EFI_ISCSI_INITIATOR_NAME_PROTOCOL* instance
 
 BufferSize

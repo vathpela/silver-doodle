@@ -23,7 +23,7 @@ The specification is applicable to a full range of hardware platforms from mobil
 .. _principle-of-inclusive-terminology:
 
 Principle of Inclusive Terminology
-------------------------------------
+----------------------------------
 
 The UEFI Forum follows a Principle of Inclusive Terminology in building and maintaining content for specifications. This means that efforts are made to ensure that all wording is perceived or likely to be perceived as welcoming by everyone regardless of personal characteristics. In some cases, the Forum acknowledges that wording derived from earlier work, for example references to legacy specifications not controlled by the Forum, may not follow this principle. In order to preserve compatibility for code that reads on legacy specifications, particularly where that specification is no longer under maintenance or development, language in this specification may appear out of sync with the Principle. The Forum is resolved to work with other standards development bodies to eliminate such examples over time. In the meanwhile, by acknowledging and calling attention to this issue the hope is to promote discussion and action towards more complete use of Inclusive Language reflective of the diverse and innovative population of the technical community that works on standards.
 
@@ -59,58 +59,58 @@ The high-level organization of this specification is as follows:
    :class: longtable
 
    * - **Section(s)**
-     - **Description**                       
+     - **Description**
    * - Introduction / Overview
-     - Introduces the UEFI Specification, and describes the major components of UEFI. 
+     - Introduces the UEFI Specification, and describes the major components of UEFI.
    * - Boot Manager
-     - Manager used to load drivers and applications written to this specification.                    
+     - Manager used to load drivers and applications written to this specification.
    * - EFI System Table and Partitions
-     - Describes an EFI System Table that is passed to every compliant driver and application, and defines a GUID-based partitioning scheme.                           
+     - Describes an EFI System Table that is passed to every compliant driver and application, and defines a GUID-based partitioning scheme.
    * - Block Transition Table
-     - A layout and set of rules for doing block I/O that provide power fail write atomicity of a single block.                     
+     - A layout and set of rules for doing block I/O that provide power fail write atomicity of a single block.
    * - Boot Services
-     - Contains the definitions of the fundamental services that are present in a UEFI-compliant system before an OS is booted.    
+     - Contains the definitions of the fundamental services that are present in a UEFI-compliant system before an OS is booted.
    * - Runtime Services
-     - Contains definitions for the fundamental services that are present in a compliant system before and after an OS is booted. 
+     - Contains definitions for the fundamental services that are present in a compliant system before and after an OS is booted.
    * - Protocols
-     - | • The EFI Loaded Image Protocol describes a UEFI Image that has been loaded into memory.   
-       | • The Device Path Protocol provides the information needed to construct and manage device paths in the UEFI environment.                   
+     - | • The EFI Loaded Image Protocol describes a UEFI Image that has been loaded into memory.
+       | • The Device Path Protocol provides the information needed to construct and manage device paths in the UEFI environment.
        | • The UEFI Driver Model describes a set of services and protocols that apply to every bus and device type.
-       | • The Console Support Protocol defines I/O protocols that handle input and output of text-based information intended for the system user while executing in the boot services environment. 
-       | • The Media Access Protocol defines the Load File protocol, file system format and media formats for handling removable media.  
-       | • PCI Bus Support Protocols define PCI Bus Drivers, PCI Device Drivers, and PCI Option ROM layouts. The protocols described include the PCI Root Bridge I/O Protocol and the PCI I/O Protocol.     
-       | • SCSI Driver Models and Bus support defines the SCSI I/O Protocol and the Extended SCSI Pass Thru Protocol that is used to abstract access to a SCSI channel that is produced by a SCSI host controller.     
-       | • The iSCSI protocol defines a transport for SCSI data over TCP/IP.  
+       | • The Console Support Protocol defines I/O protocols that handle input and output of text-based information intended for the system user while executing in the boot services environment.
+       | • The Media Access Protocol defines the Load File protocol, file system format and media formats for handling removable media.
+       | • PCI Bus Support Protocols define PCI Bus Drivers, PCI Device Drivers, and PCI Option ROM layouts. The protocols described include the PCI Root Bridge I/O Protocol and the PCI I/O Protocol.
+       | • SCSI Driver Models and Bus support defines the SCSI I/O Protocol and the Extended SCSI Pass Thru Protocol that is used to abstract access to a SCSI channel that is produced by a SCSI host controller.
+       | • The iSCSI protocol defines a transport for SCSI data over TCP/IP.
        | • The USB Support Protocol defines USB Bus Drivers and USB Device Drivers.
        | • Debugger Support Protocols describe an optional set of protocols that provide the services required to implement a source-level debugger for the UEFI environment.
        | • The Compression Algorithm Specification describes the compression/decompression algorithm in detail, plus a standard EFI decompression interface for use at boot time.
-       | • ACPI Protocols may be used to install or remove an ACPI table from a platform. 
-       | • String Services: the Unicode Collation protocol allows code running in the boot services environment to perform lexical comparison functions on Unicode strings for given languages; the Regular Expression Protocol is used to match Unicode strings against Regular Expression patterns.   
+       | • ACPI Protocols may be used to install or remove an ACPI table from a platform.
+       | • String Services: the Unicode Collation protocol allows code running in the boot services environment to perform lexical comparison functions on Unicode strings for given languages; the Regular Expression Protocol is used to match Unicode strings against Regular Expression patterns.
    * - EFI Byte Code Virtual Machine
-     - Defines the EFI Byte Code virtual processor and its instruction set. It also defines how EBC object files are loaded into memory, and the mechanism fo transitioning from native code to EBC code and back to native code. 
+     - Defines the EFI Byte Code virtual processor and its instruction set. It also defines how EBC object files are loaded into memory, and the mechanism fo transitioning from native code to EBC code and back to native code.
    * - Firmware Update and Reporting
-     - Provides an abstraction for devices to provide firmware management support.               
+     - Provides an abstraction for devices to provide firmware management support.
    * - Network Protocols
      - | • SNP, PXE, BIS, and HTTP Boot protocols define the protocols that provide access to network devices while executing in the UEFI boot services environment.
        | • Managed Network protocols define the EFI Managed Network Protocol, which provides raw (unformatted) asynchronous network packet I/O services and Managed Network Service Binding Protocol, used to locate communication devices that are supported by an MNP driver.
        | • VLAN, EAP, Wi-Fi and Supplicant protocols define a protocol that is to provide a manageability interface for VLAN configurations.
        | • Bluetooth protocol definitions.
-       | • TCP, IP, PIPsec, FTP, GTLS, and Configurations protocols define the EFI TCPv4 (Transmission Control Protocol version 4) Protocol and the EFI IPv4 (Internet Protocol version 4) Protocol.   
+       | • TCP, IP, PIPsec, FTP, GTLS, and Configurations protocols define the EFI TCPv4 (Transmission Control Protocol version 4) Protocol and the EFI IPv4 (Internet Protocol version 4) Protocol.
        | • ARP, DHCP, DNS, HTTP, and REST protocols define the EFI Address Resolution Protocol (ARP) Protocol interface and the EFI DHCPv4 Protocol.
-       | • UDP and MTFTP protocols define the EFI UDPv4 (User Datagram Protocol version 4) Protocol that interfaces over the EFI IPv4 Protocol and defines the EFI MTFTPv4 Protocol interface that is built on the EFI UDPv4 Protocol.                      
+       | • UDP and MTFTP protocols define the EFI UDPv4 (User Datagram Protocol version 4) Protocol that interfaces over the EFI IPv4 Protocol and defines the EFI MTFTPv4 Protocol interface that is built on the EFI UDPv4 Protocol.
    * - Secure Boot and Driver Signing
-     - Describes Secure Boot and a means of generating a digital signature for UEFI.                         
+     - Describes Secure Boot and a means of generating a digital signature for UEFI.
    * - Human Interface Infrastructure
      - | • Defines the core code and (HII) services that are required for an implementation of the Human Interface Infrastructure (HII), including basic mechanisms for managing user input and code definitions for related protocols.
        | • Describes the data and APIs used to manage the system’s configuration: the actual data that describes the knobs and settings.
    * - **Section(s)**
-     - **Description**                       
+     - **Description**
    * - User Identification
-     - Describes services that describe the current user of the platform. 
+     - Describes services that describe the current user of the platform.
    * - Secure Technologies
      - Describes the protocols for utilizing security technologies, including cryptographic hashing and key management.
    * - Miscellaneous Protocols
-     - The Timestamp protocol provides a platform independent interface for retrieving a high resolution timestamp counter. The Reset Notification Protocol provides services to register for a notification when ResetSystem is called.                           
+     - The Timestamp protocol provides a platform independent interface for retrieving a high resolution timestamp counter. The Reset Notification Protocol provides services to register for a notification when ResetSystem is called.
    * - Appendices
      - | • GUID and Time Formats.
        | • Console requirements for a basic text-based console required by EFI-conformant systems to provide communication capabilities.
@@ -129,9 +129,9 @@ The high-level organization of this specification is as follows:
        | • The UEFI ACPI Data Table defines the UEFI ACPI table format.
        | • Hardware Error Record Persistence Usage.
        | • References
-       | • Glossary                       
+       | • Glossary
    * - Index
-     - Provides an index to the key terms and concepts in the specification.                    
+     - Provides an index to the key terms and concepts in the specification.
 
 
 .. _introduction-goals:
@@ -141,7 +141,7 @@ Goals
 
 The "PC-AT" boot environment presents significant challenges to innovation within the industry. Each new platform capability or hardware innovation requires firmware developers to craft increasingly complex solutions, and often requires OS developers to make changes to their boot code before customers can benefit from the innovation. This can be a time-consuming process requiring a significant investment of resources.
 
-The primary goal of the UEFI specification is to define an alternative boot environment that can alleviate some of these considerations. In this goal, the specification is similar to other existing boot specifications. The main properties of this specification can be summarized by these attributes: 
+The primary goal of the UEFI specification is to define an alternative boot environment that can alleviate some of these considerations. In this goal, the specification is similar to other existing boot specifications. The main properties of this specification can be summarized by these attributes:
 
 -   *Coherent, scalable platform environment*. The specification defines a complete solution for the firmware to describe all platform features and surface platform capabilities to the OS during the boot process. The definitions are rich enough to cover a range of contemporary processor designs.
 
@@ -151,7 +151,7 @@ The primary goal of the UEFI specification is to define an alternative boot envi
 
 -   *Abstraction of Option ROMs from the firmware*. This specification defines interfaces to platform capabilities including standard bus types such as PCI, USB, and SCSI. The list of supported bus types may grow over time, so a mechanism to extend to future bus types is included. These defined interfaces, and the ability to extend to future bus types, are components of the UEFI *Driver Model*. One purpose of the UEFI *Driver Model* is to solve a wide range of issues that are present in existing "PC-AT" option ROMs. Like OS loaders, drivers use the abstract interfaces so device drivers and bus drivers can be constructed with far less knowledge of the platform and firmware that underlie those interfaces.
 
--   *Architecturally shareable system partition*. Initiatives to expand platform capabilities and add new devices often require software support. In many cases, when these platform innovations are activated before the OS takes control of the platform, they must be supported by code that is specific to the platform rather than to the customer’s choice of OS. The traditional approach to this problem has been to embed code in the platform during manufacturing (for example, in flash memory devices). Demand for such persistent storage is increasing at a rapid rate. This specification defines persistent store on large mass storage media types for use by platform support code extensions to supplement the traditional approach. The definition of how this works is made clear in the specification to ensure that firmware developers, OEMs, operating system vendors, and perhaps even third parties can share the space safely while adding to platform capability. 
+-   *Architecturally shareable system partition*. Initiatives to expand platform capabilities and add new devices often require software support. In many cases, when these platform innovations are activated before the OS takes control of the platform, they must be supported by code that is specific to the platform rather than to the customer’s choice of OS. The traditional approach to this problem has been to embed code in the platform during manufacturing (for example, in flash memory devices). Demand for such persistent storage is increasing at a rapid rate. This specification defines persistent store on large mass storage media types for use by platform support code extensions to supplement the traditional approach. The definition of how this works is made clear in the specification to ensure that firmware developers, OEMs, operating system vendors, and perhaps even third parties can share the space safely while adding to platform capability.
 
 Defining a boot environment that delivers these attributes could be accomplished in many ways. Indeed, several alternatives, perhaps viable from an academic point of view, already existed at the time this specification was written. These alternatives, however, typically presented high barriers to entry given the current infrastructure capabilities surrounding supported processor platforms. This specification is intended to deliver the attributes listed above, while also recognizing the unique needs of an industry that has considerable investment in compatibility and a large installed base of systems that cannot be abandoned summarily. These needs drive the requirements for the additional attributes embodied in this specification:
 
@@ -159,7 +159,7 @@ Defining a boot environment that delivers these attributes could be accomplished
 
 -   *Compatibility by design*. The design of the system partition structures also preserves all the structures that are currently used in the "PC-AT" boot environment. Thus, it is a simple matter to construct a single system that is capable of booting a legacy OS or an EFI-aware OS from the same disk.
 
--   *Simplifies addition of OS-neutral platform value-add*. The specification defines an open, extensible interface that lends itself to the creation of platform "drivers." These may be analogous to OS drivers, providing support for new device types during the boot process, or they may be used to implement enhanced platform capabilities, such as fault tolerance or security. Furthermore, this ability to extend platform capability is designed into the specification from the outset. This is intended to help developers avoid many of the frustrations inherent in trying to squeeze new code into the traditional BIOS environment. As a result of the inclusion of interfaces to add new protocols, OEMs or firmware developers have an infrastructure to add capability to the platform in a modular way. Such drivers may potentially be implemented using high-level coding languages because of the calling conventions and environment defined in the specification. This in turn may help to reduce the difficulty and cost of innovation. The option of a system partition provides an alternative to nonvolatile memory storage for such extensions. 
+-   *Simplifies addition of OS-neutral platform value-add*. The specification defines an open, extensible interface that lends itself to the creation of platform "drivers." These may be analogous to OS drivers, providing support for new device types during the boot process, or they may be used to implement enhanced platform capabilities, such as fault tolerance or security. Furthermore, this ability to extend platform capability is designed into the specification from the outset. This is intended to help developers avoid many of the frustrations inherent in trying to squeeze new code into the traditional BIOS environment. As a result of the inclusion of interfaces to add new protocols, OEMs or firmware developers have an infrastructure to add capability to the platform in a modular way. Such drivers may potentially be implemented using high-level coding languages because of the calling conventions and environment defined in the specification. This in turn may help to reduce the difficulty and cost of innovation. The option of a system partition provides an alternative to nonvolatile memory storage for such extensions.
 
 -   *Built on existing investment*. Where possible, the specification avoids redefining interfaces and structures in areas where existing industry specifications provide adequate coverage. For example, the ACPI specification provides the OS with all the information necessary to discover and configure platform resources. Again, this philosophical choice for the design of the specification is intended to keep barriers to its adoption as low as possible.
 
@@ -198,11 +198,10 @@ The design of UEFI is based on the following fundamental elements:
 The Figure below shows the principal components of UEFI and their relationship to platform hardware and OS software.
 
 
-.. figure:: Images/Introduction-2.png  
+.. figure:: Images/Introduction-2.png
    :name: uefi-conceptual-overview
 
    **UEFI Conceptual Overview**
-
 
 
 This Figure illustrates the interactions of the various components of an UEFI specification-compliant system that are used to accomplish platform and OS boot.
@@ -231,9 +230,9 @@ The UEFI *Driver Model* has the following goals:
 
 -   *Compatible* — Drivers conforming to this specification must maintain compatibility with the *EFI 1.10 Specification* and the *UEFI Specification* . This means that the UEFI *Driver Model* takes advantage of the extensibility mechanisms in the *UEFI 2. 0 Specification* to add the required functionality.
 
--   *Simple* — Drivers that conform to this specification must be simple to implement and simple to maintain. The UEFI *Driver Model* must allow a driver writer to concentrate on the specific device for which the driver is being developed. A driver should not be concerned with platform policy or platform management issues. These considerations should be left to the system firmware. 
--   *Scalable* — The UEFI *Driver Model* must be able to adapt to all types of platforms. These platforms include embedded systems, mobile, and desktop systems, as well as workstations and servers. 
--   *Flexible* — The UEFI *Driver Model* must support the ability to enumerate all the devices, or to enumerate only those devices required to boot the required OS. The minimum device enumeration provides support for more rapid boot capability, and the full device enumeration provides the ability to perform OS installations, system maintenance, or system diagnostics on any boot device present in the system. 
+-   *Simple* — Drivers that conform to this specification must be simple to implement and simple to maintain. The UEFI *Driver Model* must allow a driver writer to concentrate on the specific device for which the driver is being developed. A driver should not be concerned with platform policy or platform management issues. These considerations should be left to the system firmware.
+-   *Scalable* — The UEFI *Driver Model* must be able to adapt to all types of platforms. These platforms include embedded systems, mobile, and desktop systems, as well as workstations and servers.
+-   *Flexible* — The UEFI *Driver Model* must support the ability to enumerate all the devices, or to enumerate only those devices required to boot the required OS. The minimum device enumeration provides support for more rapid boot capability, and the full device enumeration provides the ability to perform OS installations, system maintenance, or system diagnostics on any boot device present in the system.
 -   *Extensible* — The UEFI *Driver Model* must be able to extend to future bus types as they are defined.
 -   *Portable* — Drivers written to the UEFI *Driver Model* processor architectures.
 -   *Interoperable* — Drivers must coexist with other drivers and system firmware and must do so without generating resource  conflicts.
@@ -388,19 +387,19 @@ Plain text (blue)
 
   Any plain text that is underlined and in blue indicates an active link to the cross-reference.    Click on the word to follow the hyperlink.
 
-**Bold** 
+**Bold**
 
   In text, a **Bold** typeface identifies a processor register name. In other instances,    a **Bold** typeface can be used as a running head within a paragraph.
 
-*Italic* 
+*Italic*
 
   In text, an *Italic* typeface can be used as emphasis to    introduce a new term or to indicate a manual or specification name.
 
-**BOLD Monospace** 
+**BOLD Monospace**
 
   Computer code, example code segments, and all prototype code segments use a **BOLD Monospace** typeface   with a dark red color. These code listings normally appear in one or more separate paragraphs, though words or segments can also be embedded in a normal text paragraph.
 
-**Bold Monospace** (Blue, underlined) 
+**Bold Monospace** (Blue, underlined)
 
   Words in a Bold Monospace typeface that is underlined and in blue indicate an active hyperlink to the code definition for that function or type definition. Click on the word to follow the hyperlink.
 
@@ -408,7 +407,7 @@ Plain text (blue)
 
 **Note:** *Due to management and file size considerations, only the    first occurrence of the reference on each page is an    active link. Subsequent references on the same page will not be actively linked to the definition and will use the standard, nonunderlined* BOLD Monospace *typeface. Find the first instance of the name (in the underlined* BOLD Monospace *typeface) on the page and click on the word to jump to the function or type definition*.
 
-*Italic Monospace* 
+*Italic Monospace*
 
   In code or in text, words in *Italic Monospace* indicate placeholder names for variable information that must be supplied (i.e., arguments).
 
@@ -458,24 +457,24 @@ This standard uses the prefixes defined in the International System of Units (SI
 
 .. list-table:: SI Prefixes
    :widths: 15 30 15 15
-   :class: longtable 
-   :name: si-prefixes  
+   :class: longtable
+   :name: si-prefixes
 
-   * - 10\ :sup:`3`\ 
+   * - 10\ :sup:`3`\
      - 1,000
-     - kilo 
+     - kilo
      - K
    * - 10\ :sup:`6`\
      - 1,000,000
      - mega
      - M
    * - 10\ :sup:`9`\
-     - 1,000,000,000 
-     - giga   
+     - 1,000,000,000
+     - giga
      - G
 
 
-This standard uses the binary prefixes defined in ISO/IEC 80000-13 Quantities and units -- Part 13: Information science and technology and IEEE 1514 Standard for Prefixes for Binary Multiples for values that are powers of two. 
+This standard uses the binary prefixes defined in ISO/IEC 80000-13 Quantities and units -- Part 13: Information science and technology and IEEE 1514 Standard for Prefixes for Binary Multiples for values that are powers of two.
 
 
 **Binary prefixes**
@@ -484,24 +483,24 @@ This standard uses the binary prefixes defined in ISO/IEC 80000-13 Quantities an
 .. list-table:: Binary Prefixes
    :widths: 15 30 15 45
    :class: longtable
-   :name: binary-prefixes  
+   :name: binary-prefixes
 
-   * - **Factor** 
+   * - **Factor**
      - **Factor**
-     - **Name** 
+     - **Name**
      - **Symbol**
    * - 2\ :sup:`10`\
      - 1,024
      - kibi
-     - Ki    
-   * - 2\ :sup:`20`\    
-     - 1,048,576     
-     - mebi 
-     - Mi    
+     - Ki
+   * - 2\ :sup:`20`\
+     - 1,048,576
+     - mebi
+     - Mi
    * - 2\ :sup:`30`\
-     - 1,073,741,824 
-     - gibi 
-     - Gi   
+     - 1,073,741,824
+     - gibi
+     - Gi
 
 
 For example, 4 KB means 4,000 bytes and 4 KiB means 4,096 bytes.
@@ -514,6 +513,6 @@ Revision Numbers
 
 Updates to the UEFI specification are considered either new revisions or errata as described below:
 
-* A new revision is produced when there is substantive new    content or changes that may modify existing behavior. New   revisions are designated by a major.minor version number    (e.g. xx.yy). In cases where the changes are    exceptionally minor, we may have a major.minor.minor    naming convention (e.g. xx.yy.zz). 
+* A new revision is produced when there is substantive new    content or changes that may modify existing behavior. New   revisions are designated by a major.minor version number    (e.g. xx.yy). In cases where the changes are    exceptionally minor, we may have a major.minor.minor    naming convention (e.g. xx.yy.zz).
 
-* Errata versions are produced when approved updates to the   specification do not include any significant new material   or modify existing behavior. Errata are designated by   adding an upper-case letter at the end of the version   number, such as xx.yy errata A. 
+* Errata versions are produced when approved updates to the   specification do not include any significant new material   or modify existing behavior. Errata are designated by   adding an upper-case letter at the end of the version   number, such as xx.yy errata A.

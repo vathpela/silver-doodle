@@ -1,14 +1,14 @@
 .. _protocols-pci-bus-support:
 
 Protocols — PCI Bus Support
-============================
+===========================
 
 .. _pci-root-bridge-io-support:
 
-PCI Root Bridge I/O Support 
+PCI Root Bridge I/O Support
 ---------------------------
 
-This section and the following one (:numref:`pci-root-bridge-io-protocol`) describe the PCI Root Bridge I/O Protocol. This protocol provides an I/O abstraction for a PCI Root Bridge that is produced by a PCI Host Bus Controller. A PCI Host Bus Controller is a hardware component that allows access to a group of PCI devices that share a common pool of PCI I/O and PCI Memory resources. This protocol is used by a PCI Bus Driver to perform PCI Memory, PCI I/O, and PCI Configuration cycles on a PCI Bus. It also provides services to perform different types of bus mastering DMA on a PCI bus. PCI device drivers will not directly use this protocol. Instead, they will use the I/O abstraction produced by the PCI Bus Driver. Only drivers that require direct access to the entire PCI bus should use this protocol. In particular, this chapter defines functions for managing PCI buses, although other bus types may be supported in a similar fashion as extensions to this specification. 
+This section and the following one (:numref:`pci-root-bridge-io-protocol`) describe the PCI Root Bridge I/O Protocol. This protocol provides an I/O abstraction for a PCI Root Bridge that is produced by a PCI Host Bus Controller. A PCI Host Bus Controller is a hardware component that allows access to a group of PCI devices that share a common pool of PCI I/O and PCI Memory resources. This protocol is used by a PCI Bus Driver to perform PCI Memory, PCI I/O, and PCI Configuration cycles on a PCI Bus. It also provides services to perform different types of bus mastering DMA on a PCI bus. PCI device drivers will not directly use this protocol. Instead, they will use the I/O abstraction produced by the PCI Bus Driver. Only drivers that require direct access to the entire PCI bus should use this protocol. In particular, this chapter defines functions for managing PCI buses, although other bus types may be supported in a similar fashion as extensions to this specification.
 
 All the services described in this chapter that generate PCI transactions follow the ordering rules defined in the PCI Specification. If the processor is performing a combination of PCI transactions and system memory transactions, then there is no guarantee that the system memory transactions will be strongly ordered with respect to the PCI transactions. If strong ordering is required, then processor-specific mechanisms may be required to guarantee strong ordering. Some 64-bit systems may require the use of memory fences to guarantee ordering.
 
@@ -16,7 +16,7 @@ All the services described in this chapter that generate PCI transactions follow
 .. _pci-root-bridge-io-overview:
 
 PCI Root Bridge I/O Overview
-##############################
+############################
 
 The interfaces provided in the :ref:`efi-pci-root-bridge-io-protocol` are for performing basic operations to memory, I/O, and PCI configuration space. The system provides abstracted access to basic system resources to allow a driver to have a programmatic method to access these basic system resources.
 
@@ -26,7 +26,7 @@ A platform can be viewed as a set of processors and a set of core chipset compon
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-2.png
-   :width: 60% 
+   :width: 60%
    :name: host-bus-controllers
 
    **Host Bus Controllers**
@@ -35,8 +35,8 @@ Simple systems with one PCI Host Bus Controller will contain a single instance o
 
 A PCI Host Bridge and PCI Root Bridge are different than a PCI Segment. A PCI Segment is a collection of up to 256 PCI busses that share the same PCI Configuration Space. Depending on the chipset, a single *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL* may abstract a portion of a PCI Segment, or an entire PCI Segment. A PCI Host Bridge may produce one or more PCI Root Bridges. When a PCI Host Bridge produces multiple PCI Root Bridges, it is possible to have more than one PCI Segment.
 
-PCI Root Bridge I/O Protocol instances are either produced by the system firmware or by a UEFI driver. When a PCI Root Bridge I/O Protocol is produced, it is placed on a device handle along with an EFI Device Path Protocol instance. The figure below (:ref:`device-handle-for-a-pci-root-bridge-controller`) shows a sample device handle that includes an instance of the EFI_DEVICE_PATH_PROTOCOL and the 
-EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL. 
+PCI Root Bridge I/O Protocol instances are either produced by the system firmware or by a UEFI driver. When a PCI Root Bridge I/O Protocol is produced, it is placed on a device handle along with an EFI Device Path Protocol instance. The figure below (:ref:`device-handle-for-a-pci-root-bridge-controller`) shows a sample device handle that includes an instance of the EFI_DEVICE_PATH_PROTOCOL and the
+EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.
 
 Section :numref:`pci-root-bridge-io-protocol` describes the PCI Root Bridge I/O Protocol in detail, and :numref:`pci-root-bridge-device-paths` describes how to build device paths for PCI Root Bridges. The EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL does not abstract access to the chipset-specific registers used to manage a PCI Root Bridge. This functionality is hidden within the system firmware or the driver that produces the handles that represent the PCI Root Bridges.
 
@@ -45,10 +45,10 @@ Section :numref:`pci-root-bridge-io-protocol` describes the PCI Root Bridge I/O 
    :width: 60%
    :name:  device-handle-for-a-pci-root-bridge-controller
 
-   Device Handle for a PCI Root Bridge Controller 
+   Device Handle for a PCI Root Bridge Controller
 
 
-.. _sample-pci-architectures: 
+.. _sample-pci-architectures:
 
 Sample PCI Architectures
 ########################
@@ -58,21 +58,20 @@ The PCI Root Bridge I/O Protocol is designed to provide a software abstraction f
 See :ref:`desktop-system-with-one-pci-root-bridge` shows an example of a PCI Host Bus with one PCI Root Bridge. This PCI Root Bridge produces one PCI Local Bus that can contain PCI Devices on the motherboard and/or PCI slots. This would be typical of a desktop system. A higher end desktop system might contain a second PCI Root Bridge for AGP devices. The firmware for this platform would produce one instance of the PCI Root Bridge I/O Protocol.
 
 
-
-.. figure:: Images/Protocols_PCI_Bus_Support-4.png  
+.. figure:: Images/Protocols_PCI_Bus_Support-4.png
    :width: 60%
    :name: desktop-system-with-one-pci-root-bridge
 
    **Desktop System with One PCI Root Bridge**
 
 
-Figure :ref:`server-system-with-four-pci-root-bridges` shows an example of a larger server with one PCI Host Bus and four PCI Root Bridges. The PCI devices attached to the PCI Root Bridges are all part of the same coherency domain. This means they share a common PCI I/O Space, a common PCI Memory Space, and a common PCI Prefetchable Memory Space. Each PCI Root Bridge produces one PCI Local Bus that can contain PCI Devices on the motherboard or PCI slots. The firmware for this platform would produce four instances of the PCI Root Bridge I/O Protocol.  
+Figure :ref:`server-system-with-four-pci-root-bridges` shows an example of a larger server with one PCI Host Bus and four PCI Root Bridges. The PCI devices attached to the PCI Root Bridges are all part of the same coherency domain. This means they share a common PCI I/O Space, a common PCI Memory Space, and a common PCI Prefetchable Memory Space. Each PCI Root Bridge produces one PCI Local Bus that can contain PCI Devices on the motherboard or PCI slots. The firmware for this platform would produce four instances of the PCI Root Bridge I/O Protocol.
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-5.png
    :width: 60%
    :name: server-system-with-four-pci-root-bridges
-   
+
    **Server System with Four PCI Root Bridges**
 
 
@@ -82,7 +81,7 @@ The Figure :ref:`server-system-with-two-pci-segments` , below, shows an example 
 .. figure:: Images/Protocols_PCI_Bus_Support-6.png
    :width: 60%
    :name: server-system-with-two-pci-segments
-  
+
    Server System with Two PCI Segments
 
 
@@ -93,7 +92,7 @@ The Figure, :ref:`server-system-with-two-pci-host-buses` , below, shows a server
    :width: 60%
    :name: server-system-with-two-pci-host-buses
 
-   Server System with Two PCI Host Buses 
+   Server System with Two PCI Host Buses
 
 
 .. _pci-root-bridge-io-protocol:
@@ -129,7 +128,7 @@ Provides the basic Memory, I/O, PCI configuration, and DMA interfaces that are u
 .. code-block::
 
    typedef struct _EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL {
-     EFI_HANDLE 
+     EFI_HANDLE
     ParentHandle;
      EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_POLL_IO_MEM      PollMem;
      EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_POLL_IO_MEM      PollIo;
@@ -151,67 +150,67 @@ Provides the basic Memory, I/O, PCI configuration, and DMA interfaces that are u
 
 **Parameters**
 
-ParentHandle 
+ParentHandle
   The EFI_HANDLE of the PCI Host Bridge of which this PCI Root Bridge is a member.
 
 PollMem
   Polls an address in memory mapped I/O space until an exit condition is met, or a timeout occurs. See the `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.PollMem()`_  function description .
 
-PollIo   
+PollIo
   Polls an address in I/O space until an exit condition is met, or a timeout occurs. See the `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.PollIo()`_ function description.
 
-Mem.Read 
+Mem.Read
   Allows reads from memory mapped I/O space. See the Mem.Read() `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Mem.Read()`_  function description.
 
-Mem.Write 
+Mem.Write
   Allows writes to memory mapped I/O space. See the Mem.Write() `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Mem.Write()`_ function description.
 
-Io.Read 
+Io.Read
   Allows reads from I/O space. See the Io.Read() `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Io.Read()`_ function description.
 
 Io.Write
   Allows writes to I/O space. See the Io.Write() `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Io.WRITE()`_ function description.
 
-Pci.Read 
+Pci.Read
   Allows reads from PCI configuration space. See the Pci.Read() `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Pci.Read()`_ function description.
 
-Pci.Write 
+Pci.Write
   Allows writes to PCI configuration space. See the Pci.Write() `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Pci.Write()`_ function description.
 
-CopyMem 
-  Allows one region of PCI root bridge memory space to be copied to another region of PCI root bridge memory space. See the `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.CopyMem()`_ function description. 
+CopyMem
+  Allows one region of PCI root bridge memory space to be copied to another region of PCI root bridge memory space. See the `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.CopyMem()`_ function description.
 
-Map 
+Map
   Provides the PCI controller-specific addresses needed to  access system memory for DMA. See the :ref:`efi-pci-root-bridge-io-protocol-Map` function description.
 
-Unmap 
+Unmap
   Releases any resources allocated by Map(). See the :ref:`efi-pci-root-bridge-io-protocol-Unmap` function description.
 
-AllocateBuffer 
+AllocateBuffer
   Allocates pages that are suitable for a common buffer mapping. See the :ref:`efi-pci-root-bridge-io-protocol-AllocateBuffer` function description.
 
-FreeBuffer 
+FreeBuffer
   Free pages that were allocated with AllocateBuffer(). See the :ref:`efi-pci-root-bridge-io-protocol-FreeBuffer` function description.
 
-Flush 
+Flush
   Flushes all PCI posted write transactions to system memory. See the :ref:`efi-pci-root-bridge-io-protocol-Flush` function description.
 
-GetAttributes 
+GetAttributes
   Gets the attributes that a PCI root bridge supports setting with :ref:`efi-pci-root-bridge-io-protocol-SetAttributes` , and the attributes that a PCI root bridge is currently using. See the :ref:`efi-pci-root-bridge-io-protocol-GetAttributes` function description.
 
-SetAttributes 
+SetAttributes
   Sets attributes for a resource range on a PCI root bridge. See  `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.SetAttributes()`_ function description.
 
-Configuration 
-  Gets the current resource settings for this PCI root bridge. See the :ref:`efi-pci-root-bridge-io-protocol-Configuration` function description. 
+Configuration
+  Gets the current resource settings for this PCI root bridge. See the :ref:`efi-pci-root-bridge-io-protocol-Configuration` function description.
 
-SegmentNumber 
+SegmentNumber
   The segment number that this PCI root bridge resides.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //******************************************************
    // EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH
@@ -261,7 +260,7 @@ SegmentNumber
      );
 
    //******************************************************
-   // EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_ACCESS 
+   // EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_ACCESS
    //******************************************************
    typedef struct {
      EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_IO_MEM         Read;
@@ -285,15 +284,15 @@ SegmentNumber
    #define EFI_PCI_ATTRIBUTE_ISA_IO_16              0x10000
    #define EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO_16      0x20000
    #define EFI_PCI_ATTRIBUTE_VGA_IO_16              0x40000
-  
-EFI_PCI_ATTRIBUTE_ISA_IO_16 
+
+EFI_PCI_ATTRIBUTE_ISA_IO_16
   If this bit is set, then the PCI I/O cycles between 0x100 and 0x3FF are forwarded onto a PCI root bridge using a 16-bit address decoder on address bits 0..15. Address bits 16..31 must be zero. This bit is used to forward I/O cycles for legacy ISA devices onto a PCI root bridge. This bit may not be combined with *EFI_PCI_ATTRIBUTE_ISA_IO*.
 
 EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO_16
   If this bit is set, then the PCI I/O write cycles for 0x3C6, 0x3C8, and 0x3C9 are forwarded onto a PCI root bridge using a 16-bit address decoder on address bits 0..15. Address bits 16..31 must be zero. This bit is used to forward I/O write cycles to the VGA palette registers onto a PCI root bridge. This bit may not be combined with *EFI_PCI_ATTRIBUTE_VGA_IO* or *EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO*.
 
 EFI_PCI_ATTRIBUTE_VGA_IO_16
-  If this bit is set, then the PCI I/O cycles in the ranges 0x3B0-0x3BB and 0x3C0-0x3DF are forwarded onto a PCI root bridge using a 16-bit address decoder on address bits 0..15. Address bits 16..31 must be zero. This bit is used to forward I/O cycles for a VGA controller onto a PCI root bridge. This bit may not be combined with *EFI_PCI_ATTRIBUTE_VGA_IO* or *EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO*. Because *EFI_PCI_ATTRIBUTE_VGA_IO_16* also includes the I/O range described by *EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO_16* , the *EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO_16* bit is ignored if *EFI_PCI_ATTRIBUTE_VGA_IO_16* is set. 
+  If this bit is set, then the PCI I/O cycles in the ranges 0x3B0-0x3BB and 0x3C0-0x3DF are forwarded onto a PCI root bridge using a 16-bit address decoder on address bits 0..15. Address bits 16..31 must be zero. This bit is used to forward I/O cycles for a VGA controller onto a PCI root bridge. This bit may not be combined with *EFI_PCI_ATTRIBUTE_VGA_IO* or *EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO*. Because *EFI_PCI_ATTRIBUTE_VGA_IO_16* also includes the I/O range described by *EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO_16* , the *EFI_PCI_ATTRIBUTE_VGA_PALETTE_IO_16* bit is ignored if *EFI_PCI_ATTRIBUTE_VGA_IO_16* is set.
 
 EFI_PCI_ATTRIBUTE_ISA_MOTHERBOARD_IO
   If this bit is set, then the PCI I/O cycles between 0x00000000 and 0x000000FF are forwarded onto a PCI root bridge. This bit is used to forward I/O cycles for ISA motherboard devices onto a PCI root bridge.
@@ -325,12 +324,12 @@ EFI_PCI_ATTRIBUTE_MEMORY_CACHED
 EFI_PCI_ATTRIBUTE_MEMORY_DISABLE
   If this bit is set, then this platform supports changing the attributes of a PCI memory range so that the memory range is disabled, and can no longer be accessed. By default, all PCI memory ranges are enabled.
 
-EFI_PCI_ATTRIBUTE_DUAL_ADDRESS_CYCLE 
+EFI_PCI_ATTRIBUTE_DUAL_ADDRESS_CYCLE
   This bit may only be used in the Attributes parameter to :ref:`efi-pci-root-bridge-io-protocol-AllocateBuffer`. If this bit is set, then the PCI controller that is requesting a buffer through AllocateBuffer() is capable of producing PCI Dual Address Cycles, so it is able to access a 64-bit address space. If this bit is not set, then the PCI controller that is requesting a buffer through AllocateBuffer() is not capable of producing PCI Dual Address Cycles, so it is only able to access a 32-bit address space.
 
 
 .. code-block::
-  
+
    //******************************************************
    // EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_OPERATION
    //******************************************************
@@ -343,10 +342,10 @@ EFI_PCI_ATTRIBUTE_DUAL_ADDRESS_CYCLE
      EfiPciOperationBusMasterCommonBuffer64,
      EfiPciOperationMaximum
    }  EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_OPERATION;
-  
+
 
 EfiPciOperationBusMasterRead
-  A read operation from system memory by a bus master that is not capable of producing PCI dual address cycles. 
+  A read operation from system memory by a bus master that is not capable of producing PCI dual address cycles.
 
 EfiPciOperationBusMasterWrite
   A write operation to system memory by a bus master that is not capable of producing PCI dual address cycles.
@@ -362,7 +361,7 @@ EfiPciOperationBusMasterWrite64
 
 EfiPciOperationBusMasterCommonBuffer64
   Provides both read and write access to system memory by both the processor and a bus master that is capable of producing PCI dual address cycles. The buffer is coherent from both the processor’s and the bus master’s point of view.
-  
+
 
 **Description**
 
@@ -388,7 +387,7 @@ Bus mastering PCI controllers can use the DMA services for DMA operations. There
 -  Start the DMA Bus Master.
 -  Wait for DMA Bus Master to complete the write operation.
 -  Perform a PCI controller specific read transaction to flush all PCI write buffers (See PCI Specification Section 3.2.5.2).
--  Call `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Flush()`_ 
+-  Call `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Flush()`_
 -  Call Unmap.
 
 **DMA Bus Master Common Buffer Operation**
@@ -416,8 +415,8 @@ Reads from the memory space of a PCI Root Bridge. Returns when either the pollin
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_POLL_IO_MEM) (
@@ -429,15 +428,15 @@ Reads from the memory space of a PCI Root Bridge. Returns when either the pollin
      IN UINT64                                      Delay,
      OUT UINT64                                     *Result
      );
-  
+
 
 **Parameters**
 
 This
   A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in the Section :ref:`pci-root-bridge-io-protocol` .
 
-Width 
-  Signifies the width of the memory operations. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH  see **Related Definitions** in the section :ref:`efi-pci-root-bridge-io-protocol` . 
+Width
+  Signifies the width of the memory operations. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH  see **Related Definitions** in the section :ref:`efi-pci-root-bridge-io-protocol` .
 
 Address
   The base address of the memory operations. The caller is responsible for aligning Address if required.
@@ -449,7 +448,7 @@ Value
   The comparison value used for the polling exit criteria.
 
 Delay
-  The number of 100 ns units to poll. Note that timer available may be of poorer granularity. 
+  The number of 100 ns units to poll. Note that timer available may be of poorer granularity.
 
 Result
   Pointer to the last value read from the memory location.
@@ -460,8 +459,8 @@ Result
 This function provides a standard way to poll a PCI memory location. A PCI memory read operation is performed at the PCI memory address specified by *Address* for the width specified by *Width*. The result of this PCI memory read operation is stored in *Result*. This PCI memory read operation is repeated until either a timeout of *Delay* 100 ns units has expired, or ( *Result* & *Mask)* is equal to *Value*.
 
 This function will always perform at least one PCI memory read access no matter how small *Delay* may be. If *Delay* is zero, then *Result* will be returned with a status of *EFI_SUCCESS* even if *Result* does not match the exit criteria. If *Delay* expires, then *EFI_TIMEOUT* is returned.
- 
-If *Width* is not *EfiPciWidthUint8* , *EfiPciWidthUint16* , *EfiPciWidthUint32* , or *EfiPciWidthUint64* , then *EFI_INVALID_PARAMETER* is returned. 
+
+If *Width* is not *EfiPciWidthUint8* , *EfiPciWidthUint16* , *EfiPciWidthUint32* , or *EfiPciWidthUint64* , then *EFI_INVALID_PARAMETER* is returned.
 
 The memory operations are carried out exactly as requested. The caller is responsible for satisfying any alignment and memory width restrictions that a PCI Root Bridge on a platform might require. For example on some platforms, width requests of EfiPciWidthUint64 are not supported.
 
@@ -501,20 +500,20 @@ defined duration.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_POLL_IO_MEM) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL           *This,  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH     Width,  
-     IN UINT64                                    Address,  
-     IN UINT64                                    Mask,  
-     IN UINT64                                    Value,  
-     IN UINT64                                    Delay,  
-     OUT UINT64                                   *Result  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_POLL_IO_MEM) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL           *This,
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH     Width,
+     IN UINT64                                    Address,
+     IN UINT64                                    Mask,
+     IN UINT64                                    Value,
+     IN UINT64                                    Delay,
+     OUT UINT64                                   *Result
      );
-  
+
 
 **Parameters**
 
@@ -530,7 +529,7 @@ Address
 Mask
   Mask used for the polling criteria. Bytes above Width in Mask are ignored. The bits in the bytes below Width which are zero in Mask are ignored when polling the I/O address.
 
-Value 
+Value
   The comparison value used for the polling exit criteria.
 
 Delay
@@ -551,7 +550,7 @@ If *Width* is not *EfiPciWidthUint8* , *EfiPciWidthUint16* , *EfiPciWidthUint32*
 
 The I/O operations are carried out exactly as requested. The caller is responsible satisfying any alignment and I/O width restrictions that the PCI Root Bridge on a platform might require. For example on some platforms, width requests of *EfiPciWidthUint64* do not work.
 
-All the PCI transactions generated by this function are guaranteed to be completed before this function returns. 
+All the PCI transactions generated by this function are guaranteed to be completed before this function returns.
 
 
 **Status Codes Returned**
@@ -588,37 +587,37 @@ EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Mem.Write()
 
 Enables a PCI driver to access PCI controller registers in the
 PCI root bridge memory space.
- 
+
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_IO_MEM) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL                 *This,  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH           Width,  
-     IN UINT64                                          Address,  
-     IN UINTN                                           Count,  
-     IN OUT VOID                                        *Buffer  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_IO_MEM) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL                 *This,
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH           Width,
+     IN UINT64                                          Address,
+     IN UINTN                                           Count,
+     IN OUT VOID                                        *Buffer
      );
- 
+
 
 **Parameters**
 
-This 
+This
    A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in  :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-Width 
+Width
   Signifies the width of the memory operation. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH see **Related Definitions** in the section :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-Address 
+Address
   The base address of the memory operation. The caller is responsible for aligning the Address if required.
 
-Count 
+Count
   The number of memory operations to perform. Bytes moved is Width size * Count, starting at Address.
 
-Buffer 
+Buffer
   For read operations, the destination buffer to store the results. For write operations, the source buffer to write data from.
 
 
@@ -673,34 +672,34 @@ PCI root bridge I/O space.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_IO_MEM) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL             *This,  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH       Width,  
-     IN UINT64                                      Address,  
-     IN UINTN                                       Count,  
-     IN OUT VOID                                    *Buffer  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_IO_MEM) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL             *This,
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH       Width,
+     IN UINT64                                      Address,
+     IN UINTN                                       Count,
+     IN OUT VOID                                    *Buffer
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in  :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-Width 
+Width
   Signifies the width of the memory operation. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH see **Related Definitions** in the section :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-Address 
+Address
   The base address of the I/O operation. The caller is responsible for aligning the Address if required.
 
-Count 
+Count
   The number of I/O operations to perform. Bytes moved is Width size * Count, starting at Address.
 
-Buffer 
+Buffer
   For read operations, the destination buffer to store the results. For write operations, the source buffer to write data from.
 
 
@@ -750,36 +749,36 @@ EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Pci.Write()
 **Summary**
 
 Enables a PCI driver to access PCI controller registers in a
-PCI root bridge’s configuration space. 
+PCI root bridge’s configuration space.
 
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_IO_MEM) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL               *This,  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH         Width,  
-     IN UINT64                                        Address,  
-     IN UINTN                                         Count,  
-     IN OUT VOID                                      *Buffer  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_IO_MEM) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL               *This,
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH         Width,
+     IN UINT64                                        Address,
+     IN UINTN                                         Count,
+     IN OUT VOID                                      *Buffer
      );
-  
+
 
 **Parameters**
 
 This
   A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in  :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-Width 
+Width
  Signifies the width of the memory operation. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH see **Related Definitions** in the section :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-Address 
+Address
   The address within the PCI configuration space for the PCI controller. See :ref:`pci-configuration-address` for the format of Address.
 
-Count 
+Count
   The number of PCI configuration operations to perform. Bytes moved is Width size * Count, starting at Address.
 
 Buffer
@@ -800,7 +799,6 @@ If *Width* is *EfiPciWidthFillUint8*, *EfiPciWidthFillUint16*, *EfiPciWidthFillU
 
 All the PCI transactions generated by this function are
 guaranteed to be completed before this function returns.
-
 
 
 .. list-table:: PCI Configuration Address
@@ -831,7 +829,7 @@ guaranteed to be completed before this function returns.
    * - ExtendedRegister
      - 4
      - 4
-     - The register number on the PCI Function. If this field is zero, then the Register field is used for the register number. If this field is nonzero, then the Register field is ignored, and the E xtendedRegister field is used for the register number.
+     - The register number on the PCI Function. If this field is zero, then the Register field is used for the register number. If this field is nonzero, then the Register field is ignored, and the ExtendedRegister field is used for the register number.
 
 
 **Status Codes Returned**
@@ -859,36 +857,36 @@ EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.CopyMem()
 **Summary**
 
 Enables a PCI driver to copy one region of PCI root bridge memory space to another region of PCI root bridge memory space.
- 
+
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef   
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_COPY_MEM) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL             *This,  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH       Width,  
-     IN UINT64                                      DestAddress,  
-     IN UINT64                                      SrcAddress,  
-     IN UINTN                                       Count  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_COPY_MEM) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL             *This,
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH       Width,
+     IN UINT64                                      DestAddress,
+     IN UINT64                                      SrcAddress,
+     IN UINTN                                       Count
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in  :ref:`PCI-Root-Bridge-IO-Protocol` .
 
 
-Width 
+Width
   Signifies the width of the memory operation. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH see **Related Definitions** in the section :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-DestAddress 
+DestAddress
   The destination address of the memory operation. The caller is responsible for aligning the DestAddress if required.
 
-SrcAddress 
+SrcAddress
   The source address of the memory operation. The caller is responsible for aligning the SrcAddress if required.
 
 Count
@@ -896,17 +894,17 @@ Count
 
 **Description**
 
-The *CopyMem()* function enables a PCI driver to copy one region of PCI root bridge memory space to another region of PCI root bridge memory space. This is especially useful for video scroll operation on a memory mapped video buffer. 
+The *CopyMem()* function enables a PCI driver to copy one region of PCI root bridge memory space to another region of PCI root bridge memory space. This is especially useful for video scroll operation on a memory mapped video buffer.
 
-The memory operations are carried out exactly as requested. The caller is responsible for satisfying any alignment and memory width restrictions that a PCI root bridge on a platform might require. For example on some platforms, width requests of *EfiPciWidthUint64* do not work. 
+The memory operations are carried out exactly as requested. The caller is responsible for satisfying any alignment and memory width restrictions that a PCI root bridge on a platform might require. For example on some platforms, width requests of *EfiPciWidthUint64* do not work.
 
-If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then *Count* read/write transactions are performed to move the contents of the *SrcAddress* buffer to the *DestAddress* buffer. The implementation must be reentrant, and it must handle overlapping *SrcAddress* and *DestAddress* buffers. This means that the implementation of *CopyMem()* must choose the correct direction of the copy operation based on the type of overlap that exists between the *SrcAddress* and *DestAddress* buffers. If either the *SrcAddress* buffer or the *DestAddress* buffer crosses the top of the processor’s address space, then the result of the copy operation is unpredictable. 
+If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then *Count* read/write transactions are performed to move the contents of the *SrcAddress* buffer to the *DestAddress* buffer. The implementation must be reentrant, and it must handle overlapping *SrcAddress* and *DestAddress* buffers. This means that the implementation of *CopyMem()* must choose the correct direction of the copy operation based on the type of overlap that exists between the *SrcAddress* and *DestAddress* buffers. If either the *SrcAddress* buffer or the *DestAddress* buffer crosses the top of the processor’s address space, then the result of the copy operation is unpredictable.
 
-The contents of the *DestAddress* buffer on exit from this service must match the contents of the *SrcAddress* buffer on entry to this service. Due to potential overlaps, the contents of the *SrcAddress* buffer may be modified by this service. The following rules can be used to guarantee the correct behavior: 
+The contents of the *DestAddress* buffer on exit from this service must match the contents of the *SrcAddress* buffer on entry to this service. Due to potential overlaps, the contents of the *SrcAddress* buffer may be modified by this service. The following rules can be used to guarantee the correct behavior:
 
 -  If *DestAddress* > *SrcAddress* and *DestAddress* < ( *SrcAddress* + *Width* size * *Count* ), then the data should be copied from the *SrcAddress* buffer to the *DestAddress* buffer starting from the end of buffers and working toward the beginning of the buffers.
 
--  Otherwise, the data should be copied from the *SrcAddress* buffer to the *DestAddress* buffer starting from the beginning of the buffers and working toward the end of the buffers. 
+-  Otherwise, the data should be copied from the *SrcAddress* buffer to the *DestAddress* buffer starting from the beginning of the buffers and working toward the end of the buffers.
 
 All the PCI transactions generated by this function are guaranteed to be completed before this function returns. All the PCI write transactions generated by this function will follow the write ordering and completion rules defined in the PCI Specification. However, if the memory-mapped I/O region being accessed by this function has the *EFI_PCI_ATTRIBUTE_MEMORY_CACHED* attribute set, then the transactions will follow the ordering rules defined by the processor architecture.
 
@@ -938,48 +936,48 @@ Provides the PCI controller-specific addresses required to access system memory 
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_MAP) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL                 *This,  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_OPERATION       Operation,  
-     IN VOID                                            *HostAddress,  
-     IN OUT UINTN                                       *NumberOfBytes,  
-     OUT EFI_PHYSICAL_ADDRESS                           *DeviceAddress,  
-     OUT VOID                                           **Mapping  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_MAP) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL                 *This,
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_OPERATION       Operation,
+     IN VOID                                            *HostAddress,
+     IN OUT UINTN                                       *NumberOfBytes,
+     OUT EFI_PHYSICAL_ADDRESS                           *DeviceAddress,
+     OUT VOID                                           **Mapping
      );
 
-  
+
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in  :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-Operation 
+Operation
   Indicates if the bus master is going to read or write to system memory. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_OPERATION defined in Section :ref:`PCI-Root-Bridge-IO-Protocol` .
 
-HostAddress 
+HostAddress
   The system memory address to map to the PCI controller.
 
-NumberOfBytes 
+NumberOfBytes
   On input the number of bytes to map. On output the number of bytes that were mapped.
 
-DeviceAddress 
+DeviceAddress
   The resulting map address for the bus master PCI controller to use to access the system memory’s *HostAddress*. Type EFI_PHYSICAL_ADDRESS , defined in :ref:`efi-boot-services-allocatepool`.  This address cannot be used by the processor to access the contents of the buffer specified by *HostAddress*.
 
-Mapping 
-  The value to pass to *Unmap()* when the bus master DMA operation is complete. 
+Mapping
+  The value to pass to *Unmap()* when the bus master DMA operation is complete.
 
 
 **Description**
 
 The *Map()* function provides the PCI controller specific addresses needed to access system memory. This function is used to map system memory for PCI bus master DMA accesses.
 
-All PCI bus master accesses must be performed through their mapped addresses and such mappings must be freed with :ref:`efi-pci-root-bridge-io-protocol-Unmap` when complete. If the bus master access is a single read or single write data transfer, then *EfiPciOperationBusMasterRead* , *EfiPciOperationBusMasterRead64* , *EfiPciOperationBusMasterWrite* , or *EfiPciOperationBusMasterWrite64* is used and the range is unmapped to complete the operation. If performing an *EfiPciOperationBusMasterRead* or *EfiPciOperationBusMasterRead64* operation, all the data must be present in system memory before *Map()* is performed. Similarly, if performing an *EfiPciOperation-BusMasterWrite* or *EfiPciOperationBusMasterWrite64* the data cannot be properly accessed in system memory until *Unmap()* is performed. 
+All PCI bus master accesses must be performed through their mapped addresses and such mappings must be freed with :ref:`efi-pci-root-bridge-io-protocol-Unmap` when complete. If the bus master access is a single read or single write data transfer, then *EfiPciOperationBusMasterRead* , *EfiPciOperationBusMasterRead64* , *EfiPciOperationBusMasterWrite* , or *EfiPciOperationBusMasterWrite64* is used and the range is unmapped to complete the operation. If performing an *EfiPciOperationBusMasterRead* or *EfiPciOperationBusMasterRead64* operation, all the data must be present in system memory before *Map()* is performed. Similarly, if performing an *EfiPciOperation-BusMasterWrite* or *EfiPciOperationBusMasterWrite64* the data cannot be properly accessed in system memory until *Unmap()* is performed.
 
-Bus master operations that require both read and write access or require multiple host device interactions within the same mapped region must use *EfiPciOperation-BusMasterCommonBuffer* or *EfiPciOperationBusMasterCommonBuffer64*. However, only memory allocated via the :ref:`efi-pci-root-bridge-io-protocol-AllocateBuffer` interface can be mapped for this type of operation. 
+Bus master operations that require both read and write access or require multiple host device interactions within the same mapped region must use *EfiPciOperation-BusMasterCommonBuffer* or *EfiPciOperationBusMasterCommonBuffer64*. However, only memory allocated via the :ref:`efi-pci-root-bridge-io-protocol-AllocateBuffer` interface can be mapped for this type of operation.
 
 In all mapping requests the resulting *NumberOfBytes* actually mapped may be less than the requested amount. In this case, the DMA operation will have to be broken up into smaller chunks. The *Map()* function will map as much of the DMA operation as it can at one time. The caller may have to loop on *Map()* and *Unmap()* in order to complete a large DMA transfer.
 
@@ -1023,20 +1021,20 @@ Completes the :ref:`efi-pci-root-bridge-io-protocol-Map` operation and releases 
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_UNMAP) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL               *This,  
-     IN VOID                                          *Mapping  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_UNMAP) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL               *This,
+     IN VOID                                          *Mapping
      );
-  
+
 
 **Parameters**
 
-This 
-  A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL , defined in  :ref:`pci-root-bridge-io-protocol` . 
+This
+  A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL , defined in  :ref:`pci-root-bridge-io-protocol` .
 
 Mapping
   The mapping value returned from Map().
@@ -1068,37 +1066,37 @@ EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.AllocateBuffer()
 
 **Summary**
 
-Allocates pages that are suitable for an *EfiPciOperationBusMasterCommonBuffer* or *EfiPciOperationBusMasterCommonBuffer64* mapping. 
+Allocates pages that are suitable for an *EfiPciOperationBusMasterCommonBuffer* or *EfiPciOperationBusMasterCommonBuffer64* mapping.
 
 
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_ALLOCATE_BUFFER) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL               *This,  
-     IN EFI_ALLOCATE_TYPE                             Type,  
-     IN EFI_MEMORY_TYPE                               MemoryType,  
-     IN UINTN                                         Pages,  
-     OUT VOID                                         **HostAddress,  
-     IN UINT64                                        Attributes  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_ALLOCATE_BUFFER) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL               *This,
+     IN EFI_ALLOCATE_TYPE                             Type,
+     IN EFI_MEMORY_TYPE                               MemoryType,
+     IN UINTN                                         Pages,
+     OUT VOID                                         **HostAddress,
+     IN UINT64                                        Attributes
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the  :ref:`efi-pci-root-bridge-io-protocol` . Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in Section :ref:`pci-root-bridge-io-protocol` .
 
-Type 
+Type
   This parameter is not used and must be ignored.
 
-Memory 
-  Type The type of memory to allocate, *EfiBootServicesData* or *EfiRuntimeServicesData*. Type EFI_MEMORY_TYPE is defined in :ref:`efi-boot-services-allocatepages`. 
+Memory
+  Type The type of memory to allocate, *EfiBootServicesData* or *EfiRuntimeServicesData*. Type EFI_MEMORY_TYPE is defined in :ref:`efi-boot-services-allocatepages`.
 
-Pages 
+Pages
   The number of pages to allocate.
 
 HostAddress
@@ -1110,11 +1108,11 @@ Attributes
 
 **Description**
 
-The *AllocateBuffer()* function allocates pages that are suitable for an *EfiPciOperationBusMasterCommonBuffer* or *EfiPciOperationBusMasterCommonBuffer64* mapping. This means that the buffer allocated by this function must support simultaneous access by both the processor and a PCI Bus Master. The device address that the PCI Bus Master uses to access the buffer can be retrieved with a call to `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Map()`_ . 
+The *AllocateBuffer()* function allocates pages that are suitable for an *EfiPciOperationBusMasterCommonBuffer* or *EfiPciOperationBusMasterCommonBuffer64* mapping. This means that the buffer allocated by this function must support simultaneous access by both the processor and a PCI Bus Master. The device address that the PCI Bus Master uses to access the buffer can be retrieved with a call to `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.Map()`_ .
 
-If the *EFI_PCI_ATTRIBUTE_DUAL_ADDRESS_CYCLE* bit of *Attributes* is set, then when the buffer allocated by this function is mapped with a call to *Map()* , the device address that is returned by *Map()* must be within the 64-bit device address space of the PCI Bus Master. 
+If the *EFI_PCI_ATTRIBUTE_DUAL_ADDRESS_CYCLE* bit of *Attributes* is set, then when the buffer allocated by this function is mapped with a call to *Map()* , the device address that is returned by *Map()* must be within the 64-bit device address space of the PCI Bus Master.
 
-If the *EFI_PCI_ATTRIBUTE_DUAL_ADDRESS_CYCLE* bit of *Attributes* is clear, then when the buffer allocated by this function is mapped with a call to *Map()* , the device address that is returned by *Map()* must be within the 32-bit device address space of the PCI Bus Master. 
+If the *EFI_PCI_ATTRIBUTE_DUAL_ADDRESS_CYCLE* bit of *Attributes* is clear, then when the buffer allocated by this function is mapped with a call to *Map()* , the device address that is returned by *Map()* must be within the 32-bit device address space of the PCI Bus Master.
 
 If the memory allocation specified by *MemoryType* and *Pages* cannot be satisfied, then *EFI_OUT_OF_RESOURCES* is returned.
 
@@ -1131,9 +1129,9 @@ If the memory allocation specified by *MemoryType* and *Pages* cannot be satisfi
    * - EFI_INVALID_PARAMETER
      - *HostAddress* is *NULL*.
    * - EFI_UNSUPPORTED
-     - | *Attributes* is unsupported. The only legal attribute bits are 
-       | *EFI_PCI_ATTRIBUTE_MEMORY_WRITE_COMBINE* , 
-       | *EFI_PCI_ATTRIBUTE_MEMORY_CACHED* , and 
+     - | *Attributes* is unsupported. The only legal attribute bits are
+       | *EFI_PCI_ATTRIBUTE_MEMORY_WRITE_COMBINE* ,
+       | *EFI_PCI_ATTRIBUTE_MEMORY_CACHED* , and
        | *EFI_PCI_ATTRIBUTE_DUAL_ADDRESS_CYCLE*.
    * - EFI_OUT_OF_RESOURCES
      - The memory pages could not be allocated.
@@ -1152,26 +1150,26 @@ Frees memory that was allocated with :ref:`efi-pci-root-bridge-io-protocol-Alloc
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_FREE_BUFFER) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL                 *This,  
-     IN UINTN                                           Pages,  
-     IN VOID                                            *HostAddress  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_FREE_BUFFER) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL                 *This,
+     IN UINTN                                           Pages,
+     IN VOID                                            *HostAddress
      );
 
 
 **Parameters**
 
-This 
-  A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in  :ref:`PCI-Root-Bridge-IO-Protocol` . 
+This
+  A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in  :ref:`PCI-Root-Bridge-IO-Protocol` .
 
 Pages
   The number of pages to free.
 
-HostAddress 
+HostAddress
   The base system memory address of the allocated range.
 
 
@@ -1182,7 +1180,7 @@ The *FreeBuffer()* function frees memory that was allocated with *AllocateBuffer
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 35 70 
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -1204,14 +1202,14 @@ Flushes all PCI posted write transactions from a PCI host bridge to system memor
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_FLUSH) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL                   *This  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_FLUSH) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL                   *This
      );
-  
+
 
 **Parameters**
 
@@ -1221,9 +1219,9 @@ This
 
 **Description**
 
-The *Flush()* function flushes any PCI posted write transactions from a PCI host bridge to system memory. Posted write transactions are generated by PCI bus masters when they perform write transactions to target addresses in system memory. 
+The *Flush()* function flushes any PCI posted write transactions from a PCI host bridge to system memory. Posted write transactions are generated by PCI bus masters when they perform write transactions to target addresses in system memory.
 
-This function does not flush posted write transactions from any PCI bridges. A PCI controller specific action must be taken to guarantee that the posted write transactions have been flushed from the PCI controller and from all the PCI bridges into the PCI host bridge. This is typically done with a PCI read transaction from the PCI controller prior to calling *Flush()*. 
+This function does not flush posted write transactions from any PCI bridges. A PCI controller specific action must be taken to guarantee that the posted write transactions have been flushed from the PCI controller and from all the PCI bridges into the PCI host bridge. This is typically done with a PCI read transaction from the PCI controller prior to calling *Flush()*.
 
 If the PCI controller specific action required to flush the PCI posted write transactions has been performed, and this function returns *EFI_SUCCESS* , then the PCI bus master’s view and the processor’s view of system memory are guaranteed to be coherent. If the PCI posted write transactions cannot be flushed from the PCI host bridge, then the PCI bus master and processor are not guaranteed to have a coherent view of system memory, and *EFI_DEVICE_ERROR* is returned.
 
@@ -1251,20 +1249,20 @@ EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.GetAttributes()
 Gets the attributes that a PCI root bridge supports setting with `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL.SetAttributes()`_ , and the attributes that a PCI root bridge is currently using.
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_GET_ATTRIBUTES) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL             *This,  
-     OUT UINT64                                     *Supports OPTIONAL,  
-     OUT UINT64                                     *Attributes OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_GET_ATTRIBUTES) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL             *This,
+     OUT UINT64                                     *Supports OPTIONAL,
+     OUT UINT64                                     *Attributes OPTIONAL
      );
 
-  
+
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in Section :ref:`PCI-Root-Bridge-IO-Protocol` .
 
 Supports
@@ -1276,7 +1274,7 @@ Attributes
 
 **Description**
 
-The *GetAttributes()* function returns the mask of attributes that this PCI root bridge supports and the mask of attributes that the PCI root bridge is currently using. If *Supports* is not *NULL* , then *Supports* is set to the mask of attributes that the PCI root bridge supports. If *Attributes* is not *NULL* , then *Attributes* is set to the mask of attributes that the PCI root bridge is currently using. If both *Supports* and *Attributes* are *NULL* , then *EFI_INVALID_PARAMETER* is returned. Otherwise, *EFI_SUCCESS* is returned. 
+The *GetAttributes()* function returns the mask of attributes that this PCI root bridge supports and the mask of attributes that the PCI root bridge is currently using. If *Supports* is not *NULL* , then *Supports* is set to the mask of attributes that the PCI root bridge supports. If *Attributes* is not *NULL* , then *Attributes* is set to the mask of attributes that the PCI root bridge is currently using. If both *Supports* and *Attributes* are *NULL* , then *EFI_INVALID_PARAMETER* is returned. Otherwise, *EFI_SUCCESS* is returned.
 
 If a bit is set in *Supports* , then the PCI root bridge supports this attribute type, and a call can be made to *SetAttributes()* using that attribute type. If a bit is set in *Attributes* , then the PCI root bridge is currently using that attribute type. Since a PCI host bus may be composed of more than one PCI root bridge, different *Attributes* values may be returned by different PCI root bridges.
 
@@ -1306,44 +1304,44 @@ Sets attributes for a resource range on a PCI root bridge.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_SET_ATTRIBUTES) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL        *This,  
-     IN UINT64                                 Attributes,  
-     IN OUT UINT64                             *ResourceBase OPTIONAL,  
-     IN OUT UINT64                             *ResourceLength OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_SET_ATTRIBUTES) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL        *This,
+     IN UINT64                                 Attributes,
+     IN OUT UINT64                             *ResourceBase OPTIONAL,
+     IN OUT UINT64                             *ResourceLength OPTIONAL
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the  See :ref:`efi-pci-root-bridge-io-protocol`. Type EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL is defined in  See `PCI Root Bridge I/O Protocol`_.
 
 Attributes
   The mask of attributes to set. If the attribute bit MEMORY_WRITE_COMBINE, MEMORY_CACHED, or MEMORY_DISABLE is set, then the resource range is specified by ResourceBase and  ResourceLength. If MEMORY_WRITE_COMBINE, MEMORY_CACHED, and MEMORY_DISABLE are not set, then ResourceBase and ResourceLength are ignored, and may be NULL. The available attributes are listed in  See `PCI Root Bridge I/O Protocol`_.
 
-ResourceBase 
+ResourceBase
   A pointer to the base address of the resource range to be modified by the attributes specified by Attributes. On return, *ResourceBase* will be set the actual base address of the resource range. Not all resources can be set to a byte boundary, so the actual base address may differ from the one passed in by the caller. This parameter is only used if the MEMORY_WRITE_COMBINE bit, the MEMORY_CACHED bit, or the MEMORY_DISABLE bit of Attributes is set. Otherwise, it is ignored, and may be **NULL**.
 
-ResourceLength 
+ResourceLength
   A pointer to the length of the resource range to be modified by the attributes specified by Attributes. On return, *ResourceLength will be set the actual length of the resource range. Not all resources can be set to a byte boundary, so the actual length may differ from the one passed in by the caller. This parameter is only used if the MEMORY_WRITE_COMBINE bit, the MEMORY_CACHED bit, or the MEMORY_DISABLE bit of Attributes is set. Otherwise, it is ignored, and may be **NULL**.
 
 
 **Description**
 
-The *SetAttributes()* function sets the attributes specified in *Attributes* for the PCI root bridge on the resource range specified by *ResourceBase* and *ResourceLength*. Since the granularity of setting these attributes may vary from resource type to resource type, and from platform to platform, the actual resource range and the one passed in by the caller may differ. As a result, this function may set the attributes specified by *Attributes* on a larger resource range than the caller requested. The actual range is returned in *ResourceBase* and *ResourceLength*. The caller is responsible for verifying that the actual range for which the attributes were set is acceptable. 
+The *SetAttributes()* function sets the attributes specified in *Attributes* for the PCI root bridge on the resource range specified by *ResourceBase* and *ResourceLength*. Since the granularity of setting these attributes may vary from resource type to resource type, and from platform to platform, the actual resource range and the one passed in by the caller may differ. As a result, this function may set the attributes specified by *Attributes* on a larger resource range than the caller requested. The actual range is returned in *ResourceBase* and *ResourceLength*. The caller is responsible for verifying that the actual range for which the attributes were set is acceptable.
 
-If the attributes are set on the PCI root bridge, then the actual resource range is returned in *ResourceBase* and *ResourceLength* , and *EFI_SUCCESS* is returned. 
+If the attributes are set on the PCI root bridge, then the actual resource range is returned in *ResourceBase* and *ResourceLength* , and *EFI_SUCCESS* is returned.
 
 If the attributes specified by *Attributes* are not supported by the PCI root bridge, then *EFI_UNSUPPORTED* is returned. The set of supported attributes for a PCI root bridge can be found by calling :ref:`efi-pci-root-bridge-io-protocol-GetAttributes`.
 
-If either *ResourceBase* or *ResourceLength* are *NULL* , and a resource range is required for the attributes specified in *Attributes* , then *EFI_INVALID_PARAMETER* is returned. 
+If either *ResourceBase* or *ResourceLength* are *NULL* , and a resource range is required for the attributes specified in *Attributes* , then *EFI_INVALID_PARAMETER* is returned.
 
-If more than one resource range is required for the set of attributes specified by *Attributes* , then *EFI_INVALID_PARAMETER* is returned. 
+If more than one resource range is required for the set of attributes specified by *Attributes* , then *EFI_INVALID_PARAMETER* is returned.
 
 If there are not enough resources available to set the attributes, then *EFI_OUT_OF_RESOURCES* is returned.
 
@@ -1356,7 +1354,7 @@ If there are not enough resources available to set the attributes, then *EFI_OUT
 
    * - EFI_SUCCESS
      - The set of attributes specified by Attributes for the resource range specified by ResourceBase and ResourceLength were set on the PCI root bridge, and the actual resource range is returned in ResuourceBase and ResourceLength.
-   * - EFI_UNSUPPORTED  
+   * - EFI_UNSUPPORTED
      - A bit is set in Attributes that is not supported by the PCI Root Bridge. The supported attribute bits are reported by :ref:`efi-pci-root-bridge-io-protocol-getattributes`
    * - EFI_INVALID_PARAMETER
      - More than one attribute bit is set in Attributes that requires a resource range.
@@ -1382,26 +1380,26 @@ in the form of a set of ACPI resource descriptors.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_CONFIGURATION) (  
-     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL           *This,  
-     OUT VOID                                     **Resources  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_CONFIGURATION) (
+     IN EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL           *This,
+     OUT VOID                                     **Resources
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL, which is defined in :ref:`pci-root-bridge-io-protocol`.
 
-Resources 
+Resources
   A pointer to the resource descriptors that describe the current configuration of this PCI root bridge. The storage for the resource descriptors is allocated by this function. The caller must treat the return buffer as read-only data, and the buffer must not be freed by the caller. See "Related Definitions" for the resource descriptors that may be used.
 
 
-**Related Definitions** 
+**Related Definitions**
 
 There are only two resource descriptor types from the ACPI Specification that may be used to describe the current resources allocated to a PCI root bridge. These are the QWORD Address Space Descriptor, and the End Tag. The QWORD Address Space Descriptor can describe memory, I/O, and bus number ranges for dynamic or fixed resources. The configuration of a PCI root bridge is described in the Tables below with one or more QWORD Address Space Descriptors followed by an End Tag which contain these two descriptor types.
 
@@ -1426,44 +1424,44 @@ Please see the ACPI Specification for details on the field values. The definitio
      - Length of this descriptor in bytes not including the first two fields
    * - 0x03
      - 0x01
-     - 
-     - | Resource Type  
-       | 0 - Memory Range  
-       | 1 - I/O Range  
+     -
+     - | Resource Type
+       | 0 - Memory Range
+       | 1 - I/O Range
        | 2 - Bus Number Range
    * - 0x04
      - 0x01
-     - 
+     -
      - General Flags
    * - 0x05
      - 0x01
-     - 
+     -
      - Type Specific Flags
    * - 0x06
      - 0x08
-     - 
+     -
      - Address Space Granularity. Used to differentiate between a 32-bit memory request and a 64-bit memory request. For a 32-bit memory request, this field should be set to 32. For a 64-bit memory request, this field should be set to 64.
    * - 0x0E
      - 0x08
-     - 
+     -
      - Address Range Minimum
    * - 0x16
      - 0x08
-     - 
+     -
      - Address Range Maximum
    * - 0x1E
      - 0x08
-     - 
+     -
      - Address Translation Offset. Offset to apply to the Starting address to convert it to a PCI address. This value is zero unless the HostAddress and DeviceAddress for the root bridge are different.
    * - 0x26
      - 0x08
-     - 
+     -
      - Address Length
 
 
 .. list-table:: End Tag
    :name: end-tag-1
-   :widths: 5 5 5 30 
+   :widths: 5 5 5 30
    :class: longtable
 
    * - Byte Offset
@@ -1502,18 +1500,17 @@ The *Configuration()* function retrieves a set of resource descriptors that cont
 PCI Root Bridge Device Paths
 ##############################
 
-See :ref:`efi-pci-root-bridge-io-protocol`  must be installed on a handle for its services to be available to drivers. In addition to the *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL* , an  :ref:`efi-device-path-protocol`  must also be installed on the same handle. 
+See :ref:`efi-pci-root-bridge-io-protocol`  must be installed on a handle for its services to be available to drivers. In addition to the *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL* , an  :ref:`efi-device-path-protocol`  must also be installed on the same handle.
 
-Typically, an ACPI Device Path Node is used to describe a PCI Root Bridge. Depending on the bus hierarchy in the system, additional device path nodes may precede this ACPI Device Path Node. A desktop system will typically contain only one PCI Root Bridge, so there would be one handle with a *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL* and an *EFI_DEVICE_PATH_PROTOCOL* A server system may contain multiple PCI Root Bridges, so it would contain a handle for each PCI Root Bridge present, and on each of those handles would be an *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL* and an *EFI_DEVICE_PATH_PROTOCOL*. In all cases, the contents of the ACPI Device Path Nodes for PCI Root Bridges must match the information present in the ACPI tables for that system. 
+Typically, an ACPI Device Path Node is used to describe a PCI Root Bridge. Depending on the bus hierarchy in the system, additional device path nodes may precede this ACPI Device Path Node. A desktop system will typically contain only one PCI Root Bridge, so there would be one handle with a *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL* and an *EFI_DEVICE_PATH_PROTOCOL* A server system may contain multiple PCI Root Bridges, so it would contain a handle for each PCI Root Bridge present, and on each of those handles would be an *EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL* and an *EFI_DEVICE_PATH_PROTOCOL*. In all cases, the contents of the ACPI Device Path Nodes for PCI Root Bridges must match the information present in the ACPI tables for that system.
 
 Table below: :ref:`pci-root-bridge-device-path-for-a-desktop-system` shows an example device path for a PCI Root Bridge in a desktop system. Today, a desktop system typically contains one PCI Root Bridge. This device path consists of an ACPI Device Path Node, and a Device Path End Structure. The  _HID and  _UID must match the ACPI table description of the PCI Root Bridge. For a system with only one PCI Root Bridge, the  _UID value is usually 0x0000. The shorthand notation for this device path is *ACPI(PNP0A03,0)*.
-
 
 
 .. list-table:: PCI Root Bridge Device Path for a Desktop System
    :name: pci-root-bridge-device-path-for-a-desktop-system
    :widths: 5 5 5 30
-   :class: longtable 
+   :class: longtable
 
    * - **Byte Offset**
      - **Byte Length**
@@ -1553,7 +1550,7 @@ Table below: :ref:`pci-root-bridge-device-path-for-a-desktop-system` shows an ex
      - Length - 0x04 bytes
 
 
-In the Tables belows, :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-system` through :ref:`pci-root-bridge-device-path-for-bridge-3-in-server-system`  show example device paths for the PCI Root Bridges in a server system with four PCI Root Bridges. Each of these device paths consists of an ACPI Device Path Node, and a Device Path End Structure. The  _HID and  _UID must match the ACPI table description of the PCI Root Bridges. The only difference between each of these device paths is the  _UID field. The shorthand notation for these four device paths is *ACPI(PNP0A03,0)* , *ACPI(PNP0A03,1)* , *ACPI(PNP0A03,2)* , and *ACPI(PNP0A03,3)*.
+In the Tables below, :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-system` through :ref:`pci-root-bridge-device-path-for-bridge-3-in-server-system`  show example device paths for the PCI Root Bridges in a server system with four PCI Root Bridges. Each of these device paths consists of an ACPI Device Path Node, and a Device Path End Structure. The  _HID and  _UID must match the ACPI table description of the PCI Root Bridges. The only difference between each of these device paths is the  _UID field. The shorthand notation for these four device paths is *ACPI(PNP0A03,0)* , *ACPI(PNP0A03,1)* , *ACPI(PNP0A03,2)* , and *ACPI(PNP0A03,3)*.
 
 
 .. list-table:: PCI Root Bridge Device Path for Bridge #0 in a Server System
@@ -1599,7 +1596,7 @@ In the Tables belows, :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-s
      - Length - 0x04 bytes
 
 
-.. list-table:: PCI Root Bridge Device Path for Bridge #1 in aServer System 
+.. list-table:: PCI Root Bridge Device Path for Bridge #1 in a Server System
    :name: pci-root-bridge-device-path-for-bridge-1-in-server-system
    :widths: 5 5 5 30
    :class: longtable
@@ -1642,8 +1639,7 @@ In the Tables belows, :ref:`pci-root-bridge-device-path-for-bridge-0-in-server-s
      - Length - 0x04 bytes
 
 
-
-.. list-table:: PCI Root Bridge Device Path for Bridge #2 in aServer System
+.. list-table:: PCI Root Bridge Device Path for Bridge #2 in a Server System
    :name: pci-root-bridge-device-path-for-bridge-2-in-server-system
    :widths: 5 5 5 30
    :class: longtable
@@ -1784,11 +1780,11 @@ The Table below, :ref:`pci-root-bridge-device-path-using-expanded-acpi-device-pa
 PCI Driver Model
 ----------------
 
-:ref:`pci-driver-model`  and :ref:`efi-pci-io-protocol` describe the PCI Driver Model. This includes the behavior of PCI Bus Drivers, the behavior of a PCI Device Drivers, and a detailed description of the PCI I/O Protocol. The PCI Bus Driver manages PCI buses present in a system, and PCI Device Drivers manage PCI controllers present on PCI buses. The PCI Device Drivers produce an I/O abstraction that can be used to boot an EFI compliant operating system. 
+:ref:`pci-driver-model`  and :ref:`efi-pci-io-protocol` describe the PCI Driver Model. This includes the behavior of PCI Bus Drivers, the behavior of a PCI Device Drivers, and a detailed description of the PCI I/O Protocol. The PCI Bus Driver manages PCI buses present in a system, and PCI Device Drivers manage PCI controllers present on PCI buses. The PCI Device Drivers produce an I/O abstraction that can be used to boot an EFI compliant operating system.
 
 This document provides enough material to implement a PCI Bus Driver, and the tools required to design and implement a PCI Device Drivers. It does not provide any information on specific PCI devices.
 
-The material contained in this section is designed to extend this specification and the UEFI Driver Model in a way that supports PCI device drivers and PCI bus drivers. These extensions are provided in the form of PCI-specific protocols. This section provides the information required to implement a PCI Bus Driver in system firmware. The section also contains the information required by driver writers to design and implement PCI Device Drivers that a platform may need to boot a UEFI-compliant OS. 
+The material contained in this section is designed to extend this specification and the UEFI Driver Model in a way that supports PCI device drivers and PCI bus drivers. These extensions are provided in the form of PCI-specific protocols. This section provides the information required to implement a PCI Bus Driver in system firmware. The section also contains the information required by driver writers to design and implement PCI Device Drivers that a platform may need to boot a UEFI-compliant OS.
 
 The PCI Driver Model described here is intended to be a foundation on which a PCI Bus Driver and a wide variety of PCI Device Drivers can be created.
 
@@ -1798,7 +1794,7 @@ The PCI Driver Model described here is intended to be a foundation on which a PC
 PCI Driver Initialization
 #########################
 
-There are very few differences between a PCI Bus Driver and PCI Device Driver in the entry point of the driver. The file for a driver image must be loaded from some type of media. This could include ROM, FLASH, hard drives, floppy drives, CD-ROM, or even a network connection. Once a driver image has been found, it can be loaded into system memory with the Boot Service: :ref:`efi_boot_services-loadimage`. *LoadImage()* loads a PE/COFF formatted image into system memory. A handle is created for the driver, and a Loaded Image Protocol instance is placed on that handle. A handle that contains a Loaded Image Protocol instance is called an Image Handle. At this point, the driver has not been started. It is just sitting in memory waiting to be started. The figure below shows the state of an image handle for a driver after *LoadImage()* has been called. 
+There are very few differences between a PCI Bus Driver and PCI Device Driver in the entry point of the driver. The file for a driver image must be loaded from some type of media. This could include ROM, FLASH, hard drives, floppy drives, CD-ROM, or even a network connection. Once a driver image has been found, it can be loaded into system memory with the Boot Service: :ref:`efi_boot_services-loadimage`. *LoadImage()* loads a PE/COFF formatted image into system memory. A handle is created for the driver, and a Loaded Image Protocol instance is placed on that handle. A handle that contains a Loaded Image Protocol instance is called an Image Handle. At this point, the driver has not been started. It is just sitting in memory waiting to be started. The figure below shows the state of an image handle for a driver after *LoadImage()* has been called.
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-8.png
@@ -1808,7 +1804,7 @@ There are very few differences between a PCI Bus Driver and PCI Device Driver in
    **Image Handle**
 
 
-After a driver has been loaded with the Boot Service :ref:`efi_boot_services-loadimage`, it must be started with the Boot Service :ref:`efi-boot-services-startimage`. This is true of all types of applications and drivers that can be loaded and started on an UEFI compliant system. The entry point for a driver that follows the UEFI Driver Model must follow some strict rules. First, it is not allowed to touch any hardware. Instead, it is only allowed to install protocol instances onto its own Image Handle. A driver that follows the UEFI Driver Model is required to install an instance of the Driver Binding Protocol onto its own Image Handle. It may optionally install the Driver Diagnostics Protocol or the Component Name Protocol. In addition, if a driver wishes to be unloadable it may optionally update the Loaded Image Protocol to provide its own Unload() :ref:`efi-loaded-image-protocol-unload` function. Finally, if a driver needs to perform any special operations when the Boot Service EFI_BOOT_SERVICES is called ( :ref:`services-boot-services` ), the driver may optionally create an event with a notification function that is triggered when the Boot Service *ExitBootServices()* is called. An Image Handle that contains a Driver Binding Protocol instance is known as a Driver Image Handle.  The Figure below, :ref:`pci-driver-image-handle`, shows a possible configuration for the Image Handle from figure: :ref:`protocols-pci-bus-support-image-handle` after the Boot Service *StartImage()* has been called. 
+After a driver has been loaded with the Boot Service :ref:`efi_boot_services-loadimage`, it must be started with the Boot Service :ref:`efi-boot-services-startimage`. This is true of all types of applications and drivers that can be loaded and started on an UEFI compliant system. The entry point for a driver that follows the UEFI Driver Model must follow some strict rules. First, it is not allowed to touch any hardware. Instead, it is only allowed to install protocol instances onto its own Image Handle. A driver that follows the UEFI Driver Model is required to install an instance of the Driver Binding Protocol onto its own Image Handle. It may optionally install the Driver Diagnostics Protocol or the Component Name Protocol. In addition, if a driver wishes to be unloadable it may optionally update the Loaded Image Protocol to provide its own Unload() :ref:`efi-loaded-image-protocol-unload` function. Finally, if a driver needs to perform any special operations when the Boot Service EFI_BOOT_SERVICES is called ( :ref:`services-boot-services` ), the driver may optionally create an event with a notification function that is triggered when the Boot Service *ExitBootServices()* is called. An Image Handle that contains a Driver Binding Protocol instance is known as a Driver Image Handle.  The Figure below, :ref:`pci-driver-image-handle`, shows a possible configuration for the Image Handle from figure: :ref:`protocols-pci-bus-support-image-handle` after the Boot Service *StartImage()* has been called.
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-9.png
@@ -1823,7 +1819,7 @@ After a driver has been loaded with the Boot Service :ref:`efi_boot_services-loa
 Driver Diagnostics Protocol
 ###########################
 
-If a PCI Bus Driver or a PCI Device Driver requires diagnostics, then an :ref:`efi-driver-diagnostics2-protocol-protocols-uefi-driver-model`  must be installed on the image handle in the entry point for the driver. This protocol contains functions to perform diagnostics on a controller. The *EFI_DRIVER_DIAGNOSTICS2_PROTOCOL* is not allowed to interact with the user. Instead, it must return status information through a bffer. The functions of this protocol will be invoked by a platform management utility.
+If a PCI Bus Driver or a PCI Device Driver requires diagnostics, then an :ref:`efi-driver-diagnostics2-protocol-protocols-uefi-driver-model`  must be installed on the image handle in the entry point for the driver. This protocol contains functions to perform diagnostics on a controller. The *EFI_DRIVER_DIAGNOSTICS2_PROTOCOL* is not allowed to interact with the user. Instead, it must return status information through a buffer. The functions of this protocol will be invoked by a platform management utility.
 
 
 .. _component-name-protocol:
@@ -1839,7 +1835,7 @@ Both a PCI Bus Driver and a PCI Device Driver are able to produce user readable 
 Driver Family Override Protocol
 ###############################
 
-If a PCI Bus Driver or PCI Device Driver always wants the PCI driver delivered in a PCI Option ROM to manage the PCI controller associated with the PCI Option ROM, then the Driver Family Override Protocol must not be produced. 
+If a PCI Bus Driver or PCI Device Driver always wants the PCI driver delivered in a PCI Option ROM to manage the PCI controller associated with the PCI Option ROM, then the Driver Family Override Protocol must not be produced.
 
 If a PCI Bus Driver or PCI Device Driver always wants the PCI driver with the highest Version value in the Driver Binding Protocol to manage all the PCI Controllers in the same family of PCI controllers, then the Driver Family Override Protocol must be produced on the same handle as the Driver Binding Protocol.
 
@@ -1849,7 +1845,7 @@ If a PCI Bus Driver or PCI Device Driver always wants the PCI driver with the hi
 PCI Bus Drivers
 ###############
 
-A PCI Bus Driver manages PCI Host Bus Controllers that can contain one or more PCI Root Bridges. :ref:`pci-host-bus-controller`  shows an example of a desktop system that has one PCI Host Bus Controller with one PCI Root Bridge. 
+A PCI Bus Driver manages PCI Host Bus Controllers that can contain one or more PCI Root Bridges. :ref:`pci-host-bus-controller`  shows an example of a desktop system that has one PCI Host Bus Controller with one PCI Root Bridge.
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-10.png
@@ -1883,7 +1879,7 @@ The *Start()* function tells the PCI Bus Driver to start managing a device handl
    :width: 60%
    :name: physical-pci-bus-structure
 
-   Physical PCI Bus Structure  
+   Physical PCI Bus Structure
 
 
 :ref:`connecting-a-pci-bus-driver` shows the tree structure generated by a PCI Bus Driver before and after *Start()* is called. This is a logical view of set of PCI controller, and not a physical view. The physical tree is flattened, so any PCI to PCI bridge devices are invisible. In this example, the PCI Bus Driver finds the five child PCI Controllers on the PCI Bus from :ref:`physical-pci-bus-structure`. A device handle is created for every PCI Controller including all the PCI to PCI Bridges. The arrow with the dashed line coming into the PCI Host Bus Controller represents a link to the PCI Host Bus Controller's parent. If the PCI Host Bus Controller is a Root Bus Controller, then it will not have a parent. The PCI Driver Model does not require that a PCI Host Bus Controller be a Root Bus Controller. A PCI Host Bus Controller can be present at any location in the tree, and the PCI Bus Driver should be able to manage the PCI Host Bus Controller.
@@ -1893,7 +1889,7 @@ The *Start()* function tells the PCI Bus Driver to start managing a device handl
    :width: 60%
    :name: Connecting-a-PCI-Bus-Driver
 
-   Connecting a PCI Bus Driver  
+   Connecting a PCI Bus Driver
 
 
 The PCI Bus Driver has the option of creating all of its children in one call to :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model` , or spreading it across several calls to *Start()*. In general, if it is possible to design a bus driver to create one child at a time, it should do so to support the rapid boot capability in the UEFI Driver Model. Each of the child device handles created in *Start()* must contain a Device Path Protocol instance, a PCI I/O protocol instance, and optionally a Bus Specific Driver Override Protocol instance. The PCI I/O Protocol is described in `EFI PCI I/O Protocol`_. The format of device paths for PCI Controllers is described in Section 2.6, and details on the Bus Specific Driver Override Protocol can be found in the EFI Driver Model Specification.  The Figure below shows an example child device handle that is created by a PCI Bus Driver for a PCI Controller.
@@ -1901,7 +1897,7 @@ The PCI Bus Driver has the option of creating all of its children in one call to
 
 .. figure:: Images/Protocols_PCI_Bus_Support-14.png
    :width: 60%
-   :name: child-handle-created-by-a-pci-bus-driver 
+   :name: child-handle-created-by-a-pci-bus-driver
 
    Child Handle Created by a PCI Bus Driver
 
@@ -1913,22 +1909,22 @@ A PCI Bus Driver must perform several steps to manage a PCI Host Bus Controller,
 -  Discover all the PCI Controllers on all the PCI Root Bridges. If a PCI Controller is a PCI to PCI Bridge, then the I/O and Memory bits in the Control register of the PCI Configuration Header should be placed in the enabled state. The Bus Master bit in the Control Register may be enabled by default or enabled or disabled based on the needs of downstream devices for DMA access during the boot process. The PCI Bus Driver should disable the I/O, Memory, and Bus Master bits for PCI Controllers that respond to legacy ISA resources (e.g. VGA). It is a PCI Device Driver’s responsibility to enable the I/O, Memory, and Bus Master bits (if they are not already enabled by the PCI bus driver) of the Control register as required with a call to the :ref:`efi-pci-io-protocol-Attributes` service when the PCI Device Driver is started. A similar call to the Attributes() service should be made when the PCI Device Driver is stopped to restore original Attributes() state, including the I/O, Memory, and Bus Master bits of the Control register.
 -  Create a device handle for each PCI Controller found. If a request is being made to start only one PCI Controller, then only create one device handle.
 -  Install a Device Path Protocol instance and a PCI I/O Protocol instance on the device handle created for each PCI Controller.
--  If the PCI Controller has a PCI Option ROM, then allocate a memory buffer that is the same size as the PCI Option ROM, and copy the PCI Option ROM contents to the memory buffer. 
--  If the PCI Option ROM contains any UEFI drivers, then attach a Bus Specific Driver Override Protocol to the device handle of the PCI Controller that is associated with the PCI Option ROM. 
+-  If the PCI Controller has a PCI Option ROM, then allocate a memory buffer that is the same size as the PCI Option ROM, and copy the PCI Option ROM contents to the memory buffer.
+-  If the PCI Option ROM contains any UEFI drivers, then attach a Bus Specific Driver Override Protocol to the device handle of the PCI Controller that is associated with the PCI Option ROM.
 
 The :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model` function tells the PCI Bus Driver to stop managing a PCI Host Bus Controller. The *Stop()* function can destroy one or more of the device handles that were created on a previous call to :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model`. If all of the child device handles have been destroyed, then *Stop()* will place the PCI Host Bus Controller in a quiescent state. The functionality of *Stop()* mirrors *Start()* , as follows:
 
 1. Complete all outstanding transactions to the PCIHost Bus Controller.
 
-#. If the PCI Host Bus Controller is being stopped, then    place it in a quiescent state.
+#. If the PCI Host Bus Controller is being stopped, then place it in a quiescent state.
 
-#. If one or more child handles are being destroyed, then: 
+#. If one or more child handles are being destroyed, then:
 
-    a. Uninstall all the protocols from the device handles for the PCI Controllers found in Start(). 
+    a. Uninstall all the protocols from the device handles for the PCI Controllers found in Start().
 
-    b. Free any memory buffers allocated for PCI Option ROMs. 
+    b. Free any memory buffers allocated for PCI Option ROMs.
 
-    c. Destroy the device handles for the PCI controllers    created in Start().
+    c. Destroy the device handles for the PCI controllers created in Start().
 
 
 .. _pci-enumeration:
@@ -1954,10 +1950,9 @@ Driver Binding Protocol for PCI Device Drivers
 
 The Driver Binding Protocol contains three services. These are  :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` ,   :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model`, and   :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model`. *Supported()* tests to see if the PCI Device Driver can manage a device handle. A PCI Device Driver can only manage device handles that contain the Device Path Protocol and the PCI I//O Protocol, so a PCI Device Driver must look for these two protocols on the device handle that is being tested. In addition, it needs to check to see if the device handle represents a PCI Controller that the PCI Device Driver knows how to manage. This is typically done by using the services of the PCI I/O Protocol to read the PCI Configuration Header for the PCI Controller, and looking at the *VendorId* , *DeviceId* , and *SubsystemId* fields.
 
-The *Start()* function tells the PCI Device Driver to start managing a PCI Controller. A PCI Device Driver is not allowed to create any new device handles. Instead, it installs one or more addition protocol instances on the device handle for the PCI Controller. A PCI Device Driver is not allowed to modify the resources allocated to a PCI Controller. These resource allocations are owned by the PCI Bus Driver or some other firmware component that initialized the PCI Bus prior to the execution of the PCI Bus Driver. This means that the PCI BARs (Base Address Registers) and the configuration of any PCI to PCI bridge controllers must not be modified by a PCI Device Driver.A PCI Bus Driver will leave a PCI Device in a disabled safe initial state. A PCI Device Driver should save the original Attributes() state. It is a PCI Device Driver's responsibility to call Attributes() to enable the I/O, Memory, and Bus Master decodes if they are not already enabled by the PCI bus driver. 
+The *Start()* function tells the PCI Device Driver to start managing a PCI Controller. A PCI Device Driver is not allowed to create any new device handles. Instead, it installs one or more addition protocol instances on the device handle for the PCI Controller. A PCI Device Driver is not allowed to modify the resources allocated to a PCI Controller. These resource allocations are owned by the PCI Bus Driver or some other firmware component that initialized the PCI Bus prior to the execution of the PCI Bus Driver. This means that the PCI BARs (Base Address Registers) and the configuration of any PCI to PCI bridge controllers must not be modified by a PCI Device Driver.A PCI Bus Driver will leave a PCI Device in a disabled safe initial state. A PCI Device Driver should save the original Attributes() state. It is a PCI Device Driver's responsibility to call Attributes() to enable the I/O, Memory, and Bus Master decodes if they are not already enabled by the PCI bus driver.
 
 The  :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model` function mirrors the  :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model` function, so the *Stop()* function completes any outstanding transactions to the PCI Controller and removes the protocol interfaces that were installed in *Start()*.  The Figure below shows the device handle for a PCI Controller before and after *Start()* is called. In this example, a PCI Device Driver is adding the Block I/O Protocol to the device handle for the PCI Controller. It is also a PCI Device Driver’s responsibility to restore original Attributes() state, including the I/O, Memory, and Bus Master decodes by calling :ref:`efi-pci-io-protocol-Attributes` .
-
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-15.png
@@ -1972,7 +1967,7 @@ The  :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model` functio
 EFI PCI I/O Protocol
 --------------------
 
-This section provides a detailed description of the :ref:`efi-pci-io-protocol`  . This protocol is used by code, typically drivers, running in the EFI boot services environment to access memory and I/O on a PCI controller. In particular, functions for managing devices on PCI buses are defined here. 
+This section provides a detailed description of the :ref:`efi-pci-io-protocol`  . This protocol is used by code, typically drivers, running in the EFI boot services environment to access memory and I/O on a PCI controller. In particular, functions for managing devices on PCI buses are defined here.
 
 The interfaces provided in the *EFI_PCI_IO_PROTOCOL* are for performing basic operations to memory, I/O, and PCI configuration space. The system provides abstracted access to basic system resources to allow a driver to have a programmatic method to access these basic system resources. The main goal of this protocol is to provide an abstraction that simplifies the writing of device drivers for PCI devices. This goal is accomplished by providing the following features:
 
@@ -2002,7 +1997,7 @@ Provides the basic Memory, I/O, PCI configuration, and DMA interfaces that a dri
 
    #define EFI_PCI_IO_PROTOCOL_GUID \
     {0x4cf5b200,0x68b8,0x4ca5,\
-      {0x9e,0xec,0xb2,0x3e,0x3f,0x50,0x02,0x9a}} 
+      {0x9e,0xec,0xb2,0x3e,0x3f,0x50,0x02,0x9a}}
 
 
 **Protocol Interface Structure**
@@ -2030,171 +2025,171 @@ Provides the basic Memory, I/O, PCI configuration, and DMA interfaces that a dri
    } EFI_PCI_IO_PROTOCOL;
 
 
-**Parameters**   
+**Parameters**
 
-PollMem 
+PollMem
   Polls an address in PCI memory space until an exit condition is met, or a timeout occurs. :ref:`efi-pci-io-protocol-PollMem` function description.
 
-PollIo 
+PollIo
   Polls an address in PCI I/O space until an exit condition is met, or a timeout occurs. :ref:`efi-pci-io-protocol-PollIo` function description.
 
-Mem.Read 
+Mem.Read
   Allows BAR relative reads to PCI memory space. `EFI_PCI_IO_PROTOCOL.MEM.READ()`_ function description.
 
-Mem.Write 
+Mem.Write
   Allows BAR relative writes to PCI memory space. See the Mem.Write() `EFI_PCI_IO_PROTOCOL.MEM.WRITE()`_  function description.
 
-Io.Read 
+Io.Read
   Allows BAR relative reads to PCI I/O space. See the Io.Read() :ref:`efi-pci-io-protocol-io-read` function description.
 
-Io.Write 
+Io.Write
   Allows BAR relative writes to PCI I/O space. See the Io.Write() :ref:`efi-pci-io-protocol-io-write` function description.
 
-Pci.Read 
+Pci.Read
   Allows PCI controller relative reads to PCI configuration space. See the Pci.Read() :ref:`efi-pci-io-protocol-Pci-Read` function description.
 
-Pci.Write 
+Pci.Write
   Allows PCI controller relative writes to PCI configuration space. See the Pci.Write() :ref:`efi-pci-io-protocol-Pci-Write` function description.
 
-CopyMem 
+CopyMem
   Allows one region of PCI memory space to be copied to another region of PCI memory space. :ref:`efi-pci-io-protocol-copymem` function description.
 
-Map 
+Map
   Provides the PCI controller-specific address needed to access system memory for DMA. See the :ref:`efi-pci-io-protocol-map` function description.
 
-Unmap 
+Unmap
   Releases any resources allocated by Map(). See the :ref:`efi-pci-io-protocol-unmap` function description.
 
-AllocateBuffer 
+AllocateBuffer
   Allocates pages that are suitable for a common buffer mapping. See the :ref:`efi-pci-io-protocol-allocatebuffer` function description.
 
-FreeBuffer 
+FreeBuffer
   Frees pages that were allocated with AllocateBuffer(). See the :ref:`efi-pci-io-protocol-FreeBuffer` function description.
 
-Flush 
+Flush
   Flushes all PCI posted write transactions to system memory. See the :ref:`efi-pci-io-protocol-Flush` function description.
 
-GetLocation 
+GetLocation
   Retrieves this PCI controller’s current PCI bus number, device number, and function number. See the :ref:`efi-pci-io-protocol-GetLocation` function description.
 
-Attributes 
+Attributes
   Performs an operation on the attributes that this PCI controller supports. The operations include getting the set of supported attributes, retrieving the current attributes, setting the current attributes, enabling attributes, and disabling attributes. See the :ref:`efi-pci-io-protocol-Attributes` function description.
 
 GetBarAttributes
   Gets the attributes that this PCI controller supports setting on a BAR using :ref:`efi-pci-io-protocol-SetBarAttributes` , and retrieves the list of resource descriptors for a BAR. See the :ref:`efi-pci-io-protocol-GetBarAttributes` function description.
 
-SetBarAttributes 
+SetBarAttributes
   Sets the attributes for a range of a BAR on a PCI controller. See the SetBarAttributes() function description.
 
-RomSize 
+RomSize
   The size, in bytes, of the ROM image.
 
-RomImage 
+RomImage
   A pointer to the in memory copy of the ROM image. The PCI Bus Driver is responsible for allocating memory for the ROM image, and copying the contents of the ROM to memory. The contents of this buffer are either from the PCI option ROM that can be accessed through the ROM BAR of the PCI controller, or it is from a platform-specific location. The :ref:`efi-pci-io-protocol-Attributes` function can be used to determine from which of these two sources the RomImage buffer was initialized.
 
 
 **Related Definitions**
 
-.. code-block:: 
-  
-   //*******************************************************  
-   // EFI_PCI_IO_PROTOCOL_WIDTH  
-   //*******************************************************  
-   typedef enum {  
-     EfiPciIoWidthUint8,  
-     EfiPciIoWidthUint16,  
-     EfiPciIoWidthUint32,  
-     EfiPciIoWidthUint64,  
-     EfiPciIoWidthFifoUint8,  
-     EfiPciIoWidthFifoUint16,  
-     EfiPciIoWidthFifoUint32,  
-     EfiPciIoWidthFifoUint64,  
-     EfiPciIoWidthFillUint8,  
-     EfiPciIoWidthFillUint16,  
-     EfiPciIoWidthFillUint32,  
-     EfiPciIoWidthFillUint64,  
-     EfiPciIoWidthMaximum  
+.. code-block::
+
+   //*******************************************************
+   // EFI_PCI_IO_PROTOCOL_WIDTH
+   //*******************************************************
+   typedef enum {
+     EfiPciIoWidthUint8,
+     EfiPciIoWidthUint16,
+     EfiPciIoWidthUint32,
+     EfiPciIoWidthUint64,
+     EfiPciIoWidthFifoUint8,
+     EfiPciIoWidthFifoUint16,
+     EfiPciIoWidthFifoUint32,
+     EfiPciIoWidthFifoUint64,
+     EfiPciIoWidthFillUint8,
+     EfiPciIoWidthFillUint16,
+     EfiPciIoWidthFillUint32,
+     EfiPciIoWidthFillUint64,
+     EfiPciIoWidthMaximum
    }   EFI_PCI_IO_PROTOCOL_WIDTH;
 
    #define EFI_PCI_IO_PASS_THROUGH_BAR 0xff
 
-   //******************************************************  
-   // EFI_PCI_IO_PROTOCOL_POLL_IO_MEM  
-   //*******************************************************  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_POLL_IO_MEM) (  
-     IN EFI_PCI_IO_PROTOCOL                 *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH           Width,  
-     IN UINT8                               BarIndex,  
-     IN UINT64                              Offset,  
-     IN UINT64                              Mask,  
-     IN UINT64                              Value,  
-     IN UINT64                              Delay,  
-     OUT UINT64                             *Result  
-     );  
-   //*******************************************************  
-   // EFI_PCI_IO_PROTOCOL_IO_MEM  
-   //*******************************************************  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_IO_MEM) (  
-     IN EFI_PCI_IO_PROTOCOL                 *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH           Width,  
-     IN UINT8                               BarIndex,  
-     IN UINT64                              Offset,  
-     IN UINTN                               Count,  
-     IN OUT VOID                            *Buffer  
+   //******************************************************
+   // EFI_PCI_IO_PROTOCOL_POLL_IO_MEM
+   //*******************************************************
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_POLL_IO_MEM) (
+     IN EFI_PCI_IO_PROTOCOL                 *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH           Width,
+     IN UINT8                               BarIndex,
+     IN UINT64                              Offset,
+     IN UINT64                              Mask,
+     IN UINT64                              Value,
+     IN UINT64                              Delay,
+     OUT UINT64                             *Result
+     );
+   //*******************************************************
+   // EFI_PCI_IO_PROTOCOL_IO_MEM
+   //*******************************************************
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_IO_MEM) (
+     IN EFI_PCI_IO_PROTOCOL                 *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH           Width,
+     IN UINT8                               BarIndex,
+     IN UINT64                              Offset,
+     IN UINTN                               Count,
+     IN OUT VOID                            *Buffer
      );
 
-   //*******************************************************  
-   // EFI_PCI_IO_PROTOCOL_ACCESS  
-   //*******************************************************  
-   typedef struct {  
-     EFI_PCI_IO_PROTOCOL_IO_MEM             Read;  
-     EFI_PCI_IO_PROTOCOL_IO_MEM             Write;  
-   }   EFI_PCI_IO_PROTOCOL_ACCESS; 
+   //*******************************************************
+   // EFI_PCI_IO_PROTOCOL_ACCESS
+   //*******************************************************
+   typedef struct {
+     EFI_PCI_IO_PROTOCOL_IO_MEM             Read;
+     EFI_PCI_IO_PROTOCOL_IO_MEM             Write;
+   }   EFI_PCI_IO_PROTOCOL_ACCESS;
 
-   //*******************************************************  
-   // EFI_PCI_IO_PROTOCOL_CONFIG  
-   //*******************************************************  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_CONFIG) (  
-     IN EFI_PCI_IO_PROTOCOL                 *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH           Width,  
-     IN UINT32                              Offset,  
-     IN UINTN                               Count,  
-     IN OUT VOID                            *Buffer  
+   //*******************************************************
+   // EFI_PCI_IO_PROTOCOL_CONFIG
+   //*******************************************************
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_CONFIG) (
+     IN EFI_PCI_IO_PROTOCOL                 *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH           Width,
+     IN UINT32                              Offset,
+     IN UINTN                               Count,
+     IN OUT VOID                            *Buffer
      );
 
-   //*******************************************************  
-   // EFI_PCI_IO_PROTOCOL_CONFIG_ACCESS  
-   //*******************************************************  
-   typedef struct {  
-     EFI_PCI_IO_PROTOCOL_CONFIG             Read;  
-     EFI_PCI_IO_PROTOCOL_CONFIG             Write;  
-   }   EFI_PCI_IO_PROTOCOL_CONFIG_ACCESS;  
-   //*******************************************************  
-   // EFI PCI I/O Protocol Attribute bits             /********************************************************  
-   #define EFI_PCI_IO_ATTRIBUTE_ISA_MOTHERBOARD_IO    0x0001  
-   #define EFI_PCI_IO_ATTRIBUTE_ISA_IO                0x0002  
-   #define EFI_PCI_IO_ATTRIBUTE_VGA_PALETTE_IO        0x0004  
-   #define EFI_PCI_IO_ATTRIBUTE_VGA_MEMORY            0x0008  
-   #define EFI_PCI_IO_ATTRIBUTE_VGA_IO                0x0010  
-   #define EFI_PCI_IO_ATTRIBUTE_IDE_PRIMARY_IO        0x0020  
-   #define EFI_PCI_IO_ATTRIBUTE_IDE_SECONDARY_IO      0x0040  
-   #define EFI_PCI_IO_ATTRIBUTE_MEMORY_WRITE_COMBINE  0x0080  
-   #define EFI_PCI_IO_ATTRIBUTE_IO                    0x0100  
-   #define EFI_PCI_IO_ATTRIBUTE_MEMORY                0x0200  
-   #define EFI_PCI_IO_ATTRIBUTE_BUS_MASTER            0x0400  
-   #define EFI_PCI_IO_ATTRIBUTE_MEMORY_CACHED         0x0800  
-   #define EFI_PCI_IO_ATTRIBUTE_MEMORY_DISABLE        0x1000  
-   #define EFI_PCI_IO_ATTRIBUTE_EMBEDDED_DEVICE       0x2000  
-   #define EFI_PCI_IO_ATTRIBUTE_EMBEDDED_ROM          0x4000  
-   #define EFI_PCI_IO_ATTRIBUTE_DUAL_ADDRESS_CYCLE    0x8000  
-   #define EFI_PCI_IO_ATTRIBUTE_ISA_IO_16             0x10000  
-   #define EFI_PCI_IO_ATTRIBUTE_VGA_PALETTE_IO_16     0x20000  
+   //*******************************************************
+   // EFI_PCI_IO_PROTOCOL_CONFIG_ACCESS
+   //*******************************************************
+   typedef struct {
+     EFI_PCI_IO_PROTOCOL_CONFIG             Read;
+     EFI_PCI_IO_PROTOCOL_CONFIG             Write;
+   }   EFI_PCI_IO_PROTOCOL_CONFIG_ACCESS;
+   //*******************************************************
+   // EFI PCI I/O Protocol Attribute bits             /********************************************************
+   #define EFI_PCI_IO_ATTRIBUTE_ISA_MOTHERBOARD_IO    0x0001
+   #define EFI_PCI_IO_ATTRIBUTE_ISA_IO                0x0002
+   #define EFI_PCI_IO_ATTRIBUTE_VGA_PALETTE_IO        0x0004
+   #define EFI_PCI_IO_ATTRIBUTE_VGA_MEMORY            0x0008
+   #define EFI_PCI_IO_ATTRIBUTE_VGA_IO                0x0010
+   #define EFI_PCI_IO_ATTRIBUTE_IDE_PRIMARY_IO        0x0020
+   #define EFI_PCI_IO_ATTRIBUTE_IDE_SECONDARY_IO      0x0040
+   #define EFI_PCI_IO_ATTRIBUTE_MEMORY_WRITE_COMBINE  0x0080
+   #define EFI_PCI_IO_ATTRIBUTE_IO                    0x0100
+   #define EFI_PCI_IO_ATTRIBUTE_MEMORY                0x0200
+   #define EFI_PCI_IO_ATTRIBUTE_BUS_MASTER            0x0400
+   #define EFI_PCI_IO_ATTRIBUTE_MEMORY_CACHED         0x0800
+   #define EFI_PCI_IO_ATTRIBUTE_MEMORY_DISABLE        0x1000
+   #define EFI_PCI_IO_ATTRIBUTE_EMBEDDED_DEVICE       0x2000
+   #define EFI_PCI_IO_ATTRIBUTE_EMBEDDED_ROM          0x4000
+   #define EFI_PCI_IO_ATTRIBUTE_DUAL_ADDRESS_CYCLE    0x8000
+   #define EFI_PCI_IO_ATTRIBUTE_ISA_IO_16             0x10000
+   #define EFI_PCI_IO_ATTRIBUTE_VGA_PALETTE_IO_16     0x20000
    #define EFI_PCI_IO_ATTRIBUTE_VGA_IO_16             0x40000
 
 EFI_PCI_IO_ATTRIBUTE_ISA_IO_16
@@ -2274,16 +2269,16 @@ EFI_PCI_IO_ATTRIBUTE_DUAL_ADDRESS_CYCLE
 EfiPciIoOperationBusMasterRead
      A read operation from system memory by a bus master.
 
-EfiPciIoOperationBusMasterWrite 
+EfiPciIoOperationBusMasterWrite
      A write operation to system memory by a bus master.
 
-EfiPciIoOperationBusMasterCommonBuffer 
-     Provides both read and write access to system memory by both the processor and a bus master. The buffer is coherent from both the processor’s and the bus master’s point of view.  
+EfiPciIoOperationBusMasterCommonBuffer
+     Provides both read and write access to system memory by both the processor and a bus master. The buffer is coherent from both the processor’s and the bus master’s point of view.
 
 
-**Description** 
+**Description**
 
-The *EFI_PCI_IO_PROTOCOL* provides the basic Memory, I/O, PCI configuration, and DMA interfaces that are used to abstract accesses to PCI controllers. There is one *EFI_PCI_IO_PROTOCOL* instance for each PCI controller on a PCI bus. A device driver that wishes to manage a PCI controller in a system will have to retrieve the *EFI_PCI_IO_PROTOCOL* instance that is associated with the PCI controller. A device handle for a PCI controller will minimally contain an :ref:`efi-device-path-protocol`  instance and an *EFI_PCI_IO_PROTOCOL* instance. 
+The *EFI_PCI_IO_PROTOCOL* provides the basic Memory, I/O, PCI configuration, and DMA interfaces that are used to abstract accesses to PCI controllers. There is one *EFI_PCI_IO_PROTOCOL* instance for each PCI controller on a PCI bus. A device driver that wishes to manage a PCI controller in a system will have to retrieve the *EFI_PCI_IO_PROTOCOL* instance that is associated with the PCI controller. A device handle for a PCI controller will minimally contain an :ref:`efi-device-path-protocol`  instance and an *EFI_PCI_IO_PROTOCOL* instance.
 
 Bus mastering PCI controllers can use the DMA services for DMA operations. There are three basic types of bus mastering DMA that is supported by this protocol. These are DMA reads by a bus master, DMA writes by a bus master, and common buffer DMA. The DMA read and write operations may need to be broken into smaller chunks. The caller of :ref:`efi-pci-io-protocol-Map` must pay attention to the number of bytes that were mapped, and if required, loop until the entire buffer has been transferred. The following is a list of the different bus mastering DMA operations that are supported, and the sequence of *EFI_PCI_IO_PROTOCOL* interfaces that are used for each DMA operation type.
 
@@ -2320,7 +2315,7 @@ Call *Unmap()*.
 
 **DMA Bus Master Common Buffer Operation**
 
-Call :ref:`efi-pci-io-protocol-AllocateBuffer` . to allocate a common buffer. 
+Call :ref:`efi-pci-io-protocol-AllocateBuffer` . to allocate a common buffer.
 
 Call Map() for EfiPciIoOperationBusMasterCommonBuffer.
 
@@ -2346,59 +2341,59 @@ Reads from the memory space of a PCI controller. Returns when either the polling
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_POLL_IO_MEM) (  
-     IN EFI_PCI_IO_PROTOCOL             *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH       Width,  
-     IN UINT8                           BarIndex,  
-     IN UINT64                          Offset,  
-     IN UINT64                          Mask,  
-     IN UINT64                          Value,  
-     IN UINT64                          Delay,  
-     OUT UINT64                         *Result  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_POLL_IO_MEM) (
+     IN EFI_PCI_IO_PROTOCOL             *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH       Width,
+     IN UINT8                           BarIndex,
+     IN UINT64                          Offset,
+     IN UINT64                          Mask,
+     IN UINT64                          Value,
+     IN UINT64                          Delay,
+     OUT UINT64                         *Result
    );
-  
+
 
 **Parameters**
 
-This 
-  A pointer to the :ref:`efi-pci-io-protocol`  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_. 
+This
+  A pointer to the :ref:`efi-pci-io-protocol`  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
-Width 
-  Signifies the width of the memory operations,  defined in `EFI PCI I/O Protocol`_ . 
+Width
+  Signifies the width of the memory operations,  defined in `EFI PCI I/O Protocol`_ .
 
-BarIndex 
+BarIndex
   The BAR index of the standard PCI Configuration header to use as the base address for the memory operation to perform. This allows all drivers to use BAR relative addressing. The legal range for this field is 0..5. However, the value **EFI_PCI_IO_PASS_THROUGH_BAR** can be used to bypass the BAR relative addressing and pass *Offset* to the PCI Root Bridge I/O Protocol unchanged. Type EFI_PCI_IO_PASS_THROUGH_BAR is defined in `EFI_PCI_IO_Protocol`_ .
 
 
-Offset 
+Offset
   The offset within the selected BAR to start the memory operation.
 
-Mask 
+Mask
   Mask used for the polling criteria. Bytes above Width in Mask are ignored. The bits in the bytes below Width which are zero in Mask are ignored when polling the memory address.
 
-Value 
+Value
   The comparison value used for the polling exit criteria.
 
-Delay 
+Delay
   The number of 100 ns units to poll. Note that timer available may be of poorer granularity.
 
-Result 
+Result
   Pointer to the last value read from the memory location.
 
 
 **Description**
 
-This function provides a standard way to poll a PCI memory location. A PCI memory read operation is performed at the PCI memory address specified by *BarIndex* and *Offset* for the width specified by *Width*. The result of this PCI memory read operation is stored in *Result*. This PCI memory read operation is repeated until either a timeout of *Delay* 100 ns units has expired, or ( *Result & Mask)* is equal to *Value*. 
+This function provides a standard way to poll a PCI memory location. A PCI memory read operation is performed at the PCI memory address specified by *BarIndex* and *Offset* for the width specified by *Width*. The result of this PCI memory read operation is stored in *Result*. This PCI memory read operation is repeated until either a timeout of *Delay* 100 ns units has expired, or ( *Result & Mask)* is equal to *Value*.
 
-This function will always perform at least one memory access no matter how small *Delay* may be. If *Delay* is 0, then *Result* will be returned with a status of *EFI_SUCCESS* even if *Result* does not match the exit criteria. If *Delay* expires, then *EFI_TIMEOUT* is returned. 
+This function will always perform at least one memory access no matter how small *Delay* may be. If *Delay* is 0, then *Result* will be returned with a status of *EFI_SUCCESS* even if *Result* does not match the exit criteria. If *Delay* expires, then *EFI_TIMEOUT* is returned.
 
-If *Width* is not *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then *EFI_INVALID_PARAMETER* is returned. 
+If *Width* is not *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then *EFI_INVALID_PARAMETER* is returned.
 
-The memory operations are carried out exactly as requested. The caller is responsible for satisfying any alignment and memory width restrictions that a PCI controller on a platform might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work. 
+The memory operations are carried out exactly as requested. The caller is responsible for satisfying any alignment and memory width restrictions that a PCI controller on a platform might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work.
 
 All the PCI transactions generated by this function are guaranteed to be completed before this function returns. However, if the memory mapped I/O region being accessed by this function has the *EFI_PCI_IO_ATTRIBUTE_MEMORY_CACHED* attribute set, then the transactions will follow the ordering rules defined by the processor architecture.
 
@@ -2439,59 +2434,59 @@ defined duration.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_POLL_IO_MEM) (  
-     IN EFI_PCI_IO_PROTOCOL             *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH       Width,  
-     IN UINT8                           BarIndex,  
-     IN UINT64                          Offset,  
-     IN UINT64                          Mask,  
-     IN UINT64                          Value,  
-     IN UINT64                          Delay,  
-     OUT UINT64                         *Result  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_POLL_IO_MEM) (
+     IN EFI_PCI_IO_PROTOCOL             *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH       Width,
+     IN UINT8                           BarIndex,
+     IN UINT64                          Offset,
+     IN UINT64                          Mask,
+     IN UINT64                          Value,
+     IN UINT64                          Delay,
+     OUT UINT64                         *Result
    );
- 
+
 
 **Parameters**
 
 This
-  A pointer to the `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in  See `EFI PCI I/O Protocol`_.  
+  A pointer to the `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in  See `EFI PCI I/O Protocol`_.
 
-Width  
+Width
   Signifies the width of the I/O operations. Type EFI_PCI_IO_PROTOCOL_WIDTH, defined in `EFI PCI I/O Protocol`_ .
 
-BarIndex 
+BarIndex
   The BAR index of the standard PCI Configuration header to use as the base address for the I/O operation to perform. This allows all drivers to use BAR relative addressing. The legal range for this field is 0..5. However, the value **EFI_PCI_IO_PASS_THROUGH_BAR** can be used to bypass the BAR relative addressing and pass *Offset* to the PCI Root Bridge I/O Protocol unchanged. Type EFI_PCI_IO_PASS_THROUGH_BAR is defined in `EFI_PCI_IO_Protocol`_ .
 
 
-Offset 
+Offset
   The offset within the selected BAR to start the I/O operation.
 
-Mask 
+Mask
   Mask used for the polling criteria. Bytes above Width in Mask are ignored. The bits in the bytes below Width which are zero in Mask are ignored when polling the I/O address.
 
-Value 
+Value
   The comparison value used for the polling exit criteria.
 
-Delay 
+Delay
   The number of 100 ns units to poll. Note that timer available may be of poorer granularity.
 
-Result 
+Result
   Pointer to the last value read from the memory location.
 
 
 **Description**
 
-This function provides a standard way to poll a PCI I/O location. A PCI I/O read operation is performed at the PCI I/O address specified by *BarIndex* and *Offset* for the width specified by *Width*. The result of this PCI I/O read operation is stored in *Result*. This PCI I/O read operation is repeated until either a timeout of *Delay* 100 ns units has expired, or (*Result & Mask*) is equal to *Value*. 
+This function provides a standard way to poll a PCI I/O location. A PCI I/O read operation is performed at the PCI I/O address specified by *BarIndex* and *Offset* for the width specified by *Width*. The result of this PCI I/O read operation is stored in *Result*. This PCI I/O read operation is repeated until either a timeout of *Delay* 100 ns units has expired, or (*Result & Mask*) is equal to *Value*.
 
-This function will always perform at least one I/O access no matter how small *Delay* may be. If *Delay* is 0, then *Result* will be returned with a status of *EFI_SUCCESS* even if *Result* does not match the exit criteria. If *Delay* expires, then *EFI_TIMEOUT* is returned. 
+This function will always perform at least one I/O access no matter how small *Delay* may be. If *Delay* is 0, then *Result* will be returned with a status of *EFI_SUCCESS* even if *Result* does not match the exit criteria. If *Delay* expires, then *EFI_TIMEOUT* is returned.
 
-If *Width* is not *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then *EFI_INVALID_PARAMETER* is returned. 
+If *Width* is not *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then *EFI_INVALID_PARAMETER* is returned.
 
-The I/O operations are carried out exactly as requested. The caller is responsible satisfying any alignment and I/O width restrictions that the PCI controller on a platform might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work. 
+The I/O operations are carried out exactly as requested. The caller is responsible satisfying any alignment and I/O width restrictions that the PCI controller on a platform might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work.
 
 All the PCI read transactions generated by this function are guaranteed to be completed before this function returns.
 
@@ -2539,50 +2534,50 @@ Enable a PCI driver to access PCI controller registers in the PCI memory space.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_MEM) (  
-     IN EFI_PCI_IO_PROTOCOL                   *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH             Width,  
-     IN UINT8                                 BarIndex,  
-     IN UINT64                                Offset,  
-     IN UINTN                                 Count,  
-     IN OUT VOID                              *Buffer  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_MEM) (
+     IN EFI_PCI_IO_PROTOCOL                   *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH             Width,
+     IN UINT8                                 BarIndex,
+     IN UINT64                                Offset,
+     IN UINTN                                 Count,
+     IN OUT VOID                              *Buffer
      );
-  
+
 
 **Parameters**
 
 This
   A pointer to the  See `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_ .
 
-Width 
+Width
   Signifies the width of the memory operations. Type EFI_PCI_IO_PROTOCOL_WIDTH,  defined in `EFI PCI I/O Protocol`_ .
 
-BarIndex 
+BarIndex
   The BAR index of the standard PCI Configuration header to use as the base address for the memory operation to perform. This allows all drivers to use BAR relative addressing. The legal range for this field is 0..5. However, the value **EFI_PCI_IO_PASS_THROUGH_BAR** can be used to bypass the BAR relative addressing and pass *Offset* to the PCI Root Bridge I/O Protocol unchanged. Type EFI_PCI_IO_PASS_THROUGH_BAR is defined in `EFI_PCI_IO_Protocol`_ .
 
-Offset 
+Offset
   The offset within the selected BAR to start the memory operation.
 
-Count 
+Count
   The number of memory operations to perform. Bytes moved is Width size * Count, starting at Offset.
 
-Buffer 
+Buffer
   For read operations, the destination buffer to store the results. For write operations, the source buffer to write data from.
 
 **Description**
 
-The *Mem.Read()* , and *Mem.Write()* functions enable a driver to access controller registers in the PCI memory space. 
+The *Mem.Read()* , and *Mem.Write()* functions enable a driver to access controller registers in the PCI memory space.
 
-The I/O operations are carried out exactly as requested. The caller is responsible for any alignment and I/O width issues which the bus, device, platform, or type of I/O might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work. 
+The I/O operations are carried out exactly as requested. The caller is responsible for any alignment and I/O width issues which the bus, device, platform, or type of I/O might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work.
 
-If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then both *Address* and *Buffer* are incremented for each of the *Count* operations performed. 
+If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then both *Address* and *Buffer* are incremented for each of the *Count* operations performed.
 
 If *Width* is *EfiPciIoWidthFifoUint8* , *EfiPciIoWidthFifoUint16* , *EfiPciIoWidthFifoUint32* , or *EfiPciIoWidthFifoUint64* , then only *Buffer* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times on the same *Address*.
 
-If *Width* is *EfiPciIoWidthFillUint8* , *EfiPciIoWidthFillUint16* , *EfiPciIoWidthFillUint32* , or *EfiPciIoWidthFillUint64* , then only *Address* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times from the first element of *Buffer*. 
+If *Width* is *EfiPciIoWidthFillUint8* , *EfiPciIoWidthFillUint16* , *EfiPciIoWidthFillUint32* , or *EfiPciIoWidthFillUint64* , then only *Address* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times from the first element of *Buffer*.
 
 All the PCI transactions generated by this function are guaranteed to be completed before this function returns. All the PCI write transactions generated by this function will follow the write ordering and completion rules defined in the PCI Specification. However, if the memory-mapped I/O region being accessed by this function has the *EFI_PCI_IO_ATTRIBUTE_MEMORY_CACHED* attribute set, then the transactions will follow the ordering rules defined by the processor architecture.
 
@@ -2626,53 +2621,53 @@ Enable a PCI driver to access PCI controller registers in the PCI I/O space.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_MEM) (  
-     IN EFI_PCI_IO_PROTOCOL                     *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH               Width,  
-     IN UINT8                                   BarIndex,  
-     IN UINT64                                  Offset,  
-     IN UINTN                                   Count,  
-     IN OUT VOID                                *Buffer  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_MEM) (
+     IN EFI_PCI_IO_PROTOCOL                     *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH               Width,
+     IN UINT8                                   BarIndex,
+     IN UINT64                                  Offset,
+     IN UINTN                                   Count,
+     IN OUT VOID                                *Buffer
    );
-  
+
 
 **Parameters**
 
 This
-  A pointer to the `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in  `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL`_ . 
+  A pointer to the `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in  `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL`_ .
 
-Width 
+Width
   Signifies the width of the memory operations. Type EFI_PCI_IO_PROTOCOL_WIDTH,  defined in `EFI PCI I/O Protocol`_ .
 
-BarIndex 
+BarIndex
   The BAR index of the standard PCI Configuration header to use as the base address for the I/O operation to perform. This allows all drivers to use BAR relative addressing. The legal range for this field is 0..5. However, the value **EFI_PCI_IO_PASS_THROUGH_BAR** can be used to bypass the BAR relative addressing and pass *Offset* to the PCI Root Bridge I/O Protocol unchanged. Type EFI_PCI_IO_PASS_THROUGH_BAR is defined in `EFI_PCI_IO_Protocol`_ .
 
 
-Offset 
-  The offset within the selected BAR to start the I/O operation. 
+Offset
+  The offset within the selected BAR to start the I/O operation.
 
 Count
   The number of I/O operations to perform. Bytes moved is Width size * Count, starting at Offset.
 
-Buffer 
+Buffer
   For read operations, the destination buffer to store the results. For write operations, the source buffer to write data from.
 
 
 **Description**
 
-The *Io.Read()* , and *Io.Write()* functions enable a driver to access PCI controller registers in PCI I/O space. 
+The *Io.Read()* , and *Io.Write()* functions enable a driver to access PCI controller registers in PCI I/O space.
 
-The I/O operations are carried out exactly as requested. The caller is responsible for any alignment and I/O width issues which the bus, device, platform, or type of I/O might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work. 
+The I/O operations are carried out exactly as requested. The caller is responsible for any alignment and I/O width issues which the bus, device, platform, or type of I/O might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work.
 
-If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then both *Address* and *Buffer* are incremented for each of the *Count* operations performed. 
+If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then both *Address* and *Buffer* are incremented for each of the *Count* operations performed.
 
 If *Width* is *EfiPciIoWidthFifoUint8* , *EfiPciIoWidthFifoUint16* , *EfiPciIoWidthFifoUint32* , or *EfiPciIoWidthFifoUint64* , then only *Buffer* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times on the same *Address*.
 
-If *Width* is *EfiPciIoWidthFillUint8* , *EfiPciIoWidthFillUint16* , *EfiPciIoWidthFillUint32* , or *EfiPciIoWidthFillUint64* , then only *Address* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times from the first element of *Buffer*. 
+If *Width* is *EfiPciIoWidthFillUint8* , *EfiPciIoWidthFillUint16* , *EfiPciIoWidthFillUint32* , or *EfiPciIoWidthFillUint64* , then only *Address* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times from the first element of *Buffer*.
 
 All the PCI transactions generated by this function are guaranteed to be completed before this function returns.
 
@@ -2718,46 +2713,46 @@ configuration space.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_CONFIG) (  
-     IN EFI_PCI_IO_PROTOCOL                       *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH                 Width,  
-     IN UINT32                                    Offset,  
-     IN UINTN                                     Count,  
-     IN OUT VOID                                  *Buffer  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_CONFIG) (
+     IN EFI_PCI_IO_PROTOCOL                       *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH                 Width,
+     IN UINT32                                    Offset,
+     IN UINTN                                     Count,
+     IN OUT VOID                                  *Buffer
    );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the  See :ref:`efi-pci-io-protocol`  instance. Type EFI_PCI_IO_PROTOCOL is defined in  See `EFI PCI I/O Protocol`_.
 
 Width
   Signifies the width of the memory operations. Type EFI_PCI_IO_PROTOCOL_WIDTH,  defined in `EFI PCI I/O Protocol`_ .
 
-Offset 
+Offset
   The offset within the PCI configuration space for the PCI controller.
 
-Count 
+Count
   The number of PCI configuration operations to perform. Bytes moved is Width size * Count, starting at Offset.
 
-Buffer 
+Buffer
   For read operations, the destination buffer to store the results. For write operations, the source buffer to write data from.
 
 **Description**
 
-The *Pci.Read()* and *Pci.Write()* functions enable a driver to access PCI configuration registers for the PCI controller. 
+The *Pci.Read()* and *Pci.Write()* functions enable a driver to access PCI configuration registers for the PCI controller.
 
-The PCI Configuration operations are carried out exactly as requested. The caller is responsible for any alignment and I/O width issues which the bus, device, platform, or type of I/O might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work. 
+The PCI Configuration operations are carried out exactly as requested. The caller is responsible for any alignment and I/O width issues which the bus, device, platform, or type of I/O might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work.
 
-If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then both *Address* and *Buffer* are incremented for each of the *Count* operations performed. 
+If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then both *Address* and *Buffer* are incremented for each of the *Count* operations performed.
 
 If *Width* is *EfiPciIoWidthFifoUint8* , *EfiPciIoWidthFifoUint16* , *EfiPciIoWidthFifoUint32* , or *EfiPciIoWidthFifoUint64* , then only *Buffer* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times on the same *Address*.
 
-If *Width* is *EfiPciIoWidthFillUint8* , *EfiPciIoWidthFillUint16* , *EfiPciIoWidthFillUint32* , or *EfiPciIoWidthFillUint64* , then only *Address* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times from the first element of *Buffer*. 
+If *Width* is *EfiPciIoWidthFillUint8* , *EfiPciIoWidthFillUint16* , *EfiPciIoWidthFillUint32* , or *EfiPciIoWidthFillUint64* , then only *Address* is incremented for each of the *Count* operations performed. The read or write operation is performed *Count* times from the first element of *Buffer*.
 
 All the PCI transactions generated by this function are guaranteed to be completed before this function returns.
 
@@ -2789,62 +2784,62 @@ EFI_PCI_IO_PROTOCOL.CopyMem()
 **Summary**
 
 Enables a PCI driver to copy one region of PCI memory space to another region of PCI memory space.
- 
+
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_COPY_MEM) (  
-     IN EFI_PCI_IO_PROTOCOL                       *This,  
-     IN EFI_PCI_IO_PROTOCOL_WIDTH                 Width,  
-     IN UINT8                                     DestBarIndex,  
-     IN UINT64                                    DestOffset,  
-     IN UINT8                                     SrcBarIndex,  
-     IN UINT64                                    SrcOffset,  
-     IN UINTN                                     Count  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_COPY_MEM) (
+     IN EFI_PCI_IO_PROTOCOL                       *This,
+     IN EFI_PCI_IO_PROTOCOL_WIDTH                 Width,
+     IN UINT8                                     DestBarIndex,
+     IN UINT64                                    DestOffset,
+     IN UINT8                                     SrcBarIndex,
+     IN UINT64                                    SrcOffset,
+     IN UINTN                                     Count
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the  `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI_PCI_IO_Protocol`_ .
 
-Width 
+Width
   Signifies the width of the memory operations. Type EFI_PCI_IO_PROTOCOL_WIDTH,  defined in `EFI PCI I/O Protocol`_ .
 
-DestBarIndex 
+DestBarIndex
   The BAR index of the standard PCI Configuration header to use as the base address for the memory operation to perform. This allows all drivers to use BAR relative addressing. The legal range for this field is 0..5. However, the value **EFI_PCI_IO_PASS_THROUGH_BAR** can be used to bypass the BAR relative addressing and pass *Offset* to the PCI Root Bridge I/O Protocol unchanged. Type EFI_PCI_IO_PASS_THROUGH_BAR is defined in `EFI_PCI_IO_Protocol`_ .
 
-DestOffset 
+DestOffset
   The destination offset within the BAR specified by DestBarIndex to start the memory writes for the copy operation. The caller is responsible for aligning the DestOffset if required.
 
-SrcBarIndex 
+SrcBarIndex
   The BAR index of the standard PCI Configuration header to use as the base address for the memory operation to perform. This allows all drivers to use BAR relative addressing. The legal range for this field is 0..5. However, the value **EFI_PCI_IO_PASS_THROUGH_BAR** can be used to bypass the BAR relative addressing and pass *Offset* to the PCI Root Bridge I/O Protocol unchanged. Type EFI_PCI_IO_PASS_THROUGH_BAR is defined in `EFI_PCI_IO_Protocol`_ .
 
-SrcOffset 
+SrcOffset
   The source offset within the BAR specified by SrcBarIndex to start the memory reads for the copy operation. The caller is responsible for aligning the SrcOffset if required.
 
-Count 
+Count
   The number of memory operations to perform. Bytes moved is Width size * Count, starting at DestOffset and SrcOffset.
 
 
 **Description**
 
-The *CopyMem()* function enables a PCI driver to copy one region of PCI memory space to another region of PCI memory space on a PCI controller. This is especially useful for video scroll operations on a memory mapped video buffer. 
+The *CopyMem()* function enables a PCI driver to copy one region of PCI memory space to another region of PCI memory space on a PCI controller. This is especially useful for video scroll operations on a memory mapped video buffer.
 
-The memory operations are carried out exactly as requested. The caller is responsible for satisfying any alignment and memory width restrictions that a PCI controller on a platform might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work. 
+The memory operations are carried out exactly as requested. The caller is responsible for satisfying any alignment and memory width restrictions that a PCI controller on a platform might require. For example on some platforms, width requests of *EfiPciIoWidthUint64* do not work.
 
 If *Width* is *EfiPciIoWidthUint8* , *EfiPciIoWidthUint16* , *EfiPciIoWidthUint32* , or *EfiPciIoWidthUint64* , then *Count* read/write transactions are performed to move the contents of the *SrcOffset* buffer to the *DestOffset* buffer. The implementation must be reentrant, and it must handle overlapping *SrcOffset* and *DestOffset* buffers. This means that the implementation of *CopyMem()* must choose the correct direction of the copy operation based on the type of overlap that exists between the *SrcOffset* and *DestOffset* buffers. If either the *SrcOffset* buffer or the *DestOffset* buffer crosses the top of the processor’s address space, then the result of the copy operation is unpredictable.
 
-The contents of the *DestOffset* buffer on exit from this service must match the contents of the *SrcOffset* buffer on entry to this service. Due to potential overlaps, the contents of the *SrcOffset* buffer may be modified by this service. The following rules can be used to guarantee the correct behavior: 
+The contents of the *DestOffset* buffer on exit from this service must match the contents of the *SrcOffset* buffer on entry to this service. Due to potential overlaps, the contents of the *SrcOffset* buffer may be modified by this service. The following rules can be used to guarantee the correct behavior:
 
 -  If *DestOffset* > *SrcOffset* and *DestOffset* < ( *SrcOffset* + *Width* size * *Count* ), then the data should be copied from the *SrcOffset* buffer to the *DestOffset* buffer starting from the end of buffers and working toward the beginning of the buffers.
 
--  Otherwise, the data should be copied from the *SrcOffset* buffer to the *DestOffset* buffer starting from the beginning of the buffers and working toward the end of the buffers. 
+-  Otherwise, the data should be copied from the *SrcOffset* buffer to the *DestOffset* buffer starting from the beginning of the buffers and working toward the end of the buffers.
 
 All the PCI transactions generated by this function are guaranteed to be completed before this function returns. All the PCI write transactions generated by this function will follow the write ordering and completion rules defined in the PCI Specification. However, if the memory-mapped I/O region being accessed by this function has the *EFI_PCI_IO_ATTRIBUTE_MEMORY_CACHED* attribute set, then the transactions will follow the ordering rules defined by the processor architecture.
 
@@ -2885,38 +2880,38 @@ Provides the PCI controller-specific addresses needed to access system memory.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_MAP) (  
-     IN EFI_PCI_IO_PROTOCOL                   *This,  
-     IN EFI_PCI_IO_PROTOCOL_OPERATION         Operation,  
-     IN VOID                                  *HostAddress,  
-     IN OUT UINTN                             *NumberOfBytes,  
-     OUT EFI_PHYSICAL_ADDRESS                 *DeviceAddress,  
-     OUT VOID                                 **Mapping  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_MAP) (
+     IN EFI_PCI_IO_PROTOCOL                   *This,
+     IN EFI_PCI_IO_PROTOCOL_OPERATION         Operation,
+     IN VOID                                  *HostAddress,
+     IN OUT UINTN                             *NumberOfBytes,
+     OUT EFI_PHYSICAL_ADDRESS                 *DeviceAddress,
+     OUT VOID                                 **Mapping
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the  `EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in  See `EFI PCI I/O Protocol`_.
 
-Operation 
+Operation
   Indicates if the bus master is going to read or write to system memory. Type *EFI_PCI_IO_PROTOCOL_OPERATION* is defined in  See `EFI PCI I/O Protocol`_.
 
-HostAddress 
+HostAddress
   The system memory address to map to the PCI controller.
 
 NumberOfBytes
   On input the number of bytes to map. On output the number of bytes that were mapped.
 
-DeviceAddress 
+DeviceAddress
  The resulting map address for the bus master PCI controller to use to access the hosts HostAddress. Type EFI_PHYSICAL_ADDRESS is defined in :ref:`EFI-BOOT-SERVICES-AllocatePool` . This address cannot be used by the processor to access the contents of the buffer specified by *HostAddress*.
 
-Mapping 
+Mapping
   A resulting value to pass to :ref:`efi-pci-io-protocol-Unmap` .
 
 
@@ -2924,9 +2919,9 @@ Mapping
 
 The :ref:`efi-pci-io-protocol-Map` function provides the PCI controller-specific addresses needed to access system memory. This function is used to map system memory for PCI bus master DMA accesses.
 
-All PCI bus master accesses must be performed through their mapped addresses and such mappings must be freed with :ref:`efi-pci-io-protocol-Unmap` when complete. If the bus master access is a single read or write data transfer, then *EfiPciIoOperationBusMasterRead* or *EfiPciIoOperation-BusMasterWrite* is used and the range is unmapped to complete the operation. If performing an *EfiPciIoOperationBusMasterRead* operation, all the data must be present in system memory before the *Map()* is performed. Similarly, if performing an *EfiPciIoOperation-BusMasterWrite,* the data cannot be properly accessed in system memory until *Unmap()* is performed. 
+All PCI bus master accesses must be performed through their mapped addresses and such mappings must be freed with :ref:`efi-pci-io-protocol-Unmap` when complete. If the bus master access is a single read or write data transfer, then *EfiPciIoOperationBusMasterRead* or *EfiPciIoOperation-BusMasterWrite* is used and the range is unmapped to complete the operation. If performing an *EfiPciIoOperationBusMasterRead* operation, all the data must be present in system memory before the *Map()* is performed. Similarly, if performing an *EfiPciIoOperation-BusMasterWrite,* the data cannot be properly accessed in system memory until *Unmap()* is performed.
 
-Bus master operations that require both read and write access or require multiple host device interactions within the same mapped region must use *EfiPciIoOperation-BusMasterCommonBuffer*. However, only memory allocated via the :ref:`efi-pci-io-protocol-AllocateBuffer` interface can be mapped for this operation type. 
+Bus master operations that require both read and write access or require multiple host device interactions within the same mapped region must use *EfiPciIoOperation-BusMasterCommonBuffer*. However, only memory allocated via the :ref:`efi-pci-io-protocol-AllocateBuffer` interface can be mapped for this operation type.
 
 In all mapping requests the resulting *NumberOfBytes* actually mapped may be less than the requested amount. In this case, the DMA operation will have to be broken up into smaller chunks. The *Map()* function will map as much of the DMA operation as it can at one time. The caller may have to loop on *Map()* and *Unmap()* in order to complete a large DMA transfer.
 
@@ -2971,22 +2966,22 @@ Completes the :ref:`efi-pci-io-protocol-Map` operation and releases any correspo
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_UNMAP) (  
-     IN EFI_PCI_IO_PROTOCOL                         *This,  
-     IN VOID                                        *Mapping  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_UNMAP) (
+     IN EFI_PCI_IO_PROTOCOL                         *This,
+     IN VOID                                        *Mapping
      );
- 
+
 
 **Parameters**
 
-This  
+This
   A pointer to the `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
-Mapping 
+Mapping
   The mapping value returned from Map().
 
 
@@ -3003,7 +2998,7 @@ The *Unmap()* function completes the *Map()* operation and releases any correspo
 
    * - EFI_SUCCESS
      - The range was unmapped.
-   * - EFI_DEVICE_ERROR 
+   * - EFI_DEVICE_ERROR
      - The data was not committed to the target system memory.
 
 
@@ -3020,48 +3015,48 @@ Allocates pages that are suitable for an *EfiPciIoOperationBusMasterCommonBuffer
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_ALLOCATE_BUFFER) (  
-     IN EFI_PCI_IO_PROTOCOL                 *This,  
-     IN EFI_ALLOCATE_TYPE                   Type,  
-     IN EFI_MEMORY_TYPE                     MemoryType,  
-     IN UINTN                               Pages,  
-     OUT VOID                               **HostAddress,  
-     IN UINT64                              Attributes  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_ALLOCATE_BUFFER) (
+     IN EFI_PCI_IO_PROTOCOL                 *This,
+     IN EFI_ALLOCATE_TYPE                   Type,
+     IN EFI_MEMORY_TYPE                     MemoryType,
+     IN UINTN                               Pages,
+     OUT VOID                               **HostAddress,
+     IN UINT64                              Attributes
      );
- 
+
 
 **Parameters**
 
-This 
+This
   A pointer to the  See :ref:`efi-pci-io-protocol`  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
-Type 
+Type
   This parameter is not used and must be ignored.
 
-MemoryType 
+MemoryType
  The type of memory to allocate, EfiBootServicesData or EfiRuntimeServicesData. Type EFI_MEMORY_TYPE is defined in :ref:`efi-pci-io-protocol-AllocateBuffer` .
 
-Pages 
+Pages
   The number of pages to allocate.
 
-HostAddress 
+HostAddress
   A pointer to store the base system memory address of the allocated range.
 
-Attributes 
+Attributes
   The requested bit mask of attributes for the allocated range. Only the attributes EFI_PCI_IO_ATTRIBUTE_MEMORY_WRITE_COMBINE, and EFI_PCI_IO_ATTRIBUTE_MEMORY_CACHED may be used with this function. If any other bits are set, then EFI_UNSUPPORTED is returned. This function may choose to ignore this bit mask. The EFI_PCI_IO_ATTRIBUTE_MEMORY_WRITE_COMBINE, and EFI_PCI_IO_ATTRIBUTE_MEMORY_CACHED attributes provide a hint to the implementation that may improve the performance of the calling driver. The implementation may choose any default for the memory attributes including write combining, cached, both, or neither as long as the allocated buffer can be seen equally by both the processor and the PCI bus master.
 
 
 **Description**
 
-The *AllocateBuffer()* function allocates pages that are suitable for an *EfiPciIoOperationBusMasterCommonBuffer* mapping. This means that the buffer allocated by this function must support simultaneous access by both the processor and a PCI Bus Master. The device address that the PCI Bus Master uses to access the buffer can be retrieved with a call to :ref:`efi-pci-io-protocol-Map`. 
+The *AllocateBuffer()* function allocates pages that are suitable for an *EfiPciIoOperationBusMasterCommonBuffer* mapping. This means that the buffer allocated by this function must support simultaneous access by both the processor and a PCI Bus Master. The device address that the PCI Bus Master uses to access the buffer can be retrieved with a call to :ref:`efi-pci-io-protocol-Map`.
 
-If the current attributes of the PCI controller has the *EFI_PCI_IO_ATTRIBUTE_DUAL_ADDRESS_CYCLE* bit set, then when the buffer allocated by this function is mapped with a call to *Map()* , the device address that is returned by *Map()* must be within the 64-bit device address space of the PCI Bus Master. The attributes for a PCI controller can be managed by calling :ref:`efi-pci-io-protocol-Attributes`. 
+If the current attributes of the PCI controller has the *EFI_PCI_IO_ATTRIBUTE_DUAL_ADDRESS_CYCLE* bit set, then when the buffer allocated by this function is mapped with a call to *Map()* , the device address that is returned by *Map()* must be within the 64-bit device address space of the PCI Bus Master. The attributes for a PCI controller can be managed by calling :ref:`efi-pci-io-protocol-Attributes`.
 
-If the current attributes for the PCI controller has the *EFI_PCI_IO_ATTRIBUTE_DUAL_ADDRESS_CYCLE* bit clear, then when the buffer allocated by this function is mapped with a call to *Map()* , the device address that is returned by *Map()* must be within the 32-bit device address space of the PCI Bus Master. The attributes for a PCI controller can be managed by calling *Attributes()*. 
+If the current attributes for the PCI controller has the *EFI_PCI_IO_ATTRIBUTE_DUAL_ADDRESS_CYCLE* bit clear, then when the buffer allocated by this function is mapped with a call to *Map()* , the device address that is returned by *Map()* must be within the 32-bit device address space of the PCI Bus Master. The attributes for a PCI controller can be managed by calling *Attributes()*.
 
 If the memory allocation specified by *MemoryType* and *Pages* cannot be satisfied, then *EFI_OUT_OF_RESOURCES* is returned.
 
@@ -3097,26 +3092,26 @@ Frees memory that was allocated with :ref:`efi-pci-io-protocol-AllocateBuffer` .
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_FREE_BUFFER) (  
-     IN EFI_PCI_IO_PROTOCOL                 *This,  
-     IN UINTN                               Pages,  
-     IN VOID                                *HostAddress  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_FREE_BUFFER) (
+     IN EFI_PCI_IO_PROTOCOL                 *This,
+     IN UINTN                               Pages,
+     IN VOID                                *HostAddress
      );
-  
+
 
 **Parameters**
 
 This
   A pointer to the `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
-Pages 
+Pages
   The number of pages to free.
 
-HostAddress 
+HostAddress
   The base system memory address of the allocated range.
 
 
@@ -3150,26 +3145,26 @@ Flushes all PCI posted write transactions from a PCI host bridge to system memor
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_FLUSH) (  
-     IN EFI_PCI_IO_PROTOCOL               *This  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_FLUSH) (
+     IN EFI_PCI_IO_PROTOCOL               *This
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
 
 **Description**
 
-The *Flush()* function flushes any PCI posted write transactions from a PCI host bridge to system memory. Posted write transactions are generated by PCI bus masters when they perform write transactions to target addresses in system memory. 
+The *Flush()* function flushes any PCI posted write transactions from a PCI host bridge to system memory. Posted write transactions are generated by PCI bus masters when they perform write transactions to target addresses in system memory.
 
-This function does not flush posted write transactions from any PCI bridges. A PCI controller specific action must be taken to guarantee that the posted write transactions have been flushed from the PCI controller and from all the PCI bridges into the PCI host bridge. This is typically done with a PCI read transaction from the PCI controller prior to calling *Flush()* . 
+This function does not flush posted write transactions from any PCI bridges. A PCI controller specific action must be taken to guarantee that the posted write transactions have been flushed from the PCI controller and from all the PCI bridges into the PCI host bridge. This is typically done with a PCI read transaction from the PCI controller prior to calling *Flush()* .
 
 If the PCI controller specific action required to flush the PCI posted write transactions has been performed, and this function returns *EFI_SUCCESS* , then the PCI bus master’s view and the processor’s view of system memory are guaranteed to be coherent. If the PCI posted write transactions cannot be flushed from the PCI host bridge, then the PCI bus master and processor are not guaranteed to have a coherent view of system memory, and *EFI_DEVICE_ERROR* is returned.
 
@@ -3199,34 +3194,34 @@ Retrieves this PCI controller’s current PCI bus number, device number, and fun
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_GET_LOCATION) (  
-     IN EFI_PCI_IO_PROTOCOL               *This,  
-     OUT UINTN                            *SegmentNumber,  
-     OUT UINTN                            *BusNumber,  
-     OUT UINTN                            *DeviceNumber,  
-     OUT UINTN                            *FunctionNumber  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_GET_LOCATION) (
+     IN EFI_PCI_IO_PROTOCOL               *This,
+     OUT UINTN                            *SegmentNumber,
+     OUT UINTN                            *BusNumber,
+     OUT UINTN                            *DeviceNumber,
+     OUT UINTN                            *FunctionNumber
      );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
-SegmentNumber 
+SegmentNumber
   The PCI controller’s current PCI segment number.
 
-BusNumber 
+BusNumber
   The PCI controller’s current PCI bus number.
 
-DeviceNumber 
+DeviceNumber
   The PCI controller’s current PCI device number.
 
-FunctionNumber 
+FunctionNumber
   The PCI controller’s current PCI function number.
 
 
@@ -3243,13 +3238,13 @@ The *GetLocation()* function retrieves a PCI controller’s current location on 
 
    * - EFI_SUCCESS
      - The PCI controller location was returned.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - SegmentNumber is **NULL**.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - BusNumber is **NULL**.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - DeviceNumber is **NULL**.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - FunctionNumber is **NULL**.
 
 
@@ -3266,38 +3261,37 @@ Performs an operation on the attributes that this PCI controller supports. The o
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_ATTRIBUTES) (  
-     IN EFI_PCI_IO_PROTOCOL                       *This,  
-     IN EFI_PCI_IO_PROTOCOL_ATTRIBUTE_OPERATION   Operation,  
-     IN UINT64                                    Attributes,  
-     OUT UINT64                                   *Result OPTIONAL  
-     );
+.. code-block::
 
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_ATTRIBUTES) (
+     IN EFI_PCI_IO_PROTOCOL                       *This,
+     IN EFI_PCI_IO_PROTOCOL_ATTRIBUTE_OPERATION   Operation,
+     IN UINT64                                    Attributes,
+     OUT UINT64                                   *Result OPTIONAL
+     );
 
 
 **Parameters**
 
-This 
+This
   A pointer to the `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
-Operation 
+Operation
   The operation to perform on the attributes for this PCI controller. Type EFI_PCI_IO_PROTOCOL_ATTRIBUTE_OPERATION is defined in "Related Definitions" below.
 
-Attributes 
+Attributes
   The mask of attributes that are used for Set, Enable, and Disable operations. The available attributes are listed in  See `EFI PCI I/O Protocol`_.
 
-Result 
+Result
   A pointer to the result mask of attributes that are returned for the Get and Supported operations. This is an optional parameter that may be NULL for the Set, Enable, and Disable operations. The available attributes are listed in  `EFI PCI I/O Protocol`_.
 
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    //*******************************************************
    // EFI_PCI_IO_PROTOCOL_ATTRIBUTE_OPERATION
    //*******************************************************
@@ -3311,7 +3305,7 @@ Result
    }  EFI_PCI_IO_PROTOCOL_ATTRIBUTE_OPERATION;
 
 EfiPciIoAttributeOperationGet
-  Retrieve the PCI controller’s current attributes, and return them in Result. If Result is NULL, then EFI_INVALID_PARAMER is returned. For this operation, Attributes is ignored.
+  Retrieve the PCI controller’s current attributes, and return them in Result. If Result is NULL, then EFI_INVALID_PARAMETER is returned. For this operation, Attributes is ignored.
 
 EfiPciIoAttributeOperationSet
   Set the PCI controller’s current attributes to Attributes. If a bit is set in Attributes that is not supported by this PCI controller or one of its parent bridges, then EFI_UNSUPPORTED is returned. For this operation, Result is an optional parameter that may be NULL.
@@ -3323,12 +3317,12 @@ EfiPciIoAttributeOperationDisable
   Disable the attributes specified by the bits that are set in Attributes for this PCI controller. Bits in Attributes that are clear are ignored. If a bit is set in Attributes that is not supported by this PCI controller or one of its parent bridges, then EFI_UNSUPPORTED is returned. For this operation, Result is an optional parameter that may be NULL.
 
 EfiPciIoAttributeOperationSupported
-  Retrieve the PCI controller's supported attributes, and return them in Result. If Result is NULL, then EFI_INVALID_PARAMER is returned. For this operation, Attributes is ignored.
-  
+  Retrieve the PCI controller's supported attributes, and return them in Result. If Result is NULL, then EFI_INVALID_PARAMETER is returned. For this operation, Attributes is ignored.
+
 
 **Description**
 
-The *Attributes()* function performs an operation on the attributes associated with this PCI controller. If *Operation* is greater than or equal to the maximum operation value, then *EFI_INVALID_PARAMETER* is returned. If *Operation* is *Get* or *Supported* , and *Result* is *NULL* , then *EFI_INVALID_PARAMETER* is returned. If *Operation* is *Set* , *Enable* , or *Disable* for an attribute that is not supported by the PCI controller, then *EFI_UNSUPPORTED* is returned. Otherwise, the operation is performed as described in "Related Definitions" and *EFI_SUCCESS* is returned. It is possible for this function to return *EFI_UNSUPPORTED* even if the PCI controller supports the attribute. This can occur when the PCI root bridge does not support the attribute. For example, if VGA I/O and VGA Memory transactions cannot be forwarded onto PCI root bridge #2, then a request by a PCI VGA driver to enable the *VGA_IO* and *VGA_MEMORY* bits will fail even though a PCI VGA controller behind PCI root bridge #2 is able to decode these transactions. 
+The *Attributes()* function performs an operation on the attributes associated with this PCI controller. If *Operation* is greater than or equal to the maximum operation value, then *EFI_INVALID_PARAMETER* is returned. If *Operation* is *Get* or *Supported* , and *Result* is *NULL* , then *EFI_INVALID_PARAMETER* is returned. If *Operation* is *Set* , *Enable* , or *Disable* for an attribute that is not supported by the PCI controller, then *EFI_UNSUPPORTED* is returned. Otherwise, the operation is performed as described in "Related Definitions" and *EFI_SUCCESS* is returned. It is possible for this function to return *EFI_UNSUPPORTED* even if the PCI controller supports the attribute. This can occur when the PCI root bridge does not support the attribute. For example, if VGA I/O and VGA Memory transactions cannot be forwarded onto PCI root bridge #2, then a request by a PCI VGA driver to enable the *VGA_IO* and *VGA_MEMORY* bits will fail even though a PCI VGA controller behind PCI root bridge #2 is able to decode these transactions.
 
 This function will also return *EFI_UNSUPPORTED* if more than one PCI controller on the same PCI root bridge has already successfully requested one of the ISA addressing attributes. For example, if one PCI VGA controller had already requested the *VGA_IO* and *VGA_MEMORY* attributes, then a second PCI VGA controller on the same root bridge cannot succeed in requesting those same attributes. This restriction applies to the ISA-, VGA-, and IDE-related attributes.
 
@@ -3368,33 +3362,33 @@ Gets the attributes that this PCI controller supports setting on a BAR using :re
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_GET_BAR_ATTRIBUTES) (  
-     IN EFI_PCI_IO_PROTOCOL                 *This,  
-     IN UINT8                               BarIndex,  
-     OUT UINT64                             *Supports OPTIONAL,  
-     OUT VOID                               **Resources OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_GET_BAR_ATTRIBUTES) (
+     IN EFI_PCI_IO_PROTOCOL                 *This,
+     IN UINT8                               BarIndex,
+     OUT UINT64                             *Supports OPTIONAL,
+     OUT VOID                               **Resources OPTIONAL
      );
 
-  
+
 **Parameters**
 
-This 
+This
   A pointer to the `EFI_PCI_IO_PROTOCOL`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
-BarIndex 
+BarIndex
   The BAR index of the standard PCI Configuration header to use as the base address for resource range. The legal range for this field is 0..5.
 
-Supports 
+Supports
   A pointer to the mask of attributes that this PCI controller supports setting for this BAR with SetBarAttributes(). The list of attributes is listed in  See `EFI PCI I/O Protocol`_. This is an optional parameter that may be NULL.
 
 Resources
   A pointer to the resource descriptors that describe the current configuration of this BAR of the PCI controller. This buffer is allocated for the caller with the Boot Service :ref:`efi-boot-services-allocatepool` . It is the caller’s responsibility to free the buffer with the Boot Service :ref:`efi-boot-services-freepool` . See "Related Definitions" below for the resource descriptors that may be used. This is an optional parameter that may be **NULL**.
 
-**Related Definitions** 
+**Related Definitions**
 
 There are only two resource descriptor types from the ACPI Specification that may be used to describe the current resources allocated to BAR of a PCI Controller. These are the QWORD Address Space Descriptor, and the End Tag. The QWORD Address Space Descriptor can describe memory, I/O, and bus number ranges for dynamic or fixed resources. The configuration of a BAR of a PCI Controller is described with one or more QWORD Address Space Descriptors followed by an End Tag. The Tables below contain these two descriptor types. Please see the ACPI Specification for details on the field values. The ACPI Specification does not define how to the use the Address Translation Offset for non-bridge devices. The UEFI Specification is extending the definition of Address Translation Offset to support systems that have different mapping for HostAddress and DeviceAddress. The definition of the Address Space Granularity field in the QWORD Address Space Descriptor differs from the ACPI Specification and the definition in the table below is the one that must be used.
 
@@ -3417,38 +3411,38 @@ There are only two resource descriptor types from the ACPI Specification that ma
      - Length of this descriptor in bytes not including the first two fields
    * - 0x03
      - 0x01
-     - 
-     - | Resource Type  
-       | 0 - Memory Range  
-       | 1 - I/O Range  
+     -
+     - | Resource Type
+       | 0 - Memory Range
+       | 1 - I/O Range
        | 2 - Bus Number Range
    * - 0x04
      - 0x01
-     - 
+     -
      - General Flags
    * - 0x05
      - 0x01
-     - 
+     -
      - Type Specific Flags
    * - 0x06
      - 0x08
-     - 
+     -
      - Address Space Granularity. Used to differentiate between a 32-bit memory request and a 64-bit memory request. For a 32-bit memory request, this field should be set to 32. For a 64-bit memory request, this field should be set to 64.
    * - 0x0E
      - 0x08
-     - 
+     -
      - Address Range Minimum. Starting address of BAR.
    * - 0x16
      - 0x08
-     - 
+     -
      - Address Range Maximum. Ending address of BAR.
    * - 0x1E
      - 0x08
-     - 
+     -
      - Address Translation Offset. Offset to apply to the Starting address of a BAR to convert it to a PCI address. This value is zero unless the HostAddress and DeviceAddress for the BAR are different.
    * - 0x26
      - 0x08
-     - 
+     -
      - Address Length
 
 
@@ -3471,9 +3465,9 @@ There are only two resource descriptor types from the ACPI Specification that ma
      - Checksum. If 0, then checksum is assumed to be valid.
 
 
-**Description**  
+**Description**
 
-The *GetBarAttributes()* function returns in *Supports* the mask of attributes that the PCI controller supports setting for the BAR specified by *BarIndex*. It also returns in *Resources* a list of resource descriptors for the BAR specified by *BarIndex*. Both *Supports* and *Resources* are optional parameters. If both *Supports* and *Resources* are **NULL** , then *EFI_INVALID_PARAMETER* is returned. It is the caller’s responsibility to free *Resources* with the Boot Service :ref:`efi-boot-services-freepool`  when the caller is done with the contents of *Resources*. If there are not enough resources to allocate *Resources* , then *EFI_OUT_OF_RESOURCES* is returned. 
+The *GetBarAttributes()* function returns in *Supports* the mask of attributes that the PCI controller supports setting for the BAR specified by *BarIndex*. It also returns in *Resources* a list of resource descriptors for the BAR specified by *BarIndex*. Both *Supports* and *Resources* are optional parameters. If both *Supports* and *Resources* are **NULL** , then *EFI_INVALID_PARAMETER* is returned. It is the caller’s responsibility to free *Resources* with the Boot Service :ref:`efi-boot-services-freepool`  when the caller is done with the contents of *Resources*. If there are not enough resources to allocate *Resources* , then *EFI_OUT_OF_RESOURCES* is returned.
 
 If a bit is set in *Supports* , then the PCI controller supports this attribute type for the BAR specified by *BarIndex* , and a call can be made to :ref:`efi-pci-io-protocol-SetBarAttributes` using that attribute type.
 
@@ -3507,46 +3501,46 @@ Sets the attributes for a range of a BAR on a PCI controller.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_PCI_IO_PROTOCOL_SET_BAR_ATTRIBUTES) (  
-     IN EFI_PCI_IO_PROTOCOL           *This,  
-     IN UINT64                        Attributes,  
-     IN UINT8                         BarIndex,  
-     IN OUT UINT64                    *Offset,  
-     IN OUT UINT64                    *Length  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_PCI_IO_PROTOCOL_SET_BAR_ATTRIBUTES) (
+     IN EFI_PCI_IO_PROTOCOL           *This,
+     IN UINT64                        Attributes,
+     IN UINT8                         BarIndex,
+     IN OUT UINT64                    *Offset,
+     IN OUT UINT64                    *Length
    );
-  
+
 
 **Parameters**
 
-This 
-  A pointer to the  `EFI PCI I/O Protocol`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_. 
+This
+  A pointer to the  `EFI PCI I/O Protocol`_  instance. Type EFI_PCI_IO_PROTOCOL is defined in `EFI PCI I/O Protocol`_.
 
-Attributes 
+Attributes
   The mask of attributes to set for the resource range specified by BarIndex, Offset, and Length.
 
-BarIndex 
+BarIndex
   The BAR index of the standard PCI Configuration header to use as the base address for the resource range. The legal range for this field is 0..5.
 
-Offset 
+Offset
   A pointer to the BAR relative base address of the resource range to be modified by the attributes specified by Attributes. On return, *Offset* will be set to the actual base address of the resource range. Not all resources can be set to a byte boundary, so the actual base address may differ from the one passed in by the caller.
 
-Length 
+Length
   A pointer to the length of the resource range to be modified by the attributes specified by Attributes. On return, *Length* will be set to the actual length of the resource range. Not all resources can be set to a byte boundary, so the actual length may differ from the one passed in by the caller.
 
 
 **Description**
 
-The *SetBarAttributes()* function sets the attributes specified in *Attributes* for the PCI controller on the resource range specified by *BarIndex* , *Offset* , and *Length*. Since the granularity of setting these attributes may vary from resource type to resource type, and from platform to platform, the actual resource range and the one passed in by the caller may differ. As a result, this function may set the attributes specified by *Attributes* on a larger resource range than the caller requested. The actual range is returned in *Offset* and *Length*. The caller is responsible for verifying that the actual range for which the attributes were set is acceptable. 
+The *SetBarAttributes()* function sets the attributes specified in *Attributes* for the PCI controller on the resource range specified by *BarIndex* , *Offset* , and *Length*. Since the granularity of setting these attributes may vary from resource type to resource type, and from platform to platform, the actual resource range and the one passed in by the caller may differ. As a result, this function may set the attributes specified by *Attributes* on a larger resource range than the caller requested. The actual range is returned in *Offset* and *Length*. The caller is responsible for verifying that the actual range for which the attributes were set is acceptable.
 
-If the attributes are set on the PCI controller, then the actual resource range is returned in *Offset* and *Length* , and *EFI_SUCCESS* is returned. Many of the attribute types also require that the state of the PCI Host Bus Controller and the state of any PCI to PCI bridges between the PCI Host Bus Controller and the PCI Controller to be modified. This function will only return *EFI_SUCCESS* is all of these state changes are made. The PCI Controller may support a combination of attributes, but unless the PCI Host Bus Controller and the PCI to PCI bridges also support that same combination of attributes, then this call will return an error. 
+If the attributes are set on the PCI controller, then the actual resource range is returned in *Offset* and *Length* , and *EFI_SUCCESS* is returned. Many of the attribute types also require that the state of the PCI Host Bus Controller and the state of any PCI to PCI bridges between the PCI Host Bus Controller and the PCI Controller to be modified. This function will only return *EFI_SUCCESS* is all of these state changes are made. The PCI Controller may support a combination of attributes, but unless the PCI Host Bus Controller and the PCI to PCI bridges also support that same combination of attributes, then this call will return an error.
 
-If the attributes specified by *Attributes* , or the resource range specified by *BarIndex* , *Offset* , and *Length* are not supported by the PCI controller, then *EFI_UNSUPPORTED* is returned. The set of supported attributes for the PCI controller can be found by calling :ref:`efi-pci-io-protocol-GetBarAttributes` . 
+If the attributes specified by *Attributes* , or the resource range specified by *BarIndex* , *Offset* , and *Length* are not supported by the PCI controller, then *EFI_UNSUPPORTED* is returned. The set of supported attributes for the PCI controller can be found by calling :ref:`efi-pci-io-protocol-GetBarAttributes` .
 
-If either *Offset* or *Length* is *NULL* then *EFI_INVALID_PARAMETER* is returned. 
+If either *Offset* or *Length* is *NULL* then *EFI_INVALID_PARAMETER* is returned.
 
 If there are not enough resources available to set the attributes, then *EFI_OUT_OF_RESOURCES* is returned.
 
@@ -3571,16 +3565,16 @@ If there are not enough resources available to set the attributes, then *EFI_OUT
 
 .. _pci-device-paths:
 
-PCI Device Paths  
+PCI Device Paths
 ################
 
-An `EFI_PCI_IO_PROTOCOL`_  must be installed on a handle for its services to be available to PCI device drivers. In addition to the *EFI_PCI_IO_PROTOCOL* , an :ref:`efi-device-path-protocol`  must also be installed on the same handle (see chapter 9). 
+An `EFI_PCI_IO_PROTOCOL`_  must be installed on a handle for its services to be available to PCI device drivers. In addition to the *EFI_PCI_IO_PROTOCOL* , an :ref:`efi-device-path-protocol`  must also be installed on the same handle (see chapter 9).
 
 .. TODO check chapter reference above
 
-Typically, an ACPI Device Path Node is used to describe a PCI Root Bridge. Depending on the bus hierarchy in the system, additional device path nodes may precede this ACPI Device Path Node. A PCI device path is described with PCI Device Path Nodes. There will be one PCI Device Path node for the PCI controller itself, and one PCI Device Path Node for each PCI to PCI Bridge that is between the PCI controller and the PCI Root Bridge. 
+Typically, an ACPI Device Path Node is used to describe a PCI Root Bridge. Depending on the bus hierarchy in the system, additional device path nodes may precede this ACPI Device Path Node. A PCI device path is described with PCI Device Path Nodes. There will be one PCI Device Path node for the PCI controller itself, and one PCI Device Path Node for each PCI to PCI Bridge that is between the PCI controller and the PCI Root Bridge.
 
-Table :ref:`pci-device-7-function-0-on-pci-root-bridge-0` shows an example device path for a PCI controller that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node, a PCI Device Path Node, and a Device Path End Structure. The  _HID and  _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is: 
+Table :ref:`pci-device-7-function-0-on-pci-root-bridge-0` shows an example device path for a PCI controller that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node, a PCI Device Path Node, and a Device Path End Structure. The  _HID and  _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is:
 
 
 .. code-block::
@@ -3651,13 +3645,12 @@ Table :ref:`pci-device-7-function-0-on-pci-root-bridge-0` shows an example devic
      - Length - 0x04 bytes
 
 
-Table :ref:`pci-device-7-function-0-behind-pci-to-pcibridge` shows an example device path for a PCI controller that is located behind a PCI to PCI bridge at PCI device number 0x07 and PCI function 0x00. The PCI to PCI bridge is directly attached to a PCI root bridge, and it is at PCI device number 0x05 and PCI function 0x00. This device path consists of an ACPI Device Path Node, two PCI Device Path Nodes, and a Device Path End Structure. The  _HID and  _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is: 
+Table :ref:`pci-device-7-function-0-behind-pci-to-pcibridge` shows an example device path for a PCI controller that is located behind a PCI to PCI bridge at PCI device number 0x07 and PCI function 0x00. The PCI to PCI bridge is directly attached to a PCI root bridge, and it is at PCI device number 0x05 and PCI function 0x00. This device path consists of an ACPI Device Path Node, two PCI Device Path Nodes, and a Device Path End Structure. The  _HID and  _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is:
 
 
 .. code-block::
 
    ACPI(PNP0A03,0)/PCI(5,0)/PCI(7,0).
-
 
 
 .. list-table:: PCI Device 7, Function 0 behind PCI to PCI bridge
@@ -3788,8 +3781,6 @@ In addition to combinations of UEFI drivers with different processor binding, it
 It is also possible to place a application written to this specification in a PCI Option ROM. However, the PCI Bus Driver will ignore these images. The exact mechanism by which applications can be loaded and executed from a PCI Option ROM is outside the scope of this document.
 
 
-
-
 .. list-table:: Standard PCI Expansion ROM Header (Example from PCI Firmware Specification 3.0)
    :name: standard-pci-expansion-rom-header
    :widths: 5 5 5 30
@@ -3817,13 +3808,12 @@ It is also possible to place a application written to this specification in a PC
      - Pointer to PCIR Data Structure
 
 
-
 .. list-table:: PCI Expansion ROM Code Types (Example from PCI Firmware Specification 3.0)
    :widths: 15 75
    :name: pci-expansion-rom-code-types
    :class: longtable
 
-   * - **Code Type** 
+   * - **Code Type**
      - **Description**
    * - 0x00
      - IA-32, PC-AT compatible
@@ -3833,9 +3823,8 @@ It is also possible to place a application written to this specification in a PC
      - Hewlett-Packard PA RISC
    * - 0x03
      - EFI Image
-   * - 0x04-0xFF 
+   * - 0x04-0xFF
      - Reserved
-
 
 
 .. list-table:: EFI PCI Expansion ROM Header
@@ -3874,8 +3863,8 @@ It is also possible to place a application written to this specification in a PC
    * - 0x0c
      - 2
      - XX
-     - | Compression type  
-       | 0x0000 - The image is uncompressed  
+     - | Compression type
+       | 0x0000 - The image is uncompressed
        | 0x0001 - The image is compressed. See the UEFI Compression Algorithm and :ref:`appendix-h-compression-source-code`.
        | 0x0002 - 0xFFFF - Reserved
    * - 0x0e
@@ -3897,11 +3886,11 @@ It is also possible to place a application written to this specification in a PC
 PCI Bus Driver Responsibilities
 ###############################
 
-A PCI Bus Driver must scan a PCI Option ROM for PCI Device Drivers. If a PCI Option ROM is found during PCI Enumeration, then a copy of the PCI Option ROM is placed in a memory buffer. The PCI Bus Driver will use the memory copy of the PCI Option ROM to search for UEFI drivers after PCI Enumeration. The PCI Bus Driver will search the list of images in a PCI Option ROM for the ones that have a Code Type of 0x03 in the PCIR Data Structure, and a Signature of 0xEF1 in the EFI PCI Expansion ROM Header. Then, it will examine the Subsystem Type of the EFI PCI Expansion ROM Header. If the Subsystem Type is *IMAGE_SUBSYSTEM_EFI_BOOT_SERVICE_DRIVER* (11) or *IMAGE_SUBSYSTEM_EFI_RUNTIME_DRIVER* (12), then the PCI Bus Driver can load the PCI Device Driver from the PCI Option ROM. The Offset to EFI Image Header field of the EFI PCI Expansion ROM Header is used to get a pointer to the beginning of the PE/COFF image in the PCI Option ROM. The PE/COFF image may have been compressed using the UEFI Compression Algorithm. If it has been compressed, then the PCI Bus Driver must decompress the driver to a memory buffer. The Boot Service :ref:`efi_boot_services-loadimage`  can then be used to load the driver. All UEFI driver images discovered in the PCI Option ROM and meeting these requirements must be processed and loaded via *LoadImage()* . If the platform does not support the Machine Type of the driver, then *LoadImage()* may fail. 
+A PCI Bus Driver must scan a PCI Option ROM for PCI Device Drivers. If a PCI Option ROM is found during PCI Enumeration, then a copy of the PCI Option ROM is placed in a memory buffer. The PCI Bus Driver will use the memory copy of the PCI Option ROM to search for UEFI drivers after PCI Enumeration. The PCI Bus Driver will search the list of images in a PCI Option ROM for the ones that have a Code Type of 0x03 in the PCIR Data Structure, and a Signature of 0xEF1 in the EFI PCI Expansion ROM Header. Then, it will examine the Subsystem Type of the EFI PCI Expansion ROM Header. If the Subsystem Type is *IMAGE_SUBSYSTEM_EFI_BOOT_SERVICE_DRIVER* (11) or *IMAGE_SUBSYSTEM_EFI_RUNTIME_DRIVER* (12), then the PCI Bus Driver can load the PCI Device Driver from the PCI Option ROM. The Offset to EFI Image Header field of the EFI PCI Expansion ROM Header is used to get a pointer to the beginning of the PE/COFF image in the PCI Option ROM. The PE/COFF image may have been compressed using the UEFI Compression Algorithm. If it has been compressed, then the PCI Bus Driver must decompress the driver to a memory buffer. The Boot Service :ref:`efi_boot_services-loadimage`  can then be used to load the driver. All UEFI driver images discovered in the PCI Option ROM and meeting these requirements must be processed and loaded via *LoadImage()* . If the platform does not support the Machine Type of the driver, then *LoadImage()* may fail.
 
-It is the PCI Bus Driver's responsibility to verify that the Expansion ROM Header and PCIR Data Structure are valid. It is the responsibly of the Boot Service *LoadImage()* to verify that the PE/COFF image is valid. The Boot Service *LoadImage()* may fail for several reasons including a corrupt PE/COFF image or an unsupported Machine Type. 
+It is the PCI Bus Driver's responsibility to verify that the Expansion ROM Header and PCIR Data Structure are valid. It is the responsibly of the Boot Service *LoadImage()* to verify that the PE/COFF image is valid. The Boot Service *LoadImage()* may fail for several reasons including a corrupt PE/COFF image or an unsupported Machine Type.
 
-If a PCI Option ROM contains one or more UEFI images, then the PCI Bus Driver must install an instance of the *EFI_LOAD_FILE2_PROTOCOL* on the PCI controller handle. Then, when the PCI Bus Driver loads a PE/COFF image from a PCI Option ROM using the Boot Service *LoadImage()* , the PCI Bus Driver must provide the device path of the image being loaded. The device path of an image loaded from a PCI Option ROM must be the device path to the PCI Controller to which the PCI Option ROM is attached followed by a Relative Offset Range node. The Starting Offset field of the Relative Offset Range node must be the byte offset from the beginning of the PCI Option ROM to the beginning of the EFI Option ROM image, and the Ending Offset field of the Relative Offset Range node must be the byte offset from the beginning of the PCI Option ROM to the end of the EFI Option ROM image. The table below shows an example device path for an EFI driver loaded from a PCI Option ROM. The EFI Driver starts at offset 0x8000 into the PCI Option ROM and is 0x2000 bytes long. The shorthand notation for this device path is: 
+If a PCI Option ROM contains one or more UEFI images, then the PCI Bus Driver must install an instance of the *EFI_LOAD_FILE2_PROTOCOL* on the PCI controller handle. Then, when the PCI Bus Driver loads a PE/COFF image from a PCI Option ROM using the Boot Service *LoadImage()* , the PCI Bus Driver must provide the device path of the image being loaded. The device path of an image loaded from a PCI Option ROM must be the device path to the PCI Controller to which the PCI Option ROM is attached followed by a Relative Offset Range node. The Starting Offset field of the Relative Offset Range node must be the byte offset from the beginning of the PCI Option ROM to the beginning of the EFI Option ROM image, and the Ending Offset field of the Relative Offset Range node must be the byte offset from the beginning of the PCI Option ROM to the end of the EFI Option ROM image. The table below shows an example device path for an EFI driver loaded from a PCI Option ROM. The EFI Driver starts at offset 0x8000 into the PCI Option ROM and is 0x2000 bytes long. The shorthand notation for this device path is:
 
 
 .. code-block::
@@ -3909,8 +3898,7 @@ If a PCI Option ROM contains one or more UEFI images, then the PCI Bus Driver mu
    PciRoot(0)/PCI(5,0)/PCI(7,0)/ Offset(0x8000,0x9FFF)
 
 
-
-.. list-table:: Device Path for an EFI Driver loaded from PCIO ption ROM
+.. list-table:: Device Path for an EFI Driver loaded from PCIO Option ROM
    :name: device-path-for-an-efi-driver-loaded-from-pci-option-rom
    :widths: 5 5 5 30
    :class: longtable
@@ -4043,25 +4031,21 @@ Figures :ref:`signed-and-compressed-pci-driver-image-flow` and :ref:`signed-and-
    Signed and Compressed PCI Driver Image Flow
 
 
-
 .. figure:: Images/Protocols_PCI_Bus_Support-18.png
    :width: 60%
    :name:  signed-and-compressed-pci-driver-image-layout
 
-   Signed and Compressed PCI Driver Image Layout 
-
+   Signed and Compressed PCI Driver Image Layout
 
 
 Figure :ref:`signed-but-not-compressed-pci-driver-image-flow` and Figure :ref:`signed-and-uncompressed-pci-driver-image-layout` show a signed but not compressed flow chart and a signed and uncompressed PCI device driver image layout, respectively.
 
 
-
 .. figure:: Images/Protocols_PCI_Bus_Support-19.png
-   :width: 60% 
+   :width: 60%
    :name: Signed-but-not-Compressed-PCI-Driver-Image-Flow
 
    Signed but not Compressed PCI Driver Image Flow
-
 
 
 .. figure:: Images/Protocols_PCI_Bus_Support-20.png
@@ -4072,8 +4056,6 @@ Figure :ref:`signed-but-not-compressed-pci-driver-image-flow` and Figure :ref:`s
 
 
 The field values for the EFI PCI Expansion ROM Header and the PCIR Data Structure would be as follows in this recommended PCI Driver image layout. An image must start at a 512-byte boundary, and the end of the image must be padded to the next 512-byte boundary.
-
-
 
 
 .. list-table:: Recommended PCI Device Driver Layout
@@ -4103,35 +4085,35 @@ The field values for the EFI PCI Expansion ROM Header and the PCIR Data Structur
      - Signature from EFI image header
    * - 0x08
      - 2
-     - | XX 
-       | 0x0B 
+     - | XX
+       | 0x0B
        | 0x0C
      - | Subsystem Value from the PCI Driver's PE/COFF Image Header
-       | Subsystem Value for an EFI Boot Service Driver 
+       | Subsystem Value for an EFI Boot Service Driver
        | Subsystem Value for an EFI Runtime Driver
    * - 0x0a
      - 2
-     - | XX 
-       | 0x014C 
-       | 0x0200 
-       | 0x0EBC 
-       | 0x8664  
-       | 0x01c2  
+     - | XX
+       | 0x014C
+       | 0x0200
+       | 0x0EBC
+       | 0x8664
+       | 0x01c2
        | 0xAA64
-     - | Machine type from the PCI Driver's PE/COFF Image Header 
-       | IA-32 Machine Type 
-       | Itanium processor type 
-       | EFI Byte Code (EBC) Machine Type 
-       | X64 Machine Type  
-       | ARM Machine Type  
+     - | Machine type from the PCI Driver's PE/COFF Image Header
+       | IA-32 Machine Type
+       | Itanium processor type
+       | EFI Byte Code (EBC) Machine Type
+       | X64 Machine Type
+       | ARM Machine Type
        | ARM 64-bit Machine Type
    * - 0x0C
      - 2
-     - | XXXX 
-       | 0x0000 
+     - | XXXX
+       | 0x0000
        | 0x0001
-     - | Compression Type 
-       | Uncompressed 
+     - | Compression Type
+       | Uncompressed
        | Compressed following the UEFI Compression Algorithm *.*
    * - 0x0E
      - 8
@@ -4193,8 +4175,8 @@ The field values for the EFI PCI Expansion ROM Header and the PCIR Data Structur
      - 1
      - XX
      - Indicator. Bit 7 clear means another image follows. Bit 7 set means that this image is the last image in the PCI Option ROM. Bits 0-6 are reserved.
-   * - 
-     - 
+   * -
+     -
      - 0x00 0x80
      - Additional images follow this image in the PCI Option ROM This image is the last image in the PCI Option ROM
    * - 0x32

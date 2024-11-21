@@ -1494,7 +1494,7 @@ This opcode must be the first one in a dependency expression.
 .. _delivering-capsules-containing-updates-to-firmware-management-protocol:
 
 Delivering Capsules Containing Updates to Firmware Management Protocol
----------------------------------------------------------------------
+----------------------------------------------------------------------
 
 
 **Summary**

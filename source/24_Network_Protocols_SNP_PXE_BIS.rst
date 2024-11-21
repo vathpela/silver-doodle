@@ -5341,7 +5341,7 @@ The server acknowledges the IP address by sending DHCP ACK packet to the client.
 .. _message-exchange-between-uefi-client-and-dhcp-server-not-using-dhcp-client-extensions:
 
 Message exchange between UEFI Client and DHCP server not using DHCP Client Extensions
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 In a home environment, because the Boot URI Information will not be provided by the DHCP Offers, we need other channels to provide this information. The implementation suggestion is provisioning this information by OEM or input by end user through Setup Options, henceforth, the UEFI Boot Client already know the Boot URI before contacting the DHCP server. 
 
@@ -5369,19 +5369,19 @@ In the HTTP Boot scenario, HTTP GET message is used to get image from the Web se
 .. _concept-of-message-exchange-in-http-boot-scenario-ipv6:
 
 Concept of Message Exchange in HTTP Boot scenario (IPv6)
-#########################################################
+########################################################
 
 
 .. _message-exchange-between-efi-client-and-dhcpv6-server-with-dhcp-client-extensions:
 
 Message exchange between EFI Client and DHCPv6 server with DHCP Client extensions
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$%%$$$$$
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 .. _client-multicast-a-dhcpv6-solicit-message-to-the-standard-dhcpv6-port-547:
 
 Client multicast a DHCPv6 Solicit message to the standard DHCPv6 port (547)
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Besides the options required for address auto-configuration, option field in this packet also contains the following:
 
@@ -5436,13 +5436,13 @@ This packet is the same with the DHCPv6 Solicit packet except for the message ty
 .. _server-unicast-the-dhcpv6-reply-to-acknowledge-the-client-ip-address-for-the-uefi-http-client:
 
 Server unicast the DHCPv6 Reply to acknowledge the Client IP address for the UEFI HTTP Client
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 .. _message-exchange-between-uefi-client-and-dhcpv6-server-not-using-dhcp-client-extensions:
 
 Message exchange between UEFI Client and DHCPv6 server not using DHCP Client Extensions
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 In a home environment, the Boot URI Information will not be provided by the DHCPv6 Offers, we need other channels to provide this information. Like what is described in :ref:`Message-exchange-between-UEFI-Client-and-DHCP-server-not-using-DHCP-Client-Extensions` , the implementation suggestion is provisioning this information by OEM or input by end user through Setup Options, henceforth, the UEFI Boot Client already know the Boot URI before contacting the DHCP server. 
 
@@ -5454,7 +5454,7 @@ In the case of a home environment without a DHCPv6 server, the above message exc
 .. _message-exchange-between-uefi-client-and-dns6-server:
 
 Message exchange between UEFI Client and DNS6 server
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The DNS Query/Reply for domain name resolution is the same process as described in  See `Message in DNS Query/Reply`_.
 

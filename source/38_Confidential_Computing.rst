@@ -1,7 +1,7 @@
 .. _confidential-computing:
 
 Confidential Computing
-======================
+=======================
 
 In confidential computing, a virtual firmware may support measurement and event log based upon the hardware Trusted Execution Environment (TEE) capability. We need way to provide the abstraction for the hardware TEEs, such as Intel Trust Domain Extension (TDX). This document describes the interface between virtual firmware and virtual guest OS.
 The interfaces defined in this document are optional. If the virtual firmware does not support hardware TEE based confidential computing, then the interfaces are not required. If the virtual firmware implements a virtual TPM, then the TCG defined event log, EFI_TCG2_PROTOCOL should be used, while the interfaces defined in this document should not be published.
@@ -13,7 +13,7 @@ Virtual Platform CC Event Log
 -----------------------------
 
 If a virtual firmware with confidential computing (CC) capability supports measurement and an event is created, virtual firmware should report the event log with the same data structure in TCG Platform Firmware Profile (PFP) specification with EFI_TCG2_EVENT_LOG_FORMAT_TCG_2 format.
-The index created by the virtual firmware in the event log should be the index for the confidential computing (CC) measurement register. It is CC vendor specific.
+The index created by the virtual firmware in the event log should be the index for the confidential computing (CC) measurement register. It is CC vendor specific. 
 
 
 .. _efi-cc-measurement-protocol:
@@ -27,7 +27,7 @@ If a virtual firmware with confidential computing (CC) capability supports measu
 .. _efi_cc_measurement_protocol:
 
 EFI_CC_MEASUREMENT_PROTOCOL
-###########################
+############################
 
 **Summary**
 
@@ -37,10 +37,10 @@ This protocol abstracts the confidential computing (CC) measurement operation in
 
 ::
 
-  #define EFI_CC_MEASUREMENT_PROTOCOL_GUID \
+  #define EFI_CC_MEASUREMENT_PROTOCOL_GUID \ 
   {0x96751a3d, 0x72f4, 0x41a6, {0xa7, 0x94, 0xed, 0x5d, 0xe, 0x67, 0xae, 0x6b }}
   Protocol Interface Structure
-  typedef struct _EFI_CC_MEASUREMENT_PROTOCOL {
+  typedef struct _EFI_CC_MEASUREMENT_PROTOCOL { 
     EFI_CC_GET_CAPABILITY          GetCapability;
     EFI_CC_GET_EVENT_LOG           GetEventLog;
     EFI_CC_HASH_LOG_EXTEND_EVENT   HashLogExtendEvent;
@@ -70,8 +70,9 @@ Provide callers information on TPM PCR to CC measurement register (MR) mapping. 
 The EFI_CC_MEASUREMENT_PROTOCOL is used to abstract the CC measurement related action in CC UEFI guest environment.
 
 
+
 EFI_CC_MEASUREMENT_PROTOCOL.GetCapability
-#########################################
+##########################################
 
 **Summary**
 
@@ -106,7 +107,7 @@ This function provides protocol capability information and state information.
 
 .. list-table::
    :widths: 35 70
-   :class: longtable
+   :class: longtable 
 
    * - EFI_SUCCESS
      - | Operation completed successfully.
@@ -150,28 +151,28 @@ This function provides protocol capability information and state information.
     // Bitmap of supported event log formats
     //
     EFI_CC_EVENT_LOG_BITMAP          SupportedEventLogs;
-
+  
     //
     // Indicate CC type
     //
     EFI_CC_TYPE                      CcType;
   } EFI_CC_BOOT_SERVICE_CAPABILITY;
-
+  
   typedef struct {
     UINT8 Major;
     UINT8 Minor;
   } EFI_CC_VERSION;
-
+  
   typedef UINT32     EFI_CC_EVENT_LOG_BITMAP;
   typedef UINT32     EFI_CC_EVENT_ALGORITHM_BITMAP;
-
+  
   #define EFI_CC_BOOT_HASH_ALG_SHA384     0x00000004
-
+  
   typedef struct {
     UINT8 Type;
     UINT8 SubType;
   } EFI_CC_TYPE;
-
+  
   #define EFI_CC_TYPE_NONE 0
   // 1~0xFF: CC vendor specific. Please refer to 38.4
 
@@ -179,7 +180,7 @@ This function provides protocol capability information and state information.
 .. _efi_cc_protocol-geteventlog:
 
 EFI_CC_PROTOCOL.GetEventLog
-###########################
+############################
 
 **Summary**
 
@@ -229,7 +230,7 @@ This function allows a caller to retrieve the address of a given event log and i
 
 .. list-table::
    :widths: 35 70
-   :class: longtable
+   :class: longtable 
 
    * - EFI_SUCCESS
      - Operation completed successfully.
@@ -241,14 +242,14 @@ This function allows a caller to retrieve the address of a given event log and i
 ::
 
   typedef UINT32                          EFI_CC_EVENT_LOG_FORMAT;
-
+  
   #define EFI_CC_EVENT_LOG_FORMAT_TCG_2   0x00000002
 
 
 .. _efi_cc_measurement_protocol-haslogextendevent:
 
 EFI_CC_MEASUREMENT_PROTOCOL.HashLogExtendEvent
-##############################################
+###############################################
 
 **Summary**
 
@@ -298,7 +299,7 @@ This function provides callers with an opportunity to extend and optionally log 
 
 .. list-table::
    :widths: 35 70
-   :class: longtable
+   :class: longtable 
 
    * - EFI_SUCCESS
      - Operation completed successfully.
@@ -320,17 +321,17 @@ This function provides callers with an opportunity to extend and optionally log 
   // but not logged.
   //
   #define EFI_CC_FLAG_EXTEND_ONLY    0x0000000000000001
-
+  
   //
   // This bit shall be set when the intent is to measure
   // a PE/COFF image.
   //
   #define EFI_CC_FLAG_PE_COFF_IMAGE  0x0000000000000010
-
-  typedef UINT32 EFI_CC_MR_INDEX;
-
+  
+  typedef UINT32 EFI_CC_MR_INDEX; 
+  
   #pragma pack(1)
-
+  
   typedef struct {
     //
     // Size of the event header itself.
@@ -351,7 +352,7 @@ This function provides callers with an opportunity to extend and optionally log 
     //
     UINT32            EventType;
   } EFI_CC_EVENT_HEADER;
-
+  
   typedef struct {
     //
     // Total size of the event including the Size component,
@@ -361,14 +362,14 @@ This function provides callers with an opportunity to extend and optionally log 
     EFI_CC_EVENT_HEADER   Header;
     UINT8                 Event[1];
   } EFI_CC_EVENT;
-
+  
   #pragma pack()
 
 
 .. _efi_cc_measurement_protocol-mappcrtomrindex:
 
 EFI_CC_MEASUREMENT_PROTOCOL.MapPcrToMrIndex
-###########################################
+#############################################
 
 **Summary**
 
@@ -408,7 +409,7 @@ This function provides callers information on TPM PCR to CC measurement register
 
 .. list-table::
    :widths: 35 70
-   :class: longtable
+   :class: longtable 
 
    * - EFI_SUCCESS
      - Operation completed successfully.
@@ -432,16 +433,16 @@ This function provides callers information on TPM PCR to CC measurement register
 .. _efi-cc-final-events-table:
 
 EFI CC Final Events Table
--------------------------
+--------------------------
 
 All events generated after the invocation of GetEventLog SHALL be stored in an instance of an EFI_CONFIGURATION_TABLE named by the VendorGuid
 of EFI_CC_FINAL_EVENTS_TABLE_GUID. The associated table contents SHALL be referenced by the VendorTable of EFI_CC_FINAL_EVENTS_TABLE.
 
 ::
 
-  #define EFI_CC_FINAL_EVENTS_TABLE_GUID \
+  #define EFI_CC_FINAL_EVENTS_TABLE_GUID \ 
   {0xdd4a4648, 0x2de7, 0x4665, {0x96, 0x4d, 0x21, 0xd9, 0xef, 0x5f, 0xb4, 0x46}}
-
+  
   typedef struct {
     //
     // The version of this structure. It shall be set to 1.
@@ -456,10 +457,10 @@ of EFI_CC_FINAL_EVENTS_TABLE_GUID. The associated table contents SHALL be refere
     //
     //CC_EVENT              Event[1];
   } EFI_CC_FINAL_EVENTS_TABLE;
-
+  
 
   #pragma pack(1)
-
+  
   //
   // Crypto Agile Log Entry Format.
   // It is similar with TCG_PCR_EVENT2 except MrIndex.
@@ -471,24 +472,24 @@ of EFI_CC_FINAL_EVENTS_TABLE_GUID. The associated table contents SHALL be refere
     UINT32              EventSize;
     UINT8               Event[1];
   } CC_EVENT;
-
+  
   #pragma pack()
 
 
 .. _vendor-specific-information:
 
 Vendor Specific Information
----------------------------
+----------------------------
 
 Intel Trust Domain Extension
-############################
+##############################
 
 The following table shows the TPM PCR index mapping and CC event log measurement register index interpretation for Intel TDX, where MRTD means Trust Domain Measurement Register and RTMR means Runtime Measurement Register.
 
 .. list-table:: **Mapping for Intel TDX**
    :name: mapping-for-intel-tdx
    :widths: 10 20 20
-   :class: longtable
+   :class: longtable 
 
    * - **TPM PCR Index**
      - **CC Event Log Measurement Register Index**

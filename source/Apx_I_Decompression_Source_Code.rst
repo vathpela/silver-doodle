@@ -2,7 +2,8 @@
 .. _appendix-i-decompression-source-code-apx-i-decompression-source-code:
 
 Decompression Source Code
-=========================
+============================
+
 
 
 .. code-block::
@@ -195,9 +196,9 @@ Decompression Source Code
     if (ScratchSize < sizeof (SCRATCH_DATA)) {
     return EFI_INVALID_PARAMETER;
     }
-
+    
     Sd = (SCRATCH_DATA *)Scratch;
-
+    
     if (SrcSize < 8) {
     return EFI_INVALID_PARAMETER;
     }
@@ -436,7 +437,7 @@ Decompression Source Code
     if (Len <= TableBits) {
 
      for (i = Start[Len]; i < NextCode; i ++) {
-      Table[i] = Char;
+      Table[i] = Char;   
      }
 
    } else {
@@ -863,6 +864,6 @@ Decompression Source Code
       Sd->mBytesRemain --;
      }
     }
-
+   
     return;
    }

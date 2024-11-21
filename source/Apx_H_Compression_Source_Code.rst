@@ -1,7 +1,7 @@
 .. _appendix-h-compression-source-code:
 
 Compression Source Code
-=======================
+=========================
 
 
 .. code-block::
@@ -16,10 +16,10 @@ Compression Source Code
 
    Abstract:
 
-    Compression routine. The compression algorithm is a mixture of LZ77
-    and Huffman Coding. LZ77 transforms the source data into a sequence
-    of Original Characters and Pointers to repeated strings. This sequence
-    is further divided into Blocks and Huffman codings are applied to each Block.
+    Compression routine. The compression algorithm is a mixture of LZ77 
+    and Huffman Coding. LZ77 transforms the source data into a sequence 
+    of Original Characters and Pointers to repeated strings. This sequence 
+    is further divided into Blocks and Huffman codings are applied to each Block.    
 
    Revision History:
    --*/
@@ -124,7 +124,7 @@ Compression Source Code
    STATIC
    VOID
    GetNextMatch (
-     );
+     ); 
 
    STATIC
    EFI_STATUS
@@ -255,9 +255,9 @@ Compression Source Code
    STATIC UINT32 mCompSize, mOrigSize;
 
    STATIC UINT16 *mFreq, *mSortPtr, mLenCnt[17], mLeft[2 * NC - 1], mRight[2 * NC - 1],
-          mCrcTable[UINT8_MAX + 1], mCFreq[2 * NC - 1], mCTable[4096], mCCode[NC],
+          mCrcTable[UINT8_MAX + 1], mCFreq[2 * NC - 1], mCTable[4096], mCCode[NC], 
           mPFreq[2 * NP - 1], mPTCode[NPT], mTFreq[2 * NT - 1];
-
+   
    STATIC NODE mPos, mMatchPos, mAvail, *mPosition, *mParent, *mPrev, *mNext = NULL;
 
 
@@ -284,7 +284,7 @@ Compression Source Code
      SrcBuffer - The buffer storing the source data
      SrcSize - The size of the source data
      DstBuffer - The buffer to store the compressed data
-     DstSize - On input, the size of DstBuffer; On output,
+     DstSize - On input, the size of DstBuffer; On output, 
                the size of the actual compressed data.
 
    Returns:
@@ -310,7 +310,7 @@ Compression Source Code
    mParent = NULL;
    mPrev = NULL;
    mNext = NULL;
-
+   
    mSrc = SrcBuffer;
    mSrcUpperLimit = mSrc + SrcSize;
    mDst = DstBuffer;
@@ -420,7 +420,7 @@ Compression Source Code
    mText = malloc (WNDSIZ * 2 + MAXMATCH);
    for (i = 0; i < WNDSIZ * 2 + MAXMATCH; i ++) {
     mText[i] = 0;
-   }
+   }  
    mLevel = malloc ((WNDSIZ + UINT8_MAX + 1) * sizeof(*mLevel));
    mChildCount = malloc ((WNDSIZ + UINT8_MAX + 1) *
    sizeof(*mChildCount));
@@ -428,7 +428,7 @@ Compression Source Code
    mParent = malloc (WNDSIZ * 2 * sizeof(*mParent));
    mPrev = malloc (WNDSIZ * 2 * sizeof(*mPrev));
    mNext = malloc ((MAX_HASH_VAL + 1) * sizeof(*mNext));
-
+   
    mBufSiz = 16 * 1024U;
    while ((mBuf = malloc(mBufSiz)) == NULL) {
     mBufSiz = (mBufSiz / 10U) * 9U;
@@ -510,7 +510,7 @@ Compression Source Code
     for (i = WNDSIZ; i <= WNDSIZ + UINT8_MAX; i++) {
       mLevel[i] = 1;
       mPosition[i] = NIL; /* sentinel */
-    }
+    }    
    for (i = WNDSIZ; i < WNDSIZ * 2; i++) {
     mParent[i] = NIL;
    }
@@ -536,9 +536,9 @@ Compression Source Code
    Routine Description:
 
     Find child node given the parent node and the edge character
-
+  
   Arguments:
-
+   
     q - the parent node
     c - the edge character
 
@@ -639,7 +639,7 @@ Compression Source Code
    Routine Description:
 
     Insert string info for current position into the String Info Log
-
+   
    Arguments: (VOID)
 
    Returns: (VOID)
@@ -1588,7 +1588,7 @@ Compression Source Code
    mSortPtr = CodeParm;
    MakeLen(k);
    MakeCode(NParm, LenParm, CodeParm);
-
+   
     //
     // return root
     //

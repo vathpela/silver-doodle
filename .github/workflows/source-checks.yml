@@ -6,8 +6,8 @@ on:
     pull_request:
 
 jobs:
-    doctor-rst:
-        name: DOCtor-RST
+    source-check:
+        name: "Source check"
         runs-on: ubuntu-latest
         steps:
             - name: "Checkout code"

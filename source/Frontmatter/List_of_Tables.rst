@@ -1,12 +1,12 @@
 .. only:: html
 
-    List of Tables
-    ----------------
+	List of Tables
+	----------------
 
 
 .. only:: latex
 
-    **List of Tables**
+	**List of Tables**
 
 
 .. chapter 1
@@ -353,6 +353,7 @@
 - :numref:`animation-block-types` :ref:`animation-block-types`
 
 **Chapter 34**
+
 
 
 **Chapter 35**

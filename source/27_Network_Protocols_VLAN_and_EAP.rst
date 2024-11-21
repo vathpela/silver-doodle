@@ -2,7 +2,7 @@
 .. _network-protocols-vlan-eap-wi-fi-and-supplicant:
 
 Network Protocols — VLAN, EAP, Wi-Fi and Supplicant
-===================================================
+====================================================
 
 
 .. _vlan-configuration-protocol:
@@ -72,8 +72,8 @@ Create a VLAN device or modify the configuration parameter of an already-configu
 
 **Prototype**
 
-.. code-block::
-
+.. code-block:: 
+  
    typedef
    EFI_STATUS
    (EFIAPI * EFI_VLAN_CONFIG_SET) (
@@ -143,15 +143,15 @@ Find configuration information for specified VLAN or all configured VLANs.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_VLAN_CONFIG_FIND) (
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_VLAN_CONFIG_FIND) (  
      IN EFI_VLAN_CONFIG_PROTOCOL          *This,
-     IN UINT16                            *VlanId, OPTIONAL
-     OUT UINT16                           *NumberOfVlan,
-     OUT EFI_VLAN_FIND_DATA               **Entries
+     IN UINT16                            *VlanId, OPTIONAL  
+     OUT UINT16                           *NumberOfVlan,  
+     OUT EFI_VLAN_FIND_DATA               **Entries 
      );
 
 
@@ -177,8 +177,8 @@ The *Find()* function is used to find the configuration information for matching
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //**********************************************
    // EFI_VLAN_FIND_DATA
    //**********************************************
@@ -214,7 +214,7 @@ Priority
 .. _efi-vlan-config-protocol-remove:
 
 EFI_VLAN_CONFIG_PROTOCOL.Remove()
-#################################
+##################################
 
 
 **Summary**
@@ -224,15 +224,15 @@ Remove the configured VLAN device
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI * EFI_VLAN_CONFIG_REMOVE) (
-     IN EFI_VLAN_CONFIG_PROTOCOL             *This,
-     IN UINT16                               VlanId
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI * EFI_VLAN_CONFIG_REMOVE) (  
+     IN EFI_VLAN_CONFIG_PROTOCOL             *This,  
+     IN UINT16                               VlanId  
      );
-
+  
 **Parameters**
 
 This
@@ -317,10 +317,10 @@ RegisterAuthMethod
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //
-   // Type for the identification number assigned to the Port by the
+   // Type for the identification number assigned to the Port by the 
    // System in which the Port resides.
    //
    typedef VOID * EFI_PORT_HANDLE;
@@ -339,13 +339,13 @@ Set the desired EAP authentication method for the Port.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_SET_DESIRED_AUTHENTICATION_METHOD) (
-     IN struct _EFI_EAP_PROTOCOL          *This,
-     IN UINT8                             EapAuthType
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_SET_DESIRED_AUTHENTICATION_METHOD) (  
+     IN struct _EFI_EAP_PROTOCOL          *This,  
+     IN UINT8                             EapAuthType  
      );
 
 
@@ -360,8 +360,8 @@ EapAuthType
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //
    // EAP Authentication Method Type (RFC 3748)
    //
@@ -403,14 +403,14 @@ Register an EAP authentication method.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_REGISTER_AUTHENTICATION_METHOD) (
-     IN struct _EFI_EAP_PROTOCOL          *This,
-     IN UINT8                             EapAuthType,
-     IN EFI_EAP_BUILD_RESPONSE_PACKET     Handler
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_REGISTER_AUTHENTICATION_METHOD) (  
+     IN struct _EFI_EAP_PROTOCOL          *This,  
+     IN UINT8                             EapAuthType,  
+     IN EFI_EAP_BUILD_RESPONSE_PACKET     Handler  
      );
 
 
@@ -428,30 +428,31 @@ Handler
 
 **Related Definitions**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_BUILD_RESPONSE_PACKET) (
-     IN EFI_PORT_HANDLE         PortNumber
-     IN UINT8                   *RequestBuffer,
-     IN UINTN                   RequestSize,
-     IN UINT8                   *Buffer,
-     IN OUT UINTN               *BufferSize
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_BUILD_RESPONSE_PACKET) (  
+     IN EFI_PORT_HANDLE         PortNumber  
+     IN UINT8                   *RequestBuffer,  
+     IN UINTN                   RequestSize,  
+     IN UINT8                   *Buffer,  
+     IN OUT UINTN               *BufferSize  
      );
+  
 
 
-Routine Description:
+Routine Description: 
   Build EAP response packet in response to the EAP request packet   specified by (RequestBuffer, RequestSize).
 
-Arguments
+Arguments 
   | PortNumber — Specified the Port where the EAP request packet comes.
   | RequestBuffer — Pointer to the most recently received EAP-Request packet.
-  | RequestSize — Packet size in bytes for the most recently received EAP-Request packet.
+  | RequestSize — Packet size in bytes for the most recently received EAP-Request packet. 
   | Buffer — Pointer to the buffer to hold the built packet.
-  | BufferSize — Pointer to the buffer size in bytes. On input, it is the
-  | buffer size provided by the caller. On output, it is the buffer size
-  | in fact needed to contain the packet.
+  | BufferSize — Pointer to the buffer size in bytes. On input, it is the 
+  | buffer size provided by the caller. On output, it is the buffer size 
+  | in fact needed to contain the packet. 
 
 Returns:
   EFI_SUCCESS — The required EAP response packet is built successfully.  Others — Failures are encountered during the packet building process.
@@ -459,9 +460,9 @@ Returns:
 
 **Description**
 
-The *RegisterAuthMethod()* function registers the user provided EAP authentication method, the type of which is *EapAuthType* and the handler of which is *Handler.*
+The *RegisterAuthMethod()* function registers the user provided EAP authentication method, the type of which is *EapAuthType* and the handler of which is *Handler.* 
 
-If *EapAuthType* is an invalid EAP authentication type, then *EFI_INVALID_PARAMETER* is returned.
+If *EapAuthType* is an invalid EAP authentication type, then *EFI_INVALID_PARAMETER* is returned. 
 
 If there is not enough system memory to perform the registration, then *EFI_OUT_OF_RESOURCES* is returned.
 
@@ -569,14 +570,14 @@ Read the system configuration information associated with the Port.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_GET_SYSTEM_CONFIGURATION) (
-     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL  *This,
-     OUT BOOLEAN                             *SystemAuthControl,
-     OUT EFI_EAPOL_PORT_INFO                 *PortInfo OPTIONAL
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_GET_SYSTEM_CONFIGURATION) (  
+     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL  *This,  
+     OUT BOOLEAN                             *SystemAuthControl,  
+     OUT EFI_EAPOL_PORT_INFO                 *PortInfo OPTIONAL  
      );
 
 
@@ -594,20 +595,20 @@ PortInfo
 
 **Related Definitions**
 
-.. code-block::
+.. code-block:: 
+  
+   //  
+   // PAE Capabilities  
+   //  
+   #define PAE_SUPPORT_AUTHENTICATOR   0x01  
+   #define PAE_SUPPORT_SUPPLICANT      0x02  
 
-   //
-   // PAE Capabilities
-   //
-   #define PAE_SUPPORT_AUTHENTICATOR   0x01
-   #define PAE_SUPPORT_SUPPLICANT      0x02
-
-   typedef struct _EFI_EAPOL_PORT_INFO {
-     EFI_PORT_HANDLE                   PortNumber;
-     UINT8                             ProtocolVersion;
-     UINT8                             PaeCapabilities;
+   typedef struct _EFI_EAPOL_PORT_INFO {  
+     EFI_PORT_HANDLE                   PortNumber;  
+     UINT8                             ProtocolVersion;  
+     UINT8                             PaeCapabilities;  
    }   EFI_EAPOL_PORT_INFO;
-
+  
 
 PortNumber
   The identification number assigned to the Port by the System   in which the Port resides.
@@ -621,7 +622,7 @@ PaeCapabilities
 
 **Description**
 
-The *GetSystemConfiguration()* function reads the system configuration information associated with the Port, including the value of the SystemAuthControl parameter of the System is returned in *SystemAuthControl* and the Port’s information is returned in the buffer pointed to by PortInfo. The Port’s information is optional. If P *ortInfo* is *NULL,* then reading the Port’s information is ignored.
+The *GetSystemConfiguration()* function reads the system configuration information associated with the Port, including the value of the SystemAuthControl parameter of the System is returned in *SystemAuthControl* and the Port’s information is returned in the buffer pointed to by PortInfo. The Port’s information is optional. If P *ortInfo* is *NULL,* then reading the Port’s information is ignored. 
 
 If *SystemAuthControl* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
@@ -651,13 +652,13 @@ Set the system configuration information associated with the Port.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_SET_SYSTEM_CONFIGURATION) (
-     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL    *This,
-     IN BOOLEAN                                SystemAuthControl
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_SET_SYSTEM_CONFIGURATION) (  
+     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL    *This,  
+     IN BOOLEAN                                SystemAuthControl  
      );
 
 
@@ -697,12 +698,12 @@ Cause the EAPOL state machines for the Port to be initialized.
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_INITIALIZE_PORT) (
-     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL  *This
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_INITIALIZE_PORT) (  
+     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL  *This  
      );
 
 
@@ -722,7 +723,7 @@ The InitializePort() function causes the EAPOL state machines for the Port.
 .. list-table::
    :widths: 35 70
 
-   * - EFI_SUCCESS
+   * - EFI_SUCCESS 
      - The Port is initialized successfully.
 
 
@@ -739,12 +740,12 @@ Notify the EAPOL state machines for the Port that the user of the System has log
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_USER_LOGON) (
-     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL     *This,
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_USER_LOGON) (  
+     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL     *This,  
      );
 
 
@@ -764,7 +765,7 @@ The UserLogon() function notifies the EAPOL state machines for the Port.
 .. list-table::
    :widths: 35 70
 
-   * - EFI_SUCCESS
+   * - EFI_SUCCESS 
      - The Port is notified successfully.
 
 
@@ -781,12 +782,12 @@ Notify the EAPOL state machines for the Port that the user of the System has log
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_USER_LOGOFF) (
-     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL  *This,
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_USER_LOGOFF) (  
+     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL  *This,  
      );
 
 
@@ -806,7 +807,7 @@ The UserLogoff() function notifies the EAPOL state machines for the Port.
 .. list-table::
    :widths: 35 70
 
-   * - EFI_SUCCESS
+   * - EFI_SUCCESS 
      - The Port is notified successfully.
 
 
@@ -823,14 +824,14 @@ Read the status of the Supplicant PAE state machine for the Port, including the 
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_GET_SUPPLICANT_STATUS) (
-     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL           *This,
-     OUT EFI_EAPOL_SUPPLICANT_PAE_STATE               *CurrentState,
-     IN OUT EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION    *Configuration OPTIONAL
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_GET_SUPPLICANT_STATUS) (  
+     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL           *This,  
+     OUT EFI_EAPOL_SUPPLICANT_PAE_STATE               *CurrentState,  
+     IN OUT EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION    *Configuration OPTIONAL  
      );
 
 
@@ -848,54 +849,54 @@ Configuration
 
 **Related Definitions**
 
-.. code-block::
-
-   //
-   // Supplicant PAE state machine (IEEE Std 802.1X Section 8.5.10)
-   //
-   typedef enum _EFI_EAPOL_SUPPLICANT_PAE_STATE {
-     Logoff,
-     Disconnected,
-     Connecting,
-     Acquired,
-     Authenticating,
+.. code-block:: 
+  
+   //  
+   // Supplicant PAE state machine (IEEE Std 802.1X Section 8.5.10)  
+   //  
+   typedef enum _EFI_EAPOL_SUPPLICANT_PAE_STATE {  
+     Logoff,  
+     Disconnected,  
+     Connecting,  
+     Acquired,  
+     Authenticating,  
      Held,
-     Authenticated,
-     MaxSupplicantPaeState
+     Authenticated,  
+     MaxSupplicantPaeState  
    }   EFI_EAPOL_SUPPLICANT_PAE_STATE;
 
-   //
-   // Definitions for ValidFieldMask
-   //
-   #define AUTH_PERIOD_FIELD_VALID      0x01
-   #define HELD_PERIOD_FIELD_VALID      0x02
-   #define START_PERIOD_FIELD_VALID     0x04
-   #define MAX_START_FIELD_VALID        0x08
+   //  
+   // Definitions for ValidFieldMask  
+   //  
+   #define AUTH_PERIOD_FIELD_VALID      0x01  
+   #define HELD_PERIOD_FIELD_VALID      0x02  
+   #define START_PERIOD_FIELD_VALID     0x04  
+   #define MAX_START_FIELD_VALID        0x08  
 
-   typedef struct _EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION {
-     UINT8                              ValidFieldMask;
-     UINTN                              AuthPeriod;
-     UINTN                              HeldPeriod;
-     UINTN                              StartPeriod;
-     UINTN                              MaxStart;
+   typedef struct _EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION {  
+     UINT8                              ValidFieldMask;  
+     UINTN                              AuthPeriod;  
+     UINTN                              HeldPeriod;  
+     UINTN                              StartPeriod;  
+     UINTN                              MaxStart;  
    }   EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION;
 
-
+  
 ValidFieldMask
     Indicates which of the following fields are valid.
-AuthPeriod
+AuthPeriod        
     The initial value for the authWhile timer. Its default value is 30 s.
-HeldPeriod
+HeldPeriod        
    The initial value for the heldWhile timer. Its default value is 60 s.
-StartPeriod
+StartPeriod       
     The initial value for the startWhen timer. Its default value is 30 s.
-MaxStart
+MaxStart          
     The maximum number of successive EAPOL-Start messages will be sent before the Supplicant assumes that there is no Authenticator present. Its default value is 3.
 
 
 **Description**
 
-The *GetSupplicantStatus()* function reads the status of the Supplicant PAE state machine for the Port, including the current state *CurrentState* and the configuration of the operational parameters *Configuration.* The configuration of the operational parameters is optional. If *Configuration* is *NULL,* then reading the configuration is ignored. The operational parameters in *Configuration* to be read can also be specified by *Configuration.* *ValidFieldMask.*
+The *GetSupplicantStatus()* function reads the status of the Supplicant PAE state machine for the Port, including the current state *CurrentState* and the configuration of the operational parameters *Configuration.* The configuration of the operational parameters is optional. If *Configuration* is *NULL,* then reading the configuration is ignored. The operational parameters in *Configuration* to be read can also be specified by *Configuration.* *ValidFieldMask.* 
 
 If *CurrentState* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
@@ -925,13 +926,13 @@ Set the configuration of the operational parameter of the Supplicant PAE state m
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_SET_SUPPLICANT_CONFIGURATION) (
-     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL        *This,
-     IN EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION     *Configuration
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_SET_SUPPLICANT_CONFIGURATION) (  
+     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL        *This,  
+     IN EFI_EAPOL_SUPPLICANT_PAE_CONFIGURATION     *Configuration  
      );
 
 
@@ -946,7 +947,7 @@ Configuration
 
 **Description**
 
-The SetSupplicantConfiguration() function sets the configuration of the operational parameter of the Supplicant PAE state machine for the Port to Configuration. The operational parameters in Configuration to be set can be specified by Configuration.ValidFieldMask.
+The SetSupplicantConfiguration() function sets the configuration of the operational parameter of the Supplicant PAE state machine for the Port to Configuration. The operational parameters in Configuration to be set can be specified by Configuration.ValidFieldMask. 
 
 If Configuration is NULL, then EFI_INVALID_PARAMETER is returned.
 
@@ -976,13 +977,13 @@ Read the statistical information regarding the operation of the Supplicant assoc
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_GET_SUPPLICANT_STATISTICS) (
-     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL        *This,
-     OUT EFI_EAPOL_SUPPLICANT_PAE_STATISTICS       *Statistics
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_GET_SUPPLICANT_STATISTICS) (  
+     IN struct _EFI_EAP_MANAGEMENT_PROTOCOL        *This,  
+     OUT EFI_EAPOL_SUPPLICANT_PAE_STATISTICS       *Statistics  
      );
 
 
@@ -990,32 +991,32 @@ Read the statistical information regarding the operation of the Supplicant assoc
 
 This
  A pointer to the *EFI_EAP_MANAGEMENT_PROTOCOL* instance that indicates the calling context. Type *EFI_EAP_MANAGEMENT_PROTOCOL* is defined in  `EAPManagement Protocol`_ .
-Statistics
+Statistics 
  Returns the statistical information regarding the operation of the Supplicant for the Port. Type *EFI_EAPOL_SUPPLICANT_PAE_STATISTICS* is defined in "Related Definitions".
 
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
+   //  
+   // Supplicant Statistics (IEEE Std 802.1X Section 9.5.2)  
    //
-   // Supplicant Statistics (IEEE Std 802.1X Section 9.5.2)
-   //
-   typedef struct _EFI_EAPOL_SUPPLICANT_PAE_STATISTICS {
-     UINTN  EapolFramesReceived;
-     UINTN  EapolFramesTransmitted;
-     UINTN  EapolStartFramesTransmitted;
-     UINTN  EapolLogoffFramesTransmitted;
-     UINTN  EapRespIdFramesTransmitted;
-     UINTN  EapResponseFramesTransmitted;
-     UINTN  EapReqIdFramesReceived;
-     UINTN  EapRequestFramesReceived;
-     UINTN  InvalidEapolFramesReceived;
-     UINTN  EapLengthErrorFramesReceived;
-     UINTN  LastEapolFrameVersion;
-     UINTN  LastEapolFrameSource;
+   typedef struct _EFI_EAPOL_SUPPLICANT_PAE_STATISTICS {  
+     UINTN  EapolFramesReceived;  
+     UINTN  EapolFramesTransmitted;  
+     UINTN  EapolStartFramesTransmitted;  
+     UINTN  EapolLogoffFramesTransmitted;  
+     UINTN  EapRespIdFramesTransmitted;  
+     UINTN  EapResponseFramesTransmitted;  
+     UINTN  EapReqIdFramesReceived;  
+     UINTN  EapRequestFramesReceived;  
+     UINTN  InvalidEapolFramesReceived;  
+     UINTN  EapLengthErrorFramesReceived;  
+     UINTN  LastEapolFrameVersion;  
+     UINTN  LastEapolFrameSource;  
    }   EFI_EAPOL_SUPPLICANT_PAE_STATISTICS;
-
+  
 EapolFramesReceived
   The number of EAPOL frames of any type that have been received by   this Supplicant.
 
@@ -1035,7 +1036,7 @@ EapResponseFramesTransmitted
   The number of valid EAP Response frames (other than Resp/Id frames)  that have been transmitted by this Supplicant.
 
 EapReqIdFramesReceived
-  The number of EAP Req/Id frames that have been received by this  Supplicant.
+  The number of EAP Req/Id frames that have been received by this  Supplicant. 
 
 EapRequestFramesReceived
   The number of EAP Request frames (other than Rq/Id frames)   that have been received by this Supplicant.
@@ -1129,16 +1130,16 @@ Return key generated through EAP process.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_GET_KEY)(
-     IN EFI_EAP_MANAGEMENT2_PROTOCOL   *This,
-     IN OUT UINT8                      *Msk,
-     IN OUT UINTN                      *MskSize,
-     IN OUT UINT8                      *Emsk,
-     IN OUT UINT8                      *EmskSize
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_GET_KEY)(  
+     IN EFI_EAP_MANAGEMENT2_PROTOCOL   *This,  
+     IN OUT UINT8                      *Msk,  
+     IN OUT UINTN                      *MskSize,  
+     IN OUT UINT8                      *Emsk,  
+     IN OUT UINT8                      *EmskSize  
      );
 
 
@@ -1243,16 +1244,16 @@ Set EAP configuration data.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_CONFIGURATION_SET_DATA)(
-     IN EFI_EAP_CONFIGURATION_PROTOCOL    *This,
-     IN EFI_EAP_TYPE                      EapType,
-     IN EFI_EAP_CONFIG_DATA_TYPE          DataType,
-     IN VOID                              *Data,
-     IN UINTN                             DataSize
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_CONFIGURATION_SET_DATA)(  
+     IN EFI_EAP_CONFIGURATION_PROTOCOL    *This,  
+     IN EFI_EAP_TYPE                      EapType,  
+     IN EFI_EAP_CONFIG_DATA_TYPE          DataType,  
+     IN VOID                              *Data,  
+     IN UINTN                             DataSize  
      );
 
 
@@ -1281,50 +1282,50 @@ The *SetData()* function sets EAP configuration to non-volatile storage or volat
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
+   //  
+   // Make sure it not conflict with any real EapTypeXXX  
    //
-   // Make sure it not conflict with any real EapTypeXXX
-   //
-   #define EFI_EAP_TYPE_ATTRIBUTE 0
+   #define EFI_EAP_TYPE_ATTRIBUTE 0  
 
-   typedef enum {
-     // EFI_EAP_TYPE_ATTRIBUTE
-     EfiEapConfigEapAuthMethod,
-     EfiEapConfigEapSupportedAuthMethod,
-     // EapTypeIdentity
-     EfiEapConfigIdentityString,
-     // EapTypeEAPTLS/EapTypePEAP
-     EfiEapConfigEapTlsCACert,
-     EfiEapConfigEapTlsClientCert,
-     EfiEapConfigEapTlsClientPrivateKeyFile,
-     EfiEapConfigEapTlsClientPrivateKeyFilePassword,\\
-     // ASCII format, Volatile
-     EfiEapConfigEapTlsCipherSuite,
-     EfiEapConfigEapTlsSupportedCipherSuite,
-     // EapTypeMSChapV2
-     EfiEapConfigEapMSChapV2Password, // UNICODE format, Volatile
-     // EapTypePEAP
+   typedef enum {  
+     // EFI_EAP_TYPE_ATTRIBUTE  
+     EfiEapConfigEapAuthMethod,  
+     EfiEapConfigEapSupportedAuthMethod,  
+     // EapTypeIdentity  
+     EfiEapConfigIdentityString,  
+     // EapTypeEAPTLS/EapTypePEAP  
+     EfiEapConfigEapTlsCACert,  
+     EfiEapConfigEapTlsClientCert,  
+     EfiEapConfigEapTlsClientPrivateKeyFile,  
+     EfiEapConfigEapTlsClientPrivateKeyFilePassword,\\  
+     // ASCII format, Volatile  
+     EfiEapConfigEapTlsCipherSuite,  
+     EfiEapConfigEapTlsSupportedCipherSuite,  
+     // EapTypeMSChapV2  
+     EfiEapConfigEapMSChapV2Password, // UNICODE format, Volatile  
+     // EapTypePEAP  
      EfiEapConfigEap2ndAuthMethod,
      // More...
-   } EFI_EAP_CONFIG_DATA_TYPE;
+   } EFI_EAP_CONFIG_DATA_TYPE;  
 
+   //  
+   // EFI_EAP_TYPE  
    //
-   // EFI_EAP_TYPE
-   //
-   typedef UINT8 EFI_EAP_TYPE;
-   #define EFI_EAP_TYPE_ATTRIBUTE     0
-   #define EFI_EAP_TYPE_IDENTITY      1
-   #define EFI_EAP_TYPE_NOTIFICATION  2
-   #define EFI_EAP_TYPE_NAK           3
-   #define EFI_EAP_TYPE_MD5CHALLENGE  4
-   #define EFI_EAP_TYPE_OTP           5
-   #define EFI_EAP_TYPE_GTC           6
-   #define EFI_EAP_TYPE_EAPTLS        13
-   #define EFI_EAP_TYPE_EAPSIM        18
-   #define EFI_EAP_TYPE_TTLS          21
-   #define EFI_EAP_TYPE_PEAP          25
-   #define EFI_EAP_TYPE_MSCHAPV2      26
+   typedef UINT8 EFI_EAP_TYPE;  
+   #define EFI_EAP_TYPE_ATTRIBUTE     0  
+   #define EFI_EAP_TYPE_IDENTITY      1  
+   #define EFI_EAP_TYPE_NOTIFICATION  2  
+   #define EFI_EAP_TYPE_NAK           3  
+   #define EFI_EAP_TYPE_MD5CHALLENGE  4  
+   #define EFI_EAP_TYPE_OTP           5  
+   #define EFI_EAP_TYPE_GTC           6  
+   #define EFI_EAP_TYPE_EAPTLS        13  
+   #define EFI_EAP_TYPE_EAPSIM        18  
+   #define EFI_EAP_TYPE_TTLS          21  
+   #define EFI_EAP_TYPE_PEAP          25  
+   #define EFI_EAP_TYPE_MSCHAPV2      26  
    #define EFI_EAP_TYPE_EAP_EXTENSION 33
    ......
 
@@ -1360,18 +1361,18 @@ Get EAP configuration data.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_EAP_CONFIGURATION_GET_DATA)(
-     IN EFI_EAP_CONFIGURATION_PROTOCOL      *This,
-     IN EFI_EAP_TYPE                         EapType,
-     IN EFI_EAP_CONFIG_DATA_TYPE             DataType,
-     IN OUT VOID                             *Data,
-     IN OUT UINTN                            *DataSize
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_EAP_CONFIGURATION_GET_DATA)(  
+     IN EFI_EAP_CONFIGURATION_PROTOCOL      *This,  
+     IN EFI_EAP_TYPE                         EapType,  
+     IN EFI_EAP_CONFIG_DATA_TYPE             DataType,  
+     IN OUT VOID                             *Data,  
+     IN OUT UINTN                            *DataSize  
      );
-
+  
 
 **Parameters**
 
@@ -1388,7 +1389,7 @@ Data
     Pointer to configuration data.
 
 DataSize
-    Total size of configuration data. On input, it means the size of *Data    * buffer. On output, it means the size of copied *Data* buffer if
+    Total size of configuration data. On input, it means the size of *Data    * buffer. On output, it means the size of copied *Data* buffer if 
     *EFI_SUCCESS,* and means the size of desired *Data* buffer if     *EFI_BUFFER_TOO_SMALL.*
 
 
@@ -1403,18 +1404,19 @@ The *GetData()* function gets EAP configuration.
    :widths: 35 70
    :class: longtable
 
-   * - EFI_SUCCESS
-     - The EAP configuration data is got successfully.
+   * - EFI_SUCCESS                        
+     - The EAP configuration data is got successfully.                     
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is TRUE:
-       | • *Data* is NULL.
-       | • *DataSize* is NULL.
+     - | One or more of the following conditions is TRUE:               
+       | • *Data* is NULL.               
+       | • *DataSize* is NULL.           
    * - EFI_UNSUPPORTED
-     - The *EapType* or *DataType* is unsupported.
+     - The *EapType* or *DataType* is unsupported.                      
    * - EFI_NOT_FOUND
-     - The EAP configuration data is not found.
+     - The EAP configuration data is not found.                            
    * - EFI_BUFFER_TOO_SMALL
-     - The buffer is too small to hold the buffer.
+     - The buffer is too small to hold the buffer.                      
+
 
 
 .. _efi-wireless-mac-connection-protocol:
@@ -1426,7 +1428,7 @@ EFI_WIRELESS_MAC_CONNECTION_PROTOCOL
 ####################################
 
 
-**Summary**
+**Summary** 
 
 This protocol provides management service interfaces of 802.11 MAC layer. It is used by network applications (and drivers) to establish wireless connection with an access point (AP).
 
@@ -1489,13 +1491,13 @@ Request a survey of potential BSSs that administrator can later elect to try to 
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_SCAN)(
-     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL       *This,
-     IN EFI_80211_SCAN_DATA_TOKEN                  *Data
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_SCAN)(  
+     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL       *This,  
+     IN EFI_80211_SCAN_DATA_TOKEN                  *Data  
      );
 
 
@@ -1515,18 +1517,18 @@ The *Scan()* function returns the description of the set of BSSs detected by the
 
 **Related Definitions**
 
-.. code-block::
-
-   //**********************************************
+.. code-block:: 
+  
+   //**********************************************  
    // EFI_80211_SCAN_DATA_TOKEN
    //**********************************************
-   typedef struct {
-     EFI_EVENT                   Event;
-     EFI_STATUS                  Status;
-     EFI_80211_SCAN_DATA         *Data;
-     EFI_80211_SCAN_RESULT_CODE  ResultCode;
-     EFI_80211_SCAN_RESULT       *Result;
-   }   EFI_80211_SCAN_DATA_TOKEN;
+   typedef struct {  
+     EFI_EVENT                   Event;  
+     EFI_STATUS                  Status;  
+     EFI_80211_SCAN_DATA         *Data;  
+     EFI_80211_SCAN_RESULT_CODE  ResultCode;  
+     EFI_80211_SCAN_RESULT       *Result;  
+   }   EFI_80211_SCAN_DATA_TOKEN;  
 
 Event
   This *Event* will be signaled after the *Status* field is updated by the EFI Wireless MAC Connection Protocol driver. The type of *Event* must be *EFI_NOTIFY_SIGNAL.*
@@ -1534,11 +1536,11 @@ Event
 Status
   Will be set to one of the following values:
 
-  | *EFI_SUCCESS*: Scan operation completed successfully.
+  | *EFI_SUCCESS*: Scan operation completed successfully. 
   | *EFI_NOT_FOUND*: Failed to find available BSS.
   | *EFI_DEVICE_ERROR*: An unexpected network or system error occurred.
   | *EFI_ACCESS_DENIED*: The scan operation is not completed due to some underlying hardware or software state.
-  | *EFI_NOT_READY*: The scan operation is started but not yet completed.
+  | *EFI_NOT_READY*: The scan operation is started but not yet completed. 
 
 Data
     Pointer to the scan data. Type *EFI_80211_SCAN_DATA* is defined below.
@@ -1547,11 +1549,11 @@ ResultCode
     Indicates the scan state. Type *EFI_80211_SCAN_RESULT_CODE* is defined below.
 
 Result
-    Indicates the scan result. It is caller’s responsibility to free this
+    Indicates the scan result. It is caller’s responsibility to free this 
     buffer. Type *EFI_80211_SCAN_RESULT* is defined below.
 
 The *EFI_80211_SCAN_DATA_TOKEN* structure is defined to support the process of determining the characteristics of the available BSSs. As input, the *Data* field must be filled in by the caller of EFI Wireless MAC Connection Protocol. After the scan operation completes, the EFI Wireless MAC Connection Protocol driver updates the *Status,* *ResultCode* and *Result* field and the *Event* is signaled.
-
+  
 
 .. code-block::
 
@@ -1623,7 +1625,7 @@ VendorSpecificInfo
      IeeeInfrastructureBSS,
      IeeeIndependentBSS,
      IeeeMeshBSS,
-     IeeeAnyBss
+     IeeeAnyBss 
    }  EFI_80211_BSS_TYPE;
 
 
@@ -1654,10 +1656,10 @@ The EFI_80211_MAC_ADDRESS is defined to record a 48-bit MAC address.
 Hdr
   Common header of an element. Type EFI_80211_ELEMENT_HEADER is defined below.
 
-RequestIDs
+RequestIDs  
   Start of elements that are requested to be included in the Probe   Response frame. The elements are listed in order of increasing   element ID.
 
-
+   
 .. code-block::
 
 
@@ -1674,7 +1676,7 @@ ElementID
    A unique element ID defined in IEEE 802.11 specification.
 Length
    Specifies the number of octets in the element body.
-
+   
 .. code-block::
 
    //**********************************************
@@ -1763,7 +1765,7 @@ VendorSpecificInfo
    // EFI_80211_BSS_DESCRIPTION
    //**********************************************
    typedef struct {
-     EFI_80211_MAC_ADDRESS *BSSId;
+     EFI_80211_MAC_ADDRESS *BSSId;  
      UINT8                         *SSId;
      UINT8                         SSIdLen;
      EFI_80211_BSS_TYPE            BSSType;
@@ -1794,7 +1796,7 @@ BeaconPeriod
    The beacon period in TU of the found BSS.
 Timestamp
    The timestamp of the received frame from the found BSS.
-CapabilityInfo
+CapabilityInfo 
    The advertised capabilities of the BSS.
 BSSBasicRateSet
    The set of data rates that shall be supported by all STAs that desire to join this BSS.
@@ -1802,8 +1804,8 @@ OperationalRateSet
    The set of data rates that the peer STA desires to use for communication within the BSS.
 Country
   The information required to identify the regulatory domain in which the peer STA is located. Type EFI_80211_ELEMENT_COUNTRY is defined below.
-RSN
-   The cipher suites and AKM suites supported in the BSS. Type
+RSN    
+   The cipher suites and AKM suites supported in the BSS. Type 
    EFI_80211_ELEMENT_RSN is defined below.
 RSSI
    Specifies the RSSI of the received frame.
@@ -1812,13 +1814,13 @@ RCPIMeasurement
 RSNIMeasurement
    Specifies the RSNI of the received frame.
 RequestedElements
-   Specifies the elements requested by the request element of the
+   Specifies the elements requested by the request element of the 
    Probe Request frame. This is an optional parameter and may be NULL.
 BSSMembershipSelectorSet
-   Specifies the BSS membership selectors that represent the set of
+   Specifies the BSS membership selectors that represent the set of 
    features that shall be supported by all STAs to join this BSS.
 ExtCapElement
-   Specifies the parameters within the Extended Capabilities element    that are supported by the MAC entity. This is an optional
+   Specifies the parameters within the Extended Capabilities element    that are supported by the MAC entity. This is an optional 
    parameter and may be NULL. Type EFI_80211_ELEMENT_EXT_CAP is defined below.
 
 
@@ -1868,9 +1870,9 @@ Operating
      UINT8                     NumOfChannels;
      UINT8                     MaxTxPowerLevel;
    }   EFI_80211_COUNTRY_TRIPLET_SUBBAND;
-
+     
 FirstChannelNum
-   Indicates the lowest channel number in the subband. It has a
+   Indicates the lowest channel number in the subband. It has a 
    positive integer value less than 201.
 
 NumOfChannels
@@ -1892,14 +1894,14 @@ MaxTxPowerLevel
    }   EFI_80211_COUNTRY_TRIPLET_OPERATE;
 
 OperatingExtId
-   Indicates the operating extension identifier. It has a positive
+   Indicates the operating extension identifier. It has a positive 
    integer value of 201 or greater.
 
 OperatingClass
    Index into a set of values for radio equipment set of rules.
 
 CoverageClass
-   Specifies an AirPropagationTime characteristics used in BSS
+   Specifies an AirPropagationTime characteristics used in BSS 
    operation. Refer the definition of an AirPropagationTime in IEEE 802.11 specification.
 
 .. code-block::
@@ -1916,7 +1918,7 @@ Hdr
    Common header of an element.
 
 Data
-   Points to RSN element. Type EFI_80211_ELEMENT_DATA_RSN is defined
+   Points to RSN element. Type EFI_80211_ELEMENT_DATA_RSN is defined 
    below. The size of a RSN element is limited to 255 octets.
 
 .. code-block::
@@ -1936,29 +1938,29 @@ Data
    //UINT8           PMKIDList [PMKIDCount][16];
    //UINT32          GroupManagementCipherSuite;
    } EFI_80211_ELEMENT_DATA_RSN;
-
+     
 Version
-   Indicates the version number of the RSNA protocol. Value 1 is
+   Indicates the version number of the RSNA protocol. Value 1 is 
    defined in current IEEE 802.11 specification.
 
 GroupDataCipherSuite
-   Specifies the cipher suite selector used by the BSS to protect
+   Specifies the cipher suite selector used by the BSS to protect 
    group address frames.
 
 PairwiseCipherSuiteCount
-   Indicates the number of pairwise cipher suite selectors that are
+   Indicates the number of pairwise cipher suite selectors that are 
    contained in PairwiseCipherSuiteList.
 
 PairwiseCipherSuiteList
-   Contains a series of cipher suite selectors that indicate the
+   Contains a series of cipher suite selectors that indicate the 
    pairwise cipher suites contained in this element.
 
 AKMSuiteCount
-   Indicates the number of AKM suite selectors that are contained in
+   Indicates the number of AKM suite selectors that are contained in 
    AKMSuiteList.
 
 AKMSuiteList
-   Contains a series of AKM suite selectors that indicate the AKM
+   Contains a series of AKM suite selectors that indicate the AKM 
    suites contained in this element.
 
 RSNCapabilities
@@ -1968,13 +1970,13 @@ PMKIDCount
    Indicates the number of PKMIDs in the PMKIDList.
 
 PMKIDList
-   Contains zero or more PKMIDs that the STA believes to be valid for
+   Contains zero or more PKMIDs that the STA believes to be valid for 
    the destination AP.
 
 GroupManagementCipherSuite
-   Specifies the cipher suite selector used by the BSS to protect
+   Specifies the cipher suite selector used by the BSS to protect 
    group addressed robust management frames.
-
+  
 
 .. code-block::
 
@@ -1990,8 +1992,8 @@ Hdr
    Common header of an element.
 
 Capabilities
-   Indicates the capabilities being advertised by the STA
-   transmitting the element. This is a bit field with variable
+   Indicates the capabilities being advertised by the STA 
+   transmitting the element. This is a bit field with variable 
    length. Refer to IEEE 802.11 specification for bit value.
 
 .. code-block::
@@ -2059,11 +2061,11 @@ Hdr
    Common header of an element.
 
 Indicator
-   Indicates the maximum number of BSSIDs in the multiple BSSID set.
+   Indicates the maximum number of BSSIDs in the multiple BSSID set. 
    When Indicator is set to n, 2n is the maximum number.
 
 SubElement
-   Contains zero or more sub-elements. Type EFI_80211_SUBELEMENT_INFO
+   Contains zero or more sub-elements. Type EFI_80211_SUBELEMENT_INFO 
    is defined below.
 
 .. code-block::
@@ -2078,7 +2080,7 @@ SubElement
    }   EFI_80211_SUBELEMENT_INFO;
 
 SubElementID
-   Indicates the unique identifier within the containing element or
+   Indicates the unique identifier within the containing element or 
    sub-element.
 
 Length
@@ -2120,13 +2122,13 @@ Request an association with a specified peer MAC entity that is within an AP.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_ASSOCIATE)(
-     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL         *This,
-     IN EFI_80211_ASSOCIATE_DATA_TOKEN               *Data
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_ASSOCIATE)(  
+     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL         *This,  
+     IN EFI_80211_ASSOCIATE_DATA_TOKEN               *Data  
      );
 
 
@@ -2146,8 +2148,8 @@ The *Associate()* function provides the capability for MAC layer to become assoc
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //**********************************************
    // EFI_80211_ASSOCIATE_DATA_TOKEN
    //**********************************************
@@ -2160,26 +2162,26 @@ The *Associate()* function provides the capability for MAC layer to become assoc
    } EFI_80211_ASSOCIATE_DATA_TOKEN;
 
 Event
-   This Event will be signaled after the Status field is updated by
-   the EFI Wireless MAC Connection Protocol driver. The type of Event
+   This Event will be signaled after the Status field is updated by 
+   the EFI Wireless MAC Connection Protocol driver. The type of Event 
    must be EFI_NOTIFY_SIGNAL.
 
-Status
-   Will be set to one of the following values:
-   EFI_SUCCESS: Association operation completed successfully.
+Status 
+   Will be set to one of the following values:  
+   EFI_SUCCESS: Association operation completed successfully. 
    EFI_DEVICE_ERROR: An unexpected network or system error occurred.
 
 Data
-   Pointer to the association data. Type EFI_80211_ASSOCIATE_DATA is
+   Pointer to the association data. Type EFI_80211_ASSOCIATE_DATA is 
    defined below.
 
 ResultCode
-   Indicates the association state. Type EFI_80211_ASSOCIATE_RESULT_CODE
+   Indicates the association state. Type EFI_80211_ASSOCIATE_RESULT_CODE 
    is defined below.
 
 Result
-   Indicates the association result. It is caller’s responsibility to
-   free this buffer. Type EFI_80211_ASSOCIATE_RESULT*
+   Indicates the association result. It is caller’s responsibility to 
+   free this buffer. Type EFI_80211_ASSOCIATE_RESULT* 
    is defined below.
 
 The EFI_80211_ASSOCIATE_DATA_TOKEN structure is defined to support the process of association with a specified AP. As input, the *Data* field must be filled in by the caller of EFI Wireless MAC Connection Protocol. After the association operation completes, the EFI Wireless MAC Connection Protocol driver updates the *Status,* *ResultCode* and *Result* field and the *Event* is signaled.
@@ -2194,11 +2196,11 @@ The EFI_80211_ASSOCIATE_DATA_TOKEN structure is defined to support the process o
      EFI_80211_MAC_ADDRESS           BSSId;
      UINT16                          CapabilityInfo;
      UINT32                          FailureTimeout;
-     UINT32                          ListenInterval;
+     UINT32                          ListenInterval;  
      EFI_80211_ELEMENT_SUPP_CHANNEL  *Channels;
-     EFI_80211_ELEMENT_RSN           RSN;
+     EFI_80211_ELEMENT_RSN           RSN; 
      EFI_80211_ELEMENT_EXT_CAP       ExtCapElement;
-     UINT8                           *VendorSpecificInfo;
+     UINT8                           *VendorSpecificInfo; 
    }  EFI_80211_ASSOCIATE_DATA;
 
 BSSId
@@ -2208,27 +2210,28 @@ CapabilityInfo
    Specifies the requested operational capabilities to the AP in 2 octets.
 
 FailureTimeout
-   Specifies a time limit in TU, after which the associate procedure
+   Specifies a time limit in TU, after which the associate procedure 
    is terminated.
 
 ListenInterval
-   Specifies if in power save mode, how often the STA awakes and
+   Specifies if in power save mode, how often the STA awakes and 
    listens for the next beacon frame in TU.
 
 Channels
-   Indicates a list of channels in which the STA is capable of
+   Indicates a list of channels in which the STA is capable of 
    operating. Type EFI_80211_ELEMENT_SUPP_CHANNEL is defined below.
 
 RSN
    The cipher suites and AKM suites selected by the STA.
 
 ExtCapElement
-   Specifies the parameters within the Extended Capabilities element
+   Specifies the parameters within the Extended Capabilities element 
    that are supported by the MAC entity. This is an optional parameter and may be NULL.
 
 VendorSpecificInfo
-   Specifies zero or more elements. This is an optional parameter and
-   may be NULL.
+   Specifies zero or more elements. This is an optional parameter and 
+   may be NULL. 
+
 
 
 .. code-block::
@@ -2243,10 +2246,10 @@ VendorSpecificInfo
 
 
 Hdr
-   Common header of an element.
+   Common header of an element.  
 
 Subband
-   Indicates one or more tuples of (first channel, number of
+   Indicates one or more tuples of (first channel, number of 
    channels). Type EFI_80211_ELEMENT_SUPP_CHANNEL_TUPLE is defined below.
 
 .. code-block::
@@ -2281,7 +2284,7 @@ NumberOfChannels
      AssociateRejectedEmergencyServicesNotSupported,
      AssociateRefusedTemporarily
    }   EFI_80211_ASSOCIATE_RESULT_CODE;
-
+  
 The *EFI_80211_ASSOCIATE_RESULT_CODE* records the result responses to the association request, which are defined in IEEE 802.11 specification.
 
 .. code-block::
@@ -2301,7 +2304,7 @@ The *EFI_80211_ASSOCIATE_RESULT_CODE* records the result responses to the associ
    }  EFI_80211_ASSOCIATE_RESULT;
 
 BSSId
-   Specifies the address of the peer MAC entity from which the
+   Specifies the address of the peer MAC entity from which the 
    association request was received.
 
 CapabilityInfo
@@ -2314,21 +2317,22 @@ RCPIValue
    Indicates the measured RCPI of the corresponding association request frame. It is an optional parameter and is set to zero if unavailable.
 
 RSNIValue
-   Indicates the measured RSNI at the time the corresponding
-   association request frame was received. It is an optional
+   Indicates the measured RSNI at the time the corresponding 
+   association request frame was received. It is an optional 
    parameter and is set to zero if unavailable.
 
 ExtCapElement
-   Specifies the parameters within the Extended Capabilities element
-   that are supported by the MAC entity. This is an optional
+   Specifies the parameters within the Extended Capabilities element 
+   that are supported by the MAC entity. This is an optional 
    parameter and may be NULL.
 
 TimeoutInterval
-   Specifies the timeout interval when the result code is
+   Specifies the timeout interval when the result code is 
    AssociateRefusedTemporarily .
 
 VendorSpecificInfo
    Specifies zero or more elements. This is an optional parameter and may be NULL.
+
 
 
 .. code-block::
@@ -2363,7 +2367,7 @@ Value
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is TRUE:
        | • *This* is NULL.
-       | • *Data* is NULL.
+       | • *Data* is NULL. 
        | • *Data* -> *Data* is NULL.
    * - EFI_UNSUPPORTED
      - One or more of the input parameters are not supported by this implementation.
@@ -2375,6 +2379,7 @@ Value
      - The specified peer MAC entity is not found.
    * - EFI_OUT_OF_RESOURCES
      - Required system resources could not be allocated.
+
 
 
 .. _efi-wireless-mac-connection-protocol-disassociate:
@@ -2390,13 +2395,13 @@ Request a disassociation with a specified peer MAC entity.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_DISASSOCIATE)(
-     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL        *This,
-     IN EFI_80211_DISASSOCIATE_DATA_TOKEN           *Data
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_DISASSOCIATE)(  
+     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL        *This,  
+     IN EFI_80211_DISASSOCIATE_DATA_TOKEN           *Data  
      );
 
 **Parameters**
@@ -2415,8 +2420,8 @@ The *Disassociate()* function is invoked to terminate an existing association. D
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //**********************************************
    // EFI_80211_DISASSOCIATE_DATA_TOKEN
    //**********************************************
@@ -2428,11 +2433,11 @@ The *Disassociate()* function is invoked to terminate an existing association. D
    }   EFI_80211_DISASSOCIATE_DATA_TOKEN;
 
 Event
-   This Event will be signaled after the Status field is updated by
+   This Event will be signaled after the Status field is updated by 
    the EFI Wireless MAC Connection Protocol driver. The type of Event must be EFI_NOTIFY_SIGNAL.
 
 Status
- Will be set to one of the following values:
+ Will be set to one of the following values: 
 
  | EFI_SUCCESS: Disassociation operation completed successfully.
  | EFI_DEVICE_ERROR: An unexpected network or system error occurred.
@@ -2440,11 +2445,12 @@ Status
  | EFI_NOT_READY: The disassociation operation is started but not yet completed.
 
 Data
-   Pointer to the disassociation data. Type
+   Pointer to the disassociation data. Type 
    EFI_80211_DISASSOCIATE_DATA is defined below.
 
 ResultCode
    Indicates the disassociation state. Type EFI_80211_DISASSOCIATE_RESULT_CODE is defined below.
+
 
 
 .. code-block::
@@ -2459,7 +2465,7 @@ ResultCode
    }   EFI_80211_DISASSOCIATE_DATA;
 
 BSSId
-   Specifies the address of the peer MAC entity with which to perform
+   Specifies the address of the peer MAC entity with which to perform 
    the disassociation process.
 
 ReasonCode
@@ -2485,7 +2491,7 @@ VendorSpecificInfo
      Ieee80211DisassociatedSinceLeaving = 8,
      // ...
    }   EFI_80211_REASON_CODE;
-
+  
 
 **Note**: *The reason codes are defined in chapter 8.4.1.7 Reason Code field, IEEE 802.11-2012.*
 
@@ -2541,15 +2547,15 @@ Request the process of establishing an authentication relationship with a peer M
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_AUTHENTICATE)(
-     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL      *This,
-     IN EFI_80211_AUTHENTICATE_DATA_TOKEN         *Data
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_AUTHENTICATE)(  
+     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL      *This,  
+     IN EFI_80211_AUTHENTICATE_DATA_TOKEN         *Data  
      );
-
+ 
 
 **Parameters**
 
@@ -2567,13 +2573,13 @@ The Authenticate() function requests authentication with a specified peer MAC en
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //**********************************************
    // EFI_80211_AUTHENTICATE_DATA_TOKEN
    //**********************************************
    typedef struct {
-     EFI_EVENT                          Event;
+     EFI_EVENT                          Event; 
      EFI_STATUS                         Status;
      EFI_80211_AUTHENTICATE_DATA        *Data;
      EFI_80211_AUTHENTICATE_RESULT_CODE ResultCode;
@@ -2581,12 +2587,12 @@ The Authenticate() function requests authentication with a specified peer MAC en
    }   EFI_80211_AUTHENTICATE_DATA_TOKEN;
 
 Event
-   This Event will be signaled after the Status field is
-   updated by the EFI Wireless MAC Connection Protocol driver.
+   This Event will be signaled after the Status field is 
+   updated by the EFI Wireless MAC Connection Protocol driver. 
    The type of Event must be EFI_NOTIFY_SIGNAL.
 
 Status
-  Will be set to one of the following values:
+  Will be set to one of the following values: 
 
   | EFI_PROTOCOL_ERROR: Peer MAC entity rejects the authentication.
   | EFI_NO_RESPONSE: Peer MAC entity does not response the authentication request.
@@ -2595,16 +2601,16 @@ Status
   | EFI_NOT_READY: The authentication operation is started but not yet completed.
 
 Data
-   Pointer to the authentication data. Type
+   Pointer to the authentication data. Type 
    EFI_80211_AUTHENTICATE_DATA is defined below.
 
 ResultCode
-   Indicates the association state. Type
+   Indicates the association state. Type 
    EFI_80211_AUTHENTICATE_RESULT_CODE is defined below.
 
 Result
-   Indicates the association result. It is caller’s
-   responsibility to free this buffer.
+   Indicates the association result. It is caller’s 
+   responsibility to free this buffer. 
    Type EFI_80211_AUTHENTICATE_RESULT is defined below.
 
 
@@ -2624,23 +2630,23 @@ Result
 
 
 BSSId
-   Specifies the address of the peer MAC entity with which to perform
+   Specifies the address of the peer MAC entity with which to perform 
    the authentication process.
 
 AuthType
-   Specifies the type of authentication algorithm to use during the
+   Specifies the type of authentication algorithm to use during the 
    authentication process.
 
 FailureTimeout
-   Specifies a time limit in TU after which the authentication
+   Specifies a time limit in TU after which the authentication 
    procedure is terminated.
 
 FTContent
-   Specifies the set of elements to be included in the first message
+   Specifies the set of elements to be included in the first message 
    of the FT authentication sequence, may be NULL.
 
 SAEContent
-   Specifies the set of elements to be included in the SAE Commit
+   Specifies the set of elements to be included in the SAE Commit 
    Message or SAE Confirm Message, may be NULL.
 
 VendorSpecificInfo
@@ -2660,18 +2666,18 @@ VendorSpecificInfo
    }   EFI_80211_AUTHENTICATION_TYPE;
 
 OpenSystem
-   Open system authentication, admits any STA to the DS.
+   Open system authentication, admits any STA to the DS. 
 
 SharedKey
-   Shared Key authentication relies on WEP to demonstrate knowledge
+   Shared Key authentication relies on WEP to demonstrate knowledge 
    of a WEP encryption key.
 
 FastBSSTransition
-   FT authentication relies on keys derived during the initial
+   FT authentication relies on keys derived during the initial 
    mobility domain association to authenticate the stations.
 
 SAE
-   SAE authentication uses finite field cryptography to prove
+   SAE authentication uses finite field cryptography to prove 
    knowledge of a shared password.
 
 
@@ -2688,7 +2694,7 @@ SAE
      AuthenticationRejected,
      AuthenticateInvalidParameter
    }   EFI_80211_AUTHENTICATE_RESULT_CODE;
-
+  
 The result code indicates the result response to the authentication request from the peer MAC entity.
 
 .. code-block::
@@ -2705,15 +2711,15 @@ The result code indicates the result response to the authentication request from
 
 
 BSSId
-   Specifies the address of the peer MAC entity from which the
+   Specifies the address of the peer MAC entity from which the 
    authentication request was received.
 
 FTContent
-   Specifies the set of elements to be included in the second message
+   Specifies the set of elements to be included in the second message 
    of the FT authentication sequence, may be NULL.
 
 SAEContent
-   Specifies the set of elements to be included in the SAE Commit
+   Specifies the set of elements to be included in the SAE Commit 
    Message or SAE Confirm Message, may be NULL.
 
 VendorSpecificInfo
@@ -2756,13 +2762,13 @@ Invalidate the authentication relationship with a peer MAC entity.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_DEAUTHENTICATE)(
-     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL      *This,
-     IN EFI_80211_DEAUTHENTICATE_DATA_TOKEN       *Data
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_DEAUTHENTICATE)(  
+     IN EFI_WIRELESS_MAC_CONNECTION_PROTOCOL      *This,  
+     IN EFI_80211_DEAUTHENTICATE_DATA_TOKEN       *Data  
    );
 
 
@@ -2782,8 +2788,8 @@ The *Deauthenticate()* function requests that the authentication relationship wi
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //**********************************************
    // EFI_80211_DEAUTHENTICATE_DATA_TOKEN
    //**********************************************
@@ -2791,15 +2797,15 @@ The *Deauthenticate()* function requests that the authentication relationship wi
      EFI_EVENT                        Event;
      EFI_STATUS                       Status;
      EFI_80211_DEAUTHENTICATE_DATA    *Data;
-   }   EFI_80211_DEAUTHENTICATE_DATA_TOKEN;
+   }   EFI_80211_DEAUTHENTICATE_DATA_TOKEN;  
 
 Event
-   This Event will be signaled after the Status field is updated by
-   the EFI Wireless MAC Connection Protocol driver. The type of Event
+   This Event will be signaled after the Status field is updated by 
+   the EFI Wireless MAC Connection Protocol driver. The type of Event 
    must be EFI_NOTIFY_SIGNAL.
 
 Status
-  Will be set to one of the following values:
+  Will be set to one of the following values:  
 
   | EFI_SUCCESS: Deauthentication operation completed successfully.
   | EFI_DEVICE_ERROR: An unexpected network or system error occurred.
@@ -2807,7 +2813,7 @@ Status
   | EFI_NOT_READY: The deauthentication operation is started but not yet completed.
 
 Data
-   Pointer to the deauthentication data. Type
+   Pointer to the deauthentication data. Type 
    EFI_80211_DEAUTHENTICATE_DATA is defined below.
 
 
@@ -2823,14 +2829,15 @@ Data
    }   EFI_80211_DEAUTHENTICATE_DATA;
 
 BSSId
-   Specifies the address of the peer MAC entity with which to perform
+   Specifies the address of the peer MAC entity with which to perform 
    the deauthentication process.
 
 ReasonCode
    Specifies the reason for initiating the deauthentication process.
 
 VendorSpecificInfo
-   Zero or more elements, may be NULL.
+   Zero or more elements, may be NULL. 
+
 
 
 **Status Codes Returned**
@@ -2925,13 +2932,13 @@ Request a survey of potential wireless networks that administrator can later ele
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_II_GET_NETWORKS)(
-     IN EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL     *This,
-     IN EFI_80211_GET_NETWORKS_TOKEN                *Token
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_II_GET_NETWORKS)(  
+     IN EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL     *This,  
+     IN EFI_80211_GET_NETWORKS_TOKEN                *Token  
      );
 
 
@@ -2951,8 +2958,8 @@ The *GetNetworks()* function returns the description of a list of wireless netwo
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //**********************************************
    // EFI_80211_GET_NETWORKS_TOKEN
    //**********************************************
@@ -2964,29 +2971,29 @@ The *GetNetworks()* function returns the description of a list of wireless netwo
    }   EFI_80211_GET_NETWORKS_TOKEN;
 
 Event
-   If the status code returned by GetNetworks() is EFI_SUCCESS, then
-   this Event will be signaled after the Status field is updated by
+   If the status code returned by GetNetworks() is EFI_SUCCESS, then 
+   this Event will be signaled after the Status field is updated by 
    the EFI Wireless MAC Connection Protocol II driver. The type of Event must be EFI_NOTIFY_SIGNAL.
 
 Status
   Will be set to one of the following values:
 
   | EFI_SUCCESS: The operation completed successfully.
-  | EFI_NOT_FOUND: Failed to find available wireless
+  | EFI_NOT_FOUND: Failed to find available wireless 
     networks.
-  | EFI_DEVICE_ERROR: An unexpected network or system
+  | EFI_DEVICE_ERROR: An unexpected network or system  
     error occurred.
-  | EFI_ACCESS_DENIED: The operation is not completed
+  | EFI_ACCESS_DENIED: The operation is not completed 
     due to some underlying hardware or software state.
-  | EFI_NOT_READY: The operation is started but not yet
+  | EFI_NOT_READY: The operation is started but not yet 
     completed.
 
 Data
-   Pointer to the input data for getting networks. Type
+   Pointer to the input data for getting networks. Type 
    EFI_80211_GET_NETWORKS_DATA is defined below.
 
 Result
-   Indicates the scan result. It is caller's responsibility to free
+   Indicates the scan result. It is caller's responsibility to free 
    this buffer. Type EFI_80211_GET_NETWORKS_RESULT is defined below.
 
 .. code-block::
@@ -3000,22 +3007,22 @@ Result
    }   EFI_80211_GET_NETWORKS_DATA;
 
 
-NumOfSSID
+NumOfSSID 
    The number of EFI_80211_SSID in SSIDList. If zero, SSIDList should be ignored.
 
 SSIDList
-   The SSIDList is a pointer to an array of EFI_80211_SSID instances.
-   The number of entries is specified by NumOfSSID. The array should
-   only include SSIDs of hidden networks. It is suggested that the
-   caller inputs less than 10 elements in the SSIDList.
-   It is the caller's responsibility to free this
+   The SSIDList is a pointer to an array of EFI_80211_SSID instances. 
+   The number of entries is specified by NumOfSSID. The array should 
+   only include SSIDs of hidden networks. It is suggested that the 
+   caller inputs less than 10 elements in the SSIDList. 
+   It is the caller's responsibility to free this 
    buffer. Type EFI_80211_SSID is defined below.
 
 
 .. code-block::
 
    #define EFI_MAX_SSID_LEN 32
-
+     
    //**********************************************
    // EFI_80211_SSID
    //**********************************************
@@ -3044,8 +3051,8 @@ SSId
 NumOfNetworkDesc
    The number of elements in NetworkDesc. If zero, NetworkDesc should be ignored.
 NetworkDesc
-   The NetworkDesc is a variable-length array of elements of type
-   EFI_80211_NETWORK_DESCRIPTION. Type EFI_80211_NETWORK_DESCRIPTION
+   The NetworkDesc is a variable-length array of elements of type 
+   EFI_80211_NETWORK_DESCRIPTION. Type EFI_80211_NETWORK_DESCRIPTION 
    is defined below.
 
 
@@ -3060,10 +3067,10 @@ NetworkDesc
    }   EFI_80211_NETWORK_DESCRIPTION;
 
 Network
-   Specifies the found wireless network. Type EFI_80211_NETWORK is
+   Specifies the found wireless network. Type EFI_80211_NETWORK is 
    defined below.
 NetworkQuality
-   Indicates the network quality as a value between 0 to 100, where
+   Indicates the network quality as a value between 0 to 100, where 
    100 indicates the highest network quality.
 
 .. code-block::
@@ -3085,11 +3092,11 @@ SSId
    Specifies the SSID of the BSS. Type EFI_80211_SSID is defined above.
 
 AKMSuite
-   Pointer to the AKM suites supported in the wireless network. Type
+   Pointer to the AKM suites supported in the wireless network. Type  
    EFI_80211_AKM_SUITE_SELECTOR is defined below.
 
 CipherSuite
-   Pointer to the cipher suites supported in the wireless network.
+   Pointer to the cipher suites supported in the wireless network. 
    Type EFI_80211_CIPHER_SUITE_SELECTOR is defined below.
 
 
@@ -3120,7 +3127,7 @@ The *EFI_80211_BSS_TYPE* is defined to enumerate BSS type.
    }  EFI_80211_SUITE_SELECTOR;
 
 Oui
-   Organization Unique Identifier, as defined in IEEE 802.11
+   Organization Unique Identifier, as defined in IEEE 802.11 
    standard, usually set to 00-0F-AC.
 
 SuiteType
@@ -3136,13 +3143,13 @@ SuiteType
      UINT16                    AKMSuiteCount;
      EFI_80211_SUITE_SELECTOR  AKMSuiteList[1];
    }   EFI_80211_AKM_SUITE_SELECTOR;
-
+     
 AKMSuiteCount
-   Indicates the number of AKM suite selectors that are contained in
+   Indicates the number of AKM suite selectors that are contained in 
    AKMSuiteList. If zero, the AKMSuiteList is ignored.
 
 AKMSuiteList
-   A variable-length array of AKM suites, as defined in IEEE 802.11
+   A variable-length array of AKM suites, as defined in IEEE 802.11 
    standard, Table 8-101. The number of entries is specified by AKMSuiteCount.
 
 .. code-block::
@@ -3156,14 +3163,14 @@ AKMSuiteList
    }   EFI_80211_CIPHER_SUITE_SELECTOR;
 
 CipherSuiteCount
-   Indicates the number of cipher suites that are contained in
+   Indicates the number of cipher suites that are contained in 
    CipherSuiteList. If zero, the CipherSuiteList is ignored.
 
 CipherSuiteList
-   A variable-length array of cipher suites, as defined in IEEE
-   802.11 standard, Table 8-99. The number of entries is specified by
+   A variable-length array of cipher suites, as defined in IEEE 
+   802.11 standard, Table 8-99. The number of entries is specified by 
    CipherSuiteCount.
-
+     
 
 **Status Codes Returned**
 
@@ -3175,7 +3182,7 @@ CipherSuiteList
      - The operation started, and an event will eventually be raised for the caller.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is TRUE:
-       | This is NULL.
+       | This is NULL.  
        | Token is NULL.
    * - EFI_UNSUPPORTED
      - One or more of the input parameters is not supported by this implementation.
@@ -3198,13 +3205,13 @@ Connect a wireless network specified by a particular SSID, BSS type and Security
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_II_CONNECT_NETWORK)(
-    IN EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL      *This,
-    IN EFI_80211_CONNECT_NETWORK_TOKEN              *Token
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_WIRELESS_MAC_CONNECTION_II_CONNECT_NETWORK)(  
+    IN EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL      *This,  
+    IN EFI_80211_CONNECT_NETWORK_TOKEN              *Token  
     );
 
 
@@ -3213,23 +3220,23 @@ Connect a wireless network specified by a particular SSID, BSS type and Security
 This
  Pointer to the *EFI_WIRELESS_MAC_CONNECTION_II_PROTOCOL* instance.
 
-Token
+Token 
  Pointer to the token for connecting wireless network. Type *EFI_80211_CONNECT_NETWORK_TOKEN* is defined in Related Definitions below.
 
 
 **Description**
 
-The *ConnectNetwork()* function places a request to wireless UNDI driver to connect a wireless network specified by a particular SSID, BSS type, Authentication method and cipher. This function will trigger wireless UNDI driver to perform authentication and association process to establish connection with a particular Access Point for the specified network. This function is always non-blocking. If the connection succeeds or fails due to any error, the *Token->Event* will be signaled and *Token->Status* will be updated accordingly.
+The *ConnectNetwork()* function places a request to wireless UNDI driver to connect a wireless network specified by a particular SSID, BSS type, Authentication method and cipher. This function will trigger wireless UNDI driver to perform authentication and association process to establish connection with a particular Access Point for the specified network. This function is always non-blocking. If the connection succeeds or fails due to any error, the *Token->Event* will be signaled and *Token->Status* will be updated accordingly. 
 
-After having signaled a successful connection completion, the UNDI driver will update the network connection state using the network media state information type in the *EFI_ADAPTER_INFORMATION_PROTOCOL.* If needed, the caller should use *EFI_ADAPTER_INFORMATION_PROTOCOL* to regularly get the network media state to find if the UNDI driver is still connected to the wireless network ( *EFI_SUCCESS* ) or not ( *EFI_NO_MEDIA* ).
+After having signaled a successful connection completion, the UNDI driver will update the network connection state using the network media state information type in the *EFI_ADAPTER_INFORMATION_PROTOCOL.* If needed, the caller should use *EFI_ADAPTER_INFORMATION_PROTOCOL* to regularly get the network media state to find if the UNDI driver is still connected to the wireless network ( *EFI_SUCCESS* ) or not ( *EFI_NO_MEDIA* ). 
 
 Generally a driver or application in WiFi stack would provide user interface to end user to manage profiles for selecting which wireless network to join and other state management. This module should prompt the user to select a network and input WiFi security data such as certificate, private key file, password, etc. Then the module should deploy WiFi security data through EFI Supplicant Protocol and/ or EFI EAP Configuration Protocol before calling *ConnectNetwork()* function.
 
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //**********************************************
    // EFI_80211_CONNECT_NETWORK_TOKEN
    //**********************************************
@@ -3237,26 +3244,26 @@ Generally a driver or application in WiFi stack would provide user interface to 
      EFI_EVENT                              Event;
      EFI_STATUS                             Status;
      EFI_80211_CONNECT_NETWORK_DATA         *Data;
-     EFI_80211_CONNECT_NETWORK_RESULT_CODE  ResultCode;
+     EFI_80211_CONNECT_NETWORK_RESULT_CODE  ResultCode; 
    }  EFI_80211_CONNECT_NETWORK_TOKEN;
 
 Event
-   If the status code returned by ConnectNetwork() is EFI_SUCCESS,    then this Event will be signaled after the Status field is updated    by the EFI Wireless MAC Connection Protocol II driver. The type of    Event must be EFI_NOTIFY_SIGNAL.
+   If the status code returned by ConnectNetwork() is EFI_SUCCESS,    then this Event will be signaled after the Status field is updated    by the EFI Wireless MAC Connection Protocol II driver. The type of    Event must be EFI_NOTIFY_SIGNAL. 
 
 Status
-  Will be set to one of the following values:
+  Will be set to one of the following values:  
 
-  | EFI_SUCCESS: The operation completed successfully.
-  | EFI_DEVICE_ERROR: An unexpected network or system error occurred.
-  | EFI_ACCESS_DENIED: The operation is not completed due to some underlying hardware or software state.
-  | EFI_NOT_READY: The operation is started but not yet completed.
+  | EFI_SUCCESS: The operation completed successfully. 
+  | EFI_DEVICE_ERROR: An unexpected network or system error occurred. 
+  | EFI_ACCESS_DENIED: The operation is not completed due to some underlying hardware or software state. 
+  | EFI_NOT_READY: The operation is started but not yet completed.   
 
 Data
-   Pointer to the connection data. Type
-   EFI_80211_CONNECT_NETWORK_DATA is defined below.
+   Pointer to the connection data. Type  
+   EFI_80211_CONNECT_NETWORK_DATA is defined below. 
 
 ResultCode
-   Indicates the connection state. Type
+   Indicates the connection state. Type 
    EFI_80211_CONNECT_NETWORK_RESULT_CODE is defined below.
 
 
@@ -3296,16 +3303,16 @@ FailureTimeout
 
 
 ConnectSuccess
-   The connection establishment operation finished successfully.
+   The connection establishment operation finished successfully. 
 
 ConnectRefused
-   The connection was refused by the Network.
+   The connection was refused by the Network. 
 
 ConnectFailed
-   The connection establishment operation failed (i.e, Network is not detected).
+   The connection establishment operation failed (i.e, Network is not detected). 
 
 ConnectFailureTimeout
-   The connection establishment operation was terminated on timeout.
+   The connection establishment operation was terminated on timeout. 
 
 ConnectFailedReasonUnspecified
    The connection establishment operation failed on other reason.
@@ -3315,14 +3322,14 @@ ConnectFailedReasonUnspecified
 
 .. list-table::
    :widths: 35 70
-   :class: longtable
+   :class: longtable 
 
    * - EFI_SUCCESS
      - The operation started successfully. Results will be notified eventually.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is TRUE:
-       | This is NULL.
-       | Token is NULL.
+     - | One or more of the following conditions is TRUE: 
+       | This is NULL. 
+       | Token is NULL. 
    * - EFI_UNSUPPORTED
      - One or more of the input parameters are not supported by this implementation.
    * - EFI_ALREADY_STARTED
@@ -3330,7 +3337,7 @@ ConnectFailedReasonUnspecified
    * - EFI_NOT_FOUND
      - The specified wireless network is not found.
    * - EFI_OUT_OF_RESOURCES
-     - Required system resources could not be allocated.
+     - Required system resources could not be allocated. 
 
 
 .. _efi-wireless-mac-connection-ii-protocol-disconnectnetwork:
@@ -3370,25 +3377,25 @@ The *DisconnectNetwork()* function places a request to wireless UNDI driver to d
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //**********************************************
    // EFI_80211_DISCONNECT_NETWORK_TOKEN
-   //**********************************************
+   //********************************************** 
    typedef struct {
      EFI_EVENT          Event;
      EFI_STATUS         Status;
    }   EFI_80211_DISCONNECT_NETWORK_TOKEN;
 
-Event
-   If the status code returned by DisconnectNetwork() is EFI_SUCCESS,    then this Event will be signaled after the Status field is updated    by the EFI Wireless MAC Connection Protocol II driver. The type of    Event must be EFI_NOTIFY_SIGNAL.
+Event 
+   If the status code returned by DisconnectNetwork() is EFI_SUCCESS,    then this Event will be signaled after the Status field is updated    by the EFI Wireless MAC Connection Protocol II driver. The type of    Event must be EFI_NOTIFY_SIGNAL. 
 
 Status
-   Will be set to one of the following values:
+   Will be set to one of the following values: 
 
-   | EFI_SUCCESS: The operation completed successfully
+   | EFI_SUCCESS: The operation completed successfully 
    | EFI_DEVICE_ERROR: An unexpected network or system error occurred.
-   | EFI_ACCESS_DENIED: The operation is not completed due to some underlying hardware or software state.
+   | EFI_ACCESS_DENIED: The operation is not completed due to some underlying hardware or software state.  
 
 
 **Status Codes Returned**
@@ -3401,14 +3408,14 @@ Status
      - The operation started successfully. Results will be notified eventually.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is TRUE:
-       | This is NULL.
+       | This is NULL.  
        | Token is NULL.
    * - EFI_UNSUPPORTED
      - One or more of the input parameters are not supported by this implementation.
    * - EFI_NOT_FOUND
      - Not connected to a wireless network.
    * - EFI_OUT_OF_RESOURCES
-     - Required system resources could not be allocated.
+     - Required system resources could not be allocated.  
 
 
 .. _efi-supplicant-protocol:
@@ -3522,16 +3529,16 @@ EFI_SUPPLICANT_PROTOCOL.BuildResponsePacket()
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_SUPPLICANT_BUILD_RESPONSE_PACKET)(
-     IN EFI_SUPPLICANT_PROTOCOL           *This,
-     IN UINT8                             *RequestBuffer, OPTIONAL
-     IN UINTN                             RequestBufferSize, OPTIONAL
-     OUT UINT8                            *Buffer,
-     IN OUT UINTN                         *BufferSize
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_SUPPLICANT_BUILD_RESPONSE_PACKET)(  
+     IN EFI_SUPPLICANT_PROTOCOL           *This,  
+     IN UINT8                             *RequestBuffer, OPTIONAL  
+     IN UINTN                             RequestBufferSize, OPTIONAL  
+     OUT UINT8                            *Buffer,  
+     IN OUT UINTN                         *BufferSize  
      );
 
 
@@ -3593,19 +3600,19 @@ decrypt the data depending type of authentication type.
 
 **Prototype**
 
-.. code-block::
-
-  typedef
-  EFI_STATUS
-  (EFIAPI *EFI_SUPPLICANT_PROCESS_PACKET)(
-    IN EFI_SUPPLICANT_PROTOCOL            *This,
-    IN OUT EFI_SUPPLICANT_FRAGMENT_DATA   **FragmentTable,
-    IN UINT32                             *FragmentCount,
-    IN EFI_SUPPLICANT_CRYPT_MODE          CryptMode
+.. code-block:: 
+  
+  typedef  
+  EFI_STATUS  
+  (EFIAPI *EFI_SUPPLICANT_PROCESS_PACKET)(  
+    IN EFI_SUPPLICANT_PROTOCOL            *This,  
+    IN OUT EFI_SUPPLICANT_FRAGMENT_DATA   **FragmentTable,  
+    IN UINT32                             *FragmentCount,  
+    IN EFI_SUPPLICANT_CRYPT_MODE          CryptMode  
     );
 
 
-**Parameters**
+**Parameters** 
 
 This
  Pointer to the *EFI_SUPPLICANT_PROTOCOL* instance.
@@ -3622,15 +3629,15 @@ CryptMode
 
 **Description**
 
-*ProcessPacket()* is responsible for encrypting or decrypting the data traffic as per authentication type. The consumer routes the data frame as it is to Supplicant module and encrypts or decrypts packet with updated length comes as output parameter. Supplicant holds the derived PTK and GTKs and uses this key to encrypt or decrypt the network traffic.
+*ProcessPacket()* is responsible for encrypting or decrypting the data traffic as per authentication type. The consumer routes the data frame as it is to Supplicant module and encrypts or decrypts packet with updated length comes as output parameter. Supplicant holds the derived PTK and GTKs and uses this key to encrypt or decrypt the network traffic. 
 
 If the Supplicant driver does not support any encryption and decryption algorithm, then *EFI_UNSUPPORTED* is returned.
 
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //************************************************************
    // EFI_SUPPLICANT_FRAGMENT_DATA
    //************************************************************
@@ -3652,15 +3659,15 @@ FragmentBuffer
    typedef enum {
      EfiSupplicantEncrypt,
      EfiSupplicantDecrypt,
-   }   EFI_SUPPLICANT_CRYPT_MODE;
+   }   EFI_SUPPLICANT_CRYPT_MODE; 
 
 
 EfiSupplicantEncrypt
- Encrypt data provided in the fragment buffers.
+ Encrypt data provided in the fragment buffers. 
 
 EfiSupplicantDecrypt
  Decrypt data provided in the fragment buffers.
-
+ 
 
 **Status Codes Returned**
 
@@ -3696,17 +3703,17 @@ Set Supplicant configuration data.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_SUPPLICANT_SET_DATA)(
-     IN EFI_SUPPLICANT_PROTOCOL        *This,
-     IN EFI_SUPPLICANT_DATA_TYPE       DataType,
-     IN VOID                           *Data,
-     IN UINTN                          DataSize
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_SUPPLICANT_SET_DATA)(  
+     IN EFI_SUPPLICANT_PROTOCOL        *This,  
+     IN EFI_SUPPLICANT_DATA_TYPE       DataType,  
+     IN VOID                           *Data,  
+     IN UINTN                          DataSize  
      );
-
+  
 
 **Parameters**
 
@@ -3725,13 +3732,13 @@ DataSize
 
 **Description**
 
-The *SetData()* function sets Supplicant configuration. For example, Supplicant driver need to know Password and TargetSSIDName to calculate PSK. Supplicant driver need to know StationMac and TargetSSIDMac to calculate PTK. Then it can derive KCK(key confirmation key) which is needed to calculate MIC, and KEK(key encryption key) which is needed to unwrap GTK.
+The *SetData()* function sets Supplicant configuration. For example, Supplicant driver need to know Password and TargetSSIDName to calculate PSK. Supplicant driver need to know StationMac and TargetSSIDMac to calculate PTK. Then it can derive KCK(key confirmation key) which is needed to calculate MIC, and KEK(key encryption key) which is needed to unwrap GTK. 
 
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //************************************************************
    // EFI_SUPPLICANT_DATA_TYPE
    //************************************************************
@@ -3770,71 +3777,71 @@ The *SetData()* function sets Supplicant configuration. For example, Supplicant 
      EfiSupplicantDataTypeMaximum
 
    }   EFI_SUPPLICANT_DATA_TYPE;
-
+  
 
 EfiSupplicant80211AKMSuite
    Current authentication type in use. The corresponding Data is of
    type EFI_80211_AKM_SUITE_SELECTOR.
 
-EfiSupplicant80211GroupDataCipherSuite
-   Group data encryption type in use. The corresponding Data is of
+EfiSupplicant80211GroupDataCipherSuite 
+   Group data encryption type in use. The corresponding Data is of 
    type EFI_80211_CIPHER_SUITE_SELECTOR.
 
-EfiSupplicant80211PairwiseCipherSuite
-   Pairwise encryption type in use. The corresponding Data is of
+EfiSupplicant80211PairwiseCipherSuite 
+   Pairwise encryption type in use. The corresponding Data is of 
    type EFI_80211_CIPHER_SUITE_SELECTOR.
 
-EfiSupplicant80211PskPassword
-   PSK password. The corresponding Data is a NULL-terminated ASCII
+EfiSupplicant80211PskPassword 
+   PSK password. The corresponding Data is a NULL-terminated ASCII 
    string.
 
-EfiSupplicant80211TargetSSIDName
+EfiSupplicant80211TargetSSIDName 
    Target SSID name. The corresponding Data is of type EFI_80211_SSID.
 
-EfiSupplicant80211StationMac
-   Station MAC address. The corresponding Data is of type
+EfiSupplicant80211StationMac 
+   Station MAC address. The corresponding Data is of type 
    EFI_80211_MAC_ADDRESS.
 
-EfiSupplicant80211TargetSSIDMac
-   Target SSID MAC address. The corresponding Data is 6 bytes MAC
+EfiSupplicant80211TargetSSIDMac 
+   Target SSID MAC address. The corresponding Data is 6 bytes MAC 
    address.
 
-EfiSupplicant80211PTK
+EfiSupplicant80211PTK 
    802.11 PTK. The corresponding Data is of type EFI_SUPPLICANT_KEY.
 
-EfiSupplicant80211GTK
-   802.11 GTK. The corresponding Data is of type
+EfiSupplicant80211GTK 
+   802.11 GTK. The corresponding Data is of type 
    EFI_SUPPLICANT_GTK_LIST.
 
-EfiSupplicantState
-   Supplicant state. The corresponding Data is
+EfiSupplicantState 
+   Supplicant state. The corresponding Data is 
    EFI_EAPOL_SUPPLICANT_PAE_STATE.
 
-EfiSupplicant80211LinkState
+EfiSupplicant80211LinkState 
    802.11 link state. The corresponding Data is EFI_80211_LINK_STATE.
 
-EfiSupplicantKeyRefresh
-   Flag indicates key is refreshed. The corresponding Data is
+EfiSupplicantKeyRefresh 
+   Flag indicates key is refreshed. The corresponding Data is 
    EFI_SUPPLICANT_KEY_REFRESH.
 
-EfiSupplicant80211SupportedAKMSuites
-   Supported authentication types. The corresponding Data is of type
+EfiSupplicant80211SupportedAKMSuites 
+   Supported authentication types. The corresponding Data is of type 
    EFI_80211_AKM_SUITE_SELECTOR.
 
-EfiSupplicant80211SupportedSoftwareCipherSuites
-   Supported software encryption types provided by supplicant driver.
+EfiSupplicant80211SupportedSoftwareCipherSuites 
+   Supported software encryption types provided by supplicant driver. 
    The corresponding Data is of type EFI_80211_CIPHER_SUITE_SELECTOR.
 
-EfiSupplicant80211SupportedHardwareCipherSuites
-   Supported hardware encryption types provided by wireless UNDI
-   driver. The corresponding Data is of type
+EfiSupplicant80211SupportedHardwareCipherSuites   
+   Supported hardware encryption types provided by wireless UNDI 
+   driver. The corresponding Data is of type 
    EFI_80211_CIPHER_SUITE_SELECTOR.
 
-EfiSupplicant80211IGTK
-   802.11 Integrity GTK. The corresponding Data is of type
+EfiSupplicant80211IGTK 
+   802.11 Integrity GTK. The corresponding Data is of type 
    EFI_SUPPLICANT_GTK_LIST.
 
-EfiSupplicant80211IPMK
+EfiSupplicant80211IPMK 
    802.11 PMK. The corresponding Data is 32 bytes pairwise master key.
 
 
@@ -3851,17 +3858,17 @@ EfiSupplicant80211IPMK
    }   EFI_80211_LINK_STATE;
 
 
-Ieee80211UnauthenticatedUnassociated
+Ieee80211UnauthenticatedUnassociated   
    Indicates initial start state, unauthenticated, unassociated.
 
-Ieee80211AuthenticatedUnassociated
+Ieee80211AuthenticatedUnassociated 
    Indicates authenticated, unassociated.
 
-Ieee80211PendingRSNAuthentication
-   Indicates authenticated and associated, but pending RSN
+Ieee80211PendingRSNAuthentication 
+   Indicates authenticated and associated, but pending RSN 
    authentication.
 
-Ieee80211AuthenticatedAssociated
+Ieee80211AuthenticatedAssociated 
    Indicates authenticated and associated.
 
 
@@ -3875,8 +3882,8 @@ Ieee80211AuthenticatedAssociated
    }   EFI_SUPPLICANT_KEY_REFRESH;
 
 
-GTKRefresh
-  If TRUE, indicates GTK is just refreshed after a successful call to EFI_SUPPLICANT_PROTOCOL.BuildResponsePacket().
+GTKRefresh    
+  If TRUE, indicates GTK is just refreshed after a successful call to EFI_SUPPLICANT_PROTOCOL.BuildResponsePacket(). 
 
 
 .. code-block::
@@ -3889,11 +3896,11 @@ GTKRefresh
     EFI_SUPPLICANT_KEY        GTKList[1];
    } EFI_SUPPLICANT_GTK_LIST;
 
-
-GTKCount
+   
+GTKCount 
   Indicates the number of GTKs that are contained in GTKList.
 
-GTKList
+GTKList 
   A variable-length array of GTKs of type EFI_SUPPLICANT_KEY. The number of entries is specified by GTKCount
 
 
@@ -3920,42 +3927,42 @@ GTKList
 
 The EFI_SUPPLICANT_KEY descriptor is defined in the IEEE 802.11 standard, section 6.3.19.1.2.
 
-Key
+Key 
    The key value.
 
-KeyLen
+KeyLen 
    Length in bytes of the Key. Should be up to EFI_MAX_KEY_LEN.
 
-KeyId
+KeyId 
    The key identifier.
 
-KeyType
+KeyType 
    Defines whether this key is a group key, pairwise key, PeerKey, or Integrity Group.
 
-Addr
+Addr 
    The value is set according to the KeyType.
 
-RSC
+RSC 
    The Receive Sequence Count value.
 
-RscLen
+RscLen 
    Length in bytes of the Rsc. Should be up to 8.
 
-IsAuthenticator
+IsAuthenticator 
    Indicates whether the key is configured by the Authenticator or
    Supplicant. The value true indicates Authenticator.
 
-CipherSuite
+CipherSuite 
    The cipher suite required for this association.
 
-Direction
+Direction 
    Indicates the direction for which the keys are to be installed.
 
 
 .. code-block::
 
    //**********************************************
-   // EFI_SUPPLICANT_KEY_TYPE (IEEE Std 802.11
+   // EFI_SUPPLICANT_KEY_TYPE (IEEE Std 802.11 
    //         Section 6.3.19.1.2)
    //**********************************************
    typedef enum {
@@ -3970,7 +3977,7 @@ The EFI_SUPPLICANT_KEY_TYPE is defined in the IEEE 802.11 specification.
 .. code-block::
 
    //**********************************************
-   // EFI_SUPPLICANT_KEY_DIRECTION (IEEE Std 802.11
+   // EFI_SUPPLICANT_KEY_DIRECTION (IEEE Std 802.11 
    //       Section 6.3.19.1.2)
    //**********************************************
    typedef enum {
@@ -3979,11 +3986,11 @@ The EFI_SUPPLICANT_KEY_TYPE is defined in the IEEE 802.11 specification.
      Both
    }   EFI_SUPPLICANT_KEY_DIRECTION;
 
-Receive
+Receive 
    Indicates that the keys are being installed for the receive    direction.
-Transmit
+Transmit 
    Indicates that the keys are being installed for the transmit    direction.
-Both
+Both 
    Indicates that the keys are being installed for both the receive and transmit directions.
 
 
@@ -4018,8 +4025,8 @@ Get Supplicant configuration data.
 
 **Prototype**
 
-.. code-block::
-
+.. code-block:: 
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_SUPPLICANT_GET_DATA)(
@@ -4044,7 +4051,7 @@ Data
 DataSize
      Pointer to the buffer size in bytes. On input, it is the buffer size provided by the caller. On output, it is the buffer size in fact needed to contain the packet.
 
-**Description**
+**Description** 
 
 The *GetData()* function gets Supplicant configuration. The typical example is PTK and GTK derived from handshake. The wireless NIC can support software encryption or hardware encryption. If the consumer uses software encryption, it can call *ProcessPacket()* to get result. If the consumer supports hardware encryption, it can get PTK and GTK via *GetData()* and program to hardware register.
 

@@ -3,7 +3,7 @@
 .. _protocols-acpi-protocols:
 
 Protocols — ACPI Protocols
-==========================
+===========================
 
 
 .. _efi-acpi-table-protocol:
@@ -64,15 +64,15 @@ Installs an ACPI table into the RSDT/XSDT.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_ACPI_TABLE_INSTALL_ACPI_TABLE) (
-     IN EFI_ACPI_TABLE_PROTOCOL                   *This,
-     IN VOID                                      *AcpiTableBuffer,
-     IN UINTN                                     AcpiTableBufferSize,
-     OUT UINTN                                    *TableKey,
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_ACPI_TABLE_INSTALL_ACPI_TABLE) (  
+     IN EFI_ACPI_TABLE_PROTOCOL                   *This,  
+     IN VOID                                      *AcpiTableBuffer,  
+     IN UINTN                                     AcpiTableBufferSize,  
+     OUT UINTN                                    *TableKey,  
      );
 
 
@@ -93,13 +93,13 @@ TableKey
 
 **Description**
 
-The *InstallAcpiTable()* function allows a caller to install an ACPI table. The ACPI table may either by a System Description Table or the FACS. For all tables except for the DSDT and FACS, a copy of the table will be linked by the RSDT/XSDT. For the FACS and DSDT, the pointer to a copy of the table will be updated in the FADT, if present.
+The *InstallAcpiTable()* function allows a caller to install an ACPI table. The ACPI table may either by a System Description Table or the FACS. For all tables except for the DSDT and FACS, a copy of the table will be linked by the RSDT/XSDT. For the FACS and DSDT, the pointer to a copy of the table will be updated in the FADT, if present. 
 
-To prevent namespace collision, ACPI tables may be created using UEFI ACPI table format,  :ref:`appendix-o-uefi-acpi-data-table-apx-o-uefi-acpi-table`. If this protocol is used to install a table with a signature already present in the system, the new table will not replace the existing table. It is a platform implementation decision to add a new table with a signature matching an existing table or disallow duplicate table signatures and return *EFI_ACCESS_DENIED*.
+To prevent namespace collision, ACPI tables may be created using UEFI ACPI table format,  :ref:`appendix-o-uefi-acpi-data-table-apx-o-uefi-acpi-table`. If this protocol is used to install a table with a signature already present in the system, the new table will not replace the existing table. It is a platform implementation decision to add a new table with a signature matching an existing table or disallow duplicate table signatures and return *EFI_ACCESS_DENIED*. 
 
-On successful output, *TableKey* is initialized with a unique key. Its value may be used in a subsequent call to *UninstallAcpiTable* to remove an ACPI table.
+On successful output, *TableKey* is initialized with a unique key. Its value may be used in a subsequent call to *UninstallAcpiTable* to remove an ACPI table.   
 
-On successful output, the *EFI_ACPI_TABLE_PROTOCOL* will ensure that the checksum field is correct for both the RSDT/XSDT table and the copy of the table being installed that is linked by the RSDT/XSDT.
+On successful output, the *EFI_ACPI_TABLE_PROTOCOL* will ensure that the checksum field is correct for both the RSDT/XSDT table and the copy of the table being installed that is linked by the RSDT/XSDT. 
 
 On successful completion, this function reinstalls the relevant *EFI_CONFIGURATION_TABLE* pointer to the RSDT.
 
@@ -133,13 +133,13 @@ Removes an ACPI table from the RSDT/XSDT.
 **Prototype**
 
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_ACPI_TABLE_UNINSTALL_ACPI_TABLE) (
-     IN EFI_ACPI_TABLE_PROTOCOL             *This,
-     IN UINTN                               TableKey,
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_ACPI_TABLE_UNINSTALL_ACPI_TABLE) (  
+     IN EFI_ACPI_TABLE_PROTOCOL             *This,  
+     IN UINTN                               TableKey,  
      );
 
 
@@ -154,7 +154,7 @@ TableKey
 
 **Description**
 
-The *UninstallAcpiTable()* function allows a caller to remove an ACPI table. The routine will remove its reference from the RSDT/XSDT. A table is referenced by the TableKey parameter returned from a prior call to *InstallAcpiTable()*.
+The *UninstallAcpiTable()* function allows a caller to remove an ACPI table. The routine will remove its reference from the RSDT/XSDT. A table is referenced by the TableKey parameter returned from a prior call to *InstallAcpiTable()*. 
 
 On successful completion, this function reinstalls the relevant *EFI_CONFIGURATION_TABLE* pointer to the RSDT.
 

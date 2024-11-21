@@ -1,9 +1,9 @@
 .. _protocols-uefi-driver-model-protocols-uefi-driver-model:
 
 Protocols — UEFI Driver Model
-=============================
+==============================
 
-EFI drivers that follow the UEFI Driver Model are not allowed to search for controllers to manage. When a specific controller is needed, the EFI boot service :ref:`efi-boot-services-connectcontroller`  is used along with the :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`  services to identify the best drivers for a controller. Once *ConnectController()* has identified the best drivers for a controller, the start service in the *EFI_DRIVER_BINDING_PROTOCOL* is used by *ConnectController()* to start each driver on the controller. Once a controller is no longer needed, it can be released with the EFI boot service :ref:`efi-boot-services-disconnectcontroller` . *DisconnectController()* calls the stop service in each *EFI_DRIVER_BINDING_PROTOCOL* to stop the controller.
+EFI drivers that follow the UEFI Driver Model are not allowed to search for controllers to manage. When a specific controller is needed, the EFI boot service :ref:`efi-boot-services-connectcontroller`  is used along with the :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`  services to identify the best drivers for a controller. Once *ConnectController()* has identified the best drivers for a controller, the start service in the *EFI_DRIVER_BINDING_PROTOCOL* is used by *ConnectController()* to start each driver on the controller. Once a controller is no longer needed, it can be released with the EFI boot service :ref:`efi-boot-services-disconnectcontroller` . *DisconnectController()* calls the stop service in each *EFI_DRIVER_BINDING_PROTOCOL* to stop the controller. 
 
 The driver initialization routine of an UEFI driver is not allowed to touch any device hardware. Instead, it just installs an instance of the *EFI_DRIVER_BINDING_PROTOCOL* on the ImageHandle of the UEFI driver. The test to determine if a driver supports a given controller must be performed in as little time as possible without causing any side effects on any of the controllers it is testing. As a result, most of the controller initialization code is present in the start and stop services of the *EFI_DRIVER_BINDING_PROTOCOL*.
 
@@ -48,21 +48,21 @@ Provides the services required to determine if a driver supports a given control
 **Parameters**
 
 Supported
-  Tests to see if this driver supports a given controller. This service is called by the EFI boot service  :ref:`efi-boot-services-connectcontroller` . In order to make drivers as small as possible, there are a few calling restrictions for this service. ConnectController() must follow these calling restrictions. If any other agent wishes to call :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` it must also follow these calling restrictions. See the Supported() function description.
+  Tests to see if this driver supports a given controller. This service is called by the EFI boot service  :ref:`efi-boot-services-connectcontroller` . In order to make drivers as small as possible, there are a few calling restrictions for this service. ConnectController() must follow these calling restrictions. If any other agent wishes to call :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` it must also follow these calling restrictions. See the Supported() function description. 
 
-Start
-  Starts a controller using this driver. This service is called by the EFI boot service ConnectController(). In order to make drivers as small as possible, there are a few calling restrictions for this service. ConnectController() must follow these calling restrictions. If any other agent wishes to call  :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model` it must also follow these calling restrictions. See the Start() function description.
+Start 
+  Starts a controller using this driver. This service is called by the EFI boot service ConnectController(). In order to make drivers as small as possible, there are a few calling restrictions for this service. ConnectController() must follow these calling restrictions. If any other agent wishes to call  :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model` it must also follow these calling restrictions. See the Start() function description. 
 
-Stop
-  Stops a controller using this driver. This service is called by the EFI boot service  :ref:`efi-boot-services-disconnectcontroller` . In order to make drivers as small as possible, there are a few calling restrictions for this service. DisconnectController() must follow these calling restrictions. If any other agent wishes to call  :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model` it must also follow these calling restrictions. See the Stop() function description.
+Stop 
+  Stops a controller using this driver. This service is called by the EFI boot service  :ref:`efi-boot-services-disconnectcontroller` . In order to make drivers as small as possible, there are a few calling restrictions for this service. DisconnectController() must follow these calling restrictions. If any other agent wishes to call  :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model` it must also follow these calling restrictions. See the Stop() function description. 
 
-Version
-  The version number of the UEFI driver that produced the EFI_DRIVER_BINDING_PROTOCOL. This field is used by the EFI boot service ConnectController() to determine the order that driver's Supported() service will be used when a controller needs to be started. EFI Driver Binding Protocol instances with higher Version values will be used before ones with lower Version values. The Version values of 0x0-0x0f and 0xfffffff0-0xffffffff are reserved for platform/OEM specific drivers. The Version values of 0x10-0xffffffef are reserved for IHV-developed drivers.
+Version 
+  The version number of the UEFI driver that produced the EFI_DRIVER_BINDING_PROTOCOL. This field is used by the EFI boot service ConnectController() to determine the order that driver's Supported() service will be used when a controller needs to be started. EFI Driver Binding Protocol instances with higher Version values will be used before ones with lower Version values. The Version values of 0x0-0x0f and 0xfffffff0-0xffffffff are reserved for platform/OEM specific drivers. The Version values of 0x10-0xffffffef are reserved for IHV-developed drivers. 
 
-ImageHandle
-  The image handle of the UEFI driver that produced this instance of the EFI_DRIVER_BINDING_PROTOCOL.
+ImageHandle 
+  The image handle of the UEFI driver that produced this instance of the EFI_DRIVER_BINDING_PROTOCOL. 
 
-DriverBindingHandle
+DriverBindingHandle 
   The handle on which this instance of the EFI_DRIVER_BINDING_PROTOCOL is installed. In most cases, this is the same handle as ImageHandle. However, for UEFI drivers that produce more than one instance of the EFI_DRIVER_BINDING_PROTOCOL, this value may not be the same as ImageHandle.
 
 **Description**
@@ -96,31 +96,31 @@ Tests to see if this driver supports a given controller. If a child device is pr
 This
   A pointer to the  :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` instance.
 
-ControllerHandle
-  The handle of the controller to test. This handle must support a protocol interface that supplies an I/O abstraction to the driver. Sometimes just the presence of this I/O abstraction is enough for the driver to determine if it supports ControllerHandle. Sometimes, the driver may use the services of the I/O abstraction to determine if this driver supports ControllerHandle.
+ControllerHandle 
+  The handle of the controller to test. This handle must support a protocol interface that supplies an I/O abstraction to the driver. Sometimes just the presence of this I/O abstraction is enough for the driver to determine if it supports ControllerHandle. Sometimes, the driver may use the services of the I/O abstraction to determine if this driver supports ControllerHandle. 
 
 RemainingDevicePath
   A pointer to the remaining portion of a device path. For bus drivers, if this parameter is not NULL, then the bus driver must determine if the bus controller specified by ControllerHandle and the child controller specified by RemainingDevicePath are both supported by this bus driver.
 
 **Description**
 
-This function checks to see if the driver specified by This supports the device specified by *ControllerHandle*. Drivers will typically use the device path attached to ControllerHandle and/or the services from the bus I/O abstraction attached to *ControllerHandle* to determine if the driver supports *ControllerHandle*. This function may be called many times during platform initialization. In order to reduce boot times, the tests performed by this function must be very small, and take as little time as possible to execute. This function must not change the state of any hardware devices, and this function must be aware that the device specified by *ControllerHandle* may already be managed by the same driver or a different driver. This function must match its calls to :ref:`efi-boot-services-allocatepages` with :ref:`efi-boot-services-freepages` , :ref:`efi-boot-services-allocatepool`  with :ref:`efi-boot-services-freepool` ,  and :ref:`efi-boot-services-openprotocol`  with  :ref:`efi-boot-services-closeprotocol` . Since ControllerHandle may have been previously started by the same driver, if a protocol is already in the opened state, then it must not be closed with *CloseProtocol()* . This is required to guarantee the state of ControllerHandle is not modified by this function.
+This function checks to see if the driver specified by This supports the device specified by *ControllerHandle*. Drivers will typically use the device path attached to ControllerHandle and/or the services from the bus I/O abstraction attached to *ControllerHandle* to determine if the driver supports *ControllerHandle*. This function may be called many times during platform initialization. In order to reduce boot times, the tests performed by this function must be very small, and take as little time as possible to execute. This function must not change the state of any hardware devices, and this function must be aware that the device specified by *ControllerHandle* may already be managed by the same driver or a different driver. This function must match its calls to :ref:`efi-boot-services-allocatepages` with :ref:`efi-boot-services-freepages` , :ref:`efi-boot-services-allocatepool`  with :ref:`efi-boot-services-freepool` ,  and :ref:`efi-boot-services-openprotocol`  with  :ref:`efi-boot-services-closeprotocol` . Since ControllerHandle may have been previously started by the same driver, if a protocol is already in the opened state, then it must not be closed with *CloseProtocol()* . This is required to guarantee the state of ControllerHandle is not modified by this function. 
 
-If any of the protocol interfaces on the device specified by ControllerHandle that are required by the driver specified by This are already open for exclusive access by a different driver or application, then *EFI_ACCESS_DENIED* is returned.
+If any of the protocol interfaces on the device specified by ControllerHandle that are required by the driver specified by This are already open for exclusive access by a different driver or application, then *EFI_ACCESS_DENIED* is returned. 
 
-If any of the protocol interfaces on the device specified by ControllerHandle that are required by the driver specified by This are already opened by the same driver, then *EFI_ALREADY_STARTED* is returned. However, if the driver specified by *This* is a bus driver, then it is not an error, and the bus driver should continue with its test of *ControllerHandle* and *RemainingDevicePath* . This allows a bus driver to create one child handle on the first call to  :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` and  :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model`, and create additional child handles on additional calls to *Supported()* and *Start()* .This also allows a bus driver to create no child handle on the first call to *Supported()* and *Start()* by specifying an End of Device Path Node *RemainingDevicePath* , and create additional child handles on additional calls to *Supported()* and *Start()* .
+If any of the protocol interfaces on the device specified by ControllerHandle that are required by the driver specified by This are already opened by the same driver, then *EFI_ALREADY_STARTED* is returned. However, if the driver specified by *This* is a bus driver, then it is not an error, and the bus driver should continue with its test of *ControllerHandle* and *RemainingDevicePath* . This allows a bus driver to create one child handle on the first call to  :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` and  :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model`, and create additional child handles on additional calls to *Supported()* and *Start()* .This also allows a bus driver to create no child handle on the first call to *Supported()* and *Start()* by specifying an End of Device Path Node *RemainingDevicePath* , and create additional child handles on additional calls to *Supported()* and *Start()* . 
 
-If ControllerHandle is not supported by This, then *EFI_UNSUPPORTED* is returned.
+If ControllerHandle is not supported by This, then *EFI_UNSUPPORTED* is returned. 
 
-If This is a bus driver that creates child handles with an :ref:`efi-device-path-protocol` , then ControllerHandle must support the *EFI_DEVICE_PATH_PROTOCOL* . If it does not, then *EFI_UNSUPPORTED* is returned.
+If This is a bus driver that creates child handles with an :ref:`efi-device-path-protocol` , then ControllerHandle must support the *EFI_DEVICE_PATH_PROTOCOL* . If it does not, then *EFI_UNSUPPORTED* is returned. 
 
-If ControllerHandle is supported by This, and This is a device driver, then *EFI_SUCCESS* is returned.
+If ControllerHandle is supported by This, and This is a device driver, then *EFI_SUCCESS* is returned. 
 
-If ControllerHandle is supported by This, and This is a bus driver, and RemainingDevicePath is *NULL* or the first Device Path Node is the End of Device Path Node, then *EFI_SUCCESS* is returned.
+If ControllerHandle is supported by This, and This is a bus driver, and RemainingDevicePath is *NULL* or the first Device Path Node is the End of Device Path Node, then *EFI_SUCCESS* is returned. 
 
-If ControllerHandle is supported by This, and This is a bus driver, and RemainingDevicePath is not *NULL* , then RemainingDevicePath must be analyzed. If the first node of *RemainingDevicePath* is the End of Device Path Node or an EFI Device Path node that the bus driver recognizes and supports, then *EFI_SUCCESS* is returned. Otherwise, *EFI_UNSUPPORTED* is returned.
+If ControllerHandle is supported by This, and This is a bus driver, and RemainingDevicePath is not *NULL* , then RemainingDevicePath must be analyzed. If the first node of *RemainingDevicePath* is the End of Device Path Node or an EFI Device Path node that the bus driver recognizes and supports, then *EFI_SUCCESS* is returned. Otherwise, *EFI_UNSUPPORTED* is returned. 
 
-The *Supported()* function is designed to be invoked from the EFI boot service  :ref:`efi-boot-services-connectcontroller` . As a result, much of the error checking on the parameters to *Supported()* has been moved into this common boot service. It is legal to call *Supported()* from other locations, but the following calling restrictions must be followed or the system behavior will not be deterministic.
+The *Supported()* function is designed to be invoked from the EFI boot service  :ref:`efi-boot-services-connectcontroller` . As a result, much of the error checking on the parameters to *Supported()* has been moved into this common boot service. It is legal to call *Supported()* from other locations, but the following calling restrictions must be followed or the system behavior will not be deterministic. 
 
 ControllerHandle must be a valid *EFI_HANDLE* . If RemainingDevicePath is not *NULL* , then it must be a pointer to a naturally aligned *EFI_DEVICE_PATH_PROTOCOL* .
 
@@ -187,7 +187,7 @@ ControllerHandle must be a valid *EFI_HANDLE* . If RemainingDevicePath is not *N
    // the minimum devices required to boot. For example, maybe we only
    // want to initialize 1 hard disk on a SCSI channel. If DriverImageHandle
    // is a SCSI Bus Driver, and ControllerHandle is a SCSI    Controller, and
-   // we only want to create a child handle for PUN=3 and LUN=0, then the
+   // we only want to create a child handle for PUN=3 and LUN=0, then the    
    // RemainingDevicePath would be SCSI(3,0)/END. The following  example
    // would return EFI_SUCCESS if the SCSI driver supports creating the
    // child handle for PUN=3, LUN=0. Otherwise it would return an error.
@@ -202,11 +202,11 @@ ControllerHandle must be a valid *EFI_HANDLE* . If RemainingDevicePath is not *N
 
 **Pseudo Code**
 
-Listed below are the algorithms for the :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` function for three different types of drivers. How the  :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model` function of a driver is implemented can affect how the *Supported()* function is implemented. All of the services in the :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`   need to work together to make sure that all resources opened or allocated in *Supported()* and *Start()* are released in :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model`
+Listed below are the algorithms for the :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` function for three different types of drivers. How the  :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model` function of a driver is implemented can affect how the *Supported()* function is implemented. All of the services in the :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`   need to work together to make sure that all resources opened or allocated in *Supported()* and *Start()* are released in :ref:`efi-driver-binding-protocol-stop-protocols-uefi-driver-model` 
 
-The first algorithm is a simple device driver that does not create any additional handles. It only attaches one or more protocols to an existing handle. The second is a bus driver that always creates all of its child handles on the first call to *Start()* . The third is a more advanced bus driver that can either create one child handles at a time on successive calls to *Start()* , or it can create all of its child handles or all of the remaining child handles in a single call to *Start()* .
+The first algorithm is a simple device driver that does not create any additional handles. It only attaches one or more protocols to an existing handle. The second is a bus driver that always creates all of its child handles on the first call to *Start()* . The third is a more advanced bus driver that can either create one child handles at a time on successive calls to *Start()* , or it can create all of its child handles or all of the remaining child handles in a single call to *Start()* . 
 
-**Device Driver:**
+**Device Driver:** 
 
 1. Ignore the parameter *RemainingDevicePath*.
 
@@ -230,21 +230,21 @@ The first algorithm is a simple device driver that does not create any additiona
 
 #. Use the protocol instances opened in (2) to test to see if this driver supports the controller. Sometimes, just the presence of the protocols is enough of a test. Other times, the services of the protocols opened in (2) are used to further check the identity of the controller. If any of these tests fails, then close all the protocols opened in (2) with *CloseProtocol()* and return *EFI_UNSUPPORTED* . #. Close all protocols opened in (2) with *CloseProtocol()* .
 
-#. Return *EFI_SUCCESS* .
+#. Return *EFI_SUCCESS* . 
 
 **Bus Driver that is able to create all or one of its child handles on each call to Start():**
 
-#. Check the contents of the first Device Path Node of *RemainingDevicePath* to make sure it is the End of Device Path Node or a legal Device Path Node for this bus driver’s children. If it is not, then return *EFI_UNSUPPORTED* .
+#. Check the contents of the first Device Path Node of *RemainingDevicePath* to make sure it is the End of Device Path Node or a legal Device Path Node for this bus driver’s children. If it is not, then return *EFI_UNSUPPORTED* . 
 
-#. Open all required protocols with *OpenProtocol()* . A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needs exclusive access to a protocol interface, and it requires any drivers that may be using the protocol interface to disconnect, then the driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE* .
+#. Open all required protocols with *OpenProtocol()* . A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needs exclusive access to a protocol interface, and it requires any drivers that may be using the protocol interface to disconnect, then the driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE* . 
 
-#. If any of the calls to *OpenProtocol()* in (2) failed with an error other than *EFI_ALREADY_STARTED* , then close all of the protocols opened in (2) that did not return *EFI_ALREADY_STARTED* with *CloseProtocol()* , and return the status code from the *OpenProtocol()* call that returned an error.
+#. If any of the calls to *OpenProtocol()* in (2) failed with an error other than *EFI_ALREADY_STARTED* , then close all of the protocols opened in (2) that did not return *EFI_ALREADY_STARTED* with *CloseProtocol()* , and return the status code from the *OpenProtocol()* call that returned an error. 
 
 #. Use the protocol instances opened in (2) to test to see if this driver supports the controller. Sometimes, just the presence of the protocols is enough of a test. Other times, the services of the protocols opened in (2) are used to further check the identity of the controller. If any of these tests fails, then close all the protocols opened in (2) that did not return *EFI_ALREADY_STARTED* with *CloseProtocol()* and return *EFI_UNSUPPORTED* .
 
-#. Close all protocols opened in (2) that did not return *EFI_ALREADY_STARTED* with *CloseProtocol()* .
+#. Close all protocols opened in (2) that did not return *EFI_ALREADY_STARTED* with *CloseProtocol()* . 
 
-#. Return *EFI_SUCCESS* .
+#. Return *EFI_SUCCESS* . 
 
 Listed below is sample code of the :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` function of device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . Just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. The *gBS* variable is initialized in this driver’s entry point.:ref:`efi-system-table` .
 
@@ -298,7 +298,7 @@ Starts a device controller or a bus controller. The *Start()* and  efi-driver-bi
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -314,43 +314,43 @@ This
   A pointer to the EFI_DRIVER_BINDING_PROTOCOL instance.
 
 ControllerHandle
-  The handle of the controller to start. This handle must support a protocol interface that supplies an I/O abstraction to the driver.
+  The handle of the controller to start. This handle must support a protocol interface that supplies an I/O abstraction to the driver. 
 
-RemainingDevicePath
-  A pointer to the remaining portion of a device path. For a bus driver, if this parameter is NULL, then handles for all the children of Controller are created by this driver.
+RemainingDevicePath 
+  A pointer to the remaining portion of a device path. For a bus driver, if this parameter is NULL, then handles for all the children of Controller are created by this driver. 
 
-  If this parameter is not NULL and the first Device Path Node is not the End of Device Path Node, then only the handle for the child device specified by the first Device Path Node of RemainingDevicePath is created by this driver.
+  If this parameter is not NULL and the first Device Path Node is not the End of Device Path Node, then only the handle for the child device specified by the first Device Path Node of RemainingDevicePath is created by this driver. 
 
   If the first Device Path Node of *RemainingDevicePath* is the End of Device Path Node, no child handle is created by this driver.
 
 **Description**
 
 This function starts the device specified by Controller with the driver specified by This. Whatever resources are allocated in *Start()* must be freed in *Stop()* . For example, every
-:ref:`efi-boot-services-allocatepool` , :ref:`efi-boot-services-allocatepages` , :ref:`efi-boot-services-openprotocol` ,  and :ref:`efi-boot-services-installprotocolinterface` in *Start()* must be matched with a :ref:`efi-boot-services-freepool` , :ref:`efi-boot-services-freepages` , :ref:`efi-boot-services-closeprotocol` ,  and  :ref:`efi-boot-services-uninstallprotocolinterface`  in *Stop()* .
+:ref:`efi-boot-services-allocatepool` , :ref:`efi-boot-services-allocatepages` , :ref:`efi-boot-services-openprotocol` ,  and :ref:`efi-boot-services-installprotocolinterface` in *Start()* must be matched with a :ref:`efi-boot-services-freepool` , :ref:`efi-boot-services-freepages` , :ref:`efi-boot-services-closeprotocol` ,  and  :ref:`efi-boot-services-uninstallprotocolinterface`  in *Stop()* . 
 
 If Controller is started, then *EFI_SUCCESS* is returned.
 
-If *Controller* could not be started, but can potentially be repaired with configuration or repair operations using the *EFI_DRIVER_HEALTH_PROTOCOL* and this driver produced an instance of the *EFI_DRIVER_HEALTH_PROTOCOL* for *Controller* , then return *EFI_SUCCESS* .
+If *Controller* could not be started, but can potentially be repaired with configuration or repair operations using the *EFI_DRIVER_HEALTH_PROTOCOL* and this driver produced an instance of the *EFI_DRIVER_HEALTH_PROTOCOL* for *Controller* , then return *EFI_SUCCESS* . 
 
-If *Controller* cannot be started due to a device error and the driver does not produce the *EFI_DRIVER_HEALTH_PROTOCOL* for *Controller* , then return *EFI_DEVICE_ERROR* .
+If *Controller* cannot be started due to a device error and the driver does not produce the *EFI_DRIVER_HEALTH_PROTOCOL* for *Controller* , then return *EFI_DEVICE_ERROR* . 
 
-If the driver does not support *Controller* then *EFI_DEVICE_ERROR* is returned. This condition will only be met if *Supported()* returns *EFI_SUCCESS* and a more extensive supported check in *Start()* fails.
+If the driver does not support *Controller* then *EFI_DEVICE_ERROR* is returned. This condition will only be met if *Supported()* returns *EFI_SUCCESS* and a more extensive supported check in *Start()* fails. 
 
-If there are not enough resources to start the device or bus specified by *Controller* , then *EFI_OUT_OF_RESOURCES* is returned.
+If there are not enough resources to start the device or bus specified by *Controller* , then *EFI_OUT_OF_RESOURCES* is returned. 
 
-If the driver specified by This is a device driver, then RemainingDevicePath is ignored.
+If the driver specified by This is a device driver, then RemainingDevicePath is ignored. 
 
-If the driver specified by *This* is a bus driver, and *RemainingDevicePath* is *NULL* , then all of the children of *Controller* are discovered and enumerated, and a device handle is created for each child.
+If the driver specified by *This* is a bus driver, and *RemainingDevicePath* is *NULL* , then all of the children of *Controller* are discovered and enumerated, and a device handle is created for each child. 
 
 If the driver specified by This is a bus driver, and *RemainingDevicePath* is not *NULL* and begins with the End of Device Path node, then the driver must not enumerate any of the children of *Controller* nor create any child device handle. Only the controller initialization should be performed. If the driver implements *EFI_DRIVER_DIAGNOSTICS2_PROTOCOL* , *EFI_COMPONENT_NAME2_PROTOCOL* , *EFI_SERVICE_BINDING_PROTOCOL* , *EFI_DRIVER_FAMILY_OVERRIDE_PROTOCOL* , or *EFI_DRIVER_HEALTH_PROTOCOL* , the driver still should install the implemented protocols. If the driver supports *EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL,* the driver still should retrieve and process the configuration information.
 
-If the driver specified by This is a bus driver that is capable of creating one child handle at a time and RemainingDevicePath is not *NULL* and does not begin with the End of Device Path node, then an attempt is made to create the device handle for the child device specified by RemainingDevicePath. Depending on the bus type, all of the child devices may need to be discovered and enumerated, but at most only the device handle for the one child specified by RemainingDevicePath shall be created.
+If the driver specified by This is a bus driver that is capable of creating one child handle at a time and RemainingDevicePath is not *NULL* and does not begin with the End of Device Path node, then an attempt is made to create the device handle for the child device specified by RemainingDevicePath. Depending on the bus type, all of the child devices may need to be discovered and enumerated, but at most only the device handle for the one child specified by RemainingDevicePath shall be created. 
 
 The *Start()* function is designed to be invoked from the EFI boot service EFI_BOOT_SERVICES.ConnectController() (:numref:`efi-boot-services-connectcontroller`). As a result, much of the error checking on the parameters to *Start()* has been moved into this common boot service. It is legal to call *Start()* from other locations, but the following calling restrictions must be followed or the system behavior will not be deterministic:
 
 -  *ControllerHandle* must be a valid *EFI_HANDLE* .
 -  If *RemainingDevicePath* is not **NULL** , then it must be a pointer to a naturally aligned *EFI_DEVICE_PATH_PROTOCOL* .
--  Prior to calling *Start()* , :ref:`efi-driver-binding-protocol-supported-Protocols-UEFI-Driver-Model` function for the driver specified by *This* must have been called with the same calling parameters, and *Supported()* must have returned *EFI_SUCCESS* .
+-  Prior to calling *Start()* , :ref:`efi-driver-binding-protocol-supported-Protocols-UEFI-Driver-Model` function for the driver specified by *This* must have been called with the same calling parameters, and *Supported()* must have returned *EFI_SUCCESS* . 
 
 **Status Codes Returned**
 
@@ -454,39 +454,39 @@ The first algorithm is a simple device driver that does not create any additiona
 #. Open all required protocols with  :ref:`efi-boot-services-openprotocol` . A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needs exclusive access to a protocol interface, and it requires any drivers that may be using the protocol interface to disconnect, then the driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE* . It must use the same *Attribute* value that was used in *Supported()* .
 #. If any of the calls to *OpenProtocol()* in (2) returned an error, then close all of the protocols opened in (2) with :ref:`efi-boot-services-closeprotocol` , and return the status code from the call to *OpenProtocol()* that returned an error.
 #. Initialize the device specified by *ControllerHandle* . If the driver does not support the device specified by *ControllerHandle* , then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the device specified by ControllerHandle and an error is detected, and that error can not be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the device specified by ControllerHandle and an error is detected, and that error can be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then produce the *EFI_DRIVER_HEALTH_PROTOCOL* for *ControllerHandle* and make sure *EFI_SUCCESS* is returned from *Start()* . In this case, depending on the type of error detected, not all of the following steps may be completed
-#. Allocate and initialize all of the data structures that this driver requires to manage the device specified by*ControllerHandle* . This would include space for public protocols and space for any additional private data structures that are related to *ControllerHandle*. If an error occurs allocating the resources, then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* .
+#. Allocate and initialize all of the data structures that thisdriver requires to manage the device specified by*ControllerHandle* . This would include space for publicprotocols and space for any additional private datastructures that are related to *ControllerHandle* . If anerror occurs allocating the resources, then close all of theprotocols opened in (2) with *CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* .
 #. Install all the new protocol interfaces onto *ControllerHandle* using  EFI_BOOT_SERVICES.InstallMultipleProtocolInterfaces() (:numref:`efi-boot-services-installmultipleprotocolinterfaces`). If an error occurs, close all of the protocols opened in (1)with *CloseProtocol()* , and return the error from *InstallMultipleProtocolInterfaces()* .
 #. Return *EFI_SUCCESS* .
 
 **Bus Driver that creates all of its child handles on the first call to Start():**
 
 1. Ignore the parameter *RemainingDevicePath* . with the exception that if the first Device Path Node is the End of Device Path Node, skip steps 5-8.
-2. Open all required protocols with :ref:`efi-boot-services-openprotocol`. A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needs exclusive access to a protocol interface, and it requires any drivers that may be using the protocol interface to disconnect, then the driver should use an *Attribute* of*EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE* . It must use the same *Attribute* value that was used in Supported() :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model`.
-3. If any of the calls to *OpenProtocol()* in (2) returned an error, then close all of the protocols opened in (2) with :ref:`efi-boot-services-closeprotocol` , and return the status code from the call to *OpenProtocol()* that returned an error.
-4. Initialize the device specified by *ControllerHandle*. If the driver does not support the device specified by*ControllerHandle* , then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the device specified by *ControllerHandle* and an error is detected, and that error can not be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the device specified by *ControllerHandle* and an error is detected,and that error can be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then produce the*EFI_DRIVER_HEALTH_PROTOCOL* for *ControllerHandle* and make sure *EFI_SUCCESS* is returned from *Start()* . In this case, depending on the type of error detected, not all of the following steps may be completed.
+2. Open all required protocols with :ref:`efi-boot-services-openprotocol` .A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needsexclusive access to a protocol interface, and it requiresany drivers that may be using the protocol interface todisconnect, then the driver should use an *Attribute* of*EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE*. It must use the same *Attribute* value that was used in Supported() :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model`.
+3. If any of the calls to *OpenProtocol()* in (2) returned anerror, then close all of the protocols opened in (2) with :ref:`efi-boot-services-closeprotocol` , and return the status code from the call to *OpenProtocol()* that returned an error.
+4. Initialize the device specified by *ControllerHandle* . Ifthe driver does not support the device specified by*ControllerHandle* , then close all of the protocols openedin (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the devicespecified by *ControllerHandle* and an error is detected, and that error can not be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then close all of theprotocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the devicespecified by *ControllerHandle* and an error is detected,and that error can be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then produce the*EFI_DRIVER_HEALTH_PROTOCOL* for *ControllerHandle* and make sure *EFI_SUCCESS* is returned from *Start()* . In this case, depending on the type of error detected, not all ofthe following steps may be completed.
 5. Discover all the child devices of the bus controller specified by *ControllerHandle*.
 6. If the bus requires it, allocate resources to all the child devices of the bus controller specified by *ControllerHandle*.
 7. FOR each child C of *ControllerHandle* :
 
-   - Allocate and initialize all of the data structures that this driver requires to manage the child device C. This would include space for public protocols and space for any additional private data structures that are related to the child device C. If an error occurs allocating the resources,then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* .
-   - If the bus driver creates device paths for the child devices, then create a device path for the child C based upon the device path attached to *ControllerHandle* .
+   - Allocate and initialize all of the data structures that thisdriver requires to manage the child device C. This wouldinclude space for public protocols and space for any additional private data structures that are related to the child device C. If an error occurs allocating the resources,then close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* .
+   - If the bus driver creates device paths for the child devices, then create a device path for the child C basedupon the device path attached to *ControllerHandle* .
    - Initialize the child device C. If an error occurs, close all of the protocols opened in (2) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* .
    - Create a new handle for C, and install the protocol interfaces for child device C using :ref:`efi-boot-services-installmultipleprotocolinterfaces` . This may include the  :ref:`efi-device-path-protocol` .
    - Call *OpenProtocol()* on behalf of the child C with an *Attribute* of *EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER* .
 
 8. END FOR
 9. If the bus driver also produces protocols on *ControllerHandle* , then install all the new protocol interfaces onto *ControllerHandle* using *InstallMultipleProtocolInterfaces()* . If an error occurs, close all of the protocols opened in (2) with *CloseProtocol()* , and return the error from *InstallMultipleProtocolInterfaces()* .
-10. Return *EFI_SUCCESS* .
+10. Return *EFI_SUCCESS* .  
 
 **Bus Driver that is able to create all or one of its child handles on each call to Start():**
 
 1. Open all required protocols with :ref:`efi-boot-services-openprotocol` . A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needs exclusive access to a protocol interface, and it requires any drivers that may be using the protocol interface to disconnect, then the driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER | EFI_OPEN_PROTOCOL_EXCLUSIVE* . It must use the same *Attribute* value that was used in Supported() :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` .
 
-2. If any of the calls to *OpenProtocol()* in (1) returned an error, then close all of the protocols opened in (1) with :ref:`efi-boot-services-closeprotocol` , and return the status code from the call to *OpenProtocol()* that returned an error.
+2. If any of the calls to *OpenProtocol()* in (1) returned an error, then close all of the protocols opened in (1) with :ref:`efi-boot-services-closeprotocol` , and return the status code from the call to *OpenProtocol()* that returned an error. 
 
 3. Initialize the device specified by *ControllerHandle* . If the driver does not support the device specified by *ControllerHandle* , then close all of the protocols opened in (1) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the device specified by *ControllerHandle* and an error is detected, and that error can not be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then close all of the protocols opened in (1) with *CloseProtocol()* , and return *EFI_DEVICE_ERROR* . If the driver does support the device specified by *ControllerHandle* and an error is detected, and that error can be resolved with the *EFI_DRIVER_HEALTH_PROTOCOL* , then produce the *EFI_DRIVER_HEALTH_PROTOCOL* for *ControllerHandle* and make sure *EFI_SUCCESS* is returned from *Start()* . In this case, depending on the type of error detected, not all of the following steps may be completed.
 
-4. IF *RemainingDevicePath* is not **NULL** , THEN
+4. IF *RemainingDevicePath* is not **NULL** , THEN 
 
    a – C is the child device specified by *RemainingDevicePath* . If the first Device Path Node is the End of Device Path Node, proceed to step 6.
 
@@ -496,23 +496,23 @@ The first algorithm is a simple device driver that does not create any additiona
 
    d – Initialize the child device C.
 
-   e – Create a new handle for C, and install the protocol interfaces for child device C using :ref:`efi-boot-services-installmultipleprotocolinterfaces` . This may include the :ref:`efi-device-path-protocol` .
-
-   f – Call *OpenProtocol()* on behalf of the child C with an *Attribute* of *EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER* .
+   e – Create a new handle for C, and install the protocol interfaces for child device C using :ref:`efi-boot-services-installmultipleprotocolinterfaces` . This may include the :ref:`efi-device-path-protocol` . 
+   
+   f – Call *OpenProtocol()* on behalf of the child C with an *Attribute* of *EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER* . 
 
    ELSE
 
-   a – Discover all the child devices of the bus controller specified by *ControllerHandle* .
+   a – Discover all the child devices of the bus controller specified by *ControllerHandle* . 
 
    b – If the bus requires it, allocate resources to all the child devices of the bus controller specified by *ControllerHandle* .
 
-   c – FOR each child C of *ControllerHandle*
+   c – FOR each child C of *ControllerHandle* 
 
-   Allocate and initialize all of the data structures that this driver requires to manage the child device C. This would include space for public protocols and space for any additional private data structures that are related to the child device C. If an error occurs allocating the resources, then close all of the protocols opened in (1) with *CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* .
+   Allocate and initialize all of the data structures that this driver requires to manage the child device C. This would include space for public protocols and space for any additional private data structures that are related to the child device C. If an error occurs allocating the resources, then close all of the protocols opened in (1) with *CloseProtocol()* , and return *EFI_OUT_OF_RESOURCES* . 
 
-   If the bus driver creates device paths for the child devices, then create a device path for the child C based upon the device path attached to *ControllerHandle* .
+   If the bus driver creates device paths for the child devices, then create a device path for the child C based upon the device path attached to *ControllerHandle* . 
 
-   Initialize the child device C.
+   Initialize the child device C. 
 
    Create a new handle for C, and install the protocol interfaces for child device C using *InstallMultipleProtocolInterfaces()* . This may include the *EFI_DEVICE_PATH_PROTOCOL*.
 
@@ -520,11 +520,11 @@ The first algorithm is a simple device driver that does not create any additiona
 
    d – END FOR
 
-5. END IF
+5. END IF   
 
 6. If the bus driver also produces protocols on *ControllerHandle* , then install all the new protocol interfaces onto *ControllerHandle* using *InstallMultipleProtocolInterfaces()* . If an error occurs, close all of the protocols opened in (2) with *CloseProtocol()* , and return the error from *InstallMultipleProtocolInterfaces()* .
 
-7. Return *EFI_SUCCESS* .
+7. Return *EFI_SUCCESS* . 
 
 
 Listed below is sample code of the  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ function of a device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . This driver does allow the *EFI_XYZ_IO_PROTOCOL* to be shared with other drivers, and just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. This driver installs the *EFI_ABC_IO_PROTOCOL* on ControllerHandle. The *gBS* variable is initialized in this driver’s entry point as shown in the UEFI Driver Model examples in :ref:`introduction-uefi-driver-model`.
@@ -534,7 +534,7 @@ Listed below is sample code of the  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ funct
    extern EFI_GUID                  gEfiXyzIoProtocol;
    extern EFI_GUID                  gEfiAbcIoProtocol;
    EFI_BOOT_SERVICES                *gBS;
-
+   
    EFI_STATUS
    AbcStart (
      IN EFI_DRIVER_BINDING_PROTOCOL   *This,
@@ -642,7 +642,7 @@ Stops a device controller or a bus controller. The  :ref:`efi-driver-binding-pro
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -655,16 +655,16 @@ Stops a device controller or a bus controller. The  :ref:`efi-driver-binding-pro
 
 **Parameters**
 
-This
-  A pointer to the EFI_DRIVER_BINDING_PROTOCOL instance. Type EFI_DRIVER_BINDING_PROTOCOL is defined in  :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` .
+This 
+  A pointer to the EFI_DRIVER_BINDING_PROTOCOL instance. Type EFI_DRIVER_BINDING_PROTOCOL is defined in  :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` . 
 
-ControllerHandle
-  A handle to the device being stopped. The handle must support a bus specific I/O protocol for the driver to use to stop the device.
+ControllerHandle 
+  A handle to the device being stopped. The handle must support a bus specific I/O protocol for the driver to use to stop the device. 
 
-NumberOfChildren
-  The number of child device handles in ChildHandleBuffer.
+NumberOfChildren 
+  The number of child device handles in ChildHandleBuffer. 
 
-ChildHandleBuffer
+ChildHandleBuffer 
   An array of child handles to be freed. May be NULL if NumberOfChildren is 0.
 
 **Description**
@@ -683,11 +683,11 @@ The *Stop()* function is designed to be invoked from the EFI boot service  :ref:
 
 .. list-table::
    :widths: 35 70
-   :class: longtable
+   :class: longtable 
 
    * - **EFI_SUCCESS**
      - The device was stopped.
-   * - **EFI_DEVICE_ERROR**
+   * - **EFI_DEVICE_ERROR** 
      - The device could not be stopped due to a device error.
 
 **Examples**
@@ -741,7 +741,7 @@ The *Stop()* function is designed to be invoked from the EFI boot service  :ref:
 1. Uninstall all the protocols that were installed onto *ControllerHandle* in  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ .
 2. Close all the protocols that were opened on behalf of *ControllerHandle* in *Start()* .
 3. Free all the structures that were allocated on behalf of *ControllerHandle* in *Start()* .
-4. Return *EFI_SUCCESS* .
+4. Return *EFI_SUCCESS* . 
 
 **Bus Driver that creates all of its child handles on the first call to Start():**
 
@@ -759,9 +759,9 @@ The *Stop()* function is designed to be invoked from the EFI boot service  :ref:
    - END FOR
 
 #. END IF
-#. Return *EFI_SUCCESS.*
+#. Return *EFI_SUCCESS.* 
 
-Listed below is sample code of the  `EFI_DRIVER_BINDING_PROTOCOL.Stop()`_ function of a device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . This driver does allow the *EFI_XYZ_IO_PROTOCOL* to be shared with other drivers, and just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. This driver installs the *EFI_ABC_IO_PROTOCOL* on ControllerHandle in  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ . The *gBS* variable is initialized in this driver’s entry point.:ref:`efi-system-table_efi_system_table` . extern EFI_GUID
+Listed below is sample code of the  `EFI_DRIVER_BINDING_PROTOCOL.Stop()`_ function of a device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . This driver does allow the *EFI_XYZ_IO_PROTOCOL* to be shared with other drivers, and just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. This driver installs the *EFI_ABC_IO_PROTOCOL* on ControllerHandle in  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ . The *gBS* variable is initialized in this driver’s entry point.:ref:`efi-system-table_efi_system_table` . extern EFI_GUID 
 
 .. code-block::
 
@@ -845,7 +845,7 @@ This section provides a detailed description of the *EFI_PLATFORM_DRIVER_OVERRID
 
 **Summary**
 
-This protocol matches one or more drivers to a controller. A platform driver produces this protocol, and it is installed on a separate handle. This protocol is used by the :ref:`efi-boot-services-connectcontroller`  boot service to select the best driver for a controller. All of the drivers returned by this protocol have a higher precedence than drivers found from an EFI Bus Specific Driver Override Protocol or drivers found from the general UEFI driver Binding search algorithm. If more than one driver is returned by this protocol, then the drivers are returned in order from highest precedence to lowest precedence.
+This protocol matches one or more drivers to a controller. A platform driver produces this protocol, and it is installed on a separate handle. This protocol is used by the :ref:`efi-boot-services-connectcontroller`  boot service to select the best driver for a controller. All of the drivers returned by this protocol have a higher precedence than drivers found from an EFI Bus Specific Driver Override Protocol or drivers found from the general UEFI driver Binding search algorithm. If more than one driver is returned by this protocol, then the drivers are returned in order from highest precedence to lowest precedence. 
 
 
 **GUID**
@@ -869,17 +869,17 @@ This protocol matches one or more drivers to a controller. A platform driver pro
 **Parameters**
 
 GetDriver
-  Retrieves the image handle of a platform override driver for a controller in the system. See the  `EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL.GetDriver()`_ function description.
+  Retrieves the image handle of a platform override driver for a controller in the system. See the  `EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL.GetDriver()`_ function description. 
 
-GetDriverPath
-  Retrieves the device path of a platform override driver for a controller in the system. See the GetDriverPath()  :ref:`efi-platform-driver-override-protocol-getdriverpath-protocols-uefi-driver-model` function description.
+GetDriverPath 
+  Retrieves the device path of a platform override driver for a controller in the system. See the GetDriverPath()  :ref:`efi-platform-driver-override-protocol-getdriverpath-protocols-uefi-driver-model` function description. 
 
-DriverLoaded
+DriverLoaded 
   This function is used after a driver has been loaded using a device path returned by :ref:`efi-platform-driver-override-protocol-getdriverpath-protocols-uefi-driver-model`  This function associates a device path to an image handle, so the image handle can be returned the next time that GetDriver() is called for the same controller. See the DriverLoaded() `EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL.DriverLoaded()`_  function description.
 
 **Description**
 
-The *EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL* is used by the EFI boot service :ref:`efi-boot-services-connectcontroller`  to determine if there is a platform specific driver override for a controller that is about to be started. The bus drivers in a platform will use a bus defined matching algorithm for matching drivers to controllers. This protocol allows the platform to override the bus driver's default driver matching algorithm. This protocol can be used to specify the drivers for on-board devices whose drivers may be in a system ROM not directly associated with the on-board controller, or it can even be used to manage the matching of drivers and controllers in add-in cards. This can be very useful if there are two adapters that are identical except for the revision of the driver in the adapter's ROM. This protocol, along with a platform configuration utility, could specify which of the two drivers to use for each of the adapters.
+The *EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL* is used by the EFI boot service :ref:`efi-boot-services-connectcontroller`  to determine if there is a platform specific driver override for a controller that is about to be started. The bus drivers in a platform will use a bus defined matching algorithm for matching drivers to controllers. This protocol allows the platform to override the bus driver's default driver matching algorithm. This protocol can be used to specify the drivers for on-board devices whose drivers may be in a system ROM not directly associated with the on-board controller, or it can even be used to manage the matching of drivers and controllers in add-in cards. This can be very useful if there are two adapters that are identical except for the revision of the driver in the adapter's ROM. This protocol, along with a platform configuration utility, could specify which of the two drivers to use for each of the adapters. 
 
 The drivers that this protocol returns can be either in the form of an image handle or a device path.  :ref:`efi-boot-services-connectcontroller`  can only use image handles, so *ConnectController()* is required to use the  `EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL.GetDriver()`_ . A different component, such as the Boot Manager, will have to use the GetDriverPath()  `EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL.GetDriverPath()`_  service to retrieve the list of drivers that need to be loaded from I/O devices. Once a driver has been loaded and started, this same component can use the DriverLoaded()  `EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL.DriverLoaded()`_  service to associate the device path of a driver with the image handle of the loaded driver. Once this association has been established, the image handle can then be returned by the *GetDriver()* service the next time it is called by *ConnectController()* .
 
@@ -895,13 +895,13 @@ Retrieves the image handle of the platform override driver for a controller in t
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
    (EFIAPI *EFI_PLATFORM_DRIVER_OVERRIDE_GET_DRIVER) (
      IN    EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL       *This,
-     IN    EFI_HANDLE                                  ControllerHandle,
+     IN    EFI_HANDLE                                  ControllerHandle, 
      IN OUT EFI_HANDLE                               *DriverImageHandle
      );
 
@@ -910,15 +910,15 @@ Retrieves the image handle of the platform override driver for a controller in t
 This
   A pointer to the  :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model` instance.
 
-ControllerHandle
+ControllerHandle 
   The device handle of the controller to check if a driver override exists.
 
-DriverImageHandle
+DriverImageHandle 
   On input, a pointer to the previous driver image handle returned by GetDriver(). On output, a pointer to the next driver image handle. Passing in a NULL, will return the first driver image handle for *ControllerHandle.*
 
 **Description**
 
-This function is used to retrieve a driver image handle that is selected in a platform specific manner. The first driver image handle is retrieved by passing in a DriverImageHandle value of *NULL* . This will cause the first driver image handle to be returned in DriverImageHandle. On each successive call, the previous value of DriverImageHandle must be passed in. If a call to this function returns a valid driver image handle, then *EFI_SUCCESS* is returned. This process is repeated until *EFI_NOT_FOUND* is returned. If a DriverImageHandle is passed in that was not returned on a prior call to this function, then *EFI_INVALID_PARAMETER* is returned. If ControllerHandle is *NULL* , then *EFI_INVALID_PARAMETER* is returned. The first driver image handle has the highest precedence, and the last driver image handle has the lowest precedence. This ordered list of driver image handles is used by the boot service :ref:`efi-boot-services-connectcontroller`  to search for the best driver for a controller.
+This function is used to retrieve a driver image handle that is selected in a platform specific manner. The first driver image handle is retrieved by passing in a DriverImageHandle value of *NULL* . This will cause the first driver image handle to be returned in DriverImageHandle. On each successive call, the previous value of DriverImageHandle must be passed in. If a call to this function returns a valid driver image handle, then *EFI_SUCCESS* is returned. This process is repeated until *EFI_NOT_FOUND* is returned. If a DriverImageHandle is passed in that was not returned on a prior call to this function, then *EFI_INVALID_PARAMETER* is returned. If ControllerHandle is *NULL* , then *EFI_INVALID_PARAMETER* is returned. The first driver image handle has the highest precedence, and the last driver image handle has the lowest precedence. This ordered list of driver image handles is used by the boot service :ref:`efi-boot-services-connectcontroller`  to search for the best driver for a controller. 
 
 
 **Status Codes Returned**
@@ -948,7 +948,7 @@ Retrieves the device path of the platform override driver for a controller in th
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -960,13 +960,13 @@ Retrieves the device path of the platform override driver for a controller in th
 
 **Parameters**
 
-This
+This 
   A pointer to the :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model` instance.
 
-ControllerHandle
+ControllerHandle 
   The device handle of the controller to check if a driver override exists.
 
-DriverImagePath
+DriverImagePath 
   On input, a pointer to the previous driver device path returned by GetDriverPath(). On output, a pointer to the next driver device path. Passing in a pointer to NULL, will return the first driver device path for *ControllerHandle.*
 
 **Description**
@@ -1019,21 +1019,21 @@ Used to associate a driver image handle with a device path that was returned on 
 This
   A pointer to the :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model` instance.
 
-ControllerHandle
+ControllerHandle 
   The device handle of a controller. This must match the controller handle that was used in a prior call to GetDriver() to retrieve DriverImagePath.
 
-DriverImagePath
+DriverImagePath 
   A pointer to the driver device path that was returned in a prior call to GetDriverPath().
 
-DriverImageHandle
+DriverImageHandle 
   The driver image handle that was returned by :ref:`efi_boot_services-loadimage`  when the driver specified by DriverImagePath was loaded into memory.
 
 **Description**
 
-This function associates the image handle specified by DriverImageHandle with the device path of a driver specified by DriverImagePath. DriverImagePath must be a value that was returned on a prior call to *GetDriverPath()* for the controller specified by ControllerHandle. Once this association has been established, then the service *GetDriver()* must return DriverImageHandle as one of the override drivers for the controller specified by ControllerHandle.
+This function associates the image handle specified by DriverImageHandle with the device path of a driver specified by DriverImagePath. DriverImagePath must be a value that was returned on a prior call to *GetDriverPath()* for the controller specified by ControllerHandle. Once this association has been established, then the service *GetDriver()* must return DriverImageHandle as one of the override drivers for the controller specified by ControllerHandle. 
 
 
-If the association between the image handle specified by DriverImageHandle and the device path specified by DriverImagePath is established for the controller specified by ControllerHandle, then *EFI_SUCCESS* is returned. If ControllerHandle is *NULL* , or DriverImagePath is not a valid device path, or DriverImageHandle is *NULL* , then *EFI_INVALID_PARAMETER* is returned. If DriverImagePath is not a device path that was returned on a prior call to  `EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL.GetDriver()`_ for the controller specified by ControllerHandle, then *EFI_NOT_FOUND* is returned.
+If the association between the image handle specified by DriverImageHandle and the device path specified by DriverImagePath is established for the controller specified by ControllerHandle, then *EFI_SUCCESS* is returned. If ControllerHandle is *NULL* , or DriverImagePath is not a valid device path, or DriverImageHandle is *NULL* , then *EFI_INVALID_PARAMETER* is returned. If DriverImagePath is not a device path that was returned on a prior call to  `EFI_PLATFORM_DRIVER_OVERRIDE_PROTOCOL.GetDriver()`_ for the controller specified by ControllerHandle, then *EFI_NOT_FOUND* is returned. 
 
 
 **Status Codes Returned**
@@ -1071,7 +1071,7 @@ EFI_BUS_SPECIFIC_DRIVER_OVERRIDE_PROTOCOL
 
 **Summary**
 
-This protocol matches one or more drivers to a controller. This protocol is produced by a bus driver, and it is installed on the child handles of buses that require a bus specific algorithm for matching drivers to controllers. This protocol is used by the :ref:`efi-boot-services-connectcontroller`  boot service to select the best driver for a controller. All of the drivers returned by this protocol have a higher precedence than drivers found in the general EFI Driver Binding search algorithm, but a lower precedence than those drivers returned by the EFI Platform Driver Override Protocol. If more than one driver image handle is returned by this protocol, then the drivers image handles are returned in order from highest precedence to lowest precedence.
+This protocol matches one or more drivers to a controller. This protocol is produced by a bus driver, and it is installed on the child handles of buses that require a bus specific algorithm for matching drivers to controllers. This protocol is used by the :ref:`efi-boot-services-connectcontroller`  boot service to select the best driver for a controller. All of the drivers returned by this protocol have a higher precedence than drivers found in the general EFI Driver Binding search algorithm, but a lower precedence than those drivers returned by the EFI Platform Driver Override Protocol. If more than one driver image handle is returned by this protocol, then the drivers image handles are returned in order from highest precedence to lowest precedence. 
 
 
 **GUID**
@@ -1092,7 +1092,7 @@ This protocol matches one or more drivers to a controller. This protocol is prod
 
 **Parameters**
 
-GetDriver
+GetDriver 
   Uses a bus specific algorithm to retrieve a driver image handle for a controller. See the  `EFI_BUS_SPECIFIC_DRIVER_OVERRIDE_PROTOCOL.GetDriver()`_ function description.
 
 **Description**
@@ -1111,7 +1111,7 @@ Uses a bus specific algorithm to retrieve a driver image handle for a controller
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -1125,12 +1125,12 @@ Uses a bus specific algorithm to retrieve a driver image handle for a controller
 This
   A pointer to the :ref:`efi-bus-specific-driver-override-protocol-protocols-uefi-driver-model` instance.
 
-DriverImageHandle
+DriverImageHandle 
   On input, a pointer to the previous driver image handle returned by GetDriver(). On output, a pointer to the next driver image handle. Passing in a NULL, will return the first driver image handle.
 
 **Description**
 
-This function is used to retrieve a driver image handle that is selected in a bus specific manner. The first driver image handle is retrieved by passing in a DriverImageHandle value of *NULL* . This will cause the first driver image handle to be returned in DriverImageHandle. On each successive call, the previous value of DriverImageHandle must be passed in. If a call to this function returns a valid driver image handle, then *EFI_SUCCESS* is returned. This process is repeated until *EFI_NOT_FOUND* is returned. If a DriverImageHandle is passed in that was not returned on a prior call to this function, then *EFI_INVALID_PARAMETER* is returned. The first driver image handle has the highest precedence, and the last driver image handle has the lowest precedence. This ordered list of driver image handles is used by the boot service  :ref:`efi-boot-services-connectcontroller`  to search for the best driver for a controller.
+This function is used to retrieve a driver image handle that is selected in a bus specific manner. The first driver image handle is retrieved by passing in a DriverImageHandle value of *NULL* . This will cause the first driver image handle to be returned in DriverImageHandle. On each successive call, the previous value of DriverImageHandle must be passed in. If a call to this function returns a valid driver image handle, then *EFI_SUCCESS* is returned. This process is repeated until *EFI_NOT_FOUND* is returned. If a DriverImageHandle is passed in that was not returned on a prior call to this function, then *EFI_INVALID_PARAMETER* is returned. The first driver image handle has the highest precedence, and the last driver image handle has the lowest precedence. This ordered list of driver image handles is used by the boot service  :ref:`efi-boot-services-connectcontroller`  to search for the best driver for a controller.  
 
 
 **Status Codes Returned**
@@ -1163,7 +1163,7 @@ EFI_DRIVER_DIAGNOSTICS2_PROTOCOL
 
 **Summary**
 
-Used to perform diagnostics on a controller that a UEFI
+Used to perform diagnostics on a controller that a UEFI 
 
 
 **GUID**
@@ -1177,7 +1177,7 @@ Used to perform diagnostics on a controller that a UEFI
 
 **Protocol Interface Structure**
 
-.. code-block::
+.. code-block:: 
 
    typedef struct _EFI_DRIVER_DIAGNOSTICS2_PROTOCOL {
      EFI_DRIVER_DIAGNOSTICS2_RUN_DIAGNOSTICS       RunDiagnostics;
@@ -1186,10 +1186,10 @@ Used to perform diagnostics on a controller that a UEFI
 
 **Parameters**
 
-RunDiagnostics
+RunDiagnostics 
   Runs diagnostics on a controller. See the RunDiagnostics() `EFI_DRIVER_DIAGNOSTICS2_PROTOCOL.RunDiagnostics()`_ function description.
 
-SupportedLanguages
+SupportedLanguages 
   A Null-terminated ASCII string that contains one or more supported language codes. This is the list of language codes that this protocol supports. The number of languages supported by a driver is up to the driver writer. SupportedLanguages is specified in RFC 4646 format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`  for the format of language codes and language code arrays.
 
 **Description**
@@ -1226,35 +1226,35 @@ Runs diagnostics on a controller.
 
 **Parameters**
 
-This
+This 
   A pointer to the *EFI_DRIVER_DIAGNOSTICS2_PROTOCOL* instance.
 
-ControllerHandle
+ControllerHandle 
   The handle of the controller to run diagnostics on.
 
-ChildHandle
-  The handle of the child controller to run diagnostics on. This is an optional parameter that may be NULL. It will be NULL for device drivers. It will also be NULL for a bus drivers that attempt to run diagnostics on the bus controller. It will not be NULL for a bus driver that attempts to run diagnostics on one of its child controllers.
+ChildHandle 
+  The handle of the child controller to run diagnostics on. This is an optional parameter that may be NULL. It will be NULL for device drivers. It will also be NULL for a bus drivers that attempt to run diagnostics on the bus controller. It will not be NULL for a bus driver that attempts to run diagnostics on one of its child controllers. 
 
-DiagnosticType
-  Indicates type of diagnostics to perform on the controller specified by ControllerHandle and ChildHandle. See "Related Definitions" for the list of supported types.
+DiagnosticType 
+  Indicates type of diagnostics to perform on the controller specified by ControllerHandle and ChildHandle. See "Related Definitions" for the list of supported types. 
 
-Language
+Language 
   A pointer to a Null-terminated ASCII string array indicating the language. This is the language in which the optional error message should be returned in Buffer, and it must match one of the languages specified in SupportedLanguages. The number of languages supported by a driver is up to the driver writer. Language is specified in RFC 4646 language code format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`
 
   Callers of interfaces that require RFC 4646 language codes to retrieve a Unicode string must use the RFC 4647 algorithm to lookup the Unicode string with the closest matching RFC 4646 language code.
 
-ErrorType
+ErrorType 
   A GUID that defines the format of the data returned in Buffer.
 
-BufferSize
+BufferSize 
   The size, in bytes, of the data returned in Buffer.
 
-Buffer
+Buffer 
   A buffer that contains a Null-terminated string plus some additional data whose format is defined by ErrorType. Buffer is allocated by this function with  :ref:`efi-boot-services-allocatepool` , and it is the caller’s responsibility to free it with a call to :ref:`efi-boot-services-freepool` .
 
 **Description**
 
-This function runs diagnostics on the controller specified by ControllerHandle and ChildHandle. DiagnoticType specifies the type of diagnostics to perform on the controller specified by ControllerHandle and ChildHandle. If the driver specified by This does not support the language specified by Language, then *EFI_UNSUPPORTED* is returned. If the controller specified by ControllerHandle and ChildHandle is not supported by the driver specified by This, then *EFI_UNSUPPORTED* is returned. If the diagnostics type specified by DiagnosticType is not supported by this driver, then *EFI_UNSUPPORTED* is returned. If there are not enough resources available to complete the diagnostic, then *EFI_OUT_OF_RESOURCES* is returned. If the controller specified by ControllerHandle and ChildHandle passes the diagnostic, then *EFI_SUCCESS* is returned. Otherwise, *EFI_DEVICE_ERROR* is returned.
+This function runs diagnostics on the controller specified by ControllerHandle and ChildHandle. DiagnoticType specifies the type of diagnostics to perform on the controller specified by ControllerHandle and ChildHandle. If the driver specified by This does not support the language specified by Language, then *EFI_UNSUPPORTED* is returned. If the controller specified by ControllerHandle and ChildHandle is not supported by the driver specified by This, then *EFI_UNSUPPORTED* is returned. If the diagnostics type specified by DiagnosticType is not supported by this driver, then *EFI_UNSUPPORTED* is returned. If there are not enough resources available to complete the diagnostic, then *EFI_OUT_OF_RESOURCES* is returned. If the controller specified by ControllerHandle and ChildHandle passes the diagnostic, then *EFI_SUCCESS* is returned. Otherwise, *EFI_DEVICE_ERROR* is returned. 
 
 If the language specified by Language is supported by this driver, then status information is returned in ErrorType, BufferSize, and Buffer. Buffer contains a Null-terminated string followed by additional data whose format is defined by ErrorType. BufferSize is the size of Buffer is bytes, and it is the caller's responsibility to call *FreePool()* on Buffer when the caller is done with the return data. If there are not enough resources available to return the status information, then *EFI_OUT_OF_RESOURCES* is returned.
 
@@ -1277,16 +1277,16 @@ EfiDriverDiagnosticTypeStandard
 
    Performs standard diagnostics on the controller. This diagnostic type is required to be supported by all implementations of this protocol.
 
-EfiDriverDiagnosticTypeExtended
+EfiDriverDiagnosticTypeExtended 
 
    This is an optional diagnostic type that performs diagnostics on the  controller that may take an extended amount of time to execute.
-
-EfiDriverDiagnosticTypeManufacturing
+  
+EfiDriverDiagnosticTypeManufacturing  
 
    This is an optional diagnostic type that performs diagnostics on the controller that are suitable for a manufacturing and test environment.
-
+  
 EfiDriverDiagnosticTypeCancel
-
+   
    This is an optional diagnostic type that would only be used in the situation where an EFI_NOT_READY had been returned by a previous call to *RunDiagnostics()* and there is a desire to cancel the current running diagnostics operation.
 
 
@@ -1365,13 +1365,13 @@ Used to retrieve user readable names of drivers and controllers managed by UEFI 
 
 **Parameters**
 
-GetDriverName
+GetDriverName 
   Retrieves a string that is the user readable name of the driver. See the GetDriverName() `EFI_COMPONENT_NAME2_PROTOCOL.GetDriverName()`_  function description.
 
-GetControllerName
+GetControllerName 
   Retrieves a string that is the user readable name of a controller that is being managed by a driver. See the GetControllerName() :ref:`Efi-component-name2-protocol-GetControllerName-Protocols-UEFI-Driver-Model` function description.
 
-SupportedLanguages
+SupportedLanguages 
   A Null-terminated ASCII string array that contains one or more supported language codes. This is the list of language codes that this protocol supports. The number of languages supported by a driver is up to the driver writer. SupportedLanguages is specified in RFC 4646 format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`
 
 
@@ -1403,15 +1403,15 @@ Retrieves a string that is the user readable name of the driver.
 
 **Parameters**
 
-This
+This 
   A pointer to the :ref:`efi-component-name2-protocol-Protocols-UEFI-Driver-Model` instance.
 
-Language
-  A pointer to a Null-terminated ASCII string array indicating the language. This is the language of the driver name that the caller is requesting, and it must match one of the languages specified in SupportedLanguages. The number of languages supported by a driver is up to the driver writer. Language is specified in RFC 4646 language code format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`  for the format of language codes.
+Language 
+  A pointer to a Null-terminated ASCII string array indicating the language. This is the language of the driver name that the caller is requesting, and it must match one of the languages specified in SupportedLanguages. The number of languages supported by a driver is up to the driver writer. Language is specified in RFC 4646 language code format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays`  for the format of language codes. 
 
   Callers of interfaces that require RFC 4646 language codes to retrieve a Unicode string must use the RFC 4647 algorithm to lookup the Unicode string with the closest matching RFC 4646 language code.
 
-DriverName
+DriverName 
   A pointer to the string to return. This string is the name of the driver specified by This in the language specified by Language.
 
 **Description**
@@ -1438,7 +1438,7 @@ This function retrieves the user readable name of a driver in the form of a stri
 .. _efi-component-name2-protocol-getcontrollername-protocols-uefi-driver-model:
 
 EFI_COMPONENT_NAME2_PROTOCOL.GetControllerName()
-################################################
+#################################################
 
 **Summary**
 
@@ -1446,7 +1446,7 @@ Retrieves a string that is the user readable name of the controller that is bein
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
     typedef
     EFI_STATUS
@@ -1460,28 +1460,28 @@ Retrieves a string that is the user readable name of the controller that is bein
 
 **Parameters**
 
-This
+This 
   A pointer to the :ref:`efi-component-name2-protocol-Protocols-UEFI-Driver-Model` instance.
 
-ControllerHandle
+ControllerHandle 
   The handle of a controller that the driver specified by This is managing. This handle specifies the controller whose name is to be returned.
 
-ChildHandle
-  The handle of the child controller to retrieve the name of. This is an optional parameter that may be NULL. It will be NULL for device drivers. It will also be NULL for bus drivers that attempt to retrieve the name of the bus controller. It will not be NULL for a bus driver that attempts to retrieve the name of a child controller.
+ChildHandle 
+  The handle of the child controller to retrieve the name of. This is an optional parameter that may be NULL. It will be NULL for device drivers. It will also be NULL for bus drivers that attempt to retrieve the name of the bus controller. It will not be NULL for a bus driver that attempts to retrieve the name of a child controller. 
 
-Language
-  A pointer to a Null- terminated ASCII string array indicating the language. This is the language of the controller name that the caller is requesting, and it must match one of the languages specified in SupportedLanguages. The number of languages supported by a driver is up to the driver writer. Language is specified in RFC 4646 language code format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays` for the format of language codes.
+Language 
+  A pointer to a Null- terminated ASCII string array indicating the language. This is the language of the controller name that the caller is requesting, and it must match one of the languages specified in SupportedLanguages. The number of languages supported by a driver is up to the driver writer. Language is specified in RFC 4646 language code format. :ref:`Appendix-M-formats-language-codes-and-language-code-arrays-APX-M-formats-language-codes-and-language-code-arrays` for the format of language codes. 
 
   Callers of interfaces that require RFC 4646 language codes to retrieve a Unicode string must use the RFC 4647 algorithm to lookup the Unicode string with the closest matching RFC 4646 language code.
 
-ControllerName
+ControllerName 
   A pointer to the string to return. This string is the name of the controller specified by ControllerHandle and ChildHandle in the language specified by Language from the point of view of the driver specified by This.
 
 **Description**
 
-This function retrieves the user readable name of the controller specified by ControllerHandle and ChildHandle in the form of a string. If the driver specified by This has a user readable name in the language specified by Language, then a pointer to the controller name is returned in ControllerName, and *EFI_SUCCESS* is returned.
+This function retrieves the user readable name of the controller specified by ControllerHandle and ChildHandle in the form of a string. If the driver specified by This has a user readable name in the language specified by Language, then a pointer to the controller name is returned in ControllerName, and *EFI_SUCCESS* is returned. 
 
-If the driver specified by This is not currently managing the controller specified by ControllerHandle and ChildHandle, then *EFI_UNSUPPORTED* is returned.
+If the driver specified by This is not currently managing the controller specified by ControllerHandle and ChildHandle, then *EFI_UNSUPPORTED* is returned. 
 
 If the driver specified by This does not support the language specified by Language, then *EFI_UNSUPPORTED* is returned.
 
@@ -1515,7 +1515,7 @@ If the driver specified by This does not support the language specified by Langu
 EFI Service Binding Protocol
 ----------------------------
 
-This section provides a detailed description of the *EFI_SERVICE_BINDING_PROTOCOL* . This protocol may be produced only by drivers that follow the UEFI Driver Model. Use this protocol with the :ref:`efi-driver-binding-protocol-Protocols-UEFI-Driver-Model`  to produce a set of protocols related to a device. The *EFI_DRIVER_BINDING_PROTOCOL* supports simple layering of protocols on a device, but it does not support more complex relationships such as trees or graphs. The *EFI_SERVICE_BINDING_PROTOCOL* provides a member function to create a child handle with a new protocol installed on it, and another member function to destroy a previously created child handle. These member functions apply equally to all drivers.
+This section provides a detailed description of the *EFI_SERVICE_BINDING_PROTOCOL* . This protocol may be produced only by drivers that follow the UEFI Driver Model. Use this protocol with the :ref:`efi-driver-binding-protocol-Protocols-UEFI-Driver-Model`  to produce a set of protocols related to a device. The *EFI_DRIVER_BINDING_PROTOCOL* supports simple layering of protocols on a device, but it does not support more complex relationships such as trees or graphs. The *EFI_SERVICE_BINDING_PROTOCOL* provides a member function to create a child handle with a new protocol installed on it, and another member function to destroy a previously created child handle. These member functions apply equally to all drivers. 
 
 
 .. _efi-service-binding-protocol-1-protocols-uefi-driver-model:
@@ -1555,15 +1555,15 @@ This protocol does not have its own GUID. Instead, drivers for other protocols w
 
 **Parameters**
 
-CreateChild
-  Creates a child handle and installs a protocol. See the `EFI_SERVICE_BINDING_PROTOCOL.CreateChild()`_ function description.
+CreateChild 
+  Creates a child handle and installs a protocol. See the `EFI_SERVICE_BINDING_PROTOCOL.CreateChild()`_ function description. 
 
-DestroyChild
+DestroyChild 
   Destroys a child handle with a protocol installed on it. See the  `EFI_SERVICE_BINDING_PROTOCOL.DestroyChild()`_ function description.
 
 **Description**
 
-The *EFI_SERVICE_BINDING_PROTOCOL* provides member functions to create and destroy child handles. A driver is responsible for adding protocols to the child handle in *CreateChild()* and removing protocols in *DestroyChild()* . It is also required that the *CreateChild()* function opens the parent protocol BY_CHILD_CONTROLLER to establish the parent-child relationship, and closes the protocol in *DestroyChild()* .The pseudo code for *CreateChild()* and *DestroyChild()* is provided to specify the required behavior, not to specify the required implementation. Each consumer of a software protocol is responsible for calling *CreateChild()* when it requires the protocol and calling *DestroyChild()* when it is finished with that protocol.
+The *EFI_SERVICE_BINDING_PROTOCOL* provides member functions to create and destroy child handles. A driver is responsible for adding protocols to the child handle in *CreateChild()* and removing protocols in *DestroyChild()* . It is also required that the *CreateChild()* function opens the parent protocol BY_CHILD_CONTROLLER to establish the parent-child relationship, and closes the protocol in *DestroyChild()* .The pseudo code for *CreateChild()* and *DestroyChild()* is provided to specify the required behavior, not to specify the required implementation. Each consumer of a software protocol is responsible for calling *CreateChild()* when it requires the protocol and calling *DestroyChild()* when it is finished with that protocol. 
 
 
 .. _efi-service-binding-protocol-createchild-protocols-uefi-driver-model:
@@ -1588,10 +1588,10 @@ Creates a child handle and installs a protocol.
 
 **Parameters**
 
-This
-  Pointer to the *EFI_SERVICE_BINDING_PROTOCOL* instance.
+This 
+  Pointer to the *EFI_SERVICE_BINDING_PROTOCOL* instance. 
 
-ChildHandle
+ChildHandle 
   Pointer to the handle of the child to create. If it is a pointer to *NULL* , then a new handle is created. If it is a pointer to an existing UEFI handle, then the protocol is added to the existing UEFI handle.
 
 **Description**
@@ -1670,13 +1670,13 @@ The following example shows how a consumer of the EFI ARP Protocol would use the
 
 **Pseudo Code**
 
-The following is the general algorithm for implementing the *CreateChild()* function:
+The following is the general algorithm for implementing the *CreateChild()* function: 
 
 #. Allocate and initialize any data structures that are   required to produce the requested protocol on a child handle. If the allocation fails, then return *EFI_OUT_OF_RESOURCES* .
 #. Install the requested protocol onto *ChildHandle* . If *ChildHandle* is a pointer to *NULL* , then the requested protocol installs onto a new handle.
 #. Open the parent protocol *BY_CHILD_CONTROLLER* to establish   the parent-child relationship. If the parent protocol cannot be opened, then destroy the *ChildHandle* created in step 2, free the data structures allocated in step 1, and return an error.
 #. Increment the number of children created by *CreateChild()*.
-#. Return *EFI_SUCCESS* .
+#. Return *EFI_SUCCESS* . 
 
 Listed below is sample code of the *CreateChild()* function of the EFI ARP Protocol driver. This driver looks up its private context data structure from the instance of the *EFI_SERVICE_BINDING_PROTOCOL* produced on the handle for the network controller. After retrieving the private context data structure, the driver can use its contents to build the private context data structure for the child being created. The EFI ARP Protocol driver then installs the *EFI_ARP* *\_PROTOCOL* onto *ChildHandle*.
 
@@ -1755,7 +1755,7 @@ Destroys a child handle with a protocol installed on it.
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -1766,10 +1766,10 @@ Destroys a child handle with a protocol installed on it.
 
 **Parameters**
 
-This
-  Pointer to the *EFI_SERVICE_BINDING_PROTOCOL* instance.
+This 
+  Pointer to the *EFI_SERVICE_BINDING_PROTOCOL* instance. 
 
-ChildHandle
+ChildHandle 
   Handle of the child to destroy.
 
 **Description**
@@ -1882,8 +1882,8 @@ Listed below is sample code of the *DestroyChild()* function of   the EFI ARP Pr
    //
    // Retrieve Private Context Data Structure
    //
-   PrivateChild = ARP_PRIVATE_DATA_FROM_ARP_THIS (Arp);
-   if (PrivateChild->Destroy) {
+   PrivateChild = ARP_PRIVATE_DATA_FROM_ARP_THIS (Arp);    
+   if (PrivateChild->Destroy) { 
      return EFI_SUCCESS;
    }
 
@@ -1970,15 +1970,15 @@ Used to retrieve configuration information for a device that a UEFI driver is ab
 
 **Parameters**
 
-Query
-  Called by the UEFI Driver *Start()* function to get configuration information from the platform.
+Query 
+  Called by the UEFI Driver *Start()* function to get configuration information from the platform. 
 
-Response
+Response 
   Called by the UEFI Driver *Start()* function to let the platform know how UEFI driver processed the data return from Query.
 
 **Description**
 
-The EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL is used by the UEFI driver to query the platform for configuration information. The UEFI driver calls  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Query()`_ multiple times to get configuration information from the platform. For every call to Query() there must be a matching call to  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Response()`_ so the UEFI driver can inform the platform how it used the information passed in from Query().
+The EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL is used by the UEFI driver to query the platform for configuration information. The UEFI driver calls  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Query()`_ multiple times to get configuration information from the platform. For every call to Query() there must be a matching call to  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Response()`_ so the UEFI driver can inform the platform how it used the information passed in from Query(). 
 
 It’s legal for a UEFI driver to use Response() to inform the platform it does not understand the data returned via Query() and thus no action was taken.
 
@@ -2011,32 +2011,32 @@ Allows the UEFI driver to query the platform for configuration information neede
 
 **Parameters**
 
-This
-  A pointer to the *EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL* instance.
+This 
+  A pointer to the *EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL* instance. 
 
-ControllerHandle
-  The handle the platform will return configuration information about.
+ControllerHandle 
+  The handle the platform will return configuration information about. 
 
-ChildHandle
-  The handle of the child controller to return information on. This is an optional parameter that may be NULL. It will be NULL for device drivers, and for bus drivers that attempt to get options for the bus controller. It will not be NULL for a bus driver that attempts to get options for one of its child controllers.
+ChildHandle 
+  The handle of the child controller to return information on. This is an optional parameter that may be NULL. It will be NULL for device drivers, and for bus drivers that attempt to get options for the bus controller. It will not be NULL for a bus driver that attempts to get options for one of its child controllers. 
 
-Instance
-  Pointer to the Instance value. Zero means return the first query data. The caller should increment this value by one each time to retrieve successive data.
+Instance 
+  Pointer to the Instance value. Zero means return the first query data. The caller should increment this value by one each time to retrieve successive data. 
 
-ParameterTypeGuid
-  An *EFI_GUID* that defines the contents of ParameterBlock. UEFI drivers must use the ParameterTypeGuid to determine how to parse the ParameterBlock.The caller should not attempt to free *ParameterTypeGuid* .
+ParameterTypeGuid 
+  An *EFI_GUID* that defines the contents of ParameterBlock. UEFI drivers must use the ParameterTypeGuid to determine how to parse the ParameterBlock.The caller should not attempt to free *ParameterTypeGuid* . 
 
-ParameterBlock
-  The platform returns a pointer to the *ParameterBlock* structure which contains details about the configuration parameters specific to the *ParameterTypeGuid* . This structure is defined based on the protocol and may be different for different protocols. UEFI driver decodes this structure and its contents based on *ParameterTypeGuid* . *ParameterBlock* is allocated by the platform and the platform is responsible for freeing the *ParameterBlock* after *Response* is called.
+ParameterBlock 
+  The platform returns a pointer to the *ParameterBlock* structure which contains details about the configuration parameters specific to the *ParameterTypeGuid* . This structure is defined based on the protocol and may be different for different protocols. UEFI driver decodes this structure and its contents based on *ParameterTypeGuid* . *ParameterBlock* is allocated by the platform and the platform is responsible for freeing the *ParameterBlock* after *Response* is called. 
 
-ParameterBlockSize
+ParameterBlockSize 
   The platform returns the size of the ParameterBlock in bytes.
 
 **Description**
 
-The UEFI driver must call Query early in the *Start()* function before any time consuming operations are performed. If ChildHandle is NULL the driver is requesting information from the platform about the ControllerHandle that is being started. Information returned from Query may lead to the drivers *Start()* function failing.
+The UEFI driver must call Query early in the *Start()* function before any time consuming operations are performed. If ChildHandle is NULL the driver is requesting information from the platform about the ControllerHandle that is being started. Information returned from Query may lead to the drivers *Start()* function failing. 
 
-If the UEFI driver is a bus driver and producing a ChildHandle the driver must call Query after the child handle has been created and an EFI_DEVICE_PATH_PROTOCOL has been placed on that handle, but before any time consuming operation is performed. If information return by *Query* may lead the driver to decide to not create the ChildHandle. The driver must then cleanup and remove the ChildHandle from the system.
+If the UEFI driver is a bus driver and producing a ChildHandle the driver must call Query after the child handle has been created and an EFI_DEVICE_PATH_PROTOCOL has been placed on that handle, but before any time consuming operation is performed. If information return by *Query* may lead the driver to decide to not create the ChildHandle. The driver must then cleanup and remove the ChildHandle from the system. 
 
 The UEFI driver repeatedly calls Query, processes the information returned by the platform, and calls Response passing in the arguments returned from Query. The *Instance* value passed into Response must be the same value passed to the corresponding call to Query. The UEFI driver must continuously call Query and Response until EFI_NOT_FOUND is returned by Query.
 
@@ -2093,28 +2093,28 @@ Tell the platform what actions where taken by the driver after processing the da
 
 **Parameters**
 
-This
-  A pointer to the *EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL* instance.
+This 
+  A pointer to the *EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL* instance. 
 
 ControllerHandle
-  The handle the driver is returning configuration information about.
+  The handle the driver is returning configuration information about. 
 
 ChildHandle
   The handle of the child controller to return information on. This is an optional parameter that may be NULL. It will be NULL for device drivers, and for bus drivers that attempt to get options for the bus controller. It will not be NULL for a bus driver that attempts to get options for one of its child controllers.
 
-Instance
+Instance 
   Instance data passed to  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Query()`_ .
 
-ParameterTypeGuid
+ParameterTypeGuid 
   ParameterTypeGuid returned from Query.
 
-ParameterBlock
+ParameterBlock 
   ParameterBlock returned from Query.
 
-ParameterBlockSize
+ParameterBlockSize 
   The ParameterBlock size returned from Query.
 
-ConfigurationAction
+ConfigurationAction 
   The driver tells the platform what action is required for ParameterBlock to take effect. See "Related Definitions" for a list of actions.
 
 **Description**
@@ -2125,7 +2125,7 @@ The platform is responsible for freeing ParameterBlock and the UEFI driver must 
 
 **Related Definitions**
 
-.. code-block::
+.. code-block:: 
 
   typedef enum {
     EfiPlatformConfigurationActionNone              = 0,
@@ -2140,7 +2140,7 @@ The platform is responsible for freeing ParameterBlock and the UEFI driver must 
 *EfiPlatformConfigurationActionNone*
 
 The controller specified by *ControllerHandle* is still in a usable state, it’s configuration has been updated via parsing the *ParameterBlock* . If required by the parameter block and  the module supports an NVRAM store the configuration information from *ParameterBlock* was successfully saved to the NVRAM. No actions are required before this controller can be used again with the updated configuration settings.
-
+  
 *EfiPlatformConfigurationStopController*
 
 The driver has detected that the controller specified by *ControllerHandle* is not in a usable state, and it needs to be stopped. The calling agent can use the :ref:`efi-boot-services-disconnectcontroller` service to perform this operation, and it should be performed as soon as possible.
@@ -2152,11 +2152,11 @@ This controller specified by *ControllerHandle* needs to be stopped and restarte
 *EfiPlatformConfigurationRestartPlatform*
 
 A configuration change has been made that requires the platform to be restarted before the controller specified by *ControllerHandle* can be used again. The calling agent can use the :ref:`resetsystem`  services to perform this operation. The restart operation can be delayed until all of the configuration options have been set.
-
+  
 *EfiPlatformConfigurationActionNvramFailed*
 
 The controller specified by *ControllerHandle* is still in a usable state; its configuration has been updated via parsing the *ParameterBlock* . The driver tried to update the driver’s private NVRAM store with information from *ParameterBlock* and failed. No actions are required before this controller can be used again with the updated configuration settings, but these configuration settings are not guaranteed to persist after *ControllerHandle* is stopped.
-
+  
 *EfiPlatformConfigurationActionUnsupportedGuid*
 
 The controller specified by ControllerHandle is still in a usable state; its configuration has not been updated via parsing the ParameterBlock. The driver did not support the ParameterBlock format identified by ParameterTypeGuid. No actions are required before this controller can be used again. On additional Query calls from this *ControllerHandle* , the platform should stop returning a ParameterBlock qualified by this same ParameterTypeGuid. If no other ParameterTypeGuid is supported by the platform, Query should return EFI_NOT_FOUND.
@@ -2212,29 +2212,29 @@ In this section the producer of the EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCO
 
 **Structure Member Definitions**
 
-CLPCommand
-  A pointer to the null-terminated UTF-8 string that specifies the DMTF SM CLP command line that the driver is required to parse and process when this function is called. See the *DMTF SM CLP Specification 1.0* Final Standard for details on the format and syntax of the CLP command line string. *CLPCommand* buffer is allocated by the producer of the EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.
+CLPCommand 
+  A pointer to the null-terminated UTF-8 string that specifies the DMTF SM CLP command line that the driver is required to parse and process when this function is called. See the *DMTF SM CLP Specification 1.0* Final Standard for details on the format and syntax of the CLP command line string. *CLPCommand* buffer is allocated by the producer of the EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL. 
 
-CLPCommandLength
-  The length of the CLP Command in bytes.
+CLPCommandLength 
+  The length of the CLP Command in bytes. 
 
-CLPReturnString
-  A pointer to the null-terminated UTF-8 string that indicates the CLP return status that the driver is required to provide to the calling agent. The calling agent may parse and/or pass this for processing and user feedback. The SM CLP Command Response string buffer is filled in by the UEFI driver in the "keyword=value" format described in the SM CLP Specification (see section 3.table 101, "Output Data"), unless otherwise requested via the SM CLP -output option in the Command Line string buffer. UEFI driver’s support for this default "keyword=value" output format is required if the UEFI driver supports this protocol, while support for other SM CLP output formats is optional. (The UEFI Driver should set CLPCmdStatus=2 (COMMAND PROCESSING FAILED) and CLPErrorValue=249 (OUTPUT FORMAT NOT SUPPORTED) if the SM CLP -output option requested by the caller is not supported by the UEFI Driver.).
+CLPReturnString 
+  A pointer to the null-terminated UTF-8 string that indicates the CLP return status that the driver is required to provide to the calling agent. The calling agent may parse and/or pass this for processing and user feedback. The SM CLP Command Response string buffer is filled in by the UEFI driver in the "keyword=value" format described in the SM CLP Specification (see section 3.table 101, "Output Data"), unless otherwise requested via the SM CLP -output option in the Command Line string buffer. UEFI driver’s support for this default "keyword=value" output format is required if the UEFI driver supports this protocol, while support for other SM CLP output formats is optional. (The UEFI Driver should set CLPCmdStatus=2 (COMMAND PROCESSING FAILED) and CLPErrorValue=249 (OUTPUT FORMAT NOT SUPPORTED) if the SM CLP -output option requested by the caller is not supported by the UEFI Driver.). 
 
   CLPReturnString* buffer is allocated by the consumer of the  EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL and undefined prior to the call to *Response* ().
 
 CLPReturnStringLength
-  The length of the CLP return status string in bytes.
+  The length of the CLP return status string in bytes. 
 
-CLPCmdStatus
-  SM CLP Command Status (see *DMTF SM CLP Specification 1.0* Final Standard - Table 4)
+CLPCmdStatus 
+  SM CLP Command Status (see *DMTF SM CLP Specification 1.0* Final Standard - Table 4) 
 
-CLPErrorValue
-  SM CLP Processing Error Value (see DMTF SM CLP Specification 1.0 Final Standard - Table 6).
+CLPErrorValue 
+  SM CLP Processing Error Value (see DMTF SM CLP Specification 1.0 Final Standard - Table 6). 
 
   This field is filled in by the consumer of the *EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL* and undefined prior to the call to *Response()*.
 
-CLPMsgCode
+CLPMsgCode 
   | Bit 15: OEM Message Code Flag
   | 0 = Message Code is an SM CLP Probable Cause Value. (see SM CLP Specification Table 11)
   |
@@ -2274,10 +2274,10 @@ Provides information about the version of the EFI specification that a driver is
 
 **Parameters**
 
-Length
+Length 
   The size, in bytes, of the entire structure. Future versions of this specification may grow the size of the structure.
 
-FirmwareVersion
+FirmwareVersion 
   The latest version of the UEFI Specification that this driver conforms to. Refer to the *EFI_SPECIFICATION_VERSION* definition in :ref:`efi-system-table`.
 
 **Description**
@@ -2303,7 +2303,7 @@ This section defines the Driver Family Override Protocol, and contains the follo
 
 The Driver Family Override Protocol provides a method for an EFI Driver to opt-in to a higher priority rule for connecting drivers to controllers in the EFI Boot Service *ConnectController()* . This new rule is higher priority than the Bus Specific Driver Override Protocol rule and lower priority than the Platform Driver Override Rule.
 
-The Driver Family Override Protocol is a backwards compatible extension to the EFI Driver Model and is only available during boot time. The Driver Family Override Protocol may be optionally produced by a driver that follows the EFI Driver Model. If this protocol is produced, it must be installed onto the Driver Image Handle. Drivers that follow the EFI Driver Model typically install the EFI Driver Binding Protocol onto the driver's image handle. In this case, the Driver Family Override Protocol must also be installed onto the driver's image handle. If a single EFI Driver produces more than one instance of the EFI Driver Binding Protocol, then the Driver Family Override Protocol must be installed onto the same handle as the EFI Driver Binding Protocol that is associated with the Driver Family Override Protocol. Since it is legal for a single EFI Driver to produce multiple EFI Driver Binding Protocol instances, it is also legal for a single EFI Driver to produce multiple Driver Family Override Protocol instances.
+The Driver Family Override Protocol is a backwards compatible extension to the EFI Driver Model and is only available during boot time. The Driver Family Override Protocol may be optionally produced by a driver that follows the EFI Driver Model. If this protocol is produced, it must be installed onto the Driver Image Handle. Drivers that follow the EFI Driver Model typically install the EFI Driver Binding Protocol onto the driver's image handle. In this case, the Driver Family Override Protocol must also be installed onto the driver's image handle. If a single EFI Driver produces more than one instance of the EFI Driver Binding Protocol, then the Driver Family Override Protocol must be installed onto the same handle as the EFI Driver Binding Protocol that is associated with the Driver Family Override Protocol. Since it is legal for a single EFI Driver to produce multiple EFI Driver Binding Protocol instances, it is also legal for a single EFI Driver to produce multiple Driver Family Override Protocol instances. 
 
 
 .. _efi-driver-family-override-protocol-protocols-uefi-driver-model:
@@ -2333,7 +2333,7 @@ When installed, the Driver Family Override Protocol informs the UEFI Boot Servic
 
 **Parameters**
 
-GetVersion
+GetVersion 
   Retrieves the version of the driver that is used by the EFI Boot Service *ConnectController()* to sort the set of Driver Binding Protocols in order from highest priority to lowest priority. For drivers that support the Driver Family Override Protocol, those drivers are sorted so that the drivers with higher values returned by *GetVersion()* are high priority that drivers that return lower values from *GetVersion()* .
 
 **Description**
@@ -2425,16 +2425,16 @@ The Driver Health Protocol must be installed onto the same handle as the associa
 
 **Parameters**
 
-GetHealthStatus
+GetHealthStatus 
   Retrieves the health status of a controller in the platform. This function can also optionally return warning messages, error messages, and an HII Form that may be used to repair a controller that is not properly configured.
 
-Repair
+Repair 
   Performs a repair operation on a controller in the platform. This function can optionally report repair progress information back to the platform.
 
 
 **Description**
 
-The Driver Health Protocol is optionally produced by a driver that follows the EFI Driver Model. If an EFI Driver needs to report health status to the platform, provide warning or error messages to the user, perform  length repair operations, or request the user to make hardware or software configuration changes, then the Driver Health Protocol must be produced.
+The Driver Health Protocol is optionally produced by a driver that follows the EFI Driver Model. If an EFI Driver needs to report health status to the platform, provide warning or error messages to the user, perform  length repair operations, or request the user to make hardware or software configuration changes, then the Driver Health Protocol must be produced. 
 
 A controller that is managed by driver that follows the EFI Driver Model and produces the Driver Health Protocol must report the current health of the controllers that the driver is currently managing. The controller can initially be healthy, failed, require repair, or require configuration. If a controller requires configuration, and the user make configuration changes, the controller may then need to be reconnected or the system may need to be rebooted for the configuration changes to take effect. Figure 2-1 below shows all the possible health states of a controller, the set of initial states, the set of terminal states, and the legal transitions between the health states.
 
@@ -2457,7 +2457,7 @@ Retrieves the health status of a controller in the platform. This function can a
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -2472,22 +2472,22 @@ Retrieves the health status of a controller in the platform. This function can a
 
 **Parameters**
 
-This
+This 
   A pointer to the *EFI_DRIVER_HEALTH_PROTOCOL* instance.
 
-ControllerHandle
+ControllerHandle 
   The handle of the controller to retrieve the health status on. This is an optional parameter that may be *NULL* . If this parameter is *NULL* , then the value of *ChildHandle* is ignored, and the combined health status of all the devices that the driver is managing is returned.
 
-ChildHandle
+ChildHandle 
   The handle of the child controller to retrieve the health status on. This is an optional parameter that may be NULL. It will be NULL for device drivers. It will also be NULL for bus drivers when an attempt is made to collect the health status of the bus controller. If will not be NULL when an attempt is made to collect the health status for a child controller produced by the driver. If ControllerHandle is NULL, then this parameter is ignored.
 
-HealthStatus
+HealthStatus 
   A pointer to the health status that is returned by this function. The health status for the controller specified by *ControllerHandle* and *ChildHandle* is returned.
 
-MessageList
+MessageList 
   A pointer to an array of warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* . This is an optional parameter that may be *NULL* . *MessageList* is allocated by this function with the EFI Boot Service *AllocatePool()* , and it is the caller’s responsibility to free *MessageList* with the EFI Boot Service *FreePool()* . Each message is specified by tuple of an *EFI_HII_HANDLE* and an *EFI_STRING_ID* . The array of messages is terminated by tuple containing a EFI_HII_HANDLE with a value of *NULL* . The *EFI_HII_STRING_PROTOCOL.GetString()* function can be used to retrieve the warning or error message as a Null-terminated string in a specific language. Messages may be returned for any of the *HealthStatus* values except *EfiDriverHealthStatusReconnectRequired* and *EfiDriverHealthStatusRebootRequired* .
 
-FormHiiHandle
+FormHiiHandle 
   A pointer to the HII handle containing the HII form used when configuration is required. The HII handle is associated with the controller specified by *ControllerHandle* and *ChildHandle* . If this is *NULL* , then no HII form is available. An HII handle will only be returned with a *HealthStatus* value of E *fiDriverHealthStatusConfigurationRequired* .
 
 
@@ -2507,33 +2507,33 @@ If *MessageList* is not *NULL* , and *HealthStatus* is *EfiDriverHealthStatusRec
 
 If *MessageList* is not *NULL* , and there are no warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* , then *\*MessageList* must be set to *NULL* .
 
-If *MessageList* is not *NULL* , and there are one or more warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* , then *\*MessageList* must point to a buffer allocated with the EFI Boot Service *AllocatePool()* . The number of *EFI_DRIVER_HEALTH_HII_MESSAGE* structures allocated in the buffer must be one more than the total number of warning or error messages, and the *HiiHandle* field of the last *EFI_DRIVER_HEALTH_HII_MESSAGE* structure must be set to *NULL* to terminate the list of messages. It is the caller’s responsibility to free the buffer returned in *\*MessageList* using the EFI Boot Service *FreePool()* . Each message is specified by an *EFI_HII_HANDLE* and an *EFI_STRING_ID* . The caller may use the *EFI_HII_STRING_PROTOCOL.GetString()* function to convert each message into a Null-terminated string that can may be displayed on a console device.
+If *MessageList* is not *NULL* , and there are one or more warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* , then *\*MessageList* must point to a buffer allocated with the EFI Boot Service *AllocatePool()* . The number of *EFI_DRIVER_HEALTH_HII_MESSAGE* structures allocated in the buffer must be one more than the total number of warning or error messages, and the *HiiHandle* field of the last *EFI_DRIVER_HEALTH_HII_MESSAGE* structure must be set to *NULL* to terminate the list of messages. It is the caller’s responsibility to free the buffer returned in *\*MessageList* using the EFI Boot Service *FreePool()* . Each message is specified by an *EFI_HII_HANDLE* and an *EFI_STRING_ID* . The caller may use the *EFI_HII_STRING_PROTOCOL.GetString()* function to convert each message into a Null-terminated string that can may be displayed on a console device. 
 
 If *FormHiiHandle* is *NULL* , then no forms are returned from this function.
 
 If *FormHiiHandle* is not *NULL* , and *HealthStatus* is not *EfiDriverHealthStatusConfigurationRequired* , then no forms are returned and *\*FormHiiHandle* must be set to *NULL* .
 
-If *FormHiiHandle* is not *NULL* , and *FormSetGuid* is not *NULL* , and *HealthStatus* is *EfiDriverHealthStatusConfigurationRequired* , then *FormHiiHandle* is assigned to the HII handle which contains the HII form required to perform the configuration operation.
+If *FormHiiHandle* is not *NULL* , and *FormSetGuid* is not *NULL* , and *HealthStatus* is *EfiDriverHealthStatusConfigurationRequired* , then *FormHiiHandle* is assigned to the HII handle which contains the HII form required to perform the configuration operation. 
 
 If ControllerHandle is NULL, and there are no devices being managed by the driver then EFI_UNSUPPORTED is returned.
 
 
 **Related Definitions**
 
-.. code-block::
-
-   //******************************************************
-   // EFI_DRIVER_HEALTH_STATUS
-   //******************************************************
-   typedef enum {
-      EfiDriverHealthStatusHealthy,
-      EfiDriverHealthStatusRepairRequired,
-      EfiDriverHealthStatusConfigurationRequired,
-      EfiDriverHealthStatusFailed,
-      EfiDriverHealthStatusReconnectRequired,
-      EfiDriverHealthStatusRebootRequired
+.. code-block:: 
+  
+   //******************************************************  
+   // EFI_DRIVER_HEALTH_STATUS  
+   //******************************************************  
+   typedef enum {  
+      EfiDriverHealthStatusHealthy,  
+      EfiDriverHealthStatusRepairRequired,  
+      EfiDriverHealthStatusConfigurationRequired,  
+      EfiDriverHealthStatusFailed,  
+      EfiDriverHealthStatusReconnectRequired,  
+      EfiDriverHealthStatusRebootRequired  
     }  EFI_DRIVER_HEALTH_STATUS;
-
+  
 *EfiDriverHealthStatusHealthy*
 
 The controller is in a healthy state.
@@ -2578,13 +2578,13 @@ A hardware and/or software configuration change was performed by the user, and t
     UINT64 MessageCode;
    } EFI_DRIVER_HEALTH_HII_MESSAGE;
 
-HiiHandle
+HiiHandle 
   The *EFI_HII_HANDLE* that was returned by *EFI_HII_DATABASE_PROTOCOL.NewPackageList()* when the string pack containing StringId was registered with the HII Database.
 
 StringId
   The identifier for a single string token in the string pack associated with *HiiHandle.*
 
-MessageCode
+MessageCode 
   64-bit numeric value of the warning/error specified by this message. A value of *0x0000000000000000* is used to indicate that *MessageCode* is not specified.
 
   The values *0x0000000000000001* to *0x0fffffffffffffff* are reserved for allocation by the UEFI Specification.
@@ -2625,29 +2625,29 @@ Performs a repair operation on a controller in the platform. This function can o
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_DRIVER_HEALTH_REPAIR) (
-    IN EFI_DRIVER_HEALTH_PROTOCOL               *This,
-    IN EFI_HANDLE                               ControllerHandle,
-    IN EFI_HANDLE                               ChildHandle OPTIONAL,
-    IN EFI_DRIVER_HEALTH_REPAIR_NOTIFY          RepairNotify OPTIONAL
+   typedef   
+   EFI_STATUS   
+   (EFIAPI *EFI_DRIVER_HEALTH_REPAIR) (   
+    IN EFI_DRIVER_HEALTH_PROTOCOL               *This,   
+    IN EFI_HANDLE                               ControllerHandle,   
+    IN EFI_HANDLE                               ChildHandle OPTIONAL,   
+    IN EFI_DRIVER_HEALTH_REPAIR_NOTIFY          RepairNotify OPTIONAL   
     );
-
+  
 **Parameters**
 
-This
+This 
   A pointer to the *EFI_DRIVER_HEALTH_PROTOCOL* instance.
 
-ControllerHandle
+ControllerHandle 
   The handle of the controller to repair.
 
-ChildHandle
+ChildHandle 
   The handle of the child controller to repair. This is an optional parameter that may be *NULL* . It will be *NULL* for device drivers. It will also be *NULL* for bus drivers when an attempt is made to repair a bus controller. If will not be *NULL* when an attempt is made to repair a child controller produced by the driver.
 
-RepairNotify
+RepairNotify 
   A notification function that may be used by a driver to report the progress of the repair operation. This is an optional parameter that may be *NULL* .
 
 
@@ -2660,23 +2660,23 @@ If *RepairNotify* is not *NULL* , and the repair operation requires an extended 
 
 **Related Definitions**
 
-.. code-block::
+.. code-block:: 
 
-   //******************************************************
-   // EFI_DRIVER_HEALTH_REPAIR_NOTIFY
-   //******************************************************
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_DRIVER_HEALTH_REPAIR_NOTIFY) (
-    IN UINTN                                  Value,
-    IN UINTN                                  Limit
+   //******************************************************  
+   // EFI_DRIVER_HEALTH_REPAIR_NOTIFY  
+   //******************************************************  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_DRIVER_HEALTH_REPAIR_NOTIFY) (  
+    IN UINTN                                  Value,  
+    IN UINTN                                  Limit 
     );
+  
 
-
-Value
+Value 
   A value between 0 and Limit that identifies the current progress of the repair operation.
 
-Limit
+Limit 
   The maximum value of Value for the current repair operation. If Limit is 0, then the completion progress is indeterminate. For example, a driver that wants to specify progress in percent would use a Limit value of 100.
 
 
@@ -2707,52 +2707,52 @@ This section contains example algorithms that a UEI Boot Manager or UEFI Applica
 All Controllers Healthy
 $$$$$$$$$$$$$$$$$$$$$$$
 
-This section contains example algorithms that a UEFI Boot Manager or UEFI Application could use to interact with one or more instances of the EFI Driver Health Protocol present in the platform.
+This section contains example algorithms that a UEFI Boot Manager or UEFI Application could use to interact with one or more instances of the EFI Driver Health Protocol present in the platform. 
 
-The following algorithm collects all the EFI Driver Health Protocols currently present in the EFI Handle Database, and queries each EFI Driver Health Protocol to determine if one or more of the controllers managed by each EFI Driver Health Protocol instance are not healthy. The variable *AllHealthy* is *TRUE* if all the controllers in the platform are healthy. *AllHealthy* is *FALSE* if one of more of the controllers in the platform are not healthy.
+The following algorithm collects all the EFI Driver Health Protocols currently present in the EFI Handle Database, and queries each EFI Driver Health Protocol to determine if one or more of the controllers managed by each EFI Driver Health Protocol instance are not healthy. The variable *AllHealthy* is *TRUE* if all the controllers in the platform are healthy. *AllHealthy* is *FALSE* if one of more of the controllers in the platform are not healthy. 
 
 .. code-block::
 
-    EFI_STATUS                   Status;
-    UINTN                        NoHandles;
-    EFI_HANDLE                   *Handles;
-    UINTN                        Index;
-    EFI_DRIVER_HEALTH_PROTOCOL   *DriverHealth;
-    BOOLEAN                      AllHealthy;
+    EFI_STATUS                   Status; 
+    UINTN                        NoHandles; 
+    EFI_HANDLE                   *Handles; 
+    UINTN                        Index; 
+    EFI_DRIVER_HEALTH_PROTOCOL   *DriverHealth; 
+    BOOLEAN                      AllHealthy; 
 
-    Status = gBS->LocateHandleBuffer (
-             ByProtocol,
-             &gEfiDriverHealthProtocolGuid,
-             NULL,
-             &NoHandles,
-             &Handles
-             );
-    if (EFI_ERROR (Status)) {
-      return;
-    }
+    Status = gBS->LocateHandleBuffer ( 
+             ByProtocol, 
+             &gEfiDriverHealthProtocolGuid, 
+             NULL, 
+             &NoHandles, 
+             &Handles 
+             ); 
+    if (EFI_ERROR (Status)) { 
+      return; 
+    } 
 
-    AllHealthy = TRUE;
-    for (Index = 0; Index < NoHandles; Index++) {
-     Status = gBS->HandleProtocol (
-             Handles[Index],
-             &gEfiDriverHealthProtocolGuid,
-             (VOID \  )&DriverHealth
-             );
-     if (!EFI_ERROR (Status)) {
-      Status = DriverHealth->GetHealthStatus (
-                   DriverHealth,
-                   NULL,
-                   NULL,
-                   NULL,
-                   NULL,
-                   NULL,
-                   NULL
-                   );
-      if (EFI_ERROR (Status)) {
-       AllHealthy = FALSE;
-      }
-     }
-    }
+    AllHealthy = TRUE; 
+    for (Index = 0; Index < NoHandles; Index++) { 
+     Status = gBS->HandleProtocol ( 
+             Handles[Index], 
+             &gEfiDriverHealthProtocolGuid, 
+             (VOID \  )&DriverHealth 
+             ); 
+     if (!EFI_ERROR (Status)) { 
+      Status = DriverHealth->GetHealthStatus ( 
+                   DriverHealth, 
+                   NULL, 
+                   NULL, 
+                   NULL, 
+                   NULL, 
+                   NULL, 
+                   NULL 
+                   ); 
+      if (EFI_ERROR (Status)) { 
+       AllHealthy = FALSE; 
+      } 
+     } 
+    } 
 
 
 .. _process-a-controller-until-terminal-state-reached-protocols-uefi-driver-model:
@@ -2892,6 +2892,7 @@ Protocol.
                );
 
 
+
 .. _uefi-driver-algorithms-protocols-uefi-driver-model:
 
 UEFI Driver Algorithms
@@ -2905,9 +2906,9 @@ A UEFI Driver that supports the EFI Driver Health Protocol will typically make t
 Driver Entry Point Updates
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Install Driver Health Protocol on the driver image handle.
+Install Driver Health Protocol on the driver image handle. 
 
-Register HII String/IFR packs with the HII Database.
+Register HII String/IFR packs with the HII Database. 
 
 -   HII String/IFR packs can also be carried in a PE/COFF image extension eliminating the need for the driver to perform the registration
 -   The HII String and HII Forms may be produced dynamically when the GetHealthStatus() service is called.
@@ -2939,7 +2940,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Implement GetHealthStatus() service of the EFI Driver Health Protocol
 
 -   Make sure only legal state transitions are implemented
--  Evaluate configuration data and repair status
+-  Evaluate configuration data and repair status 
 -  Return HII Strings for message(s) associated with thecurren t state
 -  If configuration required, return HII Form to be processed
 
@@ -2973,7 +2974,7 @@ EFI_ADAPTER_INFORMATION_PROTOCOL
 
 **Summary**
 
-Since this protocol will return and set information for the adapter, the adapter device driver must publish the *EFI_ADAPTER_INFORMATION_PROTOCOL*.
+Since this protocol will return and set information for the adapter, the adapter device driver must publish the *EFI_ADAPTER_INFORMATION_PROTOCOL*. 
 
 There are many kinds of adapters. The set and get adapter information functions should be used to determine the current state of the adapter, or to set a state for an adapter, like device speed.
 
@@ -3002,10 +3003,10 @@ There are many kinds of adapters. The set and get adapter information functions 
 GetInformation
   Gets device state information from adapter. See *GetInformation()* for more function description.
 
-SetInformation
+SetInformation 
   Sets device information for adapter. See *SetInformation()* for more function description.
 
-GetSupportedTypes
+GetSupportedTypes 
   Gets a list of supported information types for this instance of the protocol.
 
 
@@ -3042,10 +3043,10 @@ Returns the current state information for the adapter.
 This
   A pointer to the *EFI_ADAPTER_INFORMATION_PROTOCOL* instance.
 
-InformationType
+InformationType 
   A pointer to an *EFI_GUID* that defines the contents of *InformationBlock* . The caller must use the *InformationType* to specify the information it needs to retrieve from this service and to determine how to parse the *InformationBlock* . The driver should not attempt to free *InformationType* .
 
-InformationBlock
+InformationBlock 
   This service returns a pointer to the buffer with the *InformationBlock* structure which contains details about the data specific to *InformationType* . This structure is defined based on the type of data returned, and will be different for different data types. This service and caller decode this structure and its contents based on *InformationType* . This buffer is allocated by this service, and it is the responsibility of the caller to free it after using it. Ignored if InformationBlockSize is 0.
 
 InformationBlockSize
@@ -3093,29 +3094,29 @@ Sets state information for an adapter.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_ADAPTER_INFO_SET_INFO) (
-      IN   EFI_ADAPTER_INFORMATION_PROTOCOL       *This,
-      IN   EFI_GUID                               *InformationType,
-      IN   VOID                                   *InformationBlock,
-      IN   UINTN                                  InformationBlockSize
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_ADAPTER_INFO_SET_INFO) (  
+      IN   EFI_ADAPTER_INFORMATION_PROTOCOL       *This,  
+      IN   EFI_GUID                               *InformationType,  
+      IN   VOID                                   *InformationBlock,  
+      IN   UINTN                                  InformationBlockSize  
       );
 
 
 **Parameters**
 
-This
+This 
   A pointer to the *EFI_ADAPTER_INFORMATION_PROTOCOL* instance.
 
-InformationType
+InformationType 
   A pointer to an *EFI_GUID* that defines the contents of *InformationBlock* . The caller must use the *InformationType* to specify the information it wants the service.
 
-InformationBlock
+InformationBlock 
   A pointer to the *InformationBlock* structure which contains details about the data specific to *InformationType* . This structure is defined based on the type of data sent, and will be different for different data types. The driver and caller decode this structure and its contents based on *InformationType* . This buffer is allocated by the caller. It is the responsibility of the caller to free it after the caller has set the requested parameters.
 
 
-InformationBlockSize
+InformationBlockSize 
   The size of the *InformationBlock* in bytes.
 
 
@@ -3175,10 +3176,10 @@ Get a list of supported information types for this instance of the protocol.
 This
   A pointer to the *EFI_ADAPTER_INFORMATION_PROTOCOL* instance.
 
-InfoTypesBuffer
+InfoTypesBuffer 
   A pointer to the array of InformationType GUIDs that are supported by This. This buffer is allocated by this service, and it is the responsibility of the caller to free it after using it
 
-InfoTypesBufferCount
+InfoTypesBufferCount 
   A pointer to the number of GUIDs present in *InfoTypesBuffer* .
 
 
@@ -3211,7 +3212,7 @@ EFI Adapter Information Protocol Information Types
 --------------------------------------------------
 
 
-**Note**: *In addition to the information block types defined in this section, driver writers may define additional information type blocks for their own use provided all such blocks are each identified by a unique GUID created by the definer*.
+**Note**: *In addition to the information block types defined in this section, driver writers may define additional information type blocks for their own use provided all such blocks are each identified by a unique GUID created by the definer*. 
 
 Clients of the protocol should ignore any unrecognized block types returned by *GetSupportedTypes()*.
 
@@ -3265,7 +3266,7 @@ For iSCSI and FCoE HBA adapters, the *EFI_ADAPTER_INFORMATION_PROTOCOL* must be 
     {0x1FBD2960, 0x4130, 0x41E5,\
     {0x94,0xAC,0xD2, 0xCF, 0x03, 0x7F, 0xB3, 0x7C}}
 
-**Corresponding** *InformationBlock*
+**Corresponding** *InformationBlock* 
 
 .. code-block::
 
@@ -3286,22 +3287,22 @@ iScsiIpv4BootCapablity
 iScsiIpv6BootCapablity
   **TRUE** if the adapter supports booting from iSCSI IPv6 targets.
 
-FCoeBootCapablity
+FCoeBootCapablity 
   **TRUE** if the adapter supports booting from FCoE targets.
 
-OffloadCapability
+OffloadCapability 
   **TRUE** if the adapter supports an offload engine (such as TCP Offload Engine (TOE) for its iSCSI or FCoE boot operations.
 
 iScsiMpioCapability
   **TRUE** if the adapter supports multipath I/O (MPIO) for its iSCSI boot operations.
 
-iScsiIpv4Boot
+iScsiIpv4Boot 
   **TRUE** if the adapter is currently configured to boot from iSCSI IPv4 targets.
 
-iScsiIpv6Boot
+iScsiIpv6Boot 
   **TRUE** if the adapter is currently configured to boot from iSCSI IPv6 targets.
 
-FCoeBoot
+FCoeBoot 
   **TRUE** if the adapter is currently configured to boot from FCoE targets.
 
 
@@ -3336,7 +3337,7 @@ This information block for the *EFI_ADAPTER_INFORMATION_PROTOCOL* supports ascer
     EFI_MAC_ADDRESS                     SanMacAddress;
    } EFI_ADAPTER_INFO_SAN_MAC_ADDRESS;
 
-SanMacAddress
+SanMacAddress 
   Returns the SAN MAC address for the adapter.
 
 
@@ -3410,7 +3411,7 @@ For network adapters, the EFI_ADAPTER_INFORMATION_PROTOCOL must be installed on 
 Coherent Device Attribute Table (CDAT) Type
 ###########################################
 
-This section defines Adapter Information Protocol type for Coherent Device Attribute Table (CDAT). Compute Express Link (CXL) and other CPU-to-Memory interconnects enable coherent memory devices or coherent accelerator devices to be attached to the CPU. Unlike memory DIMMs, the system software or firmware may not have apriori knowledge of the attributes of memory located on these devices and would benefit from the device directly exposing the NUMA attributes such as latency and bandwidth characteristics. The necessary data structures are defined in the Coherent Device Attribute Table (CDAT) structures. For more information, refer to "Links to UEFI-Related Documents" (* http://uefi.org/uefi *) under the heading "Coherent Device Attribute Table (CDAT) Specification".*
+This section defines Adapter Information Protocol type for Coherent Device Attribute Table (CDAT). Compute Express Link (CXL) and other CPU-to-Memory interconnects enable coherent memory devices or coherent accelerator devices to be attached to the CPU. Unlike memory DIMMs, the system software or firmware may not have apriori knowledge of the attributes of memory located on these devices and would benefit from the device directly exposing the NUMA attributes such as latency and bandwidth characteristics. The necessary data structures are defined in the Coherent Device Attribute Table (CDAT) structures. For more information, refer to "Links to UEFI-Related Documents" (* http://uefi.org/uefi *) under the heading "Coherent Device Attribute Table (CDAT) Specification".* 
 
 
 **Note**: *For CXL devices that support coherent memory, the* EFI_ADAPTER_INFORMATION_PROTOCOL *instance supporting this type may be installed by the EFI driver associated with this device on the device controller handle. This may happen during the driver initialization in the EFI_IMAGE_ENTRY_POINT of the driver, allowing for the CDAT structures to be published without relying on the Driver Model platform connect policy*.

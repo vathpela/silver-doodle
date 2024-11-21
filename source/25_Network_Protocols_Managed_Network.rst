@@ -1,7 +1,7 @@
 .. _network-protocols-managed-network:
 
 Network Protocols - Managed Network
-===================================
+====================================
 
 .. _efi-managed-network-protocol:
 
@@ -19,13 +19,13 @@ The MNP provides raw (unformatted) asynchronous network packet I/O services. The
 .. _efi-managed-network-service-binding-protocol:
 
 EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL
-############################################
+#############################################
 
 **Summary**
 
-The MNSBP is used to locate communication devices that are supported by an MNP driver and to create and destroy instances of the MNP child protocol driver that can use the underlying communications device.
+The MNSBP is used to locate communication devices that are supported by an MNP driver and to create and destroy instances of the MNP child protocol driver that can use the underlying communications device. 
 
-The EFI Service Binding Protocol in :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the MNP.
+The EFI Service Binding Protocol in :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the MNP. 
 
 
 **GUID**
@@ -39,9 +39,9 @@ The EFI Service Binding Protocol in :ref:`efi-services-binding` defines the gene
 
 **Description**
 
-A network application (or driver) that requires shared network access can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish an MNSBP GUID. Each device with a published MNSBP GUID supports MNP and may be available for use.
+A network application (or driver) that requires shared network access can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish an MNSBP GUID. Each device with a published MNSBP GUID supports MNP and may be available for use. 
 
-After a successful call to the *EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child MNP driver instance is in an unconfigured state; it is not ready to send and receive data packets.
+After a successful call to the *EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child MNP driver instance is in an unconfigured state; it is not ready to send and receive data packets. 
 
 Before a network application terminates execution, every successful call to the EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.CreateChild() function must be matched with a call to the EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL.DestroyChild() function.
 
@@ -87,7 +87,7 @@ The MNP is used by network applications (and drivers) to perform raw (unformatte
 GetModeData
   Returns the current MNP child driver operational parameters. May also support returning underlying Simple Network Protocol (SNP) driver mode data. See the GetModeData() function description.
 
-Configure
+Configure  
   Sets the *Configure()* function description.
 
 McastIpToMac
@@ -111,7 +111,7 @@ Poll
 
 **Description**
 
-The services that are provided by MNP child drivers make it possible for multiple drivers and applications to send and receive network traffic using the same network device.
+The services that are provided by MNP child drivers make it possible for multiple drivers and applications to send and receive network traffic using the same network device. 
 
 Before any network traffic can be sent or received, the *EFI_MANAGED_NETWORK_PROTOCOL.Configure()* function must initialize the operational parameters for the MNP child driver instance. Once configured, data packets can be received and sent using the following functions:
 
@@ -133,14 +133,14 @@ Returns the operational parameters for the current MNP child driver. May also su
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_MANAGED_NETWORK_GET_MODE_DATA) (
-     IN EFI_MANAGED_NETWORK_PROTOCOL               *This,
-     OUT EFI_MANAGED_NETWORK_CONFIG_DATA           *MnpConfigData OPTIONAL,
-     OUT EFI_SIMPLE_NETWORK_MODE                   *SnpModeData OPTIONAL
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_MANAGED_NETWORK_GET_MODE_DATA) (  
+     IN EFI_MANAGED_NETWORK_PROTOCOL               *This,  
+     OUT EFI_MANAGED_NETWORK_CONFIG_DATA           *MnpConfigData OPTIONAL,  
+     OUT EFI_SIMPLE_NETWORK_MODE                   *SnpModeData OPTIONAL  
      );
 
 
@@ -163,27 +163,27 @@ The *GetModeData()* function is used to read the current mode data (operational 
 
 **Related Definitions**
 
-.. code-block::
-
-   //***************************************************
-   // EFI_MANAGED_NETWORK_CONFIG_DATA
-   //***************************************************
-   typedef struct {
-     UINT32         ReceivedQueueTimeoutValue;
-     UINT32         TransmitQueueTimeoutValue;
-     UINT16         ProtocolTypeFilter;
-     BOOLEAN        EnableUnicastReceive;
-     BOOLEAN        EnableMulticastReceive;
+.. code-block:: 
+  
+   //***************************************************  
+   // EFI_MANAGED_NETWORK_CONFIG_DATA  
+   //***************************************************  
+   typedef struct {  
+     UINT32         ReceivedQueueTimeoutValue;  
+     UINT32         TransmitQueueTimeoutValue;  
+     UINT16         ProtocolTypeFilter;  
+     BOOLEAN        EnableUnicastReceive;  
+     BOOLEAN        EnableMulticastReceive;  
      BOOLEAN        EnableBroadcastReceive;
-     BOOLEAN        EnablePromiscuousReceive;
-     BOOLEAN        FlushQueuesOnReset;
-     BOOLEAN        EnableReceiveTimestamps;
-     BOOLEAN        DisableBackgroundPolling;
+     BOOLEAN        EnablePromiscuousReceive;  
+     BOOLEAN        FlushQueuesOnReset;  
+     BOOLEAN        EnableReceiveTimestamps;  
+     BOOLEAN        DisableBackgroundPolling;  
    }   EFI_MANAGED_NETWORK_CONFIG_DATA;
 
 
 ReceivedQueueTimeoutValue
-  Timeout value for a UEFI one-shot timer event. A packet that has not been removed from the MNP receive queue by a call to *EFI_MANAGED_NETWORK_PROTOCOL.Poll()* will be dropped if its receive timeout expires. If this value is zero, then there is no receive queue timeout. If the receive queue fills up, then the device receive filters are disabled until there is room in the receive queue for more packets. The startup default value is 10,000,000 (10 seconds).
+  Timeout value for a UEFI one-shot timer event. A packet that has not been removed from the MNP receive queue by a call to *EFI_MANAGED_NETWORK_PROTOCOL.Poll()* will be dropped if its receive timeout expires. If this value is zero, then there is no receive queue timeout. If the receive queue fills up, then the device receive filters are disabled until there is room in the receive queue for more packets. The startup default value is 10,000,000 (10 seconds). 
 
 TransmitQueueTimeoutValue
   Timeout value for a UEFI one-shot timer event. A packet that has not been removed from the MNP transmit queue by a call to *EFI_MANAGED_NETWORK_PROTOCOL.Poll()* will be dropped if its transmit timeout expires. If this value is zero, then there is no transmit queue timeout. If the transmit queue fills up, then the *EFI_MANAGED_NETWORK_PROTOCOL.Transmit()* function will return *EFI_NOT_READY* until there is room in the transmit queue for more packets. The startup default value is 10,000,000 (10 seconds).
@@ -212,7 +212,7 @@ EnableReceiveTimestamps
 DisableBackgroundPolling
   Set to *TRUE* to disable background polling in this MNP instance. Note that background polling may not be supported in all MNP implementations. The startup default value is *FALSE*, unless background polling is not supported.
 
-
+  
 **Status Codes Returned**
 
 .. list-table::
@@ -245,12 +245,12 @@ Sets or clears the operational parameters for the MNP child driver.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_MANAGED_NETWORK_CONFIGURE) (
-     IN EFI_MANAGED_NETWORK_PROTOCOL        *This,
-     IN EFI_MANAGED_NETWORK_CONFIG_DATA     *MnpConfigData OPTIONAL
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_MANAGED_NETWORK_CONFIGURE) (  
+     IN EFI_MANAGED_NETWORK_PROTOCOL        *This,  
+     IN EFI_MANAGED_NETWORK_CONFIG_DATA     *MnpConfigData OPTIONAL  
      );
 
 
@@ -286,17 +286,17 @@ After any successful call to *Configure()*, the MNP child driver instance is sta
      - The operation completed successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is *TRUE* :
-       | • *This* is *NULL*.
-       | • *MnpConfigData.ProtocolTypeFilter* is not valid.
+       | • *This* is *NULL*. 
+       | • *MnpConfigData.ProtocolTypeFilter* is not valid.  
        | • The operational data for the MNP child driver instance is unchanged.
    * - EFI_OUT_OF_RESOURCES
-     - | Required system resources (usually memory) could not be allocated.
+     - | Required system resources (usually memory) could not be allocated.  
        | The MNP child driver instance has been reset to startup defaults.
    * - EFI_UNSUPPORTED
-     - | The requested feature is unsupported in this [MNP] implementation.
+     - | The requested feature is unsupported in this [MNP] implementation.  
        | The operational data for the MNP child driver instance is unchanged.
    * - EFI_DEVICE_ERROR
-     - | An unexpected network or system error occurred.
+     - | An unexpected network or system error occurred.  
        | The MNP child driver instance has been reset to startup defaults.
    * - Other
      - The MNP child driver instance has been reset to startup defaults.
@@ -315,15 +315,15 @@ Translates an IP multicast address to a hardware (MAC) multicast address. This f
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_MANAGED_NETWORK_MCAST_IP_TO_MAC) (
-     IN EFI_MANAGED_NETWORK_PROTOCOL         *This,
-     IN BOOLEAN                              Ipv6Flag,
-     IN EFI_IP_ADDRESS                       *IpAddress,
-     OUT EFI_MAC_ADDRESS                     *MacAddress
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_MANAGED_NETWORK_MCAST_IP_TO_MAC) (  
+     IN EFI_MANAGED_NETWORK_PROTOCOL         *This,  
+     IN BOOLEAN                              Ipv6Flag,  
+     IN EFI_IP_ADDRESS                       *IpAddress,  
+     OUT EFI_MAC_ADDRESS                     *MacAddress  
      );
 
 
@@ -360,8 +360,8 @@ This function may be implemented by calling the underlying *EFI_SIMPLE_NETWORK.M
    * - EFI_SUCCESS
      - The operation completed successfully.
    * - EFI_INVALID_PARAMETER
-     - | One of the following conditions is *TRUE* :
-       | • *This* is *NULL*.
+     - | One of the following conditions is *TRUE* : 
+       | • *This* is *NULL*. 
        | • *IpAddress* is *NULL*.
        | • * *IpAddress* is not a valid multicast IP address.
        | • *MacAddress* is *NULL*.
@@ -389,14 +389,14 @@ This function may be unsupported in some MNP implementations.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_MANAGED_NETWORK_GROUPS) (
-     IN EFI_MANAGED_NETWORK_PROTOCOL      *This,
-     IN BOOLEAN                           JoinFlag,
-     IN EFI_MAC_ADDRESS                   *MacAddress OPTIONAL
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_MANAGED_NETWORK_GROUPS) (  
+     IN EFI_MANAGED_NETWORK_PROTOCOL      *This,  
+     IN BOOLEAN                           JoinFlag,  
+     IN EFI_MAC_ADDRESS                   *MacAddress OPTIONAL  
      );
 
 
@@ -431,7 +431,7 @@ If *JoinFlag* is *FALSE* and *MacAddress* is *NULL*, then all joined groups are 
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is *TRUE* :
        | • *This* is *NULL*.
-       | • *JoinFlag* is *TRUE* and *MacAddress* is *NULL*.
+       | • *JoinFlag* is *TRUE* and *MacAddress* is *NULL*. 
        | • * *MacAddress* is not a valid multicast MAC address.
        | The MNP multicast group settings are unchanged.
    * - EFI_NOT_STARTED
@@ -441,7 +441,7 @@ If *JoinFlag* is *FALSE* and *MacAddress* is *NULL*, then all joined groups are 
    * - EFI_NOT_FOUND
      - The supplied multicast group is not joined.
    * - EFI_DEVICE_ERROR
-     - | An unexpected network or system error occurred.
+     - | An unexpected network or system error occurred.  
        | The MNP child driver instance has been reset to startup defaults.
    * - EFI_UNSUPPORTED
      - The requested feature is unsupported in this MNP implementation.
@@ -462,13 +462,13 @@ Places asynchronous outgoing data packets into the transmit queue.
 
 **Prototype**
 
-.. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_MANAGED_NETWORK_TRANSMIT) (
-     IN EFI_MANAGED_NETWORK_PROTOCOL            *This,
-     IN EFI_MANAGED_NETWORK_COMPLETION_TOKEN    *Token
+.. code-block:: 
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_MANAGED_NETWORK_TRANSMIT) (  
+     IN EFI_MANAGED_NETWORK_PROTOCOL            *This,  
+     IN EFI_MANAGED_NETWORK_COMPLETION_TOKEN    *Token  
      );
 
 
@@ -483,17 +483,17 @@ Token
 
 **Description**
 
-The *Transmit()* function places a completion token into the transmit packet queue. This function is always asynchronous.
+The *Transmit()* function places a completion token into the transmit packet queue. This function is always asynchronous. 
 
-The caller must fill in the *Token.Event* and *Token.TxData* fields in the completion token, and these fields cannot be *NULL*. When the transmit operation completes, the MNP updates the *Token.Status* field and the *Token.Event* is signaled.
+The caller must fill in the *Token.Event* and *Token.TxData* fields in the completion token, and these fields cannot be *NULL*. When the transmit operation completes, the MNP updates the *Token.Status* field and the *Token.Event* is signaled. 
 
 **NOTE** *There may be a performance penalty if the packet needs to be defragmented before it can be transmitted by the network device. Systems in which performance is critical should review the requirements and features of the underlying communications device and drivers*.
 
 
 **Related Definitions**
 
-.. code-block::
-
+.. code-block:: 
+  
    //****************************************************
    // EFI_MANAGED_NETWORK_COMPLETION_TOKEN
    //****************************************************
@@ -589,7 +589,7 @@ SourceAddress
  Pointer to the source address in the media header.
 
 MediaHeader
- Pointer to the first byte of the media header.
+ Pointer to the first byte of the media header. 
 
 PacketData
  Pointer to the first byte of the packet data (immediately following media header).
@@ -637,7 +637,7 @@ FragmentTable
 
 The *EFI_MANAGED_NETWORK_TRANSMIT_DATA* structure describes a (possibly fragmented) packet to be transmitted.
 
-The *DataLength* field plus the *HeaderLength* field must be equal to the sum of all of the *FragmentLength* fields in the *FragmentTable*.
+The *DataLength* field plus the *HeaderLength* field must be equal to the sum of all of the *FragmentLength* fields in the *FragmentTable*. 
 
 If the media header is included in *FragmentTable[]*, then it cannot be split between fragments.
 
@@ -673,26 +673,26 @@ The *EFI_MANAGED_NETWORK_FRAGMENT_DATA* structure describes the location and len
    * - EFI_NOT_STARTED
      - This MNP child driver instance has not been configured.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is *TRUE* :
-       | • *This* is *NULL*.
-       | • *Token* is *NULL*.
-       | • *Token.Event* is *NULL*.
-       | • *Token.TxData is* *NULL*.
-       | • *Token.TxData.DestinationAddress is not* *NULL*
-       | *and Token.TxData.HeaderLength is zero.*
-       | • *Token.TxData.FragmentCount* is zero.
-       | • *(Token.TxData.HeaderLength + Token.TxData.DataLength)* is not equal to the sum of the *Token.TxDat a.FragmentTable[].FragmentLength* fields.
-       | • One or more of the
-       |    *Token.TxDat a.FragmentTable[].FragmentLength* fields is zero.
-       | • One or more of the
-       |    *Token.TxData.Frag mentTable[].FragmentBufferfields* is *NULL*.
+     - | One or more of the following conditions is *TRUE* : 
+       | • *This* is *NULL*. 
+       | • *Token* is *NULL*. 
+       | • *Token.Event* is *NULL*. 
+       | • *Token.TxData is* *NULL*. 
+       | • *Token.TxData.DestinationAddress is not* *NULL* 
+       | *and Token.TxData.HeaderLength is zero.* 
+       | • *Token.TxData.FragmentCount* is zero. 
+       | • *(Token.TxData.HeaderLength + Token.TxData.DataLength)* is not equal to the sum of the *Token.TxDat a.FragmentTable[].FragmentLength* fields. 
+       | • One or more of the 
+       |    *Token.TxDat a.FragmentTable[].FragmentLength* fields is zero. 
+       | • One or more of the 
+       |    *Token.TxData.Frag mentTable[].FragmentBufferfields* is *NULL*. 
        | • *Token.TxData.DataLength is greater than MTU*
    * - EFI_ACCESS_DENIED
      - The transmit completion token is already in the transmit queue.
    * - EFI_OUT_OF_RESOURCES
      - The transmit data could not be queued due to a lack of system resources (usually memory).
    * - EFI_DEVICE_ERROR
-     - | An unexpected system or network error occurred.
+     - | An unexpected system or network error occurred.  
        | The MNP child driver instance has been reset to startup defaults.
    * - EFI_NOT_READY
      - The transmit request could not be queued because the transmit queue is full.
@@ -713,8 +713,8 @@ Places an asynchronous receiving request into the receiving queue.
 
 **Prototype**
 
-.. code-block::
-
+.. code-block:: 
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MANAGED_NETWORK_RECEIVE) (
@@ -729,14 +729,14 @@ This
  Pointer to the *EFI_MANAGED_NETWORK_PROTOCOL* instance.
 
 Token
- | Pointer to a token associated with the receive data descriptor. Type
- | *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in
+ | Pointer to a token associated with the receive data descriptor. Type 
+ | *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in 
  | *EFI_MANAGED_NETWORK_PROTOCOL.Transmit()* .
 
 
 **Description**
 
-The *Receive()* function places a completion token into the receive packet queue. This function is always asynchronous.
+The *Receive()* function places a completion token into the receive packet queue. This function is always asynchronous. 
 
 The caller must fill in the *Token.Event* field in the completion token, and this field cannot be *NULL*. When the receive operation completes, the MNP updates the *Token.Status* and *Token.RxData* fields and the *Token.Event* is signaled.
 
@@ -752,9 +752,9 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
    * - EFI_NOT_STARTED
      - This MNP child driver instance has not been configured.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is *TRUE* :
-       | • *This* is *NULL*.
-       | • *Token* is *NULL*.
+     - | One or more of the following conditions is *TRUE* : 
+       | • *This* is *NULL*. 
+       | • *Token* is *NULL*. 
        | • *Token.Event* is *NULL*
    * - EFI_OUT_OF_RESOURCES
      - The transmit data could not be queued due to a lack of system resources (usually memory).
@@ -782,8 +782,8 @@ Aborts an asynchronous transmit or receive request.
 **Prototype**
 
 
-.. code-block::
-
+.. code-block:: 
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MANAGED_NETWORK_CANCEL)(
@@ -801,7 +801,7 @@ Token
  | Pointer to a token that has been issued by
  | *EFI_MANAGED_NETWORK_PROTOCOL.Transmit()* or
  | *EFI_MANAGED_NETWORK_PROTOCOL.Receive()*. If *NULL*, all pending tokens are aborted. Type
- | *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in
+ | *EFI_MANAGED_NETWORK_COMPLETION_TOKEN* is defined in 
  | *EFI_MANAGED_NETWORK_PROTOCOL.Transmit()*.
 
 
@@ -857,7 +857,7 @@ This
 
 **Description**
 
-The *Poll()* function can be used by network drivers and applications to increase the rate that data packets are moved between the communications device and the transmit and receive queues.
+The *Poll()* function can be used by network drivers and applications to increase the rate that data packets are moved between the communications device and the transmit and receive queues. 
 
 Normally, a periodic timer event internally calls the *Poll()* function. But, in some systems, the periodic timer event may not call *Poll()* fast enough to transmit and/or receive all data packets without missing packets. Drivers and applications that are experiencing packet loss should try calling the *Poll()* function more often.
 

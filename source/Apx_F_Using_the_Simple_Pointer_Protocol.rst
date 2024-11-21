@@ -2,7 +2,7 @@
 .. _appendix-f-using-the-simple-pointer-protocol-apx-f-using-the-simple-pointer-protocol:
 
 Using the Simple Pointer Protocol
-=================================
+===================================
 
 
 The Simple Pointer Protocol is intended to provide a simple mechanism for an application to interact with the user with some type of pointer device. To keep this interface simple, many of the custom controls that are typically present in an OS-present environment were left out. This includes the ability to adjust the double-click speed and the ability to adjust the pointer speed. Instead, the recommendations for how the Simple Pointer Protocol should be used are listed here.

@@ -9,19 +9,19 @@ User Identification
 User Identification Overview
 ----------------------------
 
-This section describes services which describe the current user of the platform. A user is the entity which is controlling the behavior of the machine. The user may be an individual, a class or group of individuals or another machine.
+This section describes services which describe the current user of the platform. A user is the entity which is controlling the behavior of the machine. The user may be an individual, a class or group of individuals or another machine. 
 
-Each user has a user profile. There is always at least one user profile for a machine. This profile governs the behavior of the user identification process until a another user has been selected. The nature and definition of these privileges are beyond the scope of this section. One user profile is always active and describes the platform’s *current user*.
+Each user has a user profile. There is always at least one user profile for a machine. This profile governs the behavior of the user identification process until a another user has been selected. The nature and definition of these privileges are beyond the scope of this section. One user profile is always active and describes the platform’s *current user*. 
 
-New user profiles are introduced into the system through enrollment. During enrollment, information about a new user is gathered. Some of this information identifies the user for specific purposes, such as a user’s name or a user’s network domain. Other information is gathered in the form of credentials, which is information which can be used at a later time to verify the identity of a user. Credentials are generally divided into three categories: something you know (password), something you have (smart card, smart token, RFID), something you are (fingerprint). The means by which a platform determines the user’s identity based on credentials is user *identification*.
+New user profiles are introduced into the system through enrollment. During enrollment, information about a new user is gathered. Some of this information identifies the user for specific purposes, such as a user’s name or a user’s network domain. Other information is gathered in the form of credentials, which is information which can be used at a later time to verify the identity of a user. Credentials are generally divided into three categories: something you know (password), something you have (smart card, smart token, RFID), something you are (fingerprint). The means by which a platform determines the user’s identity based on credentials is user *identification*. 
 
-In the simplest case, a single set of credentials are required to establish a user’s identity. This is called single-factor authentication. In more rigorous cases, multiple credentials might be required to establish a user’s identity or different privilege levels given if only a single factor is available. This is called *multi-factor* authentication.
+In the simplest case, a single set of credentials are required to establish a user’s identity. This is called single-factor authentication. In more rigorous cases, multiple credentials might be required to establish a user’s identity or different privilege levels given if only a single factor is available. This is called *multi-factor* authentication. 
 
-If the credentials are checked only once, this is called static authentication. For example, a sign-on box where the user enters a password and provides a fingerprint would be examples of static authentication. However, if credentials (and thus the user’s identity) can be changed during system execution, this is called *dynamic* authentication. For example, a smart token which can be hot-removed from the system or an RFID tag which is moved in and out of range would be examples of dynamic authentication.
+If the credentials are checked only once, this is called static authentication. For example, a sign-on box where the user enters a password and provides a fingerprint would be examples of static authentication. However, if credentials (and thus the user’s identity) can be changed during system execution, this is called *dynamic* authentication. For example, a smart token which can be hot-removed from the system or an RFID tag which is moved in and out of range would be examples of dynamic authentication. 
 
-The user *identity manager* is the optional UEFI driver which manages the process of determining the user’s identity and storing information about the user.
+The user *identity manager* is the optional UEFI driver which manages the process of determining the user’s identity and storing information about the user. 
 
-The user *enrollment manager* is the optional application which adds or enrolls new users, gathering the necessary information to ascertain their identity in the future.
+The user *enrollment manager* is the optional application which adds or enrolls new users, gathering the necessary information to ascertain their identity in the future. 
 
 The *credential provider* driver manages a single class of credentials. Examples include a USB fingerprint sensor, a smart card or a password. The means by which these drivers are selected and invoked is beyond the scope of this specification.
 
@@ -31,7 +31,7 @@ The *credential provider* driver manages a single class of credentials. Examples
 User Identify
 #############
 
-The process of identifying the user occurs after platform initialization has made the services described in the EFI System Table available. Before the Boot Manager behavior described in chapter 3, a user profile must be established. The user profile established might be:
+The process of identifying the user occurs after platform initialization has made the services described in the EFI System Table available. Before the Boot Manager behavior described in chapter 3, a user profile must be established. The user profile established might be: 
 
 -  A default user profile, giving a standard set of privileges. This is similar to a "guest" login.
 -  A default user profile, based on a User Credential Provider where Default() returns AutoLogon = **TRUE**.
@@ -47,9 +47,9 @@ Every time the user profile is modified, the User Identity Manager will signal t
    User Identity
 
 
-When the UEFI Boot Manager signals the EFI_EVENT_GROUP_READY_TO_BOOT event group, the User Identity Manager publishes the current user profile information in the EFI System Configuration Table.
+When the UEFI Boot Manager signals the EFI_EVENT_GROUP_READY_TO_BOOT event group, the User Identity Manager publishes the current user profile information in the EFI System Configuration Table. 
 
-Depending on the security considerations in the implementation (see :ref:`security-considerations` ), user identification can continue into different phases of execution.
+Depending on the security considerations in the implementation (see :ref:`security-considerations` ), user identification can continue into different phases of execution. 
 
 #. Boot Manager, Once. In this scenario, identification is permitted until the EFI_EVENT_GROUP_READY_TO_BOOT is signaled by the Boot Manager. After this time, user identification is not allowed again. This is the simplest, since the user profile database can be locked at this time using a simple one-time lock.
 
@@ -68,19 +68,19 @@ The user profiles are collections of information about users. There is always a 
 Each user profile has the following attributes:
 
 **§ User Identifier**
-
-User identifiers are unique to a particular user profile. The    uniqueness of the user profile identifier must persist across    reboots. Credentials return this identifier during the    identification process.
+   
+User identifiers are unique to a particular user profile. The    uniqueness of the user profile identifier must persist across    reboots. Credentials return this identifier during the    identification process.  
 
 **§ User Identification Policy**
-
-The user identification policy determines which credentials must    be presented in order to establish the user’s identity and set the    user profile as the current user profile. The policy consists of a    boolean expression consisting of credential handles and the    operators AND, OR and NOT. This allows the user profile to be    selected, for example, depending on a password credential OR a    fingerprint credential. Or the profile might be selected depending    on a password credential AND a fingerprint credential.
+   
+The user identification policy determines which credentials must    be presented in order to establish the user’s identity and set the    user profile as the current user profile. The policy consists of a    boolean expression consisting of credential handles and the    operators AND, OR and NOT. This allows the user profile to be    selected, for example, depending on a password credential OR a    fingerprint credential. Or the profile might be selected depending    on a password credential AND a fingerprint credential.  
 
 **§ User Privileges**
 
-The user privileges control what the user can and cannot do. For    example, can the user enroll other users, boot off of a selected    device, etc.
+The user privileges control what the user can and cannot do. For    example, can the user enroll other users, boot off of a selected    device, etc.  
 
 **§ User Information**
-
+  
 User information consists of typed data records attached to the    user profile handle. Some of this information is non-volatile.    Some of this information may be provided by a specific credential    driver. User information is classified as public, private or    protected:
 
 -  Public user information is available at any time.
@@ -91,7 +91,7 @@ User information consists of typed data records attached to the    user profile 
 -  Protected user information is only available once user has been
    authenticated by a credential provider.
 
-Drivers and applications can be notified when the current user    profile is changed, by using the UEFI Boot Service CreateEventEx()    and the EFI_EVENT_GROUP_USER_PROFILE_CHANGED
+Drivers and applications can be notified when the current user    profile is changed, by using the UEFI Boot Service CreateEventEx()    and the EFI_EVENT_GROUP_USER_PROFILE_CHANGED 
 
 User profiles are available while the User Identity Manager is running, but only the current user profile is available after the UEFI Boot Manager has started execution.
 
@@ -101,7 +101,7 @@ User profiles are available while the User Identity Manager is running, but only
 User Profile Database
 $$$$$$$$$$$$$$$$$$$$$
 
-The user profile database is a repository of all users known to the user identity manager. The user profile database should be maintained in non-volatile memory and this memory must be protected against corruption and erasure.
+The user profile database is a repository of all users known to the user identity manager. The user profile database should be maintained in non-volatile memory and this memory must be protected against corruption and erasure. 
 
 The user profile database is considered "open" if the user profile database can still be updated and the current profile can still be changed using the EFI User Manager Protocol. The user profile database is considered "closed" if the user profile database cannot be updated nor the current user profile changes using the EFI User Manager Protocol.
 
@@ -111,7 +111,7 @@ The user profile database is considered "open" if the user profile database can 
 User Identification Policy
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The user identification policy is a boolean expression which determines which class of credential or which credential providers must assert the user’s identity in order to a user profile to be eligible for selection as the current user profile.
+The user identification policy is a boolean expression which determines which class of credential or which credential providers must assert the user’s identity in order to a user profile to be eligible for selection as the current user profile. 
 
 For example, assume that you want a password:
 
@@ -156,11 +156,11 @@ When *Start()* is called, they:
 
 #. Install the user-interface forms used for interacting with the user using the HII Database Protocol. The form must be encoded using the GUID *EFI_USER_CREDENTIAL2_PROTOCOL_GUID*.
 
-#. Install the EFI HII Configuration Access Protocol to handle interaction with the UEFI forms browser. This protocol is called to retrieve the current information from the credential provider. It is also called when the user presses OK to save the current form values. It also provides the callback functionality which allows real-time processing of the form values.
+#. Install the EFI HII Configuration Access Protocol to handle interaction with the UEFI forms browser. This protocol is called to retrieve the current information from the credential provider. It is also called when the user presses OK to save the current form values. It also provides the callback functionality which allows real-time processing of the form values. 
 
-User Credential Providers are responsible to creating a one-to-one mapping between a device, fingerprint or password and a user identifier.
+User Credential Providers are responsible to creating a one-to-one mapping between a device, fingerprint or password and a user identifier. 
 
-This specification does not explicitly support passing of user credential information related to operating system logon to an OS-present environment. For example, User Credential Providers may encrypt the user credential information and pass it, either as a part of the User Information Table or the EFI System Configuration Table, to an OS-present driver or application.
+This specification does not explicitly support passing of user credential information related to operating system logon to an OS-present environment. For example, User Credential Providers may encrypt the user credential information and pass it, either as a part of the User Information Table or the EFI System Configuration Table, to an OS-present driver or application. 
 
 This specification does not explicitly support OS-present update of user credential information or user identification policy. Such support may be implemented in many ways, including the usage of write-authenticated EFI variables (see :ref:`setvariable` ) or capsules (see :ref:`updatecapsule` ).
 
@@ -170,7 +170,7 @@ This specification does not explicitly support OS-present update of user credent
 Security Considerations
 #######################
 
-Since the current profile details a number of security-related privileges, it is important that the User Identity Manager and User Credential Providers and the environment in which they execute are trusted.
+Since the current profile details a number of security-related privileges, it is important that the User Identity Manager and User Credential Providers and the environment in which they execute are trusted. 
 
 This includes:
 
@@ -190,13 +190,14 @@ This includes:
    User Identity Manager
 
 
-In many cases, the User Identity Manager, the User Credential drivers and the on-board drivers are located in a protected location (e.g. a write-protected flash device) and the platform policy for these locations allows them to be trusted.
 
-However, other drivers may be loaded from unprotected location or may be loaded from devices (such as PCI cards) or a hard drive which are easily replaced. Therefore, all drivers loaded prior to the User Identity Manager should be verified. No unverified drivers or applications should be allowed to execute while decisions based on the current user policy are still being made.
+In many cases, the User Identity Manager, the User Credential drivers and the on-board drivers are located in a protected location (e.g. a write-protected flash device) and the platform policy for these locations allows them to be trusted. 
 
-For example, either the default platform policy must successfully be able to verify drivers listed in the *Driver####* load options, or else the user must be identified prior to processing these drivers. Otherwise, the drivers’ execution should be deferred. If the user profile is changed through a subsequent call to *Identify()* or through dynamic authentication, the *Driver####* options may not be processed again.
+However, other drivers may be loaded from unprotected location or may be loaded from devices (such as PCI cards) or a hard drive which are easily replaced. Therefore, all drivers loaded prior to the User Identity Manager should be verified. No unverified drivers or applications should be allowed to execute while decisions based on the current user policy are still being made. 
 
-In systems where the user profile database and current user profile can be protected from corruption, the user profile database is closed when the system signals the event *EFI EXIT_BOOT_SERVICES_EVENT_GUID*. In systems where the user profile database and current user profile cannot be protected from corruption, the user profile database is closed when the system signals the event *EFI_READY_TO_BOOT_EVENT_GUID*.
+For example, either the default platform policy must successfully be able to verify drivers listed in the *Driver####* load options, or else the user must be identified prior to processing these drivers. Otherwise, the drivers’ execution should be deferred. If the user profile is changed through a subsequent call to *Identify()* or through dynamic authentication, the *Driver####* options may not be processed again. 
+
+In systems where the user profile database and current user profile can be protected from corruption, the user profile database is closed when the system signals the event *EFI EXIT_BOOT_SERVICES_EVENT_GUID*. In systems where the user profile database and current user profile cannot be protected from corruption, the user profile database is closed when the system signals the event *EFI_READY_TO_BOOT_EVENT_GUID*. 
 
 
 .. _deferred-execution:
@@ -204,11 +205,11 @@ In systems where the user profile database and current user profile can be prote
 Deferred Execution
 ##################
 
-The platform may need to defer the execution of an image because of security considerations. For example, see LoadImage(). Information about the images which are not executed because of security considerations may be recorded and then reported by installing an instance of the EFI_DEFERRED_IMAGE_LOAD_PROTOCOL (see :ref:`deferred-image-load-protocol` ). There may be more than one producer of the protocol.
+The platform may need to defer the execution of an image because of security considerations. For example, see LoadImage(). Information about the images which are not executed because of security considerations may be recorded and then reported by installing an instance of the EFI_DEFERRED_IMAGE_LOAD_PROTOCOL (see :ref:`deferred-image-load-protocol` ). There may be more than one producer of the protocol. 
 
-The firmware’s boot manager may use the instances of this protocol in order to automatically load drivers whose execution was deferred because of inadequate privileges once the current user profile contains adequate security privileges.
+The firmware’s boot manager may use the instances of this protocol in order to automatically load drivers whose execution was deferred because of inadequate privileges once the current user profile contains adequate security privileges.  
 
-This boot manager can reevaluate the deferred images each time that the event EFI_EVENT_GROUP_USER_IDENTITY_CHANGED is signaled
+This boot manager can reevaluate the deferred images each time that the event EFI_EVENT_GROUP_USER_IDENTITY_CHANGED is signaled 
 
 Images which have been loaded may not be unloaded when the current user profile is changed, even if the new user profile would have prevented that driver from being loaded.
 
@@ -270,7 +271,7 @@ This section describes the typical actions taken when the current user profile i
 
 #. All records marked as private in the new user profile will be available.
 
-#. The handle of the current user profile is changed.
+#. The handle of the current user profile is changed. 
 
 #. An event with the *GUID EFI_EVENT_GROUP_USER_IDENTITY_CHANGED* is signaled to indicate that the current user profile has been changed.
 
@@ -315,6 +316,7 @@ Reports information about a user.
    #define EFI_USER_MANAGER_PROTOCOL_GUID \
      { 0x6fd5b00c, 0xd426, 0x4283, \
      { 0x98, 0x87, 0x6c, 0xf5, 0xcf, 0x1c, 0xb1, 0xfe } };
+
 
 
 **Protocol Interface Structure**
@@ -392,12 +394,12 @@ Create a new user profile.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_USER_PROFILE_CREATE) (
+ 
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_USER_PROFILE_CREATE) (  
      IN CONST EFI_USER_MANAGER_PROTOCOL        *This,
-     OUT EFI_USER_PROFILE_HANDLE               *User
+     OUT EFI_USER_PROFILE_HANDLE               *User  
      );
 
 
@@ -407,14 +409,14 @@ This
   Points to this instance of the *EFI_USER_MANAGER_PROTOCOL*.
 
 User
-  On return, points to the new user profile handle. The user profile handle is unique only during this boot.
+  On return, points to the new user profile handle. The user profile handle is unique only during this boot. 
 
 
 **Description**
 
 This function creates a new user profile with only a new user identifier attached and returns its handle. The user profile is non-volatile, but the handle *User* can change across reboots.
 
-If the current user profile does not permit creation of new user profiles then *EFI_ACCESS_DENIED* will be returned. If creation of new user profiles is not supported, then *EFI_UNSUPPORTED* is returned.
+If the current user profile does not permit creation of new user profiles then *EFI_ACCESS_DENIED* will be returned. If creation of new user profiles is not supported, then *EFI_UNSUPPORTED* is returned.   
 
 
 **Related Definitions**
@@ -469,12 +471,12 @@ This
   Points to this instance of the *EFI_USER_MANAGER_PROTOCOL*.
 
 User
-  User profile handle. Type *EFI_USER_PROFILE_HANDLE* is defined in *Create()*.
+  User profile handle. Type *EFI_USER_PROFILE_HANDLE* is defined in *Create()*. 
 
 
 **Description**
 
-Delete an existing user profile. If the current user profile does not permit deletion of user profiles then *EFI_ACCESS_DENIED* will be returned. If there is only a single user profile then *EFI_ACCESS_DENIED* will be returned. If deletion of user profiles is not supported, then *EFI_UNSUPPORTED* will be returned.
+Delete an existing user profile. If the current user profile does not permit deletion of user profiles then *EFI_ACCESS_DENIED* will be returned. If there is only a single user profile then *EFI_ACCESS_DENIED* will be returned. If deletion of user profiles is not supported, then *EFI_UNSUPPORTED* will be returned.   
 
 
 **Status Codes Returned**
@@ -508,14 +510,14 @@ Enumerate all of the enrolled users on the platform.
 **Prototype**
 
 .. code-block::
-
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_USER_PROFILE_GET_NEXT)(
      IN CONST EFI_USER_MANAGER_PROTOCOL      *This,
      IN OUT EFI_USER_PROFILE_HANDLE          *User
      );
-
+  
 
 **Parameters**
 
@@ -523,7 +525,7 @@ This
   Points to the instance of this *EFI_USER_MANAGER_PROTOCOL*.
 
 User
-  On entry, points to the previous user profile handle or NULL to start enumeration. On exit, points to the next user profile handle or NULL if there are no more user profiles.
+  On entry, points to the previous user profile handle or NULL to start enumeration. On exit, points to the next user profile handle or NULL if there are no more user profiles.  
 
 
 **Description**
@@ -563,13 +565,13 @@ Return the current user profile handle.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_USER_PROFILE_CURRENT)(
-     IN CONST EFI_USER_MANAGER_PROTOCOL      *This,
-     OUT EFI_USER_PROFILE_HANDLE             *CurrentUser
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_USER_PROFILE_CURRENT)(  
+     IN CONST EFI_USER_MANAGER_PROTOCOL      *This,  
+     OUT EFI_USER_PROFILE_HANDLE             *CurrentUser  
      );
-
+  
 
 **Parameters**
 
@@ -592,7 +594,7 @@ This function returns the current user profile handle.
 
    * - EFI_SUCCESS
      - Current user profile handle returned successfully.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *CurrentUser* is **NULL**.
 
 
@@ -611,11 +613,11 @@ Identify a user.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_USER_IDENTIFY) (
-     IN CONST EFI_USER_MANAGER_PROTOCOL      *This,
-     OUT EFI_USER_PROFILE_HANDLE             *User
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_USER_IDENTIFY) (  
+     IN CONST EFI_USER_MANAGER_PROTOCOL      *This,  
+     OUT EFI_USER_PROFILE_HANDLE             *User  
      );
 
 
@@ -625,7 +627,7 @@ This
   Points to the instance of the *EFI_USER_MANAGER_PROTOCOL*.
 
 User
-  On return, points to the user profile handle for the current user profile.
+  On return, points to the user profile handle for the current user profile. 
 
 
 **Description**
@@ -656,10 +658,11 @@ The function can only be called at *TPL_APPLICATION*.
 
    * - EFI_SUCCESS
      - User was successfully identified.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *User* is **NULL**.
    * - EFI_ACCESS_DENIED
      - User was not successfully identified.
+
 
 
 .. _efi-user-manager-protocol-find:
@@ -676,7 +679,7 @@ Find a user using a user information record.
 **Prototype**
 
 .. code-block::
-
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_USER_PROFILE_FIND)(
@@ -686,7 +689,7 @@ Find a user using a user information record.
      IN   CONST EFI_USER_INFO                *Info,
      IN   UINTN                              InfoSize
      );
-
+  
 
 **Parameters**
 
@@ -700,7 +703,7 @@ UserInfo
   On entry, points to the previously returned user information handle or **NULL** to start searching with the first. On return, points to the user information handle of the user information record or **NULL** if not found. Can be **NULL,** in which case only one user information record per user can be returned. Type *EFI_USER_INFO_HANDLE* is defined in "Related Definitions" below.
 
 Info
-  Points to the buffer containing the user information to be compared to the user information record.If the user information record data is empty, then only the user information record type is compared.
+  Points to the buffer containing the user information to be compared to the user information record.If the user information record data is empty, then only the user information record type is compared. 
 
   If *InfoSize* is 0, then the user information record data must be empty.
 
@@ -712,7 +715,7 @@ InfoSize
 
 This function searches all user profiles for the specified user information record. The search starts with the user information record handle following *UserInfo* and continues until either the information is found or there are no more user profiles.
 
-A match occurs when the *Info.InfoType* field matches the user information record type and the user information record data matches a portion of *Info*.
+A match occurs when the *Info.InfoType* field matches the user information record type and the user information record data matches a portion of *Info*.   
 
 
 **Status Codes Returned**
@@ -733,6 +736,7 @@ A match occurs when the *Info.InfoType* field matches the user information recor
 .. code-block::
 
    typedef VOID *EFI_USER_INFO_HANDLE;
+  
 
 
 .. _efi-user-manager-protocol-notify:
@@ -749,13 +753,15 @@ Called by credential provider to notify of information change.
 **Prototype**
 
 .. code-block::
-
+  
    typedef
    EFI_STATUS
      (EFIAPI *EFI_USER_PROFILE_NOTIFY)(
      IN  CONST EFI_USER_MANAGER_PROTOCOL      *This,
      IN  EFI_HANDLE                           Changed
      );
+  
+
 
 
 **Parameters**
@@ -764,7 +770,7 @@ This
   Points to this instance of the *EFI_USER_MANAGER_PROTOCOL*.
 
 Changed
-  Handle on which is installed an instance of the *EFI_USER_CREDENTIAL2_PROTOCOL* where the user has changed.
+  Handle on which is installed an instance of the *EFI_USER_CREDENTIAL2_PROTOCOL* where the user has changed. 
 
 
 **Description**
@@ -777,7 +783,7 @@ If current user does not exist, and the credential provider can identify a user,
 
 If current user already exists, and the credential provider can identify another user, then switch current user to the newly identified user, and signal the *EFI_EVENT_GROUP_USER_PROFILE_CHANGED* event.
 
-If current user was identified by this credential provider and now the credential provider cannot identify current user, then logout current user and signal the *EFI_EVENT_GROUP_USER_PROFILE_CHANGED* event.
+If current user was identified by this credential provider and now the credential provider cannot identify current user, then logout current user and signal the *EFI_EVENT_GROUP_USER_PROFILE_CHANGED* event.   
 
 
 **Status Codes Returned**
@@ -808,7 +814,7 @@ Return information attached to the user.
 **Prototype**
 
 .. code-block::
-
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_USER_PROFILE_GET_INFO)(
@@ -835,7 +841,7 @@ Info
   On entry, points to a buffer of at least * *InfoSize* bytes. On exit, holds the user information. If the buffer is too small to hold the information, then *EFI_BUFFER_TOO_SMALL* is returned and InfoSize is updated to contain the number of bytes actually required. Type *EFI_USER_INFO* is described in "Related Definitions" below.
 
 InfoSize
-  On entry, points to the size of *Info*. On return, points to the size of the user information.
+  On entry, points to the size of *Info*. On return, points to the size of the user information. 
 
 
 **Description**
@@ -865,7 +871,7 @@ This function returns user information. The format of the information is describ
 
 .. code-block::
 
-
+  
    typedef struct {
      EFI_GUID                 Credential;
      UINT8                    InfoType;
@@ -906,9 +912,9 @@ InfoSize
    #define EFI_USER_INFO_EXCLUSIVE              0x0080
 
 
-The *EFI_USER_INFO_STORAGE_x* values describe how the user information should be stored. If *EFI_USER_INFO_STORAGE_VOLATILE* is specified, then the user profile information will be lost after a reboot. If *EFI_USER_INFO_STORAGE_CREDENTIAL_NV* is specified, then the information will be stored by the driver which created the handle Credential. If *USER_INFO_STORAGE_PLATFORM_NV* is specified, then the information will be stored by the User Identity Manager in platform non-volatile storage.
+The *EFI_USER_INFO_STORAGE_x* values describe how the user information should be stored. If *EFI_USER_INFO_STORAGE_VOLATILE* is specified, then the user profile information will be lost after a reboot. If *EFI_USER_INFO_STORAGE_CREDENTIAL_NV* is specified, then the information will be stored by the driver which created the handle Credential. If *USER_INFO_STORAGE_PLATFORM_NV* is specified, then the information will be stored by the User Identity Manager in platform non-volatile storage. 
 
-There are three levels of access to information associated with the user profile: public, private or protected. If *EFI_USER_INFO_PUBLIC* is specified, then the user profile information is available always. If *EFI_USER_INFO_PRIVATE* is specified, then the user profile information is only available if the user has been authenticated (whether or not they are the current user). If *EFI_USER_INFO_PROTECTED* is specified, then the user profile information is only available if the user has been authenticated and is the current user.
+There are three levels of access to information associated with the user profile: public, private or protected. If *EFI_USER_INFO_PUBLIC* is specified, then the user profile information is available always. If *EFI_USER_INFO_PRIVATE* is specified, then the user profile information is only available if the user has been authenticated (whether or not they are the current user). If *EFI_USER_INFO_PROTECTED* is specified, then the user profile information is only available if the user has been authenticated and is the current user. 
 
 If *EFI_USER_INFO_EXCLUSIVE* is specified then there can only be one user information record of this type in the user profile. Attempts to use *SetInfo()* will fail.
 
@@ -928,7 +934,7 @@ Add or update user information.
 
 .. code-block::
 
-
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_USER_PROFILE_SET_INFO) (
@@ -960,11 +966,11 @@ InfoSize
 
 **Description**
 
-This function changes user information. If **NULL** is pointed to by *UserInfo,* then a new user information record is created and its handle is returned in *UserInfo*. Otherwise, the existing one is replaced.
+This function changes user information. If **NULL** is pointed to by *UserInfo,* then a new user information record is created and its handle is returned in *UserInfo*. Otherwise, the existing one is replaced. 
 
-If *EFI_USER_INFO_IDENTITY_POLICY_RECORD* is changed, it is the caller's responsibility to keep it to be synced with the information on credential providers.
+If *EFI_USER_INFO_IDENTITY_POLICY_RECORD* is changed, it is the caller's responsibility to keep it to be synced with the information on credential providers. 
 
-If *EFI_USER_INFO_EXCLUSIVE* is specified in *Info* and a user information record of the same type already exists in the user profile, then *EFI_ACCESS_DENIED* will be returned and *UserInfo* will point to the handle of the existing record.
+If *EFI_USER_INFO_EXCLUSIVE* is specified in *Info* and a user information record of the same type already exists in the user profile, then *EFI_ACCESS_DENIED* will be returned and *UserInfo* will point to the handle of the existing record.   
 
 
 **Status Codes Returned**
@@ -987,7 +993,7 @@ If *EFI_USER_INFO_EXCLUSIVE* is specified in *Info* and a user information recor
 .. _efi-user-manager-protocol-deleteinfo:
 
 EFI_USER_MANAGER_PROTOCOL.DeleteInfo()
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ 
 
 
 **Summary**
@@ -1055,14 +1061,14 @@ Enumerate all of the enrolled users on the platform.
 
 .. code-block::
 
-
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_USER_PROFILE_GET_NEXT_INFO)(
      IN   CONST EFI_USER_MANAGER_PROTOCOL         *This,
      IN   EFI_USER_PROFILE_HANDLE                 User,
      IN OUT EFI_USER_INFO_HANDLE                  *UserInfo
-     );
+     ); 
 
 
 **Parameters**
@@ -1074,12 +1080,12 @@ User
   Handle of the user whose information will be enumerated
 
 UserInfo
-  On entry, points to the previous user information handle or **NULL** to start enumeration. On exit, points to the next user information handle or **NULL** if there is no more user information.
+  On entry, points to the previous user information handle or **NULL** to start enumeration. On exit, points to the next user information handle or **NULL** if there is no more user information. 
 
 
 **Description**
 
-This function returns the next user information record. To retrieve the first user information record handle, point *UserInfo* at a **NULL**. Each subsequent call will retrieve another user information record handle until there are no more, at which point *UserInfo* will point to **NULL**.
+This function returns the next user information record. To retrieve the first user information record handle, point *UserInfo* at a **NULL**. Each subsequent call will retrieve another user information record handle until there are no more, at which point *UserInfo* will point to **NULL**.   
 
 
 **Status Codes Returned**
@@ -1092,8 +1098,9 @@ This function returns the next user information record. To retrieve the first us
      - User information returned.
    * - EFI_NOT_FOUND
      - No more user information found.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *UserInfo* is **NULL**.
+
 
 
 .. _credential-provider-protocols:
@@ -1125,7 +1132,7 @@ Provide support for a single class of credentials
 **Prototype**
 
 .. code-block::
-
+  
    typedef struct _EFI_USER_CREDENTIAL2_PROTOCOL {
      EFI_GUID                       Identifier;
      EFI_GUID                       Type;
@@ -1193,14 +1200,14 @@ Delete
 
 Attached to a device handle, this protocol identifies a single means of identifying the user.
 
-If *EFI_CREDENTIAL_CAPABILITIES_ENROLL* is specified, then this credential provider supports the ability to enroll new user identification information using the *Enroll()* function.
+If *EFI_CREDENTIAL_CAPABILITIES_ENROLL* is specified, then this credential provider supports the ability to enroll new user identification information using the *Enroll()* function.   
 
 
 **Related Definitions**
 
 .. code-block::
 
-
+  
    #define EFI_USER_CREDENTIAL_CLASS_UNKNOWN \
      { 0x5cf32e68, 0x7660, 0x449b, \
      { 0x80, 0xe6, 0x7e, 0xa3, 0x6e, 0x3, 0xf6, 0xa8 } };
@@ -1244,7 +1251,7 @@ Enroll a user on a credential provider.
 **Prototype**
 
 .. code-block::
-
+  
    typedef
    EFI_STATUS
    (EFIAPI *EFI_CREDENTIAL2_ENROLL)(
@@ -1264,7 +1271,7 @@ User
 
 **Description**
 
-This function enrolls a user on this credential provider. If the user exists on this credential provider, update the user information on this credential provider; otherwise add the user information on credential provider.
+This function enrolls a user on this credential provider. If the user exists on this credential provider, update the user information on this credential provider; otherwise add the user information on credential provider.    
 
 
 **Status Codes Returned**
@@ -1299,14 +1306,14 @@ Returns the user interface information used during user identification.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREDENTIAL_FORM)(
-     IN CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This,
-     OUT EFI_HII_HANDLE                         *Hii,
-     OUT EFI_GUID                               *FormSetId,
-     OUT EFI_FORM_ID                            *FormId
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_CREDENTIAL_FORM)(  
+     IN CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This,  
+     OUT EFI_HII_HANDLE                         *Hii,  
+     OUT EFI_GUID                               *FormSetId,  
+     OUT EFI_FORM_ID                            *FormId  
      );
 
 
@@ -1319,7 +1326,7 @@ Hii
   On return, holds the HII database handle. Type *EFI_HII_HANDLE* is defined in *EFI_HII_DATABASE_PROTOCOL.NewPackageList()* in the Packages section.
 
 FormSetId
-  On return, holds the identifier of the form set which contains the form used during user identification.
+  On return, holds the identifier of the form set which contains the form used during user identification. 
 
 FormId
   On return, holds the identifier of the form used during user identification.
@@ -1327,7 +1334,7 @@ FormId
 
 **Description**
 
-This function returns information about the form used when interacting with the user during user identification. The form is the first enabled form in the form-set class *EFI_HII_USER_CREDENTIAL_FORMSET_GUID* installed on the HII handle *HiiHandle*. If the user credential provider does not require a form to identify the user, then this function should return *EFI_NOT_FOUND*.
+This function returns information about the form used when interacting with the user during user identification. The form is the first enabled form in the form-set class *EFI_HII_USER_CREDENTIAL_FORMSET_GUID* installed on the HII handle *HiiHandle*. If the user credential provider does not require a form to identify the user, then this function should return *EFI_NOT_FOUND*.   
 
 
 **Status Codes Returned**
@@ -1358,15 +1365,15 @@ Returns bitmap used to describe the credential provider type.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREDENTIAL_TILE)(
-     IN    CONST EFI_USER_CREDENTIAL2_PROTOCOL        *This,
-     IN OUT UINTN                                     *Width,
-     IN OUT UINTN                                     *Height,
-     OUT   EFI_HII_HANDLE                             *Hii,
-     OUT   EFI_IMAGE_ID                               *Image
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_CREDENTIAL_TILE)(  
+     IN    CONST EFI_USER_CREDENTIAL2_PROTOCOL        *This, 
+     IN OUT UINTN                                     *Width,  
+     IN OUT UINTN                                     *Height,  
+     OUT   EFI_HII_HANDLE                             *Hii,  
+     OUT   EFI_IMAGE_ID                               *Image  
      );
 
 
@@ -1385,12 +1392,12 @@ Hii
   On return, holds the HII database handle. Type *EFI_HII_HANDLE* is defined in *EFI_HII_DATABASE_PROTOCOL.NewPackageList()* in the Packages section.
 
 Image
-  On return, holds the HII image identifier. Type *EFI_IMAGE_ID* is defined in this specification, :ref:`image-protocol` .
+  On return, holds the HII image identifier. Type *EFI_IMAGE_ID* is defined in this specification, :ref:`image-protocol` . 
 
 
 **Description**
 
-This optional function returns a bitmap which is less than or equal to the number of pixels specified by *Width* and *Height*. If no such bitmap exists, then *EFI_NOT_FOUND* is returned.
+This optional function returns a bitmap which is less than or equal to the number of pixels specified by *Width* and *Height*. If no such bitmap exists, then *EFI_NOT_FOUND* is returned.   
 
 
 **Status Codes Returned**
@@ -1403,8 +1410,10 @@ This optional function returns a bitmap which is less than or equal to the numbe
      - Image identifier returned successfully.
    * - EFI_NOT_FOUND
      - Image identifier not returned.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *Hii* is **NULL** or *Image* is **NULL**.
+
+
 
 
 .. _efi-user-credential2-protocol-title:
@@ -1421,13 +1430,13 @@ Returns string used to describe the credential provider type.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREDENTIAL_TITLE)(
-     IN    CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This,
-     OUT   EFI_HII_HANDLE                          *Hii,
-     OUT   EFI_STRING_ID                           *String
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_CREDENTIAL_TITLE)(  
+     IN    CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This,  
+     OUT   EFI_HII_HANDLE                          *Hii,  
+     OUT   EFI_STRING_ID                           *String  
      );
 
 
@@ -1446,7 +1455,8 @@ String
 
 **Description**
 
-This function returns a string which describes the credential provider. If no such string exists, then EFI_NOT_FOUND is returned.
+This function returns a string which describes the credential provider. If no such string exists, then EFI_NOT_FOUND is returned.   
+
 
 
 **Status Codes Returned**
@@ -1459,8 +1469,9 @@ This function returns a string which describes the credential provider. If no su
      - String identifier returned successfully.
    * - EFI_NOT_FOUND
      - String identifier not returned.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *Hii* is **NULL** or *String* is **NULL**
+
 
 
 .. _efi-user-credential2-protocol-user:
@@ -1479,13 +1490,14 @@ Return the user identifier associated with the currently authenticated user.
 .. code-block::
 
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREDENTIAL_USER)(
-     IN   CONST EFI_USER_CREDENTIAL2_PROTOCOL      *This,
-     IN   EFI_USER_PROFILE_HANDLE                  User,
-     OUT  EFI_USER_INFO_IDENTIFIER                 *Identifier
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_CREDENTIAL_USER)(  
+     IN   CONST EFI_USER_CREDENTIAL2_PROTOCOL      *This,  
+     IN   EFI_USER_PROFILE_HANDLE                  User,  
+     OUT  EFI_USER_INFO_IDENTIFIER                 *Identifier  
      );
+
 
 
 **Parameters**
@@ -1497,18 +1509,18 @@ User
   The user profile handle of the user profile currently being considered by the user identity manager. If **NULL,** then no user profile is currently under consideration.
 
 Identifier
-  On return, points to the user identifier. Type *EFI_USER_INFO_IDENTIFIER* is defined in "Related Definitions" below.
+  On return, points to the user identifier. Type *EFI_USER_INFO_IDENTIFIER* is defined in "Related Definitions" below. 
 
 
 **Description**
 
-This function returns the user identifier of the user authenticated by this credential provider. This function is called after the credential-related information has been submitted on a form OR after a call to Default() has returned that this credential is ready to log on.
+This function returns the user identifier of the user authenticated by this credential provider. This function is called after the credential-related information has been submitted on a form OR after a call to Default() has returned that this credential is ready to log on. 
 
-This function can return one of five possible responses:
+This function can return one of five possible responses: 
 
 - If no user profile can yet be identified, then *EFI_NOT_READY* is returned.
 
-- If the user has been locked out, then *EFI_ACCESS_DENIED* is returned.
+- If the user has been locked out, then *EFI_ACCESS_DENIED* is returned. 
 
 - If the user specified by *User* is identified, then Identifier returns with the user identifier associated with that handle and *EFI_SUCCESS* is returned.
 
@@ -1529,7 +1541,7 @@ This function can return one of five possible responses:
    * - EFI_ACCESS_DENIED
      - The user has been locked out of this user credential.
    * - EFI_NOT_FOUND
-     - *User* is not **NULL,** and the specified user handle cannot be found in user profile database
+     - *User* is not **NULL,** and the specified user handle can't be found in user profile database
    * - EFI_INVALID_PARAMETER
      - *Identifier* is **NULL**.
 
@@ -1548,12 +1560,12 @@ Indicate that user interface interaction has begun for the specified credential.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREDENTIAL_SELECT)(
-     IN CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This,
-     OUT EFI_CREDENTIAL_LOGON_FLAGS             *AutoLogon
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_CREDENTIAL_SELECT)(  
+     IN CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This,  
+     OUT EFI_CREDENTIAL_LOGON_FLAGS             *AutoLogon  
      );
 
 
@@ -1563,22 +1575,23 @@ This
   Points to this instance of the *EFI_USER_CREDENTIAL2_PROTOCOL* .
 
 AutoLogon
-  On return, points to the credential provider’s capabilities after the credential provider has been selected by the user. Type *EFI_CREDENTIAL_LOGON_FLAGS* is defined in "Related Definitions" below.
+  On return, points to the credential provider’s capabilities after the credential provider has been selected by the user. Type *EFI_CREDENTIAL_LOGON_FLAGS* is defined in "Related Definitions" below. 
 
 
 **Description**
 
-This function is called when a credential provider is selected by the user. If *AutoLogon* returns *FALSE,* then the user interface will be constructed by the User Identity Manager.
+This function is called when a credential provider is selected by the user. If *AutoLogon* returns *FALSE,* then the user interface will be constructed by the User Identity Manager.   
 
 
 **Related Definitions**
 
 .. code-block::
-
+  
    typedef UINT32 EFI_CREDENTIAL_LOGON_FLAGS;
 
    #define EFI_CREDENTIAL_LOGON_FLAG_AUTO       0x00000001
    #define EFI_CREDENTIAL_LOGON_FLAG_DEFAULT    0x00000002
+
 
 
 If *EFI_CREDENTIAL_LOGON_FLAG_AUTO* is set, then the User Identity Manager may use this as a hint to try logging on immediately. If not set, then the User Identity Manager may use this as an indication to wait for the user to submit the information.
@@ -1611,11 +1624,11 @@ Indicate that user interface interaction has ended for the specified credential.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREDENTIAL_DESELECT)(
-     IN CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_CREDENTIAL_DESELECT)(  
+     IN CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This  
      );
 
 **Parameters**
@@ -1634,7 +1647,7 @@ This function is called when a credential provider is deselected by the user.
 .. list-table::
    :widths: 35 70
 
-   * - EFI_SUCCESS
+   * - EFI_SUCCESS 
      - Credential provider successfully selected.
 
 
@@ -1652,22 +1665,22 @@ Return the default logon behavior for this user credential.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREDENTIAL_DEFAULT)(
-     IN CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This,
-     OUT EFI_CREDENTIAL_LOGON_FLAGS             *AutoLogon
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_CREDENTIAL_DEFAULT)(  
+     IN CONST EFI_USER_CREDENTIAL2_PROTOCOL     *This,  
+     OUT EFI_CREDENTIAL_LOGON_FLAGS             *AutoLogon  
      );
-
+  
 
 **Parameters**
 
 This
   Points to this instance of the *EFI_USER_CREDENTIAL2_PROTOCOL* .
 
-AutoLogon
-  On return, holds whether the credential provider should be used by default to automatically log on the user. Type *EFI_CREDENTIAL_LOGON_FLAGS* is defined in *EFI_USER_CREDENTIAL2_PROTOCOL.Select()*.
+AutoLogon 
+  On return, holds whether the credential provider should be used by default to automatically log on the user. Type *EFI_CREDENTIAL_LOGON_FLAGS* is defined in *EFI_USER_CREDENTIAL2_PROTOCOL.Select()*. 
 
 
 **Description**
@@ -1700,16 +1713,16 @@ Return information attached to the credential provider.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREDENTIAL_GET_INFO)(
-     IN   CONST EFI_USER_CREDENTIAL2_PROTOCOL      *This,
-     IN   EFI_USER_INFO_HANDLE                     UserInfo,
-     OUT   EFI_USER_INFO                           *Info,
-     IN OUT UINTN                                  *InfoSize
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_CREDENTIAL_GET_INFO)(  
+     IN   CONST EFI_USER_CREDENTIAL2_PROTOCOL      *This,  
+     IN   EFI_USER_INFO_HANDLE                     UserInfo,  
+     OUT   EFI_USER_INFO                           *Info,  
+     IN OUT UINTN                                  *InfoSize  
      );
-
+  
 
 **Parameters**
 
@@ -1760,13 +1773,15 @@ Enumerate all of the user information records on the credential provider.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_USER_CREDENTIAL_GET_NEXT_INFO)(
-     IN   CONST EFI_USER_CREDENTIAL2_PROTOCOL      *This,
-     IN OUT EFI_USER_INFO_HANDLE                   *UserInfo
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_USER_CREDENTIAL_GET_NEXT_INFO)(  
+     IN   CONST EFI_USER_CREDENTIAL2_PROTOCOL      *This,  
+     IN OUT EFI_USER_INFO_HANDLE                   *UserInfo  
      );
+  
+
 
 
 **Parameters**
@@ -1775,7 +1790,7 @@ This
   Points to the instance of this *EFI_USER_CREDENTIAL2_PROTOCOL* .
 
 UserInfo
-  On entry, points to the previous user information handle or NULL to start enumeration. On exit, points to the next user information handle or NULL if there is no more user information.
+  On entry, points to the previous user information handle or NULL to start enumeration. On exit, points to the next user information handle or NULL if there is no more user information. 
 
 
 **Description**
@@ -1793,13 +1808,13 @@ This function returns the next user information record. To retrieve the first us
      - User information returned.
    * - EFI_NOT_FOUND
      - No more user information found.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *UserInfo* is **NULL**.
 
 
 .. _efi-user-credential2-protocol-delete:
 
-EFI_USER_CREDENTIAL2_PROTOCOL.Delete()
+EFI_USER_CREDENTIAL2_PROTOCOL.Delete() 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
@@ -1811,11 +1826,11 @@ Delete a user on a credential provider.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS (EFIAPI *EFI_CREDENTIAL_DELETE)(
-     IN  CONST EFI_USER_CREDENTIAL2_PROTOCOL    *This,
-     IN  EFI_USER_PROFILE_HANDLE                User
+  
+   typedef  
+   EFI_STATUS (EFIAPI *EFI_CREDENTIAL_DELETE)(  
+     IN  CONST EFI_USER_CREDENTIAL2_PROTOCOL    *This,  
+     IN  EFI_USER_PROFILE_HANDLE                User  
      );
 
 
@@ -1911,16 +1926,16 @@ Returns information about a deferred image.
 **Prototype**
 
 .. code-block::
-
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_DEFERRED_IMAGE_INFO)(
-     IN EFI_DEFERRED_IMAGE_LOAD_PROTOCOL     *This,
-     IN UINTN                                ImageIndex,
-     OUT  EFI_DEVICE_PATH_PROTOCOL           **ImageDevicePath,
-     OUT  VOID                               **Image,
-     OUT  UINTN                              *ImageSize,
-     OUT  BOOLEAN                            *BootOption
+  
+   typedef  
+   EFI_STATUS  
+   (EFIAPI *EFI_DEFERRED_IMAGE_INFO)(  
+     IN EFI_DEFERRED_IMAGE_LOAD_PROTOCOL     *This,  
+     IN UINTN                                ImageIndex,  
+     OUT  EFI_DEVICE_PATH_PROTOCOL           **ImageDevicePath,  
+     OUT  VOID                               **Image,  
+     OUT  UINTN                              *ImageSize,  
+     OUT  BOOLEAN                            *BootOption  
      );
 
 
@@ -1945,11 +1960,12 @@ BootOption
   On return, points to **TRUE** if the image was intended as a boot option or **FALSE** if it was not intended as a boot option.
 
 
+
 **Description**
 
-This function returns information about a single deferred image. The deferred images are numbered consecutively, starting with 0. If there is no image which corresponds to *ImageIndex,* then *EFI_NOT_FOUND* is returned. , All deferred images may be returned by iteratively calling this function until *EFI_NOT_FOUND* is returned.
+This function returns information about a single deferred image. The deferred images are numbered consecutively, starting with 0. If there is no image which corresponds to *ImageIndex,* then *EFI_NOT_FOUND* is returned. , All deferred images may be returned by iteratively calling this function until *EFI_NOT_FOUND* is returned. 
 
-*Image* may be **NULL** and *ImageSize* set to 0 if the decision to defer execution was made because of the location of the executable image rather than its actual contents.
+*Image* may be **NULL** and *ImageSize* set to 0 if the decision to defer execution was made because of the location of the executable image rather than its actual contents.   
 
 
 **Status Codes Returned**
@@ -1978,7 +1994,7 @@ This section describes the different user information and the format of the data
 **Record values and descriptions**
 
 .. list-table:: Record Values and Descriptions
-   :widths: 50,10,40
+   :widths: 50,10,40 
    :class: longtable
    :name: record-values-and-descriptions-table
 
@@ -2052,7 +2068,7 @@ Provides the user’s pre-OS access rights.
 **Prototype**
 
 .. code-block::
-
+  
    #define EFI_USER_INFO_ACCESS_POLICY_RECORD 0x0E
 
    typedef EFI_USER_INFO_ACCESS_CONTROL EFI_USER_INFO_ACCESS_POLICY;
@@ -2068,10 +2084,10 @@ The policy is detailed in a series of encapsulated records of type *EFI_USER_INF
 **Related Definitions**
 
 .. code-block::
-
-   typedef struct {
-     UINT32          Type;
-     UINT32          Size;
+  
+   typedef struct {  
+     UINT32          Type;  
+     UINT32          Size;  
    } EFI_USER_INFO_ACCESS_CONTROL;
 
 
@@ -2092,12 +2108,12 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-Forbids the user from booting or loading executables from the specified device path or any child device paths.
+Forbids the user from booting or loading executables from the specified device path or any child device paths.   
 
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    #define EFI_USER_INFO_ACCESS_FORBID_LOAD 0x00000001
 
@@ -2106,7 +2122,7 @@ Forbids the user from booting or loading executables from the specified device p
 
 This record prohibits the user from loading any executables from zero or device paths or any child device paths. The device paths may contain a specific executable name, in which case the prohibition applies to only that executable.
 
-The record is a series of normal UEFI device paths (not multi-instance device paths).
+The record is a series of normal UEFI device paths (not multi-instance device paths). 
 
 This prohibition is overridden by the *EFI_USER_INFO_ACCESS_PERMIT_LOAD* record.
 
@@ -2119,7 +2135,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-Permits the user from booting or loading executables from the specified device path or any child device paths.
+Permits the user from booting or loading executables from the specified device path or any child device paths.   
 
 
 **Prototype**
@@ -2131,9 +2147,9 @@ Permits the user from booting or loading executables from the specified device p
 
 **Description**
 
-This record allows the user to load executables from locations specified by zero or more device paths or child paths. The device paths may contain specific executable names, in which case, the permission applies only to that executable.
+This record allows the user to load executables from locations specified by zero or more device paths or child paths. The device paths may contain specific executable names, in which case, the permission applies only to that executable. 
 
-The record is a series of normal UEFI device paths (not multi-instance device paths).
+The record is a series of normal UEFI device paths (not multi-instance device paths). 
 
 This prohibition overrides any restrictions put in place by the *EFI_USER_INFO_ACCESS_FORBID_LOAD* record.
 
@@ -2151,7 +2167,7 @@ Presence of this record indicates that a user can update enrollment information.
 
 **Prototype**
 
-.. code-block::
+.. code-block::  
 
    #define EFI_USER_INFO_ACCESS_ENROLL_SELF 0x00000003
 
@@ -2171,7 +2187,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-Presence of this record indicates that a user can enroll new users.
+Presence of this record indicates that a user can enroll new users.   
 
 
 **Prototype**
@@ -2196,7 +2212,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-Presence of this record indicates that a user can update the user information of any user.
+Presence of this record indicates that a user can update the user information of any user.   
 
 
 **Prototype**
@@ -2208,7 +2224,7 @@ Presence of this record indicates that a user can update the user information of
 
 **Description**
 
-If this record is present, then the pre-OS environment will allow the user to update any information about his/her own profile or other profiles.
+If this record is present, then the pre-OS environment will allow the user to update any information about his/her own profile or other profiles. 
 
 There is no data for this record.
 
@@ -2248,7 +2264,7 @@ This record describes access permission for use in configuring the platform usin
      - System administrator only.
    * - *EFI_USER_INFO_ACCESS_SETUP_NORMAL_GUID*
      - Normal user.
-   * - *EFI_USER_INFO_ACCESS_SETUP_RESTRICTED_GUID*
+   * - *EFI_USER_INFO_ACCESS_SETUP_RESTRICTED_GUID*   
      - Restricted user.
 
 
@@ -2256,7 +2272,7 @@ This record describes access permission for use in configuring the platform usin
 
 .. code-block::
 
-
+  
    #define EFI_USER_INFO_ACCESS_SETUP_ADMIN_GUID \
      { 0x85b75607, 0xf7ce, 0x471e, \
      { 0xb7, 0xe4, 0x2a, 0xea, 0x5f, 0x72, 0x32, 0xee }  };
@@ -2268,7 +2284,7 @@ This record describes access permission for use in configuring the platform usin
    #define EFI_USER_INFO_ACCESS_SETUP_RESTRICTED_GUID \
      { 0xbdb38125, 0x4d63, 0x49f4, \
      { 0x82, 0x12, 0x61, 0xcf, 0x5a, 0x19, 0x0a, 0xf8 }  };
-
+  
 
 .. _efi-user-info-access-forbid-connect:
 
@@ -2283,18 +2299,20 @@ Forbids UEFI drivers from being started from the specified device path(s) or any
 
 **Prototype**
 
-.. code-block::
-
+.. code-block::  
+   
    #define EFI_USER_INFO_ACCESS_FORBID_CONNECT 0x00000007
+  
+
 
 
 **Description**
 
-This record prohibits UEFI drivers from being started from the specified device path(s) or any of their child device path(s). This is enforced in the *ConnectController()* function.
+This record prohibits UEFI drivers from being started from the specified device path(s) or any of their child device path(s). This is enforced in the *ConnectController()* function. 
 
-This record prohibits the user from loading a device driver associated with zero or more device paths or their child paths.
+This record prohibits the user from loading a device driver associated with zero or more device paths or their child paths. 
 
-The record is a series of normal UEFI device paths (not multi-instance device paths).
+The record is a series of normal UEFI device paths (not multi-instance device paths). 
 
 This prohibition is overridden by the *EFI_USER_INFO_ACCESS_PERMIT_CONNECT* record.
 
@@ -2307,7 +2325,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-Permits UEFI drivers to be started on the specified device path(s) or any child device paths.
+Permits UEFI drivers to be started on the specified device path(s) or any child device paths.   
 
 
 **Prototype**
@@ -2315,15 +2333,15 @@ Permits UEFI drivers to be started on the specified device path(s) or any child 
 .. code-block::
 
    #define EFI_USER_INFO_ACCESS_PERMIT_CONNECT 0x00000008
-
+  
 
 **Description**
 
-This record allows loading of device drivers associated with zero or more device paths or their child paths.
+This record allows loading of device drivers associated with zero or more device paths or their child paths. 
 
-The record is a series of normal UEFI device paths (not multi-instance device paths).
+The record is a series of normal UEFI device paths (not multi-instance device paths). 
 
-This prohibition overrides any restrictions put in place by the *EFI_USER_INFO_ACCESS_FORBID_CONNECT* record.
+This prohibition overrides any restrictions put in place by the *EFI_USER_INFO_ACCESS_FORBID_CONNECT* record. 
 
 
 .. _efi-user-info-access-boot-order:
@@ -2340,7 +2358,7 @@ Modifies the boot order.
 **Prototype**
 
 .. code-block::
-
+  
    #define EFI_USER_INFO_ACCESS_BOOT_ORDER            0x00000009
 
    typedef UINT32 EFI_USER_INFO_ACCESS_BOOT_ORDER_HDR;
@@ -2355,9 +2373,9 @@ Modifies the boot order.
 
 **Description**
 
-This exclusive record allows the user profile to insert new boot options at the beginning of the boot order ( *EFI_USER_INFO_ACCESS_BOOT_ORDER_INSERT* ), append new boot options to the end of the boot order ( *EFI_USER_INFO_ACCESS_BOOT_ORDER_APPEND* ) or replace the entire boot order ( *EFI_USER_INFO_ACCESS_BOOT_ORDER_REPLACE)*. If *EFI_USER_INFO_ACCESS_BOOT_ORDER_NODEFAULT* is specified then the Boot Manager will not attempt find a default boot device when the default boot order is does not lead to a bootable device.
+This exclusive record allows the user profile to insert new boot options at the beginning of the boot order ( *EFI_USER_INFO_ACCESS_BOOT_ORDER_INSERT* ), append new boot options to the end of the boot order ( *EFI_USER_INFO_ACCESS_BOOT_ORDER_APPEND* ) or replace the entire boot order ( *EFI_USER_INFO_ACCESS_BOOT_ORDER_REPLACE)*. If *EFI_USER_INFO_ACCESS_BOOT_ORDER_NODEFAULT* is specified then the Boot Manager will not attempt find a default boot device when the default boot order is does not lead to a bootable device. 
 
-The boot options specified by this record are still subject to the permissions specified by *EFI_USER_INFO_ACCESS_FORBID_LOAD* and *EFI_USER_INFO_ACCESS_PERMIT_LOAD*.
+The boot options specified by this record are still subject to the permissions specified by *EFI_USER_INFO_ACCESS_FORBID_LOAD* and *EFI_USER_INFO_ACCESS_PERMIT_LOAD*. 
 
 The record consists of a single *EFI_USER_INFO_ACCESS_BOOT_ORDER_HDR* followed by zero or more UEFI device paths.
 
@@ -2370,14 +2388,14 @@ EFI_USER_INFO_CBEFF_RECORD
 
 **Summary**
 
-Provides standard biometric information in the format specified by the ISO 19785 (Common Biometric Exchange Formats Framework) specification.
+Provides standard biometric information in the format specified by the ISO 19785 (Common Biometric Exchange Formats Framework) specification.   
 
 
 **Prototype**
 
 .. code-block::
 
-   #define EFI_USER_INFO_CBEFF_RECORD 0x0B
+   #define EFI_USER_INFO_CBEFF_RECORD 0x0B  
    typedef VOID *EFI_USER_INFO_CBEFF;
 
 
@@ -2389,7 +2407,7 @@ EFI_USER_INFO_CREATE_DATE_RECORD
 
 **Summary**
 
-Provides the date and time when the user profile was created.
+Provides the date and time when the user profile was created.   
 
 
 **Prototype**
@@ -2444,7 +2462,7 @@ Specifies the user-readable name of a particular credential’s provider.
 
 .. code-block::
 
-   #define EFI_USER_INFO_CREDENTIAL_PROVIDER_NAME_RECORD 0x09
+   #define EFI_USER_INFO_CREDENTIAL_PROVIDER_NAME_RECORD 0x09  
    typedef CHAR16 *EFI_USER_INFO_CREDENTIAL_PROVIDER_NAME;
 
 
@@ -2467,7 +2485,7 @@ Specifies the type of a particular credential associated with the user profile.
 **Prototype**
 
 .. code-block::
-
+  
    #define EFI_USER_INFO_CREDENTIAL_TYPE_RECORD 0x06
    typedef EFI_GUID EFI_USER_INFO_CREDENTIAL_TYPE;
 
@@ -2509,7 +2527,7 @@ EFI_USER_INFO_GUID_RECORD
 
 **Summary**
 
-Provides placeholder for additional user profile information identified by a GUID.
+Provides placeholder for additional user profile information identified by a GUID.   
 
 
 **Prototype**
@@ -2533,7 +2551,7 @@ EFI_USER_INFO_FAR_RECORD
 
 **Summary**
 
-Indicates how close of a match the fingerprint must be in order to be considered a match.
+Indicates how close of a match the fingerprint must be in order to be considered a match.   
 
 
 **Prototype**
@@ -2566,7 +2584,7 @@ EFI_USER_INFO_IDENTIFIER_RECORD
 
 **Summary**
 
-Provides a unique non-volatile user identifier for each enrolled user.
+Provides a unique non-volatile user identifier for each enrolled user.   
 
 
 **Prototype**
@@ -2606,7 +2624,7 @@ Provides the expression which determines which credentials are required to asser
 
 .. code-block::
 
-
+  
    #define EFI_USER_INFO_IDENTITY_POLICY_RECORD 0x0F
    typedef struct {
      UINT32          Type;
@@ -2625,7 +2643,7 @@ Length
 
 **Description**
 
-The user identity policy is an expression mad3e up of operators and data items. If the expression evaluates to **TRUE,** then this user profile can be selected as the current profile. If the expression evaluates to **FALSE,** then this user profile cannot be selected as the current profile.
+The user identity policy is an expression mad3e up of operators and data items. If the expression evaluates to **TRUE,** then this user profile can be selected as the current profile. If the expression evaluates to **FALSE,** then this user profile cannot be selected as the current profile. 
 
 Data items are pushed onto an expression stack. Operators pop items off of the expression stack, perform an operator and push the results back.
 
@@ -2644,14 +2662,15 @@ Visibility: Public.
 **Related Definitions**
 
 .. code-block::
-
+  
    #define EFI_USER_INFO_IDENTITY_FALSE               0x00
    #define EFI_USER_INFO_IDENTITY_TRUE                0x01
    #define EFI_USER_INFO_IDENTITY_CREDENTIAL_TYPE     0x02
    #define EFI_USER_INFO_IDENTITY_CREDENTIAL_PROVIDER 0x03
    #define EFI_USER_INFO_IDENTITY_NOT                 0x10
    #define EFI_USER_INFO_IDENTITY_AND                 0x11
-   #define EFI_USER_INFO_IDENTITY_OR                  0x12
+   #define EFI_USER_INFO_IDENTITY_OR                  0x12  
+
 
 
 .. list-table::
@@ -2659,20 +2678,20 @@ Visibility: Public.
    :class: longtable
 
    * - **Type Name**
-     - **Description**
-   * - *EFI_USER_INFO_IDENTITY_FALSE*
-     - Push **FALSE** on to the expression stack.
+     - **Description**                      
+   * - *EFI_USER_INFO_IDENTITY_FALSE*    
+     - Push **FALSE** on to the expression stack.                
    * - *EFI_USER_INFO_IDENTITY_TRUE*
      - Push **TRUE** on to the expression stack.
-   * - *EFI_USER_INFO_IDENTITY_CREDENTIAL_TYPE*
-     - If a credential provider with the specified class asserts the user’s identity, push **TRUE**. Otherwise push **FALSE**. The *EFI_USER_INFO_IDENTITY_POLICY* structure is followed immediately by a GUID.
+   * - *EFI_USER_INFO_IDENTITY_CREDENTIAL_TYPE* 
+     - If a credential provider with the specified class asserts the user’s identity, push **TRUE**. Otherwise push **FALSE**. The *EFI_USER_INFO_IDENTITY_POLICY* structure is followed immediately by a GUID.           
    * - *EFI_USER_INFO_IDENTITY_CREDENTIAL_PROVIDER*
-     - If a credential provider with the specified provider identifier asserts the user’s identity, push **TRUE**. Otherwise, push **FALSE**. The *EFI_USER_INFO_IDENTITY_POLICY* structure is followed immediately by a GUID.
+     - If a credential provider with the specified provider identifier asserts the user’s identity, push **TRUE**. Otherwise, push **FALSE**. The *EFI_USER_INFO_IDENTITY_POLICY* structure is followed immediately by a GUID. 
    * - *EFI_USER_INFO_IDENTITY_NOT*
-     - Pop a boolean off the stack. If **TRUE,** then push **FALSE**. If **FALSE,** then push **TRUE**.
+     - Pop a boolean off the stack. If **TRUE,** then push **FALSE**. If **FALSE,** then push **TRUE**. 
    * - *EFI_USER_INFO_IDENTITY_AND*
-     - Pop two Booleans off the stack. If both are **TRUE,** then push **TRUE**. Otherwise push **FALSE**
-   * - *EFI_USER_INFO_IDENTITY_OR*
+     - Pop two Booleans off the stack. If both are **TRUE,** then push **TRUE**. Otherwise push **FALSE**  
+   * - *EFI_USER_INFO_IDENTITY_OR* 
      - Pop two Booleans off the stack. If either is **TRUE,** then push **TRUE**. Otherwise push **FALSE**.
 
 
@@ -2690,8 +2709,8 @@ Provide the user’s name for the enrolled user.
 **Prototype**
 
 .. code-block::
-
-   #define EFI_USER_INFO_NAME_RECORD 0x01
+  
+   #define EFI_USER_INFO_NAME_RECORD 0x01  
    typedef CHAR16 *EFI_USER_INFO_NAME;
 
 
@@ -2723,7 +2742,7 @@ Provides PKCS#11 credential information from a smart card.
 .. code-block::
 
    #define EFI_USER_INFO_PKCS11_RECORD 0x0A
-
+  
 
 .. _efi-user-info-retry-record:
 
@@ -2733,14 +2752,14 @@ EFI_USER_INFO_RETRY_RECORD
 
 **Summary**
 
-Indicates how many attempts the user has to with a particular credential before the system prevents further attempts.
+Indicates how many attempts the user has to with a particular credential before the system prevents further attempts.   
 
 
 **Prototype**
 
 .. code-block::
 
-   #define EFI_USER_INFO_RETRY_RECORD 0x0D
+   #define EFI_USER_INFO_RETRY_RECORD 0x0D  
    typedef UINT8 EFI_USER_INFO_RETRY;
 
 
@@ -2766,13 +2785,13 @@ EFI_USER_INFO_USAGE_DATE_RECORD
 
 **Summary**
 
-Provides the date and time when the user profile was selected.
+Provides the date and time when the user profile was selected.   
 
 
 **Prototype**
 
 .. code-block::
-
+  
    #define EFI_USER_INFO_USAGE_DATE_RECORD 0x03
    typedef EFI_TIME EFI_USER_INFO_USAGE_DATE;
 
@@ -2813,15 +2832,15 @@ User Information Table
 
 **Summary**
 
-A collection of *EFI_USER_INFO* records, prefixed with this header.
+A collection of *EFI_USER_INFO* records, prefixed with this header.   
 
 
 **Prototype**
 
 .. code-block::
-
-   typedef struct {
-     UINT64                Size;
+  
+   typedef struct {  
+     UINT64                Size;  
    }   EFI_USER_INFO_TABLE;
 
 
@@ -2833,4 +2852,4 @@ Size
 
 **Description**
 
-This header is followed by a series of records. Each record is prefixed by the *EFI_USER_INFO* structure. The total size of this header and all records is equal to Size.
+This header is followed by a series of records. Each record is prefixed by the *EFI_USER_INFO* structure. The total size of this header and all records is equal to Size. 

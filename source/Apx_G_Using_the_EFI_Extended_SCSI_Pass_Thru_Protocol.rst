@@ -2,7 +2,7 @@
 .. appendix-g-using-the-efi-extended-scsi-pass-thru-protocol-apx-g-using-efi-scsi-pass-thru-protocol:
 
 Using the EFI Extended SCSI Pass Thru Protocol
-==============================================
+===============================================
 
 
 This appendix describes how an EFI utility might gain access to the EFI SCSI Pass Thru interfaces. The basic concept is to use the :ref:`efi-boot-services-locatehandle`  boot service to retrieve the list of handles that support the  :ref:`efi-ext-scsi-pass-thru-protocol` . Each of these handles represents a different SCSI channel present in the system. Each of these handles can then be used the retrieve the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* interface with the  :ref:`efi-boot-services-handleprotocol`  boot service. The *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* interface provides the services required to access any of the SCSI devices attached to a SCSI channel. The services of the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* are then to loop through the Target IDs of all the SCSI devices on the SCSI channel.
@@ -10,7 +10,7 @@ This appendix describes how an EFI utility might gain access to the EFI SCSI Pas
 
 .. code-block::
 
-
+  
    #include "efi.h"
    #include "efilib.h"
 
@@ -145,4 +145,4 @@ This appendix describes how an EFI utility might gain access to the EFI SCSI Pas
 
     return EFI_SUCCESS;
    }
-
+  

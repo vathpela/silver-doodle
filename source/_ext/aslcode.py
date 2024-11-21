@@ -135,7 +135,7 @@ class AslDirective(Directive):
 
 class AslSnippetDirective(AslDirective):
 
-    # It is assumed that ASL snippets do not have a definition block declaration
+    # It's assumed that ASL snippets do not have a definition block declaration
     # add a definition block declaration in order to properly compile the snippet.
     def getCodeContent(self):
         aslContent = self._processContent()

@@ -2,13 +2,13 @@
 
 
 Services — Boot Services
-========================
+=========================
 
 This section discusses the fundamental boot services that are present in a UEFI compliant system. The services are defined by interface functions that may be used by code running in the UEFI environment. Such code may include protocols that manage device access or extend platform capability, as well as applications running in the preboot environment, and OS loaders.
 
 Two types of services apply in an compliant system:
 
-**Boot Services**
+**Boot Services** 
 
 Functions that are available *before* a successful call to :ref:`efi-boot-services-exitbootservices`.  These functions are described in this section.
 
@@ -34,49 +34,49 @@ The rest of this section discusses individual functions. Global boot services fu
 .. _event-timer-and-task-priority-services:
 
 Event, Timer, and Task Priority Services
-----------------------------------------
+-----------------------------------------
 
-The functions that make up the Event, Timer, and Task Priority Services are used during preboot to create, close, signal, and wait for events; to set timers; and to raise and restore task priority levels. See the following table for details.
+The functions that make up the Event, Timer, and Task Priority Services are used during preboot to create, close, signal, and wait for events; to set timers; and to raise and restore task priority levels. See the following table for details. 
 
 
 .. list-table:: Event, Timer, and Task Priority Functions
    :name: event-timer-and-task-priority-functions
-   :widths: 10 5 45
+   :widths: 10 5 45  
    :class: longtable
 
    * - **Name**
-     - **Type**
+     - **Type** 
      - **Description**
    * - CreateEvent
-     - Boot
+     - Boot 
      - Creates a general-purpose event structure
-   * - CreateEventEx
-     - Boot
+   * - CreateEventEx 
+     - Boot 
      - Creates an event structure as part of an event group
    * - CloseEvent
-     - Boot
+     - Boot 
      - Closes and frees an event structure
-   * - SignalEvent
-     - Boot
+   * - SignalEvent   
+     - Boot 
      - Signals an event
    * - WaitForEvent
-     - Boot
+     - Boot 
      - Stops execution until an event is signaled
    * - CheckEvent
-     - Boot
+     - Boot 
      - Checks whether an event is in the signaled state
    * - SetTimer
-     - Boot
+     - Boot 
      - Sets an event to be signaled at a particular time
    * - RaiseTPL
      - Boot
      - Raises the task priority level
    * - RestoreTPL
-     - Boot
+     - Boot 
      - Restores/lowers the task priority level
 
 
-Execution in the boot services environment occurs at different task priority levels, or TPLs. The boot services environment exposes only three of these levels to UEFI applications and drivers ( see table below: :ref:`tpl-usage` )
+Execution in the boot services environment occurs at different task priority levels, or TPLs. The boot services environment exposes only three of these levels to UEFI applications and drivers ( see table below: :ref:`tpl-usage` ) 
 
 -  **TPL_APPLICATION** — the lowest priority level
 -  **TPL_CALLBACK** — an intermediate priority level{
@@ -88,32 +88,33 @@ The intended usage of the priority levels is shown in the TPL Usage table below,
 
 
 .. list-table:: TPL Usage
-   :widths: 10 30
+   :widths: 10 30 
    :name: tpl-usage
    :class: longtable
 
    * - **Task Priority Level**
-     - **Usage**
+     - **Usage** 
    * - TPL_APPLICATION
      - This is the lowest priority level. It is the level of execution which occurs when no event notifications are pending and which interacts with the user. User I/O (and blocking on User I/O) can be performed at this level. The boot manager executes at this level and passes control to other UEFI applications at this level.
    * - TPL_CALLBACK
      - Interrupts code executing below TPL_CALLBACK level. Long term operations (such as file system operations and disk I/O) can occur at this level.
    * - TPL_NOTIFY
      - Interrupts code executing below TPL_NOTIFY level. Blocking is not allowed at this level. Code executes to completion and returns. If code requires more processing, it needs to signal an event to wait to obtain control again at whatever level it requires. This level is typically used to process low level IO to or from a device.
-   * - (Firmware Interrupts)
+   * - (Firmware Interrupts) 
      - This level is internal to the firmware. It is the level at which internal interrupts occur. Code running at this level interrupts code running at the TPL_NOTIFY level (or lower levels). If the interrupt requires extended time to complete, firmware signals another event (or events) to perform the longer term operations so that other interrupts can occur.
    * - TPL_HIGH_LEVEL
-     - Interrupts code executing below TPL_HIGH_LEVEL This is the highest priority level. It is not interruptible (interrupts are disabled) and is used sparingly by firmware to synchronize operations that need to be accessible from any priority level. For example, it must be possible to signal events while executing at any priority level. Therefore, firmware manipulates the internal event structure while at this priority level.
+     - Interrupts code executing below TPL_HIGH_LEVEL This is the highest priority level. It is not interruptible (interrupts are disabled) and is used sparingly by firmware to synchronize operations that need to be accessible from any priority level. For example, it must be possible to signal events while executing at any priority level. Therefore, firmware manipulates the internal event structure while at this priority level. 
 
-
+ 
 Executing code can temporarily raise its priority level by calling the  :ref:`efi-boot-services-raisetpl` function. Doing this masks event notifications from code running at equal or lower priority levels until the   :ref:`efi-boot-services-restoretpl` function is called to reduce the priority to a level below that of the pending event notifications. There are restrictions on the TPL levels at which many UEFI service functions and protocol interface functions can execute.  :ref:`tpl-restrictions` summarizes the restrictions.
 
 .. TODO: check to see if there is a missing reference line 2, and last line above
 
 
+
 .. list-table:: TPL Restrictions
    :name: tpl-restrictions
-   :widths: 60,15,25
+   :widths: 60,15,25 
    :class: Longtable
 
    * - **Name**
@@ -129,305 +130,305 @@ Executing code can temporarily raise its priority level by calling the  :ref:`ef
      - <=
      - TPL_CALLBACK
    * - Authentication Info
-     - <=
-     - TPL_NOTIFY
+     - <= 
+     - TPL_NOTIFY 
    * - Block I/O Protocol
-     - <=
+     - <= 
      - TPL_CALLBACK
    * - Block I/O 2 Protocol
-     - <=
+     - <= 
      - TPL_CALLBACK
    * - Bluetooth Host
      - <=
-     - TPL_CALLBACK
+     - TPL_CALLBACK 
    * - Bluetooth Host Controller
      - <=
-     - TPL_CALLBACK
+     - TPL_CALLBACK 
    * - Bluetooth IO Service Binding
-     - <=
-     - TPL_CALLBACK
+     - <= 
+     - TPL_CALLBACK 
    * - Bluetooth IO
-     - <=
+     - <= 
      - TPL_CALLBACK
    * - Bluetooth Attribute
-     - <=
-     - TPL_CALLBACK
+     - <= 
+     - TPL_CALLBACK 
    * - Bluetooth Configuration
-     - <=
+     - <= 
      - TPL_CALLBACK
    * - BluetoorhLE Configuration
-     - <=
+     - <= 
      - TPL_CALLBACK
    * - CheckEvent()
-     - <
+     - < 
      - TPL_HIGH_LEVEL
    * - CloseEvent()
-     - <
+     - < 
      - TPL_HIGH_LEVEL
    * - CreateEvent()
-     - <
-     - TPL_HIGH_LEVEL
+     - < 
+     - TPL_HIGH_LEVEL 
    * - Deferred Image Load Protocol
-     - <=
-     - TPL_NOTIFY
+     - <= 
+     - TPL_NOTIFY  
    * - Device Path Utilities
-     - <=
-     - TPL_NOTIFY
+     - <= 
+     - TPL_NOTIFY 
    * - Device Path From Text
-     - <=
+     - <= 
      - TPL_NOTIFY
    * - DHCP4 Service Binding
-     - <=
+     - <= 
      - TPL_CALLBACK
-   * - DHCP4
-     - <=
+   * - DHCP4 
+     - <= 
      - TPL_CALLBACK
-   * - DHCP6
-     - <=
-     - TPL_CALLBACK
+   * - DHCP6 
+     - <= 
+     - TPL_CALLBACK    
    * - DHCP6 Service Binding
      - <=
-     - TPL_CALLBACK
+     - TPL_CALLBACK  
    * - Disk I/O Protocol
-     - <=
-     - TPL_CALLBACK
+     - <=    
+     - TPL_CALLBACK  
    * - Disk I/O 2 Protocol
-     - <=
-     - TPL_CALLBACK
+     - <=  
+     - TPL_CALLBACK 
    * - DNS4 Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - DNS4
-     - <=
+     - <= 
+     - TPL_CALLBACK 
+   * - DNS4 
+     - <=  
      - TPL_CALLBACK
    * - DNS6 Service Binding
-     - <=
+     - <= 
      - TPL_CALLBACK
    * - | DNS6
      - <=
-     - TPL_CALLBACK
-   * - Driver Health
-     - <=
-     - TPL_NOTIFY
+     - TPL_CALLBACK  
+   * - Driver Health 
+     - <=  
+     - TPL_NOTIFY 
    * - EAP
      - <=
      - TPL_CALLBACK
    * - EAP Configuration
-     - <=
-     - TPL_CALLBACK
+     - <=  
+     - TPL_CALLBACK 
    * - EAP Management
-     - <=
-     - TPL_CALLBACK
-   * - EAP Management2
-     - <=
-     - TPL_CALLBACK
+     - <= 
+     - TPL_CALLBACK 
+   * - EAP Management2 
+     - <= 
+     - TPL_CALLBACK  
    * - EDID Active
-     - <=
-     - TPL_NOTIFY
+     - <=  
+     - TPL_NOTIFY 
    * - EDID Discovered
      - <=
-     - TPL_NOTIFY
-   * - EFI_SIMPLE_TEXT_INPUT_PROTOCOL
-     - <=
-     - TPL_CALLBACK
-   * - EFI_SIMPLE_TEXT_INPUT_PROTOCOL.ReadKeyStroke
-     - <=
-     - TPL_APPLICATION
-   * - EFI_SIMPLE_TEXT_INPUT_PROTOCOL.Reset
-     - <=
-     - TPL_APPLICATION
+     - TPL_NOTIFY 
+   * - EFI_SIMPLE_TEXT_INPUT_PROTOCOL 
+     - <= 
+     - TPL_CALLBACK 
+   * - EFI_SIMPLE_TEXT_INPUT_PROTOCOL.ReadKeyStroke 
+     - <= 
+     - TPL_APPLICATION 
+   * - EFI_SIMPLE_TEXT_INPUT_PROTOCOL.Reset 
+     - <= 
+     - TPL_APPLICATION 
    * - EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL
-     - <=
-     - TPL_CALLBACK
+     - <= 
+     - TPL_CALLBACK  
    * - EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.ReadKeyStrokeEx
-     - <=
-     - TPL_APPLICATION
+     - <= 
+     - TPL_APPLICATION 
    * - EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.Reset
-     - <=
+     - <= 
+     - TPL_APPLICATION 
+   * - Event Notification Levels
+     - > 
      - TPL_APPLICATION
    * - Event Notification Levels
-     - >
-     - TPL_APPLICATION
-   * - Event Notification Levels
-     - <=
-     - TPL_HIGH_LEVEL
+     - <= 
+     - TPL_HIGH_LEVEL 
    * - Exit()
-     - <=
-     - TPL_CALLBACK
-   * - ExitBootServices()
+     - <= 
+     - TPL_CALLBACK         
+   * - ExitBootServices() 
      - =
-     - TPL_APPLICATION
+     - TPL_APPLICATION      
    * - Form Browser2 Protocol/SendForm
-     - =
-     - TPL_APPLICATION
-   * - FTP
-     - <=
-     - TPL_CALLBACK
+     - =  
+     - TPL_APPLICATION      
+   * - FTP 
+     - <=  
+     - TPL_CALLBACK         
    * - Graphics Output EDID Override
-     - <=
-     - TPL_NOTIFY
-   * - HII Protocols
-     - <=
-     - TPL_NOTIFY
-   * - HTTP Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - HTTP
-     - <=
-     - TPL_CALLBACK
+     - <= 
+     - TPL_NOTIFY           
+   * - HII Protocols 
+     - <=  
+     - TPL_NOTIFY           
+   * - HTTP Service Binding 
+     - <= 
+     - TPL_CALLBACK         
+   * - HTTP 
+     - <= 
+     - TPL_CALLBACK         
    * - HTTP Utilities
-     - <=
-     - TPL_CALLBACK
+     - <= 
+     - TPL_CALLBACK         
    * - IP4 Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - IP4
-     - <=
-     - TPL_CALLBACK
-   * - IP4 Config
-     - <=
-     - TPL_CALLBACK
-   * - IP4 Config2
-     - <=
-     - TPL_CALLBACK
-   * - IP6
-     - <=
-     - TPL_CALLBACK
-   * - IP6 Config
-     - <=
-     - TPL_CALLBACK
-   * - IPSec Configuration
-     - <=
-     - TPL_CALLBACK
-   * - iSCSI Initiator Name
-     - <=
-     - TPL_NOTIFY
-   * - LoadImage()
-     - <
-     - TPL_CALLBACK
-   * - Managed Network Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - Memory Allocation Services
-     - <=
-     - TPL_NOTIFY
+     - <= 
+     - TPL_CALLBACK         
+   * - IP4 
+     - <= 
+     - TPL_CALLBACK         
+   * - IP4 Config 
+     - <=  
+     - TPL_CALLBACK         
+   * - IP4 Config2 
+     - <= 
+     - TPL_CALLBACK          
+   * - IP6 
+     - <=  
+     - TPL_CALLBACK        
+   * - IP6 Config 
+     - <=              
+     - TPL_CALLBACK        
+   * - IPSec Configuration 
+     - <=    
+     - TPL_CALLBACK       
+   * - iSCSI Initiator Name  
+     - <=    
+     - TPL_NOTIFY            
+   * - LoadImage()    
+     - <          
+     - TPL_CALLBACK       
+   * - Managed Network Service Binding   
+     - <=      
+     - TPL_CALLBACK        
+   * - Memory Allocation Services  
+     - <=      
+     - TPL_NOTIFY           
    * - MTFTP4 Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - MTFTP4
-     - <=
-     - TPL_CALLBACK
-   * - MTFTP6
-     - <=
-     - TPL_CALLBACK
+     - <= 
+     - TPL_CALLBACK         
+   * - MTFTP4 
+     - <= 
+     - TPL_CALLBACK  
+   * - MTFTP6 
+     - <=  
+     - TPL_CALLBACK 
    * - MTFTP6 Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - PXE Base Code Protocol
-     - <=
-     - TPL_CALLBACK
-   * - Protocol Handler Services
-     - <=
-     - TPL_NOTIFY
-   * - REST
-     - <=
-     - TPL_CALLBACK
-   * - Serial I/O Protocol
-     - <=
-     - TPL_CALLBACK
-   * - SetTimer()
-     - <
-     - TPL_HIGH_LEVEL
-   * - SignalEvent()
-     - <=
-     - TPL_HIGH_LEVEL
-   * - Simple File System Protocol
-     - <=
-     - TPL_CALLBACK
-   * - Simple Network Protocol
-     - <=
-     - TPL_CALLBACK
+     - <=  
+     - TPL_CALLBACK     
+   * - PXE Base Code Protocol 
+     - <=      
+     - TPL_CALLBACK          
+   * - Protocol Handler Services 
+     - <=  
+     - TPL_NOTIFY  
+   * - REST 
+     - <=    
+     - TPL_CALLBACK          
+   * - Serial I/O Protocol 
+     - <=   
+     - TPL_CALLBACK   
+   * - SetTimer()   
+     - <   
+     - TPL_HIGH_LEVEL        
+   * - SignalEvent()   
+     - <=        
+     - TPL_HIGH_LEVEL 
+   * - Simple File System Protocol 
+     - <=  
+     - TPL_CALLBACK       
+   * - Simple Network Protocol 
+     - <= 
+     - TPL_CALLBACK         
    * - Simple Text Output Protocol
      - <=
      - TPL_NOTIFY
-   * - Stall()
-     - <=
-     - TPL_HIGH_LEVEL
-   * - StartImage()
-     - <
-     - TPL_CALLBACK
+   * - Stall() 
+     - <=  
+     - TPL_HIGH_LEVEL       
+   * - StartImage() 
+     - <   
+     - TPL_CALLBACK         
    * - Supplicant
      - <=
-     - TPL_CALLBACK
+     - TPL_CALLBACK         
    * - Tape IO
-     - <=
-     - TPL_NOTIFY
-   * - TCP4 Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - TCP4
-     - <=
-     - TPL_CALLBACK
-   * - TCP6
-     - <=
-     - TPL_CALLBACK
-   * - TCP6 Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - Time Services
-     - <=
-     - TPL_CALLBACK
-   * - TLS Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - TLS
-     - <=
-     - TPL_CALLBACK
+     - <=     
+     - TPL_NOTIFY           
+   * - TCP4 Service Binding 
+     - <=   
+     - TPL_CALLBACK        
+   * - TCP4     
+     - <=      
+     - TPL_CALLBACK        
+   * - TCP6    
+     - <=    
+     - TPL_CALLBACK       
+   * - TCP6 Service Binding 
+     - <= 
+     - TPL_CALLBACK   
+   * - Time Services 
+     - <=      
+     - TPL_CALLBACK          
+   * - TLS Service Binding 
+     - <= 
+     - TPL_CALLBACK   
+   * - TLS     
+     - <=      
+     - TPL_CALLBACK   
    * - TLS Configuration
-     - <=
-     - TPL_CALLBACK
-   * - UDP4 Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - UDP4
-     - <=
-     - TPL_CALLBACK
-   * - UDP6
-     - <=
-     - TPL_CALLBACK
-   * - UDP6 Service Binding
-     - <=
-     - TPL_CALLBACK
-   * - UnloadImage()
-     - <=
-     - TPL_CALLBACK
-   * - User Manager Protocol
-     - <=
-     - TPL_NOTIFY
-   * - User Manager Protocol/Identify()
-     - =
-     - TPL_APPLICATION
-   * - User Credential Protocol
-     - <=
-     - TPL_NOTIFY
+     - <=  
+     - TPL_CALLBACK        
+   * - UDP4 Service Binding 
+     - <=    
+     - TPL_CALLBACK        
+   * - UDP4   
+     - <=            
+     - TPL_CALLBACK    
+   * - UDP6     
+     - <=      
+     - TPL_CALLBACK   
+   * - UDP6 Service Binding  
+     - <=  
+     - TPL_CALLBACK       
+   * - UnloadImage()  
+     - <=          
+     - TPL_CALLBACK          
+   * - User Manager Protocol 
+     - <=                    
+     - TPL_NOTIFY      
+   * - User Manager Protocol/Identify()     
+     - =               
+     - TPL_APPLICATION     
+   * - User Credential Protocol 
+     - <=               
+     - TPL_NOTIFY           
    * - User Info Protocol
-     - <=
-     - TPL_NOTIFY
-   * - Variable Services
-     - <=
-     - TPL_CALLBACK
-   * - VLAN Configuration
-     - <=
-     - TPL_CALLBACK
-   * - WaitForEvent()
-     - =
-     - TPL_APPLICATION
-   * - Wireless MAC Connection
-     - <=
-     - TPL_CALLBACK
-   * - Other protocols and services, if not listed above
-     - <=
-     - TPL_NOTIFY
+     - <=           
+     - TPL_NOTIFY           
+   * - Variable Services  
+     - <=              
+     - TPL_CALLBACK         
+   * - VLAN Configuration  
+     - <=  
+     - TPL_CALLBACK          
+   * - WaitForEvent()   
+     - =                  
+     - TPL_APPLICATION       
+   * - Wireless MAC Connection  
+     - <=         
+     - TPL_CALLBACK      
+   * - Other protocols and services, if not listed above 
+     - <=                 
+     - TPL_NOTIFY        
 
 
 .. _efi-boot-services-createevent:
@@ -443,7 +444,7 @@ Creates an event.
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -459,24 +460,24 @@ Creates an event.
 **Parameters**
 
 Type
-  The type of event to create and its mode and attributes. The *#define* statements in "Related Definitions" can be used to specify an event’s mode and attributes.
+  The type of event to create and its mode and attributes. The *#define* statements in "Related Definitions" can be used to specify an event’s mode and attributes. 
 
-NotifyTpl
+NotifyTpl 
   The task priority level of event notifications, if needed.  See :ref:`efi-boot-services-raisetpl` .
 
 NotifyFunction
   Pointer to the event’s notification function, if any. See "Related Definitions."
 
-NotifyContext
+NotifyContext 
   Pointer to the notification function’s context; corresponds to parameter *Context* in the notification function.
 
-Event
+Event 
   Pointer to the newly created event if the call succeeds; undefined otherwise.
 
 
 **Related Definitions**
 
-.. code-block::
+.. code-block:: 
 
    //***************************************************
    // EFI_EVENT
@@ -499,14 +500,14 @@ Event
    #define EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE    0x60000202
 
 
-EVT_TIMER
+EVT_TIMER 
   The event is a timer event and may be passed to :ref:`efi-boot-services-settimer`. Note that timers only function during boot services time.
 
-EVT_RUNTIME
+EVT_RUNTIME 
   The event is allocated from runtime memory. If an event is to be signaled after the call to `EFI_BOOT_SERVICES.ExitBootServices()`_  the event’s data structure and notification function need to be allocated from runtime memory. For more information, see :ref:`setvirtualaddressmap` .
 
 EVT_NOTIFY_WAIT
-  If an event of this type is not already in the signaled state, then the event’s *NotificationFunction* will be queued at the event’s *NotifyTpl* whenever the event is being waited on via  `EFI_BOOT_SERVICES.WaitForEvent()`_ or  `EFI_BOOT_SERVICES.CheckEvent()`_ .
+  If an event of this type is not already in the signaled state, then the event’s *NotificationFunction* will be queued at the event’s *NotifyTpl* whenever the event is being waited on via  `EFI_BOOT_SERVICES.WaitForEvent()`_ or  `EFI_BOOT_SERVICES.CheckEvent()`_ . 
 
 EVT_NOTIFY_SIGNAL
   The event’s *NotifyFunction* is queued whenever the event is signaled.
@@ -517,7 +518,7 @@ EVT_SIGNAL_EXIT_BOOT_SERVICES
 EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE
   The event is to be notified by the system when SetVirtualAddressMap() is performed. This event type is a composite of EVT_NOTIFY_SIGNAL, EVT_RUNTIME, and EVT_RUNTIME_CONTEXT and should not be combined with any other event types.
 
-.. code-block::
+.. code-block:: 
 
    //******************************************************\*
    // EFI_EVENT_NOTIFY
@@ -532,7 +533,7 @@ EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE
 Event
   Event whose notification function is being invoked.
 
-Context
+Context 
   Pointer to the notification function’s context, which is implementation-dependent. *Context* corresponds to *NotifyContext* in  `EFI_BOOT_SERVICES.CreateEventEx()`_ .
 
 
@@ -542,7 +543,7 @@ The *CreateEvent()* function creates a new event of type *Type* and returns it i
 
 Events exist in one of two states, "waiting" or "signaled." When an event is created, firmware puts it in the "waiting" state. When the event is signaled, firmware changes its state to "signaled" and, if *EVT_NOTIFY_SIGNAL* is specified, places a call to its notification function in a FIFO queue. There is a queue for each of the "basic" task priority levels defined in :ref:`event-timer-and-task-priority-services` ( *TPL_CALLBACK*, and *TPL_NOTIFY* ). The functions in these queues are invoked in FIFO order, starting with the highest priority level queue and proceeding to the lowest priority queue that is unmasked by the current TPL. If the current TPL is equal to or greater than the queued notification, it will wait until the TPL is lowered via :ref:`efi-boot-services-restoretpl` .
 
-In a general sense, there are two "types" of events, synchronous and asynchronous. Asynchronous events are closely related to timers and are used to support periodic or timed interruption of program execution. This capability is typically used with device drivers. For example, a network device driver that needs to poll for the presence of new packets could create an event whose type includes *EVT_TIMER* and then call the :ref:`efi-boot-services-settimer` function. When the timer expires, the firmware signals the event.
+In a general sense, there are two "types" of events, synchronous and asynchronous. Asynchronous events are closely related to timers and are used to support periodic or timed interruption of program execution. This capability is typically used with device drivers. For example, a network device driver that needs to poll for the presence of new packets could create an event whose type includes *EVT_TIMER* and then call the :ref:`efi-boot-services-settimer` function. When the timer expires, the firmware signals the event. 
 
 Synchronous events have no particular relationship to timers. Instead, they are used to ensure that certain activities occur following a call to a specific interface function. One example of this is the cleanup that needs to be performed in response to a call to the :ref:`efi-boot-services-exitbootservices` function. *ExitBootServices()* can clean up the firmware since it understands firmware internals, but it cannot clean up on behalf of drivers that have been loaded into the system. The drivers have to do that themselves by creating an event whose type is EVT_SIGNAL_EXIT_BOOT_SERVICES and whose notification function is a function within the driver itself. Then, when  ExitBootServices() has finished its cleanup, it signals each event of type EVT_SIGNAL_EXIT_BOOT_SERVICES.
 
@@ -560,21 +561,21 @@ The EVT_NOTIFY_WAIT and EVT_NOTIFY_SIGNAL flags are exclusive. If neither flag i
    :class: Longtable
 
    * - EFI_SUCCESS
-     - The event structure was created.
+     - The event structure was created.   
    * - EFI_INVALID_PARAMETER
      - One of the parameters has an invalid value.
    * - EFI_INVALID_PARAMETER
-     - *Event* is NULL.
+     - *Event* is NULL.           
    * - EFI_INVALID_PARAMETER
-     - *Type* has an unsupported bit set.
+     - *Type* has an unsupported bit set.             
    * - EFI_INVALID_PARAMETER
      - *Type* has both EVT_NOTIFY_SIGNAL and EVT_NOTIFY_WAIT set.
    * - EFI_INVALID_PARAMETER
-     - *Type* has either EVT_NOTIFY_SIGNAL or EVT_NOTIFY_WAIT set and   - *NotifyFunction* is NULL.
+     - *Type* has either EVT_NOTIFY_SIGNAL or EVT_NOTIFY_WAIT set and   - *NotifyFunction* is NULL. 
    * - EFI_INVALID_PARAMETER
      - Type has either EVT_NOTIFY_SIGNAL or EVT_NOTIFY_WAIT set and *NotifyTpl* is not a supported TPL level.
    * - EFI_OUT_OF_RESOURCES
-     - The event could not be allocated.
+     - The event could not be allocated. 
 
 
 .. _efi-boot-services-createeventex:
@@ -591,24 +592,24 @@ Creates an event in a group.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CREATE_EVENT_EX) (
-      IN UINT32                  Type,
-      IN EFI_TPL                 NotifyTpl,
+   typedef   
+   EFI_STATUS   
+   (EFIAPI *EFI_CREATE_EVENT_EX) (   
+      IN UINT32                  Type,   
+      IN EFI_TPL                 NotifyTpl,   
       IN EFI_EVENT_NOTIFY        NotifyFunction OPTIONAL,
       IN CONST VOID              *NotifyContext OPTIONAL,
-      IN CONST EFI_GUID          *EventGroup OPTIONAL,
-      OUT EFI_EVENT              *Event
+      IN CONST EFI_GUID          *EventGroup OPTIONAL,   
+      OUT EFI_EVENT              *Event   
       );
 
 
 **Parameters**
 
-Type
+Type 
   The type of event to create and its mode and attributes.
 
-NotifyTpl
+NotifyTpl 
   The task priority level of event notifications, if needed. See :ref:`efi-boot-services-raisetpl` .
 
 NotifyFunction
@@ -617,10 +618,10 @@ NotifyFunction
 NotifyContext
   Pointer to the notification function’s context; corresponds to parameter *Context* in the notification function.
 
-EventGroup
+EventGroup 
   Pointer to the unique identifier of the group to which this event belongs. If this is NULL, then the function behaves as if the parameters were passed to CreateEvent.
 
-Event
+Event 
   Pointer to the newly created event if the call succeeds; undefined otherwise.
 
 
@@ -705,13 +706,13 @@ This event group is notified by the system when ResetSystem() is invoked and the
 
 *EVT_SIGNAL_EXIT_BOOT_SERVICE* and *EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE* are defined in *CreateEvent*.
 
-.. code-block::
+.. code-block:: 
 
    #define EFI_EVENT_GROUP_EXIT_BOOT_SERVICES \
     {0x27abf055, 0xb1b8, 0x4c26, 0x80, 0x48, 0x74, 0x8f, 0x37,\
     0xba, 0xa2, 0xdf}}    
 
-   #define EFI_EVENT_GROUP_BEFORE_EXIT_BOOT_SERVICES \
+   #define EFI_EVENT_GROUP_BEFORE_EXIT_BOOT_SERVICES \ 
      { 0x8be0e274, 0x3970, 0x4b44, { 0x80, 0xc5, 0x1a, 0xb9, 0x50, 0x2f, 0x3b, 0xfc } }
 
    #define EFI_EVENT_GROUP_VIRTUAL_ADDRESS_CHANGE \
@@ -731,7 +732,7 @@ This event group is notified by the system when ResetSystem() is invoked and the
    0xf1, 0xc1, 0xb } }
 
    #define EFI_EVENT_GROUP_RESET_SYSTEM \
-   { 0x62da6a56, 0x13fb, 0x485a, { 0xa8, 0xda, 0xa3, 0xdd, 0x79, 0x12, 0xcb, 0x6b
+   { 0x62da6a56, 0x13fb, 0x485a, { 0xa8, 0xda, 0xa3, 0xdd, 0x79, 0x12, 0xcb, 0x6b 
     } }
 
 
@@ -740,15 +741,15 @@ This event group is notified by the system when ResetSystem() is invoked and the
 .. list-table::
    :widths: 35 70
    :class: Longtable
-
+   
    * - EFI_SUCCESS
-     - The event structure was created.
+     - The event structure was created.  
    * - EFI_INVALID_PARAMETER
-     - One of the parameters has an invalid value.
+     - One of the parameters has an invalid value. 
    * - EFI_INVALID_PARAMETER
-     - *Event* is NULL.
+     - *Event* is NULL. 
    * - EFI_INVALID_PARAMETER
-     - *Type* has an unsupported bit set.
+     - *Type* has an unsupported bit set. 
    * - EFI_INVALID_PARAMETER
      - *Type* has both EVT_NOTIFY_SIGNAL and EVT_NOTIFY_WAIT set.
    * - EFI_INVALID_PARAMETER
@@ -762,7 +763,7 @@ This event group is notified by the system when ResetSystem() is invoked and the
 .. _efi-boot-services-closeevent:
 
 EFI_BOOT_SERVICES.CloseEvent()
-##############################
+###############################
 
 **Summary**
 
@@ -772,10 +773,10 @@ Closes an event.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CLOSE_EVENT) (
-     IN EFI_EVENT      Event
+   typedef   
+   EFI_STATUS   
+   (EFIAPI *EFI_CLOSE_EVENT) (   
+     IN EFI_EVENT      Event   
    );
 
 
@@ -800,7 +801,7 @@ The CloseEvent() function removes the caller’s reference to the event, removes
 .. _efi-boot-services-signalevent:
 
 EFI_BOOT_SERVICES.SignalEvent()
-###############################
+################################
 
 
 **Summary**
@@ -811,10 +812,10 @@ Signals an event.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_SIGNAL_EVENT) (
-     IN EFI_EVENT Event
+   typedef   
+   EFI_STATUS   
+   (EFIAPI *EFI_SIGNAL_EVENT) (   
+     IN EFI_EVENT Event   
        );
 
 
@@ -833,18 +834,18 @@ When signaling an event group, it is possible to create an event in the group, s
 
 .. code-block::
 
-   EFI_EVENT Event;
-   EFI_GUID gMyEventGroupGuid = EFI_MY_EVENT_GROUP_GUID;
-   gBS->CreateEventEx (
-      0,
-      0,
-      NULL,
-      NULL,
-      &gMyEventGroupGuid,
-      &Event
+   EFI_EVENT Event;   
+   EFI_GUID gMyEventGroupGuid = EFI_MY_EVENT_GROUP_GUID;   
+   gBS->CreateEventEx (   
+      0,   
+      0,   
+      NULL,   
+      NULL,   
+      &gMyEventGroupGuid,   
+      &Event   
       );
-
-   gBS->SignalEvent (Event);
+   
+   gBS->SignalEvent (Event);   
    gBS->CloseEvent (Event);
 
 
@@ -860,7 +861,7 @@ When signaling an event group, it is possible to create an event in the group, s
 .. _efi-boot-services-waitforevent:
 
 EFI_BOOT_SERVICES.WaitForEvent()
-################################
+#################################
 
 
 **Summary**
@@ -872,24 +873,24 @@ Stops execution until an event is signaled.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_WAIT_FOR_EVENT) (
-      IN UINTN             NumberOfEvents,
-      IN EFI_EVENT         *Event,
-      OUT UINTN            *Index
+   typedef   
+   EFI_STATUS   
+   (EFIAPI *EFI_WAIT_FOR_EVENT) (   
+      IN UINTN             NumberOfEvents,   
+      IN EFI_EVENT         *Event,  
+      OUT UINTN            *Index   
      );
 
 
 **Parameters**
 
-NumberOfEvents
+NumberOfEvents 
   The number of events in the *Event* array.
 
-Event
+Event 
   An array of EFI_EVENT. Type EFI_EVENT is defined in UEFI Forum, Inc. March 2021 148 :ref:`efi-boot-services-createevent` function description.
 
-Index
+Index 
   Pointer to the index of the event which satisfied the wait condition.
 
 **Description**
@@ -906,7 +907,7 @@ The list of events in the *Event* array are evaluated in order from first to las
 
 To wait for a specified time, a timer event must be included in the *Event* array.
 
-To check if an event is signaled without waiting, an already signaled event can be used as the last event in the list being checked, or the CheckEvent() interface may be used.
+To check if an event is signaled without waiting, an already signaled event can be used as the last event in the list being checked, or the CheckEvent() interface may be used. 
 
 **Status Codes Returned**
 
@@ -915,10 +916,10 @@ To check if an event is signaled without waiting, an already signaled event can 
    :class: longtable
 
    * - EFI_SUCCESS
-     - The event indicated by *Index* was signaled.
+     - The event indicated by *Index* was signaled. 
    * - EFI_INVALID_PARAMETER
-     - *NumberOfEvents* is 0.
-   * - EFI_INVALID_PARAMETER
+     - *NumberOfEvents* is 0.  
+   * - EFI_INVALID_PARAMETER 
      - The event indicated by *Index* is of type EVT_NOTIFY_SIGNAL.
    * - EFI_UNSUPPORTED
      - The current TPL is not TPL_APPLICATION.
@@ -937,16 +938,16 @@ Checks whether an event is in the signaled state.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_CHECK_EVENT) (
-     IN EFI_EVENT                Event
+   typedef   
+   EFI_STATUS   
+   (EFIAPI *EFI_CHECK_EVENT) (   
+     IN EFI_EVENT                Event   
    );
-
+   
 
 **Parameters**
 
-Event
+Event 
   The event to check. Type EFI_EVENT is defined in the CreateEvent() function description.
 
 **Description**
@@ -969,14 +970,14 @@ The CheckEvent() function checks to see whether *Event* is in the signaled state
      - The event is in the signaled state.
    * - EFI_NOT_READY
      - The event is not in the signaled state.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *Event* is of type EVT_NOTIFY_SIGNAL.
 
 
 .. _efi-boot-services-settimer:
 
 EFI_BOOT_SERVICES.SetTimer()
-############################
+#############################
 
 
 **Summary**
@@ -987,24 +988,24 @@ Sets the type of timer and the trigger time for a timer event.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_SET_TIMER) (
-      IN EFI_EVENT               Event,
-      IN EFI_TIMER_DELAY         Type,
-      IN UINT64                  TriggerTime
+   typedef   
+   EFI_STATUS   
+   (EFIAPI *EFI_SET_TIMER) (   
+      IN EFI_EVENT               Event,   
+      IN EFI_TIMER_DELAY         Type,   
+      IN UINT64                  TriggerTime   
       );
 
 
 **Parameters**
 
-Event
+Event 
   The timer event that is to be signaled at the specified time. Type EFI_EVENT is defined in the CreateEvent() function description.
 
-Type
+Type 
   The type of time that is specified in *TriggerTime*. See the timer delay types in "Related Definitions."
 
-TriggerTime
+TriggerTime 
   The number of 100ns units until the timer expires. A *TriggerTime* of 0 is legal. If *Type* is *TimerRelative* and *TriggerTime* is 0, then the timer event will be signaled on the next timer tick. If *Type* is TimerPeriodic and *TriggerTime* is 0, then the timer event will be signaled on every timer tick.
 
 
@@ -1012,23 +1013,23 @@ TriggerTime
 
 .. code-block::
 
-   //******************************************************
-   //EFI_TIMER_DELAY
-   //******************************************************
-   typedef enum {
-      TimerCancel,
-      TimerPeriodic,
-      TimerRelative
+   //******************************************************      
+   //EFI_TIMER_DELAY      
+   //******************************************************      
+   typedef enum {      
+      TimerCancel,      
+      TimerPeriodic,      
+      TimerRelative      
    } EFI_TIMER_DELAY;
 
 
-TimerCancel
+TimerCancel 
   The event’s timer setting is to be cancelled and no timer trigger is to be set. *TriggerTime* is ignored when canceling a timer.
 
-TimerPeriodic
+TimerPeriodic 
   The event is to be signaled periodically at *TriggerTime* intervals from the current time. This is the only timer trigger *Type* for which the event timer does not need to be reset for each notification. All other timer trigger types are "one shot."
 
-TimerRelative
+TimerRelative 
   The event is to be signaled in *TriggerTime* 100ns units.
 
 **Description**
@@ -1041,16 +1042,16 @@ The SetTimer() function cancels any previous time trigger setting for the event,
    :widths: 35 70
    :Class: longtable
 
-   * - EFI_SUCCESS
-     - The event has been set to be signaled at the requested time.
+   * - EFI_SUCCESS 
+     - The event has been set to be signaled at the requested time. 
    * - EFI_INVALID_PARAMETER
-     - *Event* or *Type* is not valid.
+     - *Event* or *Type* is not valid. 
 
 
 .. _efi-boot-services-raisetpl:
 
 EFI_BOOT_SERVICES.RaiseTPL()
-############################
+##############################
 
 **Summary**
 
@@ -1060,11 +1061,11 @@ Raises a task’s priority level and returns its previous level.
 
 .. code-block::
 
-   typedef
-   EFI_TPL
-   (EFIAPI   *EFI_RAISE_TPL) (
-     IN EFI_TPL   NewTpl
-     );
+   typedef   
+   EFI_TPL   
+   (EFIAPI   *EFI_RAISE_TPL) (   
+     IN EFI_TPL   NewTpl   
+     );   
 
 
 **Parameters**
@@ -1077,17 +1078,17 @@ NewTpl
 
 .. code-block::
 
-   //******************************************************
-   // EFI_TPL
-   //******************************************************
+   //******************************************************   
+   // EFI_TPL   
+   //******************************************************   
    typedef UINTN EFI_TPL
-
-   //******************************************************
-   // Task Priority Levels
-   //******************************************************
-   #define TPL_APPLICATION    4
-   #define TPL_CALLBACK       8
-   #define TPL_NOTIFY         16
+   
+   //******************************************************   
+   // Task Priority Levels   
+   //******************************************************   
+   #define TPL_APPLICATION    4   
+   #define TPL_CALLBACK       8   
+   #define TPL_NOTIFY         16   
    #define TPL_HIGH_LEVEL     31
 
 
@@ -1112,7 +1113,7 @@ Unlike other UEFI interface functions, :ref:`efi-boot-services-raisetpl` does no
 .. _efi-boot-services-restoretpl:
 
 EFI_BOOT_SERVICES.RestoreTPL()
-##############################
+###############################
 
 **Summary**
 
@@ -1130,7 +1131,7 @@ Restores a task’s priority level to its previous value.
 
 **Parameters**
 
-OldTpl
+OldTpl 
   The previous task priority level to restore (the value from a previous, matching call to :ref:`efi-boot-services-raisetpl` . Type *EFI_TPL* is defined in the *RaiseTPL()* function description.
 
 **Description**
@@ -1149,12 +1150,13 @@ None.
 .. _memory-allocation-services:
 
 Memory Allocation Services
---------------------------
+---------------------------
 
 The functions that make up Memory Allocation Services are used during preboot to allocate and free memory, and to obtain the system’s memory map, below,  :ref:`memory-allocation-functions` .
 
 
-.. list-table:: Memory Allocation Functions
+
+.. list-table:: Memory Allocation Functions 
    :name: memory-allocation-functions
    :widths: 10 10 20
 
@@ -1172,14 +1174,14 @@ The functions that make up Memory Allocation Services are used during preboot to
      - Returns the current boot services memory map and memory map key.
    * - AllocatePool
      - Boot
-     - Allocates a pool of a particular type
+     - Allocates a pool of a particular type 
    * - FreePool
      - Boot
-     - Frees allocated pool.
+     - Frees allocated pool. 
 
 The way in which these functions are used is directly related to an important feature of UEFI memory design. This feature, which stipulates that EFI firmware owns the system’s memory map during preboot, has three major consequences:
 
--  During preboot, all components (including executing EFI images) must cooperate with the firmware by allocating and freeing memory from the system with the functions :ref:`efi-boot-services-allocatepages` , `EFI_BOOT_SERVICES.AllocatePool()`_ , `EFI_BOOT_SERVICES.FreePages()`_ , and `EFI_BOOT_SERVICES.FreePool()`_ . The firmware dynamically maintains the memory map as these functions are called.
+-  During preboot, all components (including executing EFI images) must cooperate with the firmware by allocating and freeing memory from the system with the functions :ref:`efi-boot-services-allocatepages` , `EFI_BOOT_SERVICES.AllocatePool()`_ , `EFI_BOOT_SERVICES.FreePages()`_ , and `EFI_BOOT_SERVICES.FreePool()`_ . The firmware dynamically maintains the memory map as these functions are called. 
 
 -  During preboot, an executing EFI Image must only use the memory it has allocated.
 
@@ -1190,6 +1192,8 @@ This specification describes numerous memory buffers that are allocated by a ser
 When memory is allocated, it is "typed" according to the values in *EFI_MEMORY_TYPE* (see the description for :ref:`efi-boot-services-allocatepages` . Some of the types have a different usage *before* `EFI_BOOT_SERVICES.ExitBootServices()`_ is called than they do *afterwards*.  See Table, below, :ref:`memory-type-usage-before-exitbootservices` lists each type and its usage before the call; See Table  :ref:`memory-type-usage-after-exitbootservices` lists each type and its usage after the call. The system firmware must follow the processor-specific rules outlined in IA-32 Platforms and x64 Platforms in the layout of the EFI memory map to enable the OS to make the required virtual mappings.
 
 
+
+
 .. list-table:: Memory Type Usage before ExitBootServices()
    :name: memory-type-usage-before-exitbootservices
    :class: Longtable
@@ -1198,17 +1202,17 @@ When memory is allocated, it is "typed" according to the values in *EFI_MEMORY_T
    * - **Mnemonic**
      - **Description**
    * - EfiReservedMemoryType
-     - Not usable.
+     - Not usable. 
    * - EfiLoaderCode
      - The code portions of a loaded UEFI application.
    * - EfiLoaderData
      - The data portions of a loaded UEFI application and the default data allocation type used by a UEFI application to allocate pool memory.
    * - EfiBootServicesCode
-     - The code portions of a loaded UEFI Boot Service Driver.
+     - The code portions of a loaded UEFI Boot Service Driver. 
    * - EfiBootServicesData
      - The data portions of a loaded UEFI Boot Serve Driver, and the default data allocation type used by a UEFI Boot Service Driver to allocate pool memory.
    * - EfiRuntimeServicesCode
-     - The code portions of a loaded UEFI Runtime Driver.
+     - The code portions of a loaded UEFI Runtime Driver. 
    * - EfiRuntimeServicesData
      - The data portions of a loaded UEFI Runtime Driver and the default data allocation type used by a UEFI Runtime Driver to allocate pool memory.
    * - EfiConventionalMemory
@@ -1233,7 +1237,7 @@ When memory is allocated, it is "typed" according to the values in *EFI_MEMORY_T
 
 **Note:** *There is only one region of type* EfiMemoryMappedIoPortSpace *defined in the architecture for Itanium-based platforms. As a result, there should be one and only one region of type* EfiMemoryMappedIoPortSpace *in the EFI memory map of an Itanium-based platform*.
 
-
+   
 .. list-table:: Memory Type Usage after ExitBootServices()
    :name: memory-type-usage-after-exitbootservices
    :class: Longtable
@@ -1242,19 +1246,19 @@ When memory is allocated, it is "typed" according to the values in *EFI_MEMORY_T
    * - **Mnemonic**
      - **Description**
    * - EfiReservedMemoryType
-     - Not usable.
+     - Not usable. 
    * - EfiLoaderCode
-     -  The UEFI OS Loader and/or OS may use this memory as they see fit. Note: the UEFI OS loader that called :ref:`efi-boot-services-exitbootservices`  is utilizing one or more EfiLoaderCode ranges.
+     -  The UEFI OS Loader and/or OS may use this memory as they see fit. Note: the UEFI OS loader that called :ref:`efi-boot-services-exitbootservices`  is utilizing one or more EfiLoaderCode ranges. 
    * - EfiLoaderData
-     - The Loader and/or OS may use this memory as they see fit. Note: the OS loader that called ExitBootServices() is utilizing one or more EfiLoaderData ranges.
+     - The Loader and/or OS may use this memory as they see fit. Note: the OS loader that called ExitBootServices() is utilizing one or more EfiLoaderData ranges. 
    * - EfiBootServicesCode
-     - Memory available for general use.
+     - Memory available for general use. 
    * - EfiBootServicesData
-     - Memory available for general use.
+     - Memory available for general use. 
    * - EfiRuntimeServicesCode
      - The memory in this range is to be preserved by the UEFI OS loader and OS in the working and ACPI S1-S3 states.
    * - EfiRuntimeServicesData
-     - The memory in this range is to be preserved by the UEFI OS l loader and OS in the working and ACPI S1-S3 states.
+     - The memory in this range is to be preserved by the UEFI OS l loader and OS in the working and ACPI S1-S3 states. 
    * - EfiConventionalMemory
      - Memory available for general use.
    * - EfiUnusableMemory
@@ -1262,17 +1266,17 @@ When memory is allocated, it is "typed" according to the values in *EFI_MEMORY_T
    * - EfiACPIReclaimMemory
      - This memory is to be preserved by the UEFI OS loader and OS until ACPI is enabled. Once ACPI is enabled, the memory in this range is available for general use.
    * - EfiACPIMemoryNVS
-     - This memory is to be preserved by the UEFI OS loader and OS in the working and ACPI S1-S3 states.
+     - This memory is to be preserved by the UEFI OS loader and OS in the working and ACPI S1-S3 states. 
    * - EfiMemoryMappedIO
-     - This memory is not used by the OS. All system memory-mapped IO information should come from ACPI tables.
+     - This memory is not used by the OS. All system memory-mapped IO information should come from ACPI tables. 
    * - EfiMemoryMappedIOPortSpace
-     - This memory is not used by the OS. All system memory-mapped IO port space information should come from ACPI tables.
+     - This memory is not used by the OS. All system memory-mapped IO port space information should come from ACPI tables. 
    * - EfiPalCode
-     - This memory is to be preserved by the UEFI OS loader and OS in the working and ACPI S1-S4 states. This memory may also have other attributes that are defined by the processor implementation.
+     - This memory is to be preserved by the UEFI OS loader and OS in the working and ACPI S1-S4 states. This memory may also have other attributes that are defined by the processor implementation. 
    * - EfiPersistentMemory
      - A memory region that operates as *EfiConventionalMemory*. However, it happens to also support byte-addressable non-volatility.
    * - EfiUnacceptedMemoryType
-     - A memory region that represents unaccepted memory, that must be accepted by the boot target before it can be used. Unless otherwise noted,  all other EFI memory types are accepted. For platforms that support unaccepted memory, all unaccepted valid memory will be reported as unaccepted in the memory map. Unreported physical address ranges  must be treated as not-present memory.
+     - A memory region that represents unaccepted memory, that must be accepted by the boot target before it can be used. Unless otherwise noted,  all other EFI memory types are accepted. For platforms that support unaccepted memory, all unaccepted valid memory will be reported as unaccepted in the memory map. Unreported physical address ranges  must be treated as not-present memory. 
 
 **NOTE**: *An image that calls* ExitBootServices() (i.e., a UEFI OS Loader) first calls `EFI_BOOT_SERVICES.GetMemoryMap()`_  *to obtain the current memory map. Following the* ExitBootServices() *call, the image implicitly owns all unused memory in the map. This includes memory types* EfiLoaderCode, EfiLoaderData, EfiBootServicesCode, EfiBootServicesData, and EfiConventionalMemory. *A UEFI OS Loader and OS must preserve the memory marked as* EfiRuntimeServicesCode *and* EfiRuntimeServicesData.
 
@@ -1280,7 +1284,7 @@ When memory is allocated, it is "typed" according to the values in *EFI_MEMORY_T
 .. _efi-boot-services-allocatepages:
 
 EFI_BOOT_SERVICES.AllocatePages()
-#################################
+##################################
 
 
 **Summary**
@@ -1292,12 +1296,12 @@ Allocates memory pages from the system.
 
 .. code-block::
 
-   typedef
-   EFI_STATUS
-   (EFIAPI *EFI_ALLOCATE_PAGES) (
-      IN EFI_ALLOCATE_TYPE                   Type,
-      IN EFI_MEMORY_TYPE                     MemoryType,
-      IN UINTN                               Pages,
+   typedef 
+   EFI_STATUS 
+   (EFIAPI *EFI_ALLOCATE_PAGES) ( 
+      IN EFI_ALLOCATE_TYPE                   Type, 
+      IN EFI_MEMORY_TYPE                     MemoryType, 
+      IN UINTN                               Pages, 
       IN OUT EFI_PHYSICAL_ADDRESS            *Memory
       );
 
@@ -1307,13 +1311,13 @@ Allocates memory pages from the system.
 Type
   The type of allocation to perform. See "Related Definitions."
 
-MemoryType
+MemoryType 
   The type of memory to allocate. The type EFI_MEMORY_TYPE is defined in "Related Definitions" below. These memory types are also described in more detail in :ref:`Memory-Type-Usage-before-ExitBootServices`, and  :ref:`Memory-Type-Usage-after-ExitBootServices` . Normal allocations (that is, allocations by any UEFI application) are of type EfiLoaderData. *MemoryType* values in the range 0x70000000..0x7FFFFFFF are reserved for OEM use. *MemoryType* values in the range 0x80000000..0xFFFFFFFF are reserved for use by UEFI OS loaders that are provided by operating system vendors.
 
-Pages
+Pages 
   The number of contiguous 4 KiB pages to allocate.
 
-Memory
+Memory 
   Pointer to a physical address. On input, the way in which the address is used depends on the value of *Type*. See "Description" for more information. On output the address is set to the base of the page range that was allocated. See "Related Definitions."
 
 **NOTE**: UEFI Applications, UEFI Drivers, and UEFI OS Loaders *must not allocate memory of types* EfiReservedMemoryType, EfiMemoryMappedIO, *and* EfiUnacceptedMemoryType.
@@ -1321,12 +1325,12 @@ Memory
 
 **Related Definitions**
 
-.. code-block::
+.. code-block::   
 
    //******************************************************
    //EFI_ALLOCATE_TYPE
    //******************************************************
-   // These types are discussed in the "Description" section below.
+   // These types are discussed in the "Description" section below.   
    typedef enum {
       AllocateAnyPages,
       AllocateMaxAddress,
@@ -1337,7 +1341,7 @@ Memory
    //******************************************************
    //EFI_MEMORY_TYPE
    //******************************************************
-   // These type values are discussed in Memory Type Usage before ExitBootServices()  and  Memory Type Usage after ExitBootServices().
+   // These type values are discussed in Memory Type Usage before ExitBootServices()  and  Memory Type Usage after ExitBootServices(). 
    typedef enum {
       EfiReservedMemoryType,
       EfiLoaderCode,
@@ -1375,7 +1379,7 @@ Allocation requests of *Type* AllocateAnyPages allocate any available range of p
 
 Allocation requests of *Type* *AllocateMaxAddress* allocate any available range of pages whose uppermost address is less than or equal to the address pointed to by *Memory* on input.
 
-Allocation requests of *Type* AllocateAddress allocate pages at the address pointed to by *Memory* on input.
+Allocation requests of *Type* AllocateAddress allocate pages at the address pointed to by *Memory* on input. 
 
 **NOTE**: *UEFI drivers and UEFI applications that are not targeted for a specific implementation must perform memory allocations for the following runtime types using AllocateAnyPages address mode:*
 
@@ -1406,15 +1410,15 @@ Allocation requests of *Type* AllocateAddress allocate pages at the address poin
    * - EFI_INVALID_PARAMETER
      - *MemoryType* is EfiPersistentMemoryType or EfiUnacceptedMemory.
    * - EFI_INVALID_PARAMETER
-     - *Memory* is NULL.
-   * - EFI_NOT_FOUND
-     - The requested pages could not be found.
+     - *Memory* is NULL. 
+   * - EFI_NOT_FOUND 
+     - The requested pages could not be found. 
 
 
 .. _efi-boot-services-freepages:
 
 EFI_BOOT_SERVICES.FreePages()
-#############################
+##############################
 
 
 **Summary**
@@ -1454,16 +1458,16 @@ The FreePages() function returns memory allocated by AllocatePages() to the firm
 
    * - EFFI_SUCCESS
      - The requested memory pages were freed
-   * - EFI_NOT_FOUND
-     - The requested memory pages were not allocated with AllocatePages().
+   * - EFI_NOT_FOUND 
+     - The requested memory pages were not allocated with AllocatePages(). 
    * - EFI_INVALID_PARAMETER
-     - *Memory* is not a page-aligned address or *Pages* is invalid.
+     - *Memory* is not a page-aligned address or *Pages* is invalid. 
 
 
 .. _efi-boot-services-getmemorymap:
 
 EFI_BOOT_SERVICES.GetMemoryMap()
-################################
+#################################
 
 
 **Summary**
@@ -1491,22 +1495,22 @@ Returns the current memory map.
 MemoryMapSize
   A pointer to the size, in bytes, of the MemoryMap buffer. On input, this is the size of the buffer allocated by the caller. On output, it is the size of the buffer returned by the firmware if the buffer was large enough, or the size of the buffer needed to contain the map if the buffer was too small.
 
-MemoryMap
+MemoryMap 
   A pointer to the buffer in which firmware places the current memory map. The map is an array of EFI_MEMORY_DESCRIPTORs. See "Related Definitions."
 
-MapKey
+MapKey 
   A pointer to the location in which firmware returns the key for the current memory map.
 
-DescriptorSize
+DescriptorSize 
   A pointer to the location in which firmware returns the size, in bytes, of an individual EFI_MEMORY_DESCRIPTOR.
 
-DescriptorVersion
+DescriptorVersion 
   A pointer to the location in which firmware returns the version number associated with the EFI_MEMORY_DESCRIPTOR. See "Related Definitions."
 
 
 **Related Definitions**
 
-  .. code-block::
+  ..code-block::
 
    //******************************************************
    //EFI_MEMORY_DESCRIPTOR
@@ -1520,19 +1524,19 @@ DescriptorVersion
      } EFI_MEMORY_DESCRIPTOR;
 
 
-Type
+Type 
   Type of the memory region. Type *EFI_MEMORY_TYPE* is defined in the :ref:`efi-boot-services-allocatepages` function description.
 
 PhysicalStart
   Physical address of the first byte in the memory region. *PhysicalStart* must be aligned on a 4 KiB boundary, and must not be above 0xfffffffffffff000. Type *EFI_PHYSICAL_ADDRESS* is defined in the *AllocatePages()* function description.
 
-VirtualStart
+VirtualStart 
   Virtual address of the first byte in the memory region. *VirtualStart* must be aligned on a 4 KiB boundary, and must not be above 0xfffffffffffff000. Type *EFI_VIRTUAL_ADDRESS* is defined in "Related Definitions."
 
-NumberOfPages
+NumberOfPages 
   Number of 4 KiB pages in the memory region. NumberOfPages must not be 0, and must not be any value that would represent a memory page with a start address, either physical or virtual, above 0xfffffffffffff000
 
-Attribute
+Attribute 
   Attributes of the memory region that describe the bit mask of capabilities for that memory region, and not necessarily the current settings for that memory region. See the following "Memory Attribute Definitions."
 
 .. code-block::
@@ -1558,52 +1562,52 @@ Attribute
    #define EFI_MEMORY_ISA_VALID       0x4000000000000000
    #define EFI_MEMORY_ISA_MASK        0x0FFFF00000000000
 
-EFI_MEMORY_UC
+EFI_MEMORY_UC 
   Memory cacheability attribute: The memory region supports being configured as not cacheable.
 
-EFI_MEMORY_WC
+EFI_MEMORY_WC 
   Memory cacheability attribute: The memory region supports being configured as write combining.
 
-EFI_MEMORY_WT
+EFI_MEMORY_WT 
   Memory cacheability attribute: The memory region supports being configured as cacheable with a "write through" policy. Writes that hit in the cache will also be written to main memory.
 
-EFI_MEMORY_WB
+EFI_MEMORY_WB 
   Memory cacheability attribute: The memory region supports being configured as cacheable with a "write back" policy. Reads and writes that hit in the cache do not propagate to main memory. Dirty data is written back to main memory when a new cache line is allocated.
 
-EFI_MEMORY_UCE
+EFI_MEMORY_UCE 
   Memory cacheability attribute: The memory region supports being configured as not cacheable, exported, and supports the "fetch and add" semaphore mechanism.
 
-EFI_MEMORY_WP
+EFI_MEMORY_WP 
   Physical memory protection attribute: The memory region supports being configured as write-protected by system hardware. This is typically used as a cacheability attribute today. The memory region supports being configured as cacheable with a "write protected" policy. Reads come from cache lines when possible, and read misses cause cache fills. Writes are propagated to the system bus and cause corresponding cache lines on all processors on the bus to be invalidated.
 
-EFI_MEMORY_RP
+EFI_MEMORY_RP 
   Physical memory protection attribute: The memory region supports being configured as read-protected by system hardware.
 
-EFI_MEMORY_XP
+EFI_MEMORY_XP    
   Physical memory protection attribute: The memory region supports being configured so it is protected by system hardware from executing code.
 
-EFI_MEMORY_NV
+EFI_MEMORY_NV 
   Runtime memory attribute: The memory region refers to persistent memory
 
 EFI_MEMORY_MORE_RELIABLE
-  The memory region provides higher reliability relative to other memory in the system. If all memory has the same reliability, then this bit is not used.
+  The memory region provides higher reliability relative to other memory in the system. If all memory has the same reliability, then this bit is not used. 
 
-EFI_MEMORY_RO
+EFI_MEMORY_RO 
   Physical memory protection attribute: The memory region supports making this memory range read-only by system hardware.
 
-EFI_MEMORY_SP
+EFI_MEMORY_SP 
   Specific-purpose memory (SPM). The memory is earmarked for specific purposes such as for specific device drivers or applications. The SPM attribute serves as a hint to the OS to avoid allocating this memory for core OS data or code that can not be relocated. Prolonged use of this memory for purposes other than the intended purpose may result in suboptimal platform performance.
 
-EFI_MEMORY_CPU_CRYPTO
+EFI_MEMORY_CPU_CRYPTO 
   If this flag is set, the memory region is capable of being protected with the CPU’s memory cryptographic capabilities. If this flag is clear, the memory region is not capable of being protected with the CPU’s memory cryptographic capabilities or the CPU does not support CPU memory cryptographic capabilities.
 
-EFI_MEMORY_RUNTIME
+EFI_MEMORY_RUNTIME 
   Runtime memory attribute: The memory region needs to be given a virtual mapping by the operating system when :ref:`setvirtualaddressmap` is called (described in :ref:`Virtual-Memory-Services`.
 
 EFI_MEMORY_ISA_VALID
   If this flag is set, the memory region is described with additional ISA-specific memory attributes as specified in EFI_MEMORY_ISA_MASK .
 
-EFI_MEMORY_ISA_MASK
+EFI_MEMORY_ISA_MASK 
   Defines the bits reserved for describing optional ISA-specific cacheability attributes that are not covered by the standard UEFI Memory Attributes cacheability bits (EFI_MEMORY_UC, EFI_MEMORY_WC, EFI_MEMORY_WT, EFI_MEMORY_WB and EFI_MEMORY_UCE).  See *Calling Conventions* for further ISA-specific enumeration of these bits.
 
 .. note:: UEFI Specification 2.5 and following use EFI_MEMORY_RO as rite-protected physical memory protection attribute. Also, EFI_MEMORY_WP means cacheability attribute.
@@ -1642,11 +1646,11 @@ The GetMemoryMap() function also returns the size and revision number of the EFI
    :class: longtable
 
    * - EFI_SUCCESS
-     - The memory map was returned in the *MemoryMap* buffer.
+     - The memory map was returned in the *MemoryMap* buffer. 
    * - EFI_BUFFER_TOO_SMALL
-     - The *MemoryMap* buffer was too small. Thecurrent buffer size needed to hold the memory map is returned in *MemoryMapSize*.
+     - The *MemoryMap* buffer was too small. Thecurrent buffer size needed to hold the memory map is returned in *MemoryMapSize*. 
    * - EFI_INVALID_PARAMETER
-     - *MemoryMapSize* is NULL.
+     - *MemoryMapSize* is NULL.  
    * - EFI_INVALID_PARAMETER
      - The *MemoryMap* buffer is not too small and *MemoryMap* is NULL.
 
@@ -1654,7 +1658,7 @@ The GetMemoryMap() function also returns the size and revision number of the EFI
 .. _efi-boot-services-allocatepool:
 
 EFI_BOOT_SERVICES.AllocatePool()
-################################
+#################################
 
 **Summary**
 
@@ -1675,13 +1679,13 @@ Allocates pool memory.
 
 **Parameters**
 
-PoolType
+PoolType 
   The type of pool to allocate. Type EFI_MEMORY_TYPE is defined in the  :ref:`efi-boot-services-allocatepages` function description. *PoolType* values in the range 0x70000000..0x7FFFFFFF are reserved for OEM use. *PoolType* values in the range 0x80000000..0xFFFFFFFF are reserved for use by UEFI OS loaders that are provided by operating system vendors.
 
-Size
+Size 
   The number of bytes to allocate from the pool.
 
-Buffer
+Buffer 
   A pointer to a pointer to the allocated buffer if the call succeeds; undefined otherwise.
 
 **Note:** *UEFI applications and UEFI drivers must not allocate memory of type* EfiReservedMemoryType.
@@ -1690,7 +1694,7 @@ Buffer
 
 The AllocatePool() function allocates a memory region of Size bytes from memory of type *PoolType* and returns the address of the allocated memory in the location referenced by *Buffer*. This function allocates pages from EfiConventionalMemory as needed to grow the requested pool type. All allocations are eight-byte aligned.
 
-The allocated pool memory is returned to the available pool with the `EFI_BOOT_SERVICES.FreePool()`_ function.
+The allocated pool memory is returned to the available pool with the `EFI_BOOT_SERVICES.FreePool()`_ function. 
 
 
 **Status Codes Returned**
@@ -1700,15 +1704,15 @@ The allocated pool memory is returned to the available pool with the `EFI_BOOT_S
    :class: longtable
 
    * - EFI_SUCCESS
-     - The requested number of bytes was allocated.
+     - The requested number of bytes was allocated. 
    * - EFI_OUT_OF_RESOURCES
      - The pool requested could not be allocated.
    * - EFI_INVALID_PARAMETER
-     - *PoolType* is in the range EfiMaxMemoryType..0x6FFFFFFF.
+     - *PoolType* is in the range EfiMaxMemoryType..0x6FFFFFFF. 
    * - EFI_INVALID_PARAMETER
-     - *PoolType* is EfiPersistentMemory.
-   * - EFI_INVALID_PARAMETER
-     - *Buffer* is NULL.
+     - *PoolType* is EfiPersistentMemory. 
+   * - EFI_INVALID_PARAMETER 
+     - *Buffer* is NULL. 
 
 
 .. _efi-boot-services-freepool:
@@ -1749,16 +1753,17 @@ The FreePool() function returns the memory specified by *Buffer* to the system. 
 
    * - EFI_SUCCESS
      - The memory was returned to the system.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *Buffer* was invalid.
 
 
 .. _protocol-handler-services:
 
 Protocol Handler Services
--------------------------
+--------------------------
 
-In the abstract, a protocol consists of a 128-bit globally unique identifier (GUID) and a Protocol Interface structure. The structure contains the functions and instance data that are used to access a device. The functions that make up Protocol Handler Services allow applications to install a protocol on a handle, identify the handles that support a given protocol, determine whether a handle supports a given protocol, and so forth. See the Table, below.
+In the abstract, a protocol consists of a 128-bit globally unique identifier (GUID) and a Protocol Interface structure. The structure contains the functions and instance data that are used to access a device. The functions that make up Protocol Handler Services allow applications to install a protocol on a handle, identify the handles that support a given protocol, determine whether a handle supports a given protocol, and so forth. See the Table, below. 
+
 
 
 .. list-table:: Protocol Interface Functions
@@ -1786,7 +1791,7 @@ In the abstract, a protocol consists of a 128-bit globally unique identifier (GU
      - Returns an array of handles that support a specified protocol.
    * - HandleProtocol
      - Boot
-     - Queries a handle to determine if it supports a specified protocol.
+     - Queries a handle to determine if it supports a specified protocol. 
    * - LocateDevicePath
      - Boot
      - Locates all devices on a device path that support a specified protocol and returns the handle to the device that is closest to the path.
@@ -1807,7 +1812,7 @@ In the abstract, a protocol consists of a 128-bit globally unique identifier (GU
      - Informs a set of drivers to stop managing a controller.
    * - ProtocolsPerHandle
      - Boot
-     - Retrieves the list of protocols installed on a handle. The return buffer is automatically allocated.
+     - Retrieves the list of protocols installed on a handle. The return buffer is automatically allocated. 
    * - LocateHandleBuffer
      - Boot
      - Retrieves the list of handles from the handle database that meet the search criteria. The return buffer is automatically  allocated.
@@ -1819,7 +1824,7 @@ In the abstract, a protocol consists of a 128-bit globally unique identifier (GU
      - Installs one or more protocol interfaces onto a handle.
    * - UninstallMultipleProtocolInterfaces
      - Boot
-     - Uninstalls one or more protocol interfaces from a handle.
+     - Uninstalls one or more protocol interfaces from a handle. 
 
 
 The Protocol Handler boot services have been modified to take advantage of the information that is now being tracked with the :ref:`efi-boot-services-openprotocol` and :ref:`efi-boot-services-closeprotocol` . Since the usage of protocol interfaces is being tracked with these new boot services, it is now possible to safely uninstall and reinstall protocol interfaces that are being consumed by UEFI drivers.
@@ -1845,7 +1850,7 @@ The ability to add new handles can be used to generate new devices as they are f
 .. _driver-model-boot-services:
 
 Driver Model Boot Services
-##########################
+###########################
 
 Following is a detailed description of the new UEFI boot services that are required by the UEFI *Driver Model*. These boot services are being added to reduce the size and complexity of the bus drivers and device drivers. This, in turn, will reduce the amount of ROM space required by drivers that are programmed into ROMs on adapters or into system FLASH, and reduce the development and testing time required by driver writers.
 
@@ -1871,10 +1876,10 @@ The second group of boot services is used to deterministically connect and disco
 The third group of boot services is designed to help simplify the implementation of drivers, and produce drivers with smaller executable footprints. The  :ref:`efi-boot-services-locatehandlebuffer` is a new version of   `EFI_BOOT_SERVICES.LocateHandle()`_ that allocates the required buffer for the caller. This eliminates two calls to *LocateHandle()* and a call to :ref:`efi-boot-services-allocatepool` from the caller's code. :ref:`efi-boot-services-locateprotocol` searches the handle database for the first protocol instance that matches the search criteria. The :ref:`efi-boot-services-InstallMultipleProtocolInterfaces` and :ref:`efi-boot-services-UninstallMultipleProtocolInterfaces` are very useful to driver writers. These boot services allow one or more protocol interfaces to be added or removed from a handle. In addition, InstallMultipleProtocolInterfaces() guarantees that a duplicate device path is never added to the handle database. This is very useful to bus drivers that can create one child handle at a time, because it guarantees that the bus driver will not inadvertently create two instances of the same child handle.
 
 
-.. _efi-boot-services-installprotocolinterface:
+.. _efi-boot-services-installprotocolinterface: 
 
 EFI_BOOT_SERVICES.InstallProtocolInterface()
-############################################
+#############################################
 
 **Summary**
 
@@ -1895,7 +1900,7 @@ Installs a protocol interface on a device handle. If the handle does not exist, 
 
 **Parameters**
 
-Handle
+Handle 
   A pointer to the EFI_HANDLE on which the interface is to be installed. If * *Handle* is NULL on input, a new handle is created and returned on output. If * *Handle* is not NULL on input, the protocol is added to the handle, and the handle is returned unmodified. The type EFI_HANDLE is defined in "Related Definitions." If * *Handle* is not a valid handle, then EFI_INVALID_PARAMETER is returned.
 
 Protocol
@@ -1904,7 +1909,7 @@ Protocol
 InterfaceType
   Indicates whether *Interface* is supplied in native form. This value indicates the original execution environment of the request. See "Related Definitions."
 
-Interface
+Interface 
   A pointer to the protocol interface. The Interface must adhere to the structure defined by *Protocol*. NULL can be used if a structure is not associated with *Protocol*.
 
 
@@ -1944,6 +1949,7 @@ Installing a protocol interface allows other components to locate the Handle, an
 When a protocol interface is installed, the firmware calls all notification functions that have registered to wait for the installation of Protocol. For more information, see the `EFI_BOOT_SERVICES.RegisterProtocolNotify()`_  function description.
 
 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -1951,23 +1957,23 @@ When a protocol interface is installed, the firmware calls all notification func
    :class: longtable
 
    * - EFI_SUCCESS
-     - The protocol interface was installed.
+     - The protocol interface was installed.  
    * - EFI_OUT_OF_RESOURCES
-     - Space for a new handle could not be allocated.
+     - Space for a new handle could not be allocated. 
    * - EFI_INVALID_PARAMETER
      - *HandLe* is NULL
    * - EFI_INVALID_PARAMETER
-     - *ProtocoL* is NULL.
+     - *ProtocoL* is NULL. 
    * - EFI_INVALID_PARAMETER
-     - *InterfaceType* is not EFI_NATIVE_INTERFACE.
+     - *InterfaceType* is not EFI_NATIVE_INTERFACE. 
    * - EFI_INVALID_PARAMETER
      - *ProtocoL* is already installed on the handle specified by *HandLe*.
 
 
-.. _efi-boot-services-uninstallprotocolinterface:
+.. _efi-boot-services-uninstallprotocolinterface: 
 
 EFI_BOOT_SERVICES.UninstallProtocolInterface()
-##############################################
+###############################################
 
 
 **Summary**
@@ -1989,13 +1995,13 @@ Removes a protocol interface from a device handle. It is recommended that Uninst
 
 **Parameters**
 
-Handle
+Handle 
   The handle on which the interface was installed. If Handle is not a valid handle, then EFI_INVALID_PARAMETER is returned. Type EFI_HANDLE is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_ function description.
 
-Protocol
+Protocol 
   The numeric ID of the interface. It is the caller’s responsibility to pass in a valid GUID. For a description of valid GUID values, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "RFC 4122". Type EFI_GUID is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  function description.
 
-Interface
+Interface 
   A pointer to the interface. NULL can be used if a structure is not associated with Protocol.
 
 
@@ -2019,16 +2025,16 @@ If the disconnect succeeds, then those agents will have called the boot service 
 
 .. list-table::
    :widths: 35 70
-   :class: longtable
+   :class: longtable 
 
    * - EFI_SUCCESS
-     - The interface was removed.
+     - The interface was removed. 
    * - EFI_NOT_FOUND
-     - The interface was not found.
+     - The interface was not found.  
    * - EFI_ACCESS_DENIED
-     - The interface was not removed because the interface is still being used by a driver.
-   * - EFI_INVALID_PARAMETER
-     - *HandLe* is NULL.
+     - The interface was not removed because the interface is still being used by a driver. 
+   * - EFI_INVALID_PARAMETER 
+     - *HandLe* is NULL.   
    * - EFI_INVALID_PARAMETER
      - *ProtocoL* is NULL.
 
@@ -2036,7 +2042,7 @@ If the disconnect succeeds, then those agents will have called the boot service 
 .. _efi-boot-services-reinstallprotocolinterface:
 
 EFI_BOOT_SERVICES.ReinstallProtocolInterface()
-##############################################
+###############################################
 
 
 **Summary**
@@ -2096,24 +2102,24 @@ Finally, the boot service  `EFI_BOOT_SERVICES.ConnectController()`_  is called s
 
 .. list-table::
    :widths: 35 70
-   :class: longtable
+   :class: longtable 
 
    * - EFI_SUCCESS
      - The protocol interface was reinstalled.
    * - EFI_NOT_FOUND
-     - The OldInterface on the handle was not found.
-   * - EFI_ACCESS_DENIED
-     - The protocol interface could not be reinstalled, because OldInterface is still being used by a driver that will not release it.
+     - The OldInterface on the handle was not found.                                      
+   * - EFI_ACCESS_DENIED 
+     - The protocol interface could not be reinstalled, because OldInterface is still being used by a driver that will not release it.                                 
    * - EFI_INVALID_PARAMETER
-     - *HandLe* is NULL.
+     - *HandLe* is NULL.                        
    * - EFI_INVALID_PARAMETER
-     - *ProtocoL* is NULL.
+     - *ProtocoL* is NULL. 
 
 
-.. _efi-boot-services-registrationprotocolnotify:
+.. _efi-boot-services-registrationprotocolnotify: 
 
 EFI_BOOT_SERVICES.RegisterProtocolNotify()
-##########################################
+###########################################
 
 **Summary**
 
@@ -2140,7 +2146,7 @@ Protocol
 Event
   Event that is to be signaled whenever a protocol interface is registered for Protocol. The type EFI_EVENT is defined in the CreateEvent() function description. The same EFI_EVENT may be used for multiple protocol notify registrations.
 
-Registration
+Registration 
   A pointer to a memory location to receive the registration value. This value must be saved and used by the notification function of Event to retrieve the list of handles that have added a protocol interface of type *Protocol.*
 
 **Description**
@@ -2163,17 +2169,17 @@ Events that have been registered for protocol interface notification can be unre
    * - EFI_OUT_OF_RESOURCES
      - Space for the notification event could not be allocated.
    * - EFI_INVALID_PARAMETER
-     - *Protocol* is NULL.
+     - *Protocol* is NULL.     
    * - EFI_INVALID_PARAMETER
-     - *Event* is NULL.
+     - *Event* is NULL.  
    * - EFI_INVALID_PARAMETER
-     - *Registration* is NULL.
+     - *Registration* is NULL. 
 
 
-.. _efi-boot-services-locatehandle:
+.. _efi-boot-services-locatehandle: 
 
 EFI_BOOT_SERVICES.LocateHandle()
-################################
+#################################
 
 
 **Summary**
@@ -2196,19 +2202,19 @@ Returns an array of handles that support a specified protocol.
 
 **Parameters**
 
-SearchType
+SearchType 
   Specifies which handle(s) are to be returned. Type EFI_LOCATE_SEARCH_TYPE is defined in "Related Definitions."
 
-Protocol
+Protocol 
   Specifies the protocol to search by. This parameter is only valid if SearchType is *ByProtocol*. Type EFI_GUID is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_ function description.
 
-SearchKey
+SearchKey 
   Specifies the search key. This parameter is ignored if SearchType is *AllHandles* or *ByProtocol*. If SearchType is *ByRegisterNotify*, the parameter must be the Registration value returned by function  `EFI_BOOT_SERVICES.RegisterProtocolNotify()`_ .
 
-BufferSize
+BufferSize 
   On input, the size in bytes of Buffer. On output, the size in bytes of the array returned in*Buffer*(if the buffer was large enough) or the size, in bytes, of the buffer needed to obtain the array (if the buffer was not large enough).
 
-Buffer
+Buffer 
   The buffer in which the array is returned. Type EFI_HANDLE is defined in the InstallProtocolInterface() function description.
 
 **Related Definitions**
@@ -2225,19 +2231,20 @@ Buffer
      } EFI_LOCATE_SEARCH_TYPE;
 
 
-AllHandles
+AllHandles 
   Protocol and SearchKey are ignored and the function returns an array of every handle in the system.
 
-ByRegisterNotify
+ByRegisterNotify 
   SearchKey supplies the Registration value returned by  `EFI_BOOT_SERVICES.RegisterProtocolNotify()`_ . The function returns the next handle that is new for the registration. Only one handle is returned at a time, starting with the first, and the caller must loop until no more handles are returned. Protocol is ignored for this search type.
 
-ByProtocol
+ByProtocol 
   All handles that support Protocol are returned. SearchKey is ignored for this search type.
 
 
 **Description**
 
 The LocateHandle() function returns an array of handles that match the SearchType request. If the input value of BufferSize is too small, the function returns EFI_BUFFER_TOO_SMALL and updates BufferSize to the size of the buffer needed to obtain the array.
+
 
 
 **Status Codes Returned**
@@ -2247,11 +2254,11 @@ The LocateHandle() function returns an array of handles that match the SearchTyp
    :class: longtable
 
    * - EFI_SUCCESS
-     - The array of handles was returned.
+     - The array of handles was returned.          
    * - EFI_NOT_FOUND
-     - No handles match the search.
+     - No handles match the search.   
    * - EFI_BUFFER_TOO_SMALL
-     - The *BufferSize* is too small for the result. *BufferSize* has been updated with the size needed to complete the request.
+     - The *BufferSize* is too small for the result. *BufferSize* has been updated with the size needed to complete the request. 
    * - EFI_INVALID_PARAMETER
      - *SearchType* is not a member of EFI_LOCATE_SEARCH_TYPE.
    * - EFI_INVALID_PARAMETER
@@ -2259,7 +2266,7 @@ The LocateHandle() function returns an array of handles that match the SearchTyp
    * - EFI_INVALID_PARAMETER
      - *SearchType* is ByProtocol and *ProtocoL* is NULL.
    * - EFI_INVALID_PARAMETER
-     - One or more matches are found and *BufferSize* is NULL.
+     - One or more matches are found and *BufferSize* is NULL.   
    * - EFI_INVALID_PARAMETER
      - *BufferSize* is large enough for the result and *Buffer* is NULL.
 
@@ -2267,7 +2274,7 @@ The LocateHandle() function returns an array of handles that match the SearchTyp
 .. _efi-boot-services-handleprotocol:
 
 EFI_BOOT_SERVICES.HandleProtocol()
-##################################
+###################################
 
 **Summary**
 
@@ -2288,13 +2295,13 @@ Queries a handle to determine if it supports a specified protocol.
 
 **Parameters**
 
-Handle
-  The handle being queried. If *Handle* is NULL, then EFI_INVALID_PARAMETER is returned. Type EFI_HANDLE is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  function description.
+Handle 
+  The handle being queried. If *Handle* is NULL, then EFI_INVALID_PARAMETER is returned. Type EFI_HANDLE is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  function description. 
 
-Protocol
+Protocol 
   The published unique identifier of the protocol. It is the caller’s responsibility to pass in a valid GUID. For a description of valid GUID values, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "RFC 4122". Type EFI_GUID is defined in the InstallProtocolInterface() function description.
 
-Interface
+Interface 
   Supplies the address where a pointer to the corresponding Protocol Interface is returned. NULL will be returned in * *Interface* if a structure is not associated with *Protocol*.
 
 **Description**
@@ -2304,7 +2311,7 @@ The HandleProtocol() function queries *Handle* to determine if it supports *Prot
 
 **EFI 1.10 Extension**
 
-The HandleProtocol() function is still available for use by old EFI applications and drivers. However, all new applications and drivers should use  `EFI_BOOT_SERVICES.OpenProtocol()`_  in place of HandleProtocol(). The following code fragment shows a possible implementation of HandleProtocol() using OpenProtocol(). The variable EfiCoreImageHandle is the image handle of the EFI core.
+The HandleProtocol() function is still available for use by old EFI applications and drivers. However, all new applications and drivers should use  `EFI_BOOT_SERVICES.OpenProtocol()`_  in place of HandleProtocol(). The following code fragment shows a possible implementation of HandleProtocol() using OpenProtocol(). The variable EfiCoreImageHandle is the image handle of the EFI core.  
 
 
 .. code-block::
@@ -2338,17 +2345,17 @@ The HandleProtocol() function is still available for use by old EFI applications
    * - EFI_UNSUPPORTED
      - The device does not support the specified protocol.
    * - EFI_INVALID_PARAMETER
-     - *Handle* is NULL.
+     - *Handle* is NULL. 
    * - EFI_INVALID_PARAMETER
-     - *Protocol* is NULL.
+     - *Protocol* is NULL.   
    * - EFI_INVALID_PARAMETER
-     - *Interface* is NULL.
+     - *Interface* is NULL.  
 
 
 .. _efi-boot-services-locatedevicepath:
 
 EFI_BOOT_SERVICES.LocateDevicePath()
-####################################
+######################################
 
 
 **Summary**
@@ -2373,7 +2380,7 @@ Locates the handle to a device on the device path that supports the specified pr
 Protocol
   The protocol to search for. Type EFI_GUID is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_ function description.
 
-DevicePath
+DevicePath 
   On input, a pointer to a pointer to the device path. On output, the device path pointer is modified to point to the remaining part of the device path--that is, when the function finds the closest handle, it splits the device path into two parts, stripping off the front part, and returning the remaining portion. EFI_DEVICE_PATH_PROTOCOL is defined in  :ref:`EFI-Device-Path-Protocol` .
 
 Device
@@ -2395,13 +2402,13 @@ If the handle for *DevicePath* supports the protocol (a direct match), the resul
    :class: longtable
 
    * - EFI_SUCCESS
-     - The resulting handle was returned.
+     - The resulting handle was returned.  
    * - EFI_NOT_FOUND
-     - No handles matched the search.
+     - No handles matched the search. 
    * - EFI_INVALID_PARAMETER
-     - *Protocol* is NULL
+     - *Protocol* is NULL    
    * - EFI_INVALID_PARAMETER
-     - *DevicePath* is NULL.
+     - *DevicePath* is NULL.  
    * - EFI_INVALID_PARAMETER
      - A handle matched the search and *Device* is NULL.
 
@@ -2409,7 +2416,7 @@ If the handle for *DevicePath* supports the protocol (a direct match), the resul
 .. _efi-boot-services-openprotocol:
 
 EFI_BOOT_SERVICES.OpenProtocol()
-################################
+#################################
 
 **Summary**
 
@@ -2433,22 +2440,22 @@ Queries a handle to determine if it supports a specified protocol. If the protoc
 
 **Parameters**
 
-Handle
+Handle 
   The handle for the protocol interface that is being opened.
 
-Protocol
+Protocol 
   The published unique identifier of the protocol. It is the caller’s responsibility to pass in a valid GUID. For a description of valid GUID values, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "RFC 4122".
 
-Interface
+Interface 
   Supplies the address where a pointer to the corresponding Protocol Interface is returned. NULL will be returned in \*Interface if a structure is not associated with Protocol. This parameter is optional, and will be ignored if Attributes is EFI_OPEN_PROTOCOL_TEST_PROTOCOL.
 
-AgentHandle
+AgentHandle 
   The handle of the agent that is opening the protocol interface specified by *Protocol* and Interface. For agents that follow the UEFI *Driver Model*, this parameter is the handle that contains the EFI_DRIVER_BINDING_PROTOCOL instance that is produced by the UEFI driver that is opening the protocol interface. For UEFI applications, this is the image handle of the UEFI application that is opening the protocol interface. For applications that use HandleProtocol() to open a protocol interface, this parameter is the image handle of the EFI firmware.
 
-ControllerHandle
+ControllerHandle 
   If the agent that is opening a protocol is a driver that follows the UEFI *Driver Model*, then this parameter is the controller handle that requires the protocol interface. If the agent does not follow the UEFI *Driver Model* , then this parameter is optional and may be NULL.
 
-Attributes
+Attributes 
   The open mode of the protocol interface specified by *Handle* and *Protocol*. See "Related Definitions" for the list of legal attributes.
 
 
@@ -2480,7 +2487,7 @@ The following is the list of conditions that must be checked before this functio
 
 **Related Definitions**
 
-.. code-block::
+.. code-block:: 
 
    #define EFI_OPEN_PROTOCOL_BY_HANDLE_PROTOCOL   0x00000001
    #define EFI_OPEN_PROTOCOL_GET_PROTOCOL         0x00000002
@@ -2513,49 +2520,49 @@ The following is the list of legal values for the Attributes parameter, and how 
    :class: longtable
 
    * - EFI_SUCCESS
-     - An item was added to the open list for the protocol interface, and the protocol interface was returned in *Interface*.
-   * - EFI_INVALID_PARAMETER
-     - *Protocol* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Interface* is NULL, and Attributes is not TEST_PROTOCOL.
-   * - EFI_INVALID_PARAMETER
-     - *Handle* is NULL.
-   * - EFI_UNSUPPORTED
-     - *Handle* does not support *Protocol*.
-   * - EFI_INVALID_PARAMETER
-     - *Attributes* is not a legal value.
-   * - EFI_INVALID_PARAMETER
-     - *Attributes* is BY_CHILD_CONTROLLER and *AgentHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Attributes* is BY_DRIVER and *AgentHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Attribute* is BY_DRIVEREXCLUSIVE and *AgentHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Attributes* is EXCLUSIVE and *AgentHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Attributes* is BY_CHILD_CONTROLLER and *ControllerHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Attributes* is BY_DRIVER and *ControllerHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Attributes* is BY_DRIVEREXCLUSIVE and *ControllerHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Attributes* is BY_CHILD_CONTROLLER and *Handle* is identical to *ControllerHandle*.
-   * - EFI_ACCESS_DENIED
-     - *Attributes* is BY_DRIVER and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE or EXCLUSIVE.
-   * - EFI_ACCESS_DENIED
-     - *Attributes* is BY_DRIVEREXCLUSIVE and  there is an item on the open list with an attribute of EXCLUSIVE.
-   * - EFI_ACCESS_DENIED
-     - *Attributes* is EXCLUSIVE and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE or EXCLUSIVE.
-   * - EFI_ALREADY_STARTED
-     - *Attributes* is BY_DRIVER and there is an item on the open list with an attribute of  BY_DRIVER whose agent handle is the same as *AgentHandle*.
-   * - EFI_ACCESS_DENIED
-     - *Attributes* is BY_DRIVER and there is an item on the open list with an attribute of BY_DRIVER whose agent handle is different than *AgentHandle*.
-   * - EFI_ALREADY_STARTED
-     - *Attributes* is BY_DRIVEREXCLUSIVE and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE whose agent handle is the same as *AgentHandle*.
-   * - EFI_ACCESS_DENIED
-     - *Attributes* is BY_DRIVEREXCLUSIVE and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE whose agent handle is different than *AgentHandle*.
-   * - EFI_ACCESS_DENIED
-     - *Attributes* is BY_DRIVEREXCLSUIVE or EXCLUSIVE and there are items in the open list with an attribute of BY_DRIVER that could not be removed when :ref:`efi-boot-services-disconnectcontroller` was called for that open item.
+     - An item was added to the open list for the protocol interface, and the protocol interface was returned in *Interface*.   
+   * - EFI_INVALID_PARAMETER  
+     - *Protocol* is NULL.                        
+   * - EFI_INVALID_PARAMETER  
+     - *Interface* is NULL, and Attributes is not TEST_PROTOCOL.                           
+   * - EFI_INVALID_PARAMETER  
+     - *Handle* is NULL.                         
+   * - EFI_UNSUPPORTED        
+     - *Handle* does not support *Protocol*.           
+   * - EFI_INVALID_PARAMETER  
+     - *Attributes* is not a legal value.            
+   * - EFI_INVALID_PARAMETER  
+     - *Attributes* is BY_CHILD_CONTROLLER and *AgentHandle* is NULL.                    
+   * - EFI_INVALID_PARAMETER  
+     - *Attributes* is BY_DRIVER and *AgentHandle* is NULL.                                 
+   * - EFI_INVALID_PARAMETER  
+     - *Attribute* is BY_DRIVEREXCLUSIVE and *AgentHandle* is NULL.                     
+   * - EFI_INVALID_PARAMETER 
+     - *Attributes* is EXCLUSIVE and *AgentHandle* is NULL.                                 
+   * - EFI_INVALID_PARAMETER  
+     - *Attributes* is BY_CHILD_CONTROLLER and *ControllerHandle* is NULL.                
+   * - EFI_INVALID_PARAMETER  
+     - *Attributes* is BY_DRIVER and *ControllerHandle* is NULL.                
+   * - EFI_INVALID_PARAMETER  
+     - *Attributes* is BY_DRIVEREXCLUSIVE and *ControllerHandle* is NULL.                
+   * - EFI_INVALID_PARAMETER  
+     - *Attributes* is BY_CHILD_CONTROLLER and *Handle* is identical to *ControllerHandle*.    
+   * - EFI_ACCESS_DENIED      
+     - *Attributes* is BY_DRIVER and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE or EXCLUSIVE.      
+   * - EFI_ACCESS_DENIED      
+     - *Attributes* is BY_DRIVEREXCLUSIVE and  there is an item on the open list with an attribute of EXCLUSIVE.                  
+   * - EFI_ACCESS_DENIED      
+     - *Attributes* is EXCLUSIVE and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE or EXCLUSIVE.      
+   * - EFI_ALREADY_STARTED    
+     - *Attributes* is BY_DRIVER and there is an item on the open list with an attribute of  BY_DRIVER whose agent handle is the same as *AgentHandle*.                             
+   * - EFI_ACCESS_DENIED      
+     - *Attributes* is BY_DRIVER and there is an item on the open list with an attribute of BY_DRIVER whose agent handle is different than *AgentHandle*.                           
+   * - EFI_ALREADY_STARTED    
+     - *Attributes* is BY_DRIVEREXCLUSIVE and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE whose agent handle is the same as *AgentHandle*.    
+   * - EFI_ACCESS_DENIED      
+     - *Attributes* is BY_DRIVEREXCLUSIVE and there is an item on the open list with an attribute of BY_DRIVEREXCLUSIVE whose agent handle is different than *AgentHandle*. 
+   * - EFI_ACCESS_DENIED      
+     - *Attributes* is BY_DRIVEREXCLSUIVE or EXCLUSIVE and there are items in the open list with an attribute of BY_DRIVER that could not be removed when :ref:`efi-boot-services-disconnectcontroller` was called for that open item.              
 
 
 **Examples**
@@ -2652,17 +2659,17 @@ The following is the list of legal values for the Attributes parameter, and how 
    // EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE example
    //    Opens the XYZ I/O Protocol on ControllerHandle
    //    The driver that is opening the protocol is identified by the
-   //    Driver Binding Protocol instance This.This->DriverBindingHandle
+   //    Driver Binding Protocol instance This.This->DriverBindingHandle 
    //    identifies the agent that is opening the protocol interface, and it
    //    is opening this protocol on behalf of ControllerHandle.
    //    Possible return status codes:
-   //    EFI_SUCCESS : The protocol was opened and returned in XyzIo. If    //
+   //    EFI_SUCCESS : The protocol was opened and returned in XyzIo. If    // 
    a different driver had the XYZ I/O Protocol opened
    //       BY_DRIVER, then that driver was disconnected to
    //       allow this driver to open the XYZ I/O Protocol.
    //     EFI_UNSUPPORTED : The protocol is not present on ControllerHandle
    //     EFI_ALREADY_STARTED : The protocol is already opened by the driver
-   //    EFI_ACCESS_DENIED : The protocol is managed by a different driver that //
+   //    EFI_ACCESS_DENIED : The protocol is managed by a different driver that // 
    already has the protocol opened with an EXCLUSIVE // attribute.
    //
    Status = gBS->OpenProtocol (
@@ -2678,7 +2685,7 @@ The following is the list of legal values for the Attributes parameter, and how 
 .. _efi-boot-services-closeprotocol:
 
 EFI_BOOT_SERVICES.CloseProtocol()
-#################################
+##################################
 
 **Summary**
 
@@ -2701,16 +2708,16 @@ Closes a protocol on a handle that was opened using  `EFI_BOOT_SERVICES.OpenProt
 
 **Parameters**
 
-Handle
+Handle 
   The handle for the protocol interface that was previously opened with OpenProtocol(), and is now being closed.
 
-Protocol
+Protocol 
   The published unique identifier of the protocol. It is the caller’s responsibility to pass in a valid GUID. For a description of valid GUID values, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "RFC 4122".
 
-AgentHandle
+AgentHandle 
   The handle of the agent that is closing the protocol interface. For agents that follow the UEFI *Driver Model*, this parameter is the handle that contains the EFI_DRIVER_BINDING_PROTOCOL instance that is produced by the UEFI driver that is opening the protocol interface. For UEFI applications, this is the image handle of the UEFI application. For applications that used  `EFI_BOOT_SERVICES.HandleProtocol()`_ to open the protocol interface, this will be the image handle of the EFI firmware.
 
-ControllerHandle
+ControllerHandle 
   If the agent that opened a protocol is a driver that follows the UEFI *Driver Model*, then this parameter is the controller handle that required the protocol interface. If the agent does not follow the UEFI *Driver Model*, then this parameter is optional and may be NULL.
 
 
@@ -2732,17 +2739,17 @@ If the interface specified by *Protocol* is supported by the handle specified by
    :class: longtable
 
    * - EFI_SUCCESS
-     - The protocol instance was closed.
+     - The protocol instance was closed.           
+   * - EFI_INVALID_PARAMETER  
+     - *Handle* is NULL.                          
+   * - EFI_INVALID_PARAMETER  
+     - *AgentHandle* is NULL.                     
+   * - EFI_INVALID_PARAMETER  
+     - *ControllerHandle* is not NULL and *ControllerHandle* is NULL.    
    * - EFI_INVALID_PARAMETER
-     - *Handle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *AgentHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *ControllerHandle* is not NULL and *ControllerHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *Protocol* is NULL.
+     - *Protocol* is NULL.                        
    * - EFI_NOT_FOUND
-     - *Handle* does not support the protocol specified by *Protocol*.
+     - *Handle* does not support the protocol specified by *Protocol*.                                              
    * - EFI_NOT_FOUND
      - The protocol interface specified by *Handle* and *Protocol* is not currently open by *AgentHandle* and *ControllerHandle*.
 
@@ -2781,7 +2788,7 @@ If the interface specified by *Protocol* is supported by the handle specified by
 .. _efi-boot-services-openprotocolinformation:
 
 EFI_BOOT_SERVICES.OpenProtocolInformation()
-###########################################
+############################################
 
 
 **Summary**
@@ -2804,16 +2811,16 @@ Retrieves the list of agents that currently have a protocol interface opened.
 
 **Parameters**
 
-Handle
+Handle 
   The handle for the protocol interface that is being queried.
 
-Protocol
+Protocol 
   The published unique identifier of the protocol. It is the caller’s responsibility to pass in a valid GUID. For a description of valid GUID values, see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "RFC 4122".
 
-EntryBuffer
+EntryBuffer 
   A pointer to a buffer of open protocol information in the form of EFI_OPEN_PROTOCOL_INFORMATION_ENTRY structures. See "Related Definitions" for the declaration of this type. The buffer is allocated by this service, and it is the caller's responsibility to free this buffer when the caller no longer requires the buffer's contents.
 
-EntryCount
+EntryCount 
   A pointer to the number of entries in *EntryBuffer*.
 
 **Related Definitions**
@@ -2846,11 +2853,11 @@ If there are not enough resources available to allocate *EntryBuffer*, then EFI_
    :class: longtable
 
    * - EFI_SUCCESS
-     - The open protocol information was returned in *EntryBuffer*, and the number of entries was returned *EntryCount*.
+     - The open protocol information was returned in *EntryBuffer*, and the number of entries was returned *EntryCount*.   
    * - EFI_NOT_FOUND
-     - *Handle* does not support the protocol specified by *Protocol*.
+     - *Handle* does not support the protocol specified by *Protocol*.        
    * - EFI_OUT_OF_RESOURCES
-     - There are not enough resources available to allocate *EntryBuffer*.
+     - There are not enough resources available to allocate *EntryBuffer*.  
 
 
 **Examples**
@@ -2861,7 +2868,7 @@ See example in the  `EFI_BOOT_SERVICES.LocateHandleBuffer()`_  function descript
 .. _efi-boot-services-connectcontroller:
 
 EFI_BOOT_SERVICES.ConnectController()
-#####################################
+######################################
 
 **Summary**
 
@@ -2884,18 +2891,18 @@ Connects one or more drivers to a controller.
 
 **Parameters**
 
-ControllerHandle
+ControllerHandle 
   The handle of the controller to which driver(s) are to be connected.
 
-DriverImageHandle
+DriverImageHandle 
   A pointer to an ordered list handles that support the EFI_DRIVER_BINDING_PROTOCOL. The list is terminated by a NULL handle value. These handles are candidates for the Driver Binding Protocol(s) that will manage the controller specified by *ControllerHandle*. This is an optional parameter that may be NULL. This parameter is typically used to debug new drivers.
 
-RemainingDevicePath
+RemainingDevicePath 
   A pointer to the device path that specifies a child of the controller specified by *ControllerHandle*. This is an optional parameter that may be NULL. If it is NULL, then handles for all the children of *ControllerHandle* will be created. This parameter is passed unchanged to the :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model`  and :ref:`efi-driver-binding-protocol-start-protocols-uefi-driver-model` services of the EFI_DRIVER_BINDING_PROTOCOL attached to *ControllerHandle*.
 
   .. TODO above. Compositor changed Start() with no link to the one above. okay?
 
-Recursive
+Recursive 
   If **TRUE**, then ConnectController() is called recursively until the entire tree of controllers below the controller specified by *ControllerHandle* have been created. If **FALSE**, then the tree of controllers is only expanded one level.
 
 **Description**
@@ -2925,6 +2932,7 @@ If at least one image handle returned EFI_SUCCESS from its Start()  service, the
 If no image handles returned EFI_SUCCESS from their `Start() <Protocols%20UEFI%20Driver%20Model.htm#Start()>`__ service then EFI_NOT_FOUND is returned unless *RemainingDevicePath* is not NULL, and *RemainingDevicePath* is an **End Node**. In this special case, EFI_SUCCESS is returned because it is not an error to fail to start a child controller that is specified by an End Device Path Node.
 
 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -2932,17 +2940,17 @@ If no image handles returned EFI_SUCCESS from their `Start() <Protocols%20UEFI%2
    :class: longtable
 
    * - EFI_SUCCESS
-     - One or more drivers were connected to ControllerHandle.
+     - One or more drivers were connected to ControllerHandle.     
    * - EFI_SUCCESS
-     - No drivers were connected to ControllerHandle, but RemainingDevicePath is not NULL, and it is an End Device Path Node.
-   * - EFI_INVALID_PARAMETER
-     - *ControllerHandle* is NULL.
+     - No drivers were connected to ControllerHandle, but RemainingDevicePath is not NULL, and it is an End Device Path Node.             
+   * - EFI_INVALID_PARAMETER 
+     - *ControllerHandle* is NULL.             
    * - EFI_NOT_FOUND
-     - There are no EFI_DRIVER_BINDING_PROTOCOL instances present in the system.
+     - There are no EFI_DRIVER_BINDING_PROTOCOL instances present in the system.                                    
    * - EFI_NOT_FOUND
-     - No drivers were connected to ControllerHandle.
+     - No drivers were connected to ControllerHandle.                
    * - EFI_SECURITY_VIOLATION
-     - The user has no permission to start UEFI device drivers on the device path associated with the *ControllerHandle* or specified by the *RemainingDevicePath*.
+     - The user has no permission to start UEFI device drivers on the device path associated with the *ControllerHandle* or specified by the *RemainingDevicePath*. 
 
 
 **Examples**
@@ -3013,7 +3021,7 @@ If no image handles returned EFI_SUCCESS from their `Start() <Protocols%20UEFI%2
 
    //
    // Connect all drivers that apply to Handle and RemainingDevicePath
-   // If no drivers are connected Handle, then return EFI_NOT_FOUND
+   // If no drivers are connected Handle, then return EFI_NOT_FOUND 
    // The Recursive flag is FALSE so only one level will be expanded.
    //
    Status = gBS->ConnectController (
@@ -3031,7 +3039,7 @@ If no image handles returned EFI_SUCCESS from their `Start() <Protocols%20UEFI%2
    // Loop until RemainingDevicePath is an empty device path
    //
   } while (!IsDevicePathEnd (RemainingDevicePath));
-
+   
    //
    // A handle with DevicePath exists in the handle database
    //
@@ -3041,7 +3049,7 @@ If no image handles returned EFI_SUCCESS from their `Start() <Protocols%20UEFI%2
 .. _efi-boot-services-disconnectcontroller:
 
 EFI_BOOT_SERVICES.DisconnectController()
-########################################
+#########################################
 
 
 **Summary**
@@ -3061,15 +3069,16 @@ Disconnects one or more drivers from a controller.
       );
 
 
+
 **Parameters**
 
-ControllerHandle
+ControllerHandle 
   The handle of the controller from which driver(s) are to be disconnected.
 
-DriverImageHandle
+DriverImageHandle 
   The driver to disconnect from *ControllerHandle*. If *DriverImageHandle* is NULL, then all the drivers currently managing *ControllerHandle* are disconnected from *ControllerHandle*.
 
-ChildHandle
+ChildHandle 
   The handle of the child to destroy. If *ChildHandle* is NULL, then all the children of *ControllerHandle* are destroyed before the drivers are disconnected from *ControllerHandle*.
 
 
@@ -3080,6 +3089,7 @@ This function disconnects one or more drivers from the controller specified by *
 If *ControllerHandle* is NULL, then EFI_INVALID_PARAMETER is returned. If no drivers are managing *ControllerHandle*, then EFI_SUCCESS is returned. If *DriverImageHandle* is not NULL, and *DriverImageHandle* is *not a valid EFI_HANDLE*, then EFI_INVALID_PARAMETER is returned. If *DriverImageHandle* is not NULL, and *DriverImageHandle* is not currently managing *ControllerHandle*, then EFI_SUCCESS is returned. If *ChildHandle* is not NULL, and *ChildHandle* is *not a valid EFI_HANDLE*, then EFI_INVALID_PARAMETER is returned. If there are not enough resources available to disconnect drivers from *ControllerHandle*, then EFI_OUT_OF_RESOURCES is returned.
 
 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -3087,23 +3097,24 @@ If *ControllerHandle* is NULL, then EFI_INVALID_PARAMETER is returned. If no dri
    :class: longtable
 
    * - EFI_SUCCESS
-     - One or more drivers were disconnected from the controller.
+     - One or more drivers were disconnected from the controller.  
    * - EFI_SUCCESS
-     - On entry, no drivers are managing *ControllerHandle*.
-   * - EFI_SUCCESS
-     - *DriverImageHandle* is not NULL, and on entry *DriverImageHandle* is not managing *ControllerHandle*.
+     - On entry, no drivers are managing *ControllerHandle*.           
+   * - EFI_SUCCESS 
+     - *DriverImageHandle* is not NULL, and on entry *DriverImageHandle* is not managing *ControllerHandle*. 
    * - EFI_INVALID_PARAMETER
-     - *ControllerHandle* is NULL.
+     - *ControllerHandle* is NULL.              
    * - EFI_INVALID_PARAMETER
      - *DriverImageHandle* is not NULL, and it is not a valid EFI_HANDLE.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *ChildHandle* is not NULL, and it is not a valid EFI_HANDLE.
    * - EFI_OUT_OF_RESOURCES
-     - There are not enough resources available to disconnect any drivers from *ControllerHandle.*
+     - There are not enough resources available to disconnect any drivers from *ControllerHandle.* 
    * - EFI_DEVICE_ERROR
-     - The controller could not be disconnected because of a device error.
+     - The controller could not be disconnected because of a device error.    
    * - EFI_INVALID_PARAMETER
-     - *DriverImageHandle* does not support the EFI_DRIVER_BINDING_PROTOCOL.
+     - *DriverImageHandle* does not support the EFI_DRIVER_BINDING_PROTOCOL.   
+                                     
 
 
 **Examples**
@@ -3147,7 +3158,7 @@ If *ControllerHandle* is NULL, then EFI_INVALID_PARAMETER is returned. If no dri
 .. _efi-boot-services-protocolsperhandle:
 
 EFI_BOOT_SERVICES.ProtocolsPerHandle()
-######################################
+#######################################
 
 **Summary**
 
@@ -3175,7 +3186,7 @@ Handle
 ProtocolBuffer
   A pointer to the list of protocol interface GUID pointers that are installed on *Handle*. This buffer is allocated with a call to the Boot Service  `EFI_BOOT_SERVICES.AllocatePool()`_ . It is the caller's responsibility to call the Boot Service  `EFI_BOOT_SERVICES.FreePool()`_ when the caller no longer requires the contents of *ProtocolBuffer*.
 
-ProtocolBufferCount
+ProtocolBufferCount 
   A pointer to the number of GUID pointers present in *ProtocolBuffer*.
 
 
@@ -3192,6 +3203,7 @@ If *ProtocolBufferCount* is NULL, then EFI_INVALID_PARAMETER is returned.
 If there are not enough resources available to allocate *ProtocolBuffer*, then EFI_OUT_OF_RESOURCES is returned.
 
 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -3199,18 +3211,19 @@ If there are not enough resources available to allocate *ProtocolBuffer*, then E
    :class: longtable
 
    * - EFI_SUCCESS
-     - The list of protocol interface GUIDs installed on *Handle* was returned in *ProtocolBuffer*. The number of protocol interface GUIDs was returned in *ProtocolBufferCount*.
+     - The list of protocol interface GUIDs installed on *Handle* was returned in *ProtocolBuffer*. The number of protocol interface GUIDs was returned in *ProtocolBufferCount*.             
+   * - EFI_INVALID_PARAMETER  
+     - *Handle* is NULL.                          
    * - EFI_INVALID_PARAMETER
-     - *Handle* is NULL.
+     - *ProtocolBuffer* is NULL.                  
    * - EFI_INVALID_PARAMETER
-     - *ProtocolBuffer* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *ProtocolBufferCount* is NULL.
+     - *ProtocolBufferCount* is NULL.             
    * - EFI_OUT_OF_RESOURCES
-     - There is not enough pool memory to store the results.
+     - There is not enough pool memory to store the results.   
+                         
 
 
-**Examples**
+**Examples** 
 
 See example in the `EFI_BOOT_SERVICES.LocateHandleBuffer()`_ function description for an example on how LocateHandleBuffer(), `EFI_BOOT_SERVICES.ProtocolsPerHandle()`_ , `EFI_BOOT_SERVICES.OpenProtocol()`_ .  and `EFI_BOOT_SERVICES.OpenProtocolInformation()`_ can be used to traverse the entire handle database.
 
@@ -3218,7 +3231,7 @@ See example in the `EFI_BOOT_SERVICES.LocateHandleBuffer()`_ function descriptio
 .. _efi-boot-services-locatehandlebuffer:
 
 EFI_BOOT_SERVICES.LocateHandleBuffer()
-######################################
+#######################################
 
 **Summary**
 
@@ -3226,7 +3239,7 @@ Returns an array of handles that support the requested protocol in a buffer allo
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -3241,19 +3254,19 @@ Returns an array of handles that support the requested protocol in a buffer allo
 
 **Parameters**
 
-SearchType
+SearchType 
   Specifies which handle(s) are to be returned.
 
-Protocol
+Protocol 
   Provides the protocol to search by. This parameter is only valid for a *SearchType* of *ByProtocol*.
 
-SearchKey
+SearchKey 
   Supplies the search key depending on the *SearchType*.
 
-NoHandles
+NoHandles 
   The number of handles returned in *Buffer*.
 
-Buffer
+Buffer 
   A pointer to the buffer to return the requested array of handles that support *Protocol*. This buffer is allocated with a call to the Boot Service `EFI_BOOT_SERVICES.AllocatePool()`_ . It is the caller's responsibility to call the Boot Service `EFI_BOOT_SERVICES.FreePool()`_ when the caller no longer requires the contents of *Buffer.*
 
 
@@ -3261,15 +3274,15 @@ Buffer
 
 The LocateHandleBuffer() function returns one or more handles that match the *SearchType* request. *Buffer* is allocated from pool, and the number of entries in *Buffer* is returned in *NoHandles*. Each *SearchType* is described below:
 
-*AllHandles*
+*AllHandles* 
 
 *Protocol* and *SearchKey* are ignored and the function returns an array of every handle in the system.
 
-*ByRegisterNotify*
+*ByRegisterNotify* 
 
 *SearchKey* supplies the Registration returned by  `EFI_BOOT_SERVICES.RegisterProtocolNotify()`_ . The function returns the next handle that is new for the Registration. Only one handle is returned at a time, and the caller must loop until no more handles are returned. *Protocol* is ignored for this search type.
 
-*ByProtocol*
+*ByProtocol* 
 
 All handles that support *Protocol* are returned. *SearchKey* is ignored for this search type.
 
@@ -3282,6 +3295,7 @@ If there are no handles in the handle database that match the search criteria, t
 If there are not enough resources available to allocate *Buffer*, then EFI_OUT_OF_RESOURCES is returned.
 
 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -3289,16 +3303,16 @@ If there are not enough resources available to allocate *Buffer*, then EFI_OUT_O
    :class: longtable
 
    * - EFI_SUCCESS
-     - The array of handles was returned in *Buffer*, and the number of handles in *Buffer* was returned in *NoHandles*.
+     - The array of handles was returned in *Buffer*, and the number of handles in *Buffer* was returned in *NoHandles*.        
+   * - EFI_INVALID_PARAMETER  
+     - *NoHandles* is NULL                         
    * - EFI_INVALID_PARAMETER
-     - *NoHandles* is NULL
-   * - EFI_INVALID_PARAMETER
-     - *Buffer* is NULL
+     - *Buffer* is NULL                            
    * - EFI_NOT_FOUND
-     - No handles match the search.
+     - No handles match the search.                
    * - EFI_OUT_OF_RESOURCES
-     - There is not enough pool memory to store the matching results.
-
+     - There is not enough pool memory to store the matching results.    
+                       
 
 **Examples**
 
@@ -3311,8 +3325,8 @@ If there are not enough resources available to allocate *Buffer*, then EFI_OUT_O
    // list of protocol GUIDs attached to each handle. Then it uses OpenProtocol()
    // to get the protocol instance associated with each protocol GUID on the
    // handle. Finally, it uses OpenProtocolInformation() to retrieve the list of
-   // agents that have opened the protocol on the handle. The caller of these
-   // functions must make sure that they free the return buffers with FreePool()
+   // agents that have opened the protocol on the handle. The caller of these 
+   // functions must make sure that they free the return buffers with FreePool() 
    // when they are done.
    //
 
@@ -3348,7 +3362,7 @@ If there are not enough resources available to allocate *Buffer*, then EFI_OUT_O
             HandleBuffer[HandleIndex],
             &ProtocolGuidArray,
             &ArrayCount
-            );
+            ); 
       if (!EFI_ERROR (Status)) {
         for (ProtocolIndex = 0; ProtocolIndex < ArrayCount; ProtocolIndex++) {
          //
@@ -3400,7 +3414,7 @@ If there are not enough resources available to allocate *Buffer*, then EFI_OUT_O
 .. _efi-boot-services-locateprotocol:
 
 EFI_BOOT_SERVICES.LocateProtocol()
-##################################
+###################################
 
 **Summary**
 
@@ -3420,13 +3434,13 @@ Returns the first protocol instance that matches the given protocol.
 
 **Parameters**
 
-Protocol
+Protocol 
   Provides the protocol to search for.
 
-Registration
+Registration 
   Optional registration key returned from `EFI_BOOT_SERVICES.RegisterProtocolNotify()`_ . If *Registration* is NULL, then it is ignored.
 
-Interface
+Interface 
   On return, a pointer to the first interface that matches *Protocol* and *Registration*.
 
 
@@ -3443,23 +3457,24 @@ If *Registration* is NULL, and there are no handles in the handle database that 
 If *Registration* is not NULL, and there are no new handles for *Registration*, then EFI_NOT_FOUND is returned.
 
 
+
 **Status Codes Returned**
 
 .. list-table::
    :widths: 35 70
 
    * - EFI_SUCCESS
-     - A protocol instance matching *Protocol* was found and returned in *Interface*.
+     - A protocol instance matching *Protocol* was found and returned in *Interface*.     
    * - EFI_INVALID_PARAMETER
-     - *Interface* is NULL. *Protocol* is NULL.
+     - *Interface* is NULL. *Protocol* is NULL.              
    * - EFI_NOT_FOUND
-     - No protocol instances were found that match Protocol and *Registration*.
+     - No protocol instances were found that match Protocol and *Registration*.                  
 
 
 .. _efi-boot-services-installmultipleprotocolinterfaces:
 
 EFI_BOOT_SERVICES.InstallMultipleProtocolInterfaces()
-#####################################################
+######################################################
 
 **Summary**
 
@@ -3486,7 +3501,7 @@ Handle
 
 **Description**
 
-This function installs a set of protocol interfaces into the boot services environment. It removes arguments from the variable argument list in pairs. The first item is always a pointer to the protocol’s GUID, and the second item is always a pointer to the protocol’s interface. These pairs are used to call the boot service, see  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  to add a protocol interface to *Handle*. If *Handle* is NULL on entry, then a new handle will be allocated. The pairs of arguments are removed in order from the variable argument list until a NULL protocol GUID value is found. If any errors are generated while the protocol interfaces are being installed, then all the protocols installed prior to the error will be uninstalled with the boot service
+This function installs a set of protocol interfaces into the boot services environment. It removes arguments from the variable argument list in pairs. The first item is always a pointer to the protocol’s GUID, and the second item is always a pointer to the protocol’s interface. These pairs are used to call the boot service, see  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  to add a protocol interface to *Handle*. If *Handle* is NULL on entry, then a new handle will be allocated. The pairs of arguments are removed in order from the variable argument list until a NULL protocol GUID value is found. If any errors are generated while the protocol interfaces are being installed, then all the protocols installed prior to the error will be uninstalled with the boot service 
 
  `EFI_BOOT_SERVICES.UninstallProtocolInterface()`_ before the error is returned. The same GUID cannot be installed more than once onto the same handle.
 
@@ -3499,13 +3514,13 @@ It is illegal to have two handles in the handle database with identical device p
    :widths: 35 70
 
    * - EFI_SUCCESS
-     - All the protocol interfaces were installed.
+     - All the protocol interfaces were installed. 
    * - EFI_ALREADY_STARTED
-     - A Device Path Protocol instance was passed in that is already present in the handle database.
-   * - EFI_OUT_OF_RESOURCES
-     - There was not enough memory in pool to install all the protocols.
+     - A Device Path Protocol instance was passed in that is already present in the handle database.                                   
+   * - EFI_OUT_OF_RESOURCES   
+     - There was not enough memory in pool to install all the protocols.                  
    * - EFI_INVALID_PARAMETER
-     - *Handle* is NULL.
+     - *Handle* is NULL.                             
    * - EFI_INVALID_PARAMETER
      - *Protocol* is already installed on the handle specified by *Handle*.
 
@@ -3513,7 +3528,7 @@ It is illegal to have two handles in the handle database with identical device p
 .. _efi-boot-services-uninstallmultipleprotocolinterfaces:
 
 EFI_BOOT_SERVICES.UninstallMultipleProtocolInterfaces()
-#######################################################
+########################################################
 
 **Summary**
 
@@ -3539,7 +3554,7 @@ Handle
   … A variable argument list containing pairs of protocol GUIDs and protocol interfaces.
 
 
-**Description**
+**Description** 
 
 This function removes a set of protocol interfaces from the boot services environment. It removes arguments from the variable argument list in pairs. The first item is always a pointer to the protocol’s GUID, and the second item is always a pointer to the protocol’s interface. These pairs are used to call the boot service `EFI_BOOT_SERVICES.UninstallProtocolInterface()`_  to remove a protocol interface from Handle. The pairs of arguments are removed in order from the variable argument list until a NULL protocol GUID value is found. If all of the protocols are uninstalled from Handle, then EFI_SUCCESS is returned. If any errors are generated while the protocol interfaces are being uninstalled, then the protocols uninstalled prior to the error will be reinstalled with the boot service `EFI_BOOT_SERVICES.InstallProtocolInterface()`_ and the status code EFI_INVALID_PARAMETER is returned.
 
@@ -3549,15 +3564,15 @@ This function removes a set of protocol interfaces from the boot services enviro
    :widths: 35 70
    :class: longtable
 
-   * - EFI_SUCCESS
-     - All the protocol interfaces were removed.
+   * - EFI_SUCCESS 
+     - All the protocol interfaces were removed.   
    * - EFI_INVALID_PARAMETER
      - One of the protocol interfaces was not previously installed on Handle.
 
 
 .. _image-services:
 
-Image Services
+Image Services 
 --------------
 
 Three types of images can be loaded: UEFI applications written (:ref:`uefi-applications` , UEFI boot services drivers (:ref:`uefi-drivers`), and EFI runtime drivers (:ref:`uefi-drivers`) . A UEFI OS Loader (:ref:`uefi-os-loaders` ) is a type of UEFI application. The most significant difference between these image types is the type of memory into which they are loaded by the firmware’s loader. See the Table, below, :ref:`image-type-differences-summary` summarizes the differences between images.
@@ -3568,14 +3583,14 @@ Three types of images can be loaded: UEFI applications written (:ref:`uefi-appli
    :widths: 10 20 20 30
    :class: longtable
 
-   * -
+   * - 
      - **UEFI Application**
      - **UEFI Boot Service Driver**
      - **UEFI Runtime Driver**
    * - Description
      - A transient application that is loaded during boot services time. UEFI applications are either unloaded when they complete (see  :ref:`UEFI-Applications` , or they take responsibility for the continued operation of the system via ExitBootServices() (see :ref:`UEFI-OS-Loaders` . The UEFI applications are loaded in sequential order by the boot manager, but one UEFI application may dynamically load another.
-     - A program that is loaded into boot services memory and stays resident until boot services terminate. See :ref:`UEFI-Drivers` .
-     - A program that is loaded into runtime services memory and stays resident during runtime. The memory required for a UEFI runtime services driver must be performed in a single memory allocation, and marked as EfiRuntimeServicesData. (Note that the memory only stays resident when booting an EFI-compatible operating system. Legacy operating systems will reuse the memory.)  See :ref:`UEFI-Drivers` .
+     - A program that is loaded into boot services memory and stays resident until boot services terminate. See :ref:`UEFI-Drivers` . 
+     - A program that is loaded into runtime services memory and stays resident during runtime. The memory required for a UEFI runtime services driver must be performed in a single memory allocation, and marked as EfiRuntimeServicesData. (Note that the memory only stays resident when booting an EFI-compatible operating system. Legacy operating systems will reuse the memory.)  See :ref:`UEFI-Drivers` . 
    * - Loaded into memory type
      - EfiLoaderCode, EfiLoaderData
      - EfiBootServicesCode, EfiBootServicesData
@@ -3594,6 +3609,8 @@ Three types of images can be loaded: UEFI applications written (:ref:`uefi-appli
      - A UEFI runtime driver can only allocate runtime memory during boot services time. Due to the complexity of performing a virtual relocation for a runtime image, this driver type is discouraged unless it is absolutely required.
 
 
+
+
 Most UEFI images are loaded by the boot manager. When a UEFI application or UEFI driver is installed, the installation procedure registers itself with the boot manager for loading. However, in some cases a UEFI application or UEFI driver may want to programmatically load and start another UEFI image. This can be done with the `EFI_BOOT_SERVICES.LoadImage()`_ and `EFI_BOOT_SERVICES.StartImage()`_ interfaces. UEFI drivers may only load UEFI applications during the UEFI driver’s initialization entry point. The Table, below,  :ref:`image-functions` lists the functions that make up Image Services.
 
 
@@ -3604,26 +3621,27 @@ Most UEFI images are loaded by the boot manager. When a UEFI application or UEFI
    :class: longtable
 
    * - **Name**
-     - **Type**
-     - **Description**
+     - **Type** 
+     - **Description**                  
    * - LoadImage
      - Boot
-     - Loads an EFI image into memory.
+     - Loads an EFI image into memory.                      
    * - StartImage
      - Boot
-     - Transfers control to a loaded image’s entry point.
+     - Transfers control to a loaded image’s entry point.  
    * - UnloadImage
      - Boot
-     - Unloads an image.
+     - Unloads an image.            
    * - EFI_IMAGE_ENTRY_POINT
-     - Boot
-     - Prototype of an EFI Image’s entry point.
+     - Boot  
+     - Prototype of an EFI Image’s entry point.                 
    * - Exit
      - Boot
-     - Exits the image’s entry point.
+     - Exits the image’s entry point.                       
    * - ExitBootServices
-     - Boot
-     - Terminates boot services.
+     - Boot  
+     - Terminates boot services. 
+
 
 
 The Image boot services have been modified to take advantage of the information that is now being tracked with the `EFI_BOOT_SERVICES.OpenProtocol()`_ and `EFI_BOOT_SERVICES.CloseProtocol()`_  boot services. Since the usage of protocol interfaces is being tracked with these new boot services, it is now possible to automatically close protocol interfaces when a UEFI application or a UEFI driver is unloaded or exited.
@@ -3632,7 +3650,7 @@ The Image boot services have been modified to take advantage of the information 
 .. _efi_boot_services-loadimage:
 
 EFI_BOOT_SERVICES.LoadImage()
-#############################
+##############################
 
 **Summary**
 
@@ -3655,22 +3673,22 @@ Loads an EFI image into memory.
 
 **Parameters**
 
-BootPolicy
+BootPolicy 
   If **TRUE**, indicates that the request originates from the boot manager, and that the boot manager is attempting to load *DevicePath* as a boot selection. Ignored if *SourceBuffer* is not NULL.
 
-ParentImageHandle
+ParentImageHandle 
   The caller’s image handle. Type EFI_HANDLE is defined in the `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  function description. This field is used to initialize the *ParentHandle* field of the  :ref:`efi-loaded-image-protocol` for the image that is being loaded.
 
-DevicePath
+DevicePath 
   The *DeviceHandle* specific file path from which the image is loaded. EFI_DEVICE_PATH_PROTOCOL is defined in :ref:`EFI-Device-Path-Protocol` .
 
-SourceBuffer
+SourceBuffer 
   If not NULL, a pointer to the memory location containing a copy of the image to be loaded.
 
 SourceSize
   The size in bytes of SourceBuffer. Ignored if *SourceBuffer* is NULL.
 
-ImageHandle
+ImageHandle 
   Pointer to the returned image handle that is created when the image is  successfully loaded. Type EFI_HANDLE is defined in the InstallProtocolInterface() function description.
 
 
@@ -3718,35 +3736,35 @@ Once the image is loaded, LoadImage() installs EFI_HII_PACKAGE_LIST_PROTOCOL on 
    :class: longtable
 
    * - EFI_SUCCESS
-     - Image was loaded into memory correctly.
+     - Image was loaded into memory correctly.    
    * - EFI_NOT_FOUND
-     - Both *SourceBuffer* and *DevicePath* are NULL.
+     - Both *SourceBuffer* and *DevicePath* are NULL.                                   
+   * - EFI_INVALID_PARAMETER   
+     - One of the parameters has an invalid value.      
    * - EFI_INVALID_PARAMETER
-     - One of the parameters has an invalid value.
+     - *ImageHandle* is NULL.                  
    * - EFI_INVALID_PARAMETER
-     - *ImageHandle* is NULL.
+     - *ParentImageHandle* is NULL.            
    * - EFI_INVALID_PARAMETER
-     - *ParentImageHandle* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *ParentImageHandle* is NULL.
+     - *ParentImageHandle* is NULL.            
    * - EFI_UNSUPPORTED
-     - The image type is not supported.
+     - The image type is not supported.           
    * - EFI_OUT_OF_RESOURCES
-     - Image was not loaded due to insufficient resources.
-   * - EFI_LOAD_ERROR
-     - Image was not loaded because the image format was corrupt or not understood.
+     - Image was not loaded due to insufficient resources.  
+   * - EFI_LOAD_ERROR 
+     - Image was not loaded because the image format was corrupt or not understood.      
    * - EFI_DEVICE_ERROR
-     - Image was not loaded because the device returned a read error.
+     - Image was not loaded because the device returned a read error.                     
    * - EFI_ACCESS_DENIED
-     - Image was not loaded because the platform policy prohibits the image from being loaded. NULL is returned in *ImageHandle*.
+     - Image was not loaded because the platform policy prohibits the image from being loaded. NULL is returned in *ImageHandle*.                          
    * - EFI_SECURITY_VIOLATION
-     - Image was loaded and an *ImageHandle* was created with a valid EFI_LOADED_IMAGE_PROTOCOL. However, the current platform policy specifies that the image should not be started.
+     - Image was loaded and an *ImageHandle* was created with a valid EFI_LOADED_IMAGE_PROTOCOL. However, the current platform policy specifies that the image should not be started.              
 
 
 .. _efi-boot-services-startimage:
 
 EFI_BOOT_SERVICES.StartImage()
-##############################
+###############################
 
 **Summary**
 
@@ -3767,13 +3785,13 @@ Transfers control to a loaded image’s entry point.
 
 **Parameters**
 
-ImageHandle
+ImageHandle 
   Handle of image to be started. Type EFI_HANDLE is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_ function description.
 
 ExitDataSize
   Pointer to the size, in bytes, of *ExitData*. If *ExitData* is NULL, then this parameter is ignored and the contents of *ExitDataSize* are not modified.
 
-ExitData
+ExitData 
   Pointer to a pointer to a data buffer that includes a Null-terminated string, optionally followed by additional binary data. The string is a description that the caller may use to further indicate the reason for the image’s exit.
 
 
@@ -3789,6 +3807,7 @@ Control returns from StartImage() when the loaded image’s EFI_IMAGE_ENTRY_POIN
 To maintain compatibility with UEFI drivers that are written to the *EFI 1.02 Specification*, StartImage() must monitor the handle database before and after each image is started. If any handles are created or modified when an image is started, then  `EFI_BOOT_SERVICES.ConnectController()`_ must be called with the *Recursive parameter* set to **TRUE** for each of the newly created or modified handles before StartImage() returns.
 
 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -3796,17 +3815,17 @@ To maintain compatibility with UEFI drivers that are written to the *EFI 1.02 Sp
    :class: longtable
 
    * - EFI_INVALID_PARAMETER
-     - ImageHandle is either an invalid image handle or the image has already been initialized with StartImage
-   * - Exit code from image
-     - Exit code from image.
+     - ImageHandle is either an invalid image handle or the image has already been initialized with StartImage                
+   * - Exit code from image 
+     - Exit code from image.                      
    * - EFI_SECURITY_VIOLATION
-     - The current platform policy specifies that the image should not be started.
+     - The current platform policy specifies that the image should not be started.     
 
 
 .. _efi-boot-services-unloadimage:
 
 EFI_BOOT_SERVICES.UnloadImage()
-###############################
+################################
 
 **Summary**
 
@@ -3814,7 +3833,7 @@ Unloads an image.
 
 **Prototype**
 
-.. code-block::
+.. code-block:: 
 
    typedef
    EFI_STATUS
@@ -3825,7 +3844,7 @@ Unloads an image.
 
 **Parameters**
 
-ImageHandle
+ImageHandle 
   Handle that identifies the image to be unloaded.
 
 
@@ -3851,20 +3870,20 @@ All of the protocols that were opened by ImageHandle using the boot service  `EF
    :widths: 35 70
    :class: longtable
 
-   * - EFI_SUCCESS
-     - The image has been unloaded.
+   * - EFI_SUCCESS 
+     - The image has been unloaded.        
    * - EFI_UNSUPPORTED
-     - The image has been started, and does not support unload.
+     - The image has been started, and does not support unload.            
    * - EFI_INVALID_PARAMETER
-     - *ImageHandle* is not a valid image handle.
+     - *ImageHandle* is not a valid image handle.                             
    * - Exit code from Unload handler
-     - Exit code from the image’s unload function.
+     - Exit code from the image’s unload function.  
 
 
 .. _boot-services-efi-image-entry-point:
 
 EFI_IMAGE_ENTRY_POINT
-#####################
+######################
 
 
 **Summary**
@@ -3885,11 +3904,11 @@ This is the declaration of an EFI image entry point. This can be the entry point
 
 **Parameters**
 
-ImageHandle
+ImageHandle 
   Handle that identifies the loaded image. Type EFI_HANDLE is defined in the  `EFI_BOOT_SERVICES.InstallProtocolInterface()`_  function description.
 
-SystemTable
-  System Table for this image. Type EFI_SYSTEM_TABLE is defined in :ref:`EFI-System-Table`
+SystemTable 
+  System Table for this image. Type EFI_SYSTEM_TABLE is defined in :ref:`EFI-System-Table` 
 
 
 **Description**
@@ -3933,13 +3952,13 @@ Terminates a loaded EFI image and returns control to boot services.
 ImageHandle
   Handle that identifies the image. This parameter is passed to the image on entry.
 
-ExitStatus
+ExitStatus 
   The image’s exit code.
 
-ExitDataSize
+ExitDataSize 
   The size, in bytes, of *ExitData*. Ignored if *ExitStatus* is EFI_SUCCESS.
 
-ExitData
+ExitData 
   Pointer to a data buffer that includes a Null-terminated string, optionally followed by additional binary data. The string is a description that the caller may use to further indicate the reason for the image’s exit. *ExitData* is only valid if *ExitStatu* is something other than EFI_SUCCESS. The *ExitData* buffer must be allocated by calling  `EFI_BOOT_SERVICES.AllocatePool()`_ .
 
 
@@ -3961,6 +3980,7 @@ It is valid to call Exit() or UnloadImage() for an image that was loaded by   `E
 If *ImageHandle* is a UEFI application, then all of the protocols that were opened by *ImageHandle* using the boot service `EFI_BOOT_SERVICES.OpenProtocol()`_ are automatically closed with the boot service `EFI_BOOT_SERVICES.CloseProtocol()`_ . If *ImageHandle* is a UEFI boot service driver or UEFI runtime service driver, and *ExitStatus* is an error code, then all of the protocols that were opened by *ImageHandle* using the boot service OpenProtocol() are automatically closed with the boot service CloseProtocol(). If *ImageHandle* is a UEFI boot service driver or UEFI runtime service driver, and *ExitStatus* is not an error code, then no protocols are automatically closed by this service.
 
 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -3968,9 +3988,9 @@ If *ImageHandle* is a UEFI application, then all of the protocols that were open
    :class: longtable
 
    * - (Does not return.)
-     - Image exit. Control is returned to the StartImage() call that invoked the image specified by *ImageHandle*.
+     - Image exit. Control is returned to the StartImage() call that invoked the image specified by *ImageHandle*.                
    * - EFI_SUCCESS
-     - The image specified by *ImageHandle* was unloaded. This condition only occurs for images that have been loaded with LoadImage() but have not been started with StartImage().
+     - The image specified by *ImageHandle* was unloaded. This condition only occurs for images that have been loaded with LoadImage() but have not been started with StartImage().                       
    * - EFI_INVALID_PARAMETER
      - The image specified by *ImageHandle* has been loaded and started with LoadImage() and StartImage(), but the image is not the currently executing image.
 
@@ -3978,7 +3998,7 @@ If *ImageHandle* is a UEFI application, then all of the protocols that were open
 .. _efi-boot-services-exitbootservices:
 
 EFI_BOOT_SERVICES.ExitBootServices()
-####################################
+#####################################
 
 
 **Summary**
@@ -3989,19 +4009,20 @@ Terminates all boot services.
 
 .. code-block::
 
-   EFI_STATUS
-   (EFIAPI *EFI_EXIT_BOOT_SERVICES) (
-     IN EFI_HANDLE                       ImageHandle,
-     IN UINTN                            MapKey
+   EFI_STATUS 
+   (EFIAPI *EFI_EXIT_BOOT_SERVICES) ( 
+     IN EFI_HANDLE                       ImageHandle, 
+     IN UINTN                            MapKey 
      );
+
 
 
 **Parameters**
 
-ImageHandle
+ImageHandle 
   Handle that identifies the exiting image. Type *EFI_HANDLE* is defined in the  :ref:`Image-Execution-Information-Table` function description.
 
-MapKey
+MapKey 
   Key to the latest memory map.
 
 **Description**
@@ -4051,29 +4072,29 @@ This section contains the remaining function definitions for boot services not d
    :class: longtable
 
    * - **Name**
-     - **Type**
-     - **Description**
+     - **Type**  
+     - **Description**                  
    * - SetWatchDogTimer
-     - Boot
-     - Resets and sets a watchdog timer used during boot services time.
-   * - Stall
-     - Boot
-     - Stalls the processor.
+     - Boot  
+     - Resets and sets a watchdog timer used during boot services time.               
+   * - Stall 
+     - Boot  
+     - Stalls the processor.        
    * - CopyMem
-     - Boot
-     - Copies the contents of one buffer to another buffer.
+     - Boot  
+     - Copies the contents of one buffer to another buffer.    
    * - SetMem
      - Boot
-     - Fills a buffer with a specified value.
+     - Fills a buffer with a specified value.             
    * - GetNextMonotonicCount
-     - Boot
-     - Returns a monotonically increasing count for the platform.
+     - Boot  
+     - Returns a monotonically increasing count for the platform.                    
    * - InstallConfigurationTable
      - Boot
-     - Adds, updates, or removes a configuration table from the EFI System Table.
+     - Adds, updates, or removes a configuration table from the EFI System Table.            
    * - CalculateCrc32
      - Boot
-     - Computes and returns a 32-bit CRC for a data buffer.
+     - Computes and returns a 32-bit CRC for a data buffer. 
 
 
 The `EFI_BOOT_SERVICES.CalculateCrc32()`_ service was added because there are several places in EFI that 32-bit CRCs are used. These include the EFI System Table, the EFI Boot Services Table, the EFI Runtime Services Table, and the GUID Partition Table (GPT) structures. The CalculateCrc32() service allows new 32-bit CRCs to be computed, and existing 32-bit CRCs to be validated.
@@ -4082,7 +4103,7 @@ The `EFI_BOOT_SERVICES.CalculateCrc32()`_ service was added because there are se
 .. _efi-boot-services-setwatchdogtimer:
 
 EFI_BOOT_SERVICES.SetWatchdogTimer()
-####################################
+#####################################
 
 **Summary**
 
@@ -4105,16 +4126,16 @@ Sets the system’s watchdog timer.
 
 **Parameters**
 
-Timeout
+Timeout 
   The number of seconds to set the watchdog timer to. A value of zero disables the timer.
 
 WatchdogCode
   The numeric code to log on a watchdog timer timeout event. The firmware reserves codes 0x0000 to 0xFFFF. Loaders and operating systems may use other timeout codes.
 
-DataSize
+DataSize 
   The size, in bytes, of *WatchdogData*.
 
-WatchdogData
+WatchdogData 
   A data buffer that includes a Null-terminated string, optionally followed by additional binary data. The string is a description that the call may use to further indicate the reason to be logged with a watchdog event.
 
 
@@ -4124,7 +4145,7 @@ The SetWatchdogTimer() function sets the system’s watchdog timer.
 
 If the watchdog timer expires, the event is logged by the firmware. The system may then either reset with the Runtime Service :ref:`ResetSystem` or perform a platform specific action that must eventually cause the platform to be reset. The watchdog timer is armed before the firmware's boot manager invokes an EFI boot option. The watchdog must be set to a period of 5 minutes. The EFI Image may reset or disable the watchdog timer as needed. If control is returned to the firmware's boot manager, the watchdog timer must be disabled.
 
-The watchdog timer is only used during boot services. On successful completion of `EFI_BOOT_SERVICES.ExitBootServices()`_  the watchdog timer is disabled.
+The watchdog timer is only used during boot services. On successful completion of `EFI_BOOT_SERVICES.ExitBootServices()`_  the watchdog timer is disabled. 
 
 The accuracy of the watchdog timer is +/- 1 second from the requested Timeout.
 
@@ -4136,19 +4157,19 @@ The accuracy of the watchdog timer is +/- 1 second from the requested Timeout.
    :class: longtable
 
    * - EFI_SUCCESS
-     - The timeout has been set.
+     - The timeout has been set.                   
    * - EFI_INVALID_PARAMETER
-     - The supplied *WatchdogCode* is invalid.
+     - The supplied *WatchdogCode* is invalid.       
    * - EFI_UNSUPPORTED
-     - The system does not have a watchdog timer.
-   * - EFI_DEVICE_ERROR
+     - The system does not have a watchdog timer.  
+   * - EFI_DEVICE_ERROR 
      - The watch dog timer could not be programmed due to a hardware error.
 
 
 .. _efi-boot-services-stall:
 
 EFI_BOOT_SERVICES.Stall()
-#########################
+##########################
 
 **Summary**
 
@@ -4167,7 +4188,7 @@ Induces a fine-grained stall.
 
 **Parameters**
 
-Microseconds
+Microseconds 
   The number of microseconds to stall execution.
 
 
@@ -4182,13 +4203,13 @@ The Stall() function stalls execution on the processor for at least the requeste
    :widths: 35 70
 
    * - EFI_SUCCESS
-     - Execution was stalled at least the requested number of *Microseconds*.
+     - Execution was stalled at least the requested number of *Microseconds*. 
 
 
 .. _efi-boot-services-copymem:
 
 EFI_BOOT_SERVICES.CopyMem()
-###########################
+############################
 
 
 **Summary**
@@ -4211,13 +4232,13 @@ The *CopyMem()* function copies the contents of one buffer to another buffer.
 
 **Parameters**
 
-Destination
+Destination 
   Pointer to the destination buffer of the memory copy.
 
-Source
+Source 
   Pointer to the source buffer of the memory copy.
 
-Length
+Length 
   Number of bytes to copy from Source to Destination.
 
 
@@ -4244,7 +4265,7 @@ None.
 .. _efi-boot-services-setmem:
 
 EFI_BOOT_SERVICES.SetMem()
-##########################
+###########################
 
 **Summary**
 
@@ -4265,13 +4286,13 @@ The *SetMem()* function fills a buffer with a specified value.
 
 **Parameters**
 
-Buffer
+Buffer 
   Pointer to the buffer to fill.
 
-Size
+Size 
   Number of bytes in Buffer to fill.
 
-Value
+Value 
   Value to fill Buffer with.
 
 **Description**
@@ -4287,7 +4308,7 @@ None.
 .. _efi-boot-services-getnextmonotoniccount:
 
 EFI_BOOT_SERVICES.GetNextMonotonicCount()
-#########################################
+##########################################
 
 **Summary**
 
@@ -4307,7 +4328,7 @@ Returns a monotonically increasing count for the platform.
 
 **Parameters**
 
-Count
+Count 
   Pointer to returned value.
 
 
@@ -4328,14 +4349,14 @@ The platform’s monotonic counter is comprised of two parts: the high 32 bits a
      - The next monotonic count was returned.
    * - EFI_DEVICE_ERROR
      - The device is not functioning properly.
-   * - EFI_INVALID_PARAMETER
+   * - EFI_INVALID_PARAMETER 
      - *Count* is NULL.
 
 
 .. _efi-boot-services-installconfigurationtable:
 
 EFI_BOOT_SERVICES.InstallConfigurationTable()
-#############################################
+##############################################
 
 **Summary**
 
@@ -4388,19 +4409,19 @@ If an add, modify, or remove operation is completed, then EFI_SUCCESS is returne
    :class: longtable
 
    * - EFI_SUCCESS
-     - The (*Guid, Table*) pair was added, updated, or removed.
+     - The (*Guid, Table*) pair was added, updated, or removed.                                 
    * - EFI_INVALID_PARAMETER
-     - *Guid* is NULL.
+     - *Guid* is NULL.                            
    * - EFI_NOT_FOUND
-     - An attempt was made to delete a nonexistent entry.
+     - An attempt was made to delete a nonexistent entry.                                      
    * - EFI_OUT_OF_RESOURCES
-     - There is not enough memory available to complete the operation.
+     - There is not enough memory available to complete the operation.                    
 
 
 .. _efi-boot-services-calculatecrc32:
 
 EFI_BOOT_SERVICES.CalculateCrc32()
-##################################
+###################################
 
 
 **Summary**
@@ -4423,10 +4444,10 @@ Computes and returns a 32-bit CRC for a data buffer.
 
 **Parameters**
 
-Data
+Data 
   A pointer to the buffer on which the 32-bit CRC is to be computed.
 
-DataSize
+DataSize 
   The number of bytes in the buffer *Data*.
 
 Crc32
@@ -4450,10 +4471,10 @@ If *DataSize* is 0, then EFI_INVALID_PARAMETER is returned.
    :class: longtable
 
    * - EFI_SUCCESS
-     - The 32-bit CRC was computed for the data buffer and returned in *Crc32*.
+     - The 32-bit CRC was computed for the data buffer and returned in *Crc32*.               
    * - EFI_INVALID_PARAMETER
-     - *Data* is NULL.
+     - *Data* is NULL.                            
+   * - EFI_INVALID_PARAMETER  
+     - *Crc32* is NULL.                           
    * - EFI_INVALID_PARAMETER
-     - *Crc32* is NULL.
-   * - EFI_INVALID_PARAMETER
-     - *DataSize* is 0.
+     - *DataSize* is 0.                              

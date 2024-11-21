@@ -836,7 +836,7 @@ unable to trust the OS. By enrolling these public keys,
 authorized by the platform owner, the platform firmware
 can now check the signature of data passed by the
 operating system.
-Of course if the malicious software agent is running as
+Of course, if the malicious software agent is running as
 part of the OS, such as a rootkit, then any communication
 between the firmware and operating system still remains
 the subject of spoofing as the malicious code has access
@@ -1199,7 +1199,7 @@ DevicePath
   Image device path. The image device path typically comes from the Loaded Image Device Path Protocol installed on the image handle. If image device path cannot be determined, a simple end-of-path device node should be put in this position.
 
 Signature
-  Zero or more image signatures. If the image contained no signatures, then this field is empty.The type *WIN_CERTIFICATE* is defined in chapter 26.
+  Zero or more image signatures. If the image contained no signatures, then this field is empty. The type *WIN_CERTIFICATE* is defined in chapter 26.
 
 
 **Prototype**
@@ -1259,14 +1259,14 @@ First, this field describes the results of the firmware’s attempt to authentic
    * - *EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED*
      - The image has at least one certificate, and either:
         - An image certificate is in the forbidden database, **or**
-        - A digest of an image certifcate is in the forbidden database, **or**
+        - A digest of an image certificate is in the forbidden database, **or**
         - The image signature check failed.
    * - *EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED*
      - The image has at least one certificate, and either:
-        - An image certifcate is in authroized database.
+        - An image certificate is in authroized database.
         - The image digest is in the authorized database.
    * - *EFI_IMAGE_EXECUTION_AUTH_SIG_NOT_FOUND*
-     - The image has at least one certifcate, and:
+     - The image has at least one certificate, and:
         - the image certificate is not found in the authorized database, **and**
         - the image digest is not in the authorized database.
    * - *EFI_IMAGE_EXECUTION_AUTH_SIG_FOUND*

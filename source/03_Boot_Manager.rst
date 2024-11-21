@@ -9,7 +9,7 @@ The platform firmware may also implement value added features in the boot manage
 
 The boot sequence for UEFI consists of the following:
 
-*   The boot order list is read from a globally defined NVRAM variable. Modifications to this variable are only guaranteed to take effect after the next platform reset. The boot order list  defines a list of NVRAM variables that contain information about what is to be booted. Each NVRAM variable defines a name for the boot option that can be displayed to a user.
+*   The boot order list is read from a globally defined NVRAM variable. Modifications to this variable are only guaranteed to take effect after the next platform reset. The boot order list defines a list of NVRAM variables that contain information about what is to be booted. Each NVRAM variable defines a name for the boot option that can be displayed to a user.
 
 *   The variable also contains a pointer to the hardware device and to a file on that hardware device that contains the UEFI image to be loaded.
 

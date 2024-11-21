@@ -1011,10 +1011,10 @@ ProtocolVersion
   The version of this *EFI_KMS_PROTOCOL* structure. This must be set to 0x00020040 for the initial version of this protocol.
 
 ServiceId
-  Optional GUID used to identify a specific KMS. This GUID may be supplied by the provider, by the implementation, or may be null. If it is null, then the*ServiceName* must not be null.
+  Optional GUID used to identify a specific KMS. This GUID may be supplied by the provider, by the implementation, or may be null. If it is null, then the *ServiceName* must not be null.
 
 ServiceName   
-  Optional pointer to a unicode string which may be used to identify the KMS or provide other information about the supplier.
+  Optional pointer to a Unicode string which may be used to identify the KMS or provide other information about the supplier.
 
 ServiceVersion
   Optional 32-bit value which may be used to indicate the version of the KMS provided by the supplier.

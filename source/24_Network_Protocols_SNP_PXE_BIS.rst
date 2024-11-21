@@ -205,13 +205,13 @@ MacAddressChangeable
   **TRUE** if the HW MAC address can be changed.
 
 MultipleTxSupported
-  **TRUE** if the network interface can transmit more than one  packet at a time.
+  **TRUE** if the network interface can transmit more than one packet at a time.
 
 MediaPresentSupported
   **TRUE** if the presence of media can be determined; otherwise **FALSE**. If **FALSE**, *MediaPresent* cannot be used.
 
 MediaPresent
-  **TRUE** if media are connected to the network interface; othrwise **FALSE**. This field shows the media present status as of the most recent *GetStatus()* call.
+  **TRUE** if media are connected to the network interface; otherwise **FALSE**. This field shows the media present status as of the most recent *GetStatus()* call.
 
 .. code-block::
 
@@ -3380,7 +3380,7 @@ Callback function that is invoked when the PXE Base Code Protocol is about to tr
 **Parameters**
 
 This
-  Pointer to the  See :ref:`efi-pxe-base-code-protocol`  instance.
+  Pointer to the See :ref:`efi-pxe-base-code-protocol` instance.
 
 Function
   The PXE Base Code Protocol function that is waiting for an event.
@@ -3392,7 +3392,7 @@ PacketLen
   The length, in bytes, of *Packet*. This field will have a value of zero if this is a wait for receive event.
 
 Packet
-  If *Received* is **TRUE**, a pointer to the packet that was just received; otherwise a pointer to the packet that is about to be transmitted. This field will be NULL if this is not a packet event.
+  If *Received* is **TRUE**, a pointer to the packet that was just received; otherwise, a pointer to the packet that is about to be transmitted. This field will be NULL if this is not a packet event.
 
 
 **Related Definitions**
@@ -4104,7 +4104,7 @@ interoperable values to use.
 
 This function retrieves a list of digital certificate identifier, digital signature algorithm, hash algorithm, and key-length combinations that the platform supports. The list is an array of (certificate id, algorithm id, key length) triples, where the certificate id is derived from the platform’s Boot Object Authorization Certificate as described in the Related Definition for *BIS_CERT_ID* above, the algorithm id represents the combination of signature algorithm and hash algorithm, and the key length is expressed in bits. The number of array elements can be computed using the *Length* field of the retrieved *EFI_BIS_DATA**. 
 
-The retrieved list is in order of preference. A digital signature algorithm for which the platform has a currently configured Boot Object Authorization Certificate is preferred over any digital signature algorithm for which there is not a currently configured Boot Object Authorization Certificate. Thus the first element in the list has a *CertificateID* representing a Boot Object Authorization Certificate if the platform has one configured. Otherwise the *CertificateID* of the first element in the list is one of the reserved values representing a digital signature algorithm.
+The retrieved list is in order of preference. A digital signature algorithm for which the platform has a currently configured Boot Object Authorization Certificate is preferred over any digital signature algorithm for which there is not a currently configured Boot Object Authorization Certificate. Thus the first element in the list has a *CertificateID* representing a Boot Object Authorization Certificate if the platform has one configured. Otherwise, the *CertificateID* of the first element in the list is one of the reserved values representing a digital signature algorithm.
 
 
 **Status Codes Returned**
@@ -5043,7 +5043,7 @@ The following RFC documents documents should be consulted for network message de
 Concept configuration for a typical HTTP Bootscenario
 #####################################################
 
-HTTP Boot is client-server communication based application. It combines the DHCP, DNS, and HTTP protocols to provide the capability for system deployment and configuration over the network. This new capability can be utilized as a higher-performance replacement for tftp-based PXE boot
+HTTP Boot is client-server communication-based application. It combines the DHCP, DNS, and HTTP protocols to provide the capability for system deployment and configuration over the network. This new capability can be utilized as a higher-performance replacement for tftp-based PXE boot
 methods of network deployment.
 
 
@@ -5117,7 +5117,7 @@ Protocol Layout for UEFI HTTP Boot Clientconcept configuration for a typical HTT
 
 This figure illustrates the UEFI network layers related to how the HTTP Boot works. 
 
-The HTTP Boot driver is layered on top of a UEFI Network stack implementation. It consumes DHCP service to do the Boot service discovery, and DNS service to do domain name resolution if needed. It also consumes HTTP serviced to retrieve images from the HTTP server. The functionality needed in the HTTP Boot scenario is limited to client initiated requests to download the boot image. 
+The HTTP Boot driver is layered on top of a UEFI Network stack implementation. It consumes DHCP service to do the Boot service discovery, and DNS service to do domain name resolution if needed. It also consumes HTTP serviced to retrieve images from the HTTP server. The functionality needed in the HTTP Boot scenario is limited to client-initiated requests to download the boot image. 
 
 TLS is consumed if HTTPS functionality is needed. The TLS design is covered in :ref:`efi-tls-protocol`. 
 
@@ -5340,8 +5340,8 @@ The server acknowledges the IP address by sending DHCP ACK packet to the client.
 
 .. _message-exchange-between-uefi-client-and-dhcp-server-not-using-dhcp-client-extensions:
 
-Message exchange between UEFI Client and DHCPserver not using DHCP Client Extensions
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+Message exchange between UEFI Client and DHCP server not using DHCP Client Extensions
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 In a home environment, because the Boot URI Information will not be provided by the DHCP Offers, we need other channels to provide this information. The implementation suggestion is provisioning this information by OEM or input by end user through Setup Options, henceforth, the UEFI Boot Client already know the Boot URI before contacting the DHCP server. 
 
@@ -5368,20 +5368,20 @@ In the HTTP Boot scenario, HTTP GET message is used to get image from the Web se
 
 .. _concept-of-message-exchange-in-http-boot-scenario-ipv6:
 
-Concept of Message Exchange in HTTP Bootscenario (IPv6)
-#######################################################
+Concept of Message Exchange in HTTP Boot scenario (IPv6)
+#########################################################
 
 
 .. _message-exchange-between-efi-client-and-dhcpv6-server-with-dhcp-client-extensions:
 
-Message exchange between EFI Client andDHCPv6 server with DHCP Client extensions
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+Message exchange between EFI Client and DHCPv6 server with DHCP Client extensions
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$%%$$$$$
 
 
 .. _client-multicast-a-dhcpv6-solicit-message-to-the-standard-dhcpv6-port-547:
 
-Client multicast a DHCPv6 Solicit messageto the standard DHCPv6 port (547)
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Client multicast a DHCPv6 Solicit message to the standard DHCPv6 port (547)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Besides the options required for address auto-configuration, option field in this packet also contains the following:
 
@@ -5407,7 +5407,7 @@ Besides the options required for address auto-configuration, option field in thi
 
 .. _server-unicast-dhcpv6-advertisement-to-the-client-to-the-dhcpv6-port-546:
 
-Server unicast DHCPv6 Advertisement to theClient to the DHCPv6 port (546)
+Server unicast DHCPv6 Advertisement to the Client to the DHCPv6 port (546)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
@@ -5435,14 +5435,14 @@ This packet is the same with the DHCPv6 Solicit packet except for the message ty
 
 .. _server-unicast-the-dhcpv6-reply-to-acknowledge-the-client-ip-address-for-the-uefi-http-client:
 
-Server unicast the DHCPv6 Reply toacknowledge the Client IP address for the UEFI HTTPClient
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Server unicast the DHCPv6 Reply to acknowledge the Client IP address for the UEFI HTTP Client
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 .. _message-exchange-between-uefi-client-and-dhcpv6-server-not-using-dhcp-client-extensions:
 
-Message exchange between UEFI Client andDHCPv6 server not using DHCP Client Extensions
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+Message exchange between UEFI Client and DHCPv6 server not using DHCP Client Extensions
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 In a home environment, the Boot URI Information will not be provided by the DHCPv6 Offers, we need other channels to provide this information. Like what is described in :ref:`Message-exchange-between-UEFI-Client-and-DHCP-server-not-using-DHCP-Client-Extensions` , the implementation suggestion is provisioning this information by OEM or input by end user through Setup Options, henceforth, the UEFI Boot Client already know the Boot URI before contacting the DHCP server. 
 
@@ -5453,8 +5453,8 @@ In the case of a home environment without a DHCPv6 server, the above message exc
 
 .. _message-exchange-between-uefi-client-and-dns6-server:
 
-Message exchange between UEFI Client and DNS6server
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+Message exchange between UEFI Client and DNS6 server
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The DNS Query/Reply for domain name resolution is the same process as described in  See `Message in DNS Query/Reply`_.
 
@@ -5599,10 +5599,10 @@ HttpBootDhcp6
   *Data* points to a DHCP6 packet which is about to be transmit or has received.
 
 HttpBootHttpRequest 
-  *Data* points to an EFI_HTTP_MESSAGE structure, which contians a HTTP request message to be transmitted.
+  *Data* points to an EFI_HTTP_MESSAGE structure, which contains a HTTP request message to be transmitted.
 
 HttpBootHttpResponse
-  *Data* points to an EFI_HTTP_MESSAGE structure, which contians a received HTTP response message.
+  *Data* points to an EFI_HTTP_MESSAGE structure, which contains a received HTTP response message.
 
 HttpBootHttpEntityBody
   Part of the entity body has been received from the HTTP server. *Data* points to the buffer of the entity body data.

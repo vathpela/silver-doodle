@@ -236,9 +236,9 @@ The UEFI *Driver Model* has the following goals:
 -   *Flexible* — The UEFI *Driver Model* must support the ability to enumerate all the devices, or to enumerate only those devices required to boot the required OS. The minimum device enumeration provides support for more rapid boot capability, and the full device enumeration provides the ability to perform OS installations, system maintenance, or system diagnostics on any boot device present in the system. 
 -   *Extensible* — The UEFI *Driver Model* must be able to extend to future bus types as they are defined.
 -   *Portable* — Drivers written to the UEFI *Driver Model* processor architectures.
--   *Interoperable* — Drivers must coexist with other drivers and system firmware and must do so without generating resource  conflicts.
+-   *Interoperable* — Drivers must coexist with other drivers and system firmware and must do so without generating resource conflicts.
 -   *Describe complex bus hierarchies* — The UEFI *Driver Model* must be able to describe a variety of bus topologies from very simple single bus platforms to very complex platforms containing many buses of various types.
--   *Small driver footprint* — The size of executables produced by the UEFI *Driver Model* must be minimized to reduce the  overall platform cost. While flexibility and extensibility are goals, the additional overhead required to support these must be kept to a minimum to prevent the size of firmware components from becoming unmanageable.
+-   *Small driver footprint* — The size of executables produced by the UEFI *Driver Model* must be minimized to reduce the overall platform cost. While flexibility and extensibility are goals, the additional overhead required to support these must be kept to a minimum to prevent the size of firmware components from becoming unmanageable.
 -   *Address legacy option rom issues* — The UEFI *Driver Model* must directly address and solve the constraints and limitations of legacy option ROMs. Specifically, it must be possible to build add-in cards that support both UEFI drivers and legacy option ROMs, where such cards can execute in both legacy BIOS systems and UEFI-conforming platforms, without modifications to the code carried on the card. The solution must provide an evolutionary path to migrate from legacy option ROMs driver to UEFI drivers.
 
 

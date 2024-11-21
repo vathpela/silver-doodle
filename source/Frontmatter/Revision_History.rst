@@ -43,6 +43,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2475 - Typo in the EFI_TABLE_HEADER "HeaderSize" field description | :numref:`efi-table-header`
    2.11 | 2476 - Correct the section header for EFI_CC_MEASUREMENT_PROTOCOL.GetEventLog | :numref:`efi_cc_measurement_protocol-geteventlog`
    2.11 | 2480 - Deprecate CryptoIndications variables | Modified :numref:`globally-defined-variables`, and removed Section 32.5 Firmware/OS Crypto Algorithm Exchange
+   2.11 | 2483 - Collection of Non-Functional Fixes | Various content and references in spec
    
 
 **Changes in previous releases**
@@ -74,6 +75,7 @@ Many people have contributed to the contents of this specification, including th
    2.10A | 2447 - Undefined behavior of SetVariable(EFI_VARIABLE_APPEND_WRITE) for non-existent variable | :numref:`setvariable`
    2.10A | 2455 - Precedence of return codes for QueryVariableInfo | :numref:`queryvariableinfo`
    2.10A | 2456 - Remove deprecated content | various content and references in spec
+   2.10A | 2462 - Arm CPER Processor Error Type values defined incorrectly | :numref:`arm-processor-error-information-structure`
    2.10 | 2205 - Enabling SHA-384/SHA-512 signing scheme for Authenticated Variables | :numref:`using-the-efi-variable-authentication-2-descriptor`
    2.10 | 2207 - EFI_SECURITY_VIOLATION can't be returned by EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImage() | :numref:`efi-firmware-management-protocol-getimage`
    2.10 | 2217 - Device Authentication Signature Database | :numref:`globally-defined-variables`, :numref:`signature-database`, :numref:`device-authentication`, :numref:`uefi-device-signature-variable-guid-and-variable-name`

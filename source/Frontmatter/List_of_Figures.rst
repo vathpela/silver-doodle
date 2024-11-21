@@ -4,7 +4,7 @@
    -----------------
 
 .. only:: latex
-   
+
    **List of Figures**
 
 
@@ -247,7 +247,7 @@
 
 :numref:`creating-a-digital-signature` :ref:`creating-a-digital-signature`
 
-:numref:`veriying-a-digital-signature` :ref:`veriying-a-digital-signature`
+:numref:`verifying-a-digital-signature` :ref:`verifying-a-digital-signature`
 
 :numref:`embedded-digital-certificates` :ref:`embedded-digital-certificates`
 

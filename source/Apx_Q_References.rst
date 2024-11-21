@@ -1,7 +1,7 @@
 .. _appendix-q-references:
 
 References
-============
+==========
 
 
 .. _related-information_references:
@@ -13,7 +13,7 @@ The following publications and sources of information may be useful to you or ar
 
 -  "8802.1x Port-based access control" at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "802.1X-2004, *IEEE Standard for Local and Metropolitan Area Networks Port-Based Network Access Control* " at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* . 
+-  "802.1X-2004, *IEEE Standard for Local and Metropolitan Area Networks Port-Based Network Access Control* " at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
 -  "AMD64 Architecture Programmer’s Manual" at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
@@ -53,7 +53,7 @@ The following publications and sources of information may be useful to you or ar
 
 -   *File Verification Using CRC* , Mark R. Nelson, Dr. Dobbs, May 1994
 
--   *HTML: The Definitive Guide* , 2nd Edition, Chuck Musciano and Bill Kennedy, O’Reilly and Associates, Inc., 1997, ISBN: 1-56592-235-2.
+-   *HTML: The Definitive Guide* , 2nd Edition, Chuck Musciano and Bill Kennedy, O'Reilly and Associates, Inc., 1997, ISBN: 1-56592-235-2.
 
 -  " *IEEE Standard for Local and metropolitan area networks: Virtual Bridged Local Area Networks, IEEE Std 802.1Q* - 2005" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
@@ -85,7 +85,7 @@ The following publications and sources of information may be useful to you or ar
 
 -  ITU-T Rec. V.42, *Error-Correcting Procedures for DCEs using asynchronous-to-synchronous conversion* , October, 1996
 
--   *JavaScript: The Definitive Guide* , 3rd Edition, David Flanagan, O’Reilly and Associates, Inc., 1998, ISBN: 1-56592-392-8.
+-   *JavaScript: The Definitive Guide* , 3rd Edition, David Flanagan, O'Reilly and Associates, Inc., 1998, ISBN: 1-56592-392-8.
 
 -   *JavaScript: The Complete Reference* , Thomas Powell & Fritz Schneider (McGraw-Hill/ Osborne, Emeryville California, 2004)
 
@@ -241,7 +241,7 @@ The following publications and sources of information may be useful to you or ar
 
 -  "The Unicode Standard, Version 5.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "Universal Serial Bus PC Legacy Compatibility Specification, Version 0.9," heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* . 
+-  "Universal Serial Bus PC Legacy Compatibility Specification, Version 0.9," heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
 -  "Universal Serial Bus Specification, Revision 2.0" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
@@ -254,7 +254,7 @@ The following publications and sources of information may be useful to you or ar
 Prerequisite Specifications
 ---------------------------
 
-In general, this specification requires that functionality defined in a number of other existing specifications be present on a system that implements this specification. This specification requires that those specifications be implemented at least to the extent that all the required elements are present. 
+In general, this specification requires that functionality defined in a number of other existing specifications be present on a system that implements this specification. This specification requires that those specifications be implemented at least to the extent that all the required elements are present.
 
 This specification prescribes the use and extension of previously established industry specification tables whenever possible. The trend to remove runtime call-based interfaces is well documented. The ACPI (Advanced Configuration and Power Interface) specification is an example of new and innovative firmware technologies that were designed on the premise that OS developers prefer to minimize runtime calls into firmware. ACPI focuses on no runtime calls to the BIOS.
 
@@ -270,9 +270,9 @@ The interface defined by the Advanced Configuration and Power Interface (ACPI) S
 Additional Considerations for Itanium-BasedPlatforms
 ####################################################
 
-Any information or service that is available in Itanium architecture firmware specifications supercedes any requirement in the common supported 32-bit and Itanium architecture specifications listed above. The Itanium architecture firmware specifications (currently the Itanium® System Abstraction Layer Specification and portions of the Intel® Itanium® Architecture Software Developer’s Manual, volumes 1-3) define the baseline functionality required for all Itanium architecture platforms. The major addition that UEFI makes to these Itanium architecture firmware specifications is that it defines a boot infrastructure and a set of services that constitute a common platform definition for high-volume Itanium architecture-based systems to implement based on the more generalized Itanium architecture firmware specifications. 
+Any information or service that is available in Itanium architecture firmware specifications supercedes any requirement in the common supported 32-bit and Itanium architecture specifications listed above. The Itanium architecture firmware specifications (currently the Itanium® System Abstraction Layer Specification and portions of the Intel® Itanium® Architecture Software Developer’s Manual, volumes 1-3) define the baseline functionality required for all Itanium architecture platforms. The major addition that UEFI makes to these Itanium architecture firmware specifications is that it defines a boot infrastructure and a set of services that constitute a common platform definition for high-volume Itanium architecture-based systems to implement based on the more generalized Itanium architecture firmware specifications.
 
-The following specifications are the required Intel Itanium architecture specifications for all Itanium architecture-based platforms: 
+The following specifications are the required Intel Itanium architecture specifications for all Itanium architecture-based platforms:
 
 -  "Itanium® System Abstraction Layer Specification" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 

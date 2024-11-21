@@ -2,12 +2,11 @@
 .. _appendix-j-efi-byte-code-virtual-machine-opcode-list-apx-j-efi-byte-code-virtual-machine-opcode-list:
 
 EFI Byte Code Virtual Machine Opcode List
-===========================================
+=========================================
 
 The following table lists the opcodes for EBC instructions. Note that opcodes only require 6 bits of the opcode byte of EBC instructions. The other two bits are used for other encodings that are dependent on the particular instruction.
 
 .. _ebc-virtual-machine-opcode-summary-efi-byte-code-virtual-machine-opcode-list:
-
 
 
 .. list-table:: EBC Virtual Machine Opcode Summary
@@ -19,11 +18,11 @@ The following table lists the opcodes for EBC instructions. Note that opcodes on
    * - 0x00
      - :ref:`break-efi-byte-code-virtual-machine` [break code]
    * - 0x01
-     - :ref:`jmp-efi-byte-code-virtual-machine` \ 32{cs {@}R1 {Immed32 
+     - :ref:`jmp-efi-byte-code-virtual-machine` \ 32{cs {@}R1 {Immed32
    * - 0x02
      - :ref:`jmp8-efi-byte-code-virtual-machine` \ {cs Immed8
    * - 0x03
-     - :ref:`call-efi-byte-code-virtual-machine` \ 32{EX}{a} {@}R1 {Immed32 
+     - :ref:`call-efi-byte-code-virtual-machine` \ 32{EX}{a} {@}R1 {Immed32
    * - 0x04
      - :ref:`ret-efi-byte-code-virtual-machine`
    * - 0x05
@@ -144,7 +143,5 @@ The following table lists the opcodes for EBC instructions. Note that opcodes on
      - Reserved
    * - 0x3F
      - Reserved
-
-
 
 

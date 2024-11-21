@@ -3,7 +3,7 @@
 .. _network-protocols-arp-dhcp-dns-http-and-rest:
 
 Network Protocols — ARP, DHCP, DNS, HTTP and REST
-==================================================
+=================================================
 
 
 .. _arp-protocol:
@@ -22,7 +22,7 @@ ARP provides a generic implementation of the Address Resolution Protocol that is
 .. _efi-arp-service-binding-protocol:
 
 EFI_ARP_SERVICE_BINDING_PROTOCOL
-#################################
+################################
 
 
 **Summary**
@@ -43,25 +43,25 @@ The EFI Service Binding Protocol in  :ref:`efi-services-binding` defines the gen
 
 **Description**
 
-A network application (or driver) that requires network address resolution can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a ARPSBP GUID. Each device with a published ARPSBP GUID supports ARP and may be available for use. 
+A network application (or driver) that requires network address resolution can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a ARPSBP GUID. Each device with a published ARPSBP GUID supports ARP and may be available for use.
 
-After a successful call to the *EFI_ARP* *_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child ARP driver instance is in an unconfigured state; it is not ready to resolve addresses. 
+After a successful call to the *EFI_ARP* *_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child ARP driver instance is in an unconfigured state; it is not ready to resolve addresses.
 
-All child ARP driver instances that are created by one *EFI_ARP* *_SERVICE_BINDING_PROTOCOL* instance will share an ARP cache to improve efficiency. 
+All child ARP driver instances that are created by one *EFI_ARP* *_SERVICE_BINDING_PROTOCOL* instance will share an ARP cache to improve efficiency.
 
-Before a network application terminates execution, every successful call to the 
+Before a network application terminates execution, every successful call to the
 
-| *EFI_ARP* *_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the 
-| *EFI_ARP* *_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
-| 
+| *EFI_ARP* *_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the
+| *EFI_ARP* *_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
+|
 
-**NOTE**: *All the network addresses that are described in* EFI_ARP_PROTOCOL *are stored in network byte order. Both incoming and outgoing ARP packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*. 
+**NOTE**: *All the network addresses that are described in* EFI_ARP_PROTOCOL *are stored in network byte order. Both incoming and outgoing ARP packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*.
 
 
 .. _efi-arp-protocol:
 
 EFI_ARP_PROTOCOL
-#################
+################
 
 
 **Summary**
@@ -91,7 +91,7 @@ network hardware addresses.
      EFI_ARP_FLUSH          Flush;
      EFI_ARP_REQUEST        Request;
      EFI_ARP_CANCEL         Cancel;
-   }   EFI_ARP_PROTOCOL; 
+   }   EFI_ARP_PROTOCOL;
 
 
 **Parameters**
@@ -100,7 +100,7 @@ Configure
  Adds a new station address (protocol type and network address) to the ARP cache. See the *Configure()* function description.
 
 Add
- Manually inserts an entry to the ARP cache for administrative purpose. See the *Add()* function description. 
+ Manually inserts an entry to the ARP cache for administrative purpose. See the *Add()* function description.
 
 Find
  Locates one or more entries in the ARP cache. See the *Find()* function description.
@@ -128,7 +128,7 @@ The *EFI_ARP* *_PROTOCOL* defines a set of generic ARP services that can be used
 .. _efi-arp-protocol-configure:
 
 EFI_ARP_PROTOCOL.Configure()
-#############################
+############################
 
 
 **Summary**
@@ -138,13 +138,13 @@ Assigns a station address (protocol type and network address) to this instance o
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ARP_CONFIGURE) (  
-     IN EFI_ARP_PROTOCOL          *This,  
-     IN EFI_ARP_CONFIG_DATA       *ConfigData OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ARP_CONFIGURE) (
+     IN EFI_ARP_PROTOCOL          *This,
+     IN EFI_ARP_CONFIG_DATA       *ConfigData OPTIONAL
      );
 
 
@@ -159,15 +159,15 @@ ConfigData
 
 **Description**
 
-The *Configure()* function is used to assign a station address to the ARP cache for this instance of the ARP driver. Each ARP instance has one station address. The *EFI_ARP* *_PROTOCOL* driver will respond to ARP requests that match this registered station address. A call to *Configure()* with the *ConfigData* field set to **NULL** will reset this ARP instance. 
+The *Configure()* function is used to assign a station address to the ARP cache for this instance of the ARP driver. Each ARP instance has one station address. The *EFI_ARP* *_PROTOCOL* driver will respond to ARP requests that match this registered station address. A call to *Configure()* with the *ConfigData* field set to **NULL** will reset this ARP instance.
 
 Once a protocol type and station address have been assigned to this ARP instance, all the following ARP functions will use this information. Attempting to change the protocol type or station address to a configured ARP instance will result in errors.
 
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    //****************************************************
    // EFI_ARP_CONFIG_DATA
    //****************************************************
@@ -209,7 +209,7 @@ RetryTimeOut
      - The new station address was successfully registered.
    * - EFI_INVALID_PARAMETER
      - | • One or more of the following conditions is **TRUE**:
-       | • *This* is **NULL**. 
+       | • *This* is **NULL**.
        | • *SwAddressLength* is zero when *ConfigData* is not **NULL**.
        | • *StationAddress* is **NULL** when *ConfigData* is not **NULL**.
    * - EFI_ACCESS_DENIED
@@ -221,7 +221,7 @@ RetryTimeOut
 .. _efi-arp-protocol-add:
 
 EFI_ARP_PROTOCOL.Add()
-#######################
+######################
 
 
 **Summary**
@@ -231,17 +231,17 @@ Inserts an entry to the ARP cache.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ARP_ADD) (  
-     IN EFI_ARP_PROTOCOL      *This,  
-     IN BOOLEAN               DenyFlag,  
-     IN VOID                  *TargetSwAddress OPTIONAL,  
-     IN VOID                  *TargetHwAddress OPTIONAL,  
-     IN UINT32                TimeoutValue,  
-     IN BOOLEAN               Overwrite  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ARP_ADD) (
+     IN EFI_ARP_PROTOCOL      *This,
+     IN BOOLEAN               DenyFlag,
+     IN VOID                  *TargetSwAddress OPTIONAL,
+     IN VOID                  *TargetHwAddress OPTIONAL,
+     IN UINT32                TimeoutValue,
+     IN BOOLEAN               Overwrite
      );
 
 
@@ -251,7 +251,7 @@ This
  A pointer to the *EFI_ARP* *_PROTOCOL* instance..
 
 DenyFlag
- | Set to **TRUE** if this entry is a "deny" entry. 
+ | Set to **TRUE** if this entry is a "deny" entry.
  | Set to **FALSE** if this entry is a "normal" entry.
 
 TargetSwAddress
@@ -264,25 +264,25 @@ TimeoutValue
  Time in 100-ns units that this entry will remain in the ARP cache. A value of zero means that the entry is permanent. A nonzero value will override the one given by *Configure()* if the entry to be added is dynamic entry.
 
 Overwrite
- | If **TRUE,** the matching cache entry will be overwritten with the supplied parameters. 
- | If **FALSE,** *EFI_ACCESS_DENIED* is returned if the corresponding cache entry already exists.  
+ | If **TRUE,** the matching cache entry will be overwritten with the supplied parameters.
+ | If **FALSE,** *EFI_ACCESS_DENIED* is returned if the corresponding cache entry already exists.
 
 **Description**
 
-The *Add()* function is used to insert entries into the ARP cache. 
+The *Add()* function is used to insert entries into the ARP cache.
 
-ARP cache entries are typically inserted and updated by network protocol drivers as network traffic is processed. Most ARP cache entries will time out and be deleted if the network traffic stops. ARP cache entries that were inserted by the *Add()* function may be static (will not time out) or dynamic (will time out). 
+ARP cache entries are typically inserted and updated by network protocol drivers as network traffic is processed. Most ARP cache entries will time out and be deleted if the network traffic stops. ARP cache entries that were inserted by the *Add()* function may be static (will not time out) or dynamic (will time out).
 
-Default ARP cache timeout values are not covered in most network protocol specifications (although RFC 1122 comes pretty close) and will only be discussed in general in this specification. The timeout values that are used in the EFI Sample Implementation should be used only as a guideline. Final product implementations of the EFI network stack should be tuned for their expected network environments. 
+Default ARP cache timeout values are not covered in most network protocol specifications (although RFC 1122 comes pretty close) and will only be discussed in general in this specification. The timeout values that are used in the EFI Sample Implementation should be used only as a guideline. Final product implementations of the EFI network stack should be tuned for their expected network environments.
 
 The *Add()* function can insert the following two types of entries into the ARP cache:
 
 -  "Normal" entries
 -  "Deny" entries
 
-"Normal" entries must have both a *TargetSwAddress* and *TargetHwAddress* and are used to resolve network protocol addresses into network hardware addresses. Entries are keyed by *TargetSwAddress.* Each *TargetSwAddress* can have only one *TargetHwAddress.* A *TargetHwAddress* may be referenced by multiple *TargetSwAddress* entries. 
+"Normal" entries must have both a *TargetSwAddress* and *TargetHwAddress* and are used to resolve network protocol addresses into network hardware addresses. Entries are keyed by *TargetSwAddress.* Each *TargetSwAddress* can have only one *TargetHwAddress.* A *TargetHwAddress* may be referenced by multiple *TargetSwAddress* entries.
 
-"Deny" entries may have a *TargetSwAddress* or a *TargetHwAddress,* but not both. These entries tell the ARP driver to ignore any traffic to and from (and to) these addresses. If a request comes in from an address that is being denied, then the request is ignored. 
+"Deny" entries may have a *TargetSwAddress* or a *TargetHwAddress,* but not both. These entries tell the ARP driver to ignore any traffic to and from (and to) these addresses. If a request comes in from an address that is being denied, then the request is ignored.
 
 If a normal entry to be added matches a deny entry of this driver, *Overwrite* decides whether to remove the matching deny entry. On the other hand, an existing normal entry can be removed based on the value of *Overwrite* if a deny entry to be added matches the existing normal entry. Two entries are matched only when they have the same addresses or when one of the normal entry addresses is the same as the address of a deny entry.
 
@@ -290,7 +290,7 @@ If a normal entry to be added matches a deny entry of this driver, *Overwrite* d
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 35 70 
+   :widths: 35 70
    :class: longtable
 
    * - EFI_SUCCESS
@@ -298,23 +298,22 @@ If a normal entry to be added matches a deny entry of this driver, *Overwrite* d
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
        | *This* is **NULL**.
-       | *DenyFlag* is **FALSE** and *TargetHwAddress* is **NULL**.  
-       | *DenyFlag* is **FALSE** and *TargetSwAddress* is **NULL**.  
+       | *DenyFlag* is **FALSE** and *TargetHwAddress* is **NULL**.
+       | *DenyFlag* is **FALSE** and *TargetSwAddress* is **NULL**.
        | *TargetHwAddress* is **NULL** and *TargetSwAddress* is **NULL**
-       | Both *TargetSwAddress* and *TargetHwAddress* are not **NULL** when *DenyFlag* is **TRUE**. 
+       | Both *TargetSwAddress* and *TargetHwAddress* are not **NULL** when *DenyFlag* is **TRUE**.
    * - EFI_OUT_OF_RESOURCES
      - The new ARP cache entry could not be allocated.
    * - EFI_ACCESS_DENIED
      - The ARP cache entry already exists and *Overwrite* is not **TRUE**.
    * - EFI_NOT_STARTED
-     - The ARP driver instance has not been configured.    
-
+     - The ARP driver instance has not been configured.
 
 
 .. efi-arp-protocol-find:
 
 EFI_ARP_PROTOCOL.Find()
-########################
+#######################
 
 
 **Summary**
@@ -324,18 +323,18 @@ Locates one or more entries in the ARP cache.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ARP_FIND) (  
-     IN EFI_ARP_PROTOCOL        *This,  
-     IN BOOLEAN                 BySwAddress,  
-     IN VOID                    *AddressBuffer OPTIONAL,  
-     OUT UINT32                 *EntryLength OPTIONAL,  
-     OUT UINT32                 *EntryCount OPTIONAL,  
-     OUT EFI_ARP_FIND_DATA      **Entries OPTIONAL,  
-     IN BOOLEAN Refresh  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ARP_FIND) (
+     IN EFI_ARP_PROTOCOL        *This,
+     IN BOOLEAN                 BySwAddress,
+     IN VOID                    *AddressBuffer OPTIONAL,
+     OUT UINT32                 *EntryLength OPTIONAL,
+     OUT UINT32                 *EntryCount OPTIONAL,
+     OUT EFI_ARP_FIND_DATA      **Entries OPTIONAL,
+     IN BOOLEAN Refresh
      );
 
 
@@ -348,7 +347,7 @@ BySwAddress
  | Set to **TRUE** to look for matching software protocol addresses.
  | Set to **FALSE** to look for matching hardware protocol addresses.
 
-AddressBuffer 
+AddressBuffer
  Pointer to address buffer. Set to **NULL** to match all addresses.
 
 EntryLength
@@ -366,14 +365,14 @@ Refresh
 
 **Description**
 
-The *Find()* function searches the ARP cache for matching entries and allocates a buffer into which those entries are copied. The first part of the allocated buffer is *EFI_ARP* *_FIND_DATA,* following which are protocol address pairs and hardware address pairs. 
+The *Find()* function searches the ARP cache for matching entries and allocates a buffer into which those entries are copied. The first part of the allocated buffer is *EFI_ARP* *_FIND_DATA,* following which are protocol address pairs and hardware address pairs.
 
 When finding a specific protocol address ( *BySwAddress* is **TRUE** and *AddressBuffer* is not **NULL** ), the ARP cache timeout for the found entry is reset if *Refresh* is set to **TRUE**. If the found ARP cache entry is a permanent entry, it is not affected by *Refresh.*
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //*************************************************
    // EFI_ARP_FIND_DATA
@@ -386,7 +385,7 @@ When finding a specific protocol address ( *BySwAddress* is **TRUE** and *Addres
      UINT16           SwAddressType;
      UINT8            HwAddressLength;
      UINT8            SwAddressLength;
-   }   EFI_ARP_FIND_DATA; 
+   }   EFI_ARP_FIND_DATA;
 
 
 Size
@@ -394,14 +393,14 @@ Size
 
 DenyFlag
  | Set to **TRUE** if this entry is a "deny" entry.
- | Set to **FALSE** if this entry is a "normal" entry. 
+ | Set to **FALSE** if this entry is a "normal" entry.
 
 StaticFlag
  | Set to **TRUE** if this entry will not time out.
  | Set to **FALSE** if this entry will time out.
 
 HwAddressType
- 16-bit ARP hardware identifier number. 
+ 16-bit ARP hardware identifier number.
 
 SwAddressType
  16-bit protocol type number.
@@ -410,7 +409,7 @@ HwAddressLength
  Length of the hardware address.
 
 SwAddressLength
- Length of the protocol address. 
+ Length of the protocol address.
 
 
 **Status Codes Returned**
@@ -423,9 +422,9 @@ SwAddressLength
      - The requested ARP cache entries were copied into the buffer.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
-       | • *This* is **NULL**. 
+       | • *This* is **NULL**.
        | • Both *EntryCount* and *EntryLength* are **NULL**, when *Refresh* is **FALSE**.
-   * - EFI_NOT_FOUND 
+   * - EFI_NOT_FOUND
      - No matching entries were found.
    * - EFI_NOT_STARTED
      - The ARP driver instance has not been configured.
@@ -434,7 +433,7 @@ SwAddressLength
 .. _efi-arp-protocol-delete:
 
 EFI_ARP_PROTOCOL.Delete()
-##########################
+#########################
 
 
 **Summary**
@@ -444,15 +443,15 @@ Removes entries from the ARP cache.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ARP_DELETE) (  
-     IN EFI_ARP_PROTOCOL        *This,  
-     IN BOOLEAN                 BySwAddress,  
-     IN VOID                    *AddressBuffer OPTIONAL  
-     );  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ARP_DELETE) (
+     IN EFI_ARP_PROTOCOL        *This,
+     IN BOOLEAN                 BySwAddress,
+     IN VOID                    *AddressBuffer OPTIONAL
+     );
 
 
 **Parameters**
@@ -481,7 +480,7 @@ The Delete() function removes specified ARP cache entries.
 
    * - EFI_SUCCESS
      - The entry was removed from the ARP cache.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NOT_FOUND
      - The specified deletion key was not found.
@@ -503,12 +502,12 @@ interface.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ARP_FLUSH) (  
-    IN EFI_ARP_PROTOCOL       *This  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ARP_FLUSH) (
+    IN EFI_ARP_PROTOCOL       *This
     );
 
 
@@ -531,7 +530,7 @@ The *Flush()* function deletes all dynamic entries from the ARP cache that match
 
    * - EFI_SUCCESS
      - The cache has been flushed.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NOT_FOUND
      - There are no matching dynamic cache entries.
@@ -552,15 +551,15 @@ Starts an ARP request session.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ARP_REQUEST) (  
-     IN EFI_ARP_PROTOCOL            *This,  
-     IN VOID                        *TargetSwAddress OPTIONAL,  
-     IN EFI_EVENT                   ResolvedEvent OPTIONAL,  
-     OUT VOID                       *TargetHwAddress   
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ARP_REQUEST) (
+     IN EFI_ARP_PROTOCOL            *This,
+     IN VOID                        *TargetSwAddress OPTIONAL,
+     IN EFI_EVENT                   ResolvedEvent OPTIONAL,
+     OUT VOID                       *TargetHwAddress
      );
 
 
@@ -581,13 +580,13 @@ TargetHwAddress
 
 **Description**
 
-The *Request()* function tries to resolve the *TargetSwAddress* and optionally returns a *TargetHwAddress* if it already exists in the ARP cache. 
+The *Request()* function tries to resolve the *TargetSwAddress* and optionally returns a *TargetHwAddress* if it already exists in the ARP cache.
 
-If the registered *SwAddressType* (see *EFI_ARP* *_PROTOCOL.Add()* ) is IPv4 or IPv6 and the *TargetSwAddress* is a multicast address, then the *TargetSwAddress* is resolved using the underlying *EFI_MANAGED_NETWORK_PROTOCOL.McastIpToMac()* function. 
+If the registered *SwAddressType* (see *EFI_ARP* *_PROTOCOL.Add()* ) is IPv4 or IPv6 and the *TargetSwAddress* is a multicast address, then the *TargetSwAddress* is resolved using the underlying *EFI_MANAGED_NETWORK_PROTOCOL.McastIpToMac()* function.
 
-If the *TargetSwAddress* is **NULL,** then the network interface hardware broadcast address is returned immediately in *TargetHwAddress.*  
+If the *TargetSwAddress* is **NULL,** then the network interface hardware broadcast address is returned immediately in *TargetHwAddress.*
 
-If the *ResolvedEvent* is not **NULL** and the address to be resolved is not in the ARP cache, then the event will be signaled when the address request completes and the requested hardware address is returned in the *TargetHwAddress.* If the timeout expires and the retry count is exceeded or an unexpected error occurs, the event will be signaled to notify the caller, which should check the *TargetHwAddress* to see if the requested hardware address is available. If it is not available, the *TargetHwAddress* is filled by zero. 
+If the *ResolvedEvent* is not **NULL** and the address to be resolved is not in the ARP cache, then the event will be signaled when the address request completes and the requested hardware address is returned in the *TargetHwAddress.* If the timeout expires and the retry count is exceeded or an unexpected error occurs, the event will be signaled to notify the caller, which should check the *TargetHwAddress* to see if the requested hardware address is available. If it is not available, the *TargetHwAddress* is filled by zero.
 
 If the address to be resolved is already in the ARP cache and resolved, then the event will be signaled immediately if it is not **NULL,** and the requested hardware address is also returned in *TargetHwAddress.*
 
@@ -602,7 +601,7 @@ If the address to be resolved is already in the ARP cache and resolved, then the
      - The data was copied from the ARP cache into the *TargetHwAddress* buffer.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
-       | *This* is **NULL**  
+       | *This* is **NULL**
        | *TargetHwAddress* is **NULL**
    * - EFI_ACCESS_DENIED
      - The requested address is not present in the normal ARP cache but is present in the deny address list. Outgoing traffic to that address is forbidden.
@@ -627,14 +626,14 @@ Cancels an ARP request session.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ARP_CANCEL) (  
-     IN EFI_ARP_PROTOCOL        *This,  
-     IN VOID                    *TargetSwAddress OPTIONAL,  
-     IN EFI_EVENT               ResolvedEvent OPTIONAL   
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ARP_CANCEL) (
+     IN EFI_ARP_PROTOCOL        *This,
+     IN VOID                    *TargetSwAddress OPTIONAL,
+     IN EFI_EVENT               ResolvedEvent OPTIONAL
      );
 
 
@@ -652,7 +651,7 @@ ResolvedEvent
 
 **Description**
 
-The *Cancel()* function aborts the previous ARP request (identified by *This,* *TargetSwAddress* and *ResolvedEvent* ) that is issued by *EFI_ARP* *_PROTOCOL.Request().* If the request is in the internal ARP request queue, the request is aborted immediately and its *ResolvedEvent* is signaled. Only an asynchronous address request needs to be canceled. If *TargeSwAddress* and *ResolveEvent* are both **NULL,** all the pending asynchronous requests that have been issued by *This* instance will be cancelled and their corresponding events will be signaled. 
+The *Cancel()* function aborts the previous ARP request (identified by *This,* *TargetSwAddress* and *ResolvedEvent* ) that is issued by *EFI_ARP* *_PROTOCOL.Request().* If the request is in the internal ARP request queue, the request is aborted immediately and its *ResolvedEvent* is signaled. Only an asynchronous address request needs to be canceled. If *TargeSwAddress* and *ResolveEvent* are both **NULL,** all the pending asynchronous requests that have been issued by *This* instance will be cancelled and their corresponding events will be signaled.
 
 
 **Status Codes Returned**
@@ -672,7 +671,7 @@ The *Cancel()* function aborts the previous ARP request (identified by *This,* *
      - The ARP driver instance has not been configured.
    * - EFI_NOT_FOUND
      - The request is not issued by *EFI_ARP* *_PROTOCOL.Request().*
- 
+
 
 .. _efi-dhcpv4-protocol:
 
@@ -704,9 +703,9 @@ The EFI DHCPv4 Service Binding Protocol is used to locate communication devices 
 
 **Description**
 
-A network application or driver that requires basic DHCPv4 services can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish an EFI DHCPv4 Service Binding Protocol GUID. Each device with a published EFI DHCPv4 Service Binding Protocol GUID supports the EFI DHCPv4 Protocol and may be available for use. 
+A network application or driver that requires basic DHCPv4 services can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish an EFI DHCPv4 Service Binding Protocol GUID. Each device with a published EFI DHCPv4 Service Binding Protocol GUID supports the EFI DHCPv4 Protocol and may be available for use.
 
-After a successful call to the *EFI_DHCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function, the newly created EFI DHCPv4 Protocol child driver instance is ready to be used by a network application or driver. 
+After a successful call to the *EFI_DHCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function, the newly created EFI DHCPv4 Protocol child driver instance is ready to be used by a network application or driver.
 
 Before a network application or driver terminates execution, every successful call to the *EFI_DHCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function must be matched with a call to the *EFI_DHCP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
@@ -729,7 +728,6 @@ This protocol is used to collect configuration information for the EFI IPv4 Prot
    #define EFI_DHCP4_PROTOCOL_GUID \
     {0x8a219718,0x4ef5,0x4761,\
       {0x91,0xc8,0xc0,0xf0,0x4b,0xda,0x9e,0x56}}
-
 
 
 **Protocol Interface Structure**
@@ -781,12 +779,12 @@ Parse
 
 **Description**
 
-The EFI_DHCP4_PROTOCOL is used to collect configuration information for the EFI IPv4 Protocol driver and provide DHCP server and PXE boot server discovery services. 
+The EFI_DHCP4_PROTOCOL is used to collect configuration information for the EFI IPv4 Protocol driver and provide DHCP server and PXE boot server discovery services.
 
 
 **Byte Order Note**
 
-All the IPv4 addresses that are described in *EFI_DHCP4_PROTOCOL* are stored in network byte order. Both incoming and outgoing DHCP packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order 
+All the IPv4 addresses that are described in *EFI_DHCP4_PROTOCOL* are stored in network byte order. Both incoming and outgoing DHCP packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order
 
 
 .. _efi-dhcp4-protocol-getmodedata:
@@ -802,13 +800,13 @@ Returns the current operating mode and cached data packet for the EFI DHCPv4 Pro
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_GET_MODE_DATA)(  
-     IN EFI_DHCP4_PROTOCOL            *This,  
-     OUT EFI_DHCP4_MODE_DATA          *Dhcp4ModeData  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_GET_MODE_DATA)(
+     IN EFI_DHCP4_PROTOCOL            *This,
+     OUT EFI_DHCP4_MODE_DATA          *Dhcp4ModeData
      );
 
 
@@ -828,7 +826,7 @@ The *GetModeData()* function returns the current operating mode and cached data 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //**************************************************************
    // EFI_DHCP4_MODE_DATA
@@ -894,12 +892,10 @@ The EFI_DHCP4_MODE_DATA structure describes the operational data of the current 
    }  EFI_DHCP4_STATE;
 
 
-        
-
 .. list-table:: DHCP4 Enumerations
    :widths: 15 45
    :name: dhcp4-enumerations
-   :class: longtable 
+   :class: longtable
 
    * - Field
      - Description
@@ -923,7 +919,7 @@ The EFI_DHCP4_MODE_DATA structure describes the operational data of the current 
      - The EFI DHCPv4 Protocol driver is seeking to reuse the previously allocated IP address by sending a request to the DHCP server. The rest of the EFI_DHCP4_MODE_DATA structure is undefined in this state.
 
 
-EFI_DHCP4_STATE defines the DHCP operational states that are described in RFC 2131, which can be obtained at "Links to UEFI-Related Documents" ( http://uefi.org/uefi) under the heading "RFC 2131". 
+EFI_DHCP4_STATE defines the DHCP operational states that are described in RFC 2131, which can be obtained at "Links to UEFI-Related Documents" ( http://uefi.org/uefi) under the heading "RFC 2131".
 
 A variable number of EFI DHCPv4 Protocol driver instances can coexist but they share the same state machine. More precisely, each communication device has a separate DHCP state machine if there are multiple communication devices. Each EFI DHCPv4 Protocol driver instance that is created by the same EFI DHCPv4 Service Binding Protocol driver instance shares the same state machine. In this document, when we refer to the state of EFI DHCPv4 Protocol driver, we actually refer to the state of the communication device from which the current EFI DHCPv4 Protocol Driver instance is created.
 
@@ -970,7 +966,7 @@ Option
 
    * - EFI_SUCCESS
      - The mode data was returned.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
 
 
@@ -987,13 +983,13 @@ Initializes, changes, or resets the operational settings for the EFI DHCPv4 Prot
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_CONFIGURE) (  
-     IN EFI_DHCP4_PROTOCOL            *This,  
-     IN EFI_DHCP4_CONFIG_DATA         *Dhcp4CfgData OPTIONAL  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_CONFIGURE) (
+     IN EFI_DHCP4_PROTOCOL            *This,
+     IN EFI_DHCP4_CONFIG_DATA         *Dhcp4CfgData OPTIONAL
      );
 
 
@@ -1023,9 +1019,9 @@ The driver can transfer into these states by calling *Configure()* with a non- *
 When *Configure()* is called successfully while *Dhcp4CfgData* is set to *NULL,* the default configuring data will be reset in the EFI DHCPv4 Protocol driver and the state of the EFI DHCPv4 Protocol driver will not be changed. If one instance wants to make it possible for another instance to configure the EFI DHCPv4 Protocol driver, it must call this function with *Dhcp4CfgData* set to **NULL**.
 
 
-**Related Definitions** 
+**Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //**************************************************************
    // EFI_DHCP4_CONFIG_DATA
@@ -1102,7 +1098,7 @@ Packet
  The DHCP packet that is going to be sent or already received. May be **NULL** if the event has no associated packet. Do not cache this packet except for copying it. Type *EFI_DHCP4_PACKET* is defined in *EFI_DHCP4_PROTOCOL* *.GetModeData().*
 
 NewPacket
- The packet that is used to replace the above *Packet.* Do not set this pointer exactly to the above *Packet* or a modified *Packet.* *NewPacket* can be **NULL** if the EFI DHCPv4 Protocol driver does not expect a new packet to be returned. The user may set *NewPacket* to **NULL** if no replacement occurs. 
+ The packet that is used to replace the above *Packet.* Do not set this pointer exactly to the above *Packet* or a modified *Packet.* *NewPacket* can be **NULL** if the EFI DHCPv4 Protocol driver does not expect a new packet to be returned. The user may set *NewPacket* to **NULL** if no replacement occurs.
 
 EFI_DHCP4_CALLBACK  is provided by the consumer of the EFI DHCPv4 Protocol driver to intercept events that occurred in the configuration process. This structure provides advanced control of each state transition of the DHCP process. The returned status code determines the behavior of the EFI DHCPv4 Protocol driver. There are three possible returned values, which are described in the following table.
 
@@ -1114,32 +1110,32 @@ EFI_DHCP4_CALLBACK  is provided by the consumer of the EFI DHCPv4 Protocol drive
    :class: longtable
 
    * - EFI_SUCCESS
-     - Tells the EFI DHCPv4 Protocol driver to continue the DHCP process. When it is in the *Dhcp4Selecting* state, it tells the EFI DHCPv4 Protocol driver to stop collecting additional packets. The driver will exit the *Dhcp4Selecting* state and enter the *Dhcp4Requesting* state.        
-   * - EFI_NOT_READY  
-     - Only used in the *Dhcp4Selecting* state. The EFI DHCPv4 Protocol driver will continue to wait for more packets until the retry timeout expires.       
+     - Tells the EFI DHCPv4 Protocol driver to continue the DHCP process. When it is in the *Dhcp4Selecting* state, it tells the EFI DHCPv4 Protocol driver to stop collecting additional packets. The driver will exit the *Dhcp4Selecting* state and enter the *Dhcp4Requesting* state.
+   * - EFI_NOT_READY
+     - Only used in the *Dhcp4Selecting* state. The EFI DHCPv4 Protocol driver will continue to wait for more packets until the retry timeout expires.
    * - EFI_ABORTED
-     - Tells the EFI DHCPv4 Protocol driver to abort the current process and return to the *Dhcp4Init* or *Dhcp4InitReboot* state.                            
+     - Tells the EFI DHCPv4 Protocol driver to abort the current process and return to the *Dhcp4Init* or *Dhcp4InitReboot* state.
 
 .. code-block::
-  
-   //*******************************************************  
-   // EFI_DHCP4_EVENT  
-   //*******************************************************  
-   typedef enum {  
-     Dhcp4SendDiscover    = 0x01,  
-     Dhcp4RcvdOffer       = 0x02,  
-     Dhcp4SelectOffer     = 0x03,  
-     Dhcp4SendRequest     = 0x04,  
-     Dhcp4RcvdAck         = 0x05,  
-     Dhcp4RcvdNak         = 0x06,  
-     Dhcp4SendDecline     = 0x07,  
-     Dhcp4BoundCompleted  = 0x08,  
-     Dhcp4EnterRenewing   = 0x09,  
-     Dhcp4EnterRebinding  = 0x0a,  
-     Dhcp4AddressLost     = 0x0b,  
-     Dhcp4Fail            = 0x0c  
+
+   //*******************************************************
+   // EFI_DHCP4_EVENT
+   //*******************************************************
+   typedef enum {
+     Dhcp4SendDiscover    = 0x01,
+     Dhcp4RcvdOffer       = 0x02,
+     Dhcp4SelectOffer     = 0x03,
+     Dhcp4SendRequest     = 0x04,
+     Dhcp4RcvdAck         = 0x05,
+     Dhcp4RcvdNak         = 0x06,
+     Dhcp4SendDecline     = 0x07,
+     Dhcp4BoundCompleted  = 0x08,
+     Dhcp4EnterRenewing   = 0x09,
+     Dhcp4EnterRebinding  = 0x0a,
+     Dhcp4AddressLost     = 0x0b,
+     Dhcp4Fail            = 0x0c
    }  EFI_DHCP4_EVENT;
-  
+
 Following is a description of the fields in the above enumeration.
 
 Dhcp4SendDiscover
@@ -1176,31 +1172,31 @@ Dhcp4AddressLost
  The configured IP address was lost either because the lease has expired, the user released the configuration, or a DHCPNAK packet was received in the *Dhcp4Renewing* or *Dhcp4Rebinding* state. No packet is associated with this event.
 
 Dhcp4Fail
- The DHCP process failed because a DHCPNAK packet was received or the user aborted the DHCP process at a time when the configuration was not available yet. No packet is associated with this event. 
+ The DHCP process failed because a DHCPNAK packet was received or the user aborted the DHCP process at a time when the configuration was not available yet. No packet is associated with this event.
 
 
 .. code-block::
-  
-   //*******************************************  
-   // EFI_DHCP4_HEADER  
-   //*******************************************  
-   #pragma pack(1)  
-   typedef struct{  
-     UINT8              OpCode;  
-     UINT8              HwType;  
-     UINT8              HwAddrLen;  
-     UINT8              Hops;  
-     UINT32             Xid;  
-     UINT16             Seconds;  
-     UINT16             Reserved;  
-     EFI_IPv4_ADDRESS   ClientAddr;  
-     EFI_IPv4_ADDRESS   YourAddr;  
-     EFI_IPv4_ADDRESS   ServerAddr;  
-     EFI_IPv4_ADDRESS   GatewayAddr;  
-     UINT8              ClientHwAddr[16];  
-     CHAR8              ServerName[64];  
-     CHAR8              BootFileName[128];  
-   }   EFI_DHCP4_HEADER;  
+
+   //*******************************************
+   // EFI_DHCP4_HEADER
+   //*******************************************
+   #pragma pack(1)
+   typedef struct{
+     UINT8              OpCode;
+     UINT8              HwType;
+     UINT8              HwAddrLen;
+     UINT8              Hops;
+     UINT32             Xid;
+     UINT16             Seconds;
+     UINT16             Reserved;
+     EFI_IPv4_ADDRESS   ClientAddr;
+     EFI_IPv4_ADDRESS   YourAddr;
+     EFI_IPv4_ADDRESS   ServerAddr;
+     EFI_IPv4_ADDRESS   GatewayAddr;
+     UINT8              ClientHwAddr[16];
+     CHAR8              ServerName[64];
+     CHAR8              BootFileName[128];
+   }   EFI_DHCP4_HEADER;
    #pragma pack()
 
 
@@ -1251,18 +1247,18 @@ BootFileName
 
 .. code-block::
 
-   //*******************************************  
-   // EFI_DHCP4_PACKET_OPTION  
-   //*******************************************  
-   #pragma pack(1)  
-   typedef struct {  
-     UINT8      OpCode;  
-     UINT8      Length;  
-     UINT8      Data[1];  
-   }  EFI_DHCP4_PACKET_OPTION;  
+   //*******************************************
+   // EFI_DHCP4_PACKET_OPTION
+   //*******************************************
+   #pragma pack(1)
+   typedef struct {
+     UINT8      OpCode;
+     UINT8      Length;
+     UINT8      Data[1];
+   }  EFI_DHCP4_PACKET_OPTION;
    #pragma pack()
 
-  
+
 OpCode
  DHCP option code.
 
@@ -1297,7 +1293,7 @@ The DHCP packet option data structure is used to reference option data that is p
    * - EFI_OUT_OF_RESOURCES
      - Required system resources could not be allocated.
    * - EFI_DEVICE_ERROR
-     - An unexpected system or network error occurred. 
+     - An unexpected system or network error occurred.
 
 
 .. _efi-dhcp4-protocol-start:
@@ -1313,13 +1309,13 @@ Starts the DHCP configuration process.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_START) (  
-     IN EFI_DHCP4_PROTOCOL        *This,  
-     IN EFI_EVENT                 CompletionEvent OPTIONAL  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_START) (
+     IN EFI_DHCP4_PROTOCOL        *This,
+     IN EFI_EVENT                 CompletionEvent OPTIONAL
      );
 
 
@@ -1334,11 +1330,11 @@ CompletionEvent
 
 **Description**
 
-The *Start()* function starts the DHCP configuration process. This function can be called only when the EFI DHCPv4 Protocol driver is in the *Dhcp4Init* or *Dhcp4InitReboot* state. 
+The *Start()* function starts the DHCP configuration process. This function can be called only when the EFI DHCPv4 Protocol driver is in the *Dhcp4Init* or *Dhcp4InitReboot* state.
 
-If the DHCP process completes successfully, the state of the EFI DHCPv4 Protocol driver will be transferred through *Dhcp4Selecting* and *Dhcp4Requesting* to the *Dhcp4Bound* state. The *CompletionEvent* will then be signaled if it is not **NULL**. 
+If the DHCP process completes successfully, the state of the EFI DHCPv4 Protocol driver will be transferred through *Dhcp4Selecting* and *Dhcp4Requesting* to the *Dhcp4Bound* state. The *CompletionEvent* will then be signaled if it is not **NULL**.
 
-If the process aborts, either by the user or by some unexpected network error, the state is restored to the *Dhcp4Init* state. The *Start()* function can be called again to restart the process. 
+If the process aborts, either by the user or by some unexpected network error, the state is restored to the *Dhcp4Init* state. The *Start()* function can be called again to restart the process.
 
 Refer to RFC 2131 for precise state transitions during this process. At the time when each event occurs in this process, the callback function that was set by *EFI_DHCP4_PROTOCOL* *.Configure()* will be called and the user can take this opportunity to control the process.
 
@@ -1382,14 +1378,14 @@ Extends the lease time by sending a request packet.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_RENEW_REBIND) (  
-     IN EFI_DHCP4_PROTOCOL          *This,  
-     IN BOOLEAN                     RebindRequest,  
-     IN EFI_EVENT                   CompletionEvent OPTIONAL  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_RENEW_REBIND) (
+     IN EFI_DHCP4_PROTOCOL          *This,
+     IN BOOLEAN                     RebindRequest,
+     IN EFI_EVENT                   CompletionEvent OPTIONAL
      );
 
 
@@ -1445,12 +1441,12 @@ Releases the current address configuration.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_RELEASE) (  
-     IN EFI_DHCP4_PROTOCOL      *This  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_RELEASE) (
+     IN EFI_DHCP4_PROTOCOL      *This
      );
 
 
@@ -1499,12 +1495,12 @@ Stops the DHCP configuration process.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_STOP) (  
-     IN EFI_DHCP4_PROTOCOL      *This  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_STOP) (
+     IN EFI_DHCP4_PROTOCOL      *This
      );
 
 
@@ -1547,18 +1543,18 @@ deleted or replaced.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_BUILD) (  
-     IN EFI_DHCP4_PROTOCOL        *This,  
-     IN EFI_DHCP4_PACKET          *SeedPacket,  
-     IN UINT32                    DeleteCount,  
-     IN UINT8                     *DeleteList OPTIONAL,  
-     IN UINT32                    AppendCount,  
-     IN EFI_DHCP4_PACKET_OPTION   *AppendList[] OPTIONAL,  
-     OUT EFI_DHCP4_PACKET         **NewPacket  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_BUILD) (
+     IN EFI_DHCP4_PROTOCOL        *This,
+     IN EFI_DHCP4_PACKET          *SeedPacket,
+     IN UINT32                    DeleteCount,
+     IN UINT8                     *DeleteList OPTIONAL,
+     IN UINT32                    AppendCount,
+     IN EFI_DHCP4_PACKET_OPTION   *AppendList[] OPTIONAL,
+     OUT EFI_DHCP4_PACKET         **NewPacket
      );
 
 
@@ -1625,13 +1621,13 @@ Transmits a DHCP formatted packet and optionally waits for responses.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_TRANSMIT_RECEIVE) (  
-     IN EFI_DHCP4_PROTOCOL                  *This,  
-     IN EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN    *Token  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_TRANSMIT_RECEIVE) (
+     IN EFI_DHCP4_PROTOCOL                  *This,
+     IN EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN    *Token
      );
 
 
@@ -1651,26 +1647,26 @@ The *TransmitReceive()* function is used to transmit a DHCP packet and optionall
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
-   //******************************************  
-   // EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN  
-   //******************************************  
-   typedef struct {  
-     EFI_STATUS                     Status;  
-     EFI_EVENT                      CompletionEvent;  
-     EFI_IPv4_ADDRESS               RemoteAddress;  
-     UINT16                         RemotePort;  
-     EFI_IPv4_ADDRESS               GatewayAddress;  
-     UINT32                         ListenPointCount;  
-     EFI_DHCP4_LISTEN_POINT         *ListenPoints;  
-     UINT32                         TimeoutValue;  
-     EFI_DHCP4_PACKET               *Packet;  
-     UINT32                         ResponseCount;  
-     EFI_DHCP4_PACKET               *ResponseList;  
+   //******************************************
+   // EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN
+   //******************************************
+   typedef struct {
+     EFI_STATUS                     Status;
+     EFI_EVENT                      CompletionEvent;
+     EFI_IPv4_ADDRESS               RemoteAddress;
+     UINT16                         RemotePort;
+     EFI_IPv4_ADDRESS               GatewayAddress;
+     UINT32                         ListenPointCount;
+     EFI_DHCP4_LISTEN_POINT         *ListenPoints;
+     UINT32                         TimeoutValue;
+     EFI_DHCP4_PACKET               *Packet;
+     UINT32                         ResponseCount;
+     EFI_DHCP4_PACKET               *ResponseList;
    }  EFI_DHCP4_TRANSMIT_RECEIVE_TOKEN;
 
-  
+
 Status
  The completion status of transmitting and receiving. Possible values are described in the "Status Codes Returned" table below. When *CompletionEvent* is *NULL,* this status is the same as the one returned by the *TransmitReceive()* function.
 
@@ -1678,7 +1674,7 @@ CompletionEvent
  If not *NULL,* the event that will be signaled when the collection process completes. If *NULL,* this function will busy-wait until the collection process competes.
 
 RemoteAddress
- Pointer to the server IP address. This address may be a unicast, multicast, or broadcast address. 
+ Pointer to the server IP address. This address may be a unicast, multicast, or broadcast address.
 
 RemotePort
  Server listening port number. If zero, the default server listening port number (67) will be used.
@@ -1706,17 +1702,17 @@ ResponseList
 
 
 .. code-block::
-  
-   //************************************************  
-   // EFI_DHCP4_LISTEN_POINT  
-   //************************************************  
-   typedef struct {  
-     EFI_IPv4_ADDRESS       ListenAddress;  
-     EFI_IPv4_ADDRESS       SubnetMask;  
-     UINT16                 ListenPort;  
+
+   //************************************************
+   // EFI_DHCP4_LISTEN_POINT
+   //************************************************
+   typedef struct {
+     EFI_IPv4_ADDRESS       ListenAddress;
+     EFI_IPv4_ADDRESS       SubnetMask;
+     UINT16                 ListenPort;
    }  EFI_DHCP4_LISTEN_POINT;
-  
-           
+
+
 ListenAddress
  Alternate listening address. It can be a unicast, multicast, or broadcast address. The *TransmitReceive()* function will collect only those packets that are destined to this address.
 
@@ -1727,7 +1723,6 @@ ListenPort
  Alternate station source (or listening) port number. If zero, then the default station port number (68) will be used.
 
 
- 
 **Status Codes Returned**
 
 .. list-table::
@@ -1743,7 +1738,7 @@ ListenPort
        | • *Token.Packet* is **NULL**.
        | • *Token.Packet* is not a well-formed DHCP packet.
        | • The transaction ID in *Token.Packet* is in use by another DHCP process.
-   * - EFI_NOT_READY 
+   * - EFI_NOT_READY
      - The previous call to this function has not finished yet. Try to call this function after collection process completes.
    * - EFI_NO_MAPPING
      - The default station address is not available yet.
@@ -1770,15 +1765,15 @@ Parses the packed DHCP option data.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP4_PARSE) (  
-     IN EFI_DHCP4_PROTOCOL            *This,  
-     IN EFI_DHCP4_PACKET              *Packet  
-     IN OUT UINT32                    *OptionCount,  
-     IN OUT EFI_DHCP4_PACKET_OPTION   *PacketOptionList[] OPTIONAL  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP4_PARSE) (
+     IN EFI_DHCP4_PROTOCOL            *This,
+     IN EFI_DHCP4_PACKET              *Packet
+     IN OUT UINT32                    *OptionCount,
+     IN OUT EFI_DHCP4_PACKET_OPTION   *PacketOptionList[] OPTIONAL
      );
 
 
@@ -1818,10 +1813,10 @@ The Parse() function is used to retrieve the option list from a DHCP packet. If 
        | • OptionCount is NULL.
    * - EFI_BUFFER_TOO_SMALL
      - | One or more of the following conditions is TRUE:
-       | • \*OptionCount is smaller than the number of options that were found in the Packet. 
+       | • \*OptionCount is smaller than the number of options that were found in the Packet.
        | • PacketOptionList is NULL.
    * - EFI_OUT_OF_RESOURCE
-     - The packet is failed to parse because of resource shortage. 
+     - The packet is failed to parse because of resource shortage.
 
 
 .. _efi-dhcp6-protocol:
@@ -1860,11 +1855,11 @@ The EFI DHCPv6 Service Binding Protocol is used to locate communication devices 
 
 **Description**
 
-A network application or driver that requires basic DHCPv6 services can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish an EFI DHCPv6 Service Binding Protocol GUID. Each device with a published EFI DHCPv6 Service Binding Protocol GUID supports the EFI DHCPv6 Protocol and may be available for use. 
+A network application or driver that requires basic DHCPv6 services can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish an EFI DHCPv6 Service Binding Protocol GUID. Each device with a published EFI DHCPv6 Service Binding Protocol GUID supports the EFI DHCPv6 Protocol and may be available for use.
 
-After a successful call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created EFI DHCPv6 Protocol child instance is ready to be used by a network application or driver. 
+After a successful call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created EFI DHCPv6 Protocol child instance is ready to be used by a network application or driver.
 
-Before a network application or driver terminates execution, every successful call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
+Before a network application or driver terminates execution, every successful call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_DHCP6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
 .. _dhcp6-protocol:
@@ -1891,7 +1886,6 @@ The EFI DHCPv6 Protocol is used to get IPv6 addresses and other configuration pa
    #define EFI_DHCP6_PROTOCOL_GUID \
     {0x87c8bad7,0x595,0x4053,\
       {0x82,0x97,0xde,0xde,0x39,0x5f,0x5d,0x5b}}
-
 
 
 **Protocol Interface Structure**
@@ -1945,7 +1939,7 @@ Parse
 
 The EFI DHCPv6 Protocol is used to get IPv6 addresses and other configuration parameters from DHCPv6 servers.
 
-**NOTE:** *Byte Order: All the IPv6 addresses that are described in* EFI_DHCP6_PROTOCOL *are stored in network byte order. Both incoming and outgoing DHCPv6 packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order* 
+**NOTE:** *Byte Order: All the IPv6 addresses that are described in* EFI_DHCP6_PROTOCOL *are stored in network byte order. Both incoming and outgoing DHCPv6 packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*
 
 
 .. _efi-dhcp6-protocol-getmodedata:
@@ -1961,14 +1955,14 @@ Retrieve the current operating mode data and configuration data for the EFI DHCP
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_GET_MODE_DATA)(  
-     IN EFI_DHCP6_PROTOCOL        *This, 
-     OUT EFI_DHCP6_MODE_DATA      *Dhcp6ModeData* OPTIONAL,  
-     OUT EFI_DHCP6_CONFIG_DATA    *Dhcp6ConfigData* OPTIONAL  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_GET_MODE_DATA)(
+     IN EFI_DHCP6_PROTOCOL        *This,
+     OUT EFI_DHCP6_MODE_DATA      *Dhcp6ModeData* OPTIONAL,
+     OUT EFI_DHCP6_CONFIG_DATA    *Dhcp6ConfigData* OPTIONAL
      );
 
 
@@ -1991,14 +1985,14 @@ Retrieve the current operating mode data and configuration data for the EFI DHCP
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
-   //*****************************************************  
-   // EFI_DHCP6_MODE_DATA  
-   //*****************************************************  
-   typedef struct {  
-     EFI_DHCP6_DUID         *ClientId;  
-     EFI_DHCP6_IA           *Ia;  
+   //*****************************************************
+   // EFI_DHCP6_MODE_DATA
+   //*****************************************************
+   typedef struct {
+     EFI_DHCP6_DUID         *ClientId;
+     EFI_DHCP6_IA           *Ia;
    }  EFI_DHCP6_MODE_DATA;
 
 
@@ -2024,22 +2018,22 @@ Length
   Length of DUID in octets.
 
 Duid
-  Array of DUID octets. 
+  Array of DUID octets.
 
 The *EFI_DHCP6_DUID* structure is to specify DHCPv6 unique identifier for either DHCPv6 client or DHCPv6 server. The DUID-UUID shall be used for all transactions.
 
 
-.. code-block:: 
-  
-   //************************************************  
-   // EFI_DHCP6_IA  
-   //************************************************  
-   typedef struct {  
+.. code-block::
+
+   //************************************************
+   // EFI_DHCP6_IA
+   //************************************************
+   typedef struct {
      EFI_DHCP6_IA_DESCRIPTOR        Descriptor;
-     EFI_DHCP6_STATE                State;  
-     EFI_DHCP6_PACKACT              *ReplyPacket;  
-     UINT32                         IaAddressCount;  
-     EFI_DHCP6_IA_ADDRESS           IaAddress[1];  
+     EFI_DHCP6_STATE                State;
+     EFI_DHCP6_PACKACT              *ReplyPacket;
+     UINT32                         IaAddressCount;
+     EFI_DHCP6_IA_ADDRESS           IaAddress[1];
    }  EFI_DHCP6_IA;
 
 
@@ -2135,9 +2129,9 @@ The Table below, :ref:`field-descriptions` , describes the fields in the above e
      - A Rebind packet is sent out to extend lifetime for the IPv6 addresses of the configured IA, and the EFI DHCPv6 Protocol instance is waiting for Reply packet.
 
 
-.. code-block:: 
+.. code-block::
 
-   //*****************************************************  
+   //*****************************************************
    // EFI_DHCP6_IA_ADDRESS
    //*****************************************************
    typedef struct {
@@ -2209,7 +2203,7 @@ TransactionId
  The DHCPv6 transaction ID.
 
 MessageType
- The DHCPv6 message type. 
+ The DHCPv6 message type.
 
 *EFI_DHCP6_HEADER* defines the format of the DHCPv6 header. See RFC 3315 for more information.
 
@@ -2243,15 +2237,15 @@ Initialize or clean up the configuration data for the EFI DHCPv6 Protocol instan
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_CONFIGURE) (  
-     IN EFI_DHCP6_PROTOCOL        *This,  
-     IN EFI_DHCP6_CONFIG_DATA     *Dhcp6CfgData OPTIONAL  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_CONFIGURE) (
+     IN EFI_DHCP6_PROTOCOL        *This,
+     IN EFI_DHCP6_CONFIG_DATA     *Dhcp6CfgData OPTIONAL
      );
-  
+
 **Parameters**
 
 This
@@ -2273,7 +2267,7 @@ To update the configuration data for an EFI DCHPv6 Protocol instance, the origin
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //*****************************************************
    // EFI_DHCP6_CONFIG_DATA
@@ -2286,7 +2280,7 @@ To update the configuration data for an EFI DCHPv6 Protocol instance, the origin
      EFI_DHCP6_IA_DESCRIPTOR    IaDescriptor;
      EFI_EVENT                  IaInfoEvent;
      BOOLEAN                    ReconfigureAccept;
-     BOOLEAN                    RapidCommit; 
+     BOOLEAN                    RapidCommit;
      EFI_DHCP6_RETRANSMISSION   *SolicitRetransmission;
    }  EFI_DHCP6_CONFIG_DATA;
 
@@ -2353,12 +2347,10 @@ NewPacket
 *EFI_DHCP6_CALLBACK* is provided by the consumer of the EFI DHCPv6 Protocol instance to intercept events that occurs in the DHCPv6 S.A.R.R process. There are two possible returned values, which are described in the following table.
 
 
-
-
 .. list-table:: Callback Return Values
-   :widths: 15 45 
+   :widths: 15 45
    :name: callback-return-values
-   :class: longtable 
+   :class: longtable
 
    * - EFI_SUCCESS
      - Tell the EFI DHCPv6 Protocol instance to continue the DHCPv6 S.A.R.R process.
@@ -2368,7 +2360,7 @@ NewPacket
 
 .. code-block::
 
-   //******************************************* 
+   //*******************************************
    // EFI_DHCP6_PACKET_OPTION
    //*******************************************
    #pragma pack(1)
@@ -2387,7 +2379,7 @@ OpLen
   Length of the DHCPv6 option data, stored in network order. From the first byte to the last byte of the Data field.
 
 Data
-  The data for the DHCPv6 option. 
+  The data for the DHCPv6 option.
 
 *EFI_DHCP6_PACKET_OPTION* defines the format of the DHCPv6 option, stored in network order. See RFC 3315 for more information. This data structure is used to reference option data that is packed in the DHCPv6 packet.
 
@@ -2479,23 +2471,23 @@ Mrd
    :class: longtable
 
    * - EFI_SUCCESS
-     - The mode data was returned.       
+     - The mode data was returned.
    * - EFI_INVALID_PARAMETER
      - | One or more following conditions are **TRUE**
-       | • This is **NULL**.               
-       | • *OptionCount* > 0 and *OptionList* is **NULL**.       
-       | • *OptionList* is not *NULL,*  and Client Id option, Reconfigure Accept option, Rapid Commit option or any IA option is specified in the *OptionList.*                 
-       | • *IaDescriptor.* *Type* is neither *EFI_DHCP6_IA_TYPE_NA*  nor *EFI_DHCP6_IA_TYPE_NA.*   
-       | • *IaDescriptor* is not unique. 
-       | • Both *IaInfoEvent* and *SolicitRetransmission* are **NULL**.    
-       | • *SolicitRetransmission* is not **NULL,** and both *SolicitRetransmission->Mrc* and *SolicitRetransmission->Mrd* are zero.                      
+       | • This is **NULL**.
+       | • *OptionCount* > 0 and *OptionList* is **NULL**.
+       | • *OptionList* is not *NULL,*  and Client Id option, Reconfigure Accept option, Rapid Commit option or any IA option is specified in the *OptionList.*
+       | • *IaDescriptor.* *Type* is neither *EFI_DHCP6_IA_TYPE_NA*  nor *EFI_DHCP6_IA_TYPE_NA.*
+       | • *IaDescriptor* is not unique.
+       | • Both *IaInfoEvent* and *SolicitRetransmission* are **NULL**.
+       | • *SolicitRetransmission* is not **NULL,** and both *SolicitRetransmission->Mrc* and *SolicitRetransmission->Mrd* are zero.
    * - EEFI_ACCESS_DENIED
      - | The EFI DHCPv6 Protocol instance has been already configured when *Dhcp6CfgData* is not **NULL**.
-       | The EFI DHCPv6 Protocol instance has already started the DHCPv6 S.A.R.R when *Dhcp6CfgData* is **NULL**.                          
+       | The EFI DHCPv6 Protocol instance has already started the DHCPv6 S.A.R.R when *Dhcp6CfgData* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
-     - Required system resources could not be allocated.                  
+     - Required system resources could not be allocated.
    * - EFI_DEVICE_ERROR
-     - An unexpected system or network error occurred.                   
+     - An unexpected system or network error occurred.
 
 
 .. _efi-dhcp6-protocol-start:
@@ -2511,14 +2503,14 @@ Start the DHCPv6 S.A.R.R process.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_START) (  
-     IN EFI_DHCP6_PROTOCOL    *This  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_START) (
+     IN EFI_DHCP6_PROTOCOL    *This
      );
-  
+
 **Parameters**
 
 
@@ -2573,20 +2565,20 @@ IA addresses of the client.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   Typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_INFO_REQUEST) (  
-     IN EFI_DHCP6_PROTOCOL          *This,  
-     IN BOOLEAN                     SendClientId,  
-     IN EFI_DHCP6_PACKET_OPTION     *OptionRequest,  
-     IN UINT32                      OptionCount,  
-     IN EFI_DHCP6_PACKET_OPTION     *OptionList[] OPTIONAL,  
-     IN EFI_DHCP6_RETRANSMISSION    *Retransmission,  
-     IN EFI_EVENT                   TimeoutEvent OPTIONAL,  
-     IN EFI_DHCP6_INFO_CALLBACK     ReplyCallback,  
-     IN VOID                        *CallbackContext OPTIONAL  
+   Typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_INFO_REQUEST) (
+     IN EFI_DHCP6_PROTOCOL          *This,
+     IN BOOLEAN                     SendClientId,
+     IN EFI_DHCP6_PACKET_OPTION     *OptionRequest,
+     IN UINT32                      OptionCount,
+     IN EFI_DHCP6_PACKET_OPTION     *OptionList[] OPTIONAL,
+     IN EFI_DHCP6_RETRANSMISSION    *Retransmission,
+     IN EFI_EVENT                   TimeoutEvent OPTIONAL,
+     IN EFI_DHCP6_INFO_CALLBACK     ReplyCallback,
+     IN VOID                        *CallbackContext OPTIONAL
     );
 
 
@@ -2614,7 +2606,7 @@ TimeoutEvent
   If not *NULL,* this event is signaled when the information request exchange aborted because of no response. If *NULL,* the function call is a blocking operation; and it will return after the information-request exchange process finish or aborted by users.
 
 ReplyCallback
-  The callback function is to intercept various events that occur in the Information Request exchange process. It should not be set to **NULL**. Type *EFI_DHCP6_INFO_CALLBACK* is defined below. 
+  The callback function is to intercept various events that occur in the Information Request exchange process. It should not be set to **NULL**. Type *EFI_DHCP6_INFO_CALLBACK* is defined below.
 
 CallbackContext
   Pointer to the context that will be passed to *ReplyCallback.*
@@ -2627,7 +2619,7 @@ The *InfoRequest()* function is used to request configuration information withou
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //*****************************************************
    // EFI_DHCP6_CALLBACK
@@ -2646,19 +2638,19 @@ Context
   Pointer to the context that is initialized in the *EFI_DHCP6_PROTOCOL.InfoRequest* ().
 
 Packet
-  Pointer to Reply packet that has been received. The EFI DHCPv6 Protocol instance is responsible for freeing the buffer. Type *EFI_DHCP6_PACKET* is defined in *EFI_DHCP6_PROTOCOL.GetModeData().* 
+  Pointer to Reply packet that has been received. The EFI DHCPv6 Protocol instance is responsible for freeing the buffer. Type *EFI_DHCP6_PACKET* is defined in *EFI_DHCP6_PROTOCOL.GetModeData().*
 
 *EFI_DHCP6_INFO_CALLBACK* is provided by the consumer of the EFI DHCPv6 Protocol instance to intercept events that occurs in the DHCPv6 Information Request exchange process. There are three possible returned values, which are described in the following table.
 
 
 .. list-table::
-   :widths: 15 45 
-   :class: longtable 
+   :widths: 15 45
+   :class: longtable
 
    * - EFI_SUCCESS
-     - Tell the EFI DHCPv6 Protocol instance to finish Information Request exchange process.               
-   * - EFI_NOT_READY  
-     - Tell the EFI DHCPv6 Protocol instance to continue Information Request exchange process.               
+     - Tell the EFI DHCPv6 Protocol instance to finish Information Request exchange process.
+   * - EFI_NOT_READY
+     - Tell the EFI DHCPv6 Protocol instance to continue Information Request exchange process.
    * - EFI_ABORTED
      - Tell the EFI DHCPv6 Protocol instance to abort the Information Request exchange process
 
@@ -2701,13 +2693,13 @@ Manually extend the valid and preferred lifetimes for the IPv6 addresses of the 
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_RENEW_REBIND) (  
-     IN EFI_DHCP6_PROTOCOL          *This,  
-     IN BOOLEAN                     RebindRequest  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_RENEW_REBIND) (
+     IN EFI_DHCP6_PROTOCOL          *This,
+     IN BOOLEAN                     RebindRequest
      );
 
 
@@ -2717,7 +2709,7 @@ This
   Pointer to the *EFI_DHCP6_PROTOCOL* instance.
 
 RebindRequest
-  If *TRUE,* it will send Rebind packet and enter the *Dhcp6Rebinding* state. Otherwise, it will send Renew packet and enter the *Dhcp6Renewing* state. 
+  If *TRUE,* it will send Rebind packet and enter the *Dhcp6Rebinding* state. Otherwise, it will send Renew packet and enter the *Dhcp6Renewing* state.
 
 
 **Description**
@@ -2735,15 +2727,15 @@ The *RenewRebind* () function is used to manually extend the valid and preferred
    :class: longtable
 
    * - EFI_SUCCESS
-     - | The DHCPv6 renew/rebind exchange process has completed and at least one IPv6 address of the configured IA has been bound again when *EFI_DHCP6_CONFIG_DATA.IaInfoEvent* is **NULL**.  
+     - | The DHCPv6 renew/rebind exchange process has completed and at least one IPv6 address of the configured IA has been bound again when *EFI_DHCP6_CONFIG_DATA.IaInfoEvent* is **NULL**.
        | The EFI DHCPv6 Protocol instance has sent Renew or Rebind packet when EFI_DHCP6_CONFIG_DATA.IaInfoEvent is not **NULL**.
    * - EFI_ACCESS_DENIED
      - The EFI DHCPv6 Child instance hasn’t been configured, or the state of the configured IA is not in *Dhcp6Bound.*
    * - EFI_ALREADY_STARTED
-     - | The state of the configured IA has already entered Dhcp6Renewing when *RebindRequest* is **FALSE**.  
+     - | The state of the configured IA has already entered Dhcp6Renewing when *RebindRequest* is **FALSE**.
        | The state of the configured IA has already entered Dhcp6Rebinding when *RebindRequest* is **TRUE**.
    * - EFI_INVALID_PARAMETER
-     - *This* is **NULL**. 
+     - *This* is **NULL**.
    * - EFI_DEVICE_ERROR
      - An unexpected network or system error occurred.
    * - EFI_NO_RESPONSE
@@ -2751,7 +2743,7 @@ The *RenewRebind* () function is used to manually extend the valid and preferred
    * - EFI_NO_MAPPING
      - No IPv6 address has been bound to the configured IA after the DHCPv6 renew/rebind exchange process.
    * - EFI_ABORTED
-     - The DHCPv6 renew/rebind exchange process aborted by user. 
+     - The DHCPv6 renew/rebind exchange process aborted by user.
 
 
 .. _efi-dhcp6-protocol-decline:
@@ -2767,14 +2759,14 @@ Inform that one or more IPv6 addresses assigned by a server are already in use b
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_DECLINE) (  
-     IN EFI_DHCP6_PROTOCOL        *This,  
-     IN UINT32                    AddressCount,  
-     IN EFI_IPv6_ADDRESS          *Addresses  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_DECLINE) (
+     IN EFI_DHCP6_PROTOCOL        *This,
+     IN UINT32                    AddressCount,
+     IN EFI_IPv6_ADDRESS          *Addresses
      );
 
 
@@ -2809,7 +2801,7 @@ The *Decline* () function is used to manually decline the assignment of IPv6 add
        | • *AddressCount* is zero or *Addresses* is **NULL**.
    * - EFI_NOT_FOUND
      - Any specified IPv6 address is not correlated with the configured IA for this instance.
-   * - EFI_ACCESS_DENIED 
+   * - EFI_ACCESS_DENIED
      - The EFI DHCPv6 Child instance hasn’t been configured, or the state of the configured IA is not in *Dhcp6Bound.*
    * - EFI_DEVICE_ERROR
      - An unexpected network or system error occurred.
@@ -2831,14 +2823,14 @@ configured IA for current instance.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_RELEASE) (  
-     IN EFI_DHCP6_PROTOCOL            *This,  
-     IN UINT32                        AddressCount,  
-     IN EFI_IPv6_ADDRESS              *Addresses  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_RELEASE) (
+     IN EFI_DHCP6_PROTOCOL            *This,
+     IN UINT32                        AddressCount,
+     IN EFI_IPv6_ADDRESS              *Addresses
      );
 
 
@@ -2878,7 +2870,7 @@ The *Release* () function is used to manually release the one or more IPv6 addre
    * - EFI_DEVICE_ERROR
      - An unexpected network or system error occurred.
    * - EFI_ABORTED
-     - The DHCPv6 release exchange process aborted by user. 
+     - The DHCPv6 release exchange process aborted by user.
 
 
 .. _efi-dhcp6-protocol-stop:
@@ -2894,12 +2886,12 @@ Stop the DHCPv6 S.A.R.R process.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_STOP) (  
-     IN EFI_DHCP6_PROTOCOL      *This  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_STOP) (
+     IN EFI_DHCP6_PROTOCOL      *This
      );
 
 
@@ -2941,15 +2933,15 @@ Parse the option data in the DHCPv6 packet.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DHCP6_PARSE) (  
-     IN EFI_DHCP6_PROTOCOL        *This,  
-     IN EFI_DHCP6_PACKET          *Packet,  
-     IN OUT UINT32                *OptionCount,  
-     IN EFI_DHCP6_PACKET_OPTION   *PacketOptionList[] OPTIONAL  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DHCP6_PARSE) (
+     IN EFI_DHCP6_PROTOCOL        *This,
+     IN EFI_DHCP6_PACKET          *Packet,
+     IN OUT UINT32                *OptionCount,
+     IN EFI_DHCP6_PACKET_OPTION   *PacketOptionList[] OPTIONAL
      );
 
 
@@ -2965,7 +2957,7 @@ OptionCount
   On input, the number of entries in the PacketOptionList. On output, the number of DHCPv6 options in the Packet.
 
 PacketOptionList
-  List of pointers to the DHCPv6 options in the *Packet.* Type *EFI_DHCP6_PACKET_OPTION* is defined in *EFI_DHCP6_PROTOCOL.Config* ure(). The *OpCode* and *OpLen* in *EFI_DHCP6_PACKET_O* PTION are both stored in network byte order.
+  List of pointers to the DHCPv6 options in the *Packet.* Type *EFI_DHCP6_PACKET_OPTION* is defined in *EFI_DHCP6_PROTOCOL.Config* ure(). The *OpCode* and *OpLen* in *EFI_DHCP6_PACKET_OPTION* are both stored in network byte order.
 
 
 **Description**
@@ -2988,7 +2980,7 @@ The *Parse()* function is used to retrieve the option list in the DHCPv6 packet.
        | • *Packet* is not a well-formed DHCPv6 packet.
        | • *OptionCount* is **NULL**.
        | • * *OptionCount* is not zero and *PacketOptionList* is **NULL**.
-   * - EFI_BUFFER_TOO_SMALL 
+   * - EFI_BUFFER_TOO_SMALL
      - \* *OptionCount* is smaller than the number of options that were found in the *Packet.*
 
 
@@ -3027,11 +3019,11 @@ The EFI Service Binding Protocol in :ref:`efi-services-binding` defines the gene
 
 **Description**
 
-A network application (or driver) that requires network address resolution can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a DNSV4SB GUID. Each device with a published DNSV4SB GUID supports DNS and may be available for use. 
+A network application (or driver) that requires network address resolution can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a DNSV4SB GUID. Each device with a published DNSV4SB GUID supports DNS and may be available for use.
 
-After a successful call to the *EFI_DNS4_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child DNS driver instance is in an unconfigured state; it is not ready to resolve addresses. 
+After a successful call to the *EFI_DNS4_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child DNS driver instance is in an unconfigured state; it is not ready to resolve addresses.
 
-Before a network application terminates execution, every successful call to the EFI_DNS4_SERVICE_BINDING_PROTOCOL.CreateChi *ld()* function must be matched with a call to the *EFI_DNS4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
+Before a network application terminates execution, every successful call to the EFI_DNS4_SERVICE_BINDING_PROTOCOL.CreateChi *ld()* function must be matched with a call to the *EFI_DNS4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 **NOTE**: *All the network addresses that are described in* EFI_DNS4_PROTOCOL *are stored in network byte order. Both incoming and outgoing DNS packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*.
 
@@ -3046,7 +3038,7 @@ EFI_DNS4_PROTOCOL
 
 This protocol provides the function to get the host name and address mapping, also provides pass through interface to retrieve arbitrary information from DNS.
 
-The EFI_DNS4_Protocol is primarily intended to retrieve host addresses using the standard DNS protocol (RFC1035), and support for this protocol is required. Implementations may optionally also support local network name resolution methods such as LLMNR (RFC4795) however DNS queries shall always take precedence, and any use of local network name protocols would be restricted to cases where resolution using DNS protocol fails. 
+The EFI_DNS4_Protocol is primarily intended to retrieve host addresses using the standard DNS protocol (RFC1035), and support for this protocol is required. Implementations may optionally also support local network name resolution methods such as LLMNR (RFC4795) however DNS queries shall always take precedence, and any use of local network name protocols would be restricted to cases where resolution using DNS protocol fails.
 
 As stated above, all instances of EFI_DNS4_Protocol will utilize a common DNS cache containing the successful results of previous queries on any interface. However, it should be noted that every instance of EFI_DNS4_Protocol is associated with a specific network device or interface, and that all network actions initiated using a specific instance of the DNS protocol will occur only via use of the associated network interface. This means, in a system with multiple network interfaces, that a specific DNS server will often only be reachable using a specific network instance, and therefore the protocol user will need to take steps to insure the DNS instance associated with the proper network interface is used. Or alternatively, the caller may perform DNS functions against all interfaces until successful result is achieved.
 
@@ -3057,8 +3049,7 @@ As stated above, all instances of EFI_DNS4_Protocol will utilize a common DNS ca
 
    #define EFI_DNS4_PROTOCOL_GUID \
      { 0xae3d28cc, 0xe05b, 0x4fa1,\
-       {0xa0, 0x11, 0x7e, 0xb5, 0x5a, 0x3f, 0x14, 0x1 }} 
-
+       {0xa0, 0x11, 0x7e, 0xb5, 0x5a, 0x3f, 0x14, 0x1 }}
 
 
 **Protocol Interface Structure**
@@ -3090,13 +3081,13 @@ Retrieve the current mode data of this DNS instance.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS4_GET_MODE_DATA)(  
-     IN EFI_DNS4_PROTOCOL             *This,  
-     OUT EFI_DNS4_MODE_DATA           *DnsModeData  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS4_GET_MODE_DATA)(
+     IN EFI_DNS4_PROTOCOL             *This,
+     OUT EFI_DNS4_MODE_DATA           *DnsModeData
      );
 
 
@@ -3116,19 +3107,19 @@ DnsModeData
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
-   //**********************************************  
-   // EFI_DNS4_MODE_DATA  
-   //**********************************************  
-   typedef struct {  
-     EFI_DNS4_CONFIG_DATA       DnsConfigData;  
-     UINT32                     DnsServerCount;  
-     EFI_IPv4_ADDRESS           *DnsServerList;  
-     UINT32                     DnsCacheCount;  
-     EFI_DNS4_CACHE_ENTRY       *DnsCacheList;  
+   //**********************************************
+   // EFI_DNS4_MODE_DATA
+   //**********************************************
+   typedef struct {
+     EFI_DNS4_CONFIG_DATA       DnsConfigData;
+     UINT32                     DnsServerCount;
+     EFI_IPv4_ADDRESS           *DnsServerList;
+     UINT32                     DnsCacheCount;
+     EFI_DNS4_CACHE_ENTRY       *DnsCacheList;
    }  EFI_DNS4_MODE_DATA;
-  
+
 
 DnsConfigData
   The current configuration data of this instance. Type *EFI_DNS4_CONFIG_DATA* is defined below.
@@ -3148,22 +3139,21 @@ DnsCacheList
 
 .. code-block::
 
-   //**********************************************  
-   // EFI_DNS4_CONFIG_DATA  
-   //**********************************************  
-   typedef struct {  
-     UINTN              DnsServerListCount;  
-     EFI_IPv4_ADDRESS   *DnsServerList;  
-     BOOLEAN            UseDefaultSetting;  
-     BOOLEAN            EnableDnsCache;  
-     UINT8              Protocol;  
-     EFI_IPv4_ADDRESS   StationIp;  
-     EFI_IPv4_ADDRESS   SubnetMask;  
-     UINT16             LocalPort;  
-     UINT32             RetryCount;  
-     UINT32             RetryInterval;  
+   //**********************************************
+   // EFI_DNS4_CONFIG_DATA
+   //**********************************************
+   typedef struct {
+     UINTN              DnsServerListCount;
+     EFI_IPv4_ADDRESS   *DnsServerList;
+     BOOLEAN            UseDefaultSetting;
+     BOOLEAN            EnableDnsCache;
+     UINT8              Protocol;
+     EFI_IPv4_ADDRESS   StationIp;
+     EFI_IPv4_ADDRESS   SubnetMask;
+     UINT16             LocalPort;
+     UINT32             RetryCount;
+     UINT32             RetryInterval;
    }  EFI_DNS4_CONFIG_DATA;
-
 
 
 DnsServerListCount
@@ -3198,22 +3188,22 @@ RetryInterval
 
 
 .. code-block::
-  
-   //**********************************************  
+
+   //**********************************************
    // EFI_DNS4_CACHE_ENTRY
-   //**********************************************  
-   typedef struct {  
-     CHAR16               *HostName;  
-     EFI_IPv4_ADDRESS     *IpAddress;  
-      UINT32              Timeout;  
+   //**********************************************
+   typedef struct {
+     CHAR16               *HostName;
+     EFI_IPv4_ADDRESS     *IpAddress;
+      UINT32              Timeout;
    }  EFI_DNS4_CACHE_ENTRY;
 
-  
+
 HostName
   Host name.
 
 IpAddress
-  IP address of this host.  
+  IP address of this host.
 
 Timeout
   Time in second unit that this entry will remain in DNS cache. A value of zero means that this entry is permanent. A nonzero value will override the existing one if this entry to be added is dynamic entry. Implementations may set its default timeout value for the dynamically created DNS cache entry after one DNS resolve succeeds.
@@ -3230,7 +3220,7 @@ Timeout
    * - EFI_NOT_STARTED
      - When *DnsConfigData* is queried, no configuration data is available because this instance has not been configured.
    * - EFI_INVALID_PARAMETER
-     - *This* is **NULL** or *DnsModeData* is **NULL**. 
+     - *This* is **NULL** or *DnsModeData* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
      - Failed to allocate needed resources.
 
@@ -3248,13 +3238,13 @@ Configures this DNS instance.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS4_CONFIGURE)(  
-     IN EFI_DNS4_PROTOCOL         *This,  
-     IN EFI_DNS4_CONFIG_DATA      *DnsConfigData  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS4_CONFIGURE)(
+     IN EFI_DNS4_PROTOCOL         *This,
+     IN EFI_DNS4_CONFIG_DATA      *DnsConfigData
    );
 
 
@@ -3284,15 +3274,15 @@ DnsConfigData
      - The designated protocol is not supported.
    * - EFI_INVALID_PARAMTER
      - | *This* is **NULL**.
-       | The StationIp address provided in *DnsConfigData* is not a valid unicast.  
-       | *DnsServerList* is **NULL** while *DnsServerListCount* is not **ZERO**.  
-       | *DnsServerListCount* is **ZERO** while *DnsServerList* is not **NULL**. 
-   * - EFI_OUT_OF_RESOURCES 
+       | The StationIp address provided in *DnsConfigData* is not a valid unicast.
+       | *DnsServerList* is **NULL** while *DnsServerListCount* is not **ZERO**.
+       | *DnsServerListCount* is **ZERO** while *DnsServerList* is not **NULL**.
+   * - EFI_OUT_OF_RESOURCES
      - The DNS instance data or required space could not be allocated.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred. The EFI DNSv4 Protocol instance is not configured.
    * - EFI_ALREADY_STARTED
-     - Second call to *Configure()* with *DnsConfigData.* To reconfigure the instance the caller must call *Configure()* with NULL first to return driver to unconfigured state. 
+     - Second call to *Configure()* with *DnsConfigData.* To reconfigure the instance the caller must call *Configure()* with NULL first to return driver to unconfigured state.
 
 
 .. _efi-dns4-protocol-hostnametoip:
@@ -3308,16 +3298,16 @@ Host name to host address translation.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS4_HOST_NAME_TO_IP) (  
-     IN EFI_DNS4_PROTOCOL           *This,  
-     IN CHAR16                      *HostName,  
-     IN EFI_DNS4_COMPLETION_TOKEN   *Token  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS4_HOST_NAME_TO_IP) (
+     IN EFI_DNS4_PROTOCOL           *This,
+     IN CHAR16                      *HostName,
+     IN EFI_DNS4_COMPLETION_TOKEN   *Token
    );
-  
+
 
 **Parameter**
 
@@ -3334,7 +3324,7 @@ Token
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************
    // EFI_DNS4_COMPLETION_TOKEN
@@ -3347,9 +3337,9 @@ Token
      union {
        DNS_HOST_TO_ADDR_DATA      *H2AData;
        DNS_ADDR_TO_HOST_DATA      *A2HData;
-       DNS_GENERAL_LOOKUP_DATA    *GLookupData; 
+       DNS_GENERAL_LOOKUP_DATA    *GLookupData;
      }  RspData;
-   }   EFI_DNS4_COMPLETION_TOKEN;   
+   }   EFI_DNS4_COMPLETION_TOKEN;
 
 
 Event
@@ -3358,7 +3348,7 @@ Event
 Status
   Will be set to one of the following values.
 
-  | *EFI_SUCCESS* *:* The host name to address translation completed successfully. 
+  | *EFI_SUCCESS* *:* The host name to address translation completed successfully.
   | *EFI_NOT_FOUND* *:* No matching Resource Record (RR) is found.
   | *EFI_TIMEOUT* *:* No DNS server reachable, or RetryCount was exhausted without response from all specified DNS servers.
   | *EFI_DEVICE_ERROR* *:* An unexpected system or network error occurred.
@@ -3421,7 +3411,7 @@ HostName
    typedef struct {
      UINTN                 RRCount;
      DNS_RESOURCE_RECORD  *RRList;
-   }   DNS_GENERAL_LOOKUP_DATA; 
+   }   DNS_GENERAL_LOOKUP_DATA;
 
 
 RRCount
@@ -3481,8 +3471,8 @@ The *HostNameToIp ()* function is used to translate the host name to host IP add
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**
        | *This* is **NULL**.
-       | *Token* is **NULL**.   
-       | *Token.* Event is. **NULL**   
+       | *Token* is **NULL**.
+       | *Token.* Event is. **NULL**
        | *HostName* is **NULL**. *HostName* string is unsupported format.
    * - EFI_NO_MAPPING
      - There’s no source address is available for use.
@@ -3503,15 +3493,15 @@ IPv4 address to host name translation also known as Reverse DNS lookup.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS4_IP_TO_HOST_NAME) (  
-     IN EFI_DNS4_PROTOCOL             *This,  
-     IN EFI_IPv4_ADDRESS              IpAddress,  
-     IN EFI_DNS4_COMPLETION_TOKEN     *Token  
-   );  
+   EFI_STATUS
+   (EFIAPI *EFI_DNS4_IP_TO_HOST_NAME) (
+     IN EFI_DNS4_PROTOCOL             *This,
+     IN EFI_IPv4_ADDRESS              IpAddress,
+     IN EFI_DNS4_COMPLETION_TOKEN     *Token
+   );
 
 
 **Parameter**
@@ -3544,16 +3534,16 @@ The *IpToHostName ()* function is used to translate the host address to host nam
      - This function is not supported
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**
-       | *This* is **NULL**.  
-       | *Token* is **NULL**.  
-       | *Token*. Event is. **NULL** 
+       | *This* is **NULL**.
+       | *Token* is **NULL**.
+       | *Token*. Event is. **NULL**
        | *IpAddress* is not valid IP address.
    * - EFI_NO_MAPPING
      - There’s no source address is available for use.
    * - EFI_ALREADY_STARTED
      - This *Token* is being used in another DNS session.
    * - EFI_OUT_OF_RESOURCES
-     - Failed to allocate needed resources. 
+     - Failed to allocate needed resources.
 
 
 .. _efi-dns4-protocol-generallookup:
@@ -3569,16 +3559,16 @@ Retrieve arbitrary information from the DNS server.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS4_GENERAL_LOOKUP) (  
-     IN EFI_DNS4_PROTOCOL             *This,  
-     IN CHAR8                         *QName,  
-     IN UINT16                        QType,  
-     IN UINT16                        QClass,  
-     IN EFI_DNS4_COMPLETION_TOKEN     *Token  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS4_GENERAL_LOOKUP) (
+     IN EFI_DNS4_PROTOCOL             *This,
+     IN CHAR8                         *QName,
+     IN UINT16                        QType,
+     IN UINT16                        QClass,
+     IN EFI_DNS4_COMPLETION_TOKEN     *Token
    );
 
 
@@ -3616,10 +3606,10 @@ Token
    * - EFI_UNSUPPORTED
      - This function is not supported. Or the requested *QType* is not supported
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**  
-       | *This* is **NULL**.  
-       | *Token* is **NULL**.  
-       | *Token.* Event is. **NULL**  
+     - | One or more of the following conditions is **TRUE**
+       | *This* is **NULL**.
+       | *Token* is **NULL**.
+       | *Token.* Event is. **NULL**
        | *QName* is **NULL**.
    * - EFI_NO_MAPPING
      - There’s no source address is available for use.
@@ -3642,15 +3632,15 @@ This function is used to update the DNS Cache.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS4_UPDATE_DNS_CACHE) (  
-     IN EFI_DNS4_PROTOCOL             *This,  
-     IN BOOLEAN                       DeleteFlag,  
-     IN BOOLEAN                       Override,  
-     IN EFI_DNS4_CACHE_ENTRY          DnsCacheEntry  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS4_UPDATE_DNS_CACHE) (
+     IN EFI_DNS4_PROTOCOL             *This,
+     IN BOOLEAN                       DeleteFlag,
+     IN BOOLEAN                       Override,
+     IN EFI_DNS4_CACHE_ENTRY          DnsCacheEntry
   );
 
 
@@ -3683,7 +3673,7 @@ The *UpdateDnsCache()* function is used to add/delete/modify DNS cache entry. DN
    * - EFI_SUCCESS
      - The operation completed successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:  
+     - | One or more of the following conditions is **TRUE**:
        | *This* is **NULL**.
        | *DnsCacheEntry.HostName* is **NULL**.
        | *DnsCacheEntry.IpAddress* is **NULL**.
@@ -3705,14 +3695,14 @@ Polls for incoming data packets and processes outgoing data packets.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS4_POLL) (  
-    IN EFI_DNS4_PROTOCOL        *This  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS4_POLL) (
+    IN EFI_DNS4_PROTOCOL        *This
    );
- 
+
 
 **Parameters**
 
@@ -3738,7 +3728,7 @@ In some systems, the periodic timer event in the managed network driver may not 
    * - EFI_NOT_STARTED
      - This EFI DNS Protocol instance has not been started.
    * - EFI_INVALID_PARAMETER
-     - *This* is **NULL**. 
+     - *This* is **NULL**.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
    * - EFI_TIMEOUT
@@ -3760,7 +3750,7 @@ Abort an asynchronous DNS operation, including translation between IP and Host, 
 
 **EFI Protocol**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -3780,10 +3770,10 @@ Token
 
   | *EFI_DNS4_PROTOCOL.HostNameToIp()*,
   | *EFI_DNS4_PROTOCOL.IpToHostName()* or
-  | *EFI_DNS4_PROTOCOL.GeneralLookUp().* If **NULL**, all pending tokens are aborted. 
+  | *EFI_DNS4_PROTOCOL.GeneralLookUp().* If **NULL**, all pending tokens are aborted.
 
 
-**Description** 
+**Description**
 
 The *Cancel()* function is used to abort a pending resolution request. After calling this function, Token.Status will be set to *EFI_ABORTED* and then *Token.Event* will be signaled. If the token is not in one of the queues, which usually means that the asynchronous operation has completed, this function will not signal the token and *EFI_NOT_FOUND* is returned.
 
@@ -3809,7 +3799,7 @@ The *Cancel()* function is used to abort a pending resolution request. After cal
 EFI DNSv6 Protocol
 ------------------
 
-This section defines the EFI DNSv6 (Domain Name Service version 6) Protocol. It is split into the following two main sections. 
+This section defines the EFI DNSv6 (Domain Name Service version 6) Protocol. It is split into the following two main sections.
 
 -  DNSv6 Service Binding Protocol (DNSv6SB)
 -  DNSv6 Protocol (DNSv6)
@@ -3828,7 +3818,7 @@ EFI_DNS6_SERVICE_BINDING_PROTOCOL
 
 **Summary**
 
-The DNSv6SB is used to locate communication devices that are supported by a DNS driver and to create and destroy instances of the DNS child protocol driver. 
+The DNSv6SB is used to locate communication devices that are supported by a DNS driver and to create and destroy instances of the DNS child protocol driver.
 
 The EFI Service Binding Protocol in  :ref:`efi-services-binding` defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the DNSv6.
 
@@ -3844,11 +3834,11 @@ The EFI Service Binding Protocol in  :ref:`efi-services-binding` defines the gen
 
 **Description**
 
-A network application (or driver) that requires network address resolution can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a DNSv6SB GUID. Each device with a published DNSv6SB GUID supports DNSv6 and may be available for use. 
+A network application (or driver) that requires network address resolution can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a DNSv6SB GUID. Each device with a published DNSv6SB GUID supports DNSv6 and may be available for use.
 
-After a successful call to the *EFI_DNS6_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child DNS driver instance is in an un-configured state; it is not ready to resolve addresses. 
+After a successful call to the *EFI_DNS6_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child DNS driver instance is in an un-configured state; it is not ready to resolve addresses.
 
-Before a network application terminates execution, every successful call to the *EFI_DNS6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_DNS6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
+Before a network application terminates execution, every successful call to the *EFI_DNS6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_DNS6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 **NOTE**: *All the network addresses that are described in* EFI_DNS6_PROTOCOL *are stored in network byte order. Both incoming and outgoing DNS packets are also in network byte order. All other parameters that are defined in functions or data structures are stored in host byte order*.
 
@@ -3867,9 +3857,9 @@ EFI_DNS6_PROTOCOL
 
 **Summary**
 
-This protocol provides the function to get the host name and address mapping, also provide pass through interface to retrieve arbitrary information from DNSv6. 
+This protocol provides the function to get the host name and address mapping, also provide pass through interface to retrieve arbitrary information from DNSv6.
 
-The EFI_DNS6_Protocol is primarily intended to retrieve host addresses using the standard DNS protocol (RFC3596), and support for this protocol is required. Implementations may optionally also support local network name resolution methods such as LLMNR (RFC4795) however DNS queries shall always take precedence, and any use of local network name protocols would be restricted to cases where resolution using DNS protocol fails. 
+The EFI_DNS6_Protocol is primarily intended to retrieve host addresses using the standard DNS protocol (RFC3596), and support for this protocol is required. Implementations may optionally also support local network name resolution methods such as LLMNR (RFC4795) however DNS queries shall always take precedence, and any use of local network name protocols would be restricted to cases where resolution using DNS protocol fails.
 
 As stated above, all instances of EFI_DNS6_Protocol will utilize a common DNS cache containing the successful results of previous queries on any interface. However, it should be noted that every instance of EFI_DNS6_Protocol is associated with a specific network device or interface, and that all network actions initiated using a specific instance of the DNS protocol will occur only via use of the associated network interface. This means, in a system with multiple network interfaces, that a specific DNS server will often only be reachable using a specific network instance, and therefore the protocol user will need to take steps to insure the DNS instance associated with the proper network interface is used. Or alternatively, the caller may perform DNS functions against all interfaces until successful result is achieved.
 
@@ -3881,7 +3871,6 @@ As stated above, all instances of EFI_DNS6_Protocol will utilize a common DNS ca
    #define EFI_DNS6_PROTOCOL_GUID \
     { 0xca37bc1f, 0xa327, 0x4ae9,\
       { 0x82, 0x8a, 0x8c, 0x40, 0xd8, 0x50, 0x6a, 0x17 }}
-
 
 
 **Protocol Interface Structure**
@@ -3914,15 +3903,15 @@ Retrieve mode data of this DNS instance.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS6_GET_MODE_DATA)(  
-     IN EFI_DNS6_PROTOCOL             *This,  
-     OUT EFI_DNS6_MODE_DATA           *DnsModeData  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS6_GET_MODE_DATA)(
+     IN EFI_DNS6_PROTOCOL             *This,
+     OUT EFI_DNS6_MODE_DATA           *DnsModeData
    );
-  
+
 
 **Description**
 
@@ -3941,7 +3930,7 @@ DnsModeData
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //**********************************************
    // EFI_DNS6_MODE_DATA
@@ -3968,7 +3957,7 @@ DnsCacheCount
   Number of DNS Cache entries. The DNS Cache is shared among all DNS6 instances.
 
 DnsCacheList
-  Pointer to a buffer containing *DnsCacheCount* DNS Cache entry structures. The storage for this list is allocated by the driver publishing this protocol and must be freed by caller. 
+  Pointer to a buffer containing *DnsCacheCount* DNS Cache entry structures. The storage for this list is allocated by the driver publishing this protocol and must be freed by caller.
 
 
 .. code-block::
@@ -4029,7 +4018,6 @@ RetryInterval
    }  EFI_DNS6_CACHE_ENTRY;
 
 
-
 HostName
   Host name. This should be interpreted as Unicode characters.
 
@@ -4039,7 +4027,7 @@ IpAddress
 Timeout
   Time in second unit that this entry will remain in DNS cache. A value of zero means that this entry is permanent. A nonzero value will override the existing one if this entry to be added is dynamic entry. Implementations may set its default timeout value for the dynamically created DNS cache entry after one DNS resolve succeeds.
 
- 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -4069,13 +4057,13 @@ Configure this DNS instance
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI * EFI_DNS6_CONFIGURE)(  
-     IN EFI_DNS6_PROTOCOL         *This,  
-     IN EFI_DNS6_CONFIG_DATA      *DnsConfigData  
+   typedef
+   EFI_STATUS
+   (EFIAPI * EFI_DNS6_CONFIGURE)(
+     IN EFI_DNS6_PROTOCOL         *This,
+     IN EFI_DNS6_CONFIG_DATA      *DnsConfigData
    );
 
 
@@ -4106,7 +4094,7 @@ DnsConfigData
      - The operation completed successfully.
    * - EFI_INVALID_PARAMTER
      - | *This* is **NULL**.
-       | The StationIp address provided in *DnsConfigData* is not zero and not a valid unicast.  
+       | The StationIp address provided in *DnsConfigData* is not zero and not a valid unicast.
        | *DnsServerList* is **NULL** while *DnsServerListCount* is not ZERO.  *DnsServerListCount* is **ZERO** while *DnsServerList* is not **NULL**.
    * - EFI_OUT_OF_RESOURCES
      - The DNS instance data or required space could not be allocated.
@@ -4115,10 +4103,10 @@ DnsConfigData
    * - EFI_UNSUPPORTED
      - The designated protocol is not supported.
    * - EFI_ALREADY_STARTED
-     - Second call to *Configure()* with *DnsConfigData.* To reconfigure the instance the caller must call *Configure()* with **NULL** first to return driver to unconfigured state. 
+     - Second call to *Configure()* with *DnsConfigData.* To reconfigure the instance the caller must call *Configure()* with **NULL** first to return driver to unconfigured state.
 
 
-.. _efi-dns6-protocol-hostnametoip: 
+.. _efi-dns6-protocol-hostnametoip:
 
 EFI_DNS6_PROTOCOL.HostNameToIp()
 ################################
@@ -4131,14 +4119,14 @@ Host name to host address translation
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS6_HOST_NAME_TO_IP) (  
-     IN EFI_DNS6_PROTOCOL             *This,  
-     IN CHAR16                        *HostName,  
-     IN EFI_DNS6_COMPLETION_TOKEN     *Token  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS6_HOST_NAME_TO_IP) (
+     IN EFI_DNS6_PROTOCOL             *This,
+     IN CHAR16                        *HostName,
+     IN EFI_DNS6_COMPLETION_TOKEN     *Token
    );
 
 
@@ -4157,7 +4145,7 @@ Token
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************
    // EFI_DNS6_COMPLETION_TOKEN
@@ -4185,7 +4173,7 @@ Status
   | *EFI_NOT_FOUND* *:* No matching Resource Record (RR) is found.
   | *EFI_TIMEOUT* *:* No DNS server reachable, or *RetryCount* was   exhausted without response from all specified DNS servers.
   | *EFI_DEVICE_ERROR* *:* An unexpected system or network error   occurred.
-  | *EFI_NO_MEDIA* *:* There was a media error. 
+  | *EFI_NO_MEDIA* *:* There was a media error.
 
 RetryCount
   The parameter configured through *DNSv6.Configure()* interface. Retry number if no response received after *RetryInterval.*
@@ -4252,7 +4240,7 @@ RRCount
 RRList
   Pointer to the all the returned matching RRs. It’s caller responsibility to free the allocated memory to hold the returned RRs
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************
    // DNS6_RESOURCE_RECORD
@@ -4300,17 +4288,17 @@ The *HostNameToIp ()* function is used to translate the host name to host IP add
    * - EFI_SUCCESS
      - The operation was queued successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**  
-       | *This* is **NULL**.  
-       | *Token* is **NULL**.  
-       | *Token.* Event is **NULL**.  
+     - | One or more of the following conditions is **TRUE**
+       | *This* is **NULL**.
+       | *Token* is **NULL**.
+       | *Token.* Event is **NULL**.
        | *HostName* is **NULL** or buffer contained unsupported characters.
    * - EFI_NO_MAPPING
      - There’s no source address is available for use.
    * - EFI_ALREADY_STARTED
      - This *Token* is being used in another DNS session.
    * - EFI_NOT_STARTED
-     - This instance has not been started. 
+     - This instance has not been started.
    * - EFI_OUT_OF_RESOURCES
      - Failed to allocate needed resources.
 
@@ -4328,14 +4316,14 @@ Host address to host name translation
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS6_IP_TO_HOST_NAME) (  
-     IN EFI_DNS6_PROTOCOL               *This,  
-     IN EFI_IPv6_ADDRESS                IpAddress,  
-     IN EFI_DNS6_COMPLETION_TOKEN       *Token  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS6_IP_TO_HOST_NAME) (
+     IN EFI_DNS6_PROTOCOL               *This,
+     IN EFI_IPv6_ADDRESS                IpAddress,
+     IN EFI_DNS6_COMPLETION_TOKEN       *Token
    );
 
 
@@ -4368,10 +4356,10 @@ The *IpToHostName ()* function is used to translate the host address to host nam
    * - EFI_UNSUPPORTED
      - This function is not supported
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**  
-       | *This* is **NULL**.  
-       | *Token* is **NULL**.  
-       | *Token* *.Event* is. **NULL**  
+     - | One or more of the following conditions is **TRUE**
+       | *This* is **NULL**.
+       | *Token* is **NULL**.
+       | *Token* *.Event* is. **NULL**
        | *IpAddress* is not valid IP address .
    * - EFI_NO_MAPPING
      - There’s no source address is available for use.
@@ -4394,16 +4382,16 @@ This function provides capability to retrieve arbitrary information from the DNS
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS6_GENERAL_LOOKUP) (  
-     IN EFI_DNS6_PROTOCOL          *This,  
-     IN CHAR8                      *QName,  
-     IN UINT16                     QType,  
-     IN UINT16                     QClass,  
-     IN EFI_DNS6_COMPLETION_TOKEN  *Token  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS6_GENERAL_LOOKUP) (
+     IN EFI_DNS6_PROTOCOL          *This,
+     IN CHAR8                      *QName,
+     IN UINT16                     QType,
+     IN UINT16                     QClass,
+     IN EFI_DNS6_COMPLETION_TOKEN  *Token
    );
 
 
@@ -4441,11 +4429,11 @@ Token
    * - EFI_UNSUPPORTED
      - This function is not supported. Or the requested QType is not supported
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**  
-       | *This* is **NULL**.  
-       | *Token* is **NULL**.  
-       | *Token.* Event is. **NULL**  
-       | *QName* is **NULL**. 
+     - | One or more of the following conditions is **TRUE**
+       | *This* is **NULL**.
+       | *Token* is **NULL**.
+       | *Token.* Event is. **NULL**
+       | *QName* is **NULL**.
    * - EFI_NO_MAPPING
      - There’s no source address is available for use.
    * - EFI_NOT_STARTED
@@ -4467,15 +4455,15 @@ This function is to update the DNS Cache.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS6_UPDATE_DNS_CACHE) (  
-     IN EFI_DNS6_PROTOCOL               *This,  
-     IN BOOLEAN                         DeleteFlag,  
-     IN BOOLEAN                         Override,  
-     IN EFI_DNS6_CACHE_ENTRY            DnsCacheEntry  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS6_UPDATE_DNS_CACHE) (
+     IN EFI_DNS6_PROTOCOL               *This,
+     IN BOOLEAN                         DeleteFlag,
+     IN BOOLEAN                         Override,
+     IN EFI_DNS6_CACHE_ENTRY            DnsCacheEntry
    );
 
 
@@ -4496,7 +4484,7 @@ DnsCacheEntry
 
 **Description**
 
-The *UpdateDnsCache()* function is used to add/delete/modify DNS cache entry. DNS cache can be normally dynamically updated after the DNS resolve succeeds. This function provided capability to manually add/delete/modify the DNS cache. 
+The *UpdateDnsCache()* function is used to add/delete/modify DNS cache entry. DNS cache can be normally dynamically updated after the DNS resolve succeeds. This function provided capability to manually add/delete/modify the DNS cache.
 
 
 **Status Codes Returned**
@@ -4508,15 +4496,15 @@ The *UpdateDnsCache()* function is used to add/delete/modify DNS cache entry. DN
    * - EFI_SUCCESS
      - The operation completed successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:  
-       | *This* is **NULL**.  
-       | *DnsCacheEntry.HostName* is **NULL**.  
-       | *DnsCacheEntry.IpAddress* is **NULL**.  
+     - | One or more of the following conditions is **TRUE**:
+       | *This* is **NULL**.
+       | *DnsCacheEntry.HostName* is **NULL**.
+       | *DnsCacheEntry.IpAddress* is **NULL**.
        | *DnsCacheEntry.Timeout* is **ZERO**.
    * - EFI_ACCESS_DENIED
      - The DNS cache entry already exists and Override is not **TRUE**.
    * - EFI_OUT_OF_RESOURCE
-     - Failed to allocate needed resources. 
+     - Failed to allocate needed resources.
 
 
 .. _efi-dns6-protocol-poll:
@@ -4532,12 +4520,12 @@ Polls for incoming data packets and processes outgoing data packets.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_DNS6_POLL) (  
-    IN EFI_DNS6_PROTOCOL        *This  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_DNS6_POLL) (
+    IN EFI_DNS6_PROTOCOL        *This
    );
 
 
@@ -4551,7 +4539,7 @@ This
 
 The *Poll()* function can be used by network drivers and applications to increase the rate that data packets are moved between the communications device and the transmit and receive queues.
 
-In some systems, the periodic timer event in the managed network driver may not poll the underlying communications device fast enough to transmit and/or receive all data packets without missing incoming packets or dropping outgoing packets. Drivers and applications that are experiencing packet loss should try calling the *Poll()* function more often. 
+In some systems, the periodic timer event in the managed network driver may not poll the underlying communications device fast enough to transmit and/or receive all data packets without missing incoming packets or dropping outgoing packets. Drivers and applications that are experiencing packet loss should try calling the *Poll()* function more often.
 
 
 **Status Codes Returned**
@@ -4606,7 +4594,7 @@ Token
 
   | *EFI_DNS6_PROTOCOL.HostNameToIp (),*
   | *EFI_DNS6_PROTOCOL.IpToHostName()* or
-  | *EFI_DNS6_PROTOCOL.GeneralLookUp().* If **NULL**, all pending tokens are aborted. 
+  | *EFI_DNS6_PROTOCOL.GeneralLookUp().* If **NULL**, all pending tokens are aborted.
 
 
 **Description**
@@ -4673,11 +4661,11 @@ The EFI Service Binding Protocol in  :ref:`efi-services-binding` defines the gen
 
 **Description**
 
-A network application (or driver) that requires HTTP communication service can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a HTTPSB GUID. Each device with a published HTTP SB GUID supports HTTP Service Binding Protocol and may be available for use. 
+A network application (or driver) that requires HTTP communication service can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a HTTPSB GUID. Each device with a published HTTP SB GUID supports HTTP Service Binding Protocol and may be available for use.
 
-After a successful call to the *EFI_HTTP_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child HTTP driver instance is in an uninitialized state; it is not ready to initiate HTTP data transfer. 
+After a successful call to the *EFI_HTTP_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child HTTP driver instance is in an uninitialized state; it is not ready to initiate HTTP data transfer.
 
-Before a network application terminates execution, every successful call to the *EFI_HTTP_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the E *FI_HTTP_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
+Before a network application terminates execution, every successful call to the *EFI_HTTP_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the E *FI_HTTP_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
 .. _efi-http-protocol-specific-definitions:
@@ -4702,9 +4690,7 @@ EFI_HTTP_PROTOCOL
       {0x82, 0x42, 0xA8, 0x5A, 0x0D, 0xF2, 0x5B, 0x5B}}
 
 
-
 **Protocol Interface Structure**
-
 
 
 .. code-block::
@@ -4792,9 +4778,9 @@ The *GetModeData()* function is used to read the current mode data (operational 
    * - EFI_SUCCESS
      - Operation succeeded
    * - EFI_INVALID_PARAMETER
-     - | *This* is **NULL**.  
-       | *HttpConfigData* is **NULL**.  
-       | *Http ConfigData->AccessPoint.IPv4Node* or  
+     - | *This* is **NULL**.
+       | *HttpConfigData* is **NULL**.
+       | *Http ConfigData->AccessPoint.IPv4Node* or
        | *Http ConfigData->AccessPoint.IPv6Node* is **NULL**
    * - EFI_NOT_STARTED
      - This EFI HTTP Protocol instance has not been started.
@@ -4922,7 +4908,7 @@ HttpConfigData
 
 The *Configure()* function does the following:
 
--  When *HttpConfigData* is not **NULL** Initialize this EFI HTTP instance by configuring timeout, local address, port, etc. 
+-  When *HttpConfigData* is not **NULL** Initialize this EFI HTTP instance by configuring timeout, local address, port, etc.
 -  When *HttpConfigData* is **NULL,** reset this EFI HTTP instance by closing all active connections with remote hosts, canceling all asynchronous tokens, and flush request and response buffers without informing the appropriate hosts.
 
 No other EFI HTTP function can be executed by this instance until the *Configure()* function is executed and returns successfully.
@@ -4937,11 +4923,11 @@ No other EFI HTTP function can be executed by this instance until the *Configure
    * - EFI_SUCCESS
      - Operation succeeded.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:  
-       | *This* is **NULL**.  
-       | *HttpConfigData->LocalAddressIsIPv6* is **FALSE** and 
-       | *HttpConfigData->AccessPoint.IPv4Node* is **NULL**.  
-       | *HttpConfigData->LocalAddressIsIPv6* is **TRUE** and 
+     - | One or more of the following conditions is **TRUE**:
+       | *This* is **NULL**.
+       | *HttpConfigData->LocalAddressIsIPv6* is **FALSE** and
+       | *HttpConfigData->AccessPoint.IPv4Node* is **NULL**.
+       | *HttpConfigData->LocalAddressIsIPv6* is **TRUE** and
        | *HttpConfigData->AccessPoint.IPv6Node* is **NULL**.
    * - EFI_ALREADY_STARTED
      - Reinitialize this HTTP instance without calling *Configure()* with **NULL** to reset it.
@@ -4950,7 +4936,7 @@ No other EFI HTTP function can be executed by this instance until the *Configure
    * - EFI_OUT_OF_RESOURCES
      - Could not allocate enough system resources when executing *Configure().*
    * - EFI_UNSUPPORTED
-     - One or more options in *ConfigData* are not supported in the implementation. 
+     - One or more options in *ConfigData* are not supported in the implementation.
 
 
 .. _efi-http-protocol-request:
@@ -4961,7 +4947,7 @@ EFI_HTTP_PROTOCOL.Request()
 
 **Summary**
 
-The *Request()* function queues an HTTP request to this HTTP instance, similar to* *Transmit()* function in the EFI TCP driver. When the HTTP request is sent successfully, or if there is an error, *Status* in token will be updated and* *Event* will be signaled.  
+The *Request()* function queues an HTTP request to this HTTP instance, similar to* *Transmit()* function in the EFI TCP driver. When the HTTP request is sent successfully, or if there is an error, *Status* in token will be updated and* *Event* will be signaled.
 
 **EFI Protocol**
 
@@ -4986,7 +4972,7 @@ Token
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //******************************************
    // EFI_HTTP_TOKEN
@@ -5000,7 +4986,7 @@ Token
 
 Event
   This *Event* will be signaled after the *Status* field is updated by the EFI HTTP Protocol driver. The type of *Event* must be *EFI_NOTIFY_SIGNAL.* The Task Priority Level (TPL) of Event must be lower than or equal to *TPL_CALLBACK.*
- 
+
 Status
   *Status* will be set to one of the following value if the HTTP request is successfully sent or if an unexpected error occurs:
 
@@ -5008,7 +4994,7 @@ Status
   | *EFI_HTTP_ERROR* *:* The response message was successfully   received but contains a HTTP error. The response status code is   returned in Token.
   | *EFI_ABORTED* *:* The HTTP request was canceled by the caller   and removed from the transmit queue.
   | *EFI_TIMEOUT* *:* The HTTP request timed out before reaching   the remote host.
-  | *EFI_DEVICE_ERROR* *:* An unexpected system or network error   occurred. 
+  | *EFI_DEVICE_ERROR* *:* An unexpected system or network error   occurred.
 
 Message
   Pointer to storage containing HTTP message data.
@@ -5047,7 +5033,7 @@ BodyLength
   Length in bytes of the HTTP body. This can be zero depending on the *HttpMethod* type. *Body* Body associated with the HTTP request or response. This can be **NULL** depending on the *HttpMethod* type.
 
 
-The HTTP driver will prepare a request string from the information contained in and queue it to the underlying TCP instance to be sent to the remote host. Typically, all fields in the structure will contain content (except *Body* and *BodyLength* when HTTP method is not POST or PUT), but there is a special case when using PUT or POST to send large amounts of data. Depending on the size of the data, it may not be able to be stored in a contiguous block of memory, so the data will need to be provided in chunks. In this case, if *Body* is not **NULL** and *BodyLength* is non-zero and all other fields are **NULL** or *0,* the HTTP driver will queue the data to be sent to the last remote host that a token was successfully sent. If no previous token was sent successfully, this function will return *EFI_INVALID_PARAMETER.* 
+The HTTP driver will prepare a request string from the information contained in and queue it to the underlying TCP instance to be sent to the remote host. Typically, all fields in the structure will contain content (except *Body* and *BodyLength* when HTTP method is not POST or PUT), but there is a special case when using PUT or POST to send large amounts of data. Depending on the size of the data, it may not be able to be stored in a contiguous block of memory, so the data will need to be provided in chunks. In this case, if *Body* is not **NULL** and *BodyLength* is non-zero and all other fields are **NULL** or *0,* the HTTP driver will queue the data to be sent to the last remote host that a token was successfully sent. If no previous token was sent successfully, this function will return *EFI_INVALID_PARAMETER.*
 
 The HTTP driver is expected to close existing (if any) underlying TCP instance and create new TCP instance if the host name in the request URL is different from previous calls to *Request().* This is consistent with RFC 2616 recommendation that HTTP clients should attempt to maintain an open TCP connection between client and host.
 
@@ -5067,7 +5053,7 @@ Method
   The HTTP method (e.g. GET, POST) for this HTTP Request.
 
 Url
-  The URI of a remote host. From the information in this field, the HTTP instance will be able to determine whether to use HTTP or HTTPS and will also be able to determine the port number to use. If no port number is specified, port 80 (HTTP) is assumed. See RFC 3986 for more details on URI syntax. 
+  The URI of a remote host. From the information in this field, the HTTP instance will be able to determine whether to use HTTP or HTTPS and will also be able to determine the port number to use. If no port number is specified, port 80 (HTTP) is assumed. See RFC 3986 for more details on URI syntax.
 
 
 .. code-block::
@@ -5115,7 +5101,7 @@ FieldName
 
 FieldValue
   **NULL** terminated string which describes the corresponding field value. See RFC 2616 Section 14 for detailed information about field values.
- 
+
 
 .. code-block::
 
@@ -5180,12 +5166,12 @@ FieldValue
    * - EFI_TIMEOUT
      - Data was dropped out of the transmit or receive queue.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**  
-       | *This* is **NULL**.  
-       | *Token* is **NULL**.  
-       | *Token->Message* is **NULL**.  
-       | *Token->Message->Body* is not **NULL**, 
-       | *Token->Message->BodyLength* is non-zero, and 
+     - | One or more of the following conditions is **TRUE**
+       | *This* is **NULL**.
+       | *Token* is **NULL**.
+       | *Token->Message* is **NULL**.
+       | *Token->Message->Body* is not **NULL**,
+       | *Token->Message->BodyLength* is non-zero, and
        | *Token->Message->Data* is **NULL**, but a previous call to *Request()* has not been completed successfully.
    * - EFI_OUT_OF_RESOURCES
      - Could not allocate enough system resources.
@@ -5257,7 +5243,7 @@ EFI_HTTP_PROTOCOL.Response()
 
 **Summary**
 
-The *Response()* function queues an HTTP response to this HTTP instance, similar to *Receive()* function in the EFI TCP driver. When the HTTP response is received successfully, or if there is an error, *Status* in token will be updated and *Event* will be signaled. 
+The *Response()* function queues an HTTP response to this HTTP instance, similar to *Receive()* function in the EFI TCP driver. When the HTTP response is received successfully, or if there is an error, *Status* in token will be updated and *Event* will be signaled.
 
 
 **EFI Protocol**
@@ -5284,9 +5270,9 @@ Token
 
 **Description**
 
-The HTTP driver will queue a receive token to the underlying TCP instance. When data is received in the underlying TCP instance, the data will be parsed and Token will be populated with the response data. If the data received from the remote host contains an incomplete or invalid HTTP header, the HTTP driver will continue waiting (asynchronously) for more data to be sent from the remote host before signaling Event in Token. 
+The HTTP driver will queue a receive token to the underlying TCP instance. When data is received in the underlying TCP instance, the data will be parsed and Token will be populated with the response data. If the data received from the remote host contains an incomplete or invalid HTTP header, the HTTP driver will continue waiting (asynchronously) for more data to be sent from the remote host before signaling Event in Token.
 
-It is the responsibility of the caller to allocate a buffer for *Body* and specify the size in *BodyLength.* If the remote host provides a response that contains a content body, up to *BodyLength* bytes will be copied from the receive buffer into *Body* and *BodyLength* will be updated with the amount of bytes received and copied to *Body.* This allows the client to download a large file in chunks instead of into one contiguous block of memory. Similar to HTTP request, if *Body* is not **NULL** and *BodyLength* is non-zero and all other fields are **NULL** or *0,* the HTTP driver will queue a receive token to underlying TCP instance. If data arrives in the receive buffer, up to *BodyLength* bytes of data will be copied to *Body.* The HTTP driver will then update *BodyLength* with the amount of bytes received and copied to *Body.* 
+It is the responsibility of the caller to allocate a buffer for *Body* and specify the size in *BodyLength.* If the remote host provides a response that contains a content body, up to *BodyLength* bytes will be copied from the receive buffer into *Body* and *BodyLength* will be updated with the amount of bytes received and copied to *Body.* This allows the client to download a large file in chunks instead of into one contiguous block of memory. Similar to HTTP request, if *Body* is not **NULL** and *BodyLength* is non-zero and all other fields are **NULL** or *0,* the HTTP driver will queue a receive token to underlying TCP instance. If data arrives in the receive buffer, up to *BodyLength* bytes of data will be copied to *Body.* The HTTP driver will then update *BodyLength* with the amount of bytes received and copied to *Body.*
 
 If the HTTP driver does not have an open underlying TCP connection with the host specified in the response URL, *Response()* will return *EFI_ACCESS_DENIED.* This is consistent with RFC 2616 recommendation that HTTP clients should attempt to maintain an open TCP connection between client and host.
 
@@ -5302,16 +5288,16 @@ If the HTTP driver does not have an open underlying TCP connection with the host
    * - EFI_NOT_STARTED
      - This EFI HTTP  Protocol instance has not been initialized.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**  
-       | *This* is **NULL**.  
-       | *Token* is **NULL**.  
-       | *Token->Message* is **NULL**.  
+     - | One or more of the following conditions is **TRUE**
+       | *This* is **NULL**.
+       | *Token* is **NULL**.
+       | *Token->Message* is **NULL**.
        | *Token->Message->Body* is not **NULL,** *Token->Message->BodyLength* is non-zero, and *Token->Message->Data* is **NULL,** but a previous call to *Response()* has not been completed successfully
-   * - EFI_OUT_OF_RESOURCES 
+   * - EFI_OUT_OF_RESOURCES
      - Could not allocate enough system resources.
    * - EFI_ACCESS_DENIED
      - An open TCP connection is not present with the host specified by response URL.
- 
+
 
 .. _efi-http-protocol-poll:
 
@@ -5382,7 +5368,7 @@ Here is an example of a client making a HTTP Request to download a driver bundle
      IN VOID                    *Context
      )
    {
-    gRequestCallbackComplete = TRUE; 
+    gRequestCallbackComplete = TRUE;
    }
 
    VOID
@@ -5443,7 +5429,7 @@ Here is an example of a client making a HTTP Request to download a driver bundle
      // TODO: Handle error...
 
      Status = gBS->HandleProtocol(Handle, &gEfiHttpProtocolGuid, &HttpProtocol);
-     // TODO: Handle error... 
+     // TODO: Handle error...
 
      ConfigData.HttpVersion = HttpVersion11;
      ConfigData.TimeOutMillisec = 0; // Indicates default timeout period
@@ -5451,7 +5437,7 @@ Here is an example of a client making a HTTP Request to download a driver bundle
 
      ZeroMem(&IPv4Node, sizeof(IPv4Node));
      IPv4Node.UseDefaultAddress = TRUE; // Obtain IP address from DHCP
-     ConfigData.AccessPoint.IPv4Node = &IPv4Node; 
+     ConfigData.AccessPoint.IPv4Node = &IPv4Node;
 
      // The HTTP driver must first be configured before requests or   responses can
      // be processed. This is the same for other network protocols such as TCP.
@@ -5510,7 +5496,7 @@ Here is an example of a client making a HTTP Request to download a driver bundle
 ::
 
      // Optionally, wait for a certain amount of time before cancelling
-     // the request. In this case, we'll allow the network stack 10
+     // the request. In this case, we will allow the network stack 10
      // seconds to send the request successfully.
      for (Timer = 0; !gRequestCallbackComplete && Timer < 10; ) {
 
@@ -5518,12 +5504,12 @@ Here is an example of a client making a HTTP Request to download a driver bundle
      HttpProtocol->Poll(HttpProtocol);
 
      // In practice, a call to GetTime() only fails when the total
-     // elapsed time between the last call to to GetTime() is less
+     // elapsed time between the last call to GetTime() is less
      // than the resolution of one tick (e.g. 1 second, depending
      // on capabilities of hardware). We only care to check the time
      // when the call succeeds.
-     if (!EFI_ERROR(gRT->GetTime(&Current, NULL)) && 
-       Current.Second != Baseline.Second) 
+     if (!EFI_ERROR(gRT->GetTime(&Current, NULL)) &&
+       Current.Second != Baseline.Second)
      {
        // One second has passed, so update Current time and
        // increment the counter.
@@ -5619,7 +5605,7 @@ Here is an example of a client making a HTTP Request to download a driver bundle
    // be written to a file, stored on the heap, etc.
 
    while (ContentDownloaded < ContentLength) {
-     // If we make it here, we haven't yet downloaded the whole file and
+     // If we make it here, we have not yet downloaded the whole file and
      // need to keep going.
      ResponseMessage.Data.Response = NULL;
      if (ResponseMessage.Headers != NULL) {
@@ -5664,7 +5650,7 @@ Here is an example of a client making a HTTP Request to download a driver bundle
      Status = HttpProtocol->Cancel(HttpProtocol, &ResponseToken);
      // TODO: Handle error and exit condition...
      }
-   
+
    // Assuming we successfully received a response...
    ContentDownloaded += ResponseMessage.BodyLength;
 
@@ -5787,11 +5773,11 @@ NewMessageSize
   Pointer to number of header fields in *NewMessage.*
 
 NewMessage
-  Pointer to a new list of HTTP headers based on 
+  Pointer to a new list of HTTP headers based on
 
-.. TODO: is the sentence above complete?  
+.. TODO: is the sentence above complete?
 
-**Description** 
+**Description**
 
 The *Build()* function is used to manage the headers portion of an HTTP message by providing the ability to add, remove, or replace HTTP headers.
 
@@ -5807,7 +5793,7 @@ The *Build()* function is used to manage the headers portion of an HTTP message 
    * - EFI_OUT_OF_RESOURCES
      - Could not allocate memory for *NewMessage.*
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**  
+     - | One or more of the following conditions is **TRUE**
        | *This* is **NULL**
 
 
@@ -5875,7 +5861,7 @@ The *Parse()* function is used to transform data stored in *HttpHeader* into a l
        | • *This* is **NULL**
        | • *HttpMessage* is **NULL**
        | • *HeaderFields* is **NULL**
-       | • *FieldCount* is **NULL** 
+       | • *FieldCount* is **NULL**
 
 
 .. _efi-rest-support-overview:
@@ -5883,28 +5869,26 @@ The *Parse()* function is used to transform data stored in *HttpHeader* into a l
 EFI REST Support Overview
 -------------------------
 
-EFI REST(EX) protocols are designed to support REST communication between EFI REST client applications/drivers and REST services. EFI REST client tool uses EFI REST(EX) protocols to send/receive resources to/from REST service to manage systems, configure systems or manipulate resources on REST service. Due to HTTP protocol is commonly used to communicate with REST service in practice, EFI REST(EX) protocols adopt HTTP as the message format to send and receive REST service resource. 
+EFI REST(EX) protocols are designed to support REST communication between EFI REST client applications/drivers and REST services. EFI REST client tool uses EFI REST(EX) protocols to send/receive resources to/from REST service to manage systems, configure systems or manipulate resources on REST service. Due to HTTP protocol is commonly used to communicate with REST service in practice, EFI REST(EX) protocols adopt HTTP as the message format to send and receive REST service resource.
 
-EFI REST(EX) driver instance abstracts EFI REST client functionality and provides underlying interface to communicate with REST service. EFI REST(EX) driver instance knows how to communicate with REST service through certain interface after the corresponding configuration is initialized. EFI REST support provides two REST relevant protocols, one is EFI REST protocol which was introduced in UEFI spec 2.5 for providing light-weight EFI REST capability. Another one is EFI REST EX protocol, which is introduced in UEFI spec 2.8 for providing more interoperability between EFI REST client and REST service. 
+EFI REST(EX) driver instance abstracts EFI REST client functionality and provides underlying interface to communicate with REST service. EFI REST(EX) driver instance knows how to communicate with REST service through certain interface after the corresponding configuration is initialized. EFI REST support provides two REST relevant protocols, one is EFI REST protocol which was introduced in UEFI spec 2.5 for providing light-weight EFI REST capability. Another one is EFI REST EX protocol, which is introduced in UEFI spec 2.8 for providing more interoperability between EFI REST client and REST service.
 
-EFI REST and EFI REST EX protocols are not required to coexist on a platform, system integrator determines which EFI REST relevant protocol to be supported on system according to the platform demands. EFI REST support is to provide interoperability between EFI REST client and REST service. The authentication of accessing to REST service is not handled by EFI REST relevant protocols. Different REST service has its own authentication method. EFI REST client has to follow the specification defined by REST service for the authentication process. 
+EFI REST and EFI REST EX protocols are not required to coexist on a platform, system integrator determines which EFI REST relevant protocol to be supported on system according to the platform demands. EFI REST support is to provide interoperability between EFI REST client and REST service. The authentication of accessing to REST service is not handled by EFI REST relevant protocols. Different REST service has its own authentication method. EFI REST client has to follow the specification defined by REST service for the authentication process.
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-2.png
-   :width: 600 px 
+   :width: 600 px
    :name: efi-rest-support-single-protocol
 
-   EFI REST Support, Single Protocol  
-
-
+   EFI REST Support, Single Protocol
 
 
 Multiple EFI REST(EX) driver instances can be installed on a platform to communicate with different types of REST services or various underlying interfaces to REST services. REST service can be located on the platform locally, or off platform in the remote server. The system integrator can implement In-band EFI REST(EX) driver instance for the on-platform REST service communications or Out-of-band EFI REST(EX) driver instance for the off-platform REST service communications.
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-3.png
-   :width: 800 px  
-   :name: efi-rest-support-multiple-protocols 
+   :width: 800 px
+   :name: efi-rest-support-multiple-protocols
 
    EFI REST Support, Multiple Protocols
 
@@ -5919,7 +5903,7 @@ The following figure represents a platform which has BMC on board, with the REST
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-4.png
-   :width: 75%   
+   :width: 75%
    :name: efi-rest-support-bmc-on-board
 
    EFI REST Support, BMC on Board
@@ -5934,7 +5918,7 @@ The following figure represents a platform which uses remote Redfish service for
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-5.png
-   :width: 85% 
+   :width: 85%
    :name: efi-rest-support-redfish-service
 
    EFI REST Support, Redfish Service
@@ -5944,7 +5928,7 @@ A variety of possible EFI REST(EX) protocol usages are delineated as below. The 
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-6.png
-   :width: 85% 
+   :width: 85%
    :name: efi-rest-support-protocol-usages
 
    EFI REST Support, Protocol Usages
@@ -6043,10 +6027,10 @@ ResponseMessage
 
 **Description**
 
-The *SendReceive()* function sends a REST request to this REST service, and returns a REST response when the data is retrieved from the service. Both of the REST request and response messages are represented in format of *EFI_HTTP_MESSAGE.* *RequestMessage* contains the request to the REST resource identified by  *UrlRequestMessage->Data.Request->Url*. The  *ResponseMessage* is the returned response for that request, including the final HTTP status code, headers and teh REST resource represented in the message body. 
+The *SendReceive()* function sends a REST request to this REST service, and returns a REST response when the data is retrieved from the service. Both of the REST request and response messages are represented in format of *EFI_HTTP_MESSAGE.* *RequestMessage* contains the request to the REST resource identified by  *UrlRequestMessage->Data.Request->Url*. The  *ResponseMessage* is the returned response for that request, including the final HTTP status code, headers and the REST resource represented in the message body.
 
 The memory buffers pointed by *ResponseMessage->Data.Response,* *ResponseMessage->Headers* and R *esponseMessage->Body* are allocated by this function, and it is the caller's responsibility to free the buffer when the caller no longer requires the buffer's contents.
- 
+
 It’s the REST protocol’s responsibility to handle HTTP layer details and return the REST resource to the caller, when this function is implemented by using an underlying EFI HTTP protocol. For example, if an HTTP interim response (Informational 1xx in HTTP 1.1) is received from server, the REST protocol should deal with it and keep waiting for the final response, instead of return the interim response to the caller. Same principle should be observed if the REST protocol relies on other interfaces.
 
 
@@ -6057,14 +6041,13 @@ It’s the REST protocol’s responsibility to handle HTTP layer details and ret
    :class: longtable
 
    * - EFI_SUCCESS
-     - operation succeeded                         
+     - operation succeeded
    * - EFI_INVALID_PARAMETER
      - *This, RequestMessage,* or *ResponseMessage* are **NULL**.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
    * - EFI_TIMEOUT
      - Receiving response message fail due to timeout.
-
 
 
 .. _efi-rest-protocol-getservicetime:
@@ -6120,7 +6103,7 @@ EFI REST EX Protocol
 This section defines the EFI REST EX Protocol interfaces. It is split into the following two main sections:
 
 -  REST EX Service Binding Protocol (RESTEXSB)
--  REST EX Protocol (REST EX) 
+-  REST EX Protocol (REST EX)
 
 
 .. _rest-ex-service-binding-protocol:
@@ -6137,7 +6120,7 @@ EFI_REST_EX_SERVICE_BINDING_PROTOCOL
 
 **Summary**
 
-The RESTEXSB is used to locate the REST services those are supported by a REST EX driver instances and to create and destroy instances of REST EX child protocol driver. 
+The RESTEXSB is used to locate the REST services those are supported by a REST EX driver instances and to create and destroy instances of REST EX child protocol driver.
 
 The EFI Service Binding Protocol in :ref:`efi-service-binding-protocol-protocols-uefi-driver-model`  defines the generic Service Binding Protocol functions. This section discusses the details that are specific to the REST EX.
 
@@ -6148,14 +6131,14 @@ The EFI Service Binding Protocol in :ref:`efi-service-binding-protocol-protocols
 
    #define EFI_REST_EX_SERVICE_BINDING_PROTOCOL_GUID \
     {0x456bbe01, 0x99d0, 0x45ea, \
-   {0xbb, 0x5f, 0x16, 0xd8, 0x4b, 0xed, 0xc5, 0x59}} 
+   {0xbb, 0x5f, 0x16, 0xd8, 0x4b, 0xed, 0xc5, 0x59}}
 
 
 **Description**
 
-A REST service client application (or driver) that communicates to REST service can use one of protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a RESTEXSB GUID. Each device with a published RESTEXSB GUID supports REST EX Service Binding Protocol and may be available for use. 
+A REST service client application (or driver) that communicates to REST service can use one of protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a RESTEXSB GUID. Each device with a published RESTEXSB GUID supports REST EX Service Binding Protocol and may be available for use.
 
-After a successful call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child REST EX driver is in the unconfigured state. It is not ready to communicate with REST service at this moment. The child instance is ready to use to communicate with REST service after the successful *Configure()* is invoked. For EFI REST drivers which don’t require additional configuration process, *Configure()* is unnecessary to be invoked before using its child instance. This depends on EFI REST EX driver specific implementation. 
+After a successful call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child REST EX driver is in the unconfigured state. It is not ready to communicate with REST service at this moment. The child instance is ready to use to communicate with REST service after the successful *Configure()* is invoked. For EFI REST drivers which don’t require additional configuration process, *Configure()* is unnecessary to be invoked before using its child instance. This depends on EFI REST EX driver specific implementation.
 
 Before a REST service client application terminates execution, every successful call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
@@ -6176,16 +6159,15 @@ EFI_REST_EX_PROTOCOL
 
 .. code-block::
 
-    #define EFI_REST_EX_PROTOCOL_GUID \  
+    #define EFI_REST_EX_PROTOCOL_GUID \
       {0x55648b91, 0xe7d, 0x40a3, \
       {0xa9, 0xb3, 0xa8, 0x15, 0xd7, 0xea, 0xdf, 0x97}}
-
 
 
 **Protocol Interface Structure**
 
 .. code-block::
- 
+
    typedef struct _EFI_REST_EX_PROTOCOL {
      EFI_REST_SEND_RECEIVE              SendReceive;
      EFI_REST_GET_TIME                  GetServiceTime;
@@ -6206,10 +6188,10 @@ GetServiceTime
   Returns the current time of the REST service. The functionality of this function is same as EFI_REST_PROTOCOL.GetServiceTime(). Refer to 29.7.1.1 for the details.
 
 GetService
-  This function returns the type and location of REST service. 
+  This function returns the type and location of REST service.
 
 GetModeData
-  This function returns operational configuration of current EFI REST EX child instance. 
+  This function returns operational configuration of current EFI REST EX child instance.
 
 Configure
   This function is used to configure EFI REST EX child instance.
@@ -6239,14 +6221,14 @@ Provides a simple HTTP-like interface to send and receive resources from a REST 
 
 **EFI Protocol**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_REST_SEND_RECEIVE)(  
-     IN EFI_REST_EX_PROTOCOL          *This,  
-     IN EFI_HTTP_MESSAGE              *RequestMessage,  
-     OUT EFI_HTTP_MESSAGE             *ResponseMessage  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_REST_SEND_RECEIVE)(
+     IN EFI_REST_EX_PROTOCOL          *This,
+     IN EFI_HTTP_MESSAGE              *RequestMessage,
+     OUT EFI_HTTP_MESSAGE             *ResponseMessage
      );
 
 
@@ -6295,8 +6277,8 @@ This function returns the information of REST service provided by this EFI REST 
    EFI_STATUS
    (EFIAPI *EFI_REST_EX_GET_SERVICE)(
        IN EFI_REST_EX_PROTOCOL          *This,
-       OUT EFI_REST_EX_SERVICE_INFO     **RestExServiceInfo 
-    ); 
+       OUT EFI_REST_EX_SERVICE_INFO     **RestExServiceInfo
+    );
 
 
 **Parameters**
@@ -6310,16 +6292,16 @@ RestExServiceInfo
 
 **Description**
 
-This function returns the information of REST service provided by this REST EX driver instance. The information such as the type of REST service and the access mode of REST EX driver instance (In-band or Out-of-band) are described in *EFI_REST_EX_SERVICE_INFO* structure. For the vendor-specific REST service, vendor-specific REST service information is returned in VendorSpecifcData. Besides the REST service information provided by REST EX driver instance, *EFI_DEVICE_PATH_PROTOCOL* of the REST service is also provided on the handle of REST EX driver instance. 
+This function returns the information of REST service provided by this REST EX driver instance. The information such as the type of REST service and the access mode of REST EX driver instance (In-band or Out-of-band) are described in *EFI_REST_EX_SERVICE_INFO* structure. For the vendor-specific REST service, vendor-specific REST service information is returned in VendorSpecifcData. Besides the REST service information provided by REST EX driver instance, *EFI_DEVICE_PATH_PROTOCOL* of the REST service is also provided on the handle of REST EX driver instance.
 
-EFI REST client can get the information of REST service from REST service EFI device path node in *EFI_DEVICE_PATH_PROTOCOL* . *EFI_DEVICE_PATH_PROTOCOL* which installed on REST EX driver instance indicates where the REST service is located, such as BMC Device Path, IPV4, IPV6 or others. Refer to :ref:`rest-service-device-path` for details of the REST service device path node, which is the sub-type (Sub-type = 32) of Messaging Device Path (type 3). 
+EFI REST client can get the information of REST service from REST service EFI device path node in *EFI_DEVICE_PATH_PROTOCOL* . *EFI_DEVICE_PATH_PROTOCOL* which installed on REST EX driver instance indicates where the REST service is located, such as BMC Device Path, IPV4, IPV6 or others. Refer to :ref:`rest-service-device-path` for details of the REST service device path node, which is the sub-type (Sub-type = 32) of Messaging Device Path (type 3).
 
 REST EX driver designer is well know what REST service this REST EX driver instance intends to communicate with. The designer also well know this driver instance is used to talk to BMC through specific platform mechanism or talk to REST server through UEFI HTTP protocol. REST EX driver is responsible to fill up the correct information in *EFI_REST_EX_SERVICE_INFO. EFI_REST_EX_SERVICE_INFO* is referred by EFI REST clients to pickup the proper EFI REST EX driver instance to get and set resource. GetService() is a basic and mandatory function which must be able to use even Configure() is not invoked in previously.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************************
    //EFI_REST_EX_SERVICE_INFO_HEADER
@@ -6331,13 +6313,13 @@ REST EX driver designer is well know what REST service this REST EX driver insta
 
 
 Length
-  The length of entire EFI_REST_EX_SERVICE_INFO structure. Header size is included. 
+  The length of entire EFI_REST_EX_SERVICE_INFO structure. Header size is included.
 
-RestServiceInfoVer 
+RestServiceInfoVer
   The version of this EFI_REST_SERVICE_INFO structure. See below definitions of EFI_REST_EX_SERVICE_INFO_VER.
 
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************************
    //EFI_REST_EX_SERVICE_INFO_VER
@@ -6366,7 +6348,7 @@ Minor
 
 
 .. code-block::
- 
+
    //********************************************************
    //EFI_REST_EX_SERVICE_INFO
    //********************************************************
@@ -6377,7 +6359,7 @@ Minor
 
 
    //********************************************************
-   //EFI_REST_EX_SERVICE_INFO v1.0 
+   //EFI_REST_EX_SERVICE_INFO v1.0
    //********************************************************
    typedef struct {
    EFI_REST_EX_SERVICE_INFO_HEADER        EfiRestExServiceInfoHeader;
@@ -6389,7 +6371,6 @@ Minor
    EFI_REST_EX_CONFIG_TYPE                RestExConfigType;
    UINT8                                  RestExConfigDataLength;
       }   EFI_REST_EX_SERVICE_INFO_V_1_0;
-
 
 
 EfiRestExServiceInfoHeader
@@ -6417,7 +6398,7 @@ RestExConfigDataLength
   The length of REST EX configuration data.
 
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************************
    // EFI_REST_EX_SERVICE_TYPE
@@ -6428,7 +6409,7 @@ RestExConfigDataLength
      EFI_REST_EX_SERVICE_ODATA,
      EFI_REST_EX_SERVICE_VENDOR_SPECIFIC = 0xff,
      EFI_REST_EX_SERVICE_TYPE_MAX
-   } EFI_REST_EX_SERVICE_TYPE; 
+   } EFI_REST_EX_SERVICE_TYPE;
 
 
 *EFI_REST_EX_SERVICE_UNSPECIFIC* indicates this EFI REST EX driver instance is not used to communicate with any particular REST service. The EFI REST EX driver instance which reports this service type is REST service independent and only provides SendReceive()function to EFI REST client. EFI REST client uses this function to send and receive HTTP message to any target URI and handles the follow up actions by itself. The EFI REST EX driver instance in this type must returns EFI_UNSUPPORTED in below REST EX protocol interfaces, GetServiceTime(), AyncSendReceive() and EventService().
@@ -6454,7 +6435,7 @@ RestExConfigDataLength
 
 *EFI_REST_EX_SERVICE_IN_BAND_ACCESS* mode indicates the REST service is invoked in In-band mechanism in the scope of platform. In most of cases, the In-band mechanism is used to communicate with REST service on platform through some particular devices like BMC, Embedded Controller and other infrastructures built on the platform.
 
-*EFI_REST_EX_SERVICE_OUT_OF_BAND_ACCESS* mode indicates the REST service is invoked in Out-of-band mechanism. The REST service is located out of platform scope. In most of cases, the Out-of-band mechanism is used to communicate with REST service on other platforms through network or other protocols. 
+*EFI_REST_EX_SERVICE_OUT_OF_BAND_ACCESS* mode indicates the REST service is invoked in Out-of-band mechanism. The REST service is located out of platform scope. In most of cases, the Out-of-band mechanism is used to communicate with REST service on other platforms through network or other protocols.
 
 
 .. code-block::
@@ -6515,10 +6496,9 @@ EFI_REST_EX_PROTOCOL.GetModeData()
 This function returns operational configuration of current EFI REST EX child instance.
 
 
-
 **Protocol Interface**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -6544,12 +6524,12 @@ This function returns the current configuration of EFI REST EX child instance. T
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
-   //*******************************************************  
-   //EFI_REST_EX_CONFIG_DATA  
-   //*******************************************************  
-   typedef UINT8 *EFI_REST_EX_CONFIG_DATA;  
+   //*******************************************************
+   //EFI_REST_EX_CONFIG_DATA
+   //*******************************************************
+   typedef UINT8 *EFI_REST_EX_CONFIG_DATA;
 
 
 **Status Codes Returned**
@@ -6563,7 +6543,7 @@ This function returns the current configuration of EFI REST EX child instance. T
    * - EFI_UNSUPPORTED
      - This function is not supported in this REST EX Protocol driver instance.
    * - EFI_NOT_READY
-     - The configuration of this instance is not set yet. *Configure()* must be executed and return successfully prior to invoke this function        
+     - The configuration of this instance is not set yet. *Configure()* must be executed and return successfully prior to invoke this function
 
 
 .. _efi-rest-ex-protocol-configure:
@@ -6575,7 +6555,6 @@ EFI_REST_EX_PROTOCOL.Configure()
 **Summary**
 
 This function is used to configure EFI REST EX child instance.
-
 
 
 **Protocol Interface**
@@ -6601,7 +6580,7 @@ RestExConfigData
 
 **Description**
 
-This function is used to configure the setting of underlying protocol of REST EX child instance. The type of configuration is according to the implementation of EFI REST EX driver instance. For example, HTTP-aware EFI REST EX driver instance uses EFI HTTP protocol as the undying protocol to communicate with REST service. The type of configuration is *EFI_REST_EX_CONFIG_TYPE_HTTP* and *RestExConfigData* is in the format of *EFI_REST_EX_HTTP_CONFIF_DATA.* 
+This function is used to configure the setting of underlying protocol of REST EX child instance. The type of configuration is according to the implementation of EFI REST EX driver instance. For example, HTTP-aware EFI REST EX driver instance uses EFI HTTP protocol as the undying protocol to communicate with REST service. The type of configuration is *EFI_REST_EX_CONFIG_TYPE_HTTP* and *RestExConfigData* is in the format of *EFI_REST_EX_HTTP_CONFIF_DATA.*
 
 Akin to HTTP configuration, REST EX child instance can be configure to use different HTTP local access point for the data transmission. Multiple REST clients may use different configuration of HTTP to distinguish themselves, such as to use the different TCP port. For those non HTTP-aware REST EX driver instance, the type of configuration is *EFI_REST_EX_CONFIG_TYPE_UNSPECIFIC.* *RestExConfigData* refers to the non industrial standard. Instead, the format of configuration data is system/platform specific definition such as BMC. In this case, EFI REST client and EFI REST EX driver instance have to refer to the specific system/platform spec which is out of the UEFI scope. Besides *GetService()* function, no other EFI REST EX functions can be executed by this instance until *Configure()* is executed and returns successfully. All other functions must returns *EFI_NOT_READY* if this instance is not configured yet. Set *RestExConfigData* to **NULL** means to put EFI REST EX child instance into the unconfigured state.
 
@@ -6615,7 +6594,7 @@ Akin to HTTP configuration, REST EX child instance can be configure to use diffe
    * - EFI_SUCCESS
      - *EFI_REST_EX_CONFIG_DATA* is set in successfully.
    * - EFI_DEVICE_ERROR
-     - Configuration for this REST EX child instance is failed with the given *EFI_REST_EX_CONFIG_DATA*  
+     - Configuration for this REST EX child instance is failed with the given *EFI_REST_EX_CONFIG_DATA*
    * - EFI_UNSUPPORTED
      - This function is not supported in this REST EX Protocol driver instance.
 
@@ -6641,12 +6620,12 @@ EFI_REST_EX_PROTOCOL.AsyncSendReceive()
 
 **Summary**
 
-This function sends REST request to REST service and signal caller’s event asynchronously when the final response is received by REST EX Protocol driver instance. The essential design of this function is to handle asynchronous send/receive implicitly according to REST service asynchronous request mechanism. Caller will get the notification once the final response is returned from the REST service. 
+This function sends REST request to REST service and signal caller’s event asynchronously when the final response is received by REST EX Protocol driver instance. The essential design of this function is to handle asynchronous send/receive implicitly according to REST service asynchronous request mechanism. Caller will get the notification once the final response is returned from the REST service.
 
 **Protocol Interface**
 
 .. code-block::
- 
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_REST_EX_ASYNC_SEND_RECEIVE)(
@@ -6673,22 +6652,22 @@ TimeOutInMilliSeconds
 
 **Description**
 
-This function is used to send REST request with asynchronous REST service response within certain timeout declared. REST service sometime takes long time to create resource. Sometimes REST service returns response to REST client late because of the shortage of bandwidth or bad network quality. To prevent from unfriendly user experience due to system stuck while waiting for the response from REST service, *EFI_REST_EX_PROTOCOL.AsyncSendReceive()* provides the capability to send asynchronous REST request. Caller sends the REST request and still can execute some other processes on background while waiting the event signaled by REST EX Protocol driver instance. 
+This function is used to send REST request with asynchronous REST service response within certain timeout declared. REST service sometime takes long time to create resource. Sometimes REST service returns response to REST client late because of the shortage of bandwidth or bad network quality. To prevent from unfriendly user experience due to system stuck while waiting for the response from REST service, *EFI_REST_EX_PROTOCOL.AsyncSendReceive()* provides the capability to send asynchronous REST request. Caller sends the REST request and still can execute some other processes on background while waiting the event signaled by REST EX Protocol driver instance.
 
-The implementation of underlying mechanism of asynchronous REST request depends on the mechanism of REST service. HTTP protocol, In-Band management protocol and other protocols has its own way to support asynchronous REST request. Similar to *EFI_REST_EX_PROTOCOL* *.SendReceive(),* It’s the REST EX protocol’s responsibility to handle the implementation details and return only the REST resource to the caller. REST EX Protocol driver instance which doesn’t support asynchronous REST request can just return *EFI_UNSUPPORTED* to caller. Also, this function must returns *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from GetService() is *EFI_REST_EX_SERVICE_UNSPECIFIC.* 
+The implementation of underlying mechanism of asynchronous REST request depends on the mechanism of REST service. HTTP protocol, In-Band management protocol and other protocols has its own way to support asynchronous REST request. Similar to *EFI_REST_EX_PROTOCOL* *.SendReceive(),* It’s the REST EX protocol’s responsibility to handle the implementation details and return only the REST resource to the caller. REST EX Protocol driver instance which doesn’t support asynchronous REST request can just return *EFI_UNSUPPORTED* to caller. Also, this function must returns *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from GetService() is *EFI_REST_EX_SERVICE_UNSPECIFIC.*
 
-REST clients do not have to know the preprocessors of asynchronous REST request between REST EX Protocol driver instance and REST service. The responsibility of REST EX Protocol driver instance is to monitor the status of resource readiness and to signal caller’s *RestExToken* when the status of returning resource is ready. REST EX Protocol driver instance sets *Status* field in *RestExToken* to *EFI_SUCCESS* and sets *ResponseMessage* pointer to the final response from REST service. Then signal caller’s event to notify REST client the desired REST resource is received. REST EX Protocol driver instance also has to create an EFI timer to handle the timeout situation. REST EX Protocol driver must drops the asynchronous REST request once the timeout is expired. In this case, REST EX Protocol driver instance sets Status field in RestExToken to *EFI_TIMEOUT* and signal caller’s event token. 
+REST clients do not have to know the preprocessors of asynchronous REST request between REST EX Protocol driver instance and REST service. The responsibility of REST EX Protocol driver instance is to monitor the status of resource readiness and to signal caller’s *RestExToken* when the status of returning resource is ready. REST EX Protocol driver instance sets *Status* field in *RestExToken* to *EFI_SUCCESS* and sets *ResponseMessage* pointer to the final response from REST service. Then signal caller’s event to notify REST client the desired REST resource is received. REST EX Protocol driver instance also has to create an EFI timer to handle the timeout situation. REST EX Protocol driver must drops the asynchronous REST request once the timeout is expired. In this case, REST EX Protocol driver instance sets Status field in RestExToken to *EFI_TIMEOUT* and signal caller’s event token.
 
-REST EX Protocol driver instance must has capability to cancel the in process asynchronous REST request when caller asks to terminate specific asynchronous REST request. REST EX Protocol driver instance may not have capability to force REST service to cancel the specific request, however, REST EX Protocol driver instance at lease least can clean up its own internal resource of asynchronous REST request. Caller has to set RequestMessage to **NULL** with *RestExToken* set to *EFI_REST_EX_TOKEN* which was successfully sent to this function previously. REST EX Protocol driver instance finds the given *EFI_REST_EX_TOKEN* from its private database and clean up the associated resource if *EFI_REST_EX_TOKEN* is an in-process asynchronous REST request. REST EX Protocol driver instance then sets Status field in RestExToken to EFI_ABORT and signal caller’s event to indicate the asynchronous REST request has been canceled. 
+REST EX Protocol driver instance must has capability to cancel the in process asynchronous REST request when caller asks to terminate specific asynchronous REST request. REST EX Protocol driver instance may not have capability to force REST service to cancel the specific request, however, REST EX Protocol driver instance at lease least can clean up its own internal resource of asynchronous REST request. Caller has to set RequestMessage to **NULL** with *RestExToken* set to *EFI_REST_EX_TOKEN* which was successfully sent to this function previously. REST EX Protocol driver instance finds the given *EFI_REST_EX_TOKEN* from its private database and clean up the associated resource if *EFI_REST_EX_TOKEN* is an in-process asynchronous REST request. REST EX Protocol driver instance then sets Status field in RestExToken to EFI_ABORT and signal caller’s event to indicate the asynchronous REST request has been canceled.
 
-REST EX Protocol driver instance maintains the internal property, state machine, status of transfer of each asynchronous REST request. REST EX Protocol driver instance has to clean up the internal resource associated with each asynchronous REST request no matter the transfer is ended with success or fail. 
+REST EX Protocol driver instance maintains the internal property, state machine, status of transfer of each asynchronous REST request. REST EX Protocol driver instance has to clean up the internal resource associated with each asynchronous REST request no matter the transfer is ended with success or fail.
 
 There are two phases of asynchronous REST request. One is the preprocessor of establishing asynchronous REST request between REST EX Protocol driver instance and REST service. Another phase is to retrieve the final response from REST service and send to REST client.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //********************************************************
    //EFI_REST_EX_TOKEN
@@ -6706,9 +6685,9 @@ Event
 Status
   *Status* will be set to one of the following values if the REST EX Protocol driver instance gets the response from the REST service successfully, or if an unexpected error occurs:
 
-  | *EFI_SUCCESS*: The resource gets a response from REST service successfully. *ResponseMessage* points to the response in HTTP message structure. 
+  | *EFI_SUCCESS*: The resource gets a response from REST service successfully. *ResponseMessage* points to the response in HTTP message structure.
   | *EFI_ABORTED*: The asynchronous REST request was canceled by the caller.
-  | *EFI_TIMEOUT*: The asynchronous REST request timed out before receiving a response from the REST service. 
+  | *EFI_TIMEOUT*: The asynchronous REST request timed out before receiving a response from the REST service.
   | *EFI_DEVICE_ERROR*: An unexpected error occurred.
 
 ResponseMessage
@@ -6722,17 +6701,17 @@ ResponseMessage
    :class: longtable
 
    * - EFI_SUCCESS
-     - Asynchronous REST request is established.                      
+     - Asynchronous REST request is established.
    * - EFI_UNSUPPORTED
-     - This REST EX Protocol driver instance doesn’t support asynchronous request. 
+     - This REST EX Protocol driver instance doesn’t support asynchronous request.
    * - EFI_TIMEOUT
-     - Asynchronous REST request is not established and timeout is expired.                          
+     - Asynchronous REST request is not established and timeout is expired.
    * - EFI_ABORT
-     - Previous asynchronous REST request has been canceled.        
+     - Previous asynchronous REST request has been canceled.
    * - EFI_DEVICE_ERROR
-     - Otherwise, returns *EFI_DEVICE_ERROR* for other errors according to HTTP Status Code.                             
+     - Otherwise, returns *EFI_DEVICE_ERROR* for other errors according to HTTP Status Code.
    * - EFI_NOT_READY
-     - The configuration of this instance is not set yet. *Configure()* must be executed and returns successfully prior to invoke this function.             
+     - The configuration of this instance is not set yet. *Configure()* must be executed and returns successfully prior to invoke this function.
 
 
 .. _efi_rest_ex_protocol-eventservice:
@@ -6743,13 +6722,13 @@ EFI_REST_EX_PROTOCOL.EventService()
 
 **Summary**
 
-This function sends REST request to a REST Event service and signals caller’s event token asynchronously when the URI resource change event is received by REST EX Protocol driver instance. The essential design of this function is to monitor event implicitly according to REST service event service mechanism. Caller will get the notification if certain resource is changed. 
+This function sends REST request to a REST Event service and signals caller’s event token asynchronously when the URI resource change event is received by REST EX Protocol driver instance. The essential design of this function is to monitor event implicitly according to REST service event service mechanism. Caller will get the notification if certain resource is changed.
 
 
 **EFI Protocol**
 
 .. code-block::
- 
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_REST_EX_EVENT_SERVICE)(
@@ -6773,11 +6752,11 @@ RestExToken
 
 **Description**
 
-This function is used to subscribe an event through REST Event service if REST service supports event service. This function listens on resource change of specific REST URI resource. The type of URI resource change event is varied and REST service specific, such as URI resource updated, resource added, resource removed, alert, etc. The way to subscribe REST Event service is also REST service specific, usually described in HTTP body. With the implementation of *EFI_REST_EX_PROTOCOL.EventService(),* REST client can register an REST EX token of particular URI resource change, usually of a time critical nature, until subscription is deleted from REST Event service. 
+This function is used to subscribe an event through REST Event service if REST service supports event service. This function listens on resource change of specific REST URI resource. The type of URI resource change event is varied and REST service specific, such as URI resource updated, resource added, resource removed, alert, etc. The way to subscribe REST Event service is also REST service specific, usually described in HTTP body. With the implementation of *EFI_REST_EX_PROTOCOL.EventService(),* REST client can register an REST EX token of particular URI resource change, usually of a time critical nature, until subscription is deleted from REST Event service.
 
-The implementation of underlying mechanism of REST Event service depends on the interface of REST EX Protocol driver instance. HTTP protocol, In-Band management protocols or other protocols can have its own implementation to support REST Event Service request. REST EX Protocol driver instance has knowledge of how to handle the REST Event service. The REST client creates and submits an HTTP-like header/body content in *RequestMessage* which required by REST Event services. How does REST EX Protocol driver instance handle REST Event service and monitor event is REST service-specific. REST EX driver instance can just returns *EFI_UNSUPPORTED* if REST service has no event capability. Also, this function must returns *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from *GetService()* is *EFI_REST_EX_SERVICE_UNSPECIFIC.* 
+The implementation of underlying mechanism of REST Event service depends on the interface of REST EX Protocol driver instance. HTTP protocol, In-Band management protocols or other protocols can have its own implementation to support REST Event Service request. REST EX Protocol driver instance has knowledge of how to handle the REST Event service. The REST client creates and submits an HTTP-like header/body content in *RequestMessage* which required by REST Event services. How does REST EX Protocol driver instance handle REST Event service and monitor event is REST service-specific. REST EX driver instance can just returns *EFI_UNSUPPORTED* if REST service has no event capability. Also, this function must returns *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from *GetService()* is *EFI_REST_EX_SERVICE_UNSPECIFIC.*
 
-The REST EX Protocol driver instance is responsible to monitor the resource change event pushed from REST service. REST EX Protocol driver instance signals caller’s *RestExToken* when the event of resource change is pushed to REST EX Protocol driver instance. The way how REST service pushes event to REST EX Protocol driver instance is implementation-specific and transparent to REST client. REST EX Protocol driver instance sets Status field in *RestExToken* to *EFI_SUCCESS* and sets ResponseMessage pointer to the event resource returned from REST Event service. Then REST EX Protocol driver instance signals caller’s event to notify REST client a new REST event is received. REST EX Protocol driver instance also responsible to terminate event subscription and clear up the internal resource associated with REST Event service if the status of subscription resource is returned error. 
+The REST EX Protocol driver instance is responsible to monitor the resource change event pushed from REST service. REST EX Protocol driver instance signals caller’s *RestExToken* when the event of resource change is pushed to REST EX Protocol driver instance. The way how REST service pushes event to REST EX Protocol driver instance is implementation-specific and transparent to REST client. REST EX Protocol driver instance sets Status field in *RestExToken* to *EFI_SUCCESS* and sets ResponseMessage pointer to the event resource returned from REST Event service. Then REST EX Protocol driver instance signals caller’s event to notify REST client a new REST event is received. REST EX Protocol driver instance also responsible to terminate event subscription and clear up the internal resource associated with REST Event service if the status of subscription resource is returned error.
 
 REST EX Protocol driver instance must has capability to remove event subscription created by REST client. Caller has to set RequestMessage to **NULL** with *RestExToken* set to *EFI_REST_EX_TOKEN* which was successfully sent to this function previously. REST EX Protocol driver instance finds the given *EFI_REST_EX_TOKEN* from its private database and delete the associated event from REST service.
 
@@ -6789,13 +6768,13 @@ REST EX Protocol driver instance must has capability to remove event subscriptio
    :class: longtable
 
    * - EFI_SUCCESS
-     - Asynchronous REST request is established.                      
+     - Asynchronous REST request is established.
    * - EFI_UNSUPPORTED
-     - This REST EX Protocol driver instance doesn’t support asynchronous request. 
+     - This REST EX Protocol driver instance doesn’t support asynchronous request.
    * - EFI_ABORT
-     - Previous asynchronous REST request has been canceled or event subscription has been delete from service               
+     - Previous asynchronous REST request has been canceled or event subscription has been delete from service
    * - EFI_DEVICE_ERROR
-     - Otherwise, returns EFI_DEVICE_ERROR for other errors according to HTTP Status Code.                             
+     - Otherwise, returns EFI_DEVICE_ERROR for other errors according to HTTP Status Code.
    * - EFI_NOT_READY
      - The configuration of this instance is not set yet. *Configure()* must be executed and returns successfully prior to invoke this function.
 
@@ -6880,7 +6859,7 @@ The following code example shows how a consumer of REST EX driver would use EFI 
      }
 
      //
-     // Get the information of REST service provided by this EFI REST EX driver 
+     // Get the information of REST service provided by this EFI REST EX driver
      //
      Status = RestEx->GetService (
                          RestEx,
@@ -6903,7 +6882,7 @@ The following code example shows how a consumer of REST EX driver would use EFI 
           RestExServiceInfo-> EfiRestExServiceInfoV10.RestServiceType ==
    EFI_REST_EX_SERVICE_REDFISH &&
           RestExServiceInfo-> EfiRestExServiceInfoV10.RestExConfigType ==
-   EFI_REST_EX_CONFIG_TYPE_HTTP) { 
+   EFI_REST_EX_CONFIG_TYPE_HTTP) {
         break;
       }
    }
@@ -6952,16 +6931,13 @@ EFI_REST_EX_PROTOCOL.AsyncSendReceive()
 
 To those HTTP-aware underlying mechanisms of the REST EX Protocol driver instance and "respond-async" prefer header aware REST service, REST EX Protocol driver instance adds additional HTTP Prefer header field (Refer to IEFT RFC7240) which is set to "respond-async" in the *RequestMessage.* HTTP 202 Accepted Status Code is returned from REST service which indicates the REST request is accepted by REST service, however, the final result is left unknown. The way how REST service returns final response to REST EX Protocol driver instance is REST service implementation-specific and transparent to the REST client. Whether or not the REST service has a proper response to "respond-async" is REST service implementation-specific. AsyncSendReceive() must returns *EFI_UNSUPPORTED* if the REST service that the REST EX instance communicates with is incapable of asynchronous response.
 
-REST EX Protocol driver instance must returns *EFI_SUCCESS* to caller once it gets HTTP 202 Accepted Status Code from REST service. The HTTP Location header field can be returned in HTTP 202 Accepted Status Code. REST EX Protocol driver instance may create an EFI timer to poll the status of URI returned in HTTP Location header field. The content of URI which pointed by HTTP Location header is REST service implementation-specific and not defined in REST EX Protocol specification. REST EX Protocol driver instance provider should have knowledge about how to poll the status of returning resource from given HTTP Location header. 
+REST EX Protocol driver instance must returns *EFI_SUCCESS* to caller once it gets HTTP 202 Accepted Status Code from REST service. The HTTP Location header field can be returned in HTTP 202 Accepted Status Code. REST EX Protocol driver instance may create an EFI timer to poll the status of URI returned in HTTP Location header field. The content of URI which pointed by HTTP Location header is REST service implementation-specific and not defined in REST EX Protocol specification. REST EX Protocol driver instance provider should have knowledge about how to poll the status of returning resource from given HTTP Location header.
 
 The following flowchart describes the flow of establishing asynchronous REST request on HTTP-aware infrastructure:
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-9.png
    :width: 800 px
-   
-
-
 
 
 Once the asynchronous REST request is established, REST EX Protocol driver instance starts to poll the status of final response on the URI returned in HTTP Location header in HTTP 202 Accepted Status code.
@@ -6971,15 +6947,13 @@ Once the asynchronous REST request is established, REST EX Protocol driver insta
 EFI_REST_EX_PROTOCOL.EventService()
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-The REST client creates and submits an HTTP-like header/body content in RequestMessage which are required by REST Event services. The REST Event Service will return an HTTP 201 (CREATED) and the Location header in the response shall contain a URI giving the location of newly created subscription resource. 
+The REST client creates and submits an HTTP-like header/body content in RequestMessage which are required by REST Event services. The REST Event Service will return an HTTP 201 (CREATED) and the Location header in the response shall contain a URI giving the location of newly created subscription resource.
 
-The following flowchart describes the flow of subscribing to a REST Event service on HTTP-aware infrastructure:  
+The following flowchart describes the flow of subscribing to a REST Event service on HTTP-aware infrastructure:
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-10.png
-   :width: 75%   
- 
-
+   :width: 75%
 
 
 Once the REST request is submitted successfully and REST EX Protocol driver instance gets the HTTP 201, REST EX Protocol driver instance starts to monitor whether resource event change is pushed to REST EX Protocol driver instance from REST service.
@@ -7012,17 +6986,16 @@ EFI REST JSON Resource to C Structure Converter
 Overview
 $$$$$$$$
 
-EFI REST JSON Structure Protocol is designed as the centralized REST JSON Resource IN-Structure OUT (JSON-IN Structure-OUT in short) and vice versa converter for EFI REST client drivers or EFI REST client applications. This protocol provides the registration function which is invoked by upper layer EFI driver to register converter as the plug-in converter for the well-known REST JSON resource. The EFI driver which provide REST JSON resource to structure converter is EFI REST JSON structure converter producer. In the other hand, EFI drivers or applications which utilize EFI REST JSON Structure protocol is the consumer of EFI REST JSON structure converter. The convert producer is required to register its converter functions with predefined REST JSON resource namespace and data type. EFI REST JSON Structure Protocol maintains the database of all plug-in converter and dispatches the consumer request to proper REST JSON resource structure converter. EFI REST JSON Structure Protocol doesn’t have knowledge about the exact structure for the particular REST JSON resource. It just dispatches JSON resource to the correct convert functions and returns the pointer of structure generated by convert producer. This protocol reduces the burdens of JSON resource parsing effort. This also provides the easier way to refer to specific REST JSON property using native C structure reference. Below figure delineates the software stack of EFI REST JSON resource to structure converter architecture. 
+EFI REST JSON Structure Protocol is designed as the centralized REST JSON Resource IN-Structure OUT (JSON-IN Structure-OUT in short) and vice versa converter for EFI REST client drivers or EFI REST client applications. This protocol provides the registration function which is invoked by upper layer EFI driver to register converter as the plug-in converter for the well-known REST JSON resource. The EFI driver which provide REST JSON resource to structure converter is EFI REST JSON structure converter producer. In the other hand, EFI drivers or applications which utilize EFI REST JSON Structure protocol is the consumer of EFI REST JSON structure converter. The convert producer is required to register its converter functions with predefined REST JSON resource namespace and data type. EFI REST JSON Structure Protocol maintains the database of all plug-in converter and dispatches the consumer request to proper REST JSON resource structure converter. EFI REST JSON Structure Protocol doesn’t have knowledge about the exact structure for the particular REST JSON resource. It just dispatches JSON resource to the correct convert functions and returns the pointer of structure generated by convert producer. This protocol reduces the burdens of JSON resource parsing effort. This also provides the easier way to refer to specific REST JSON property using native C structure reference. Below figure delineates the software stack of EFI REST JSON resource to structure converter architecture.
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-13.png
    :width: 400%
- 
 
 
 .. _efi-rest-json-structure-protocol:
 
-EFI REST JSON Structure Protocol 
+EFI REST JSON Structure Protocol
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
@@ -7117,12 +7090,12 @@ DestroyStructure
 
 **Description**
 
-This function is invoked by REST JSON resource to structure converter to register JSON-IN Structure-OUT, Structure-IN JSON-OUT and destroy JSON structure functionalities. The converter producer has to correctly specify REST resource supporting information in *EFI_REST_JSON_STRUCTURE_SUPPORTED.* The information includes the type name, revision and data type of REST resource. Multiple REST JSON resource to structure converters may supported in one drive, refer to below related definition. 
+This function is invoked by REST JSON resource to structure converter to register JSON-IN Structure-OUT, Structure-IN JSON-OUT and destroy JSON structure functionalities. The converter producer has to correctly specify REST resource supporting information in *EFI_REST_JSON_STRUCTURE_SUPPORTED.* The information includes the type name, revision and data type of REST resource. Multiple REST JSON resource to structure converters may supported in one drive, refer to below related definition.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    typedef CHAR8 *EFI_REST_JSON_RESOURCE_TYPE_DATATYPE;
 
@@ -7203,11 +7176,11 @@ JsonResourceType
      - Converter is successfully registered
    * - EFI_INVALID_PARAMETER
      - | One or more of the following is **TRUE**:
-       | *This* is **NULL**.  
-       | *JsonStructureSupported* is **NULL**.  
-       | *ResourceTypeName* in *JsonStructureSupported* structure is a **NULL** string  
-       | *ToStructure* is **NULL**.  
-       | *ToJason* is **NULL**.  
+       | *This* is **NULL**.
+       | *JsonStructureSupported* is **NULL**.
+       | *ResourceTypeName* in *JsonStructureSupported* structure is a **NULL** string
+       | *ToStructure* is **NULL**.
+       | *ToJason* is **NULL**.
        | *DestroyStructure* is **NULL**.
    * - EFI_ALREADY_STARTED
      - If the JSON resource to structure converter is already registered for this type and revision of JSON resource.
@@ -7238,7 +7211,7 @@ EFI_REST_JSON_STRUCTURE.ToStructure ()
     OPTIONAL,
        IN   CHAR8                                     *ResourceJsonText,
        OUT   EFI_REST_JSON_STRUCTURE_HEADER           **JsonStructure
-    ); 
+    );
 
 
 **Parameters**
@@ -7258,16 +7231,16 @@ JsonStructure
 
 **Description**
 
-This function converts the given JSON resource in text format into predefined structure. The definition of structure format is not the scope of *EFI_REST_JSON_STRUCTURE_PROTOCOL.* *EFI_REST_JSON_STRUCTURE_PROTOCOL* is a centralized JSON-IN Structure-OUT converter which maintain the registration of a variety of JSON resource to structure converters. The structure definition and the corresponding C header file are written and released by 3rd party, OEM, organization or any open source communities. The JSON resource to structure converter (convert producer) may be released in the source format or binary format. The convert producer registers itself to *EFI_REST_JSON_STRUCTURE_PROTOCOL* uses *Register()* and provides EFI JSON resource to structure and vice versa conversion. Consumer has to destroy *JsonStructure* using *DestoryStructure()* function. Resource allocated for *JsonStructure* will be released and cleaned up by converter producer. 
+This function converts the given JSON resource in text format into predefined structure. The definition of structure format is not the scope of *EFI_REST_JSON_STRUCTURE_PROTOCOL.* *EFI_REST_JSON_STRUCTURE_PROTOCOL* is a centralized JSON-IN Structure-OUT converter which maintain the registration of a variety of JSON resource to structure converters. The structure definition and the corresponding C header file are written and released by 3rd party, OEM, organization or any open source communities. The JSON resource to structure converter (convert producer) may be released in the source format or binary format. The convert producer registers itself to *EFI_REST_JSON_STRUCTURE_PROTOCOL* uses *Register()* and provides EFI JSON resource to structure and vice versa conversion. Consumer has to destroy *JsonStructure* using *DestoryStructure()* function. Resource allocated for *JsonStructure* will be released and cleaned up by converter producer.
 
-When *JsonRsrcIdentifier* is a non **NULL** pointer, *ResourceTypeName* in *EFI_REST_JSON_RESOURCE_TYPE_NAMESPACE* must be a non **NULL** string, however the revision in *EFI_REST_JSON_RESOURCE_TYPE_NAMESPACE* and data type in *EFI_REST_JSON_RESOURCE_TYPE* could be **NULL** string if REST JSON resource is non version controlled or no data type is defined. If *JsonRsrcIdentifier* is a non **NULL** pointer, *EFI_REST_JSON_STRUCTURE_PROTOCOL* looks for the proper converter from its database. Invokes the *ToStructure()* provided by the converter to convert JSON resource to structure. 
+When *JsonRsrcIdentifier* is a non **NULL** pointer, *ResourceTypeName* in *EFI_REST_JSON_RESOURCE_TYPE_NAMESPACE* must be a non **NULL** string, however the revision in *EFI_REST_JSON_RESOURCE_TYPE_NAMESPACE* and data type in *EFI_REST_JSON_RESOURCE_TYPE* could be **NULL** string if REST JSON resource is non version controlled or no data type is defined. If *JsonRsrcIdentifier* is a non **NULL** pointer, *EFI_REST_JSON_STRUCTURE_PROTOCOL* looks for the proper converter from its database. Invokes the *ToStructure()* provided by the converter to convert JSON resource to structure.
 
 Another scenario is *JsonRsrcIdentifier* may passed in as **NULL**, this means the JSON resource type and version information of given *ResourceJsonText* is unsure. In this case, *EFI_REST_JSON_STRUCTURE_PROTOCOL* invokes and passes *ResourceJsonText* to *ToStructure()* of each registered converter with *JsonRsrcIdentifier* set to **NULL**. Converter producer may or may not automatically determine REST JSON resource type and version. Converter producer should return *EFI_UNSUPPORTED* if it doesn’t support automatically recognition of REST JSON resource. Or converter producer can recognize the given REST JSON resource by parsing the certain properties. This depends on the implementation of JSON resource to structure converter. If one of the registered converter producers can recognize the given *ResourceJsonText,* the *JsonRsrcIdentifier* in *EFI_REST_JSON_STRUCTURE_HEADER* is filled up with the proper REST JSON resource type, version and data type. With the information provided in *EFI_REST_JSON_STRUCTURE_HEADER,* consumer has idea about what the exact type of REST JSON structure is.
 
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************************
    // EFI_REST_JSON_STRUCTURE_HEADER
@@ -7276,7 +7249,7 @@ Another scenario is *JsonRsrcIdentifier* may passed in as **NULL**, this means t
      EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER     JsonRsrcIdentifier;
      //
      // Follow by a pointer points to JSON structure, the content in the
-     // JSON structure is implementation-specific according to converter producer. 
+     // JSON structure is implementation-specific according to converter producer.
      //
      VOID                                     *JsonStructurePointer;
    } EFI_REST_JSON_STRUCTURE_HEADER;
@@ -7303,11 +7276,11 @@ JsonStructurePointer
      - | One or more of the following is **TRUE**:
        | *This* is **NULL**.
        | *ResourceJsonText* is **NULL**.
-       | *JsonRsrcIdentifier* is not **NULL,** but the 
-       | *ResourceTypeName* in *JsonRsrcIdentifier* is **NULL**.  
+       | *JsonRsrcIdentifier* is not **NULL,** but the
+       | *ResourceTypeName* in *JsonRsrcIdentifier* is **NULL**.
        | *JsonStructure* is **NULL**.
    * - EFI_NOT_FOUND
-     - No proper JSON resource to structure convert found. 
+     - No proper JSON resource to structure convert found.
 
 
 .. _efi-rest-json-structure-tojson:
@@ -7342,7 +7315,7 @@ This
 JsonStructureHeader
   The point to *EFI_REST_JSON_STRUCTURE_HEADER* structure. *EFI_REST_JSON_RESOURCE_TYPE_IDENTIFIER* in *EFI_REST_JSON_STRUCTURE_HEADER* must exactly describes the JSON resource type and revision referred by this JSON structure. *ResourceTypeName* in *JsonRsrcIdentifier* must be non **NULL** pointer pointes to string. Revision and data type in *JsonRsrcIdentifier* could be **NULL** if REST JSON resource is not version controlled and or data type definition.
 
-ResourceJsonText   
+ResourceJsonText
   Pointer to receive REST JSON resource in text format.
 
 
@@ -7360,9 +7333,9 @@ This functions converts the given REST JSON structure into REST JSON text format
    * - EFI_SUCCESS
      - Pointer to JSON resource in text format is returned in *ResourceJsonText*
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following is **TRUE**:  
-       | *This* is **NULL**.  
-       | *JsonStructureHeader* is **NULL**  
+     - | One or more of the following is **TRUE**:
+       | *This* is **NULL**.
+       | *JsonStructureHeader* is **NULL**
        | *ResourceJsonText* is **NULL**.
    * - EFI_NOT_FOUND
      - No proper JSON structure convert found to convert JSON structure to JSON text format.
@@ -7405,9 +7378,9 @@ This function destroys the JSON structure generated by *ToStructure()* function.
    * - EFI_SUCCESS
      - JSON structure is successfully destroyed.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following is **TRUE**: 
+     - | One or more of the following is **TRUE**:
        | • *This* is null.
-       | • *JsonStructureHeader* is **NULL**. 
+       | • *JsonStructureHeader* is **NULL**.
    * - EFI_NOT_FOUND
      - No proper JSON structure converter found to destroy JSON structure.
 

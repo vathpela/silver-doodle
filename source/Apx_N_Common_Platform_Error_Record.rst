@@ -1,7 +1,7 @@
 .. _common-platform-error-record-cper:
 
 Common Platform Error Record (CPER)
-=================================================
+===================================
 
 .. _cper-introduction:
 
@@ -63,19 +63,19 @@ The record header includes information which uniquely identifies a hardware erro
    * - Error Severity
      - 12
      - 4
-     - | Indicates the severity of the error condition. The severity of the error record corresponds to the most severe error section.  
-       | 0 - Recoverable (also called non-fatal uncorrected)  
-       | 1 - Fatal  
-       | 2 - Corrected  
-       | 3 - Informational  
-       | All other values are reserved.  
+     - | Indicates the severity of the error condition. The severity of the error record corresponds to the most severe error section.
+       | 0 - Recoverable (also called non-fatal uncorrected)
+       | 1 - Fatal
+       | 2 - Corrected
+       | 3 - Informational
+       | All other values are reserved.
        | Note that severity of "Informational" indicates that the record could be safely ignored by error handling software.
    * - Validation Bits
      - 16
      - 4
-     - | This field indicates the validity of the following fields: 
-       | • Bit 0 - If 1, the PlatformID field contains valid information 
-       | • Bit 1 - If 1, the TimeStamp field contains valid information  
+     - | This field indicates the validity of the following fields:
+       | • Bit 0 - If 1, the PlatformID field contains valid information
+       | • Bit 1 - If 1, the TimeStamp field contains valid information
        | • Bit 2 - If 1, the PartitionID field contains valid information
        | • Bits 3-31: Reserved, must be zero.
    * - Record Length
@@ -85,16 +85,16 @@ The record header includes information which uniquely identifies a hardware erro
    * - Timestamp
      - 24
      - 8
-     - | The timestamp correlates to the time when the error information was collected by the system software and may not necessarily represent the time of the error event. The timestamp contains the local time in BCD format.  
-       | • Byte 7 - Byte 0: 
-       | • Byte 0: Seconds  
-       | • Byte 1: Minutes  
-       | • Byte 2: Hours 
-       | • Byte 3:  
+     - | The timestamp correlates to the time when the error information was collected by the system software and may not necessarily represent the time of the error event. The timestamp contains the local time in BCD format.
+       | • Byte 7 - Byte 0:
+       | • Byte 0: Seconds
+       | • Byte 1: Minutes
+       | • Byte 2: Hours
+       | • Byte 3:
        | • Bit 0 - Timestamp is precise if this bit is set and correlates to the time of the error event.
-       | • Bit 7:1 - Reserved  
+       | • Bit 7:1 - Reserved
        | • Byte 4: Day
-       | • Byte 5: Month 
+       | • Byte 5: Month
        | • Byte 6: Year
        | • Byte 7: Century
    * - Platform ID
@@ -114,40 +114,40 @@ The record header includes information which uniquely identifies a hardware erro
      - 16
      - | This field holds a pre-assigned GUID value indicating the record association with an error event notification type. The defined types are:
        |
-       | CMC  
-       | {0x2DCE8BB1, 0xBDD7, 0x450e, {0xB9, 0xAD, 0x9C, 0xF4, 0xEB, 0xD4, 0xF8, 0x90}}  
+       | CMC
+       | {0x2DCE8BB1, 0xBDD7, 0x450e, {0xB9, 0xAD, 0x9C, 0xF4, 0xEB, 0xD4, 0xF8, 0x90}}
        |
-       | CPE  
-       | {0x4E292F96, 0xD843, 0x4a55, {0xA8, 0xC2, 0xD4, 0x81, 0xF2, 0x7E, 0xBE, 0xEE}}  
-       | 
-       | MCE  
-       | {0xE8F56FFE, 0x919C, 0x4cc5, {0xBA, 0x88, 0x65, 0xAB, 0xE1, 0x49, 0x13, 0xBB}}  
-       | 
-       | PCIe  
+       | CPE
+       | {0x4E292F96, 0xD843, 0x4a55, {0xA8, 0xC2, 0xD4, 0x81, 0xF2, 0x7E, 0xBE, 0xEE}}
+       |
+       | MCE
+       | {0xE8F56FFE, 0x919C, 0x4cc5, {0xBA, 0x88, 0x65, 0xAB, 0xE1, 0x49, 0x13, 0xBB}}
+       |
+       | PCIe
        | {0xCF93C01F, 0x1A16, 0x4dfc, {0xB8, 0xBC, 0x9C, 0x4D, 0xAF, 0x67, 0xC1, 0x04}}
-       |   
-       | INIT  
-       | {0xCC5263E8, 0x9308, 0x454a, {0x89, 0xD0, 0x34, 0x0B, 0xD3, 0x9B, 0xC9, 0x8E}}  
-       | 
-       | NMI  
-       | {0x5BAD89FF, 0xB7E6, 0x42c9, {0x81, 0x4A, 0xCF, 0x24, 0x85, 0xD6, 0xE9, 0x8A}}  
        |
-       | Boot  
-       | {0x3D61A466, 0xAB40, 0x409a, {0xA6, 0x98, 0xF3, 0x62, 0xD4, 0x64, 0xB3, 0x8F}}  
-       | 
-       | DMAr  
-       | {0x667DD791, 0xC6B3, 0x4c27, {0x8A, 0x6B, 0x0F, 0x8E,0x72, 0x2D, 0xEB, 0x41}}  
-       | 
-       | SEA  
-       | {0x9A78788A, 0xBBE8, 0x11E4, {0x80, 0x9E, 0x67, 0x61, 0x1E, 0x5D, 0x46, 0xB0}}  
-       | 
-       | SEI  
-       | {0x5C284C81, 0xB0AE, 0x4E87, {0xA3, 0x22, 0xB0, 0x4C, 0x85, 0x62, 0x43, 0x23}}  
-       | 
-       | PEI  
-       | {0x09A9D5AC, 0x5204, 0x4214, {0x96, 0xE5, 0x94, 0x99, 0x2E, 0x75, 0x2B, 0xCD}}  
-       | 
-       | CXL Component  
+       | INIT
+       | {0xCC5263E8, 0x9308, 0x454a, {0x89, 0xD0, 0x34, 0x0B, 0xD3, 0x9B, 0xC9, 0x8E}}
+       |
+       | NMI
+       | {0x5BAD89FF, 0xB7E6, 0x42c9, {0x81, 0x4A, 0xCF, 0x24, 0x85, 0xD6, 0xE9, 0x8A}}
+       |
+       | Boot
+       | {0x3D61A466, 0xAB40, 0x409a, {0xA6, 0x98, 0xF3, 0x62, 0xD4, 0x64, 0xB3, 0x8F}}
+       |
+       | DMAr
+       | {0x667DD791, 0xC6B3, 0x4c27, {0x8A, 0x6B, 0x0F, 0x8E,0x72, 0x2D, 0xEB, 0x41}}
+       |
+       | SEA
+       | {0x9A78788A, 0xBBE8, 0x11E4, {0x80, 0x9E, 0x67, 0x61, 0x1E, 0x5D, 0x46, 0xB0}}
+       |
+       | SEI
+       | {0x5C284C81, 0xB0AE, 0x4E87, {0xA3, 0x22, 0xB0, 0x4C, 0x85, 0x62, 0x43, 0x23}}
+       |
+       | PEI
+       | {0x09A9D5AC, 0x5204, 0x4214, {0x96, 0xE5, 0x94, 0x99, 0x2E, 0x75, 0x2B, 0xCD}}
+       |
+       | CXL Component
        | {0x69293BC9, 0x41DF, 0x49A3 {0xB4, 0xBD, 0x4F, 0xB0, 0xDB, 0x30, 0x41, 0xF6}}
    * - Record ID
      - 96
@@ -195,9 +195,9 @@ The following table lists flags that can be used to qualify an error record in t
 Notification Type
 $$$$$$$$$$$$$$$$$
 
-A notification type identifies the mechanism by which an error event is reported to system software. This information helps consumers of error information (e.g. management applications or humans) by identifying the source of the error information. This allows, for instance, all CMC error log entries to be filtered from an error event log. 
+A notification type identifies the mechanism by which an error event is reported to system software. This information helps consumers of error information (e.g. management applications or humans) by identifying the source of the error information. This allows, for instance, all CMC error log entries to be filtered from an error event log.
 
-Listed below are the standard notification types. Each standard notification type is identified by a GUID. For error notification types that do not conform to one of the standard types, a platform-specific GUID may be defined to identify the notification type. 
+Listed below are the standard notification types. Each standard notification type is identified by a GUID. For error notification types that do not conform to one of the standard types, a platform-specific GUID may be defined to identify the notification type.
 
 -  Machine Check Exception (MCE): {0xE8F56FFE, 0x919C, 0x4cc5, {0xBA, 0x88, 0x65, 0xAB, 0xE1, 0x49, 0x13, 0xBB}} A Machine Check Exception is a processor-generated exception class interrupt used to system software of the presence of a fatal or recoverable error condition.
 
@@ -211,8 +211,8 @@ Listed below are the standard notification types. Each standard notification typ
 
 -  INIT Record (INIT): {0xCC5263E8, 0x9308, 0x454a, {0x89, 0xD0, 0x34, 0x0B, 0xD3, 0x9B, 0xC9, 0x8E}} IPF Platforms optionally implement a mechanism (switch or button on the chassis) by which an operator may reset a system and have the system generate an INIT error record. This error record is documented in the IPF SAL specification. System software retrieves an INIT error record by querying the SAL for existing INIT records.
 
--  | BOOT Error Record (BOOT): {0x3D61A466, 0xAB40, 0x409a, {0xA6, 0x98, 0xF3, 0x62, 0xD4, 0x64, 0xB3, 0x8F}} 
-   | 
+-  | BOOT Error Record (BOOT): {0x3D61A466, 0xAB40, 0x409a, {0xA6, 0x98, 0xF3, 0x62, 0xD4, 0x64, 0xB3, 0x8F}}
+   |
    | The BOOT Notification Type represents error conditions which are unhandled by system software and which result in a system shutdown/reset. System software retrieves a BOOT error record during boot by querying the platform for existing BOOT records. As an example, consider an x64 platform which implements a service processor. In some scenarios, the service processor may detect that the system is either hung or is in such a state that it cannot safely proceed without risking data corruption. In such a scenario the service processor may record some minimal error information in its system event log (SEL) and unilaterally reset the machine without notifying the OS or other system software. In such scenarios, system software is unaware of the condition that caused the system reset. A BOOT error record would contain information that describes the error condition that led to the reset so system software can log the information and use it for health monitoring.
 
 -  DMA Remapping Error (DMAr): {0x667DD791, 0xC6B3, 0x4c27, {0x8A, 0x6B, 0x0F, 0x8E, 0x72, 0x2D, 0xEB, 0x41}} The DMA Remapping Notification Type identifies fault conditions generated by the DMAr unit when processing un-translated, translation and translated DMA requests. The fault conditions are reported to the system using a message signaled interrupt.
@@ -221,7 +221,7 @@ Listed below are the standard notification types. Each standard notification typ
    |
    | Synchronous External Aborts represent *precise* processor error conditions on ARM systems (uncorrectable and/or recoverable) as described in D3.5 of the ARMv8 ARM reference manual. This notification may be triggered by one of the following scenarios: cache parity error, cache ECC error, external bus error, micro-architectural error, data poisoning, and other platform errors.
 
--  SError Interrupt (SEI): {0x5C284C81, 0xB0AE, 0x4E87, {0xA3, 0x22, 0xB0, 0x4C, 0x85, 0x62, 0x43, 0x23}} SError Interrupts represent asynchronous *imprecise* (or possibly precise) processor error conditions on ARM systems (corrected, uncorrectable, and recoverable) as described in D3.5 of the ARM ARM reference manual. This notification may be triggered by one of the following scenarios: cache parity error, cache ECC error, external bus error, micro-architectural error, data poisoning, and other platform errors.
+-  SError Interrupt (SEI): {0x5C284C81, 0xB0AE, 0x4E87, {0xA3, 0x22, 0xB0, 0x4C, 0x85, 0x62, 0x43, 0x23}} SError Interrupts represent asynchronous *imprecise* (or possibly precise) processor error conditions on ARM systems (corrected, uncorrectable, and recoverable) as described in D3.5 of the Arm ARM reference manual. This notification may be triggered by one of the following scenarios: cache parity error, cache ECC error, external bus error, micro-architectural error, data poisoning, and other platform errors.
 
 -  Platform Error Interrupt (PEI): {0x09A9D5AC, 0x5204, 0x4214, {0x96, 0xE5, 0x94, 0x99, 0x2E, 0x75, 0x2B, 0xCD} Platform Error Interrupt represent asynchronous *imprecise* platform error conditions on ARM systems that may be triggered by the following scenarios: system memory ECC error, ECC errors in system cache (e.g. shared high-level caches), vendor specific chip errors, external platform errors.
 
@@ -270,70 +270,70 @@ The error status definition provides the capability to abstract information from
    :class: longtable
    :header-rows: 1
 
-   * 
+   *
      - **Encoding**
      - **Description**
-   * 
+   *
      - 1
      - ERR_INTERNAL Error detected internal to the component.
-   * 
+   *
      - 16
      - ERR_BUS Error detected in the bus.
-   * 
+   *
      - **Detailed Internal Errors**
-     - 
-   * 
+     -
+   *
      - 4
      - ERR_MEM Storage error in memory (DRAM).
-   * 
+   *
      - 5
      - ERR_TLB Storage error in TLB.
-   * 
+   *
      - 6
      - ERR_CACHE Storage error in cache.
-   * 
+   *
      - 7
      - ERR_FUNCTION Error in one or more functional units.
-   * 
+   *
      - 8
      - ERR_SELFTEST component failed self test.
-   * 
+   *
      - 9
      - ERR_FLOW Overflow or undervalue of internal queue.
-   * 
+   *
      - **Detailed Bus Errors**
-     - 
-   * 
+     -
+   *
      - 17
      - ERR_MAP Virtual address not found on IO-TLB or IO-PDIR.
-   * 
+   *
      - 18
      - ERR_IMPROPER Improper access error.
-   * 
+   *
      - 19
      - ERR_UNIMPL Access to a memory address which is not mapped to any component.
-   * 
+   *
      - 20
      - ERR_LOL Loss of Lockstep
-   * 
+   *
      - 21
      - ERR_RESPONSE Response not associated with a request
-   * 
+   *
      - 22
      - ERR_PARITY Bus parity error (must also set the A, C, or D Bits).
-   * 
+   *
      - 23
      - ERR_PROTOCOL Detection of a protocol error.
-   * 
+   *
      - 24
      - ERR_ERROR Detection of a PATH_ERROR
-   * 
+   *
      - 25
      - ERR_TIMEOUT Bus operation timeout.
-   * 
+   *
      - 26
      - ERR_POISONED A read was issued to data that has been poisoned.
-   * 
+   *
      - All Others
      - *Reserved*
 
@@ -380,47 +380,47 @@ Section Descriptor
    * - Flags
      - 12
      - 4
-     - | Flag field contains information that describes the error section as follows:  
-       | Bit 0 - Primary: If set, identifies the section as the section to be associated with the error condition. This allows for FRU determination and for error recovery operations. By identifying a primary section, the consumer of an error record can determine which section to focus on. It is not always possible to identify a primary section so this flag should be taken as a hint.  
-       | Bit 1 - Containment Warning: If set, the error was not contained within the processor or memory hierarchy and the error may have propagated to persistent storage or network.  
+     - | Flag field contains information that describes the error section as follows:
+       | Bit 0 - Primary: If set, identifies the section as the section to be associated with the error condition. This allows for FRU determination and for error recovery operations. By identifying a primary section, the consumer of an error record can determine which section to focus on. It is not always possible to identify a primary section so this flag should be taken as a hint.
+       | Bit 1 - Containment Warning: If set, the error was not contained within the processor or memory hierarchy and the error may have propagated to persistent storage or network.
        | Bit 2 - Reset: If set, the component has been reset and must be re-initialized or re-enabled by the operating system prior to use.
-       | Bit 3 - Error threshold exceeded: If set, OS may choose to discontinue use of this resource.  
-       | Bit 4 - Resource not accessible: If set, the resource could not be queried for error information due to conflicts with other system software or resources. Some fields of the section will be invalid.  
-       | Bit 5 - Latent error: If set this flag indicates that action has been taken to ensure error containment (such a poisoning data), but the error has not been fully corrected and the data has not been consumed. System software may choose to take further corrective action before the data is consumed.  
-       | Bit 6 - Propagated: If set this flag indicates the section is to be associated with an error that has been propagated due to hardware poisoning. This implies the error is a symptom of another error. It is not always possible to ascertain whether this is the case for an error, therefore if the flag is not set, it is unknown whether the error was propagated. this helps determining FRU when dealing with HW failures.  
-       | Bit 7 - Overflow: If set this flag indicates the firmware has detected an overflow of buffers/queues that are used to accumulate, collect, or report errors (e.g. the error status control block exposed to the OS). When this occurs, some error records may be lost.    
-       | 
+       | Bit 3 - Error threshold exceeded: If set, OS may choose to discontinue use of this resource.
+       | Bit 4 - Resource not accessible: If set, the resource could not be queried for error information due to conflicts with other system software or resources. Some fields of the section will be invalid.
+       | Bit 5 - Latent error: If set this flag indicates that action has been taken to ensure error containment (such a poisoning data), but the error has not been fully corrected and the data has not been consumed. System software may choose to take further corrective action before the data is consumed.
+       | Bit 6 - Propagated: If set this flag indicates the section is to be associated with an error that has been propagated due to hardware poisoning. This implies the error is a symptom of another error. It is not always possible to ascertain whether this is the case for an error, therefore if the flag is not set, it is unknown whether the error was propagated. this helps determining FRU when dealing with HW failures.
+       | Bit 7 - Overflow: If set this flag indicates the firmware has detected an overflow of buffers/queues that are used to accumulate, collect, or report errors (e.g. the error status control block exposed to the OS). When this occurs, some error records may be lost.
+       |
        | Bit 8 through 31 - Reserved.
    * - Section Type
      - 16
      - 16
-     - | This field holds a pre-assigned GUID value indicating that it is a section of a particular error. The different error section types are as defined below: 
+     - | This field holds a pre-assigned GUID value indicating that it is a section of a particular error. The different error section types are as defined below:
        | **Processor Generic**
-       | • {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 0xF3, 0xDB}} 
-       | **Processor Specific** 
+       | • {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 0xF3, 0xDB}}
+       | **Processor Specific**
        | • IA32/X 64:{0xDC3EA0B0, 0xA144, 0x4797, {0xB9, 0x5B, 0x53, 0xFA, 0x24, 0x2B, 0x6E, 0x1D}}
        | • IPF: {0xe429faf1, 0x3cb7, 0x11d4, {0xb, 0xca, 0x7, 0x00, 0x80, 0xc7, 0x3c, 0x88,  0x81}} (see footnote 1 at the end of Appendix N)
-       | • ARM: { 0 xE19E3D16,0xBC1 1,0x11E4,{0x9C, 0xAA, 0xC2, 0x05, 0x1D, 0x5D, 0x46, 0xB0}}  
-       | NOTE: In addition to the types listed above, there may exist vendor specific GUIDs that describe vendor specific section types.    
-       | **Platform Memory** 
-       | • {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83, 0xED, 0x7C, 0x83, 0xB1}}   
+       | • ARM: { 0 xE19E3D16,0xBC1 1,0x11E4,{0x9C, 0xAA, 0xC2, 0x05, 0x1D, 0x5D, 0x46, 0xB0}}
+       | NOTE: In addition to the types listed above, there may exist vendor specific GUIDs that describe vendor specific section types.
+       | **Platform Memory**
+       | • {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83, 0xED, 0x7C, 0x83, 0xB1}}
        | **PCIe**
-       | • {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D, 0xCB, 0x3C, 0x6F, 0x35}}  
+       | • {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D, 0xCB, 0x3C, 0x6F, 0x35}}
        | Firmware Error Record Reference
-       | • {0x81212A96, 0x09ED, 0x4996, {0x94, 0x71, 0x8D, 0x72, 0x9C, 0x8E, 0x69, 0xED}}  
-       | **PCI/PCI-X Bus**  
-       | • {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA, 0xD3, 0xF9, 0xC9, 0xDD}}  
-       | **PCI Component/Device** 
-       | • {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06, 0x8B, 0x00, 0x13, 0x26}}  
-       | **DMAr Generic** 
-       | • {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA, 
-       | • 0x62, 0xDE, 0x3E, 0x2C, 0x64}}  
+       | • {0x81212A96, 0x09ED, 0x4996, {0x94, 0x71, 0x8D, 0x72, 0x9C, 0x8E, 0x69, 0xED}}
+       | **PCI/PCI-X Bus**
+       | • {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA, 0xD3, 0xF9, 0xC9, 0xDD}}
+       | **PCI Component/Device**
+       | • {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06, 0x8B, 0x00, 0x13, 0x26}}
+       | **DMAr Generic**
+       | • {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA,
+       | • 0x62, 0xDE, 0x3E, 0x2C, 0x64}}
        | **Intel® VT** for Directed I/O specific DMAr section
        | • {0x71761D37, 0x32B2, 0x45cd, {0xA7, 0xD0, 0xB0,
-       | • 0xFE 0xDD, 0x93, 0xE8, 0xCF}}  
-       | **IOMMU specific DMAr section** 
-       | • {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57, 
-       | • 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}  
+       | • 0xFE 0xDD, 0x93, 0xE8, 0xCF}}
+       | **IOMMU specific DMAr section**
+       | • {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57,
+       | • 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}
        |
        | *Note 1* CXL Component Events :ref:`cxl-component-event-log-record-cxl-component-events-section` in the CXL Component Events Section
    * - FRU Id
@@ -478,66 +478,66 @@ Section Type: {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 
    * - Validation Bits
      - 0
      - 8
-     - | The validation bit mask indicates whether or not each of the following fields is valid in this section.  
-       | Bit 0 - Processor Type Valid  
-       | Bit 1 - Processor ISA Valid  
-       | Bit 2 - Processor Error Type Valid  
-       | Bit 3 - Operation Valid  
-       | Bit 4 - Flags Valid  
-       | Bit 5 - Level Valid  
-       | Bit 6 - CPU Version Valid  
-       | Bit 7 - CPU Brand Info Valid  
-       | Bit 8 - CPU Id Valid  
-       | Bit 9 - Target Address Valid  
-       | Bit 10 - Requester Identifier Valid  
-       | Bit 11 - Responder Identifier Valid  
-       | Bit 12 - Instruction IP Valid  
+     - | The validation bit mask indicates whether or not each of the following fields is valid in this section.
+       | Bit 0 - Processor Type Valid
+       | Bit 1 - Processor ISA Valid
+       | Bit 2 - Processor Error Type Valid
+       | Bit 3 - Operation Valid
+       | Bit 4 - Flags Valid
+       | Bit 5 - Level Valid
+       | Bit 6 - CPU Version Valid
+       | Bit 7 - CPU Brand Info Valid
+       | Bit 8 - CPU Id Valid
+       | Bit 9 - Target Address Valid
+       | Bit 10 - Requester Identifier Valid
+       | Bit 11 - Responder Identifier Valid
+       | Bit 12 - Instruction IP Valid
        | All other bits are reserved and must be zero.
    * - Processor Type
      - 8
      - 1
-     - | Identifies the type of the processor architecture.  
-       | 0: IA32/X64  
-       | 1: IA64  
-       | 2: ARM  
+     - | Identifies the type of the processor architecture.
+       | 0: IA32/X64
+       | 1: IA64
+       | 2: ARM
        | All other values reserved.
    * - Processor ISA
      - 9
      - 1
-     - | Identifies the type of the instruction set executing when the error occurred:  
-       | 0: IA32  
-       | 1: IA64  
-       | 2: X64  
-       | 3: ARM A32/T32  
-       | 4: ARM A64  
+     - | Identifies the type of the instruction set executing when the error occurred:
+       | 0: IA32
+       | 1: IA64
+       | 2: X64
+       | 3: ARM A32/T32
+       | 4: ARM A64
        | All other values are reserved.
    * - Processor Error Type
      - 10
      - 1
-     - | Indicates the type of error that occurred:  
-       | 0x00: Unknown  
-       | 0x01: Cache Error  
-       | 0x02: TLB Error  
-       | 0x04: Bus Error  
-       | 0x08: Micro-Architectural Error  
+     - | Indicates the type of error that occurred:
+       | 0x00: Unknown
+       | 0x01: Cache Error
+       | 0x02: TLB Error
+       | 0x04: Bus Error
+       | 0x08: Micro-Architectural Error
        | All other values reserved.
    * - Operation
      - 11
      - 1
-     - | Indicates the type of operation:  
-       | 0: Unknown or generic  
-       | 1: Data Read  
-       | 2: Data Write  
-       | 3: Instruction Execution  
+     - | Indicates the type of operation:
+       | 0: Unknown or generic
+       | 1: Data Read
+       | 2: Data Write
+       | 3: Instruction Execution
        | All other values reserved.
    * - Flags
      - 12
      - 1
-     - | Indicates additional information about the error:  
-       | Bit 0: Restartable - If 1, program execution can be restarted reliably after the error.  
-       | Bit 1: Precise IP - If 1, the instruction IP captured is directly associated with the error.  
-       | Bit 2: Overflow - If 1, a machine check overflow occurred (a second error occurred while the results of a previous error were still in the error reporting resources).  
-       | Bit 3: Corrected - If 1, the error was corrected by hardware and/or firmware.  
+     - | Indicates additional information about the error:
+       | Bit 0: Restartable - If 1, program execution can be restarted reliably after the error.
+       | Bit 1: Precise IP - If 1, the instruction IP captured is directly associated with the error.
+       | Bit 2: Overflow - If 1, a machine check overflow occurred (a second error occurred while the results of a previous error were still in the error reporting resources).
+       | Bit 3: Corrected - If 1, the error was corrected by hardware and/or firmware.
        | All other bits are reserved and must be zero.
    * - Level
      - 13
@@ -550,21 +550,21 @@ Section Type: {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 
    * - CPU Version Info
      - 16
      - 8
-     - | This field represents the CPU Version Information and returns Family, Model, and stepping information (e.g. As provided by CPUID instruction with EAX=1 input with output values from EAX on the IA32/X64 processor or as provided by CPUID Register 3 register - Version Information on IA64 processors).    
-       | 
-       | On ARM processors, this field will be provided as:  
-       | Bits 127:64 - Reserved and must be zero  
+     - | This field represents the CPU Version Information and returns Family, Model, and stepping information (e.g. As provided by CPUID instruction with EAX=1 input with output values from EAX on the IA32/X64 processor or as provided by CPUID Register 3 register - Version Information on IA64 processors).
+       |
+       | On ARM processors, this field will be provided as:
+       | Bits 127:64 - Reserved and must be zero
        | Bits 63:0 - MIDR_EL1 of the processor
    * - CPU Brand String
      - 24
      - 128
-     - | This field represents the null-terminated ASCII Processor Brand String (e.g. As provided by the CPUID instruction with EAX=0x80000002 and ECX=0x80000003 for IA32/X64 processors or the return from PAL_BRAND_INFO for IA64 processors).    
+     - | This field represents the null-terminated ASCII Processor Brand String (e.g. As provided by the CPUID instruction with EAX=0x80000002 and ECX=0x80000003 for IA32/X64 processors or the return from PAL_BRAND_INFO for IA64 processors).
        | This field is optional for ARM processors.
    * - Processor ID
      - 152
      - 8
-     - | This value uniquely identifies the logical processor (e.g. As programmed into the local APIC ID register on IA32/X64 processors or programmed into the LID register on IA64 processors).    
-       | 
+     - | This value uniquely identifies the logical processor (e.g. As programmed into the local APIC ID register on IA32/X64 processors or programmed into the LID register on IA64 processors).
+       |
        | On ARM processors, this field will be provided as programmed in the architected MPIDR_EL1.
    * - Target Address
      - 160
@@ -582,9 +582,6 @@ Section Type: {0x9876CCAD, 0x47B4, 0x4bdb, {0xB6, 0x5E, 0x16, 0xF1, 0x93, 0xC4, 
      - 184
      - 8
      - Identifies the instruction pointer when the error occurred.
-
-
-
 
 
 .. _ia32x64-processor-error-section:
@@ -607,14 +604,14 @@ Type:{0xDC3EA0B0, 0xA144, 0x4797, {0xB9, 0x5B, 0x53, 0xFA, 0x24,
    * - Validation Bits
      - 0
      - 8
-     - | The validation bit mask indicates each of the following field is valid in this section:    
-       | 
-       | Bit0 - LocalAPIC_ID Valid  
-       | Bit1 - CPUID Info Valid  
-       | Bits 2-7 - Number of Processor Error Information Structure 
-       | (PRO C_ERR_INFO_NUM)  
-       | Bit 8- 13 Number of Processor Context Information Structure 
-       | (PROC_CO NTEXT_INFO_NUM)  
+     - | The validation bit mask indicates each of the following field is valid in this section:
+       |
+       | Bit0 - LocalAPIC_ID Valid
+       | Bit1 - CPUID Info Valid
+       | Bits 2-7 - Number of Processor Error Information Structure
+       | (PRO C_ERR_INFO_NUM)
+       | Bit 8- 13 Number of Processor Context Information Structure
+       | (PROC_CO NTEXT_INFO_NUM)
        | Bits 14-63 - Reserved
    * - Local APIC_ID
      - 8
@@ -634,15 +631,12 @@ Type:{0xDC3EA0B0, 0xA144, 0x4797, {0xB9, 0x5B, 0x53, 0xFA, 0x24,
      - This is a variable size field providing the information for the processor context state such as MC Bank MSRs and general registers. The value of N ranges from 0-63 and is as indicated by PROC_CO NTEXT_INFO_NUM. Each processor context information structure is padded with zeros if the size is not a multiple of 16 bytes.
 
 
-
-
-
 .. _ia32x64-processor-error-information-structure:
 
 IA32/X64 Processor Error Information Structure
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-As described above, the processor error section contains a collection of structures called Processor Error Information Structures that contain processor structure specific error information. This section details the layout of the Processor Error Information Structure and the detailed check information which is contained within. 
+As described above, the processor error section contains a collection of structures called Processor Error Information Structures that contain processor structure specific error information. This section details the layout of the Processor Error Information Structure and the detailed check information which is contained within.
 
 
 .. list-table:: IA32/X64 Processor Error Information Structure
@@ -658,19 +652,19 @@ As described above, the processor error section contains a collection of structu
    * - Error Structure Type
      - 0
      - 16
-     - | This field holds a pre-assigned GUID indicating the type of Processor Error Information structure. The following Processor Error Information Structure Types have pre-defined GUID.  
-       | • Cache Error Information (Cache Check)  
-       | • TLB Error Information (TLB Check)  
-       | • Bus Error Information (Bus Check)  
+     - | This field holds a pre-assigned GUID indicating the type of Processor Error Information structure. The following Processor Error Information Structure Types have pre-defined GUID.
+       | • Cache Error Information (Cache Check)
+       | • TLB Error Information (TLB Check)
+       | • Bus Error Information (Bus Check)
        | • Micro-architecture Specific Error Information (MS Check)
    * - Validation Bits
      - 16
      - 8
-     - | Bit 0 - Check Info Valid  
-       | Bit 1 - Target Address Identifier Valid  
-       | Bit 2 - Requestor Identifier Valid  
-       | Bit 3 - Responder Identifier Valid  
-       | Bit 4 - Instruction Pointer Valid  
+     - | Bit 0 - Check Info Valid
+       | Bit 1 - Target Address Identifier Valid
+       | Bit 2 - Requestor Identifier Valid
+       | Bit 3 - Responder Identifier Valid
+       | Bit 4 - Instruction Pointer Valid
        | Bits 5-63 - Reserved
    * - Check Information
      - 24
@@ -697,7 +691,7 @@ As described above, the processor error section contains a collection of structu
 .. _ia32-x64-cache-check-structure:
 
 IA32/X64 Cache Check Structure
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Type:{0xA55701F5, 0xE3EF, 0x43de, {0xAC, 0x72, 0x24, 0x9B, 0x57, 0x3F, 0xAD, 0x2C}}
 
@@ -746,13 +740,13 @@ Type:{0xA55701F5, 0xE3EF, 0x43de, {0xAC, 0x72, 0x24, 0x9B, 0x57, 0x3F, 0xAD, 0x2
      - Cache Level
    * - Processor Context Corrupt
      - 25
-     - | This field indicates that the processor context might have been corrupted.  
-       | 0 - Processor context not corrupted  
+     - | This field indicates that the processor context might have been corrupted.
+       | 0 - Processor context not corrupted
        | 1 - Processor context corrupted
    * - Uncorrected
      - 26
-     - | This field indicates whether the error was corrected or uncorrected:  
-       | 0: Corrected  
+     - | This field indicates whether the error was corrected or uncorrected:
+       | 0: Corrected
        | 1: Uncorrected
    * - Precise IP
      - 27
@@ -762,10 +756,10 @@ Type:{0xA55701F5, 0xE3EF, 0x43de, {0xAC, 0x72, 0x24, 0x9B, 0x57, 0x3F, 0xAD, 0x2
      - This field indicates that program execution can be restarted reliably at the instruction pointer pushed onto the stack
    * - Overflow
      - 29
-     - | This field indicates an error overflow occurred  
-       | 0 - Overflow not occurred  
+     - | This field indicates an error overflow occurred
+       | 0 - Overflow not occurred
        | 1 - Overflow occurred
-   * - 
+   * -
      - 63:30
      - Reserved
 
@@ -773,7 +767,7 @@ Type:{0xA55701F5, 0xE3EF, 0x43de, {0xAC, 0x72, 0x24, 0x9B, 0x57, 0x3F, 0xAD, 0x2
 .. _ia32-x64-tlb-check-structure:
 
 IA32/X64 TLB Check Structure
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Type:{0xFC06B535, 0x5E1F, 0x4562, {0x9F, 0x25, 0x0A, 0x3B, 0x9A, 0xDB, 0x63, 0xC3}}
 
@@ -787,46 +781,46 @@ Type:{0xFC06B535, 0x5E1F, 0x4562, {0x9F, 0x25, 0x0A, 0x3B, 0x9A, 0xDB, 0x63, 0xC
      - **Description**
    * - Validation Bits
      - 15:0
-     - | Indicate which fields in the Cache_Check structure are valid  
-       | Bit 0 - Transaction Type Valid  
-       | Bit 1 - Operation Valid  
-       | Bit 2 - Level Valid  
-       | Bit 3 - Processor Context Corrupt Valid  
-       | Bit 4 - Uncorrected Valid  
-       | Bit 5 - Precise IP Valid  
-       | Bit 6 - Restartable IP Valid  
-       | Bit 7 - Overflow Valid  
+     - | Indicate which fields in the Cache_Check structure are valid
+       | Bit 0 - Transaction Type Valid
+       | Bit 1 - Operation Valid
+       | Bit 2 - Level Valid
+       | Bit 3 - Processor Context Corrupt Valid
+       | Bit 4 - Uncorrected Valid
+       | Bit 5 - Precise IP Valid
+       | Bit 6 - Restartable IP Valid
+       | Bit 7 - Overflow Valid
        | Bit 8 - 15 Reserved
    * - Transaction Type
      - 17:16
-     - | Type of TLB error  
-       | 0 - Instruction  
-       | 1 - Data Access  
-       | 2 - Generic  
+     - | Type of TLB error
+       | 0 - Instruction
+       | 1 - Data Access
+       | 2 - Generic
        | All other values are reserved
    * - Operation
      - 21:18
-     - | Type of TLB access operation that caused the machine check:  
-       | 0 - generic error (type of error cannot be determined)  
-       | 1 - generic read (type of instruction or data request cannot be determined)  
-       | 2 - generic write (type of instruction or data request cannot be determined)  
-       | 3 - data read  
-       | 4 - data write  
-       | 5 - instruction fetch  
-       | 6 - prefetch  
+     - | Type of TLB access operation that caused the machine check:
+       | 0 - generic error (type of error cannot be determined)
+       | 1 - generic read (type of instruction or data request cannot be determined)
+       | 2 - generic write (type of instruction or data request cannot be determined)
+       | 3 - data read
+       | 4 - data write
+       | 5 - instruction fetch
+       | 6 - prefetch
        | All other values are reserved.
    * - Level
      - 24:22
      - TLB Level
    * - Processor Context Corrupt
      - 25
-     - | This field indicates that the processor context might have been corrupted.  
-       | 0 - Processor context not corrupted  
+     - | This field indicates that the processor context might have been corrupted.
+       | 0 - Processor context not corrupted
        | 1 - Processor context corrupted
    * - Uncorrected
      - 26
-     - | This field indicates whether the error was corrected or uncorrected:  
-       | 0: Corrected  
+     - | This field indicates whether the error was corrected or uncorrected:
+       | 0: Corrected
        | 1: Uncorrected
    * - PreciseIP
      - 27
@@ -836,10 +830,10 @@ Type:{0xFC06B535, 0x5E1F, 0x4562, {0x9F, 0x25, 0x0A, 0x3B, 0x9A, 0xDB, 0x63, 0xC
      - This field indicates the program execution can be restarted reliably at the instruction pointer pushed onto the stack.
    * - Overflow
      - 29
-     - | This field indicates an error overflow occurred  
-       | 0 - Overflow not occurred  
+     - | This field indicates an error overflow occurred
+       | 0 - Overflow not occurred
        | 1 - Overflow occurred
-   * - 
+   * -
      - 63:30
      - Reserved
 
@@ -847,9 +841,9 @@ Type:{0xFC06B535, 0x5E1F, 0x4562, {0x9F, 0x25, 0x0A, 0x3B, 0x9A, 0xDB, 0x63, 0xC
 .. _ia32-x64-bus-check-structure:
 
 IA32/X64 Bus Check Structure
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Type:{0x1CF3F8B3, 0xC5B1, 0x49a2, {0xAA, 0x59, 0x5E, 0xEF, 0x92, 0xFF, 0xA6, 0x3C}} 
+Type:{0x1CF3F8B3, 0xC5B1, 0x49a2, {0xAA, 0x59, 0x5E, 0xEF, 0x92, 0xFF, 0xA6, 0x3C}}
 
 .. list-table:: IA32/X64 Bus Check Structure
    :name: ia32-x64-bus-check-structure-1
@@ -861,48 +855,48 @@ Type:{0x1CF3F8B3, 0xC5B1, 0x49a2, {0xAA, 0x59, 0x5E, 0xEF, 0x92, 0xFF, 0xA6, 0x3
      - **Description**
    * - Validation Bits
      - 15:0
-     - | Indicate which fields in the Bus_Check structure are valid  
-       | Bit 0 - Transaction Type Valid  
-       | Bit 1 - Operation Valid  
-       | Bit 2 - Level Valid  
-       | Bit 3 - Processor Context Corrupt Valid  
-       | Bit 4 - Uncorrected Valid  
-       | Bit 5 - Precise IP Valid  
-       | Bit 6 - Restartable IP Valid  
-       | Bit 7 - Overflow Valid  
-       | Bit 8 - Participation Type Valid  
-       | Bit 9 - Time Out Valid  
-       | Bit 10 - Address Space Valid  
+     - | Indicate which fields in the Bus_Check structure are valid
+       | Bit 0 - Transaction Type Valid
+       | Bit 1 - Operation Valid
+       | Bit 2 - Level Valid
+       | Bit 3 - Processor Context Corrupt Valid
+       | Bit 4 - Uncorrected Valid
+       | Bit 5 - Precise IP Valid
+       | Bit 6 - Restartable IP Valid
+       | Bit 7 - Overflow Valid
+       | Bit 8 - Participation Type Valid
+       | Bit 9 - Time Out Valid
+       | Bit 10 - Address Space Valid
        | Bit 11 - 15 Reserved
    * - Transaction Type
      - 17:16
-     - | Type of Bus error  
-       | 0 - Instruction  
-       | 1 - Data Access  
-       | 2 - Generic  
+     - | Type of Bus error
+       | 0 - Instruction
+       | 1 - Data Access
+       | 2 - Generic
        | All other values are reserved
    * - Operation
      - 21:18
-     - | Type of bus access operation that caused the machine check:  
-       | 0 - generic error (type of error cannot be determined)  
-       | 1 - generic read (type of instruction or data request cannot be determined)  
-       | 2 - generic write (type of instruction or data request cannot be determined)  
-       | 3 - data read  
-       | 4 - data write  
-       | 5 - instruction fetch  
+     - | Type of bus access operation that caused the machine check:
+       | 0 - generic error (type of error cannot be determined)
+       | 1 - generic read (type of instruction or data request cannot be determined)
+       | 2 - generic write (type of instruction or data request cannot be determined)
+       | 3 - data read
+       | 4 - data write
+       | 5 - instruction fetch
        | 6 - prefetch  All other values are reserved.
    * - Level
      - 24:22
      - Indicate which level of the bus hierarchy the error occurred in.
    * - Processor Context Corrupt
      - 25
-     - | This field indicates that the processor context might have been corrupted.  
-       | 0 - Processor context not corrupted  
+     - | This field indicates that the processor context might have been corrupted.
+       | 0 - Processor context not corrupted
        | 1 - Processor context corrupted
    * - Uncorrected
      - 26
-     - | This field indicates whether the error was corrected or uncorrected:  
-       | 0: Corrected  
+     - | This field indicates whether the error was corrected or uncorrected:
+       | 0: Corrected
        | 1: Uncorrected
    * - PreciseIP
      - 27
@@ -912,26 +906,26 @@ Type:{0x1CF3F8B3, 0xC5B1, 0x49a2, {0xAA, 0x59, 0x5E, 0xEF, 0x92, 0xFF, 0xA6, 0x3
      - This field indicates the program execution can be restarted reliably at the instruction pointer pushed onto the stack.
    * - Overflow
      - 29
-     - | This field indicates an error overflow occurred  
-       | 0 - Overflow not occurred  
+     - | This field indicates an error overflow occurred
+       | 0 - Overflow not occurred
        | 1 - Overflow occurred
    * - Participation Type
      - 31:30
-     - | Type of Participation  
-       | 0 - Local Processor originated request  
-       | 1 - Local processor Responded to request  
-       | 2 - Local processor Observed  
+     - | Type of Participation
+       | 0 - Local Processor originated request
+       | 1 - Local processor Responded to request
+       | 2 - Local processor Observed
        | 3 - Generic
    * - Time Out
      - 32
      - This field indicates that the request timed out.
    * - Address Space
      - 34:33
-     - | 0 - Memory Access  
-       | 1 - Reserved  
-       | 2 - I/O  
+     - | 0 - Memory Access
+       | 1 - Reserved
+       | 2 - I/O
        | 3 - Other Transaction
-   * - 
+   * -
      - 63:35
      - Reserved
 
@@ -953,33 +947,33 @@ Type: {0x48AB7F57, 0xDC34, 0x4f6c, {0xA7, 0xD3, 0xB0, 0xB5, 0xB0, 0xA7, 0x43, 0x
      - **Description**
    * - Validation Bits
      - 15:0
-     - | Indicate which fields in the Cache_Check structure are valid  
-       | Bit 0 - Error Type Valid  
-       | Bit 1 - Processor Context Corrupt Valid  
-       | Bit 2 - Uncorrected Valid  
-       | Bit 3 - Precise IP Valid  
-       | Bit 4 - Restartable IP Valid  
-       | Bit 5 - Overflow Valid  
+     - | Indicate which fields in the Cache_Check structure are valid
+       | Bit 0 - Error Type Valid
+       | Bit 1 - Processor Context Corrupt Valid
+       | Bit 2 - Uncorrected Valid
+       | Bit 3 - Precise IP Valid
+       | Bit 4 - Restartable IP Valid
+       | Bit 5 - Overflow Valid
        | Bit 6 - 15 Reserved
    * - Error Type
      - 18:16
-     - | Identifies the operation that caused the error:  
-       | 0 - No Error  
-       | 1 - Unclassified  
-       | 2 - Microcode ROM Parity Error  
-       | 3 - External Error  
-       | 4 - FRC Error  
-       | 5 - Internal Unclassified  
+     - | Identifies the operation that caused the error:
+       | 0 - No Error
+       | 1 - Unclassified
+       | 2 - Microcode ROM Parity Error
+       | 3 - External Error
+       | 4 - FRC Error
+       | 5 - Internal Unclassified
        | All other value are processor specific.
    * - Processor Context Corrupt
      - 19
-     - | This field indicates that the processor context might have been corrupted.  
-       | 0 - Processor context not corrupted  
+     - | This field indicates that the processor context might have been corrupted.
+       | 0 - Processor context not corrupted
        | 1 - Processor context corrupted
    * - Uncorrected
      - 20
-     - | This field indicates whether the error was corrected or uncorrected:  
-       | 0: Corrected  
+     - | This field indicates whether the error was corrected or uncorrected:
+       | 0: Corrected
        | 1: Uncorrected
    * - Precise IP
      - 21
@@ -989,10 +983,10 @@ Type: {0x48AB7F57, 0xDC34, 0x4f6c, {0xA7, 0xD3, 0xB0, 0xB5, 0xB0, 0xA7, 0x43, 0x
      - This field indicates the program execution can be restarted reliably at the instruction pointer pushed onto the stack.
    * - Overflow
      - 23
-     - | This field indicates an error overflow occurred  
-       | 0 - Overflow not occurred  
+     - | This field indicates an error overflow occurred
+       | 0 - Overflow not occurred
        | 1 - Overflow occurred
-   * - 
+   * -
      - 63:24
      - Reserved
 
@@ -1016,15 +1010,15 @@ As described above, the processor error section contains a collection of structu
    * - Register Context Type
      - 0
      - 2 bytes
-     - | Value indicating the type of processor context state being reported:  
-       | 0 - Unclassified Data  
-       | 1 - MSR Registers (Machine Check and other MSRs)  
-       | 2 - 32-bit Mode Execution Context  
-       | 3 - 64-bit Mode Execution Context  
-       | 4 - FXSAVE Context  
-       | 5 - 32-bit Mode Debug Registers (DR0-DR7)  
-       | 6 - 64-bit Mode Debug Registers (DR0-DR7) 
-       | 7 - Memory Mapped Registers  
+     - | Value indicating the type of processor context state being reported:
+       | 0 - Unclassified Data
+       | 1 - MSR Registers (Machine Check and other MSRs)
+       | 2 - 32-bit Mode Execution Context
+       | 3 - 64-bit Mode Execution Context
+       | 4 - FXSAVE Context
+       | 5 - 32-bit Mode Debug Registers (DR0-DR7)
+       | 6 - 64-bit Mode Debug Registers (DR0-DR7)
+       | 7 - Memory Mapped Registers
        | Others - Reserved
    * - Register Array Size
      - 2
@@ -1051,85 +1045,84 @@ The Table below shows the register context type 2, 32-bit mode execution context
    :widths: 15 15 15
    :class: longtable
 
-   * - **Offset** 
-     - **Length** 
+   * - **Offset**
+     - **Length**
      - **Field**
-   * - 0      
-     - 4 bytes 
+   * - 0
+     - 4 bytes
      - EAX
-   * - 4      
-     - 4 bytes 
+   * - 4
+     - 4 bytes
      - EBX
-   * - 8      
-     - 4 bytes 
+   * - 8
+     - 4 bytes
      - ECX
-   * - 12     
-     - 4 bytes 
+   * - 12
+     - 4 bytes
      - EDX
-   * - 16     
-     - 4 bytes 
+   * - 16
+     - 4 bytes
      - ESI
-   * - 20     
+   * - 20
      - 4 bytes
      - EDI
-   * - 24     
-     - 4 bytes 
+   * - 24
+     - 4 bytes
      - EBP
-   * - 28     
-     - 4 bytes 
+   * - 28
+     - 4 bytes
      - ESP
-   * - 32     
-     - 2 bytes 
+   * - 32
+     - 2 bytes
      - CS
-   * - 34     
-     - 2 bytes 
+   * - 34
+     - 2 bytes
      - DS
-   * - 36     
-     - 2 bytes 
+   * - 36
+     - 2 bytes
      - SS
-   * - 38     
-     - 2 bytes 
+   * - 38
+     - 2 bytes
      - ES
-   * - 40     
-     - 2 bytes 
+   * - 40
+     - 2 bytes
      - FS
-   * - 42     
-     - 2 bytes 
+   * - 42
+     - 2 bytes
      - GS
-   * - 44     
-     - 4 bytes 
+   * - 44
+     - 4 bytes
      - EFLAGS
-   * - 48     
-     - 4 bytes 
+   * - 48
+     - 4 bytes
      - EIP
-   * - 52     
-     - 4 bytes 
+   * - 52
+     - 4 bytes
      - CR0
-   * - 56     
-     - 4 bytes 
+   * - 56
+     - 4 bytes
      - CR1
-   * - 60     
-     - 4 bytes 
+   * - 60
+     - 4 bytes
      - CR2
-   * - 64     
-     - 4 bytes 
+   * - 64
+     - 4 bytes
      - CR3
-   * - 68     
-     - 4 bytes 
+   * - 68
+     - 4 bytes
      - CR4
-   * - 72     
-     - 8 bytes 
+   * - 72
+     - 8 bytes
      - GDTR
-   * - 80     
-     - 8 bytes 
+   * - 80
+     - 8 bytes
      - IDTR
-   * - 88     
-     - 2 bytes 
+   * - 88
+     - 2 bytes
      - LDTR
-   * - 90     
-     - 2 bytes 
+   * - 90
+     - 2 bytes
      - TR
-
 
 
 See the Table below for the register context type 3, 64-bit mode execution context.
@@ -1140,112 +1133,112 @@ See the Table below for the register context type 3, 64-bit mode execution conte
    :class: longtable
 
    * - **Offset**
-     - **Length**   
+     - **Length**
      - **Field**
-   * - 0      
-     - 8 bytes  
+   * - 0
+     - 8 bytes
      - RAX
-   * - 8      
-     - 8 bytes  
+   * - 8
+     - 8 bytes
      - RBX
-   * - 16     
-     - 8 bytes  
+   * - 16
+     - 8 bytes
      - RCX
-   * - 24     
-     - 8 bytes  
+   * - 24
+     - 8 bytes
      - RDX
-   * - 32     
-     - 8 bytes  
+   * - 32
+     - 8 bytes
      - RSI
-   * - 40     
-     - 8 bytes  
+   * - 40
+     - 8 bytes
      - RDI
-   * - 48     
-     - 8 bytes  
+   * - 48
+     - 8 bytes
      - RBP
-   * - 56     
-     - 8 bytes  
+   * - 56
+     - 8 bytes
      - RSP
-   * - 64     
-     - 8 bytes  
+   * - 64
+     - 8 bytes
      - R8
-   * - 72     
-     - 8 bytes  
+   * - 72
+     - 8 bytes
      - R9
-   * - 80     
-     - 8 bytes  
+   * - 80
+     - 8 bytes
      - R10
-   * - 88     
-     - 8 bytes  
+   * - 88
+     - 8 bytes
      - R11
-   * - 96     
-     - 8 bytes  
+   * - 96
+     - 8 bytes
      - R12
-   * - 104    
-     - 8 bytes  
+   * - 104
+     - 8 bytes
      - R13
-   * - 112    
-     - 8 bytes  
+   * - 112
+     - 8 bytes
      - R14
-   * - 120    
-     - 8 bytes  
+   * - 120
+     - 8 bytes
      - R15
-   * - 128    
-     - 2 bytes  
+   * - 128
+     - 2 bytes
      - CS
-   * - 130    
-     - 2 bytes  
+   * - 130
+     - 2 bytes
      - DS
-   * - 132    
-     - 2 bytes  
+   * - 132
+     - 2 bytes
      - SS
-   * - 134    
-     - 2 bytes  
+   * - 134
+     - 2 bytes
      - ES
-   * - 136    
-     - 2 bytes  
+   * - 136
+     - 2 bytes
      - FS
-   * - 138    
-     - 2 bytes  
+   * - 138
+     - 2 bytes
      - GS
-   * - 140    
-     - 4 bytes  
+   * - 140
+     - 4 bytes
      - Reserved
-   * - 144    
-     - 8 bytes  
+   * - 144
+     - 8 bytes
      - RFLAGS
-   * - 152    
-     - 8 bytes  
+   * - 152
+     - 8 bytes
      - EIP
-   * - 160    
-     - 8 bytes  
+   * - 160
+     - 8 bytes
      - CR0
-   * - 168    
-     - 8 bytes  
+   * - 168
+     - 8 bytes
      - CR1
-   * - 176    
-     - 8 bytes  
+   * - 176
+     - 8 bytes
      - CR2
-   * - 184    
-     - 8 bytes  
+   * - 184
+     - 8 bytes
      - CR3
-   * - 192    
-     - 8 bytes  
+   * - 192
+     - 8 bytes
      - CR4
-   * - 200    
-     - 8 bytes  
+   * - 200
+     - 8 bytes
      - CR8
-   * - 208    
-     - 16 bytes 
+   * - 208
+     - 16 bytes
      - GDTR
-   * - 224    
-     - 16 bytes 
+   * - 224
+     - 16 bytes
      - IDTR
-   * - 240    
-     - 2 bytes  
+   * - 240
+     - 2 bytes
      - LDTR
-   * - 242    
-     - 2 bytes  
+   * - 242
+     - 2 bytes
      - TR
 
 
@@ -1280,11 +1273,11 @@ It is optional for vendors to capture processor context information. The specifi
    * - Validation Bit
      - 0
      - 4
-     - | The validation bit mask indicates whether or not each of the following fields is valid in this section.  
-       | Bit 0 - MPIDR Valid  
-       | Bit 1 - Error affinity level Valid  
-       | Bit 2 - Running State  
-       | Bit 3 - Vendor Specific Info Valid  
+     - | The validation bit mask indicates whether or not each of the following fields is valid in this section.
+       | Bit 0 - MPIDR Valid
+       | Bit 1 - Error affinity level Valid
+       | Bit 2 - Running State
+       | Bit 3 - Vendor Specific Info Valid
        | All other bits are reserved and must be zero.
    * - ERR_INFO_NUM
      - 4
@@ -1301,13 +1294,13 @@ It is optional for vendors to capture processor context information. The specifi
    * - Error affinity level
      - 12
      - 1
-     - | For errors that can be attributed to a specific affinity level, this field defines the affinity level at which the error was produced, detected, and/or consumed. This is a value between 0 and 3. All other values (4-255) are reserved  
-       | 
-       | For example, a vendor may choose to define affinity levels as follows:  
-       | Level 0: errors that can be precisely attributed to a specific CPU 
-       | (e.g. due to a synchronous external abort)  
-       | Level 1: Cache parity and/or ECC errors detected at cache of affinity level 1 (e.g. only attributed to higher level cache due to prefetching and/or error propagation)  
-       | 
+     - | For errors that can be attributed to a specific affinity level, this field defines the affinity level at which the error was produced, detected, and/or consumed. This is a value between 0 and 3. All other values (4-255) are reserved
+       |
+       | For example, a vendor may choose to define affinity levels as follows:
+       | Level 0: errors that can be precisely attributed to a specific CPU
+       | (e.g. due to a synchronous external abort)
+       | Level 1: Cache parity and/or ECC errors detected at cache of affinity level 1 (e.g. only attributed to higher level cache due to prefetching and/or error propagation)
+       |
        | **NOTE**: Detailed meanings and groupings of affinity level are chip and/or platform specific. The affinity level described here must be consistent with the platform definitions used MPIDR.  For cache/TLB errors, the cache/TLB level is provided by the cache/TLB error structure, which may differ from affinity level.
    * - Reserved
      - 13
@@ -1372,12 +1365,12 @@ As described above, the processor error section contains a collection of *Proces
    * - Validation Bit
      - 2
      - 2
-     - | The validation bit mask indicates whether or not each of the following fields is valid in this section.  
-       | Bit 0 - Multiple Error (Error Count) Valid  
-       | Bit 1 - Flags Valid  
-       | Bit 2 - Error Information Valid  
-       | Bit 3 - Virtual Fault Address  
-       | Bit 4 - Physical Fault Address  
+     - | The validation bit mask indicates whether or not each of the following fields is valid in this section.
+       | Bit 0 - Multiple Error (Error Count) Valid
+       | Bit 1 - Flags Valid
+       | Bit 2 - Error Information Valid
+       | Bit 3 - Virtual Fault Address
+       | Bit 4 - Physical Fault Address
        | All other bits are reserved and must be zero.
    * - Type
      - 4
@@ -1390,19 +1383,19 @@ As described above, the processor error section contains a collection of *Proces
    * - Multiple Error (Error Count)
      - 5
      - 2
-     - | This field indicates whether multiple errors have occurred. In the case of multiple error with a valid count, this field will specify the error count. The value of this field is defined as follows:  
-       | 0: Single Error  
-       | 1: Multiple Errors  
+     - | This field indicates whether multiple errors have occurred. In the case of multiple error with a valid count, this field will specify the error count. The value of this field is defined as follows:
+       | 0: Single Error
+       | 1: Multiple Errors
        | 2-65535: Error Count (if known)
    * - Flags
      - 7
      - 1
-     - | This field indicates flags that describe the error attributes. The value of this field is defined as follows:  
-       | Bit 0 - First error captured  
-       | Bit 1 - Last error captured  
-       | Bit 2 - Propagated  
-       | Bit 3 - Overflow  
-       | All other bits are reserved and must be zero  
+     - | This field indicates flags that describe the error attributes. The value of this field is defined as follows:
+       | Bit 0 - First error captured
+       | Bit 1 - Last error captured
+       | Bit 2 - Propagated
+       | Bit 3 - Overflow
+       | All other bits are reserved and must be zero
        | **Note**: The overflow bit indicates when firmware/hardware error buffers experience an overflow, so it is possible that some error information has been lost.
    * - Error Information
      - 8
@@ -1431,49 +1424,49 @@ See the 4 Tables directly below for more error information: *Arm Cache Error Str
      - **Description**
    * - Validation Bit
      - 15:0
-     - | Indicates which fields in the Cache Check structure are valid:  
-       | Bit 0 - Transaction Type Valid  
-       | Bit 1 - Operation Valid  
-       | Bit 2 - Level Valid  
-       | Bit 3 - Processor Context Corrupt Valid  
-       | Bit 4 - Corrected Valid  
-       | Bit 5 - Precise PC Valid  
-       | Bit 6 - Restartable PC Valid  
+     - | Indicates which fields in the Cache Check structure are valid:
+       | Bit 0 - Transaction Type Valid
+       | Bit 1 - Operation Valid
+       | Bit 2 - Level Valid
+       | Bit 3 - Processor Context Corrupt Valid
+       | Bit 4 - Corrected Valid
+       | Bit 5 - Precise PC Valid
+       | Bit 6 - Restartable PC Valid
        | All other bits are reserved and must be zero.
    * - Transaction Type
      - 17:16
-     - | Type of cache error:  
-       | 0 - Instruction  
-       | 1 - Data Access  
-       | 2 - Generic  
+     - | Type of cache error:
+       | 0 - Instruction
+       | 1 - Data Access
+       | 2 - Generic
        | All other values are reserved
    * - Operation
      - 21:18
-     - | Type of cache operation that caused the error:  
-       | 0 - generic error (type of error cannot be determined)  
-       | 1 - generic read (type of instruction or data request cannot be determined)  
-       | 2 - generic write (type of instruction or data request cannot be determined)  
-       | 3 - data read  
-       | 4 - data write  
-       | 5 - instruction fetch  
-       | 6 - prefetch  
-       | 7 - eviction  
-       | 8 - snooping (the processor described in this record initiated a cache snoop that resulted in an error)  
-       | 9 - snooped (The processor described in this record raised a cache error caused by another processor or device snooping into its cache)  
-       | 10 - management  
+     - | Type of cache operation that caused the error:
+       | 0 - generic error (type of error cannot be determined)
+       | 1 - generic read (type of instruction or data request cannot be determined)
+       | 2 - generic write (type of instruction or data request cannot be determined)
+       | 3 - data read
+       | 4 - data write
+       | 5 - instruction fetch
+       | 6 - prefetch
+       | 7 - eviction
+       | 8 - snooping (the processor described in this record initiated a cache snoop that resulted in an error)
+       | 9 - snooped (The processor described in this record raised a cache error caused by another processor or device snooping into its cache)
+       | 10 - management
        | All other values are reserved.
    * - Level
      - 24:22
      - Cache level
    * - Processor Context Corrupt
      - 25
-     - | This field indicates that the processor context might have been corrupted.  
-       | 0 - Processor context not corrupted  
+     - | This field indicates that the processor context might have been corrupted.
+       | 0 - Processor context not corrupted
        | 1 - Processor context corrupted
    * - Corrected
      - 26
-     - | This field indicates whether the error was corrected or uncorrected:  
-       | 1: Corrected  
+     - | This field indicates whether the error was corrected or uncorrected:
+       | 1: Corrected
        | 0: Uncorrected
    * - Precise PC
      - 27
@@ -1496,38 +1489,38 @@ See the 4 Tables directly below for more error information: *Arm Cache Error Str
      - **Description**
    * - Validation Bit
      - 15:0
-     - Indicates which fields in the TLB error structure are valid:  
-       | Bit 0 - Transaction Type Valid  
-       | Bit 1 - Operation Valid  
-       | Bit 2 - Level Valid  
-       | Bit 3 - Processor Context Corrupt Valid  
-       | Bit 4 - Corrected Valid  
-       | Bit 5 - Precise PC Valid  
-       | Bit 6 - Restartable PC Valid  
+     - Indicates which fields in the TLB error structure are valid:
+       | Bit 0 - Transaction Type Valid
+       | Bit 1 - Operation Valid
+       | Bit 2 - Level Valid
+       | Bit 3 - Processor Context Corrupt Valid
+       | Bit 4 - Corrected Valid
+       | Bit 5 - Precise PC Valid
+       | Bit 6 - Restartable PC Valid
        | All other bits are reserved and must be zero.
    * - Transaction Type
      - 17:16
      - Type of TLB error:  0 - Instruction  1 - Data Access  2 - Generic  All other values are reserved
    * - Operation
      - 21:18
-     - | Type of TLB operation that caused the error:  
-       | 0 - generic error (type of error cannot be determined)  
-       | 1 - generic read (type of instruction or data request cannot be determined)  
-       | 2 - generic write (type of instruction or data request cannot be determined)  
-       | 3 - data read  
-       | 4 - data write  
-       | 5 - instruction fetch  
-       | 6 - prefetch  
-       | 7 - local management operation (the processor described in this record initiated a TLB management operation that resulted in an error)  
-       | 8 - external management operation (the processor described in this record raised a TLB error caused by another processor or device broadcasting TLB operations)  
+     - | Type of TLB operation that caused the error:
+       | 0 - generic error (type of error cannot be determined)
+       | 1 - generic read (type of instruction or data request cannot be determined)
+       | 2 - generic write (type of instruction or data request cannot be determined)
+       | 3 - data read
+       | 4 - data write
+       | 5 - instruction fetch
+       | 6 - prefetch
+       | 7 - local management operation (the processor described in this record initiated a TLB management operation that resulted in an error)
+       | 8 - external management operation (the processor described in this record raised a TLB error caused by another processor or device broadcasting TLB operations)
        | All other values are reserved.
    * - Level
      - 24:22
      - TLB level
    * - Processor Context Corrupt
      - 25
-     - | This field indicates that the processor context might have been corrupted.  
-       | 0 - Processor context not corrupted  
+     - | This field indicates that the processor context might have been corrupted.
+       | 0 - Processor context not corrupted
        | 1 - Processor context corrupted
    * - Corrected
      - 26
@@ -1553,45 +1546,45 @@ See the 4 Tables directly below for more error information: *Arm Cache Error Str
      - **Description**
    * - Validation Bit
      - 15:0
-     - | Indicates which fields in the Bus error structure are valid:  Bit 
-       | 0 - Transaction Type Valid  
-       | Bit 1 - Operation Valid  
-       | Bit 2 - Level Valid  
-       | Bit 3 - Processor Context Corrupt Valid  
-       | Bit 4 - Corrected Valid  
-       | Bit 5 - Precise PC Valid  
-       | Bit 6 - Restartable PC Valid  
-       | Bit 7 - Participation Type Valid  
-       | Bit 8 - Time Out Valid  
-       | Bit 9 - Address Space Valid  
-       | Bit 10 - Memory Attributes Valid  
-       | Bit 11 - Access Mode valid  
+     - | Indicates which fields in the Bus error structure are valid:  Bit
+       | 0 - Transaction Type Valid
+       | Bit 1 - Operation Valid
+       | Bit 2 - Level Valid
+       | Bit 3 - Processor Context Corrupt Valid
+       | Bit 4 - Corrected Valid
+       | Bit 5 - Precise PC Valid
+       | Bit 6 - Restartable PC Valid
+       | Bit 7 - Participation Type Valid
+       | Bit 8 - Time Out Valid
+       | Bit 9 - Address Space Valid
+       | Bit 10 - Memory Attributes Valid
+       | Bit 11 - Access Mode valid
        | All other bits are reserved and must be zero.
    * - Transaction Type
      - 17:16
-     - | Type of bus error:  
-       | 0 - Instruction  
-       | 1 - Data Access  
-       | 2 - Generic  
+     - | Type of bus error:
+       | 0 - Instruction
+       | 1 - Data Access
+       | 2 - Generic
        | All other values are reserved
    * - Operation
      - 21:18
-     - | Type of bus operation that caused the error:  
-       | 0 - generic error (type of error cannot be determined)  
-       | 1 - generic read (type of instruction or data request cannot be determined)  
-       | 2 - generic write (type of instruction or data request cannot be determined)  
-       | 3 - data read  
-       | 4 - data write  
-       | 5 - instruction fetch  
-       | 6 - prefetch  
+     - | Type of bus operation that caused the error:
+       | 0 - generic error (type of error cannot be determined)
+       | 1 - generic read (type of instruction or data request cannot be determined)
+       | 2 - generic write (type of instruction or data request cannot be determined)
+       | 3 - data read
+       | 4 - data write
+       | 5 - instruction fetch
+       | 6 - prefetch
        | All other values are reserved.
    * - Level
      - 24:22
      - Affinity level at which the bus error occurred
    * - Processor Context Corrupt
      - 25
-     - | This field indicates that the processor context might have been corrupted. 
-       | 0 - Processor context not corrupted  
+     - | This field indicates that the processor context might have been corrupted.
+       | 0 - Processor context not corrupted
        | 1 - Processor context corrupted
    * - Corrected
      - 26
@@ -1604,33 +1597,33 @@ See the 4 Tables directly below for more error information: *Arm Cache Error Str
      - This field indicates that program execution can be restarted reliably at the PC associated with the error.
    * - Participation Type
      - 30:29
-     - | Type of Participation  
-       | 0 - Local Processor originated request  
-       | 1 - Local processor Responded to request  
-       | 2 - Local processor Observed  
-       | 3 - Generic  
-       | 
-       | The usage of this field depends on the vendor, but the examples below provide some guidance on how this field is to be used:  
-       | If bus error occurs on an LDR instruction, the local processor originated the request.  
-       | If the bus error occurs due to a snoop operation, local processor responded to the request  
+     - | Type of Participation
+       | 0 - Local Processor originated request
+       | 1 - Local processor Responded to request
+       | 2 - Local processor Observed
+       | 3 - Generic
+       |
+       | The usage of this field depends on the vendor, but the examples below provide some guidance on how this field is to be used:
+       | If bus error occurs on an LDR instruction, the local processor originated the request.
+       | If the bus error occurs due to a snoop operation, local processor responded to the request
        | If a bus error occurs due to cache prefetching and an SEI was sent to a particular CPU to notify this bus error has occurred, then the local processor only observed the error.
    * - Time Out
      - 31
      - This field indicates that the request timed out.
    * - Address Space
      - 33:32
-     - | 0 - External Memory Access (e.g. DDR)  
-       | 1 - Internal Memory Access (e.g. internal chip ROM)  
+     - | 0 - External Memory Access (e.g. DDR)
+       | 1 - Internal Memory Access (e.g. internal chip ROM)
        | 3 - Device Memory Access
    * - Memory Access Attributes
      - 42:34
-     - Memory attribute as described in the ARM ARM specification.
+     - Memory attribute as described in the Arm ARM specification.
    * - Access Mode
      - 43
-     - | Indicates whether the access was a secure or normal bus request  
-       | 0 - secure  
-       | 1 - normal  
-       | 
+     - | Indicates whether the access was a secure or normal bus request
+       | 0 - secure
+       | 1 - normal
+       |
        | **Note**: A platform may choose to hide some or all of the error information for errors that are consumed/detected in the secure context.
    * - Reserved
      - 63:44
@@ -1650,7 +1643,7 @@ This is a vendor specific structure. Please refer to your hardware vendor docume
 ARM Processor Context Information
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-As described above, the processor error section contains a collection of structures called Processor Context Information. These provide processor context state specific to the ARM processor architecture. This section details the layout of the Processor Error Context Information Header Structure ( See Table N-21, :ref:`arm-processor-error-context-information-headerstructure` ) and the detailed processor context type information structures ( See Table N-21 through Table N-30). 
+As described above, the processor error section contains a collection of structures called Processor Context Information. These provide processor context state specific to the ARM processor architecture. This section details the layout of the Processor Error Context Information Header Structure ( See Table N-21, :ref:`arm-processor-error-context-information-headerstructure` ) and the detailed processor context type information structures ( See Table N-21 through Table N-30).
 
 .. TODD: please note reference to numbered tables above, but tables may not be numbered. What to do??
 
@@ -1682,16 +1675,16 @@ For context information on processor running in AArch64 mode, even though some r
    * - Register Context Type
      - 2
      - 2
-     - | Value indicating the type of processor context state being reported:  
-       | 0 — AArch32 GPRs (General Purpose Registers).  
-       | 1 — AArch32 EL1 context registers  
-       | 2 — AArch32 EL2 context registers  
-       | 3 — Aarch32 secure context registers  
-       | 4 — AArch64 GPRs  
-       | 5 — AArch64 EL1 context registers  
-       | 6 — Aarch64 EL2 context registers  
-       | 7 — AArch64 EL3 context registers  
-       | 8 — Misc. System Register Structure  
+     - | Value indicating the type of processor context state being reported:
+       | 0 — AArch32 GPRs (General Purpose Registers).
+       | 1 — AArch32 EL1 context registers
+       | 2 — AArch32 EL2 context registers
+       | 3 — Aarch32 secure context registers
+       | 4 — AArch64 GPRs
+       | 5 — AArch64 EL1 context registers
+       | 6 — Aarch64 EL2 context registers
+       | 7 — AArch64 EL3 context registers
+       | 8 — Misc. System Register Structure
        | All other values are reserved.
    * - Register Array Size
      - 4
@@ -1847,9 +1840,9 @@ For context information on processor running in AArch64 mode, even though some r
    :name: arm-aarch64-el1-context-system-registers-type-5
    :widths: 15 15 30
 
-   =========== =========== ===========
+   =========== =========== ============
    Byte Offset Byte Length Field
-   =========== =========== ===========
+   =========== =========== ============
    0           8           ELR_EL1
    8           8           ESR_EL1
    16          8           FAR_EL1
@@ -1867,14 +1860,10 @@ For context information on processor running in AArch64 mode, even though some r
    112         8           TPIDRRO_EL0
    120         8           TTBR0_EL1
    128         8           TTBR1_EL1
-   =========== =========== ===========
-
-
-
+   =========== =========== ============
 
 
 .. _arm-aarch64-el2-context-system-registers-type-6:
-
 
 
 .. table:: ARM AArch64 EL2 Context System Registers (Type 6)
@@ -1901,11 +1890,7 @@ For context information on processor running in AArch64 mode, even though some r
    =========== =========== =========
 
 
-
-
-
 .. _arm-aarch64-el3-context-system-registers-type-7:
-
 
 
 .. table:: ARM AArch64 EL3 Context System Registers (Type 7)
@@ -1935,9 +1920,7 @@ table. The number of register entries present in the register
 array is based on the register array size (i.e. N/10).
 
 
-
 .. _arm-misc.-context-system-register-type-8---single-register-entry:
-
 
 
 .. list-table:: ARM Misc. Context System Register (Type 8) - SingleRegister Entry
@@ -1953,11 +1936,11 @@ array is based on the register array size (i.e. N/10).
    * - MRS encoding
      - 0
      - 2
-     - | This field defines MRS instruction encoding.  
-       | Bit 0:2 -- Op2  
-       | Bit 3:6 - CRm  
-       | Bit 7:10 - CRn  
-       | Bit 11:13 - Op1  
+     - | This field defines MRS instruction encoding.
+       | Bit 0:2 -- Op2
+       | Bit 3:6 - CRm
+       | Bit 7:10 - CRn
+       | Bit 11:13 - Op1
        | Bit 14 - O0
    * - Value
      - 2
@@ -1985,34 +1968,34 @@ Type: {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83,
    * - Validation Bits
      - 0
      - 8
-     - | Indicates which fields in the memory error record are valid.  
-       | Bit 0 - Error Status Valid  
-       | Bit 1 - Physical Address Valid  
-       | Bit 2 - Physical Address Mask Valid  
-       | Bit 3 - Node Valid  
-       | Bit 4 - Card Valid  
-       | Bit 5 - Module Valid  
-       | Bit 6 - Bank Valid (When Bank is addressed via group/address, refer to Bit 19 and 20)  
-       | Bit 7 - Device Valid  
-       | Bit 8 - Row Valid  
-       |    1 - the Row field at Offset 42 contains row number (15:0)  and row number (17:16) are 00b  
-       |    0 - the Row field at Offset 42 is not used, or is defined by  
-       | Bit 18 (Extended Row Bit 16 and 17 Valid).  
-       | Bit 9 - Column Valid  
-       | Bit 10 - Bit Position Valid  
-       | Bit 11 - Platform Requestor Id Valid  
-       | Bit 12 - Platform Responder Id Valid  
-       | Bit 13 - Memory Platform Target Valid  
-       | Bit 14 - Memory Error Type Valid  
-       | Bit 15 - Rank Number Valid  
-       | Bit 16 - Card Handle Valid  
-       | Bit 17 - Module Handle Valid  
-       | Bit 18 - Extended Row Bit 16 and 17 Valid (refer to Byte Offset 42  and 73 below)  
-       |    1 - the Row field at Offset 42 contains row number (15:0)  and the Extended field at Offset 73 contains row number  (17:16)     
-       |    0 - the Extended field at Offset 73 and the Row field at  Offset 42 are not used, or the Rowfield at Offset 42 is  defined by Bit 8 (Row Valid).  When this bit is set to 1, Bit 8 (Row Valid) must be set  to 0.  
-       | Bit 19 - Bank Group Valid  
-       | Bit 20 - Bank Address Valid  
-       | Bit 21 - Chip Identification Valid  
+     - | Indicates which fields in the memory error record are valid.
+       | Bit 0 - Error Status Valid
+       | Bit 1 - Physical Address Valid
+       | Bit 2 - Physical Address Mask Valid
+       | Bit 3 - Node Valid
+       | Bit 4 - Card Valid
+       | Bit 5 - Module Valid
+       | Bit 6 - Bank Valid (When Bank is addressed via group/address, refer to Bit 19 and 20)
+       | Bit 7 - Device Valid
+       | Bit 8 - Row Valid
+       |    1 - the Row field at Offset 42 contains row number (15:0)  and row number (17:16) are 00b
+       |    0 - the Row field at Offset 42 is not used, or is defined by
+       | Bit 18 (Extended Row Bit 16 and 17 Valid).
+       | Bit 9 - Column Valid
+       | Bit 10 - Bit Position Valid
+       | Bit 11 - Platform Requestor Id Valid
+       | Bit 12 - Platform Responder Id Valid
+       | Bit 13 - Memory Platform Target Valid
+       | Bit 14 - Memory Error Type Valid
+       | Bit 15 - Rank Number Valid
+       | Bit 16 - Card Handle Valid
+       | Bit 17 - Module Handle Valid
+       | Bit 18 - Extended Row Bit 16 and 17 Valid (refer to Byte Offset 42  and 73 below)
+       |    1 - the Row field at Offset 42 contains row number (15:0)  and the Extended field at Offset 73 contains row number  (17:16)
+       |    0 - the Extended field at Offset 73 and the Row field at  Offset 42 are not used, or the Rowfield at Offset 42 is  defined by Bit 8 (Row Valid).  When this bit is set to 1, Bit 8 (Row Valid) must be set  to 0.
+       | Bit 19 - Bank Group Valid
+       | Bit 20 - Bank Address Valid
+       | Bit 21 - Chip Identification Valid
        | Bit 22-63 Reserved
    * - Error Status
      - 8
@@ -2041,9 +2024,9 @@ Type: {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83,
    * - Bank
      - 38
      - 2
-     - | The bank number of the memory associated with the error.  
-       | When Bank is addressed via group/address  
-       | Bit 7:0 - Bank Address  
+     - | The bank number of the memory associated with the error.
+       | When Bank is addressed via group/address
+       | Bit 7:0 - Bank Address
        | Bit 15:8 - Bank Group
    * - Device
      - 40
@@ -2076,32 +2059,32 @@ Type: {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83,
    * - Memory Error Type
      - 72
      - 1
-     - | Identifies the type of error that occurred:  
-       | 0 - Unknown  
-       | 1 - No error  
-       | 2 - Single-bit ECC  
-       | 3 - Multi-bit ECC  
-       | 4 - Single-symbol ChipKill ECC  
-       | 5 - Multi-symbol ChipKill ECC  
-       | 6 - Master abort  
-       | 7 - Target abort  
-       | 8 - Parity Error  
-       | 9 - Watchdog timeout  
-       | 10 - Invalid address  
-       | 11 - Mirror Broken  
-       | 12 - Memory Sparing  
-       | 13 - Scrub corrected error  
-       | 14 - Scrub uncorrected error  
-       | 15 - Physical Memory Map-out event  
+     - | Identifies the type of error that occurred:
+       | 0 - Unknown
+       | 1 - No error
+       | 2 - Single-bit ECC
+       | 3 - Multi-bit ECC
+       | 4 - Single-symbol ChipKill ECC
+       | 5 - Multi-symbol ChipKill ECC
+       | 6 - Master abort
+       | 7 - Target abort
+       | 8 - Parity Error
+       | 9 - Watchdog timeout
+       | 10 - Invalid address
+       | 11 - Mirror Broken
+       | 12 - Memory Sparing
+       | 13 - Scrub corrected error
+       | 14 - Scrub uncorrected error
+       | 15 - Physical Memory Map-out event
        | All other values reserved.
    * - Extended
      - 73
      - 1
-     - | Bit 0 - Bit 16 of the row number of the memory error location.  
-       | -  This field is valid if "Extended Row Bit 16 and 17" Validation Bits at Offset 0 is set to 1.  
-       | Bit 1 - Bit 17 of the row number of the memory error location.  
-       | -  This field is valid if "Extended Row Bit 16 and 17" Validation Bits at Offset 0 is set to 1.  
-       | Bit 4:2 - Reserved  
+     - | Bit 0 - Bit 16 of the row number of the memory error location.
+       | -  This field is valid if "Extended Row Bit 16 and 17" Validation Bits at Offset 0 is set to 1.
+       | Bit 1 - Bit 17 of the row number of the memory error location.
+       | -  This field is valid if "Extended Row Bit 16 and 17" Validation Bits at Offset 0 is set to 1.
+       | Bit 4:2 - Reserved
        | Bit 7:5 - Chip Identification.
    * - Rank Number
      - 74
@@ -2115,7 +2098,6 @@ Type: {0xA5BC1114, 0x6F64, 0x4EDE, {0xB8, 0x63, 0x3E, 0x83,
      - 78
      - 2
      - If bit 17 in Validation Bits is 1, this field contains the SMBIOS handle for the Type 17 Memory Device Structure that represents the Memory Module.
-
 
 
 .. _memory-error-section-2:
@@ -2138,30 +2120,30 @@ Memory Error Section 2
    * - Validation Bits
      - 0
      - 8
-     - | Indicates which fields in the memory error record are valid.    
-       | Bit 0 - Error Status Valid 
-       | Bit 1 - Physical Address Valid  
-       | Bit 2 - Physical Address Mask Valid  
-       | Bit 3 - Node Valid  
-       | Bit 4 - Card Valid  
-       | Bit 5 - Module Valid  
-       | Bit 6 - Bank Valid  
-       | (When Bank is addressed via group/address, refer to Bit 20 and 21)  
-       | Bit 7 - Device Valid  
-       | Bit 8 - Row Valid 
-       | Bit 9 - Column Valid  
-       | Bit 10 - Rank Valid 
-       | Bit 11 - Bit Position Valid  
-       | Bit 12 - Chip Identification Valid  
-       | Bit 13 - Memory Error Type Valid  
-       | Bit 14 - Status Valid  
-       | Bit 15 - Requestor ID Valid  
-       | Bit 16 - Responder ID Valid  
-       | Bit 17 - Target ID Valid  
-       | Bit 18 - Card Handle Valid  
-       | Bit 19 - Module Handle Valid  
-       | Bit 20 - Bank Group Valid  
-       | Bit 21 - Bank Address Valid  
+     - | Indicates which fields in the memory error record are valid.
+       | Bit 0 - Error Status Valid
+       | Bit 1 - Physical Address Valid
+       | Bit 2 - Physical Address Mask Valid
+       | Bit 3 - Node Valid
+       | Bit 4 - Card Valid
+       | Bit 5 - Module Valid
+       | Bit 6 - Bank Valid
+       | (When Bank is addressed via group/address, refer to Bit 20 and 21)
+       | Bit 7 - Device Valid
+       | Bit 8 - Row Valid
+       | Bit 9 - Column Valid
+       | Bit 10 - Rank Valid
+       | Bit 11 - Bit Position Valid
+       | Bit 12 - Chip Identification Valid
+       | Bit 13 - Memory Error Type Valid
+       | Bit 14 - Status Valid
+       | Bit 15 - Requestor ID Valid
+       | Bit 16 - Responder ID Valid
+       | Bit 17 - Target ID Valid
+       | Bit 18 - Card Handle Valid
+       | Bit 19 - Module Handle Valid
+       | Bit 20 - Bank Group Valid
+       | Bit 21 - Bank Address Valid
        | Bit 22-63 Reserved
    * - Error Status
      - 8
@@ -2218,30 +2200,30 @@ Memory Error Section 2
    * - Memory Error Type
      - 61
      - 1
-     - | Identifies the type of error that occurred:  
-       | 0 - Unknown  
-       | 1 - No error  
-       | 2 - Single-bit ECC  
-       | 3 - Multi-bit ECC  
-       | 4 - Single-symbol ChipKill ECC  
-       | 5 - Multi-symbol ChipKill ECC  
-       | 6 - Master abort  
-       | 7 - Target abort  
-       | 8 - Parity Error  
-       | 9 - Watchdog timeout  
-       | 10 - Invalid address  
-       | 11 - Mirror Broken  
-       | 12 - Memory Sparing  
-       | 13 - Scrub corrected error  
-       | 14 - Scrub uncorrected error  
-       | 15 - Physical Memory Map-out event 
-       | All other values reserved.  
+     - | Identifies the type of error that occurred:
+       | 0 - Unknown
+       | 1 - No error
+       | 2 - Single-bit ECC
+       | 3 - Multi-bit ECC
+       | 4 - Single-symbol ChipKill ECC
+       | 5 - Multi-symbol ChipKill ECC
+       | 6 - Master abort
+       | 7 - Target abort
+       | 8 - Parity Error
+       | 9 - Watchdog timeout
+       | 10 - Invalid address
+       | 11 - Mirror Broken
+       | 12 - Memory Sparing
+       | 13 - Scrub corrected error
+       | 14 - Scrub uncorrected error
+       | 15 - Physical Memory Map-out event
+       | All other values reserved.
        | 16 - 255 Reserved
    * - Status
      - 62
      - 1
-     - | Bit 0:  
-       | If set to 0, the memory error is corrected; if set to 1, the memory error is uncorrected  
+     - | Bit 0:
+       | If set to 0, the memory error is corrected; if set to 1, the memory error is uncorrected
        | Bit 1-7: Reserved values are 0
    * - Reserved
      - 63
@@ -2269,9 +2251,6 @@ Memory Error Section 2
      - This field contains the SMBIOS handle for the Type 17 Memory Device Structure that represents the Memory Module.
 
 
-
-
-
 .. _pci-express-error-section:
 
 PCI Express Error Section
@@ -2292,40 +2271,40 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
    * - Validation Bits
      - 0
      - 8
-     - | Indicates which of the following fields is valid:  
-       | Bit 0 -Port Type Valid  
-       | Bit 1 - Version Valid  
-       | Bit 2 - Command Status Valid  
-       | Bit 3 - Device ID Valid  
-       | Bit 4 - Device Serial Number Valid  
-       | Bit 5 - Bridge Control Status Valid  
-       | Bit 6 - Capability Structure Status Valid  
-       | Bit 7 - AER Info Valid  
+     - | Indicates which of the following fields is valid:
+       | Bit 0 -Port Type Valid
+       | Bit 1 - Version Valid
+       | Bit 2 - Command Status Valid
+       | Bit 3 - Device ID Valid
+       | Bit 4 - Device Serial Number Valid
+       | Bit 5 - Bridge Control Status Valid
+       | Bit 6 - Capability Structure Status Valid
+       | Bit 7 - AER Info Valid
        | Bit 8-63 - Reserved
    * - Port Type
      - 8
      - 4
-     - | PCIe Device/Port Type as defined in the PCI Express capabilities register:  
-       | 0: PCI Express End Point  
-       | 1: Legacy PCI End Point Device  
-       | 4: Root Port  5: Upstream Switch Port  
-       | 6: Downstream Switch Port  
-       | 7: PCI Express to PCI/PCI-X Bridge  
-       | 8: PCI/PCI-X to PCI Express Bridge  
-       | 9: Root Complex Integrated Endpoint Device  
+     - | PCIe Device/Port Type as defined in the PCI Express capabilities register:
+       | 0: PCI Express End Point
+       | 1: Legacy PCI End Point Device
+       | 4: Root Port  5: Upstream Switch Port
+       | 6: Downstream Switch Port
+       | 7: PCI Express to PCI/PCI-X Bridge
+       | 8: PCI/PCI-X to PCI Express Bridge
+       | 9: Root Complex Integrated Endpoint Device
        | 10: Root Complex Event Collector
    * - Version
      - 12
      - 4
-     - | PCIe Spec. version supported by the platform:  
-       | Byte 0-1: PCIe Spec. Version Number  
-       | • Byte0: Minor Version in BCD  
-       | • Byte1: Major Version in BCD  
+     - | PCIe Spec. version supported by the platform:
+       | Byte 0-1: PCIe Spec. Version Number
+       | • Byte0: Minor Version in BCD
+       | • Byte1: Major Version in BCD
        | Byte2-3: Reserved
    * - Command Status
      - 16
      - 4
-     - | Byte0-1: PCI Command Register  
+     - | Byte0-1: PCI Command Register
        | Byte2-3: PCI Status Register
    * - Reserved
      - 20
@@ -2334,45 +2313,42 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
    * - Device ID
      - 24
      - 16
-     - | PCIe Root Port PCI/bridge PCI compatible device number and bus number information to uniquely identify the root port or bridge. 
-       | Default values for both the bus numbers is zero.  
-       | Byte 0-1: Vendor ID  
-       | Byte 2-3: Device ID  
-       | Byte 4-6: Class Code  
-       | Byte 7: Function Number  
-       | Byte 8: Device Number  
-       | Byte 9-10: Segment Number  
+     - | PCIe Root Port PCI/bridge PCI compatible device number and bus number information to uniquely identify the root port or bridge.
+       | Default values for both the bus numbers is zero.
+       | Byte 0-1: Vendor ID
+       | Byte 2-3: Device ID
+       | Byte 4-6: Class Code
+       | Byte 7: Function Number
+       | Byte 8: Device Number
+       | Byte 9-10: Segment Number
        | Byte 11: Root Port/Bridge Primary Bus Number or device bus number
-       | Byte 12: Root Port/Bridge Secondary Bus Number  
-       | Byte 13-14: Bit0:2: Reserved Bit3:15 Slot Number  
+       | Byte 12: Root Port/Bridge Secondary Bus Number
+       | Byte 13-14: Bit0:2: Reserved Bit3:15 Slot Number
        | Byte 15 Reserved
    * - Device Serial Number
      - 40
      - 8
-     - | Byte 0-3: PCIe Device Serial Number Lower DW  
+     - | Byte 0-3: PCIe Device Serial Number Lower DW
        | Byte 4-7: PCIe Device Serial Number Upper DW
    * - Bridge Control Status
      - 48
      - 4
-     - | This field is valid for bridges only.  
-       | Byte 0-1: Bridge Secondary Status Register  
+     - | This field is valid for bridges only.
+       | Byte 0-1: Bridge Secondary Status Register
        | Byte 2-3: Bridge Control Register
    * - Capability Structure
      - 52
      - 60
-     - | PCIe Capability Structure.  
-       | -  The 60-byte structure is used to report device  capabilities. This structure is used to report the 36-byte PCIe 1.1 Capability Structure (See Figure 7-9 of the PCI Express Base  Specification, Rev 1.1) with the last 24 bytes padded. 
-       | -  This structure is also used to report the 60-byte PCIe 2.0 Capability Structure (See Figure 7-9 of the PCI Express 2.0 Base  Specification.) 
-       | -  The fields in the structure vary with different device types. 
-       | -  The "Next CAP pointer" field should be considered invalid and any reserved fields of the structure are reserved for future use.  
+     - | PCIe Capability Structure.
+       | -  The 60-byte structure is used to report device  capabilities. This structure is used to report the 36-byte PCIe 1.1 Capability Structure (See Figure 7-9 of the PCI Express Base  Specification, Rev 1.1) with the last 24 bytes padded.
+       | -  This structure is also used to report the 60-byte PCIe 2.0 Capability Structure (See Figure 7-9 of the PCI Express 2.0 Base  Specification.)
+       | -  The fields in the structure vary with different device types.
+       | -  The "Next CAP pointer" field should be considered invalid and any reserved fields of the structure are reserved for future use.
        | Note that PCIe devices without AER (PCI e_AER_INFO_STRU CT_VALID_BIT=0) may report status using this structure.
    * - AER Info
      - 112
      - 96
      - PCIe Advanced Error Reporting Extended Capability Structure.
-
-
-
 
 
 .. _pcipci-x-bus-error-section:
@@ -2384,7 +2360,6 @@ Type: {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA,
 0xD3, 0xF9, 0xC9, 0xDD}}
 
 .. _pcipci-x-bus-error-section-1:
-
 
 
 .. list-table:: PCI/PCI-X Bus Error Section
@@ -2400,16 +2375,16 @@ Type: {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA,
    * - Validation Bits
      - 0
      - 8
-     - | Indicates which of the following fields is valid:  
-       | Bit 0 -Error Status Valid  
-       | Bit 1 - Error Type Valid  
-       | Bit 2 - Bus Id Valid  
-       | Bit 3 - Bus Address Valid  
-       | Bit 4 - Bus Data Valid  
-       | Bit 5 - Command Valid  
-       | Bit 6 - Requestor Id Valid  
-       | Bit 7 - Completer Id Valid  
-       | Bit 8 - Target Id Valid  
+     - | Indicates which of the following fields is valid:
+       | Bit 0 -Error Status Valid
+       | Bit 1 - Error Type Valid
+       | Bit 2 - Bus Id Valid
+       | Bit 3 - Bus Address Valid
+       | Bit 4 - Bus Data Valid
+       | Bit 5 - Command Valid
+       | Bit 6 - Requestor Id Valid
+       | Bit 7 - Completer Id Valid
+       | Bit 8 - Target Id Valid
        | Bit 9-63 Reserved
    * - Error Status
      - 8
@@ -2418,27 +2393,27 @@ Type: {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA,
    * - Error Type
      - 16
      - 2
-     - | PCI Bus error Type  
-       | Byte 0:  
-       | 0 - Unknown or OEM system specific error  
-       | 1 - Data Parity Error  
-       | 2 - System Error  
-       | 3 - Master Abort  
-       | 4 - Bus Timeout or No Device Present (No DEVSEL#)  
-       | 5 - Master Data Parity Error  
-       | 6 - Address Parity Error  
-       | 7 - Command Parity Error  
-       | Others - Reserved  
+     - | PCI Bus error Type
+       | Byte 0:
+       | 0 - Unknown or OEM system specific error
+       | 1 - Data Parity Error
+       | 2 - System Error
+       | 3 - Master Abort
+       | 4 - Bus Timeout or No Device Present (No DEVSEL#)
+       | 5 - Master Data Parity Error
+       | 6 - Address Parity Error
+       | 7 - Command Parity Error
+       | Others - Reserved
        | Byte 1:  Reserved
    * - Bus Id
      - 18
      - 2
-     - | Bits 0:7 - Bus Number  
+     - | Bits 0:7 - Bus Number
        | Bits 8:15 - Segment Number
    * - Reserved
      - 20
      - 4
-     - 
+     -
    * - Bus Address
      - 24
      - 8
@@ -2450,9 +2425,9 @@ Type: {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA,
    * - Bus Command
      - 40
      - 8
-     - | Bus command or operation at the time of the error.  
-       | Byte 7: Bits 7-1: Reserved (should be zero)  
-       | Byte 7: Bit 0: If 0, then the command is a PCI command. 
+     - | Bus command or operation at the time of the error.
+       | Byte 7: Bits 7-1: Reserved (should be zero)
+       | Byte 7: Bit 0: If 0, then the command is a PCI command.
        | If 1, the command is a PCI-X command.
    * - Bus Requestor Id
      - 48
@@ -2468,9 +2443,6 @@ Type: {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA,
      - PCI Bus intended target identifier.
 
 
-
-
-
 .. _pcipci-x-component-error-section:
 
 PCI/PCI-X Component Error Section
@@ -2480,7 +2452,6 @@ Type: {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06,
 0x8B, 0x00, 0x13, 0x26}}
 
 .. _pcipci-x-component-error-section-1:
-
 
 
 .. list-table:: PCI/PCI-X Component Error Section
@@ -2496,12 +2467,12 @@ Type: {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06,
    * - Validation Bits
      - 0
      - 8
-     - | Indicate which fields are valid:  
-       | Bit 0 - Error Status Valid  
-       | Bit 1 - Id Info Valid  
-       | Bit 2 - Memory Number Valid  
-       | Bit 3 - IO Number Valid  
-       | Bit 4 - Register Data Pair Valid  
+     - | Indicate which fields are valid:
+       | Bit 0 - Error Status Valid
+       | Bit 1 - Id Info Valid
+       | Bit 2 - Memory Number Valid
+       | Bit 3 - IO Number Valid
+       | Bit 4 - Register Data Pair Valid
        | Bit 5-63 Reserved
    * - Error Status
      - 8
@@ -2510,14 +2481,14 @@ Type: {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06,
    * - Id Info
      - 16
      - 16
-     - | Identification Information:  
-       | Bytes 0-1: Vendor Id  
-       | Bytes 1-2: Device Id  
-       | Bytes 4-6: Class Code  
-       | Byte 7: Function Number  
-       | Byte 8: Device Number  
-       | Byte 9: Bus Number  
-       | Byte 10: Segment Number  
+     - | Identification Information:
+       | Bytes 0-1: Vendor Id
+       | Bytes 1-2: Device Id
+       | Bytes 4-6: Class Code
+       | Byte 7: Function Number
+       | Byte 8: Device Number
+       | Byte 9: Bus Number
+       | Byte 10: Segment Number
        | Bytes 11-15: Reserved
    * - Memory Number
      - 32
@@ -2531,9 +2502,6 @@ Type: {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06,
      - 40
      - 2x8xN
      - An array of address/data pair values. The address and data information may be from 2 to 8 bytes of actual data represented in the 8 byte array locations.
-
-
-
 
 
 .. _firmware-error-record-reference:
@@ -2555,10 +2523,10 @@ Type: {0x81212A96, 0x09ED, 0x4996, {0x94, 0x71, 0x8D, 0x72, 0x9C, 0x8E, 0x69, 0x
    * - Firmware Error Record Type
      - 0
      - 1
-     - | Identifies the type of firmware error record that is referenced by this section:  
-       | 0: IPF SAL Error Record  
-       | 1: SOC Firmware error record Type1 is reserved and used by Legacy CrashLog support  
-       | 2: SOC Firmware error record Type2  
+     - | Identifies the type of firmware error record that is referenced by this section:
+       | 0: IPF SAL Error Record
+       | 1: SOC Firmware error record Type1 is reserved and used by Legacy CrashLog support
+       | 2: SOC Firmware error record Type2
        | All other values reserved
    * - Revision
      - 1
@@ -2571,17 +2539,14 @@ Type: {0x81212A96, 0x09ED, 0x4996, {0x94, 0x71, 0x8D, 0x72, 0x9C, 0x8E, 0x69, 0x
    * - Record Identifier
      - 8
      - 8
-     - | This value uniquely identifies the firmware error record referenced by this section. This value may be used to retrieve the referenced firmware error record using means appropriate for the error record type.  
+     - | This value uniquely identifies the firmware error record referenced by this section. This value may be used to retrieve the referenced firmware error record using means appropriate for the error record type.
        | **Note**: value is ignored for Revision >=1 of the header and must be set to **NULL**.
    * - Record identifier GUID extension
      - 16
      - 16
-     - | This value uniquely identifies the firmware error record referenced by this section. This value may be used to retrieve the referenced firmware error record using means appropriate for the error record type.  
-       | **Note**: in case if Error Record Type == 2 then this filed indicates the GUID.  
+     - | This value uniquely identifies the firmware error record referenced by this section. This value may be used to retrieve the referenced firmware error record using means appropriate for the error record type.
+       | **Note**: in case if Error Record Type == 2 then this filed indicates the GUID.
        | For Error Record Type 0 and Type 1 this field is ignored.
-
-
-
 
 
 .. _dmar-error-sections:
@@ -2593,7 +2558,6 @@ The DMAr error sections are divided into two different components as described b
 
 DMAr Generic Error Section:
   This section holds information about DMAr errors in a generic form and will be common across all DMAr unit architectures.
-
 
 
 Architecture specific DMAr Error Section:
@@ -2627,29 +2591,29 @@ Type: {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA, 0x62, 0xDE, 0x3E, 0x2C, 0x
    * - Fault Reason
      - 4
      - 1
-     - | 1h: Domain mapping table entry is not present  
-       | 2h: Invalid domain mapping table entry  
-       | 3h: DMAr unit’s attempt to access the domain mapping table resulted in an error  
-       | 4h: Reserved bit set to non-zero value in the domain mapping table  
-       | 5h: DMA request to access an address beyond the device address width  
-       | 6h: Invalid read or write access  
-       | 7h: Invalid device request  
-       | 8h: DMAr unit’s attempt to access the address translation table resulted in an error  
-       | 9h: Reserved bit set to non-zero value in the address translation table  
-       | Ah: Illegal command error  
-       | Bh: DMAr unit’s attempt to access the command buffer resulted in an error  
+     - | 1h: Domain mapping table entry is not present
+       | 2h: Invalid domain mapping table entry
+       | 3h: DMAr unit’s attempt to access the domain mapping table resulted in an error
+       | 4h: Reserved bit set to non-zero value in the domain mapping table
+       | 5h: DMA request to access an address beyond the device address width
+       | 6h: Invalid read or write access
+       | 7h: Invalid device request
+       | 8h: DMAr unit’s attempt to access the address translation table resulted in an error
+       | 9h: Reserved bit set to non-zero value in the address translation table
+       | Ah: Illegal command error
+       | Bh: DMAr unit’s attempt to access the command buffer resulted in an error
        | Other values are reserved
    * - Access Type
      - 5
      - 1
-     - | 0h: DMA Write 
-       | 1h: DMA Read  
+     - | 0h: DMA Write
+       | 1h: DMA Read
        | Other values are reserved
    * - Address Type
      - 6
      - 1
-     - | 0h: Untranslated request  
-       | 1h: Translation request  
+     - | 0h: Untranslated request
+       | 1h: Translation request
        | Other values are reserved
    * - Architecture Type
      - 7
@@ -2665,9 +2629,6 @@ Type: {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA, 0x62, 0xDE, 0x3E, 0x2C, 0x
      - Must be 0
 
 
-
-
-
 .. _intel-vt-for-directed-io-specific-dmar-error-section:
 
 Intel® VT for Directed I/O specific DMAr Error Section
@@ -2679,7 +2640,6 @@ All fields in this error section are specific to Intel’s VT-d
 architecture. This error section has a fixed size.
 
 .. _intel-vt-for-directed-io-specific-dmar-errors:
-
 
 
 .. list-table:: Intel® VT for Directed I/O specific DMAr Errors
@@ -2764,9 +2724,6 @@ architecture. This error section has a fixed size.
      - 136
      - 8
      - PTE entry for device virtual address in page level 1
-
-
-
 
 
 .. _iommu-specific-dmar-error-section:
@@ -2868,15 +2825,15 @@ Type:{0x91335EF6, 0xEBFB, 0x4478, {0xA6, 0xA6, 0x88, 0xB7, 0x28, 0xCF, 0x75, 0xD
    * - Validation Bits
      - 4
      - 8
-     - | Indicates which of the following fields is valid:  
-       | Bit 0 - CCIX Source ID Valid  
-       | Bit 1 - CCIX Port ID Valid  
-       | Bit 2 - CCIX PER Log Valid  
+     - | Indicates which of the following fields is valid:
+       | Bit 0 - CCIX Source ID Valid
+       | Bit 1 - CCIX Port ID Valid
+       | Bit 2 - CCIX PER Log Valid
        | Bit 3-63 - Reserved
    * - CCIX Source ID
      - 12
      - 1
-     - | If the agent type is an HA, SA, or RA: This field indicates the CCIX Agent ID of the component that reported this error. In this case bits 7:6 must be zero, since Agent ID is only 6 bits.  
+     - | If the agent type is an HA, SA, or RA: This field indicates the CCIX Agent ID of the component that reported this error. In this case bits 7:6 must be zero, since Agent ID is only 6 bits.
        | Otherwise, this field this specifies the CCIX Device ID (i.e. in the case of Port, CCIX Link, or device errors).
    * - CCIX Port ID
      - 13
@@ -2889,11 +2846,8 @@ Type:{0x91335EF6, 0xEBFB, 0x4478, {0xA6, 0xA6, 0x88, 0xB7, 0x28, 0xCF, 0x75, 0xD
    * - CCIX PER Log
      - 16
      - 20...n
-     - | DWORD (32-bit) entries in CCIX PER Log Structure, as described in Section 7.3.2 of the CCIX Base Specification - Revision 1.0.  
+     - | DWORD (32-bit) entries in CCIX PER Log Structure, as described in Section 7.3.2 of the CCIX Base Specification - Revision 1.0.
        | **NOTE**: The Per Log Structure contains a header describing the number of DWORDs in the error record.
-
-
-
 
 
 .. _compute-express-link-cxl-protocol-error-section:
@@ -2915,14 +2869,14 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
    * - Validation Bits
      - 0
      - 8
-     - | Indicates which of the following fields is valid:  
-       | Bit 0 - CXL Agent Type field is valid  
-       | Bit 1 - CXL Agent Address field is valid  
-       | Bit 2 - Device ID field is valid  
-       | Bit 3 - Device Serial Number field is valid  
-       | Bit 4 - Capability Structure field is valid  
+     - | Indicates which of the following fields is valid:
+       | Bit 0 - CXL Agent Type field is valid
+       | Bit 1 - CXL Agent Address field is valid
+       | Bit 2 - Device ID field is valid
+       | Bit 3 - Device Serial Number field is valid
+       | Bit 4 - Capability Structure field is valid
        | Bit 5 - CXL DVSEC field is valid
-       | Bit 6 - CXL Error Log field is valid  
+       | Bit 6 - CXL Error Log field is valid
        | Bits 7:63 - Reserved
    * - CXL Agent Type
      - 8
@@ -2946,12 +2900,12 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
      - 16
      - 8
      - | If this CXL agent is a CXL device, CXL Root Port, CXL Downstream Switch Port or CXL Upstream Switch Port, then the PCIe compatible device/function number, bus number, and segment number information are used to uniquely identify the Component:
-       | Byte 0 - Function number  
-       | Byte 1 - Device number  
-       | Byte 2 - Bus number  
-       | Bytes 3-4 - Segment number  
-       | Bytes 5-7 - Reserved    
-       | 
+       | Byte 0 - Function number
+       | Byte 1 - Device number
+       | Byte 2 - Bus number
+       | Bytes 3-4 - Segment number
+       | Bytes 5-7 - Reserved
+       |
        | If CXL agent is a CXL 1.1 host downstream port:
        | Byte 0-7 - CXL Port RCRB Base address
    * - Device ID
@@ -2971,15 +2925,15 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
      - 40
      - 8
      - | If this CXL agent is a CXL device:
-       | Byte 0-3: CXL Device Serial Number Lower DW  
+       | Byte 0-3: CXL Device Serial Number Lower DW
        | Byte 4-7: CXL Device Serial Number Upper DW
    * - Capability Structure
      - 48
      - 60
      - | If this CXL agent is a CXL device, PCIe Capability Structure, CXL Root Port, CXL Downstream Switch Port, or CXL Upstream Switch Port, this is the PCIe Capability Structure of the agent.
-       | • The 60-byte structure is used to report device capabilities. This structure is used to report the 36-byte PCIe 1.1 Capability Structure (See Figure 7-9 of the PCI Express Base Specification, Rev 1.1) with the last 24 bytes padded.  
-       | • This structure is also used to report the 60-byte PCIe 2.0 Capability Structure (See Figure 7-9 of the PCI Express 2.0 Base Specification.)  
-       | • The fields in the structure vary with different device types.  
+       | • The 60-byte structure is used to report device capabilities. This structure is used to report the 36-byte PCIe 1.1 Capability Structure (See Figure 7-9 of the PCI Express Base Specification, Rev 1.1) with the last 24 bytes padded.
+       | • This structure is also used to report the 60-byte PCIe 2.0 Capability Structure (See Figure 7-9 of the PCI Express 2.0 Base Specification.)
+       | • The fields in the structure vary with different device types.
        | • The "Next CAP pointer" field should be considered invalid and any reserved fields of the structure are reserved for future use.  Note that PCIe devices without AER (PCI e_AER_INFO_STRU CT_VALID_BIT=0) may report status using this structure.
    * - CXL DVSEC Length
      - 108
@@ -2997,8 +2951,8 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
      - 116
      - | Varies
      - | The length of this variable-length structure is defined by the CXL DVSEC Length field.
-       | 
-       | If the CXL agent is a CXL device, this field contains a copy of the CXL Device DVSEC, as defined by the "PCIe DVSEC for Flex Bus Device" structure in the CXL Specification.  
+       |
+       | If the CXL agent is a CXL device, this field contains a copy of the CXL Device DVSEC, as defined by the "PCIe DVSEC for Flex Bus Device" structure in the CXL Specification.
        | If the CXL agent is a CXL port, this field contains a copy of the CXL Port DVSEC, as defined by the "CXL DVSEC for Flex Bus Port" structure in the CXL pecification.
    * - CXL Error Log
      - Varies
@@ -3037,24 +2991,24 @@ Refer to the Events Record Format for CXL components in the CXL Specification, R
    * - Validation Bits
      - 4
      - 8
-     - | Bit 0 - Device ID Valid  
-       | Bit 1 - Device Serial Number Valid  
-       | Bit 2 - CXL Component Event Log Valid  
+     - | Bit 0 - Device ID Valid
+       | Bit 1 - Device Serial Number Valid
+       | Bit 2 - CXL Component Event Log Valid
        | Bit 3-63 - Reserved
    * - Device ID
      - 12
      - 12
-     - | PCIe Device Identifiers of CXL Component:  
-       | 
-       | Byte 0-1: Vendor ID  
-       | Byte 2-3: Device ID  
-       | Byte 4: Function Number  
-       | Byte 5: Device Number  
-       | Byte 6: Bus Number  
-       | Byte 7-8: Segment Number  
-       | Byte 9-10:  
-       | Bit 0:2: Reserved  
-       | Bit 3:15 Slot Number  
+     - | PCIe Device Identifiers of CXL Component:
+       |
+       | Byte 0-1: Vendor ID
+       | Byte 2-3: Device ID
+       | Byte 4: Function Number
+       | Byte 5: Device Number
+       | Byte 6: Bus Number
+       | Byte 7-8: Segment Number
+       | Byte 9-10:
+       | Bit 0:2: Reserved
+       | Bit 3:15 Slot Number
        | Byte 11 Reserved
    * - Device Serial Number
      - 24

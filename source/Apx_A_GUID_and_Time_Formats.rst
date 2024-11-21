@@ -1,5 +1,5 @@
 .. raw:: latex
-  
+
   \setcounter{table}{0}
   \renewcommand{\thetable}{\Alph{chapter}.\arabic{table}}
   \setcounter{figure}{0}
@@ -8,7 +8,7 @@
 .. _appendix-a-guid-and-time-formats-apx-a-guid-and-time-formats:
 
 GUID and Time Formats
-======================
+=====================
 
 All EFI GUIDs (Globally Unique Identifiers) have the format described in RFC 4122 and comply with the referenced algorithms for generating GUIDs. It should also be noted that TimeLow, TimeMid, TimeHighAndVersion fields in the EFI are encoded as little endian. The following table defines the format of an EFI GUID (128 bits).
 
@@ -47,7 +47,7 @@ All EFI GUIDs (Globally Unique Identifiers) have the format described in RFC 412
      - The spatially unique node identifier. This can be based on any IEEE 802 address obtained from a network card. If no network card exists in the system, a crypto graphic-quality random number can be used.
 
 
-This appendix for GUID defines a 60-bit timestamp format that is used to generate the GUID. All EFI time information is stored in 64-bit structures that contain the following format: The timestamp is a 60-bit value containing a count of 100-nanosecond intervals since 00:00:00.00, 15 October 1582 (the date of Gregorian reform to the Christian calendar). This time value will not roll over until the year 3400 AD. It is assumed that a future version of the EFI specification can deal with the year-3400 issue by extending this format if necessary. 
+This appendix for GUID defines a 60-bit timestamp format that is used to generate the GUID. All EFI time information is stored in 64-bit structures that contain the following format: The timestamp is a 60-bit value containing a count of 100-nanosecond intervals since 00:00:00.00, 15 October 1582 (the date of Gregorian reform to the Christian calendar). This time value will not roll over until the year 3400 AD. It is assumed that a future version of the EFI specification can deal with the year-3400 issue by extending this format if necessary.
 
 This specification also defines a standard text representation of the GUID. This format is also sometimes called the "registry format". It consists of 36 characters, as follows:
 
@@ -61,7 +61,6 @@ The pairs *aa* - *pp* are two characters in the range ‘0’-‘9’, ‘a’-�
 The following table describes the relationship between the text representation and a 16-byte buffer, the structure defined in :ref:`efi-guid-format-apxA-guid-and-time-formats` and the EFI_GUID structure.
 
 
-
 .. list-table:: Text representation relationships
    :name: text-representation-relationships-apxA-guid-and-time-formats
    :widths: 5 5 30 30
@@ -69,7 +68,7 @@ The following table describes the relationship between the text representation a
 
    * - String
      - Offset In Buffer
-     - Relationship to :ref:`efi-guid-format-apxA-guid-and-time-formats` 
+     - Relationship to :ref:`efi-guid-format-apxA-guid-and-time-formats`
      - Relationship To EFI_GUID
    * - *aa*
      - 3

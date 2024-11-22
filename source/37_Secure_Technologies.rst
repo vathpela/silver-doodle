@@ -1481,7 +1481,7 @@ KeyAttributeStatus
    * - EFI_INVALID_PARAMETER
      - A field in the *EFI_KMS_KEY_ATTRIBUTE* structure is invalid.                       
    * - EFI_NOT_FOUND
-     - The key attribute does not exist on the  KMS.
+     - The key attribute does not exist on the KMS.
 
 
 **Description**
@@ -3603,7 +3603,7 @@ Smart Card aware application invokes this protocol to get access to an inserted 
 **Members**
 
 GetContext
-  Request the driver contex.
+  Request the driver context.
 
 Connect
   Request a connection to the Smart Card.

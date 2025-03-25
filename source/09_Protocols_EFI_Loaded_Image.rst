@@ -66,21 +66,13 @@ Revision
   Defines the revision of the EFI_LOADED_IMAGE_PROTOCOL structure. All future revisions will be backward compatible to the current revision.
 
 ParentHandle
-<<<<<<< HEAD
-  Parent image’s image handle. NULL if the image is loaded directly from the firmware’s boot manager. Type EFI_HANDLE is defined in Services – Boot Services.
-=======
   Parent image’s image handle. NULL if the image is loaded directly from the firmware’s boot manager. Type EFI_HANDLE is defined in :ref:`services-boot-services`.
->>>>>>> main
 
 SystemTable
   The image’s EFI system table pointer. Type EFI_SYSTEM_TABLE defined in :ref:`efi-system-table`.
 
 DeviceHandle
-<<<<<<< HEAD
-  The device handle that the EFI Image was loaded from. Type EFI_HANDLE is defined in Services – Boot Services.
-=======
   The device handle that the EFI Image was loaded from. Type EFI_HANDLE is defined in :ref:`services-boot-services`.
->>>>>>> main
 
 FilePath
   A pointer to the file path portion specific to DeviceHandle that the EFI Image was loaded from. EFI_DEVICE_PATH_PROTOCOL  is defined in  :ref:`efi-device-path-protocol` .
@@ -101,17 +93,10 @@ ImageSize
   The size in bytes of the loaded image.
 
 ImageCodeType
-<<<<<<< HEAD
-  The memory type that the code sections were loaded as. Type EFI_MEMORY_TYPE is defined in Services – Boot Services.
-
-ImageDataType
-  The memory type that the data sections were loaded as. Type *EFI_MEMORY_TYPE* is defined in in Services – Boot Services.
-=======
   The memory type that the code sections were loaded as. Type EFI_MEMORY_TYPE is defined in :ref:`services-boot-services`.
 
 ImageDataType
   The memory type that the data sections were loaded as. Type *EFI_MEMORY_TYPE* is defined in :ref:`services-boot-services`.
->>>>>>> main
 
 Unload
   Function that unloads the image - see :numref:`efi-loaded-image-protocol-unload`.
@@ -186,10 +171,6 @@ When installed, the Loaded Image Device Path Protocol specifies the device path 
 
 **Description**
 
-<<<<<<< HEAD
-The Loaded Image Device Path Protocol uses the same protocol interface structure as the Device Path Protocol defined in Chapter 9. The only difference between the Device Path Protocol and the Loaded Image Device Path Protocol is the protocol GUID value.
-=======
 The Loaded Image Device Path Protocol uses the same protocol interface structure as the :ref:`efi-device-path-protocol` defined in Chapter 10. The only difference between the Device Path Protocol and the Loaded Image Device Path Protocol is the protocol GUID value.
->>>>>>> main
 
 The Loaded Image Device Path Protocol must be installed onto the image handle of a PE/COFF image loaded through the EFI Boot Service LoadImage(). A copy of the device path specified by the *DevicePath* parameter to the EFI Boot Service LoadImage() is made before it is installed onto the image handle. It is legal to call LoadImage() for a buffer in memory with a NULL *DevicePath* parameter. In this case, the Loaded Image Device Path Protocol is installed with a NULL interface pointer.

@@ -311,25 +311,6 @@ $$$$$$$$$$$$$$$$$$$
 
 The following table gives the *EFI_GUID* for standard hash algorithms and the corresponding ASN.1 OID (Object Identifier):
 
-<<<<<<< HEAD
-**NOTE**: *Use of the following algorithms with EFI_HASH_PROTOCOL is
-deprecated*.
-
--  EFI_HASH_ALGORITHM_SHA1_GUID
-
--  EFI_HASH_ALGORITHM_SHA224_GUID
-
--  EFI_HASH_ALGORITHM_SHA256_GUID
-
--  EFI_HASH_ALGORITHM_SHA384_GUID
-
--  EFI_HASH_ALGORITHM_SHA512_GUID
-
--  EFI_HASH_ALGORTIHM_MD5_GUID
-
-
-=======
->>>>>>> main
 .. list-table:: EFI Hash Algorithms
    :name: efi-hash-algorithms-1
    :widths: 15 45 45
@@ -1026,13 +1007,8 @@ ProtocolVersion
 ServiceId
   Optional GUID used to identify a specific KMS. This GUID may be supplied by the provider, by the implementation, or may be null. If it is null, then the *ServiceName* must not be null.
 
-<<<<<<< HEAD
-ServiceName
-  Optional pointer to a unicode string which may be used to identify the KMS or provide other information about the supplier.
-=======
 ServiceName   
   Optional pointer to a Unicode string which may be used to identify the KMS or provide other information about the supplier.
->>>>>>> main
 
 ServiceVersion
   Optional 32-bit value which may be used to indicate the version of the KMS provided by the supplier.
@@ -1079,11 +1055,7 @@ KeyIdVariableLenSupported
 
   **FALSE** if a fixed length key identifier is supported.
 
-<<<<<<< HEAD
-KeyIdMaxLen
-=======
 KeyIdMaxSize
->>>>>>> main
   If KeyIdVariableLenSupported is **TRUE**, this is the maximum supported key identifier length in bytes. Otherwise this is the fixed length of key identifier supported. Key ids shorter than the fixed length will be padded on the right with blanks.
 
 KeyFormatsCount
@@ -2922,13 +2894,10 @@ The "raw" algorithm, when supported, is intended to provide entropy directly fro
     {0xe43176d7, 0xb6e8, 0x4827,\
       {0xb7, 0x84, 0x7f, 0xfd, 0xc4, 0xb6, 0x85, 0x61}}
 
-<<<<<<< HEAD
-=======
    #define EFI_RNG_ALGORITHM_ARM_RNDR \
     {0x43d2fde3, 0x9d4e, 0x4d79,\
       {0x02, 0x96, 0xa8, 0x9b, 0xca, 0x78, 0x08, 0x41}}
 
->>>>>>> main
 
 .. _rng-references:
 

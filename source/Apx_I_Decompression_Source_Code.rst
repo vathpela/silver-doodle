@@ -441,14 +441,10 @@ Decompression Source Code
     if (Len <= TableBits) {
 
      for (i = Start[Len]; i < NextCode; i ++) {
-<<<<<<< HEAD
-      Table[i] = Char;
-=======
       if (i >= MaxTableLength) {
        return (UINT16) BAD_TABLE;
       }
       Table[i] = Char;   
->>>>>>> main
      }
 
    } else {

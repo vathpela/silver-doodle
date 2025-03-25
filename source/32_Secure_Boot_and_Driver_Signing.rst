@@ -547,36 +547,6 @@ These certificates can be validated using the contents of the signature database
    :widths: 60 40
    :class: longtable
 
-<<<<<<< HEAD
-
-   * - Image Certificate Type
-     - Verified Using Signature Database Type
-   * - | *WIN_CERT_TYPE_EFI_PKCS115*
-       | (*Signature* Size = 256 bytes)
-     - *EFI_CERT_RSA2048_GUID* (public key)
-   * - | *WIN_CERT_TYPE_EFI_GUID*
-       | (*CertType* = E FI_CERT_TYPE_RSA2048_SHA256_GUID*)
-     - *EFI_CERT_RSA2048_GUID* (public key).
-   * - | *WIN_CERT_TYPE_EFI_GUID*
-       | (CertType = EFI_CERT_TYPE_PKCS7_GUID)*
-     - | *EFI_CERT_X509_GUID*
-       | *EFI_CERT_RSA2048_GUID* (when applicable)
-       | *EFI_CERT_X509_SHA256_GUID*  (when applicable)
-       | *EFI_CERT_X509_SHA384_GUID*  (when applicable)
-       | *EFI_CERT_X509_SHA512_GUID*  (when applicable)
-   * - *WIN_CERT_TYPE_PKCS_SIGNED_DATA*
-     - | *EFI_CERT_X509_GUID*
-       | *EFI_CERT_RSA2048_GUID* (when applicable)
-       | *EFI_CERT_X509_SHA256_GUID*  (when applicable)
-       | *EFI_CERT_X509_SHA384_GUID*  (when applicable)
-       | *EFI_CERT_X509_SHA512_GUID*  (when applicable)
-   * - (Always applicable regardless of whether a certificate is present or not)
-     - | *EFI_CERT_SHA1_GUID*,
-       | *EFI_CERT_SHA224_GUID*,
-       | *EFI_CERT_SHA256_GUID*,
-       | *EFI_CERT_SHA384_GUID*,
-       | *EFI_CERT_SHA512_GUID*
-=======
    * - **Image Certificate Type**
      - **Verified Using Signature Database Type**
    * - | WIN_CERT_TYPE_EFI_PKCS115
@@ -607,7 +577,6 @@ These certificates can be validated using the contents of the signature database
        | EFI_CERT_SHA384_GUID, 
        | EFI_CERT_SHA512_GUID,
 	   | EFI_CERT_SM3_GUID
->>>>>>> main
        | In this case, the database contains the hash of the image.
 
 
@@ -1184,11 +1153,7 @@ Image Execution Information Table
 
 **Summary**
 
-<<<<<<< HEAD
-When *AuditMode==0,* if the image’s signature is not found in the authorized database, or is found in the forbidden database, the image will not be started and instead, information about it will be placed in the EFI_IMAGE_EXECUTION_INFO_TABLE (see section 32.5.3.1).  {cross-reference needed}
-=======
 When *AuditMode==0,* if the image’s signature is not found in the authorized database, or is found in the forbidden database, the image will not be started and instead, information about it will be placed in the EFI_IMAGE_EXECUTION_INFO_TABLE (see :ref:`image-execution-information-table`).
->>>>>>> main
 
 When *AuditMode==1,* *an* *EFI_IMAGE_EXECUTION_INFO* *element is created in the* *EFI_IMAGE_EXECUTION_INFO_TABLE* *for every certificate found in the certificate table of every image that is validated.*
 
@@ -1308,57 +1273,7 @@ This table can be used by an agent which executes later to audit which images we
 If an attempt to boot a legacy non-UEFI OS takes place when the system is in User Mode, the OS load shall fail and a corresponding *EFI_IMAGE_EXECUTION_INFO* entry shall be created with Action set to *EFI_IMAGE_EXECUTION_AUTH_UNTESTED,* Name set to the NULL-terminated "Description String" from the BIOS Boot Specification Device Path and DevicePath set to the BIOS Boot Specification Device Path ( :ref:`bios-boot-specification-device-path` ).
 
 
-<<<<<<< HEAD
-.. _firmware-os-crypto-algorithm-exchange:
-
-Firmware/OS Crypto Algorithm Exchange
--------------------------------------
-
-The firmware and an Operating System may exchange information through the CryptoIndicationsSupported, CryptoIndicationsActivated and the CryptoIndications variables as follows:
-
-- The CryptoIndications variable returns an EFI_CRYPTO_INDICATION structure owned by the OS and is used to indicate which crypto algorithms the OS wants firmware to activate. The algorithm bitmap in CryptoIndications must be a subset of the algorithm bitmap in the CryptoIndicationsSupported variable. The OS will supply this data with a SetVariable()call. The OS should set one bit. If the OS sets more than one bit, then the firmware shall support all those algorithms. Because this variable can be written by any entity, the firmware shall validate the data before use it. For example, any bits beyond the supported bitmask shall be treated as illegal. The firmware may also combine other validation before accepting the new configuration, such as physical present user action, etc. If error is detected, the firmware may choose to notify end user, ignore this request, or reset to manufacture state, etc. The detailed validation process or error remediation is out of scope of this specification.
-
-- The CryptoIndicationsSupported variable returns an EFI_CRYPTO_INDICATION structure owned by the firmware and indicates which crypto algorithms are supported by the firmware supports. This variable is recreated by firmware every boot and cannot be modified by the OS.
-
-- The CryptoIndicationsActivated variable returns an EFI_CRYPTO_INDICATION structure owned by the firmware and indicates which crypto algorithms are supported by the firmware activates. The algorithm bitmap in CryptoIndicationsActivated must be a subset of the algorithm bitmap in the CryptoIndicationsSupported variable. This variable is recreated by firmware every boot and cannot be modified by the OS.
-
-**Related Definitions**
-
-.. code-block::
-
-   typedef struct {
-     UINT32     Version;
-     UINT32     Length;
-     UINT64     HashAlgorithmBitmap;
-     UINT64     AsymAlgorithmBitmap;
-   } EFI_CRYPTO_INDICATION;
-
-   #define EFI_CRYPTO_INDICATION_VERSION_1   0x00000001
-
-   #define EFI_CRYPTO_INDICATION_HASH_SHA_256 0x1
-   #define EFI_CRYPTO_INDICATION_HASH_SHA_384 0x2
-
-   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 0x1
-   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072 0x2
-   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072 0x10
-   #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 0x40
-   #define EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 0x80
-   #define EFI_CRYPTO_INDICATION_ASYM_RSASSA_4096 0x4
-   #define EFI_CRYPTO_INDICATION_ASYM_RSAPSS_4096 0x20
-
-
-   The EFI_CRYPTO_INDICATION_HASH_SHA_256 bit means SHA-256 hash algorithm.
-   The EFI_CRYPTO_INDICATION_HASH_SHA_384 bit means SHA-384 hash algorithm.
-   The EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 bit means a signature algorithm defined in section 8.2 (RSASSAPKCS1-v1_5) in RFC8017. The key size is 2048 bits.
-   The EFI_CRYPTO_INDICATION_ASYM_RSASSA_3072 bit means a signature algorithm defined in section 8.2 (RSASSAPKCS1-v1_5) in RFC8017. The key size is 3072 bits.
-   The EFI_CRYPTO_INDICATION_ASYM_RSAPSS_3072 bit means a signature algorithm defined in section 8.1 (RSASSAPSS) in RFC8017. The key size is 3072 bits.
-   The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P256 bit means a signature algorithm defined in section 6 (ECDSA) in FIPS 186-4. The key size is 256 bits.
-   The EFI_CRYPTO_INDICATION_ASYM_ECDSA_ECC_NIST_P384 bit means a signature algorithm defined in section 6 (ECDSA) in FIPS 186-4. The key size is 384 bits.
-
-.. note:: The platform firmware shall balance the security and compatibility. Supporting old algorithm such as EFI_CRYPTO_INDICATION_HASH_SHA_256 and/or EFI_CRYPTO_INDICATION_ASYM_RSASSA_2048 in CryptoIndicationsSupported variable may cause insecure configuration or potential downgrade attack. These algorithms should only be used for compatibility consideration. A secure configuration should not use any deprecated algorithms.
-=======
 .. [editing note] removed section 32.5 Firmware/OS Crypto Algorithm Exchange, per Mantis 2480.
->>>>>>> main
 
 
 .. _uefi-image-validation:
@@ -1397,11 +1312,7 @@ An *authorized user* (for the purposes of UEFI image security) is one who posses
 Signature Database Update
 #########################
 
-<<<<<<< HEAD
-The Authorized, Forbidden, Timestamp, and Recovery signature databases are stored as UEFI authenticated variables (see Variable Services in :ref:`exception-for-machine-check-init-and-nmi`) with the GUID
-=======
 The Authorized, Forbidden, Timestamp, and Recovery signature databases are stored as UEFI authenticated variables (see :ref:`variable-services`) for the GUID.
->>>>>>> main
 
 | *EFI_IMAGE_SECURITY_DATABASE_GUID* and the names
 | *EFI_IMAGE_SECURITY_DATABASE,*
@@ -1583,11 +1494,7 @@ The Authorized device signature databases are stored as UEFI authenticated varia
 These authenticated UEFI variables that store the device signature databases (devdb) can always be read but can only be written if:
 
   - The platform is in user mode and the provided variable data is signed with the private half of the platform private key (PKpriv); or if
-<<<<<<< HEAD
-  - The platform is in setup mode (in this case the variables can be written without a signature validation, but the SetVariable() call needs to be formatted in accordance with the procedure for authenticated variables in Section 8.2.1)
-=======
   - The platform is in setup mode (in this case the variables can be written without a signature validation, but the SetVariable() call needs to be formatted in accordance with the procedure for authenticated variables in the  :ref:`using-the-efi-variable-authentication-3-descriptor` section.
->>>>>>> main
 
 The platform vendor may provide a default set of entries for the Signature Database in the devdbDefault variable described in the :ref:`globally-defined-variables` section.
 

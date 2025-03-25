@@ -98,19 +98,6 @@ Many people have contributed to the contents of this specification, including th
    2.10 | 2337 - Code First -Add LoongArch to section UEFI Images Boot Manager PCI Option ROMs and Debugger Support sections (Li Chao) | *sections throughout*
    2.10 | 2339 - Re-add RSA 4k support for UEFI 2.10 crypto agility | [deprecated in UEFI 2.11]
    2.10 | 2342 - GetHealthStatus: Make the statement and table consistent for EFI_UNSUPPORTED for Controller Handle Null case | :numref:`efi-driver-health-protocol-gethealthstatus-protocols-uefi-driver-model`
-<<<<<<< HEAD
-
-
-**Changes in previous releases**
-
-.. csv-table::
-   :delim: |
-   :class: longtable
-   :widths: 10 58 32
-
-   **Revision** | **Mantis # / Description** | **Affected Content**
-=======
->>>>>>> main
    2.9A | 2225 - Clarify the specification requirements around processing Boot#### variable | :numref:`required-system-preparation-applications`, :numref:`global-variables`, :numref:`efi-boot-services-createeventex`
    2.9A | 2227 - Clarify NVMe device path EUI-64 byte order | :numref:`nvm-express-namespace-messaging-device-path-node`
    2.9A | 2235 - Clarify EFI_LOAD_OPTION.FilePathList[] device path definition | :numref:`load-options`
@@ -132,15 +119,9 @@ Many people have contributed to the contents of this specification, including th
    :class: longtable
 
    * -   Revision
-<<<<<<< HEAD
-     -   Mantis # - Description
-     -   Release Date
-   * -   2.9
-=======
      -   Issue # - Description
      -   Release Date 
    * -   2.9    
->>>>>>> main
      -   1866 GetInfo() of Adapter  Information Protocol should have a  provision for IHV to return no data
      -   March 2021
    * -   2.9

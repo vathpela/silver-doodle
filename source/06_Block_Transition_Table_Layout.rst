@@ -434,11 +434,7 @@ Note that the Flog entry recovery outlined here is intended to happen single-thr
 
 The following steps are executed for each flog entry in each arena, to recover any interrupted writes and to verify the flog entries are consistent at start up. Any consistency issues found during these steps results in setting the error state (EFI_BTT_INFO_BLOCK_FLAGS_ERROR) for the arena and terminates the flog validation process for this arena.
 
-<<<<<<< HEAD
-1.  The **Seq0** and **Seq1** fields are examined for the flog entry. If  both fields are zero, or both fields are equal to each  other, the flog entry is inconsistent. Otherwise, the higher  Seq field indicates which set of flog fields to use for the   next steps (**Lba0**, **OldMap0**, **NewMap0**, versus **Lba1**, **OldMap1**,   **NewMap1**). From this point on in this section, the chosen  fields are referenced as Lba, OldMap, and NewMap.
-=======
 1.  The **Seq0** and **Seq1** fields are examined for the flog entry. If both fields are zero, or both fields are equal to each  other, the flog entry is inconsistent. Otherwise, the higher  Seq field indicates which set of flog fields to use for the next steps (**Lba0**, **OldMap0**, **NewMap0**, versus **Lba1**, **OldMap1**, **NewMap1**). From this point on in this section, the chosen fields are referenced as Lba, OldMap, and NewMap. 
->>>>>>> main
 
 #.  If OldMap and NewMap are equal, this is a flog entry that was never used since the initial layout of the BTT was created.
 

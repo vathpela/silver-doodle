@@ -178,13 +178,8 @@ This function provides protocol capability information and state information.
 
 .. _efi_cc_measurement_protocol-geteventlog:
 
-<<<<<<< HEAD
-EFI_CC_PROTOCOL.GetEventLog
-###########################
-=======
 EFI_CC_MEASUREMENT_PROTOCOL.GetEventLog
 ########################################
->>>>>>> main
 
 **Summary**
 

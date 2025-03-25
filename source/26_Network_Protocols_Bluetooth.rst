@@ -2819,19 +2819,11 @@ AttributeHandle
 
 
    * - EFI_SUCCESS
-<<<<<<< HEAD
-     - The callback function is registered or unregistered successfully
-   * - EFI_INVALID_PARAMETER
-     - The attribute opcode is not server initiated message opcode. See Bluetooth specification, Vol 3, Part F, Attribute Protocol.
-   * - EFI_ALREADY_STARTED
-     - A callback function is already registered on the same attribute opcode and attribute handle, when the Callback is not NULL.
-=======
      - The callback function is registered or unregistered successfully                   
    * - EFI_INVALID_PARAMETER  
      - The attribute opcode is not server-initiated message opcode. See Bluetooth specification, Vol 3, Part F, Attribute Protocol.                                   
    * - EFI_ALREADY_STARTED    
      - A callback function is already registered on the same attribute opcode and attribute handle, when the Callback is not NULL.    
->>>>>>> main
    * - EFI_NOT_STARTED
      - A callback function is not registered on the same attribute opcode and attribute handle, when the Callback is NULL.
    * - EFI_NOT_READY

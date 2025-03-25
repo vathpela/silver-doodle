@@ -116,13 +116,8 @@ Example:
 
    Battery Management
    ------------------
-<<<<<<< HEAD
-
-   Some text and other content here.
-=======
  
    Some text and other content here.  
->>>>>>> main
 
 Note: The above example can be cross-referenced from elsewhere in the spec using :ref:`battery-management` or :numref:`battery-management`.
 
@@ -268,11 +263,7 @@ ASL can be documented correctly and allows for simple and readable examples.
 For more information, see the file in this repository at source/_ext/aslcode.py
 
 
-<<<<<<< HEAD
 ACPI Source Language (ASL) and ACPI Machine Language (AML) Grammar
-=======
-ACPI Source Language (ASL) and ACPI Maching Language (AML) Grammar
->>>>>>> main
 ------------------------------------------------------------------
 
 Since the ACPI specification defines a language, there are several instances where language grammars are defined.

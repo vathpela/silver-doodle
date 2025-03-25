@@ -265,73 +265,6 @@ The error status definition provides the capability to abstract information from
    :class: longtable
    :header-rows: 1
 
-<<<<<<< HEAD
-   *
-     - **Encoding**
-     - **Description**
-   *
-     - 1
-     - ERR_INTERNAL Error detected internal to the component.
-   *
-     - 16
-     - ERR_BUS Error detected in the bus.
-   *
-     - **Detailed Internal Errors**
-     -
-   *
-     - 4
-     - ERR_MEM Storage error in memory (DRAM).
-   *
-     - 5
-     - ERR_TLB Storage error in TLB.
-   *
-     - 6
-     - ERR_CACHE Storage error in cache.
-   *
-     - 7
-     - ERR_FUNCTION Error in one or more functional units.
-   *
-     - 8
-     - ERR_SELFTEST component failed self test.
-   *
-     - 9
-     - ERR_FLOW Overflow or undervalue of internal queue.
-   *
-     - **Detailed Bus Errors**
-     -
-   *
-     - 17
-     - ERR_MAP Virtual address not found on IO-TLB or IO-PDIR.
-   *
-     - 18
-     - ERR_IMPROPER Improper access error.
-   *
-     - 19
-     - ERR_UNIMPL Access to a memory address which is not mapped to any component.
-   *
-     - 20
-     - ERR_LOL Loss of Lockstep
-   *
-     - 21
-     - ERR_RESPONSE Response not associated with a request
-   *
-     - 22
-     - ERR_PARITY Bus parity error (must also set the A, C, or D Bits).
-   *
-     - 23
-     - ERR_PROTOCOL Detection of a protocol error.
-   *
-     - 24
-     - ERR_ERROR Detection of a PATH_ERROR
-   *
-     - 25
-     - ERR_TIMEOUT Bus operation timeout.
-   *
-     - 26
-     - ERR_POISONED A read was issued to data that has been poisoned.
-   *
-     - All Others
-=======
    * - **Encoding**
      - **Description**
    * - 1
@@ -375,7 +308,6 @@ The error status definition provides the capability to abstract information from
    * - 26
      - ERR_POISONED A read was issued to data that has been poisoned.
    * - All Others
->>>>>>> main
      - *Reserved*
 
 
@@ -458,20 +390,11 @@ Section Descriptor
        | • 0x62, 0xDE, 0x3E, 0x2C, 0x64}}
        | **Intel® VT** for Directed I/O specific DMAr section
        | • {0x71761D37, 0x32B2, 0x45cd, {0xA7, 0xD0, 0xB0,
-<<<<<<< HEAD
-       | • 0xFE 0xDD, 0x93, 0xE8, 0xCF}}
-       | **IOMMU specific DMAr section**
-       | • {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57,
-       | • 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}
-       |
-       | *Note 1* CXL Component Events :ref:`cxl-component-event-log-record-cxl-component-events-section` in the CXL Component Events Section
-=======
        | • 0xFE 0xDD, 0x93, 0xE8, 0xCF}}  
        | **IOMMU specific DMAr section** 
        | • {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57, 
        | • 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}  
        | CXL Component Events: see the :ref:`cxl-component-event-log-record`. 
->>>>>>> main
    * - FRU Id
      - 32
      - 16
@@ -1697,13 +1620,7 @@ This is a vendor specific structure. Please refer to your hardware vendor docume
 ARM Processor Context Information
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-<<<<<<< HEAD
-As described above, the processor error section contains a collection of structures called Processor Context Information. These provide processor context state specific to the ARM processor architecture. This section details the layout of the Processor Error Context Information Header Structure ( See Table N-21, :ref:`arm-processor-error-context-information-headerstructure` ) and the detailed processor context type information structures ( See Table N-21 through Table N-30).
-
-.. TODD: please note reference to numbered tables above, but tables may not be numbered. What to do??
-=======
 As described above, the processor error section contains a collection of structures called Processor Context Information. These provide processor context state specific to the ARM processor architecture. This section details the layout of the Processor Error Context Information Header Structure ( See :numref:`arm-processor-error-context-information-headerstructure`) and the detailed processor context type information structures. 
->>>>>>> main
 
 
 Care must be taken when reporting context information structures. The amount of context reported depends on the agent that is going to observe the data. The following are recommended guidelines:
@@ -1919,14 +1836,7 @@ For context information on processor running in AArch64 mode, even though some r
    112         8           TPIDRRO_EL0
    120         8           TTBR0_EL1
    128         8           TTBR1_EL1
-<<<<<<< HEAD
-   =========== =========== ============
-
-
-.. _arm-aarch64-el2-context-system-registers-type-6:
-=======
    =========== =========== ===========
->>>>>>> main
 
 
 .. table:: ARM AArch64 EL2 Context System Registers (Type 6)
@@ -1954,12 +1864,6 @@ For context information on processor running in AArch64 mode, even though some r
    =========== =========== =========
 
 
-<<<<<<< HEAD
-.. _arm-aarch64-el3-context-system-registers-type-7:
-
-
-=======
->>>>>>> main
 .. table:: ARM AArch64 EL3 Context System Registers (Type 7)
    :name: arm-aarch64-el3-context-system-registers-type-7
    :widths: auto
@@ -1980,20 +1884,7 @@ For context information on processor running in AArch64 mode, even though some r
    =========== =========== =========
 
 
-<<<<<<< HEAD
-The following structure (Table 275) describes additional
-AArch64/AArch32 miscellaneous system registers captured from
-the perspective of the processor that took the hardware error
-exception. Each register array entry will be per the following
-table. The number of register entries present in the register
-array is based on the register array size (i.e. N/10).
-
-
-.. _arm-misc.-context-system-register-type-8---single-register-entry:
-
-=======
 The following structure describes additional AArch64/AArch32 miscellaneous system registers captured from the perspective of the processor that took the hardware error exception. Each register array entry will be per the following table. The number of register entries present in the register array is based on the register array size (i.e. N/10).
->>>>>>> main
 
 .. list-table:: ARM Misc. Context System Register (Type 8) - SingleRegister Entry
    :name: arm-misc.-context-system-register-(type-8)---singleregister-entry
@@ -2373,29 +2264,6 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
    * - Validation Bits
      - 0
      - 8
-<<<<<<< HEAD
-     - | Indicates which of the following fields is valid:
-       | Bit 0 -Port Type Valid
-       | Bit 1 - Version Valid
-       | Bit 2 - Command Status Valid
-       | Bit 3 - Device ID Valid
-       | Bit 4 - Device Serial Number Valid
-       | Bit 5 - Bridge Control Status Valid
-       | Bit 6 - Capability Structure Status Valid
-       | Bit 7 - AER Info Valid
-       | Bit 8-63 - Reserved
-   * - Port Type
-     - 8
-     - 4
-     - | PCIe Device/Port Type as defined in the PCI Express capabilities register:
-       | 0: PCI Express End Point
-       | 1: Legacy PCI End Point Device
-       | 4: Root Port  5: Upstream Switch Port
-       | 6: Downstream Switch Port
-       | 7: PCI Express to PCI/PCI-X Bridge
-       | 8: PCI/PCI-X to PCI Express Bridge
-       | 9: Root Complex Integrated Endpoint Device
-=======
      - | Indicates which of the following fields is valid:  
        | Bit 0 -Port Type Valid  
        | Bit 1 - Version Valid  
@@ -2420,7 +2288,6 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
        | 7: PCI Express to PCI/PCI-X Bridge  
        | 8: PCI/PCI-X to PCI Express Bridge  
        | 9: Root Complex Integrated Endpoint Device  
->>>>>>> main
        | 10: Root Complex Event Collector
    * - Version
      - 12
@@ -2442,23 +2309,11 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
    * - Device ID
      - 24
      - 16
-<<<<<<< HEAD
-     - | PCIe Root Port PCI/bridge PCI compatible device number and bus number information to uniquely identify the root port or bridge.
-=======
      - | PCIe Root Port PCI/bridge PCI compatible device number and bus number information to uniquely identify the root port or bridge. 
->>>>>>> main
        | Default values for both the bus numbers is zero.
        | Byte 0-1: Vendor ID
        | Byte 2-3: Device ID
        | Byte 4-6: Class Code
-<<<<<<< HEAD
-       | Byte 7: Function Number
-       | Byte 8: Device Number
-       | Byte 9-10: Segment Number
-       | Byte 11: Root Port/Bridge Primary Bus Number or device bus number
-       | Byte 12: Root Port/Bridge Secondary Bus Number
-       | Byte 13-14: Bit0:2: Reserved Bit3:15 Slot Number
-=======
        | 
        | If Bit 3 is set in Validation Bits:
        | Byte 7: Function Number
@@ -2473,7 +2328,6 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
        | Byte 13-14: 
        |   Bit 0:2: Reserved 
        |   Bit 3:15 Slot Number  
->>>>>>> main
        | Byte 15 Reserved
    * - Device Serial Number
      - 40
@@ -2593,11 +2447,7 @@ Type: {0xC5753963, 0x3B84, 0x4095, {0xBF, 0x78, 0xED, 0xDA,
      - PCI Bus intended target identifier.
 
 
-<<<<<<< HEAD
-.. _pcipci-x-component-error-section:
-=======
 .. _pci-pcix-component-error-section:
->>>>>>> main
 
 PCI/PCI-X Component Error Section
 #################################
@@ -2605,16 +2455,8 @@ PCI/PCI-X Component Error Section
 Type: {0xEB5E4685, 0xCA66, 0x4769, {0xB6, 0xA2, 0x26, 0x06,
 0x8B, 0x00, 0x13, 0x26}}
 
-<<<<<<< HEAD
-.. _pcipci-x-component-error-section-1:
-
-
-.. list-table:: PCI/PCI-X Component Error Section
-   :name: pci/pci-x-component-error-section
-=======
 .. list-table:: PCI/PCI-X Component Error Table
    :name: pci-pcix-component-error-table
->>>>>>> main
    :widths: 15 10 10 65
    :class: longtable
 
@@ -2717,10 +2559,6 @@ The DMAr error sections are divided into two different components as described b
 DMAr Generic Error Section:
   This section holds information about DMAr errors in a generic form and will be common across all DMAr unit architectures.
 
-<<<<<<< HEAD
-
-=======
->>>>>>> main
 Architecture specific DMAr Error Section:
   This section consists of DMA remapping errors specific to the architecture. In addition, certain state information of the DMAr unit is captured at the time of error. This section is unique for each DMAr architecture (VT-d, IOMMU).
 
@@ -2800,11 +2638,6 @@ Type: {0x71761D37, 0x32B2, 0x45cd, {0xA7, 0xD0, 0xB0, 0xFE 0xDD,
 All fields in this error section are specific to Intel’s VT-d
 architecture. This error section has a fixed size.
 
-<<<<<<< HEAD
-.. _intel-vt-for-directed-io-specific-dmar-errors:
-
-=======
->>>>>>> main
 
 .. list-table:: Intel® VT for Directed I/O specific DMAr Errors
    :name: intel-vt-for-directed-io-specific-dmar-errors
@@ -3062,16 +2895,6 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
    * - CXL Agent Address
      - 16
      - 8
-<<<<<<< HEAD
-     - | If this CXL agent is a CXL device, CXL Root Port, CXL Downstream Switch Port or CXL Upstream Switch Port, then the PCIe compatible device/function number, bus number, and segment number information are used to uniquely identify the Component:
-       | Byte 0 - Function number
-       | Byte 1 - Device number
-       | Byte 2 - Bus number
-       | Bytes 3-4 - Segment number
-       | Bytes 5-7 - Reserved
-       |
-       | If CXL agent is a CXL 1.1 host downstream port:
-=======
      - | If this CXL agent is a CXL RCD RCiEP Endpoint Device, CXL Root Port, CXL Downstream Switch Port or CXL Upstream Switch Port, then the PCIe compatible device/function number, bus number, and segment number information are used to uniquely identify the Component:
        | Byte 0 - Function number  
        | Byte 1 - Device number  
@@ -3080,7 +2903,6 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
        | Bytes 5-7 - Reserved    
        | 
        | If the CXL agent is an RCH Downstream Port RCRB:
->>>>>>> main
        | Byte 0-7 - CXL Port RCRB Base address
    * - Device ID
      - 24

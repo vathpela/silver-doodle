@@ -522,18 +522,6 @@ To prevent name collisions with possible future globally defined variables, othe
    * - ConOutDev
      - BS, RT
      - The device path of all possible console output devices.
-<<<<<<< HEAD
-   * - CryptoIndications
-     - NV, BS, RT
-     - Allows the OS to request the crypto algorithm to BIOS.
-   * - CryptoIndicationsSupported
-     - BS, RT
-     - Allows the firmware to indicate supported crypto algorithm to OS.
-   * - CryptoIndicationsActivated
-     - BS, RT
-     - Allows the firmware to indicate activated crypto algorithm to OS.
-=======
->>>>>>> main
    * - dbDefault
      - BS, RT
      - The OEM's default secure boot signature store. Should be treated as read-only.

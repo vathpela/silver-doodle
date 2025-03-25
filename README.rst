@@ -1,5 +1,5 @@
 Description
-============
+===========
 
 This repository is for development of proposed changes to the Unified Extensible Firmware Interface (UEFI) Specification, maintained by the UEFI Forum, Inc. 
 
@@ -12,7 +12,7 @@ Issues relating to this specification are currently tracked at https://mantis.ue
 
 
 Downloading and Editing Content
-================================
+===============================
 
 1. If you don't already have a GitHub user account, create one at https://github.com/join. 
 
@@ -33,7 +33,7 @@ At this point you could submit changes to the GitHub repository without any furt
 
 
 Running local builds
-======================
+====================
 
 For Intel Employees: In any of the installation steps below, if you are receiving errors such as "Could not retrieve install package information" or "Timeout Reached" and you are working remotely: try turning your Intel VPN on/off (the opposite of whatever it was previously). Different computers are configured in different ways, which is why toggling the VPN connection is recommended if encountering installation troubles.
 
@@ -71,7 +71,7 @@ For Intel Employees: In any of the installation steps below, if you are receivin
    - If you can successfully run the HTML build, try also running “make latexpdf” to generate a PDF version of the spec. Note that running this build may trigger the installation of several required packages, and generate a long list of non-fatal formatting errors. If the PDF build succeeds, the PDF output will be in your local repoository subfolder build/latex.
 
 Submitting Changes
-===================
+==================
 
 13. Submit proposed changes to this specification as pull requests to the master repository, and put a link to the pull request in a relevant Mantis item (https://mantis.uefi.org/). Remember to fetch other changes from the master repo to your local copy before submitting your pull request. 
 
@@ -99,7 +99,7 @@ After submitting your request, put a link for that in the notes for a relevant M
 
 
 Style Guide (READ THIS)
-========================
+=======================
 
 This specification uses the following standards for defining various items in the reStructuredText (rST) source files.  
 
@@ -115,7 +115,7 @@ Example:
    .. _battery-management:
  
    Battery Management
-   -------------------
+   ------------------
  
    Some text and other content here.  
 
@@ -138,7 +138,7 @@ Note that the number of underline characters must be at least as many as the num
 For headings H7 and lower, just use bold formatting (**My Heading Title**) followed by a blank line before the section content. 
 
 Tables (list tables)
----------------------
+--------------------
 
 RST supports multiple source file table formats. This specification mostly uses "list tables" for large tables, plus a few small "grid tables" where it's convenient to do so. 
 
@@ -182,7 +182,7 @@ as keeping the cell boundaries lined up can be tedious and time-consuming. Grid 
   
 
 Images / Figures
------------------
+----------------
 
 For simple images that do not need to be labeled or indexed, you can use an image directive of the form [.. image:: image-name.png]. 
 But it is usually better to use the more flexible figure directive, as shown in the example below. This example incorporates 
@@ -263,7 +263,7 @@ For more information, see the file in this repository at source/_ext/aslcode.py
 
 
 ACPI Source Language (ASL) and ACPI Maching Language (AML) Grammar
-----------------------------------------------------------------------
+------------------------------------------------------------------
 
 Since the ACPI specification defines a language, there are several instances where language grammars are defined. 
 Any text that defines language grammar can be written using the "productionlist" directive, as shown in the following example::

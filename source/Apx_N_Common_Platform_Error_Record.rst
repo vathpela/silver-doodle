@@ -1816,9 +1816,9 @@ For context information on processor running in AArch64 mode, even though some r
    :name: arm-aarch64-el1-context-system-registers-type-5
    :widths: 15 15 30
 
-   =========== =========== ============
+   =========== =========== =============
    Byte Offset Byte Length Field
-   =========== =========== ============
+   =========== =========== =============
    0           8           ELR_EL1
    8           8           ESR_EL1
    16          8           FAR_EL1
@@ -1836,7 +1836,7 @@ For context information on processor running in AArch64 mode, even though some r
    112         8           TPIDRRO_EL0
    120         8           TTBR0_EL1
    128         8           TTBR1_EL1
-   =========== =========== ===========
+   =========== =========== ============
 
 
 .. table:: ARM AArch64 EL2 Context System Registers (Type 6)

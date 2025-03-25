@@ -116,8 +116,8 @@ Example:
 
    Battery Management
    ------------------
- 
-   Some text and other content here.  
+
+   Some text and other content here.
 
 Note: The above example can be cross-referenced from elsewhere in the spec using :ref:`battery-management` or :numref:`battery-management`.
 

@@ -941,7 +941,7 @@ Platform firmware must not return allocations outside of the 48-bit addressable 
 
 If either of the above conditions occurs, an OS that lacks support for addresses wider than 48-bit may malfunction.
 
-.. note:: Platform firmware may need to allocate memory at a specific address in order to satisfy a platform-specific requirement. That behaviour is allowed by the constraints above.
+.. note:: Platform firmware may need to allocate memory at a specific address in order to satisfy a platform-specific requirement. That behavior is allowed by the constraints above.
 
 .. note:: The exception (1) above accommodates systems that have less memory, in the 48-bit addressable range, than what is required for proper system operation. The exception allows firmware to remain compliant when only memory above the 48-bit addressable range is available for allocation.
 
@@ -1245,7 +1245,7 @@ If a UEFI application uses its own page tables, or other processor state, the ap
 
   \* Firmware preemption of application via timer event.
 
-An application with an alternate execution environment can restore the firmware environment before each UEFI call. However the possibility of preemption may require the alternate execution-enabled application to disable interrupts while the alternate execution environment is active. It's legal for the alternate execution environment enabled application to enable interrupts if the application catches the interrupt and restores the EFI firmware environment prior to calling the UEFI interrupt ISR. After the UEFI ISR context is executed it will return to the alternate execution environment enabled application context.
+An application with an alternate execution environment can restore the firmware environment before each UEFI call. However the possibility of preemption may require the alternate execution-enabled application to disable interrupts while the alternate execution environment is active. It is legal for the alternate execution environment enabled application to enable interrupts if the application catches the interrupt and restores the EFI firmware environment prior to calling the UEFI interrupt ISR. After the UEFI ISR context is executed it will return to the alternate execution environment enabled application context.
 
 An alternate execution environment created by a UEFI application must not change the semantics or behavior of the MMU configuration created by the UEFI firmware prior to invoking ExitBootServices(), including the bit layout of the page table entries.
 

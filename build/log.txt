@@ -1,1 +1,0 @@
-[91mWARNING: while setting up extension aslcode: iASL compiler is not installed. aslcode compilation will be skippeed.[39;49;00m

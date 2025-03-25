@@ -1,0 +1,22 @@
+# .github/workflows/source-checks.yaml
+name: UEFI Lint
+
+on:
+    push:
+    pull_request:
+
+jobs:
+    source-check:
+        name: "Source check"
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Checkout code"
+              uses: actions/checkout@v4
+
+            - name: DOCtor-RST
+              uses: docker://oskarstark/doctor-rst
+              with:
+                  args: --short --error-format=github
+
+            - name: Spellcheck
+              uses: igsekor/pyspelling-any@v0.0.2

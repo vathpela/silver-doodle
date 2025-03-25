@@ -14,7 +14,7 @@ The boot sequence for UEFI consists of the following:
 *   The variable also contains a pointer to the hardware device and to a file on that hardware device that contains the UEFI image to be loaded.
 
 *   The variable might also contain paths to the OS partition and directory along with other configuration specific directories.
-  
+
 The NVRAM can also contain load options that are passed directly to the UEFI image. The platform firmware has no knowledge of what is contained in the load options. The load options are set by higher level software when it writes to a global NVRAM variable to set the platform firmware boot policy. This information could be used to define the location of the OS kernel if it was different than the location of the UEFI OS loader.
 
 
@@ -85,7 +85,7 @@ Each load option variable contains an *EFI_LOAD_OPTION*
 descriptor that is a byte packed buffer of variable length
 fields.
 
-.. code-block:: 
+.. code-block::
 
    typedef struct _EFI_LOAD_OPTION {
      UINT32                            Attributes;
@@ -94,7 +94,7 @@ fields.
      // EFI_DEVICE_PATH_PROTOCOL       FilePathList[];
      // UINT8                          OptionalData[];
    }   EFI_LOAD_OPTION;
- 
+
 **Parameters**
 
 Attributes
@@ -124,10 +124,10 @@ OptionalData
    #define LOAD_OPTION_ACTIVE                0x00000001
    #define LOAD_OPTION_FORCE_RECONNECT       0x00000002
    #define LOAD_OPTION_HIDDEN                0x00000008
-   #define LOAD_OPTION_CATEGORY              0x00001F00 
+   #define LOAD_OPTION_CATEGORY              0x00001F00
 
    #define LOAD_OPTION_CATEGORY_BOOT         0x00000000
-   #define LOAD_OPTION_CATEGORY_APP          0x00000100  
+   #define LOAD_OPTION_CATEGORY_APP          0x00000100
    // All values 0x00000200-0x00001F00 are reserved
 
 **Description**
@@ -160,7 +160,7 @@ Boot Manager Capabilities
 
 The boot manager can report its capabilities through the global variable *BootOptionSupport*. If the global variable is not present, then an installer or application must act as if a value of 0 was returned.
 
-.. code-block:: 
+.. code-block::
 
   #define EFI_BOOT_OPTION_SUPPORT_KEY         0x00000001
   #define EFI_BOOT_OPTION_SUPPORT_APP         0x00000002
@@ -198,9 +198,9 @@ The *Key####* variables have the following format:
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef struct _EFI_KEY_OPTION {  
+   typedef struct _EFI_KEY_OPTION {
      EFI_BOOT_KEY_DATA         KeyData;
      UINT32                    BootOptionCrc;
      UINT16                    BootOption;
@@ -224,27 +224,27 @@ Keys
 
 **Related Definitions**
 
-.. code-block:: 
-  
-  typedef union {  
-    struct {  
-      UINT32   Revision : 8;  
-      UINT32   ShiftPressed : 1;  
-      UINT32   ControlPressed : 1;  
-      UINT32   AltPressed : 1;  
-      UINT32   LogoPressed : 1;  
-      UINT32   MenuPressed : 1;  
-      UINT32   SysReqPressed : 1;  
-      UINT32   Reserved : 16;  
-      UINT32   InputKeyCount : 2;  
-      } Options;  
-    UINT32 PackedValue;  
+.. code-block::
+
+  typedef union {
+    struct {
+      UINT32   Revision : 8;
+      UINT32   ShiftPressed : 1;
+      UINT32   ControlPressed : 1;
+      UINT32   AltPressed : 1;
+      UINT32   LogoPressed : 1;
+      UINT32   MenuPressed : 1;
+      UINT32   SysReqPressed : 1;
+      UINT32   Reserved : 16;
+      UINT32   InputKeyCount : 2;
+      } Options;
+    UINT32 PackedValue;
   } EFI_BOOT_KEY_DATA;
 
 Revision
   Indicates the revision of the *EFI_KEY_OPTION* structure. This revision level should be 0.
 
-ShiftPressed 
+ShiftPressed
   Either the left or right Shift keys must be pressed (1)  or must not be pressed (0).
 
 ControlPressed
@@ -259,11 +259,11 @@ LogoPressed
 MenuPressed
   The Menu key must be pressed (1) or must not be pressed (0).
 
-SysReqPressed 
+SysReqPressed
   The SysReq key must be pressed (1) or must not be pressed (0).
 
 InputKeyCount
-  Specifies the actual number of entries in EFI_KEY_OPTION. Keys, from 0-3. If zero, then only the shift state is considered. If more than one, then the boot option will only be launched if all of the specified keys are pressed with the same shift state.  
+  Specifies the actual number of entries in EFI_KEY_OPTION. Keys, from 0-3. If zero, then only the shift state is considered. If more than one, then the boot option will only be launched if all of the specified keys are pressed with the same shift state.
 
   | Example #1: ALT is the hot key. *KeyData.PackedValue* = *0x00000400*.
 
@@ -304,25 +304,25 @@ This protocol is used by EFI Applications to request the UEFI Boot Manager to co
 
 **GUID**
 
-.. code-block:: 
+.. code-block::
 
-   #define EFI_BOOT_MANAGER_POLICY_PROTOCOL_GUID \ 
+   #define EFI_BOOT_MANAGER_POLICY_PROTOCOL_GUID \
      { 0xFEDF8E0C, 0xE147, 0x11E3,\
-     { 0x99, 0x03, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } } 
+     { 0x99, 0x03, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } }
 
 **Protocol Interface Structure**
 
-.. code-block:: 
+.. code-block::
 
    typedef struct _EFI_BOOT_MANAGER_POLICY_PROTOCOL
      EFI_BOOT_MANAGER_POLICY_PROTOCOL;
    struct \_EFI_BOOT_MANAGER_POLICY_PROTOCOL {
-     UINT64                                        Revision; 
+     UINT64                                        Revision;
    EFI_BOOT_MANAGER_POLICY_CONNECT_DEVICE_PATH     ConnectDevicePath;
      EFI_BOOT_MANAGER_POLICY_CONNECT_DEVICE_CLASS  ConnectDeviceClass;
    };
 
-ConnectDevicePath   
+ConnectDevicePath
   Connect a Device Path following the platforms EFI Boot Manager policy.
 
 ConnectDeviceClass
@@ -330,7 +330,7 @@ ConnectDeviceClass
 
 **Description**
 
-The EFI_BOOT_MANAGER_POLICY_PROTOCOL is produced by the platform firmware to expose Boot Manager policy and platform specific EFI_BOOT_SERVICES.ConnectController()  :ref:`efi-boot-services-connectcontroller` behavior.  
+The EFI_BOOT_MANAGER_POLICY_PROTOCOL is produced by the platform firmware to expose Boot Manager policy and platform specific EFI_BOOT_SERVICES.ConnectController()  :ref:`efi-boot-services-connectcontroller` behavior.
 
 **Related Definitions**
 
@@ -348,7 +348,7 @@ EFI_BOOT_MANAGER_POLICY_PROTOCOL.ConnectDevicePath()
 
 Connect a device path following the platform’s EFI Boot Manager policy.
 
-.. code-block:: 
+.. code-block::
 
    Prototype
    typedef
@@ -364,15 +364,15 @@ Connect a device path following the platform’s EFI Boot Manager policy.
 This
   A pointer to the EFI_BOOT_MANAGER_POLICY_PROTOCOL instance. Type EFI_BOOT_MANAGER_POLICY_PROTOCOL  defined above.
 
-DevicePath 
+DevicePath
   Points to the start of the EFI device path to connect. If *DevicePath* is NULL then all the  controllers in the system will be connected using  the platform’s EFI Boot Manager policy.
 
-Recursive 
+Recursive
   If **TRUE**, then ConnectController() is called  recursively until the entire tree of controllers  below the controller specified by DevicePath have  been created. If **FALSE**, then the tree of controllers  is only expanded one level. If DevicePath is NULL  then Recursive is ignored.
 
 **Description**
 
-The *ConnectDevicePath()* function allows the caller to connect a *DevicePath* using the same policy as the EFI Boot Manager. 
+The *ConnectDevicePath()* function allows the caller to connect a *DevicePath* using the same policy as the EFI Boot Manager.
 
 If *Recursive* is **TRUE** , then *ConnectController()* is called recursively until the entire tree of controllers below the controller specified by *DevicePath* have been created. If *Recursive* is **FALSE**, then the tree of controllers is only expanded one level. If *DevicePath* is NULL then *Recursive* is ignored.
 
@@ -380,7 +380,7 @@ If *Recursive* is **TRUE** , then *ConnectController()* is called recursively un
 
 .. list-table::
    :widths: 35 70
-   :class: longtable 
+   :class: longtable
 
    * - EFI_SUCCESS
      - The *DevicePath* was connected
@@ -391,7 +391,7 @@ If *Recursive* is **TRUE** , then *ConnectController()* is called recursively un
    * - EFI_SECURITY_VIOLATION
      - The user has no permission to start UEFI device drivers
    * - EFI_UNSUPPORTED
-     - The current TPL is not *TPL_APPLICATION*. 
+     - The current TPL is not *TPL_APPLICATION*.
 
 
 .. _efi_boot_manager_policy_protocol.connectdeviceclass:
@@ -405,13 +405,13 @@ Connect a class of devices using the platform Boot Manager policy.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_BOOT_MANAGER_POLICY_CONNECT_DEVICE_CLASS)(  
-      IN EFI_BOOT_MANAGER_POLICY_PROTOCOL          *This,  
-      IN EFI_GUID                                  *Class  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_BOOT_MANAGER_POLICY_CONNECT_DEVICE_CLASS)(
+      IN EFI_BOOT_MANAGER_POLICY_PROTOCOL          *This,
+      IN EFI_GUID                                  *Class
       );
 
 **Parameters**
@@ -419,7 +419,7 @@ Connect a class of devices using the platform Boot Manager policy.
 This
   A pointer to the EFI_BOOT_MANAGER_POLICY_PROTOCOL instance. Type EFI_BOOT_MANAGER_POLICY_PROTOCOL is defined above.
 
-Class 
+Class
   A pointer to an *EFI_GUID* that represents a class of devices that will be connected using the Boot Manager’s platform policy.
 
 **Description**
@@ -438,7 +438,7 @@ A platform can also define platform specific *Class* values as a properly genera
 
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    #define EFI_BOOT_MANAGER_POLICY_CONSOLE_GUID \
       { 0xCAB0E94C, 0xE15F, 0x11E3,\
@@ -451,42 +451,42 @@ A platform can also define platform specific *Class* values as a properly genera
       { 0xA8, 0x50, 0xF4, 0x43, 0xC8, 0x8C, 0xFB, 0x49 } }
    #define EFI_BOOT_MANAGER_POLICY_CONNECT_ALL_GUID \
       { 0x113B2126, 0xFC8A, 0x11E3,\
-        { 0xBD, 0x6C, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } } 
+        { 0xBD, 0x6C, 0xB8, 0xE8, 0x56, 0x2C, 0xBA, 0xFA } }
 
 **Status Codes Returned**
 
 .. list-table::
-   :widths: 35 70  
-   :class: longtable     
+   :widths: 35 70
+   :class: longtable
 
    * - EFI_SUCCESS
      - At least one devices of the *Class* was connected.
-   * - EFI_DE ERROR 
+   * - EFI_DE ERROR
      - Devices were not connected due to an error.
    * - EFI_NOT_FOUND
      - The *Class* is not supported by the platform.
    * - EFI_UNSUPPORTED
-     - The current TPL is not *TPL_APPLICATION*.  
+     - The current TPL is not *TPL_APPLICATION*.
 
- 
+
 .. _globally-defined-variables:
 
 Globally Defined Variables
 --------------------------
 
-This section defines a set of variables that have architecturally defined meanings. In addition to the defined data content, each such variable has an architecturally defined attribute that indicates when the data variable may be accessed. The variables with an attribute of NV are nonvolatile. This means that their values are persistent across resets and power cycles. The value of any environment variable that does not have this attribute will be lost when power is removed from the system and the state of firmware reserved memory is not otherwise preserved. The variables with an attribute of BS are only available before :ref:`efi-boot-services-exitbootservices`  is called. This means that these environment variables can only be retrieved or modified in the preboot environment. They are not visible to an operating system. Environment variables with an attribute of RT are available before and after *ExitBootServices()* is called. Environment variables of this type can be retrieved and modified in the preboot environment, and from an operating system. The variables with an attribute of AT are variables with a time-based authenticated write access defined in   :ref:`using-the-efi-variable-authentication-3-descriptor`. All architecturally defined variables use the *EFI_GLOBAL_VARIABLE* *VendorGuid*. 
+This section defines a set of variables that have architecturally defined meanings. In addition to the defined data content, each such variable has an architecturally defined attribute that indicates when the data variable may be accessed. The variables with an attribute of NV are nonvolatile. This means that their values are persistent across resets and power cycles. The value of any environment variable that does not have this attribute will be lost when power is removed from the system and the state of firmware reserved memory is not otherwise preserved. The variables with an attribute of BS are only available before :ref:`efi-boot-services-exitbootservices`  is called. This means that these environment variables can only be retrieved or modified in the preboot environment. They are not visible to an operating system. Environment variables with an attribute of RT are available before and after *ExitBootServices()* is called. Environment variables of this type can be retrieved and modified in the preboot environment, and from an operating system. The variables with an attribute of AT are variables with a time-based authenticated write access defined in   :ref:`using-the-efi-variable-authentication-3-descriptor`. All architecturally defined variables use the *EFI_GLOBAL_VARIABLE* *VendorGuid*.
 
-.. code-block:: 
+.. code-block::
 
    #define EFI_GLOBAL_VARIABLE \
     {0x8BE4DF61,0x93CA,0x11d2,\
       {0xAA,0x0D,0x00,0xE0,0x98,0x03,0x2B,0x8C}}
-    
-To prevent name collisions with possible future globally defined variables, other internal firmware data variables that are not defined here must be saved with a unique *VendorGuid* other than *EFI_GLOBAL_VARIABLE* or any other GUID defined by the UEFI Specification. Implementations must only permit the creation of variables with a UEFI Specification-defined *VendorGuid* when these variables are documented in the UEFI Specification. 
+
+To prevent name collisions with possible future globally defined variables, other internal firmware data variables that are not defined here must be saved with a unique *VendorGuid* other than *EFI_GLOBAL_VARIABLE* or any other GUID defined by the UEFI Specification. Implementations must only permit the creation of variables with a UEFI Specification-defined *VendorGuid* when these variables are documented in the UEFI Specification.
 
 .. list-table:: Global Variables
-   :widths: 15 15 45 
-   :name: global-variables  
+   :widths: 15 15 45
+   :name: global-variables
    :class: longtable
 
    * - **Variable Name**
@@ -695,7 +695,7 @@ The devdbDefault variable, if present, contains the platform-defined device auth
 Boot Option Recovery
 --------------------
 
-Boot option recovery consists of two independent parts, operating system-defined recovery and platform-defined recovery. OS-defined recovery is an attempt to allow installed operating systems to recover any needed boot options, or to launch full operating system recovery. Platform-defined recovery includes any remedial actions performed by the platform as a last resort when no operating system is found, such as the Default Boot Behavior ( :ref:`boot-option-variables-default-boot-behavior` ). This could include behaviors such as warranty service reconfiguration or diagnostic options. 
+Boot option recovery consists of two independent parts, operating system-defined recovery and platform-defined recovery. OS-defined recovery is an attempt to allow installed operating systems to recover any needed boot options, or to launch full operating system recovery. Platform-defined recovery includes any remedial actions performed by the platform as a last resort when no operating system is found, such as the Default Boot Behavior ( :ref:`boot-option-variables-default-boot-behavior` ). This could include behaviors such as warranty service reconfiguration or diagnostic options.
 
 In the event that boot option recovery must be performed, the boot manager must first attempt OS-defined recovery, re-attempt normal booting via *Boot####* and *BootOrder* variables, and finally attempt platform-defined recovery if no options have succeeded.
 
@@ -766,7 +766,7 @@ To generate a file name when none is present in the FilePath, the firmware must 
 .. list-table:: UEFI Image Types
    :widths: 30 30 30
    :name: uefi-image-types
-   :class: longtable 
+   :class: longtable
 
    * - |
      - **File Name Convention**
@@ -794,7 +794,7 @@ To generate a file name when none is present in the FilePath, the firmware must 
      - 0x5064
    * - RISC-V 128-bit architecture
      - BOOTRISCV128.EFI
-     - 0x5128 
+     - 0x5128
    * - LoongArch32 architecture
      - BOOTLOONGARCH32.EFI
      - 0x6232
@@ -803,8 +803,7 @@ To generate a file name when none is present in the FilePath, the firmware must 
      - 0x6264
 
 
-.. Note:: 
-   The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
+.. note:: The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
 
 Media may support multiple architectures by simply having a file ``\EFI\BOOT\BOOT{machine type short-name}.EFI`` for each possible machine type.
 

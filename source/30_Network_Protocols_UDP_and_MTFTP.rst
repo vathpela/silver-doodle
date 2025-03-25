@@ -1,12 +1,12 @@
 .. _network-protocols-udp-and-mtftp:
 
 Network Protocols — UDP and MTFTP
-==================================
+=================================
 
 
 .. _efi-udp-protocol:
 
-EFI UDP Protocol 
+EFI UDP Protocol
 ----------------
 
 This chapter defines the EFI UDP (User Datagram Protocol) Protocol that interfaces over the EFI IP Protocol, and the EFI MTFTP Protocol interface that is built upon the EFI UDP Protocol. Protocols for version 4 and version 6 of UDP and MTFTP are included.
@@ -25,7 +25,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-The EFI UDPv4 Service Binding Protocol is used to locate communication devices that are supported by an EFI UDPv4 Protocol driver and to create and destroy instances of the EFI UDPv4 Protocol child protocol driver that can use the underlying communications device. 
+The EFI UDPv4 Service Binding Protocol is used to locate communication devices that are supported by an EFI UDPv4 Protocol driver and to create and destroy instances of the EFI UDPv4 Protocol child protocol driver that can use the underlying communications device.
 
 
 **GUID**
@@ -38,11 +38,11 @@ The EFI UDPv4 Service Binding Protocol is used to locate communication devices t
 
 **Description**
 
-A network application that requires basic UDPv4 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish a EFI UDPv4 Service Binding Protocol GUID. Each device with a published EFI UDPv4 Service Binding Protocol GUID supports the EFI UDPv4 Protocol and may be available for use. 
+A network application that requires basic UDPv4 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish a EFI UDPv4 Service Binding Protocol GUID. Each device with a published EFI UDPv4 Service Binding Protocol GUID supports the EFI UDPv4 Protocol and may be available for use.
 
-After a successful call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function, the newly created child EFI UDPv4 Protocol driver is in an unconfigured state; it is not ready to send and receive data packets. 
+After a successful call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function, the newly created child EFI UDPv4 Protocol driver is in an unconfigured state; it is not ready to send and receive data packets.
 
-Before a network application terminates execution every successful call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function must be matched with a call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
+Before a network application terminates execution every successful call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function must be matched with a call to the *EFI_UDP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 
 .. _udp4-protocol:
@@ -111,12 +111,12 @@ Cancel
   Aborts a pending transmit or receive request. See the *Cancel()* function description.
 
 Poll
-   Polls for incoming data packets and processes outgoing data packets. See the *Poll()* function description. 
+   Polls for incoming data packets and processes outgoing data packets. See the *Poll()* function description.
 
 
 **Description**
 
-The *EFI_UDP4_PROTOCOL* defines an EFI UDPv4 Protocol session that can be used by any network drivers, applications, or daemons to transmit or receive UDP packets. This protocol instance can either be bound to a specified port as a service or connected to some remote peer as an active client. Each instance has its own settings, such as the routing table and group table, which are independent from each other. 
+The *EFI_UDP4_PROTOCOL* defines an EFI UDPv4 Protocol session that can be used by any network drivers, applications, or daemons to transmit or receive UDP packets. This protocol instance can either be bound to a specified port as a service or connected to some remote peer as an active client. Each instance has its own settings, such as the routing table and group table, which are independent from each other.
 
 **NOTE**: *In this document, all IPv4 addresses and incoming/outgoing packets are stored in network byte order. All other parameters in the functions and data structures that are defined in this document are stored in host byte order*.
 
@@ -132,9 +132,9 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Reads the current operational settings.
 
 
-**Prototype** 
+**Prototype**
 
-.. code-block::   
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -144,7 +144,7 @@ Reads the current operational settings.
      OUT EFI_IP4_MODE_DATA                *Ip4ModeData OPTIONAL,
      OUT EFI_MANAGED_NETWORK_CONFIG_DATA  *MnpConfigData OPTIONAL,
      OUT EFI_SIMPLE_NETWORK_MODE          *SnpModeData OPTIONAL
-     );  
+     );
 
 
 **Parameters**
@@ -162,7 +162,7 @@ MnpConfigData
   Pointer to the managed network configuration data structure. Type *EFI_MANAGED_NETWORK_CONFIG_DATA* is defined in *EFI_MANAGED_NETWORK_PROTOCOL.GetModeData()*.
 
 SnpModeData
-  Pointer to the simple network mode data structure. Type *EFI_SIMPLE_NETWORK_MODE* is defined in the *EFI_SIMPLE_NETWORK_PROTOCOL*. 
+  Pointer to the simple network mode data structure. Type *EFI_SIMPLE_NETWORK_MODE* is defined in the *EFI_SIMPLE_NETWORK_PROTOCOL*.
 
 
 **Description**
@@ -218,11 +218,11 @@ TimeToLive
   *TimeToLive* field in transmitted IPv4 packets.
 
 DoNotFragment
-  Set to **TRUE** to disable IP transmit fragmentation. 
+  Set to **TRUE** to disable IP transmit fragmentation.
 
 ReceiveTimeout
   The receive timeout value (number of microseconds) to be associated with each incoming packet. Zero means do not drop incoming packets.
- 
+
 TransmitTimeout
   The transmit timeout value (number of microseconds) to be associated with each outgoing packet. Zero means do not drop outgoing packets.
 
@@ -273,14 +273,14 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP4_CONFIGURE) (
      IN EFI_UDP4_PROTOCOL         *This,
      IN EFI_UDP4_CONFIG_DATA      *UdpConfigData OPTIONAL
      );
-  
+
 
 **Parameters**
 
@@ -299,7 +299,7 @@ The *Configure()* function is used to do the following:
 -  Change the filtering rules and operational parameters.
 -  Reset this instance of the EFI UDPv4 Protocol.
 
-Until these parameters are initialized, no network traffic can be sent or received by this instance. This instance can be also reset by calling *Configure()* with *UdpConfigData* set to *NULL*. Once reset, the receiving queue and transmitting queue are flushed and no traffic is allowed through this instance. 
+Until these parameters are initialized, no network traffic can be sent or received by this instance. This instance can be also reset by calling *Configure()* with *UdpConfigData* set to *NULL*. Once reset, the receiving queue and transmitting queue are flushed and no traffic is allowed through this instance.
 
 With different parameters in *UdpConfigData*, *Configure()* can be used to bind this instance to specified port.
 
@@ -336,7 +336,7 @@ EFI_UDP4_PROTOCOL.Groups()
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-**Summary** 
+**Summary**
 
 Joins and leaves multicast groups.
 
@@ -352,7 +352,7 @@ Joins and leaves multicast groups.
      IN BOOLEAN                 JoinFlag,
      IN EFI_IPv4_ADDRESS        *MulticastAddress OPTIONAL
      );
-  
+
 
 **Parameters**
 
@@ -363,12 +363,12 @@ JoinFlag
   Set to **TRUE** to join a multicast group. Set to **FALSE** to leave one or all multicast groups.
 
 MulticastAddress
-  Pointer to multicast group address to join or leave. 
+  Pointer to multicast group address to join or leave.
 
 
 **Description**
 
-The *Groups()* function is used to enable and disable the multicast group filtering. 
+The *Groups()* function is used to enable and disable the multicast group filtering.
 
 If the *JoinFlag* is **FALSE** and the *MulticastAddress* is **NULL**, then all currently joined groups are left.
 
@@ -414,7 +414,7 @@ Adds and deletes routing table entries.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP4_ROUTES) (
@@ -424,7 +424,7 @@ Adds and deletes routing table entries.
      IN EFI_IPv4_ADDRESS        *SubnetMask,
      IN EFI_IPv4_ADDRESS        *GatewayAddress
      );
-  
+
 
 **Parameters**
 
@@ -438,10 +438,10 @@ SubnetAddress
   The destination network address that needs to be routed.
 
 SubnetMask
-  The subnet mask of *SubnetAddress*. 
+  The subnet mask of *SubnetAddress*.
 
 GatewayAddress
-  The gateway IP address for this route. 
+  The gateway IP address for this route.
 
 
 **Description**
@@ -454,7 +454,7 @@ The default route is added with *SubnetAddress* and *SubnetMask* both set to 0.0
 
 A zero *GatewayAddress* is a nonroute. Packets are sent to the destination IP address if it can be found in the Address Resolution Protocol (ARP) cache or on the local subnet. One automatic nonroute entry will be inserted into the routing table for outgoing packets that are addressed to a local subnet (gateway address of 0.0.0.0).
 
-Each instance of the EFI UDPv4 Protocol has its own independent routing table. Instances of the EFI UDPv4 Protocol that use the default IP address will also have copies of the routing table provided by the *EFI_IP4_CONFIG2_PROTOCOL*. These copies will be updated automatically whenever the IP driver reconfigures its instances; as a result, the previous modification to these copies will be lost. 
+Each instance of the EFI UDPv4 Protocol has its own independent routing table. Instances of the EFI UDPv4 Protocol that use the default IP address will also have copies of the routing table provided by the *EFI_IP4_CONFIG2_PROTOCOL*. These copies will be updated automatically whenever the IP driver reconfigures its instances; as a result, the previous modification to these copies will be lost.
 
 **NOTE**: *There is no way to set up routes to other network interface cards (NICs) because each NIC has its own independent network stack that shares information only through* EFI UDP4 Variable.
 
@@ -494,7 +494,7 @@ EFI_UDP4_PROTOCOL.Transmit()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-**Summary** 
+**Summary**
 
 Queues outgoing data packets into the transmit queue.
 
@@ -502,14 +502,14 @@ Queues outgoing data packets into the transmit queue.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP4_TRANSMIT) (
      IN EFI_UDP4_PROTOCOL               *This,
      IN EFI_UDP4_COMPLETION_TOKEN       *Token
      );
-  
+
 
 **Parameters**
 
@@ -517,12 +517,12 @@ This
   Pointer to the *EFI_UDP4_PROTOCOL* instance.
 
 Token
-  Pointer to the completion token that will be placed into the transmit queue. Type *EFI_UDP4_COMPLETION_TOKEN* is defined in "Related Definitions" below. 
+  Pointer to the completion token that will be placed into the transmit queue. Type *EFI_UDP4_COMPLETION_TOKEN* is defined in "Related Definitions" below.
 
 
 **Description**
 
-The *Transmit()* function places a sending request to this instance of the EFI UDPv4 Protocol, alongside the transmit data that was filled by the user. Whenever the packet in the token is sent out or some errors occur, the *Token.Event* will be signaled and *Token.Status* is updated. Providing a proper notification function and context for the event will enable the user to receive the notification and transmitting status.   
+The *Transmit()* function places a sending request to this instance of the EFI UDPv4 Protocol, alongside the transmit data that was filled by the user. Whenever the packet in the token is sent out or some errors occur, the *Token.Event* will be signaled and *Token.Status* is updated. Providing a proper notification function and context for the event will enable the user to receive the notification and transmitting status.
 
 
 **Related Definitions**
@@ -539,24 +539,24 @@ The *Transmit()* function places a sending request to this instance of the EFI U
        EFI_UDP4_RECEIVE_DATA    *RxData;
        EFI_UDP4_TRANSMIT_DATA   *TxData;
      }            Packet;
-   }  EFI_UDP4_COMPLETION_TOKEN; 
+   }  EFI_UDP4_COMPLETION_TOKEN;
 
-  
+
 Event
   This *Event* will be signaled after the *Status* field is updated by the EFI UDPv4 Protocol driver. The type of *Event* must be *EVT_NOTIFY_SIGNAL*. The Task Priority Level (TPL) of *Event* must be lower than or equal to *TPL_CALLBACK* .
 
 Status
   Will be set to one of the following values:
 
-  | *EFI_SUCCESS.* The receive or transmit operation completed successfully. 
-  | *EFI_ABORTED.* The receive or transmit was aborted. 
-  | *EFI_TIMEOUT.* The transmit timeout expired. 
+  | *EFI_SUCCESS.* The receive or transmit operation completed successfully.
+  | *EFI_ABORTED.* The receive or transmit was aborted.
+  | *EFI_TIMEOUT.* The transmit timeout expired.
   | *EFI_NETWORK_UNREACHABLE.* The destination network is unreachable. RxData is set to **NULL** in this situation.
-  | *EFI_HOST_UNREACHABLE.* The destination host is unreachable. RxData is set to **NULL** in this situation. 
-  | *EFI_PROTOCOL_UNREACHABLE.* The UDP protocol is unsupported in the remote system. RxData is set to **NULL** in this situation. 
-  | *EFI_PORT_UNREACHABLE.* No service is listening on the remote port. RxData is set to **NULL** in this situation. 
-  | *EFI_ICMP_ERROR.* Some other Internet Control Message Protocol (ICMP) error report was received. For example, packets are being sent too fast for the destination to receive them and the destination sent an ICMP source quench report. RxData is set to **NULL** in this situation. 
-  | *EFI_DEVICE_ERROR.* An unexpected system or network error occurred. 
+  | *EFI_HOST_UNREACHABLE.* The destination host is unreachable. RxData is set to **NULL** in this situation.
+  | *EFI_PROTOCOL_UNREACHABLE.* The UDP protocol is unsupported in the remote system. RxData is set to **NULL** in this situation.
+  | *EFI_PORT_UNREACHABLE.* No service is listening on the remote port. RxData is set to **NULL** in this situation.
+  | *EFI_ICMP_ERROR.* Some other Internet Control Message Protocol (ICMP) error report was received. For example, packets are being sent too fast for the destination to receive them and the destination sent an ICMP source quench report. RxData is set to **NULL** in this situation.
+  | *EFI_DEVICE_ERROR.* An unexpected system or network error occurred.
   | *EFI_NO_MEDIA*. There was a media error.
 
 RxData
@@ -592,7 +592,7 @@ When used for transmitting, the *Event* and *TxData* fields must be filled in by
      UINT32                    DataLength;
      UINT32                    FragmentCount;
      EFI_UDP4_FRAGMENT_DATA    FragmentTable[1];
-   }   EFI_UDP4_RECEIVE_DATA; 
+   }   EFI_UDP4_RECEIVE_DATA;
 
 TimeStamp
   Time when the EFI UDPv4 Protocol accepted the packet. *TimeStamp* *is zero filled if timestamps are disabled or unsupported*
@@ -626,7 +626,7 @@ FragmentTable
      UINT16                   SourcePort;
      EFI_IPv4_ADDRESS         DestinationAddress;
      UINT16                   DestinationPort;
-   }  EFI_UDP4_SESSION_DATA; 
+   }  EFI_UDP4_SESSION_DATA;
 
 
 SourceAddress
@@ -673,7 +673,7 @@ FragmentBuffer
      UINT32                     DataLength;
      UINT32                     FragmentCount;
      EFI_UDP4_FRAGMENT_DATA     FragmentTable[1];
-   }  EFI_UDP4_TRANSMIT_DATA; 
+   }  EFI_UDP4_TRANSMIT_DATA;
 
 
 UdpSessionData
@@ -738,21 +738,21 @@ EFI_UDP4_PROTOCOL.Receive()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-**Summary** 
+**Summary**
 
-Places an asynchronous receive request into the receiving queue.    
+Places an asynchronous receive request into the receiving queue.
 
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP4_RECEIVE) (
      IN EFI_UDP4_PROTOCOL             *This,
-     IN EFI_UDP4_COMPLETION_TOKEN     *Token 
-     );  
+     IN EFI_UDP4_COMPLETION_TOKEN     *Token
+     );
 
 
 **Parameters**
@@ -761,12 +761,12 @@ This
   Pointer to the *EFI_UDP4_PROTOCOL* instance.
 
 Token
-  Pointer to a token that is associated with the receive data descriptor. Type *EFI_UDP4_COMPLETION_TOKEN* is defined in *EFI_UDP4_PROTOCOL* *.Transmit()*. 
+  Pointer to a token that is associated with the receive data descriptor. Type *EFI_UDP4_COMPLETION_TOKEN* is defined in *EFI_UDP4_PROTOCOL* *.Transmit()*.
 
 
 **Description**
 
-The *Receive()* function places a completion token into the receive packet queue. This function is always asynchronous. 
+The *Receive()* function places a completion token into the receive packet queue. This function is always asynchronous.
 
 The caller must fill in the *Token.Event* field in the completion token, and this field cannot be **NULL**. When the receive operation completes, the EFI UDPv4 Protocol driver updates the *Token.Status* and *Token.Packet.RxData* fields and the *Token.Event* is signaled. Providing a proper notification function and context for the event will enable the user to receive the notification and receiving status. That notification function is guaranteed to not be re-entered.
 
@@ -803,7 +803,7 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
 .. _efi-udp4-protocol-cancel:
 
 EFI_UDP4_PROTOCOL.Cancel()
-$$$$$$$$$$$$$$$$$$$$$$$$$$ 
+$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 **Summary**
@@ -814,21 +814,21 @@ Aborts an asynchronous transmit or receive request.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP4_CANCEL)(
      IN EFI_UDP4_PROTOCOL           *This,
      IN EFI_UDP4_COMPLETION_TOKEN   *Token OPTIONAL
      );
-  
+
 
 **Parameters**
 
 This
   Pointer to the *EFI_UDP4_PROTOCOL* instance.
 Token
-  Pointer to a token that has been issued by *EFI_UDP4_PROTOCOL* *.Transmit()* or *EFI_UDP4_PROTOCOL.Receive()*.If **NULL**, all pending tokens are aborted. Type *EFI_UDP4_COMPLETION_TOKEN* is defined in *EFI_UDP4_PROTOCOL.Transmit()*. 
+  Pointer to a token that has been issued by *EFI_UDP4_PROTOCOL* *.Transmit()* or *EFI_UDP4_PROTOCOL.Receive()*.If **NULL**, all pending tokens are aborted. Type *EFI_UDP4_COMPLETION_TOKEN* is defined in *EFI_UDP4_PROTOCOL.Transmit()*.
 
 
 **Description**
@@ -857,12 +857,12 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
 .. _efi-udp4-protocol-poll:
 
 EFI_UDP4_PROTOCOL.Poll()
-$$$$$$$$$$$$$$$$$$$$$$$$ 
+$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 **Summary**
 
-Polls for incoming data packets and processes outgoing data packets.  
+Polls for incoming data packets and processes outgoing data packets.
 
 
 **Prototype**
@@ -872,8 +872,8 @@ Polls for incoming data packets and processes outgoing data packets.
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP4_POLL) (
-     IN EFI_UDP4_PROTOCOL     *This 
-     );  
+     IN EFI_UDP4_PROTOCOL     *This
+     );
 
 
 **Parameters**
@@ -936,14 +936,14 @@ The EFI UDPv6 Service Binding Protocol is used to locate communication devices t
 
    #define EFI_UDP6_SERVICE_BINDING_PROTOCOL_GUID \
       {0x66ed4721, 0x3c98, 0x4d3e,\
-    {0x81, 0xe3, 0xd0, 0x3d, 0xd3, 0x9a, 0x72, 0x54}} 
+    {0x81, 0xe3, 0xd0, 0x3d, 0xd3, 0x9a, 0x72, 0x54}}
 
 
-**Descriptopn**
+**Description**
 
-A network application that requires basic UDPv6 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish a EFI UDPv6 Service Binding Protocol GUID. Each device with a published EFI UDPv6 Service Binding Protocol GUID supports the EFI UDPv6 Protocol and may be available for use. 
+A network application that requires basic UDPv6 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish a EFI UDPv6 Service Binding Protocol GUID. Each device with a published EFI UDPv6 Service Binding Protocol GUID supports the EFI UDPv6 Protocol and may be available for use.
 
-After a successful call to the *EFI_UDP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI UDPv6 Protocol driver is in an un-configured state; it is not ready to send and receive data packets. 
+After a successful call to the *EFI_UDP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI UDPv6 Protocol driver is in an un-configured state; it is not ready to send and receive data packets.
 
 Before a network application terminates execution, every successful call to the *EFI_UDP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_UDP6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
@@ -982,10 +982,10 @@ The EFI UDPv6 Protocol provides simple packet-oriented services to transmit and 
      EFI_UDP6_RECEIVE           Receive;
      EFI_UDP6_CANCEL            Cancel;
      EFI_UDP6_POLL              Poll;
-   }  EFI_UDP6_PROTOCOl;
+   }  EFI_UDP6_PROTOCOL;
 
 
-**Parameters**  
+**Parameters**
 
 GetModeData
   Reads the current operational settings. See the *GetModeData()* function description.
@@ -1023,13 +1023,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-Read the current operational settings. 
+Read the current operational settings.
 
 
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP6_GET_MODE_DATA) (
@@ -1041,7 +1041,7 @@ Read the current operational settings.
      );
 
 
-**Parameters** 
+**Parameters**
 
 This
   Pointer to the EFI_UDP6_PROTOCOL instance.
@@ -1056,7 +1056,7 @@ MnpConfigData
   The buffer in which the current managed network configuration data is returned. Type *EFI_MANAGED_NETWORK_CONFIG_DATA* is defined in *EFI_MANAGED_NETWORK_PROTOCOL.GetModeData()*.
 
 SnpModeData
-  The buffer in which the simple network mode data is returned. Type *EFI_SIMPLE_NETWORK_MODE* is defined in the *EFI_SIMPLE_NETWORK* Protocol. 
+  The buffer in which the simple network mode data is returned. Type *EFI_SIMPLE_NETWORK_MODE* is defined in the *EFI_SIMPLE_NETWORK* Protocol.
 
 
 **Description**
@@ -1094,11 +1094,11 @@ operational mode data of underlying networks or drivers.
      UINT16               StationPort;
      EFI_IPv6_ADDRESS     RemoteAddress;
      UINT16               RemotePort;
-   }  EFI_UDP6_CONFIG_DATA; 
+   }  EFI_UDP6_CONFIG_DATA;
 
 
 AcceptPromiscuous
-  Set to **TRUE** to accept UDP packets that are sent to any address. 
+  Set to **TRUE** to accept UDP packets that are sent to any address.
 
 AcceptAnyPort
   Set to **TRUE** to accept UDP packets that are sent to any port.
@@ -1140,9 +1140,9 @@ RemotePort
    * - EFI_SUCCESS
      - The mode data was read.
    * - EFI_NOT_STARTED
-     - When *Udp6ConfigData* is queried, no configuration data is available because this instance has not been started.         
-   * - EFI_INVALID_PARAMETER  
-     - *This* is **NULL**.                          
+     - When *Udp6ConfigData* is queried, no configuration data is available because this instance has not been started.
+   * - EFI_INVALID_PARAMETER
+     - *This* is **NULL**.
 
 
 .. _efi-udp6-protocol-configure:
@@ -1151,9 +1151,9 @@ EFI_UDP6_PROTOCOL.Configure()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-**Summary** 
+**Summary**
 
-Initializes, changes, or resets the operational parameters for this instance of the EFI UDPv6 Protocol.   
+Initializes, changes, or resets the operational parameters for this instance of the EFI UDPv6 Protocol.
 
 
 **Prototype**
@@ -1166,15 +1166,15 @@ Initializes, changes, or resets the operational parameters for this instance of 
      IN EFI_UDP6_PROTOCOL         *This,
      IN EFI_UDP6_CONFIG_DATA      *UdpConfigData OPTIONAL
      );
-  
 
-**Parameters** 
+
+**Parameters**
 
 This
   Pointer to the *EFI_UDP6_PROTOCOL* instance.
 
 UdpConfigData
-  Pointer to the buffer contained the configuration data. 
+  Pointer to the buffer contained the configuration data.
 
 
 **Description**
@@ -1201,9 +1201,9 @@ With different parameters in *UdpConfigData*, *Configure()* can be used to bind 
    * - EFI_NO_MAPPING
      - The underlying IPv6 driver was responsible for choosing a source address for this instance, but no source address was available for use.
    * - EFI_INVALID_PARAMETER
-     - | One or more following conditions are **TRUE**:  
+     - | One or more following conditions are **TRUE**:
        | *This* is **NULL**.
-       | *UdpConfigData.StationAddress* neither zero nor one of the configured IP addresses in the underlying IPv6 driver.  
+       | *UdpConfigData.StationAddress* neither zero nor one of the configured IP addresses in the underlying IPv6 driver.
        | *UdpConfigData.RemoteAddress* is not a valid unicast IPv6 address if it is not zero.
    * - EFI_ALREADY_STARTED
      - The EFI UDPv6 Protocol instance is already started/configured and must be stopped/reset before it can be reconfigured. Only *TrafficClass*, *HopLimit*, *ReceiveTimeout*, and *TransmitTimeout* can be reconfigured without stopping the current instance of the EFI UDPv6 Protocol.
@@ -1218,7 +1218,7 @@ With different parameters in *UdpConfigData*, *Configure()* can be used to bind 
 .. _efi-udp6-protocol-groups:
 
 EFI_UDP6_PROTOCOL.Groups()
-$$$$$$$$$$$$$$$$$$$$$$$$$$ 
+$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 **Summary**
@@ -1228,7 +1228,7 @@ Joins and leaves multicast groups.
 
 **Prototype**
 
-.. code-block::  
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -1239,7 +1239,7 @@ Joins and leaves multicast groups.
      );
 
 
-**Parameters** 
+**Parameters**
 
 This
   Pointer to the *EFI_UDP6_PROTOCOL* instance.
@@ -1248,7 +1248,7 @@ JoinFlag
   Set to **TRUE** to join a multicast group. Set to **FALSE** to leave one or all multicast groups.
 
 MulticastAddress
-  Pointer to multicast group address to join or leave. 
+  Pointer to multicast group address to join or leave.
 
 
 **Description**
@@ -1303,7 +1303,7 @@ Queues outgoing data packets into the transmit queue.
    (EFIAPI *EFI_UDP6_TRANSMIT) (
      IN EFI_UDP6_PROTOCOL           *This,
      IN EFI_UDP6_COMPLETION_TOKEN   *Token
-     ); 
+     );
 
 
 **Parameters**
@@ -1312,12 +1312,12 @@ This
   Pointer to the *EFI_UDP6_PROTOCOL* instance.
 
 Token
-  Pointer to the completion token that will be placed into the transmit queue. Type *EFI_UDP6_COMPLETION_TOKEN* is defined in "Related Definitions" below. 
+  Pointer to the completion token that will be placed into the transmit queue. Type *EFI_UDP6_COMPLETION_TOKEN* is defined in "Related Definitions" below.
 
 
 **Description**
 
-The *Transmit()* function places a sending request to this instance of the EFI UDPv6 Protocol, alongside the transmit data that was filled by the user. Whenever the packet in the token is sent out or some errors occur, the *Token.Event* will be signaled and Token.Status is updated. Providing a proper notification function and context for the event will enable the user to receive the notification and transmitting status.    
+The *Transmit()* function places a sending request to this instance of the EFI UDPv6 Protocol, alongside the transmit data that was filled by the user. Whenever the packet in the token is sent out or some errors occur, the *Token.Event* will be signaled and Token.Status is updated. Providing a proper notification function and context for the event will enable the user to receive the notification and transmitting status.
 
 
 **Related Definitions**
@@ -1338,20 +1338,20 @@ The *Transmit()* function places a sending request to this instance of the EFI U
 
 
 Event
-  This *Event* will be signaled after the *Status* field is updated by the EFI UDPv6 Protocol driver. The type of *Event* must be *EVT_NOTIFY_SIGNAL*. 
+  This *Event* will be signaled after the *Status* field is updated by the EFI UDPv6 Protocol driver. The type of *Event* must be *EVT_NOTIFY_SIGNAL*.
 
 Status
   Will be set to one of the following values:
 
-  | *EFI_SUCCESS* : The receive or transmit operation completed successfully. 
-  | *EFI_ABORTED* : The receive or transmit was aborted. 
-  | *EFI_TIMEOUT* : The transmit timeout expired. 
-  | *EFI_NETWORK_UNREACHABLE* : The destination network is unreachable. *RxData* is set to **NULL** in this situation. 
-  | *EFI_HOST_UNREACHABLE* : The destination host is unreachable. *RxData* is set to **NULL** in this situation. 
-  | *EFI_PROTOCOL_UNREACHABLE* : The UDP protocol is unsupported in the remote system. *RxData* is set to **NULL** in this situation. 
-  | *EFI_PORT_UNREACHABLE* : No service is listening on the remote port. RxData is set to **NULL** in this situation. 
-  | *EFI_ICMP_ERROR* : Some other Internet Control Message Protocol (ICMP) error report was received. For example, packets are being sent too fast for the destination to receive them and the destination sent an ICMP source quench report. *RxData* is set to **NULL** in this situation. 
-  | *EFI_DEVICE_ERROR* : An unexpected system or network error occurred.  
+  | *EFI_SUCCESS* : The receive or transmit operation completed successfully.
+  | *EFI_ABORTED* : The receive or transmit was aborted.
+  | *EFI_TIMEOUT* : The transmit timeout expired.
+  | *EFI_NETWORK_UNREACHABLE* : The destination network is unreachable. *RxData* is set to **NULL** in this situation.
+  | *EFI_HOST_UNREACHABLE* : The destination host is unreachable. *RxData* is set to **NULL** in this situation.
+  | *EFI_PROTOCOL_UNREACHABLE* : The UDP protocol is unsupported in the remote system. *RxData* is set to **NULL** in this situation.
+  | *EFI_PORT_UNREACHABLE* : No service is listening on the remote port. RxData is set to **NULL** in this situation.
+  | *EFI_ICMP_ERROR* : Some other Internet Control Message Protocol (ICMP) error report was received. For example, packets are being sent too fast for the destination to receive them and the destination sent an ICMP source quench report. *RxData* is set to **NULL** in this situation.
+  | *EFI_DEVICE_ERROR* : An unexpected system or network error occurred.
   | *EFI_SECURITY_VIOLATION* : The transmit or receive was failed because of IPsec policy check.
 
 RxData
@@ -1381,7 +1381,7 @@ When used for receiving, only the *Event* field must be filled in by the EFI UDP
    }  EFI_UDP6_RECEIVE_DATA;
 
 
-TimeStamp 
+TimeStamp
   Time when the EFI UDPv6 Protocol accepted the packet. *TimeStamp* *is zero filled if timestamps are disabled or unsupported.*
 
 RecycleSignal
@@ -1414,7 +1414,7 @@ FragmentTable
      UINT16                   SourcePort;
      EFI_IPv6_ADDRESS         DestinationAddress;
      UINT16                   DestinationPort;
-   }  EFI_UDP6_SESSION_DATA; 
+   }  EFI_UDP6_SESSION_DATA;
 
 
 SourceAddress
@@ -1427,7 +1427,7 @@ DestinationAddress
   Address to which this packet is sent. When sending packet, it’ll be ignored if it is zero.
 
 DestinationPort
-  Port to which this packet is sent. When sending packet, it’ll be ignored if it is zero. 
+  Port to which this packet is sent. When sending packet, it’ll be ignored if it is zero.
 
 The *EFI_UDP6_SESSION_DATA* is used to retrieve the settings when receiving packets or to override the existing settings (only DestinationAddress and DestinationPort can be overridden) of this EFI UDPv6 Protocol instance when sending packets.
 
@@ -1442,7 +1442,7 @@ The *EFI_UDP6_SESSION_DATA* is used to retrieve the settings when receiving pack
    }  EFI_UDP6_FRAGMENT_DATA;
 
 
-FragmentLength 
+FragmentLength
   Length of the fragment data buffer.
 
 FragmentBuffer
@@ -1463,9 +1463,9 @@ FragmentBuffer
    }  EFI_UDP6_TRANSMIT_DATA;
 
 
-*UdpSessionData* If not **NULL**, the data that is used to override the transmitting settings. Only the two filed *UdpSessionData.DestinationAddress* and *UdpSessionData.DestionPort* can be used as the transmitting setting filed. Type *EFI_UDP6_SESSION_DATA* is defined above.  
+*UdpSessionData* If not **NULL**, the data that is used to override the transmitting settings. Only the two filed *UdpSessionData.DestinationAddress* and *UdpSessionData.DestionPort* can be used as the transmitting setting filed. Type *EFI_UDP6_SESSION_DATA* is defined above.
 
-DataLength   
+DataLength
   Sum of the fragment data length. Must not exceed the maximum UDP packet size.
 
 FragmentCount
@@ -1474,7 +1474,7 @@ FragmentCount
 FragmentTable
   Array of fragment descriptors. Type *EFI_UDP6_FRAGMENT_DATA* is defined above.
 
-The EFI UDPv6 Protocol client must fill this data structure before sending a packet. The packet may contain multiple buffers that may be not in a continuous memory location.   
+The EFI UDPv6 Protocol client must fill this data structure before sending a packet. The packet may contain multiple buffers that may be not in a continuous memory location.
 
 
 **Status Codes Returned**
@@ -1490,21 +1490,21 @@ The EFI UDPv6 Protocol client must fill this data structure before sending a pac
    * - EFI_NO_MAPPING
      - The underlying IPv6 driver was responsible for choosing a source address for this instance, but no source address was available for use.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following are **TRUE**:  
-       | *This* is **NULL**. 
+     - | One or more of the following are **TRUE**:
+       | *This* is **NULL**.
        | *Token* is **NULL**.
        | *Token.Event* is **NULL**.
-       | *Token.Packet.TxData* is **NULL**.  
-       | *Token.Packet.TxData.FragmentCount* is zero.  
-       | *Token.Packet.TxData.DataLength* is not equal to the sum of fragment lengths.  
-       | One or more of the *Token.Packet.TxDat a.FragmentTable[].FragmentLength* fields is zero.  
-       | One or more of the *Token.Packet.TxDat a.FragmentTable[].FragmentBuffer* fields is **NULL**.  
-       | Token.Packet.TxData.UdpSessionData. DestinationAddress is not zero and is not valid unicast Ipv6 address if UdpSessionData is not **NULL**.    
+       | *Token.Packet.TxData* is **NULL**.
+       | *Token.Packet.TxData.FragmentCount* is zero.
+       | *Token.Packet.TxData.DataLength* is not equal to the sum of fragment lengths.
+       | One or more of the *Token.Packet.TxDat a.FragmentTable[].FragmentLength* fields is zero.
+       | One or more of the *Token.Packet.TxDat a.FragmentTable[].FragmentBuffer* fields is **NULL**.
+       | Token.Packet.TxData.UdpSessionData. DestinationAddress is not zero and is not valid unicast Ipv6 address if UdpSessionData is not **NULL**.
        | Token.Packet.TxData.UdpSessionData is **NULL** and this instance’s UdpConfigData. RemoteAddress is unspecified.
-       |   
+       |
        | Token.Packet.TxData. UdpSessionData.DestinationAddress is non-zero when DestinationAddress is configured as non-zero when doing Configure() for this EFI Udp6 protocol instance.
        | Token.Packet.TxData.UdpSesionData.DestinationAddress is zero when DestinationAddress is unspecified when doing Configure() for this EFI Udp6 protocol instance
-   * - EFI_ACCESS_DENIED 
+   * - EFI_ACCESS_DENIED
      - The transmit completion token with the same Token.Event was already in the transmit queue.
    * - EFI_NOT_READY
      - The completion token could not be queued because the transmit queue is full.
@@ -1521,7 +1521,7 @@ The EFI UDPv6 Protocol client must fill this data structure before sending a pac
 .. _efi-udp6-protocol-receive:
 
 EFI_UDP6_PROTOCOL.Receive()
-$$$$$$$$$$$$$$$$$$$$$$$$$$$ 
+$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
 **Summary**
@@ -1539,14 +1539,14 @@ Places an asynchronous receive request into the receiving queue.
      IN EFI_UDP6_PROTOCOL           *This,
      IN EFI_UDP6_COMPLETION_TOKEN   *Token*
      );
-   
+
 
 **Parameters**
 
 This
   Pointer to the *EFI_UDP6_PROTOCOL* instance.
 
-Token 
+Token
   Pointer to a token that is associated with the receive data descriptor. Type *EFI_UDP6_COMPLETION_TOKEN* is defined in *EFI_UDP6_PROTOCOL.Transmit()*.
 
 
@@ -1570,9 +1570,9 @@ The caller must fill in the *Token.Event* field in the completion token, and thi
    * - EFI_NO_MAPPING
      - The underlying IPv6 driver was responsible for choosing a source address for this instance, but no source address was available for use.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:  
-       | *This* is **NULL**.  
-       | *Token* is **NULL**.  
+     - | One or more of the following conditions is **TRUE**:
+       | *This* is **NULL**.
+       | *Token* is **NULL**.
        | *Token.Event* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
      - The receive completion token could not be queued due to a lack of system resources (usually memory).
@@ -1600,7 +1600,7 @@ Aborts an asynchronous transmit or receive request.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP6_CANCEL)(
@@ -1611,10 +1611,10 @@ Aborts an asynchronous transmit or receive request.
 
 **Parameters**
 
-This 
+This
   Pointer to the *EFI_UDP6_PROTOCOL* instance.
 
-Token 
+Token
   Pointer to a token that has been issued by *EFI_UDP6_PROTOCOL.Transmit()* or *EFI_UDP6_PROTOCOL.Receive()* .If **NULL**, all pending tokens are aborted. Type *EFI_UDP6_COMPLETION_TOKEN* is defined in *EFI_UDP6_PROTOCOL.Transmit()*.
 
 
@@ -1647,13 +1647,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-Polls for incoming data packets and processes outgoing data packets.   
+Polls for incoming data packets and processes outgoing data packets.
 
 
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_UDP6_POLL) (
@@ -1695,7 +1695,7 @@ In some systems, the periodic timer event in the managed network driver may not 
 EFI MTFTPv4 Protocol
 --------------------
 
-The following sections defines the EFI MTFTPv4 Protocol interface that is built upon the EFI UDPv4 Protocol. 
+The following sections defines the EFI MTFTPv4 Protocol interface that is built upon the EFI UDPv4 Protocol.
 
 
 .. _efi-mtftp4-service-binding-protocol:
@@ -1718,13 +1718,13 @@ The EFI MTFTPv4 Service Binding Protocol is used to locate communication devices
        {0x94,0x6b,0xd7,0x13,0x88,0xe1,0x83,0x3f}}
 
 
-**Description** 
+**Description**
 
-A network application or driver that requires MTFTPv4 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish an EFI MTFTPv4 Service Binding Protocol GUID. Each device with a published EFI MTFTPv4 Service Binding Protocol GUID supports the EFI MTFTPv4 Protocol service and may be available for use. 
+A network application or driver that requires MTFTPv4 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish an EFI MTFTPv4 Service Binding Protocol GUID. Each device with a published EFI MTFTPv4 Service Binding Protocol GUID supports the EFI MTFTPv4 Protocol service and may be available for use.
 
-After a successful call to the *EFI_MTFTP4_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI MTFTPv4 Protocol driver instance is in an unconfigured state; it is not ready to transfer data. 
+After a successful call to the *EFI_MTFTP4_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI MTFTPv4 Protocol driver instance is in an unconfigured state; it is not ready to transfer data.
 
-Before a network application terminates execution, every successful call to the *EFI_MTFTP4_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_MTFTP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
+Before a network application terminates execution, every successful call to the *EFI_MTFTP4_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_MTFTP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 Each instance of the EFI MTFTPv4 Protocol driver can support one file transfer operation at a time. To download two files at the same time, two instances of the EFI MTFTPv4 Protocol driver will need to be created.
 
@@ -1789,7 +1789,7 @@ ReadDirectory
   Downloads a related file "directory" from an MTFTPv4 server. This function may be unsupported in some EFI implementations. See the *ReadDirectory()* function description.
 
 Poll
-  Polls for incoming data packets and processes outgoing data packets. See the *Poll()* function description. 
+  Polls for incoming data packets and processes outgoing data packets. See the *Poll()* function description.
 
 
 **Description**
@@ -1811,14 +1811,14 @@ Reads the current operational settings.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP4_GET_MODE_DATA)(
      IN EFI_MTFTP4_PROTOCOL         *This,
      OUT EFI_MTFTP4_MODE_DATA       *ModeData
-     ); 
-  
+     );
+
 
 **Parameters**
 
@@ -1826,18 +1826,18 @@ This
   Pointer to the *EFI_MTFTP4_PROTOCOL* instance.
 
 ModeData
-  Pointer to storage for the EFI MTFTPv4 Protocol driver mode data. Type *EFI_MTFTP4_MODE_DATA* is defined in "Related Definitions" below. 
+  Pointer to storage for the EFI MTFTPv4 Protocol driver mode data. Type *EFI_MTFTP4_MODE_DATA* is defined in "Related Definitions" below.
 
 
 **Description**
 
-The *GetModeData()* function reads the current operational settings of this EFI MTFTPv4 Protocol driver instance.   
+The *GetModeData()* function reads the current operational settings of this EFI MTFTPv4 Protocol driver instance.
 
 
-**Related Definitions**   
+**Related Definitions**
 
 .. code-block::
-  
+
    //************************************************
    // EFI_MTFTP4_MODE_DATA
    //************************************************
@@ -1849,7 +1849,7 @@ The *GetModeData()* function reads the current operational settings of this EFI 
      UINT8                    **UnsupportedOptions;
    }  EFI_MTFTP4_MODE_DATA;
 
-ConfigData 
+ConfigData
   The configuration data of this instance. Type *EFI_MTFTP4_CONFIG_DATA* is defined below.
 
 SupportedOptionCount
@@ -1886,8 +1886,8 @@ The *EFI_MTFTP4_MODE_DATA* structure describes the operational state of this ins
 UseDefaultSetting
   Set to **TRUE** to use the default station address/subnet mask and the default route table information.
 
-StationIp 
-  If *UseDefaultSetting* is **FALSE**, indicates the station address to use. 
+StationIp
+  If *UseDefaultSetting* is **FALSE**, indicates the station address to use.
 
 SubnetMask
   If *UseDefaultSetting* is **FALSE**, indicates the subnet mask to use.
@@ -1910,7 +1910,7 @@ TryCount
 TimeoutValue
   The number of seconds to wait for a response after sending the MTFTPv4 request packet.
 
-The *EFI_MTFTP4_CONFIG_DATA* structure is used to report and change MTFTPv4 session parameters.  
+The *EFI_MTFTP4_CONFIG_DATA* structure is used to report and change MTFTPv4 session parameters.
 
 
 **Status Codes Returned**
@@ -1923,7 +1923,7 @@ The *EFI_MTFTP4_CONFIG_DATA* structure is used to report and change MTFTPv4 sess
      - The configuration data was successfully returned.
    * - EFI_OUT_OF_RESOURCES
      - The required mode data could not be allocated.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - *This* is **NULL** or *ModeData* is **NULL**.
 
 
@@ -1941,14 +1941,14 @@ Initializes, changes, or resets the default operational setting for this EFI MTF
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP4_CONFIGURE)(
      IN EFI_MTFTP4_PROTOCOL         *This,
      IN EFI_MTFTP4_CONFIG_DATA      *MtftpConfigData OPTIONAL
      );
-  
+
 
 **Parameters**
 
@@ -1979,7 +1979,7 @@ The *Configure()* function is used to set and change the configuration data for 
        | • *MtftpCofigData.UseDefaultSetting* is **FALSE** and *MtftpConfigData.SubnetMask* is invalid.
        | • *MtftpCofigData.ServerIp* is not a valid IPv4 unicast address.
        | • *MtftpConfigData.UseDefaultSetting* is **FALSE** and *MtftpConfigData.GatewayIp* is not a valid IPv4 unicast address or is not in the same subnet with station address.
-   * - EFI_ACCESS_DENIED 
+   * - EFI_ACCESS_DENIED
      - The EFI configuration could not be changed at this time because there is one MTFTP background operation in progress.
    * - EFI_NO_MAPPING
      - When using a default address, configuration (DHCP, BOOTP, RARP, etc.) has not finished yet.
@@ -2004,7 +2004,7 @@ Gets information about a file from an MTFTPv4 server.
 
 **Prototype**
 
-.. code-block::  
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -2017,10 +2017,10 @@ Gets information about a file from an MTFTPv4 server.
      IN EFI_MTFTP4_OPTION           *OptionList OPTIONAL,
      OUT UINT32                     *PacketLength,
      OUT EFI_MTFTP4_PACKET          **Packet OPTIONAL
-     );   
+     );
 
 
-**Parameters** 
+**Parameters**
 
 This
   Pointer to the *EFI_MTFTP4_PROTOCOL* instance.
@@ -2044,18 +2044,18 @@ PacketLength
   The number of bytes in the returned packet.
 
 Packet
-  The pointer to the received packet. This buffer must be freed by the caller. Type *EFI_MTFTP4_PACKET* is defined in "Related Definitions" below. 
+  The pointer to the received packet. This buffer must be freed by the caller. Type *EFI_MTFTP4_PACKET* is defined in "Related Definitions" below.
 
 
 **Description**
 
-The *GetInfo()* function assembles an MTFTPv4 request packet with options; sends it to the MTFTPv4 server; and may return an MTFTPv4 OACK, MTFTPv4 ERROR, or ICMP ERROR packet. Retries occur only if no response packets are received from the MTFTPv4 server before the timeout expires.   
+The *GetInfo()* function assembles an MTFTPv4 request packet with options; sends it to the MTFTPv4 server; and may return an MTFTPv4 OACK, MTFTPv4 ERROR, or ICMP ERROR packet. Retries occur only if no response packets are received from the MTFTPv4 server before the timeout expires.
 
 
-**Related Definitions**  
+**Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    //**************************************************
    // EFI_MTFTP_OVERRIDE_DATA
    //**************************************************
@@ -2065,7 +2065,7 @@ The *GetInfo()* function assembles an MTFTPv4 request packet with options; sends
      UINT16                 ServerPort;
      UINT16                 TryCount;
      UINT16                 TimeoutValue;
-   }  EFI_MTFTP4_OVERRIDE_DATA; 
+   }  EFI_MTFTP4_OVERRIDE_DATA;
 
 GatewayIp
   IP address of the gateway. If set to 0.0.0.0, the default gateway address that was set by the *EFI_MTFTP4_PROTOCOL* *.Configure()* function will not be overridden.
@@ -2120,9 +2120,9 @@ ValueStr
    // This field should be ignored and treated as reserved
      EFI_MTFTP4_ACK8_HEADER     Ack8;
      EFI_MTFTP4_ERROR_HEADER    Error;
-   }  EFI_MTFTP4_PACKET;  
+   }  EFI_MTFTP4_PACKET;
 
-.. code-block:: 
+.. code-block::
 
    //*********************************************
    // EFI_MTFTP4_REQ_HEADER
@@ -2167,7 +2167,7 @@ ValueStr
      UINT8                      Data[1];
    }  EFI_MTFTP4_DATA8_HEADER;
 
-.. code-block:: 
+.. code-block::
 
    //*********************************************
    // EFI_MTFTP4_ACK8_HEADER
@@ -2212,90 +2212,90 @@ Table, below, :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures` desc
    * - *EFI_MTFTP4_PACKET*
      - OpCode
      - Type of packets as defined by the MTFTPv4 packet opcodes. Opcode values are defined below.
-   * - 
+   * -
      - Rrq, Wrq
      - Read request or write request packet header. See the description for EFI_MTFTP4_REQ_HEADER below in this table
-   * -    
+   * -
      - Oack
      - Option acknowledge packet header. See the description for EFI_MTFTP4_OACK_HEADER below in this table.
-   * - 
+   * -
      - Data
      - Data packet header. See the description for EFI_MTFTP4_DATA_HEADER below in this table.
-   * - 
+   * -
      - Ack
      - Acknowledgement packet header. See the description for EFI_MTFTP4_ACK_HEADER below in this table.
    * -
      - Data8
      - | This field should be ignored and treated as reserved.
-       | 
+       |
        | Data packet header with big block number. See the description for EFI_MTFTP4_DATA8_HEADER below in this table.
-   * - 
+   * -
      - Ack8
      - | This field should be ignored and treated as reserved.
-       | 
+       |
        | Acknowledgement header with big block number. See the description for EFI_MTFTP4_ACK8_HEADER below in this table.
-   * - 
+   * -
      - Error
      - Error packet header. See the description for EFI_MTFTP4_ERROR_HEADER below in this table.
    * - EFI_MTFTP4_REQ_HEADER
      - OpCode
      - For this packet type, OpCode = EFI_MTFTP4_OPCODE_RRQ for a read request or OpCode = EFI_MTFTP4_OPCODE_WRQ for a write request.
-   * - 
+   * -
      - Filename
      - The file name to be downloaded or uploaded.
    * - EFI_MTFTP4_OACK_HEADER
      - OpCode
      - For this packet type, OpCode = EFI_MTFTP4_OPCODE_OACK.
-   * - 
+   * -
      - Data
      - The option strings in the option acknowledgement packet.
    * - EFI_MTFTP4_DATA_HEADER
      - OpCode
      - For this packet type, OpCode = EFI_MTFTP4_OPCODE_DATA.
-   * - 
+   * -
      - Block
      - Block number of this data packet.
-   * - 
+   * -
      - Data
      - The content of this data packet.
    * - EFI_MTFTP4_ACK_HEADER
      - OpCode
      - For this packet type, OpCode = EFI_MTFTP4_OPCODE_ACK.
-   * - 
+   * -
      - Block
      - The block number of the data packet that is being acknowledged.
    * - EFI_MTFTP4_DATA8_HEADER
      - OpCode
      - | This field should be ignored and treated as reserved.
-       | 
+       |
        | For this packet type, OpCode = EFI_MTFTP4_OPCODE_DATA8.
-   * - 
+   * -
      - Block
      - | This field should be ignored and treated as reserved.
-       | 
+       |
        | The block number of data packet.
-   * - 
+   * -
      - Data
      - | This field should be ignored and treated as reserved.
-       | 
+       |
        | The content of this data packet.
    * - EFI_MTFTP4_ACK8_HEADER
      - OpCode
      - | This field should be ignored and treated as reserved.
-       | 
+       |
        | For this packet type, OpCode = EFI_MTFTP4_OPCODE_ACK8.
-   * - 
+   * -
      - Block
      - | This field should be ignored and treated as reserved.
-       | 
+       |
        | The block number of the data packet that is being acknowledged.
    * - EFI_MTFTP4_ERROR_HEADER
      - OpCode
      - For this packet type, OpCode = EFI_MTFTP4_OPCODE_ERROR.
-   * - 
+   * -
      - ErrorCode
      - The error number as defined by the MTFTPv4 packet error codes. Values for ErrorCode are defined below.
-   * - 
+   * -
      - ErrorMessage
      - Error message string.
 
@@ -2315,12 +2315,12 @@ Table, below, :ref:`descriptions-of-parameters-in-mtftpv4-packetstructures` desc
    //This field should be ignored and treated as reserved.
    #define EFI_MTFTP4_OPCODE_DATA8  8
    //This field should be ignored and treated as reserved.
-   #define EFI_MTFTP4_OPCODE_ACK8   9 
+   #define EFI_MTFTP4_OPCODE_ACK8   9
 
 
 Following is a description of the fields in the above definition.
 
-.. list-table:: 
+.. list-table::
    :widths: 33,66
    :class: longtable
 
@@ -2344,47 +2344,47 @@ Following is a description of the fields in the above definition.
        | The MTFTPv4 packet is a data packet with a big block number.
    * - *EFI_MTFTP4_OPCODE_ACK8*
      - | This field should be ignored and treated as reserved.
-       |     
+       |
        | The MTFTPv4 packet is an acknowledgement packet with a big block number.
 
 
 .. code-block::
-   
-   //   
-   // MTFTP ERROR Packet ErrorCodes   
-   //   
-   #define EFI_MTFTP4_ERRORCODE_NOT_DEFINED         0   
-   #define EFI_MTFTP4_ERRORCODE_FILE_NOT_FOUND      1   
-   #define EFI_MTFTP4_ERRORCODE_ACCESS_VIOLATION    2   
-   #define EFI_MTFTP4_ERRORCODE_DISK_FULL           3   
-   #define EFI_MTFTP4_ERRORCODE_ILLEGAL_OPERATION   4   
-   #define EFI_MTFTP4_ERRORCODE_UNKNOWN_TRANSFER_ID 5   
-   #define EFI_MTFTP4_ERRORCODE_FILE_ALREADY_EXISTS 6   
-   #define EFI_MTFTP4_ERRORCODE_NO_SUCH_USER        7   
+
+   //
+   // MTFTP ERROR Packet ErrorCodes
+   //
+   #define EFI_MTFTP4_ERRORCODE_NOT_DEFINED         0
+   #define EFI_MTFTP4_ERRORCODE_FILE_NOT_FOUND      1
+   #define EFI_MTFTP4_ERRORCODE_ACCESS_VIOLATION    2
+   #define EFI_MTFTP4_ERRORCODE_DISK_FULL           3
+   #define EFI_MTFTP4_ERRORCODE_ILLEGAL_OPERATION   4
+   #define EFI_MTFTP4_ERRORCODE_UNKNOWN_TRANSFER_ID 5
+   #define EFI_MTFTP4_ERRORCODE_FILE_ALREADY_EXISTS 6
+   #define EFI_MTFTP4_ERRORCODE_NO_SUCH_USER        7
    #define EFI_MTFTP4_ERRORCODE_REQUEST_DENIED      8
-   
-.. list-table:: 
+
+.. list-table::
    :widths: 60,40
-   :class: longtable   
-   
+   :class: longtable
+
    * - *EFI_MTFTP4_ERRORCODE_NOT_DEFINED*
-     - The error code is not defined. See the error message in the packet (if any) for details.           
+     - The error code is not defined. See the error message in the packet (if any) for details.
    * - *EFI_MTFTP4_ERRORCODE_FILE_NOT_FOUND*
      - The file was not found.
    * - *EFI_MTFTP4_ERRORCODE_ACCESS_VIOLATION*
-     - There was an access violation.                     
+     - There was an access violation.
    * - *EFI_MTFTP4_ERRORCODE_DISK_FULL*
      - The disk was full or its allocation was exceeded.
    * - *EFI_MTFTP4_ERRORCODE_ILLEGAL_OPERATION*
      - The MTFTPv4 operation was illegal.
    * - *EFI_MTFTP4_ERRORCODE_UNKNOWN_TRANSFER_ID*
-     - The transfer ID is unknown.      
+     - The transfer ID is unknown.
    * - *EFI_MTFTP4_ERRORCODE_FILE_ALREADY_EXISTS*
-     - The file already exists.         
+     - The file already exists.
    * - *EFI_MTFTP4_ERRORCODE_NO_SUCH_USER*
      - There is no such user.
    * - *EFI_MTFTP4_ERRORCODE_REQUEST_DENIED*
-     - The request has been denied due to option negotiation. 
+     - The request has been denied due to option negotiation.
 
 
 **Status Codes Returned**
@@ -2396,7 +2396,7 @@ Following is a description of the fields in the above definition.
    * - EFI_SUCCESS
      - An MTFTPv4 OACK packet was received and is in the *Packet*.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:   
+     - | One or more of the following conditions is **TRUE**:
        | • *This* is **NULL**.
        | • *Filename* is **NULL**.
        | • *OptionCount* is not zero and *OptionList* is **NULL**.
@@ -2448,18 +2448,18 @@ Parses the options in an MTFTPv4 OACK packet.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_MTFTP4_PARSE_OPTIONS)(  
-     IN EFI_MTFTP4_PROTOCOL       *This,  
-     IN UINT32                    PacketLen,  
-     IN EFI_MTFTP4_PACKET         *Packet,  
-     OUT UINT32                   *OptionCount,  
-     OUT EFI_MTFT4P_OPTION        **OptionList OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_MTFTP4_PARSE_OPTIONS)(
+     IN EFI_MTFTP4_PROTOCOL       *This,
+     IN UINT32                    PacketLen,
+     IN EFI_MTFTP4_PACKET         *Packet,
+     OUT UINT32                   *OptionCount,
+     OUT EFI_MTFT4P_OPTION        **OptionList OPTIONAL
      );
-  
+
 
 **Parameters**
 
@@ -2521,13 +2521,13 @@ Downloads a file from an MTFTPv4 server.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_MTFTP4_READ_FILE)(  
-     IN EFI_MTFTP4_PROTOCOL       *This,  
-     IN EFI_MTFTP4_TOKEN          *Token  
-     );  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_MTFTP4_READ_FILE)(
+     IN EFI_MTFTP4_PROTOCOL       *This,
+     IN EFI_MTFTP4_TOKEN          *Token
+     );
 
 
 **Parameters**
@@ -2536,25 +2536,25 @@ This
   Pointer to the *EFI_MTFTP4_PROTOCOL* instance.
 
 Token
-  Pointer to the token structure to provide the parameters that are used in this operation. Type *EFI_MTFTP4_TOKEN* is defined in "Related Definitions" below. 
+  Pointer to the token structure to provide the parameters that are used in this operation. Type *EFI_MTFTP4_TOKEN* is defined in "Related Definitions" below.
 
 
 **Description**
 
-The *ReadFile()* function is used to initialize and start an MTFTPv4 download process and optionally wait for completion. When the download operation completes, whether successfully or not, the *Token.Status* field is updated by the EFI MTFTPv4 Protocol driver and then *Token.Event* is signaled (if it is not **NULL**). 
+The *ReadFile()* function is used to initialize and start an MTFTPv4 download process and optionally wait for completion. When the download operation completes, whether successfully or not, the *Token.Status* field is updated by the EFI MTFTPv4 Protocol driver and then *Token.Event* is signaled (if it is not **NULL**).
 
 Data can be downloaded from the MTFTPv4 server into either of the following locations:
 
 -  A fixed buffer that is pointed to by *Token.Buffer*
 -  A download service function that is pointed to by *Token.CheckPacket*
- 
-If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket* will be called first. If the call is successful, the packet will be stored in *Token.Buffer*.   
+
+If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket* will be called first. If the call is successful, the packet will be stored in *Token.Buffer*.
 
 
 **Related Definitions**
 
 .. code-block::
-  
+
   //******************************************************
   // EFI_MTFTP4_TOKEN
   //******************************************************
@@ -2600,7 +2600,7 @@ BufferSize
   On input, the size, in bytes, of *Buffer*. On output, the number of bytes transferred
 
 Buffer
-  Pointer to the data buffer. Data that is downloaded from the MTFTPv4 server is stored here. Data that is uploaded to the MTFTPv4 server is read from here. Ignored if *BufferSize* is zero. 
+  Pointer to the data buffer. Data that is downloaded from the MTFTPv4 server is stored here. Data that is uploaded to the MTFTPv4 server is read from here. Ignored if *BufferSize* is zero.
 
 Context
   Pointer to the context that will be used by *CheckPacket, TimeoutCallback* and *PacketNeeded.*
@@ -2650,7 +2650,7 @@ The *EFI_MTFTP4_TOKEN* structure is used for both the MTFTPv4 reading and writin
    * - EFI_NO_MEDIA
      - There was a media error.
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************************
    // EFI_MTFTP4_CHECK_PACKET
@@ -2675,16 +2675,16 @@ PacketLen
   Indicates the length of the packet.
 
 Packet
-  Pointer to an MTFTPv4 packet. Type *EFI_MTFTP4_PACKET* is defined in *EFI_MTFTP4_PROTOCOL* *.GetInfo()*. 
+  Pointer to an MTFTPv4 packet. Type *EFI_MTFTP4_PACKET* is defined in *EFI_MTFTP4_PROTOCOL* *.GetInfo()*.
 
-| *EFI_MTFTP4_CHECK_PACKET* is a callback function that is provided by the caller to intercept the 
-| *EFI_MTFTP4_OPCODE_DATA* or *EFI_MTFTP4_OPCODE_DATA8* packets processed in the 
-| *EFI_MTFTP4_PROTOCOL* *.ReadFile()* function, and alternatively to intercept  
-| *EFI_MTFTP4_OPCODE_OACK* or *EFI_MTFTP4_OPCODE_ERROR* packets during a call to *EFI_MTFTP4_PROTOCOL.ReadFile()*, *WriteFile()* or *ReadDirectory()*. Whenever an MTFTPv4 packet with the type described above is received from a server, the EFI MTFTPv4 Protocol driver will call 
+| *EFI_MTFTP4_CHECK_PACKET* is a callback function that is provided by the caller to intercept the
+| *EFI_MTFTP4_OPCODE_DATA* or *EFI_MTFTP4_OPCODE_DATA8* packets processed in the
+| *EFI_MTFTP4_PROTOCOL* *.ReadFile()* function, and alternatively to intercept
+| *EFI_MTFTP4_OPCODE_OACK* or *EFI_MTFTP4_OPCODE_ERROR* packets during a call to *EFI_MTFTP4_PROTOCOL.ReadFile()*, *WriteFile()* or *ReadDirectory()*. Whenever an MTFTPv4 packet with the type described above is received from a server, the EFI MTFTPv4 Protocol driver will call
 | *EFI_MTFTP4_CHECK_PACKET* function to let the caller have an opportunity to process this packet. Any status code other than *EFI_SUCCESS* that is returned from this function will abort the transfer process.
 
 
-.. code-block:: 
+.. code-block::
 
    //*****************************************************
    // EFI_MTFTP4_TIMEOUT_CALLBACK
@@ -2784,13 +2784,13 @@ Sends a data file to an MTFTPv4 server. May be unsupported in some EFI implement
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP4_WRITE_FILE)(
      IN EFI_MTFTP4_PROTOCOL       *This,
      IN EFI_MTFTP4_TOKEN          *Token
-     );  
+     );
 
 
 **Parameters**
@@ -2826,10 +2826,10 @@ With the user-provided buffer, the *Token.BufferSize* field indicates the length
      - The operation is not supported by this implementation.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE**:
-       | • *This* is **NULL**. 
+       | • *This* is **NULL**.
        | • *Token* is **NULL**.
        | • *Token.Filename* is **NULL**.
-       | • *Token.OptionCount* is not zero and *Token.OptionList* is **NULL**. 
+       | • *Token.OptionCount* is not zero and *Token.OptionList* is **NULL**.
        | • One or more options in *Token.OptionList* have wrong format.
        | • *Token.Buffer* and *Token.PacketNeeded* are both **NULL**.
        | • One or more IPv4 addresses in *Token.OverrideData* are not valid unicast IPv4 addresses if *Token.OverrideData* is not **NULL** and the addresses are not set to all zero.
@@ -2857,7 +2857,7 @@ EFI_MTFTP4_PROTOCOL.ReadDirectory()
 ###################################
 
 
-**Summary** 
+**Summary**
 
 Downloads a data file "directory" from an MTFTPv4 server. May be unsupported in some EFI implementations.
 
@@ -2865,14 +2865,14 @@ Downloads a data file "directory" from an MTFTPv4 server. May be unsupported in 
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP4_READ_DIRECTORY)(
      IN EFI_MTFTP4_PROTOCOL       *This,
      IN EFI_MTFTP4_TOKEN          *Token
      );
-  
+
 
 **Parameters**
 
@@ -2883,18 +2883,18 @@ Token
   Pointer to the token structure to provide the parameters that are  used in this function. Type *EFI_MTFTP4_TOKEN* is defined in *EFI_MTFTP4_PROTOCOL* *.ReadFile()*.
 
 
-**Description** 
+**Description**
 
-The *ReadDirectory()* function is used to return a list of files on the MTFTPv4 server that are logically (or operationally) related to *Token.Filename*. The directory request packet that is sent to the server is built with the option list that was provided by caller, if present. 
+The *ReadDirectory()* function is used to return a list of files on the MTFTPv4 server that are logically (or operationally) related to *Token.Filename*. The directory request packet that is sent to the server is built with the option list that was provided by caller, if present.
 
-The file information that the server returns is put into either of the following locations: 
+The file information that the server returns is put into either of the following locations:
 
 -  A fixed buffer that is pointed to by *Token.Buffer*
--  A download service function that is pointed to by *Token.CheckPacket* 
+-  A download service function that is pointed to by *Token.CheckPacket*
 
-If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket* will be called first. If the call is successful, the packet will be stored in *Token.Buffer*. 
+If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket* will be called first. If the call is successful, the packet will be stored in *Token.Buffer*.
 
-The returned directory listing in the *Token.Buffer* or *EFI_MTFTP4_PACKET* consists of a list of two or three variable-length ASCII strings, each terminated by a null character, for each file in the directory. If the multicast option is involved, the first field of each directory entry is the static multicast IP address and UDP port number that is associated with the file name. The format of the field is *ip:ip:ip:ip:port*. If the multicast option is not involved, this field and its terminating null character are not present. 
+The returned directory listing in the *Token.Buffer* or *EFI_MTFTP4_PACKET* consists of a list of two or three variable-length ASCII strings, each terminated by a null character, for each file in the directory. If the multicast option is involved, the first field of each directory entry is the static multicast IP address and UDP port number that is associated with the file name. The format of the field is *ip:ip:ip:ip:port*. If the multicast option is not involved, this field and its terminating null character are not present.
 
 The next field of each directory entry is the file name and the last field is the file information string. The information string contains the file size and the create/modify timestamp. The format of the information string is *filesize yyyy-mm-dd hh:mm:ss:ffff*. The timestamp is Coordinated Universal Time (UTC; also known as Greenwich Mean Time [GMT]).
 
@@ -2949,7 +2949,7 @@ Polls for incoming data packets and processes outgoing data packets.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP4_POLL) (
@@ -3026,11 +3026,11 @@ The EFI MTFTPv6 Service Binding Protocol is used to locate communication devices
 
 **Description**
 
-A network application or driver that requires MTFTPv6 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish an EFI MTFTPv6 Service Binding Protocol GUID. Each device with a published EFI MTFTPv6 Service Binding Protocol GUID supports the EFI MTFTPv6 Protocol service and may be available for use. 
+A network application or driver that requires MTFTPv6 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer()*, to search for devices that publish an EFI MTFTPv6 Service Binding Protocol GUID. Each device with a published EFI MTFTPv6 Service Binding Protocol GUID supports the EFI MTFTPv6 Protocol service and may be available for use.
 
-After a successful call to the *EFI_MTFTP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI MTFTPv6 Protocol driver instance is in the un-configured state; it is not ready to transfer data. 
+After a successful call to the *EFI_MTFTP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI MTFTPv6 Protocol driver instance is in the un-configured state; it is not ready to transfer data.
 
-Before a network application terminates execution, every successful call to the *EFI_MTFTP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_MTFTP6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
+Before a network application terminates execution, every successful call to the *EFI_MTFTP6_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_MTFTP6_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
 Each instance of the EFI MTFTPv6 Protocol driver can support one file transfer operation at a time. To download two files at the same time, two instances of the EFI MTFTPv6 Protocol driver need to be created.
 
@@ -3120,12 +3120,12 @@ Read the current operational settings.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_MTFTP6_GET_MODE_DATA)(  
-    IN EFI_MTFTP6_PROTOCOL          *This,  
-      OUT EFI_MTFTP6_MODE_DATA      *ModeData  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_MTFTP6_GET_MODE_DATA)(
+    IN EFI_MTFTP6_PROTOCOL          *This,
+      OUT EFI_MTFTP6_MODE_DATA      *ModeData
     );
 
 
@@ -3140,7 +3140,7 @@ ModeData
 
 **Description**
 
-The *GetModeData* () function reads the current operational settings of this EFI MTFTPv6 Protocol driver instance.   
+The *GetModeData* () function reads the current operational settings of this EFI MTFTPv6 Protocol driver instance.
 
 
 **Related Definitions**
@@ -3154,14 +3154,14 @@ The *GetModeData* () function reads the current operational settings of this EFI
      EFI_MTFTP6_CONFIG_DATA     ConfigData;
      UINT8                      SupportedOptionCount;
      UINT8                      **SupportedOptions;
-   }  EFI_MTFTP6_MODE_DATA; 
+   }  EFI_MTFTP6_MODE_DATA;
 
 
-ConfigData 
+ConfigData
   The configuration data of this instance. Type *EFI_MTFTP6_CONFIG_DATA* is defined below.
 
 SupportedOptionCount
-  The number of option strings in the following *SupportedOptions* array. 
+  The number of option strings in the following *SupportedOptions* array.
 
 SupportedOptions
   An array of null-terminated ASCII option strings that are recognized and supported by this EFI MTFTPv6 Protocol driver implementation. The buffer is read only to the caller and the caller should NOT free the buffer.
@@ -3183,7 +3183,7 @@ The *EFI_MTFTP6_MODE_DATA* structure describes the operational state of this ins
    }  EFI_MTFTP6_CONFIG_DATA;
 
 StationIp
-  The local IP address to use. Set to zero to let the underlying IPv6 driver choose a source address. If not zero it must be one of the configured IP addresses in the underlying IPv6 driver.  
+  The local IP address to use. Set to zero to let the underlying IPv6 driver choose a source address. If not zero it must be one of the configured IP addresses in the underlying IPv6 driver.
 
 LocalPort
   Local port number. Set to zero to use the automatically assigned port number.
@@ -3201,7 +3201,6 @@ TimeoutValue
   The number of seconds to wait for a response after sending the MTFTPv6 request packet.
 
 The *EFI_MTFTP6_CONFIG_DATA* structure is used to retrieve and change MTFTPv6 session parameters.
-  
 
 
 **Status Codes Returned**
@@ -3212,9 +3211,9 @@ The *EFI_MTFTP6_CONFIG_DATA* structure is used to retrieve and change MTFTPv6 se
 
    * - EFI_SUCCESS
      - The configuration data was successfully returned.
-   * - EFI_OUT_OF_RESOURCES  
+   * - EFI_OUT_OF_RESOURCES
      - The required mode data could not be allocated.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - *This* is **NULL** or *ModeData* is **NULL**.
 
 
@@ -3232,7 +3231,7 @@ Initializes, changes, or resets the default operational setting for this EFI MTF
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP6_CONFIGURE)(
@@ -3241,7 +3240,7 @@ Initializes, changes, or resets the default operational setting for this EFI MTF
      );
 
 
-**Parameters** 
+**Parameters**
 
 This
   Pointer to the *EFI_MTFTP6_PROTOCOL* instance.
@@ -3293,8 +3292,8 @@ Get information about a file from an MTFTPv6 server.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
+
+   typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP6_GET_INFO)(
      IN EFI_MTFTP6_PROTOCOL       *This,
@@ -3306,7 +3305,7 @@ Get information about a file from an MTFTPv6 server.
      OUT UINT32                   *PacketLength,
      OUT EFI_MTFTP6_PACKET        **Packet OPTIONAL
      );
-  
+
 
 **Parameters**
 
@@ -3326,10 +3325,10 @@ OptionCount
   Number of option/value string pairs in *OptionList* .
 
 OptionList
-  Pointer to array of option/value string pairs. Ignored if *OptionCount* is zero. Type *EFI_MTFTP6_OPTION* is defined in "Related Definitions" below. 
+  Pointer to array of option/value string pairs. Ignored if *OptionCount* is zero. Type *EFI_MTFTP6_OPTION* is defined in "Related Definitions" below.
 
 PacketLength
-  The number of bytes in the returned packet. 
+  The number of bytes in the returned packet.
 
 Packet
   The pointer to the received packet. This buffer must be freed by the caller. Type *EFI_MTFTP6_PACKET* is defined in "Related Definitions" below.
@@ -3337,7 +3336,7 @@ Packet
 
 **Description**
 
-The *GetInfo()* function assembles an MTFTPv6 request packet with options, sends it to the MTFTPv6 server, and may return an MTFTPv6 OACK, MTFTPv6 ERROR, or ICMP ERROR packet. Retries occur only if no response packets are received from the MTFTPv6 server before the timeout expires.   
+The *GetInfo()* function assembles an MTFTPv6 request packet with options, sends it to the MTFTPv6 server, and may return an MTFTPv6 OACK, MTFTPv6 ERROR, or ICMP ERROR packet. Retries occur only if no response packets are received from the MTFTPv6 server before the timeout expires.
 
 
 **Related Definitions**
@@ -3382,7 +3381,7 @@ The *EFI_MTFTP6_OVERRIDE_DATA* structure is used to override the existing parame
 OptionStr
   Pointer to the null-terminated ASCII MTFTPv6 option string.
 
-ValueStr 
+ValueStr
   Pointer to the null-terminated ASCII MTFTPv6 value string.
 
 .. code-block::
@@ -3403,7 +3402,7 @@ ValueStr
      EFI_MTFTP6_DATA8_HEADER  Data8;
    // This field should be ignored and treated as reserved.
      EFI_MTFTP6_ACK8_HEADER   Ack8;
-   EFI_MTFTP6_ERROR_HEADER    Error; 
+   EFI_MTFTP6_ERROR_HEADER    Error;
    }  EFI_MTFTP6_PACKET;
 
    //*********************************************
@@ -3412,7 +3411,7 @@ ValueStr
    typedef struct {
      UINT16         OpCode;
      UINT8          Filename[1];
-   }  EFI_MTFTP6_REQ_HEADER; 
+   }  EFI_MTFTP6_REQ_HEADER;
 
 .. code-block::
 
@@ -3471,9 +3470,9 @@ ValueStr
      UINT8          ErrorMessage[1];
    }  EFI_MTFTP6_ERROR_HEADER;
 
-   #pragma pack() 
+   #pragma pack()
 
-Table 1 below describes the parameters that are listed in the MTFTPv6 packet structure definitions above. All the above structures are byte packed. The pragmas may vary from compiler to compiler. The MTFTPv6 packet structures are also used by the following functions: 
+Table 1 below describes the parameters that are listed in the MTFTPv6 packet structure definitions above. All the above structures are byte packed. The pragmas may vary from compiler to compiler. The MTFTPv6 packet structures are also used by the following functions:
 
 -   *EFI_MTFTP6_PROTOCOL.ReadFile()*
 -   *EFI_MTFTP6_PROTOCOL.WriteFile()*
@@ -3492,33 +3491,33 @@ Table 1 below describes the parameters that are listed in the MTFTPv6 packet str
      - **Parameter**
      - **Description**
    * - EFI_MTFTP6_PACKET
-     - OpCode 
+     - OpCode
      - Type of packets as defined by the MTFTPv6 packet opcodes. Opcode values are defined below.
-   * - 
+   * -
      - Rrq, Wrq
      - Read request or write request packet header. See the description for *EFI_MTFTP6_REQ_HEADER* below in this table.
-   * - 
+   * -
      - Oack
      - Option acknowledge packet header. See the description for *EFI_MTFTP6_OACK_HEADER* below in this table.
-   * - 
+   * -
      - Data
      - Data packet header. See the description for *EFI_MTFTP6_DATA_HEADER* below in this table.
-   * - 
+   * -
      - Ack
      - Acknowledgement packet header. See the description for *EFI_MTFTP6_ACK_HEADER* below in this table.
-   * - 
+   * -
      - Data8
      - This field should be ignored and treated as reserved. Data packet header with big block number. See the description for *EFI_MTFTP6_DATA8_HEADER* below in this table.
-   * - 
+   * -
      - Ack8
      - This field should be ignored and treated as reserved. Acknowledgement header with big block number. See the description for *EFI_MTFTP6_ACK8_HEADER* below in this table.
-   * - 
+   * -
      - Error
-     - Error packet header. See the description for *EFI_MTFTP6_ERROR_HEADER* below in this table. 
+     - Error packet header. See the description for *EFI_MTFTP6_ERROR_HEADER* below in this table.
    * - *EFI_MTFTP6_REQ_HEADER*
      - OpCode
      - For this packet type, *OpCode =* *EFI_MTFTP6_OPCODE_RRQ* for a read request or *OpCode =* *EFI_MTFTP6_OPCODE_WRQ* for a write request.
-   * - 
+   * -
      - Filename
      - The file name to be downloaded or uploaded.
    * - *EFI_MTFTP6_OACK_HEADER*
@@ -3538,7 +3537,7 @@ Table 1 below describes the parameters that are listed in the MTFTPv6 packet str
      - The content of this data packet.
    * - *EFI_MTFTP6_ACK_HEADER*
      - OpCode
-     - For this packet type *OpCode =* *EFI_MTFTP6_OPCODE_ACK*. 
+     - For this packet type *OpCode =* *EFI_MTFTP6_OPCODE_ACK*.
    * -
      - Block
      - The block number of the data packet that is being acknowledged.
@@ -3547,7 +3546,7 @@ Table 1 below describes the parameters that are listed in the MTFTPv6 packet str
      - This field should be ignored and treated as reserved. For this packet type, *OpCode =* *EFI_MTFTP6_OPCODE_DATA8*.
    * -
      - Block
-     - | This field should be ignored and treated as reserved. 
+     - | This field should be ignored and treated as reserved.
        | The block number of data packet.
    * -
      - Data
@@ -3558,12 +3557,12 @@ Table 1 below describes the parameters that are listed in the MTFTPv6 packet str
      - For this packet type *OpCode =* *EFI_MTFTP6_OPCODE_ACK8*.
    * -
      - Block
-     - The block number of the data packet that is being    
+     - The block number of the data packet that is being
    * - *EFI_MTFTP6_ERROR_HEADER*
      - OpCode
      - For this packet type *OpCode = EFI_MTFTP6_OPCODE_ERROR*.
-   * - 
-     - ErrorCode 
+   * -
+     - ErrorCode
      - The error number as defined by the MTFTPv6 packet error codes. Values for *ErrorCode* are defined below.
    * -
      - ErrorMessage
@@ -3586,8 +3585,7 @@ Table 1 below describes the parameters that are listed in the MTFTPv6 packet str
    //This field should be ignored and treated as reserved.
    #define EFI_MTFTP4_OPCODE_ACK8   9
 
-Following is a description of the fields in the above definition. 
-
+Following is a description of the fields in the above definition.
 
 
 .. list-table:: MTFTP Packet OpCode Descriptions
@@ -3612,10 +3610,10 @@ Following is a description of the fields in the above definition.
    * - *EFI_MTFTP6_OPCODE_DIR*
      - The MTFTPv6 packet is a directory query packet.
    * - *EFI_MTFTP6_OPCODE_DATA8*
-     - | This field should be ignored and treated as reserved.    
+     - | This field should be ignored and treated as reserved.
        | The MTFTPv6 packet is a data packet with a big block number.
    * - *EFI_MTFTP6_OPCODE_ACK8*
-     - | This field should be ignored and treated as reserved.    
+     - | This field should be ignored and treated as reserved.
        | The MTFTPv6 packet is an acknowledgement packet with a big block number.
 
 
@@ -3633,8 +3631,6 @@ Following is a description of the fields in the above definition.
    #define EFI_MTFTP6_ERRORCODE_FILE_ALREADY_EXISTS 6
    #define EFI_MTFTP6_ERRORCODE_NO_SUCH_USER        7
    #define EFI_MTFTP6_ERRORCODE_REQUEST_DENIED      8
-
-
 
 
 .. list-table:: MTFTP ERROR Packet ErrorCode Descriptions
@@ -3662,7 +3658,6 @@ Following is a description of the fields in the above definition.
      - There is no such user.
    * - *EFI_ MTFTP6_ERRORCODE_REQUEST_DENIED*
      - The request has been denied due to option negotiation.
-
 
 
 **Status Codes Returned**
@@ -3726,7 +3721,7 @@ Parse the options in an MTFTPv6 OACK packet.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP6_PARSE_OPTIONS)(
@@ -3735,7 +3730,7 @@ Parse the options in an MTFTPv6 OACK packet.
      IN EFI_MTFTP6_PACKET             *Packet,
      OUT UINT32                       *OptionCount,
      OUT EFI_MTFTP6_OPTION            **OptionList OPTIONAL
-     );  
+     );
 
 
 **Parameters**
@@ -3747,18 +3742,18 @@ PacketLen
   Length of the OACK packet to be parsed.
 
 Packet
- Pointer to the OACK packet to be parsed. Type *EFI_MTFTP6_PACKET* is defined in *EFI_MTFTP6_PROTOCOl.GetInfo()* .
+ Pointer to the OACK packet to be parsed. Type *EFI_MTFTP6_PACKET* is defined in *EFI_MTFTP6_PROTOCOL.GetInfo()* .
 
 OptionCount
   Pointer to the number of options in the following *OptionList*.
 
 OptionList
-  Pointer to *EFI_MTFTP6_OPTION* storage. Each pointer in the *OptionList* points to the corresponding MTFTP option buffer in the *Packet*. Call the EFI Boot Service *FreePool()* to release the *OptionList* if the options in this *OptionList* are not needed any more. Type *EFI_MTFTP6_OPTION* is defined in *EFI_MTFTP6_PROTOCOL.GetInfo()*. 
+  Pointer to *EFI_MTFTP6_OPTION* storage. Each pointer in the *OptionList* points to the corresponding MTFTP option buffer in the *Packet*. Call the EFI Boot Service *FreePool()* to release the *OptionList* if the options in this *OptionList* are not needed any more. Type *EFI_MTFTP6_OPTION* is defined in *EFI_MTFTP6_PROTOCOL.GetInfo()*.
 
 
 **Description**
 
-The *ParseOptions(*) function parses the option fields in an MTFTPv6 OACK packet and returns the number of options that were found and optionally a list of pointers to the options in the packet. 
+The *ParseOptions(*) function parses the option fields in an MTFTPv6 OACK packet and returns the number of options that were found and optionally a list of pointers to the options in the packet.
 
 If one or more of the option fields are not valid, then *EFI_PROTOCOL_ERROR* is returned and * *OptionCount* and * *OptionList* stop at the last valid option.
 
@@ -3790,7 +3785,7 @@ EFI_MTFTP6_PROTOCOL.ReadFile()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-**Summary** 
+**Summary**
 
 Download a file from an MTFTPv6 server.
 
@@ -3798,13 +3793,13 @@ Download a file from an MTFTPv6 server.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP6_READ_FILE)(
      IN EFI_MTFTP6_PROTOCOL       *This,
      IN EFI_MTFTP6_TOKEN          *Token
-     ); 
+     );
 
 
 **Parameters**
@@ -3818,20 +3813,20 @@ Token
 
 **Description**
 
-The *ReadFile()* function is used to initialize and start an MTFTPv6 download process and optionally wait for completion. When the download operation completes, whether successfully or not, the *Token.Status* field is updated by the EFI MTFTPv6 Protocol driver and then *Token.Event* is signaled if it is not **NULL**. 
+The *ReadFile()* function is used to initialize and start an MTFTPv6 download process and optionally wait for completion. When the download operation completes, whether successfully or not, the *Token.Status* field is updated by the EFI MTFTPv6 Protocol driver and then *Token.Event* is signaled if it is not **NULL**.
 
-Data can be downloaded from the MTFTPv6 server into either of the following locations: 
+Data can be downloaded from the MTFTPv6 server into either of the following locations:
 
 -   A fixed buffer that is pointed to by *Token.Buffer*
 -   A download service function that is pointed to by *Token.CheckPacket*
 
-If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket* will be called first. If the call is successful, the packet will be stored in *Token.Buffer*.   
+If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket* will be called first. If the call is successful, the packet will be stored in *Token.Buffer*.
 
 
 **Related Definitions**
 
 .. code-block::
-  
+
    //******************************************************
    // EFI_MTFTP6_TOKEN
    //******************************************************
@@ -3850,10 +3845,10 @@ If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket
      EFI_MTFTP6_TIMEOUT_CALLBACK TimeoutCallback;
      EFI_MTFTP6_PACKET_NEEDED    PacketNeeded;
    }  EFI_MTFTP6_TOKEN;
- 
+
 
 Status
-  The status that is returned to the caller at the end of the operation to indicate whether this operation completed successfully. Defined *Status* values are listed below. 
+  The status that is returned to the caller at the end of the operation to indicate whether this operation completed successfully. Defined *Status* values are listed below.
 
 Event
   The event that will be signaled when the operation completes. If set to **NULL**, the corresponding function will wait until the read or write operation finishes. The type of *Event* must be *EVT_NOTIFY_SIGNAL*.
@@ -3877,10 +3872,10 @@ BufferSize
   On input, the size, in bytes, of *Buffer*. On output, the number of bytes transferred.
 
 Buffer
-  Pointer to the data buffer. Data that is downloaded from the MTFTPv6 server is stored here. Data that is uploaded to the MTFTPv6 server is read from here. Ignored if *BufferSize* is zero. 
+  Pointer to the data buffer. Data that is downloaded from the MTFTPv6 server is stored here. Data that is uploaded to the MTFTPv6 server is read from here. Ignored if *BufferSize* is zero.
 
 Context
-  Pointer to the context that will be used by *CheckPacket*, *TimeoutCallback* and *PacketNeeded*. 
+  Pointer to the context that will be used by *CheckPacket*, *TimeoutCallback* and *PacketNeeded*.
 
 CheckPacket
   Pointer to the callback function to check the contents of the received packet. Type *EFI_MTFTP6_CHECK_PACKET* is defined below.
@@ -3892,14 +3887,14 @@ PacketNeeded
   Pointer to the function to provide the needed packet contents. Only used in *WriteFile()* operation. Type *EFI_MTFTP6_PACKET_NEEDED* is defined below.
 
 
-The EFI_MTFTP6_TOKEN structure is used for both the MTFTPv6 reading and writing operations. 
+The EFI_MTFTP6_TOKEN structure is used for both the MTFTPv6 reading and writing operations.
 
 The caller uses this structure to pass parameters and indicate the operation context. After the reading or writing operation completes, the EFI MTFTPv6 Protocol driver updates the Status parameter and the Event is signaled if it is not NULL. The following table lists the status codes that are returned in the Status parameter.
 
 
 **Status Codes Returned in the Status Parameter**
 
-.. list-table:: 
+.. list-table::
    :widths: 33,66
    :class: longtable
 
@@ -3947,18 +3942,18 @@ This
   Pointer to the *EFI_MTFTP6_PROTOCOL* instance.
 
 Token
-  The token that the caller provided in the *EFI_MTFTP6_PROTOCOl.ReadFile()*, *WriteFile()* or *ReadDirectory()* function. Type *EFI_MTFTP6_TOKEN* is defined in *EFI_MTFTP6_PROTOCOL.ReadFile()*. 
+  The token that the caller provided in the *EFI_MTFTP6_PROTOCOL.ReadFile()*, *WriteFile()* or *ReadDirectory()* function. Type *EFI_MTFTP6_TOKEN* is defined in *EFI_MTFTP6_PROTOCOL.ReadFile()*.
 
 PacketLen
-  Indicates the length of the packet. 
+  Indicates the length of the packet.
 
 Packet
   | Pointer to an MTFTPv6 packet. Type *EFI_MTFTP6_PACKET* is defined in *EFI_MTFTP6_PROTOCOL.GetInfo()*.
-  | *EFI_MTFTP6_CHECK_PACKET* is a callback function that is provided by the caller to intercept the *EFI_MTFTP6_OPCODE_DATA* or 
+  | *EFI_MTFTP6_CHECK_PACKET* is a callback function that is provided by the caller to intercept the *EFI_MTFTP6_OPCODE_DATA* or
   | *EFI_MTFTP6_OPCODE_DATA8* packets processed in the
-  | *EFI_MTFTP6_PROTOCOL.ReadFile()* function, and alternatively to intercept 
-  | *EFI_MTFTP6_OPCODE_OACK* or *EFI_MTFTP6_OPCODE_ERROR* packets during a call to 
-  | *EFI_MTFTP6_PROTOCOL.ReadFile()*, *WriteFile()* or *ReadDirectory()*. Whenever an MTFTPv6 packet with the type described above is received from a server, the EFI MTFTPv6 Protocol driver will call 
+  | *EFI_MTFTP6_PROTOCOL.ReadFile()* function, and alternatively to intercept
+  | *EFI_MTFTP6_OPCODE_OACK* or *EFI_MTFTP6_OPCODE_ERROR* packets during a call to
+  | *EFI_MTFTP6_PROTOCOL.ReadFile()*, *WriteFile()* or *ReadDirectory()*. Whenever an MTFTPv6 packet with the type described above is received from a server, the EFI MTFTPv6 Protocol driver will call
   | *EFI_MTFTP6_CHECK_PACKET* function to let the caller have an opportunity to process this packet. Any status code other than *EFI_SUCCESS* that is returned from this function will abort the transfer process.
 
 .. code-block::
@@ -3971,7 +3966,7 @@ Packet
    (EFIAPI *EFI_MTFTP6_TIMEOUT_CALLBACK)(
      IN EFI_MTFTP6_PROTOCOL           *This,
      IN EFI_MTFTP6_TOKEN              *Token
-     ); 
+     );
 
 
 This
@@ -3980,7 +3975,7 @@ This
 Token
   | The token that is provided in the
   | *EFI_MTFTP6_PROTOCOL.ReadFile()* or
-  | *EFI_MTFTP6_PROTOCOL.ReadDirectory()* functions by the caller. Type 
+  | *EFI_MTFTP6_PROTOCOL.ReadDirectory()* functions by the caller. Type
   | *EFI_MTFTP6_TOKEN* is defined in
   | *EFI_MTFTP6_PROTOCOL.ReadFile()*.
 
@@ -3998,10 +3993,10 @@ Token
      IN EFI_MTFTP6_PROTOCOL       *This,
      IN EFI_MTFTP6_TOKEN          Token,
      IN OUT UINT16                *Length,
-     OUT VOID                     **Buffer 
+     OUT VOID                     **Buffer
      );
 
-This 
+This
   Pointer to the *EFI_MTFTP6_PROTOCOL* instance.
 
 Token
@@ -4065,13 +4060,13 @@ Send a file to an MTFTPv6 server. May be unsupported in some implementations.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP6_WRITE_FILE)(
      IN EFI_MTFTP6_PROTOCOL       *This,
      IN EFI_MTFTP6_TOKEN          *Token
-     ); 
+     );
 
 
 **Parameters**
@@ -4080,17 +4075,17 @@ This
   Pointer to the *EFI_MTFTP6_PROTOCOL* instance.
 
 Token
-  Pointer to the token structure to provide the parameters that are used in this function. Type *EFI_MTFTP6_TOKEN* is defined in *EFI_MTFTP6_PROTOCOL.ReadFile()*. 
+  Pointer to the token structure to provide the parameters that are used in this function. Type *EFI_MTFTP6_TOKEN* is defined in *EFI_MTFTP6_PROTOCOL.ReadFile()*.
 
 
 **Description**
 
-The *WriteFile()* function is used to initialize an uploading operation with the given option list and optionally wait for completion. If one or more of the options is not supported by the server, the unsupported options are ignored and a standard TFTP process starts instead. When the upload process completes, whether successfully or not, *Token.Event* is signaled, and the EFI MTFTPv6 Protocol driver updates *Token.Status*.  
+The *WriteFile()* function is used to initialize an uploading operation with the given option list and optionally wait for completion. If one or more of the options is not supported by the server, the unsupported options are ignored and a standard TFTP process starts instead. When the upload process completes, whether successfully or not, *Token.Event* is signaled, and the EFI MTFTPv6 Protocol driver updates *Token.Status*.
 
 The caller can supply the data to be uploaded in the following two modes:
 
 -   Through the user-provided buffer
--   Through a callback function 
+-   Through a callback function
 
 With the user-provided buffer, the *Token.BufferSize* field indicates the length of the buffer, and the driver will upload the data in the buffer. With an *EFI_MTFTP6_PACKET_NEEDED* callback function, the driver will call this callback function to get more data from the user to upload. See the definition of *EFI_MTFTP6_PACKET_NEEDED* for more information. These two modes cannot be used at the same time. The callback function will be ignored if the user provides the buffer.
 
@@ -4146,14 +4141,14 @@ Download a data file directory from an MTFTPv6 server. May be unsupported in som
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_MTFTP6_READ_DIRECTORY)(
      IN EFI_MTFTP6_PROTOCOL           *This,
-     IN EFI_MTFTP6_TOKEN              *Token 
-   ); 
-  
+     IN EFI_MTFTP6_TOKEN              *Token
+   );
+
 
 **Parameters**
 
@@ -4173,9 +4168,9 @@ The file information that the server returns is put into either of the following
 -   A fixed buffer that is pointed to by *Token.Buffer*
 -   A download service function that is pointed to by Token.CheckPacket
 
-If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket* will be called first. If the call is successful, the packet will be stored in Token.Buffer. 
+If both *Token.Buffer* and *Token.CheckPacket* are used, then *Token.CheckPacket* will be called first. If the call is successful, the packet will be stored in Token.Buffer.
 
-The returned directory listing in the *Token.Buffer* or *EFI_MTFTP6_PACKET* consists of a list of two or three variable-length ASCII strings, each terminated by a null character, for each file in the directory. If the multicast option is involved, the first field of each directory entry is the static multicast IP address and UDP port number that is associated with the file name. The format of the field is *ip:ip:ip:ip:port*. If the multicast option is not involved, this field and its terminating null character are not present. 
+The returned directory listing in the *Token.Buffer* or *EFI_MTFTP6_PACKET* consists of a list of two or three variable-length ASCII strings, each terminated by a null character, for each file in the directory. If the multicast option is involved, the first field of each directory entry is the static multicast IP address and UDP port number that is associated with the file name. The format of the field is *ip:ip:ip:ip:port*. If the multicast option is not involved, this field and its terminating null character are not present.
 
 The next field of each directory entry is the file name and the last field is the file information string. The information string contains the file size and the create/modify timestamp. The format of the information string is *filesize yyyy-mm-dd hh:mm:ss:ffff*. The timestamp is Coordinated Universal Time (UTC; also known as Greenwich Mean Time [GMT]).
 
@@ -4184,7 +4179,7 @@ The next field of each directory entry is the file name and the last field is th
 
 .. list-table::
    :widths: 35 70
-   :class: longtable 
+   :class: longtable
 
    * - EFI_SUCCESS
      - The MTFTPv6 related file "directory" has been downloaded.
@@ -4229,12 +4224,12 @@ Polls for incoming data packets and processes outgoing data packets.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_MTFTP6_POLL) (  
-     IN EFI_MTFTP6_PROTOCOL   *This  
-     ); 
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_MTFTP6_POLL) (
+     IN EFI_MTFTP6_PROTOCOL   *This
+     );
 
 **Parameters**
 
@@ -4244,7 +4239,7 @@ This
 
 **Description**
 
-The *Poll()* function can be used by network drivers and applications to increase the rate that data packets are moved between the communications device and the transmit and receive queues. 
+The *Poll()* function can be used by network drivers and applications to increase the rate that data packets are moved between the communications device and the transmit and receive queues.
 
 In some systems, the periodic timer event in the managed network driver may not poll the underlying communications device fast enough to transmit and/or receive all data packets without missing incoming packets or dropping outgoing packets. Drivers and applications that are experiencing packet loss should try calling the *Poll()* function more often.
 

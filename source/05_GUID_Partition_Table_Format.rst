@@ -51,7 +51,7 @@ A legacy MBR may be located at LBA 0 (i.e., the first logical block) of the disk
 
 .. list-table:: Legacy MBR
    :name: legacy-mbr
-   :widths: 15 9 9 37 
+   :widths: 15 9 9 37
    :class: longtable
 
    * - **Mnemonic**
@@ -87,9 +87,8 @@ A legacy MBR may be located at LBA 0 (i.e., the first logical block) of the disk
 The MBR contains four partition records (see Table 11) that each define the beginning and ending LBAs that a partition consumes on a disk.
 
 
-
 .. list-table:: Legacy MBR Partition Record
-   :widths: 15 9 9 37  
+   :widths: 15 9 9 37
    :name: legacy-mbr-partition-record
    :class: longtable
 
@@ -122,7 +121,7 @@ The MBR contains four partition records (see Table 11) that each define the begi
      - 4
      - Size of the partition in LBA units of logical blocks. This field is used by UEFI firmware to determine the size of the partition.
 
-If an MBR partition has an *OSType* field of 0xEF (i.e., UEFI System Partition), then the firmware must add the UEFI System Partition GUID to the handle for the MBR partition using *InstallProtocolInterface()* . This allows drivers and applications, including OS loaders, to easily search for handles that represent UEFI System Partitions. 
+If an MBR partition has an *OSType* field of 0xEF (i.e., UEFI System Partition), then the firmware must add the UEFI System Partition GUID to the handle for the MBR partition using *InstallProtocolInterface()* . This allows drivers and applications, including OS loaders, to easily search for handles that represent UEFI System Partitions.
 
 The following test must be performed to determine if a legacy MBR is valid:
 
@@ -135,21 +134,20 @@ Otherwise:
 -  The partition defined by each MBR Partition Record must physically reside on the disk (i.e., not exceed the capacity of the disk).
 
 -  Each partition must not overlap with other partitions.
- 
+
 Figure 5.1 (below) shows an example of an MBR disk layout with four partitions.
 
 
 .. figure:: Images/GUID_Partition_Table_Format-2.png
-   :width: 75% 
+   :width: 75%
    :name: MBRDisk-Layout-with-legacy-MBR-example
 
    MBRDisk Layout with legacy MBR example
 
 
-
 **Related Definitions**
 
-.. code-block:: 
+.. code-block::
 
    #pragma pack(1)
    ///
@@ -191,7 +189,7 @@ Unique types defined by this specification (other values are not defined by this
 
 -  0xEF (i.e., UEFI System Partition) defines a UEFI system partition.
 
--  0xEE (i.e., GPT Protective) is used by a protective MBR (see 5.2.2) to define a fake partition covering the entire disk. 
+-  0xEE (i.e., GPT Protective) is used by a protective MBR (see 5.2.2) to define a fake partition covering the entire disk.
 
 Other values are used by legacy operating systems, and are allocated independently of the UEFI specification.
 
@@ -208,7 +206,7 @@ For a bootable disk, a Protective MBR must be located at LBA 0 (i.e., the first 
 .. _protective-mbr-1:
 
 .. list-table:: Protective MBR
-   :widths: 15 9 9 37 
+   :widths: 15 9 9 37
    :class: longtable
 
    * - **Mnemonic**
@@ -230,8 +228,8 @@ For a bootable disk, a Protective MBR must be located at LBA 0 (i.e., the first 
    * - Partition Record
      - 446
      - 16*4
-     - | Array of four MBR partition records. Contains: 
-       | • one partition record as defined  See Table (below); and 
+     - | Array of four MBR partition records. Contains:
+       | • one partition record as defined  See Table (below); and
        | • three partition records each set to zero.
    * - Signature
      - 510
@@ -245,10 +243,8 @@ For a bootable disk, a Protective MBR must be located at LBA 0 (i.e., the first 
 One of the Partition Records shall be as defined in table 12, reserving the entire space on the disk after the Protective MBR itself for the GPT disk layout.
 
 
-
-
 .. list-table:: Protective MBR Partition Record protecting the entire disk*
-   :widths: 15 9 9 37 
+   :widths: 15 9 9 37
    :name: protective-mbr-partition-record-protecting-the-entire-disk
    :class: longtable
 
@@ -281,7 +277,7 @@ One of the Partition Records shall be as defined in table 12, reserving the enti
      - 4
      - Set to the size of the disk minus one. Set to 0xFFFFFFFF if the size of the disk is too large to be represented in this field.
 
-The remaining Partition Records shall each be set to zeros. 
+The remaining Partition Records shall each be set to zeros.
 
 Figure 5.2 (below) shows an example of a GPT disk layout with four partitions with a protective MBR.
 
@@ -322,7 +318,7 @@ GPT overview
 
 The GPT partitioning scheme is depicted in the Figure  :ref:`GUID-Partition-Table-GPT-example` . The GPT Header ( :ref:`gpt-header` ) includes a signature and a revision number that specifies the format of the data bytes in the partition header. The GUID Partition Table Header contains a header size field that is used in calculating the CRC32 that confirms the integrity of the GPT Header. While the GPT Header’s size may increase in the future it cannot span more than one logical block on the device.
 
-LBA 0 (i.e., the first logical block) contains a protective MBR (  See :ref:`protective-mbr` ). 
+LBA 0 (i.e., the first logical block) contains a protective MBR (  See :ref:`protective-mbr` ).
 
 Two GPT Header structures are stored on the device: the primary and the backup. The primary GPT Header must be located in LBA 1 (i.e., the second logical block), and the backup GPT Header must be located in the last LBA of the device. Within the GPT Header the *My LBA* field contains the LBA of the GPT Header itself, and the *Alternate LBA* field contains the LBA of the other GPT Header. For example, the primary GPT Header's *My LBA* value would be 1 and its *Alternate LBA* would be the value for the last LBA of the device. The backup GPT Header's fields would be reversed.
 
@@ -331,9 +327,9 @@ The GPT Header defines the range of LBAs that are usable by GPT Partition Entrie
 .. _GUID-Partition-Table-GPT-example:
 
 .. figure:: Images/GUID_Partition_Table_Format-5.png
-   :width: 75% 
+   :width: 75%
 
-   GUID Partition Table (GPT) example 
+   GUID Partition Table (GPT) example
 
 
 The primary GPT Partition Entry Array must be located after the primary GPT Header and end before the *First Usable LBA*. The backup GPT Partition Entry Array must be located after the *Last Usable LBA* and end before the backup GPT Header.
@@ -346,7 +342,7 @@ The device may present a logical block size that is not 512 bytes long. In ATA, 
 
 The device may present a logical block size that is smaller than the physical block size (e.g., present a logical block size of 512 bytes but implement a physical block size of 4,096 bytes). In ATA, this is called the Long Physical Sector feature set; an ATA device reports support for this feature set in IDENTIFY DEVICE data word 106 bit 13 and reports the Physical Sector Size/Logical Sector Size exponential ratio in IDENTIFY DEVICE data word 106 bits 3-0 (See ATA8-ACS). A SCSI device reports its logical block size/physical block exponential ratio in the READ CAPACITY (16) parameter data Logical Blocks Per Physical Block Exponent field (see SBC-3).These fields return 2 *x* logical sectors per physical sector (e.g., 3 means 2 *3* =8 logical sectors per physical sector).
 
-A device implementing long physical blocks may present logical blocks that are not aligned to the underlying physical block boundaries. An ATA device reports the alignment of logical blocks within a physical block in IDENTIFY DEVICE data word 209 (see ATA8-ACS). A SCSI device reports its alignment in the READ CAPACITY (16) parameter data Lowest Aligned Logical Block Address field (see SBC-3). Note that the ATA and SCSI fields are defined differently (e.g., to make LBA 63 aligned, ATA returns a value of 1 while SCSI returns a value of 7). 
+A device implementing long physical blocks may present logical blocks that are not aligned to the underlying physical block boundaries. An ATA device reports the alignment of logical blocks within a physical block in IDENTIFY DEVICE data word 209 (see ATA8-ACS). A SCSI device reports its alignment in the READ CAPACITY (16) parameter data Lowest Aligned Logical Block Address field (see SBC-3). Note that the ATA and SCSI fields are defined differently (e.g., to make LBA 63 aligned, ATA returns a value of 1 while SCSI returns a value of 7).
 
 In SCSI devices, the Block Limits VPD page Optimal Transfer Length Granularity field (see SBC-3) may also report a granularity that is important for alignment purposes (e.g., RAID controllers may return their RAID stripe depth in that field)
 
@@ -451,7 +447,7 @@ See Table (below) which defines the GPT Header.
      - The rest of the block is reserved by UEFI and must be zero.
 
 The following test must be performed to determine if a GPT
-is valid: 
+is valid:
 
 -  Check the Signature
 
@@ -459,11 +455,11 @@ is valid:
 
 -  Check that the *MyLBA* entry points to the LBA that contains the GUID Partition Table
 
--  Check the CRC of the GUID Partition Entry Array 
+-  Check the CRC of the GUID Partition Entry Array
 
 If the GPT is the primary table, stored at LBA 1:
 
--  Check the *AlternateLBA* to see if it is a valid GPT 
+-  Check the *AlternateLBA* to see if it is a valid GPT
 
 If the primary GPT is corrupt, software must check the last LBA of the device to see if it has a valid GPT Header and point to a valid GPT Partition Entry Array. If it points to a valid GPT Partition Entry Array, then software should restore the primary GPT if allowed by platform policy settings (e.g. a platform may require a user to provide confirmation before restoring the table, or may allow the table to be restored automatically). Software must report whenever it restores a GPT.
 
@@ -471,7 +467,7 @@ Software should ask a user for confirmation before restoring the primary GPT and
 
 Any software that updates the primary GPT must also update the backup GPT. Software may update the GPT Header and GPT Partition Entry Array in any order, since all the CRCs are stored in the GPT Header. Software must update the backup GPT before the primary GPT, so if the size of device has changed (e.g. volume expansion) and the update is interrupted, the backup GPT is in the proper location on the disk
 
-If the primary GPT is invalid, the backup GPT is used instead and it is located on the last logical block on the disk. If the backup GPT is valid it must be used to restore the primary GPT. If the primary GPT is valid and the backup GPT is invalid software must restore the backup GPT. If both the primary and backup GPTs are corrupted this block device is defined as not having a valid GUID Partition Header. 
+If the primary GPT is invalid, the backup GPT is used instead and it is located on the last logical block on the disk. If the backup GPT is valid it must be used to restore the primary GPT. If the primary GPT is valid and the backup GPT is invalid software must restore the backup GPT. If both the primary and backup GPTs are corrupted this block device is defined as not having a valid GUID Partition Header.
 
 Both the primary and backup GPTs must be valid before an attempt is made to grow the size of a physical volume. This is due to the GPT recovery scheme depending on locating the backup GPT at the end of the device. A volume may grow in size when disks are added to a RAID device. As soon as the volume size is increased the backup GPT must be moved to the end of the volume and the primary and backup GPT Headers must be updated to reflect the new volume size.
 
@@ -484,9 +480,8 @@ GPT Partition Entry Array
 The GPT Partition Entry Array contains an array of GPT Partition Entries.  See Table (below) which defines the GPT Partition Entry.
 
 
-
 .. list-table:: GPT Partition Entry
-   :widths: 15 9 9 37 
+   :widths: 15 9 9 37
    :name: gpt-partition-entry
    :class: longtable
 
@@ -513,7 +508,7 @@ The GPT Partition Entry Array contains an array of GPT Partition Entries.  See T
    * - *Attributes*
      - 48
      - 8
-     - Attribute bits, all bits reserved by UEFI ( :ref:`defined-gpt-partition-entry-partition-type-guids`.  
+     - Attribute bits, all bits reserved by UEFI ( :ref:`defined-gpt-partition-entry-partition-type-guids`.
    * - *PartitionName*
      - 56
      - 72
@@ -524,18 +519,16 @@ The GPT Partition Entry Array contains an array of GPT Partition Entries.  See T
      - The rest of the GPT Partition Entry, if any, is reserved by UEFI and must be zero.
 
 
-
 The *SizeOfPartitionEntry* variable in the GPT Header defines the size of each GUID Partition Entry. Each partition entry contains a *Unique Partition GUID* value that uniquely identifies every partition that will ever be created. Any time a new partition entry is created a new GUID must be generated for that partition, and every partition is guaranteed to have a unique GUID. The partition is defined as all the logical blocks inclusive of the *StartingLBA* and *EndingLBA* .
 
-The *PartitionTypeGUID* field identifies the contents of the partition. This GUID is similar to the *OS Type* field in the MBR. Each filesystem must publish its unique GUID. The *Attributes* field can be used by utilities to make broad inferences about the usage of a partition and is defined in Table (below). 
+The *PartitionTypeGUID* field identifies the contents of the partition. This GUID is similar to the *OS Type* field in the MBR. Each filesystem must publish its unique GUID. The *Attributes* field can be used by utilities to make broad inferences about the usage of a partition and is defined in Table (below).
 
 The firmware must add the *PartitionTypeGuid* to the handle of every active GPT partition using :ref:`efi-boot-services-installprotocolinterface` . This will allow drivers and applications, including OS loaders, to easily search for handles that represent EFI System Partitions or vendor specific partition types.
 
-Software that makes copies of GPT-formatted disks and partitions must generate new *Disk GUID* values in the GPT Headers and new *Unique Partition GUID* values in each GPT Partition Entry. If GPT-cognizant software encounters two disks or partitions with identical GUIDs, results will be indeterminate. 
+Software that makes copies of GPT-formatted disks and partitions must generate new *Disk GUID* values in the GPT Headers and new *Unique Partition GUID* values in each GPT Partition Entry. If GPT-cognizant software encounters two disks or partitions with identical GUIDs, results will be indeterminate.
 
 
-
-.. list-table:: Defined GPT Partition Entry — Partition Type GUIDs 
+.. list-table:: Defined GPT Partition Entry — Partition Type GUIDs
    :widths: 30 45
    :name: defined-gpt-partition-entry-partition-type-guids
 
@@ -552,8 +545,8 @@ OS vendors need to generate their own Partition Type GUIDs to identify their par
 
 
 .. list-table:: Defined GPT Partition Entry - Attributes
-   :widths: 5 15 45  
-   :name: defined-gpt-partition-entry-attributes   
+   :widths: 5 15 45
+   :name: defined-gpt-partition-entry-attributes
    :class: longtable
 
    * - **Bits**
@@ -569,16 +562,16 @@ OS vendors need to generate their own Partition Type GUIDs to identify their par
      - Legacy BIOS Bootable
      - This bit is set aside by this specification to let systems with traditional PC-AT BIOS firmware implementations inform certain limited, special-purpose software running on these systems that a GPT partition may be bootable. For systems with firmware implementations conforming to this specification, the UEFI boot manager (see chapter 3) must ignore this bit when selecting a UEFI-compliant application, e.g., an OS loader (see 2.1.3). Therefore there is no need for this specification to define the exact meaning of this bit.
    * - Bits 3-47
-     - 
+     -
      - Undefined and must be zero. Reserved for expansion by future versions of the UEFI specification.
    * - Bits 48-63
-     - 
+     -
      - Reserved for GUID specific use. The use of these bits will vary depending on the *PartitionTypeGUID* . Only the owner of the *PartitionTypeGUID* is allowed to modify these bits. They must be preserved if Bits 0-47 are modified.
 
 
 **Related Definitions:**
 
-.. code-block:: 
+.. code-block::
 
    #pragma pack(1)
    ///

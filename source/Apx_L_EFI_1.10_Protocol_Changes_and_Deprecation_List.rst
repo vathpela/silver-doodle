@@ -10,11 +10,11 @@ EFI 1.10 Protocol Changes
 Protocol and GUID Name Changes from EFI 1.10
 --------------------------------------------
 
-This appendix lists the Protocol , GUID, and revision identifier name changes compared to the EFI Specification 1.10. The protocols listed are not Runtime, Reentrant or MP Safe. Protocols are listed by EFI 1.10 name. 
+This appendix lists the Protocol , GUID, and revision identifier name changes compared to the EFI Specification 1.10. The protocols listed are not Runtime, Reentrant or MP Safe. Protocols are listed by EFI 1.10 name.
 
-For protocols in the table whose TPL is not <= TPL_NOTIFY: 
+For protocols in the table whose TPL is not <= TPL_NOTIFY:
 
-This function must be called at a TPL level less then or equal to %%%%. 
+This function must be called at a TPL level less then or equal to %%%%.
 
 %%%% is TPL_CALLBACK or TPL_APPLICATION. The <= is done via text.
 

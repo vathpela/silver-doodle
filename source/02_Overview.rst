@@ -3,7 +3,7 @@
 Overview
 ========
 
-UEFI allows the extension of platform firmware by loading UEFI driver and UEFI application images. When UEFI drivers and UEFI applications are loaded they have access to all UEFI-defined runtime and boot services. See the Booting Sequence figure below. 
+UEFI allows the extension of platform firmware by loading UEFI driver and UEFI application images. When UEFI drivers and UEFI applications are loaded they have access to all UEFI-defined runtime and boot services. See the Booting Sequence figure below.
 
 
 .. figure:: Images/Overview-2.png
@@ -20,11 +20,11 @@ UEFI supports booting from media that contain an UEFI OS loader or an UEFI-defin
 .. _overview-boot-manager:
 
 Boot Manager
--------------
+------------
 
 UEFI contains a boot manager that allows the loading of applications written to this specification (including OS first stage loader) or UEFI drivers from any file on an UEFI-defined file system or through the use of an UEFI-defined image loading service. UEFI defines NVRAM variables that are used to point to the file to be loaded. These variables also contain application-specific data that are passed directly to the UEFI application. The variables also contain a human readable string that can be displayed in a menu to the user.
 
-The variables defined by UEFI allow the system firmware to contain a boot menu that can point to all of the operating systems, and even multiple versions of the same operating systems. The design goal of UEFI was to have one set of boot menus that could live in platform firmware. UEFI specifies only the NVRAM variables used in selecting boot options. UEFI leaves the implementation of the menu system as value added implementation space. 
+The variables defined by UEFI allow the system firmware to contain a boot menu that can point to all of the operating systems, and even multiple versions of the same operating systems. The design goal of UEFI was to have one set of boot menus that could live in platform firmware. UEFI specifies only the NVRAM variables used in selecting boot options. UEFI leaves the implementation of the menu system as value added implementation space.
 
 UEFI greatly extends the boot flexibility of a system over the current state of the art in the PC-AT-class system. The PC-AT-class systems today are restricted to boot from the first floppy, hard drive, CD-ROM, USB keys, or network card attached to the system. Booting from a common hard drive can cause many interoperability problems between operating systems, and different versions of operating systems from the same vendor.
 
@@ -46,7 +46,7 @@ For images with the UEFI image signature, the Subsystem values in the PE image h
     #define EFI_IMAGE_SUBSYSTEM_EFI_APPLICATION          10
     #define EFI_IMAGE_SUBSYSTEM_EFI_BOOT_SERVICE_DRIVER  11
     #define EFI_IMAGE_SUBSYSTEM_EFI_RUNTIME_DRIVER       12
-    
+
     // PE32+ Machine type for EFI images
     #define EFI_IMAGE_MACHINE_IA32                       0x014c
     #define EFI_IMAGE_MACHINE_IA64                       0x0200
@@ -63,7 +63,7 @@ For images with the UEFI image signature, the Subsystem values in the PE image h
 .. note:: This image type is chosen to enable UEFI images to contain Thumb and Thumb2 instructions while defining the EFI interfaces themselves to be in ARM mode.
 
 .. list-table:: UEFI Image Memory Types
-   :widths: 45 30 30  
+   :widths: 45 30 30
    :name: uefi-image-memory-types
    :class: longtable
 
@@ -141,7 +141,7 @@ The UEFI platform interfaces are intended to provide an abstraction between the 
 
   \*  Runtime services
 
-  \*  Boot services interfaces, with the following subcategories: 
+  \*  Boot services interfaces, with the following subcategories:
 
      – Global boot service interfaces
 
@@ -157,49 +157,46 @@ The UEFI platform interfaces are intended to provide an abstraction between the 
 Runtime Services
 ################
 
-This section describes UEFI runtime service functions. The primary purpose of the runtime services is to abstract minor parts of the hardware implementation of the platform from the OS. Runtime service functions are available during the boot process and also at runtime provided the OS switches into flat physical addressing mode to make the runtime call. However, if the OS loader or OS uses the Runtime Service :ref:`setvirtualaddressmap`  service, the OS will only be able to call runtime services in a virtual addressing mode. All runtime interfaces are non-blocking interfaces and can be called with interrupts disabled if desired.To ensure maximum compatibility with existing platforms it is recommended that all UEFI modules that comprise the Runtime Services be represented in the MemoryMap as a single EFI_MEMORY_DESCRIPTOR of Type  EfiRuntimeServicesCode. 
+This section describes UEFI runtime service functions. The primary purpose of the runtime services is to abstract minor parts of the hardware implementation of the platform from the OS. Runtime service functions are available during the boot process and also at runtime provided the OS switches into flat physical addressing mode to make the runtime call. However, if the OS loader or OS uses the Runtime Service :ref:`setvirtualaddressmap`  service, the OS will only be able to call runtime services in a virtual addressing mode. All runtime interfaces are non-blocking interfaces and can be called with interrupts disabled if desired.To ensure maximum compatibility with existing platforms it is recommended that all UEFI modules that comprise the Runtime Services be represented in the MemoryMap as a single EFI_MEMORY_DESCRIPTOR of Type  EfiRuntimeServicesCode.
 
 In all cases memory used by the runtime services must be reserved and not used by the OS. runtime services memory is always available to an UEFI function and will never be directly manipulated by the OS or its components. UEFI is responsible for defining the hardware resources used by runtime services, so the OS can synchronize with those resources when runtime service calls are made, or guarantee that the OS never uses those resources. See the table below for lists of the Runtime Services functions.
-
 
 
 .. list-table:: UEFI Runtime Services
    :name: uefi-runtime-services
    :widths: 45 45
-   :class: longtable 
+   :class: longtable
 
    * - **Name**
      - **Description**
-   * - | :ref:`gettime` 
-     - Returns the current time, time context, and time keeping capabilities. 
-   * - | :ref:`settime` 
+   * - | :ref:`gettime`
+     - Returns the current time, time context, and time keeping capabilities.
+   * - | :ref:`settime`
      - Sets the current time and time context.
-   * - | :ref:`getwakeuptime` 
+   * - | :ref:`getwakeuptime`
      - Returns the current wakeup alarm settings.
-   * - | :ref:`setwakeuptime` 
+   * - | :ref:`setwakeuptime`
      - Sets the current wakeup alarm settings.
-   * - | :ref:`getvariable` 
+   * - | :ref:`getvariable`
      - Returns the value of a named variable.
-   * - | :ref:`get-nextvariablename` 
+   * - | :ref:`get-nextvariablename`
      - Enumerates variable names.
-   * - | :ref:`setvariable` 
+   * - | :ref:`setvariable`
      - Sets, and if needed creates, a variable.
-   * - | :ref:`setvirtualaddressmap` 
+   * - | :ref:`setvirtualaddressmap`
      - Switches all runtime functions from physical to virtual addressing.
-   * - | :ref:`convertpointer` 
+   * - | :ref:`convertpointer`
      - Used to convert a pointer from physical to virtual addressing.
-   * - | :ref:`get-next-high-monotonic-count` 
+   * - | :ref:`get-next-high-monotonic-count`
      - Subsumes the platform's monotonic counter functionality.
-   * - | :ref:`resetsystem` 
+   * - | :ref:`resetsystem`
      - Resets all processors and devices and reboots the system.
-   * - | :ref:`update-capsule` 
+   * - | :ref:`update-capsule`
      - Passes capsules to the firmware with both virtual and physical mapping.
    * - :ref:`querycapsulecapabilities`
      - Returns if the capsule can be supported via *UpdateCapsule()*.
-   * - | :ref:`queryvariableinfo` 
+   * - | :ref:`queryvariableinfo`
      - Returns information about the EFI variable store.
-
-
 
 
 .. _calling-conventions:
@@ -238,7 +235,7 @@ The values of the pointers passed into or returned by the UEFI interfaces must p
 
 .. list-table:: Common UEFI Data Types
    :name: common-uefi-data-types
-   :widths: 10 30 
+   :widths: 10 30
    :class: longtable
 
    * - **Mnemonic**
@@ -301,7 +298,6 @@ The values of the pointers passed into or returned by the UEFI interfaces must p
      - 4 bytes on supported 32-bit processor instructions. 8 bytes on supported 64-bit processor instructions. 16 bytes on supported 128-bit processor.
    * - Bitfields
      - Bitfields are ordered such that bit 0 is the least significant bit.
-
 
 
 .. list-table:: Modifiers for Common UEFI Data Types
@@ -378,24 +374,24 @@ After an Operating System calls ExitBootServices() , firmware boot services are 
     \- In protected mode
 
     \- Paging may or may not be enabled, however if paging is enabled and SetVirtualAddressMap() has not been called, any memory space defined by the UEFI memory map is identity mapped (virtual address equals physical address), although the attributes of certain regions may not have all read, write, and execute attributes or be unmarked for purposes of platform protection. The mappings to other regions are undefined and may vary from implementation to implementation. See description of  :ref:`setvirtualaddressmap`  for details of memory map after this function has been called.
-   
+
     \- Direction flag in EFLAGs clear
-   
+
     \- 4 KiB, or more, of available stack space
-   
+
     \- The stack must be 16-byte aligned
-   
+
     \- Floating-point control word must be initialized to 0x027F (all exceptions masked, double-precision, round-to-nearest)
-   
+
     \- Multimedia-extensions control word (if supported) must be initialized to 0x1F80 (all exceptions masked, round-to-nearest, flush to zero for masked underflow)
 
     \- CR0.EM must be zero
-   
+
     \- CR0.TS must be zero
-   
+
     \- Interrupts disabled or enabled at the discretion of the caller
 
-  \*  ACPI Tables loaded at boot time can be contained in memory of type EfiACPIReclaimMemory (recommended) or EfiACPIMemoryNVS . ACPI FACS must be contained in memory of type EfiACPIMemoryNVS. 
+  \*  ACPI Tables loaded at boot time can be contained in memory of type EfiACPIReclaimMemory (recommended) or EfiACPIMemoryNVS . ACPI FACS must be contained in memory of type EfiACPIMemoryNVS.
 
   \*  The system firmware must not request a virtual mapping for any memory descriptor of type EfiACPIReclaimMemory or EfiACPIMemoryNVS .
 
@@ -409,8 +405,7 @@ After an Operating System calls ExitBootServices() , firmware boot services are 
 
   \*  In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesData , EfiACPIReclaimMemory or EfiACPIMemoryNVS . Tables loaded at runtime must be contained in memory of type EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS .
 
-.. Note:: 
-   Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used for the storage of any EFI Configuration Tables. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData.
+.. note:: Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used for the storage of any EFI Configuration Tables. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData.
 
 
 .. _handoff-state:
@@ -446,7 +441,7 @@ If the return value is a float or a double, the value is returned in ST(0).
 
 .. _intel-itanium--based-platforms:
 
-Intel\ :sup:`®`\ Itanium\ :sup:`®`\ -Based Platforms  
+Intel\ :sup:`®`\ Itanium\ :sup:`®`\ -Based Platforms
 ####################################################
 
 UEFI executes as an extension to the SAL execution environment with the same rules as laid out by the SAL specification.
@@ -486,7 +481,7 @@ During boot services time the processor is in the following execution mode:
   \*  .ftz: Flush-To-Zero mode - 0 (off)
 
      \- FPSR.sf1:
-   
+
   \*  .td: Traps Disable = 1 (traps disabled)
 
   \*  .pc: Precision Control - 11b (extended precision)
@@ -499,7 +494,7 @@ During boot services time the processor is in the following execution mode:
 
      \- FPSR.sf2,3:
 
-  \*  .td Traps Disable = 1 (traps disabled) 
+  \*  .td Traps Disable = 1 (traps disabled)
 
   \*  pc: Precision Control - 11b (extended precision)
 
@@ -527,8 +522,7 @@ After an Operating System calls ExitBootServices(), firmware boot services are n
 
   \*  In general, Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesData, EfiACPIReclaimMemory or EfiACPIMemoryNVS. Tables loaded at runtime must be contained in memory of type EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS.
 
-.. note::
-   Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData.
+.. note:: Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData.
 
 Refer to the IA-64 System Abstraction Layer Specification (:ref:`appendix-q-references`) for details.
 
@@ -548,7 +542,6 @@ UEFI uses the standard P64 C calling conventions that are defined for Itanium-ba
    :name: stack-after-addressofentrypoint-called-itanium-based-systems
 
    *Stack after AddressOfEntryPoint Called, Itanium-based Systems*
-
 
 
 The SAL specification ( :ref:`appendix-q-references`) defines the state of the system registers at boot handoff. The SAL specification also defines which system registers can only be used after UEFI boot services have been properly terminated.
@@ -593,7 +586,7 @@ During boot services time the processor is in the following execution mode:
 
   \*  Interrupts are enabled-though no interrupt services are supported other than the UEFI boot services timer functions (All loaded device drivers are serviced synchronously by "polling.")
 
-  \*  Direction flag in EFLAGs is clear 
+  \*  Direction flag in EFLAGs is clear
 
   \*  Other general purpose flag registers are undefined
 
@@ -652,8 +645,7 @@ For an operating system to use any UEFI runtime services, it must:
 
   \*  In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesData , EfiACPIReclaimMemory or EfiACPIMemoryNVS . Tables loaded at runtime must be contained in memory of type  EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS.
 
-.. note::
-   Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData.
+.. note:: Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData.
 
 
 .. _handoff-state-2:
@@ -727,7 +719,7 @@ During boot services time the processor is in the following execution mode:
 
   \*  A privileged mode.
 
-  \*  The MMU is enabled (CP15 c1 System Control Register (SCTLR) SCTLR.M=1) and any RAM defined by the UEFI memory map is identity mapped (virtual address equals physical address). The mappings to other regions are undefined and may vary from implementation to implementation 
+  \*  The MMU is enabled (CP15 c1 System Control Register (SCTLR) SCTLR.M=1) and any RAM defined by the UEFI memory map is identity mapped (virtual address equals physical address). The mappings to other regions are undefined and may vary from implementation to implementation
 
   \*  The core will be configured as follows (common across all processor architecture revisions):
 
@@ -755,7 +747,7 @@ During boot services time the processor is in the following execution mode:
 
      The state of other system control register bits is not dictated by this specification.
 
-  \*  Implementations of boot services will enable architecturally manageable caches and TLBs i.e., those that can be managed directly using CP15 operations using mechanisms and procedures defined in the ARM Architecture Reference Manual. They should not enable caches requiring platform information to manage or invoke non-architectural cache/TLB lockdown mechanisms 
+  \*  Implementations of boot services will enable architecturally manageable caches and TLBs i.e., those that can be managed directly using CP15 operations using mechanisms and procedures defined in the ARM Architecture Reference Manual. They should not enable caches requiring platform information to manage or invoke non-architectural cache/TLB lockdown mechanisms
 
   \*  MMU configuration — Implementations must use only 4k pages and a single translation base register. On devices supporting multiple translation base registers, TTBR0 must be used solely. The binding does not mandate whether page tables are cached or un-cached.
 
@@ -801,8 +793,7 @@ If ACPI is supported:
 
   \*  In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesData , EfiACPIReclaimMemory or EfiACPIMemoryNVS. Tables loaded at runtime must be contained in memory of type EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS.
 
-.. note:: 
-   Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData*.
+.. note:: Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData*.
 
 
 .. _handoff-state-3:
@@ -812,7 +803,7 @@ $$$$$$$$$$$$$
 
 R0 - EFI_HANDLE
 
-R1 - EFI_SYSTEM_TABLE* 
+R1 - EFI_SYSTEM_TABLE*
 
 R14 - Return Address
 
@@ -830,7 +821,7 @@ If a UEFI application uses its own page tables, or other processor state, the ap
 
   \*  Firmware preemption of application via timer event
 
-An application with an alternate execution environment can restore the firmware environment before each UEFI call. However the possibility of preemption may require the alternate execution-enabled application to disable interrupts while the alternate execution environment is active. It's legal for the alternate execution environment enabled application to enable interrupts if the application catches the interrupt and restores the EFI firmware environment prior to calling the UEFI interrupt ISR. After the UEFI ISR context is executed it will return to the alternate execution environment enabled application context.
+An application with an alternate execution environment can restore the firmware environment before each UEFI call. However the possibility of preemption may require the alternate execution-enabled application to disable interrupts while the alternate execution environment is active. It is legal for the alternate execution environment enabled application to enable interrupts if the application catches the interrupt and restores the EFI firmware environment prior to calling the UEFI interrupt ISR. After the UEFI ISR context is executed it will return to the alternate execution environment enabled application context.
 
 An alternate execution environment created by a UEFI application must not change the semantics or behavior of the MMU configuration created by the UEFI firmware prior to invoking ExitBootServices(), including the bit layout of the page table entries.
 
@@ -844,23 +835,23 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The base calling convention for the ARM binding is defined here:
 
-Procedure Call Standard for the ARM Architecture V2.06 (or later) 
+Procedure Call Standard for the ARM Architecture V2.06 (or later)
 
 See "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "Arm Architecture Base Calling Convention".
 
 This binding further constrains the calling convention in these ways:
 
-  \*  Calls to UEFI defined interfaces must be done assuming that the target code requires the ARM instruction set state. Images are free to use other instruction set states except when invoking UEFI interfaces. 
+  \*  Calls to UEFI defined interfaces must be done assuming that the target code requires the ARM instruction set state. Images are free to use other instruction set states except when invoking UEFI interfaces.
 
   \*  Floating point, SIMD, vector operations and other instruction set extensions must not be used.
 
-  \*  Only little endian operation is supported. 
+  \*  Only little endian operation is supported.
 
-  \*  The stack will maintain 8 byte alignment as described in the AAPCS for public interfaces. 
+  \*  The stack will maintain 8 byte alignment as described in the AAPCS for public interfaces.
 
   \*  Use of coprocessor registers for passing call arguments must not be used
 
-  \*  Structures (or other types larger than 64-bits) must be passed by reference and not by value 
+  \*  Structures (or other types larger than 64-bits) must be passed by reference and not by value
 
   \*  The EFI ARM platform binding defines register r9 as an additional callee-saved variable register.
 
@@ -892,7 +883,7 @@ The primary processor is in the following execution mode:
       \-  Valid Physical Address Space
       \-  4K Translation Granule
 
-This will be achieved by: 
+This will be achieved by:
 
 1. Configuring the System Control Register SCTLR_EL2 or SCTLR_EL1:
 
@@ -940,8 +931,7 @@ This will be achieved by:
 
 Mixed attribute mappings within a larger page are not allowed.
 
-.. note::
-   This constraint allows a 64K paged based Operating System to safely map runtime services memory.
+.. note:: This constraint allows a 64K paged based Operating System to safely map runtime services memory.
 
 
 Platform firmware must not return allocations outside of the 48-bit addressable range of memory unless:
@@ -951,14 +941,11 @@ Platform firmware must not return allocations outside of the 48-bit addressable 
 
 If either of the above conditions occurs, an OS that lacks support for addresses wider than 48-bit may malfunction.
 
-.. note::
-   Platform firmware may need to allocate memory at a specific address in order to satisfy a platform-specific requirement. That behaviour is allowed by the constraints above.
+.. note:: Platform firmware may need to allocate memory at a specific address in order to satisfy a platform-specific requirement. That behavior is allowed by the constraints above.
 
-.. note::
-   The exception 1) above accommodates systems that have less memory, in the 48-bit addressable range, than what is required for proper system operation. The exception allows firmware to remain compliant when only memory above the 48-bit addressable range is available for allocation.
+.. note:: The exception (1) above accommodates systems that have less memory, in the 48-bit addressable range, than what is required for proper system operation. The exception allows firmware to remain compliant when only memory above the 48-bit addressable range is available for allocation.
 
-.. note::
-   Systems that support FEAT_LPA/FEAT_LVA, but not FEAT_LPA2, are unable to map memory outside the 48-bit addressable range when using 4K pages. Thus, the platform firmware cannot map memory outside the 48-bit addressable range while remaining UEFI compliant. On those systems, any allocation outside the 48-bit addressable range is forbidden, even in the two scenarios listed above.
+.. note:: Systems that support FEAT_LPA/FEAT_LVA, but not FEAT_LPA2, are unable to map memory outside the 48-bit addressable range when using 4K pages. Thus, the platform firmware cannot map memory outside the 48-bit addressable range while remaining UEFI compliant. On those systems, any allocation outside the 48-bit addressable range is forbidden, even in the two scenarios listed above.
 
 
 For an operating system to use any runtime services, Runtime services must:
@@ -967,39 +954,37 @@ For an operating system to use any runtime services, Runtime services must:
 
   \*  Once called, simultaneous or nested calls from EL1 and EL2 are not permitted.
 
-.. note::
-   Sequential, non-overlapping calls from EL1 and EL2 are permitted.
+.. note:: Sequential, non-overlapping calls from EL1 and EL2 are permitted.
 
 Runtime services are permitted to make synchronous SMC and HVC calls into higher exception levels.
 
-.. note::
-   These rules allow Boot Services to start at EL2, and Runtime services to be assigned to an EL1 Operating System. In this case a call to SetVirtualAddressMap()is expected to provided an EL1 appropriate set of mappings. 
+.. note:: These rules allow Boot Services to start at EL2, and Runtime services to be assigned to an EL1 Operating System. In this case a call to SetVirtualAddressMap()is expected to provided an EL1 appropriate set of mappings.
 
 For an operating system to use any runtime services, it must:
 
   \*  Enable unaligned access support.
-  
+
   \*  Preserve all memory in the memory map marked as runtime code and runtime data
-  
+
   \*  Call the runtime service functions, with the following conditions:
 
       \- From either EL1 or EL2 exception levels.
-	  
+
       \- Consistently call runtime services from the same exception level. Sharing of runtime services between different exception levels is not permitted.
-	  
+
       \- Runtime services must only be assigned to a single operating system or hypervisor. They must not be shared between multiple guest operating systems.
-	  
+
       \- The system address regions described by all the entries in the EFI memory map that have the EFI_MEMORY_RUNTIME bit set must be identity mapped as they were for the EFI boot environment. If the OS Loader or OS used SetVirtualAddressMap() to relocate the  runtime services in a virtual address space, then this condition does not have to be met. See description of SetVirtualAddressMap() for details of memory map after this function has been called.
-	  
+
       \- The processor must be in a mode in which it has access to the system address regions specified in the EFI memory map with the EFI_MEMORY_RUNTIME bit set.
-	  
+
       \- 8 KiB, or more, of available stack space.
-	  
+
       \- The stack must be 16-byte aligned (128-bit).
-	  
+
       \- Interrupts may be disabled or enabled at the discretion of the caller.
-	  
-      \- If the core implements the Scalable Matrix Extension, the OS must ensure that the per-core Streaming SVE mode is disabled before the core calls a runtime service. 
+
+      \- If the core implements the Scalable Matrix Extension, the OS must ensure that the per-core Streaming SVE mode is disabled before the core calls a runtime service.
 
 An application written to this specification may alter the processor execution mode, but the invoking OS must ensure firmware boot services and runtime services are executed with the prescribed execution environment.
 
@@ -1019,8 +1004,7 @@ If ACPI is supported:
 
   \*  In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesdata , EfiACPIReclaimMemory or EfiACPIMemoryNVS. Tables loaded at runtime must be contained in memory of type EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS.
 
-.. note::
-   Previous EFI specifications allowed ACPI tables loaded at runtime to be in the* EfiReservedMemoryType *and there was no guidance provided for other EFI Configuration Tables*. EfiReservedMemoryType *is not intended to be used by firmware. UEFI 2.0 clarified the situation moving forward. Also, only OSes conforming to UEFI Specification are guaranteed to handle SMBIOS table in memory of type* EfiBootServiceData.
+.. note:: Previous EFI specifications allowed ACPI tables loaded at runtime to be in the* EfiReservedMemoryType *and there was no guidance provided for other EFI Configuration Tables*. EfiReservedMemoryType *is not intended to be used by firmware. UEFI 2.0 clarified the situation moving forward. Also, only OSes conforming to UEFI Specification are guaranteed to handle SMBIOS table in memory of type* EfiBootServiceData.
 
 
 .. _memory-types:
@@ -1064,7 +1048,7 @@ $$$$$$$$$$$$
 
 
 .. list-table:: Map UEFI Permission Attributes to ARM Paging Attributes
-   :widths: 15 45 
+   :widths: 15 45
    :name: map-uefi-permission-attributes-to-arm-paging-attributes
    :class: longtable
 
@@ -1073,7 +1057,7 @@ $$$$$$$$$$$$
    * - | EFI_MEMORY_XP
      - | EL2 translation regime:
        |   XN Execute never
-       | 
+       |
        | EL1/0 translation regime:
        |   UXN Unprivileged execute never
        |   PXN Privileged execute never
@@ -1091,7 +1075,7 @@ $$$$$$$$$$$$$
 
 X0 - EFI_HANDLE
 
-X1 - EFI_SYSTEM_TABLE 
+X1 - EFI_SYSTEM_TABLE
 
 X30 - Return Address
 
@@ -1109,7 +1093,7 @@ If a UEFI application uses its own page tables, or other processor state, the ap
 
   \* Firmware preemption of application via timer event
 
-An application with an alternate execution environment can restore the firmware environment before each UEFI call. However the possibility of preemption may require the alternate execution-enabled application to disable interrupts while the alternate execution environment is active. It's legal for the alternate execution environment enabled application to enable interrupts if the application catches the interrupt and restores the EFI firmware  environment prior to calling the UEFI interrupt ISR. After the UEFI ISR context is executed it will return to the alternate execution environment enabled application context.
+An application with an alternate execution environment can restore the firmware environment before each UEFI call. However the possibility of preemption may require the alternate execution-enabled application to disable interrupts while the alternate execution environment is active. It is legal for the alternate execution environment enabled application to enable interrupts if the application catches the interrupt and restores the EFI firmware  environment prior to calling the UEFI interrupt ISR. After the UEFI ISR context is executed it will return to the alternate execution environment enabled application context.
 
 An alternate execution environment created by a UEFI application must not change the semantics or behavior of the MMU configuration created by the UEFI firmware prior to invoking ExitBootServices(), including the bit layout of
 the page table entries.
@@ -1120,7 +1104,7 @@ After an OS loader calls ExitBootServices() it should immediately configure the 
 .. _detailed-calling-convention-1:
 
 Detailed Calling Convention
-$$$$$$$$$$$$$$$$$$$$$$$$$$$ 
+$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The base calling convention for the AArch64 binding is defined in the document *Procedure Call Standard for the ARM 64-bit Architecture Version A-0.06 (or later)*:
 
@@ -1144,9 +1128,9 @@ This binding further constrains the calling convention in these ways:
      \-  Additional feature enablement or control, such as power, must be explicitly managed.
 
   \* Only little endian operation is supported.
-  
+
   \* The stack will maintain 16 byte alignment.
-  
+
   \* Structures (or other types larger than 64-bits) must be passed by reference and not by value.
 
   \* The EFI AArch64 platform binding defines the platform register (r18) as "do not use." Avoiding use of r18 in firmware makes the code compatible with both a fixed role for r18 defined by the OS platform ABI and the use of r18 by the OS and its applications as a temporary register.
@@ -1164,7 +1148,7 @@ All functions are called with the C language calling convention. See :ref:`detai
 The processor is in the following execution mode during boot service time:
 
   \* The processor must be in little-endian Supervisor mode and running with native (XLEN) bitness. If the processor implements the hypervisor extension and the UEFI implementation is not running in a virtual machine environment, the processor must be in HS mode.
-                                        
+
   \* The processor must support the following extensions:
 
      \-  Atomic extension (A)
@@ -1219,7 +1203,7 @@ If ACPI is supported:
 
   \* The system firmware must not request a virtual mapping for any memory descriptor of type  *EfiACPIReclaimMemory* or *EfiACPIMemoryNVS*.
 
-  \* EFI memory descriptors of type *EfiACPIReclaimMemory* and *EfiACPIMemoryNVS* must be aligned on a 4 KiB boundary and must be a multiple of 4 KiB in size. 
+  \* EFI memory descriptors of type *EfiACPIReclaimMemory* and *EfiACPIMemoryNVS* must be aligned on a 4 KiB boundary and must be a multiple of 4 KiB in size.
 
   \* Any UEFI memory descriptor that requests a virtual mapping via the *EFI_MEMORY_DESCRIPTOR* having the *EFI_MEMORY_RUNTIME* bit set must be aligned on a 4 KiB boundary and must be a multiple of 4 KiB in size.
 
@@ -1231,8 +1215,7 @@ The cacheability attributes for ACPI tables loaded at runtime should be defined 
 
   -   In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type *EfiRuntimeServicesData* (recommended), *EfiBootServicesData*, *EfiACPIReclaimMemory* or *EfiACPIMemoryNVS*. Tables loaded at runtime must be contained in memory of type *EfiRuntimeServicesData* (recommended) or *EfiACPIMemoryNVS*.
 
-.. note:: 
-  Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. The UEFI Specification intends to clarify the situation moving forward. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData.
+.. note:: Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. The UEFI Specification intends to clarify the situation moving forward. Also, only OSes conforming to the UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServicesData.
 
 
 .. _handoff-state-5:
@@ -1262,7 +1245,7 @@ If a UEFI application uses its own page tables, or other processor state, the ap
 
   \* Firmware preemption of application via timer event.
 
-An application with an alternate execution environment can restore the firmware environment before each UEFI call. However the possibility of preemption may require the alternate execution-enabled application to disable interrupts while the alternate execution environment is active. It's legal for the alternate execution environment enabled application to enable interrupts if the application catches the interrupt and restores the EFI firmware environment prior to calling the UEFI interrupt ISR. After the UEFI ISR context is executed it will return to the alternate execution environment enabled application context.
+An application with an alternate execution environment can restore the firmware environment before each UEFI call. However the possibility of preemption may require the alternate execution-enabled application to disable interrupts while the alternate execution environment is active. It is legal for the alternate execution environment enabled application to enable interrupts if the application catches the interrupt and restores the EFI firmware environment prior to calling the UEFI interrupt ISR. After the UEFI ISR context is executed it will return to the alternate execution environment enabled application context.
 
 An alternate execution environment created by a UEFI application must not change the semantics or behavior of the MMU configuration created by the UEFI firmware prior to invoking ExitBootServices(), including the bit layout of the page table entries.
 
@@ -1281,11 +1264,11 @@ This binding further constrains the calling convention (EFIAPI) between UEFI-com
   \* Datatypes must be aligned at its natural size when stored in memory (code shall make no assumptions on support for unaligned memory accesses).
 
   \* Calls will conform to LP64 ABI (make no use of floating point registers).
-  
+
   \* Code may use RVC (compressed instructions).
 
   \* Optional floating point, vector and other extensions may be only used:
-  
+
      \- After dynamically checking for their existence.
 
      \- Saving and then later restoring any additional execution state, hiding use of the additional functionality from other components (incl. OS for EFI Runtime Service calls).
@@ -1314,7 +1297,7 @@ LoongArch UEFI will only be executed in PLV0 mode. PLV0 is the privilege level w
 
 The processor is in the following execution mode during boot service:
 
-  \* Total 32 general-purpose integer registers, r0-r31. 
+  \* Total 32 general-purpose integer registers, r0-r31.
 
   \* FP unit can be used(CSR.EUEN.FPE to enable), calling convention refer to 2.3.8.2. If the FP unit is used, it is recommended to save and restore floating-point registers in exception context to improve security.
 
@@ -1340,9 +1323,9 @@ The processor is in the following execution mode during boot service:
 
   \* Stable counter enabled.
 
-  \* Timer Interrupt enabled. 
+  \* Timer Interrupt enabled.
 
-An application written to this specification may alter the processor execution mode, but the UEFI image must ensure firmware boot services and runtime services are executed with the prescribed execution environment. 
+An application written to this specification may alter the processor execution mode, but the UEFI image must ensure firmware boot services and runtime services are executed with the prescribed execution environment.
 
 After an Operating System calls ExitBootServices(), firmware boot services are no longer available and it is illegal to call any boot service. After ExitBootServices, firmware runtime services are still available and may be called with paging enabled and virtual address pointers if SetVirtualAddressMap() has been called describing all virtual address ranges used by the firmware runtime service.
 
@@ -1355,7 +1338,7 @@ For an operating system to use any UEFI runtime services, it must:
      \- In PLV0 mode.
 
      \- The system address regions described by all the entries in the EFI memory map that have the EFI_MEMORY_RUNTIME bit set must be identity mapped as they were for the EFI boot environment. If the OS Loader or OS used SetVirtualAddressMap() to relocate the runtime services in a virtual address space, then this condition does not have to be met. See description of SetVirtualAddressMap() for details of memory map after this function has been called.
-	 
+
       \- 16 KiB, or more, of available stack space.
 
       \- The stack must be 16-byte aligned (128-bit).
@@ -1376,8 +1359,7 @@ If ACPI is supported:
 
   \* In general, UEFI Configuration Tables loaded at boot time (e.g., SMBIOS table) can be contained in memory of type EfiRuntimeServicesData (recommended), EfiBootServicesdata, EfiACPIReclaimMemory or EfiACPIMemoryNVS. Tables loaded at runtime must be contained in memory of type EfiRuntimeServicesData (recommended) or EfiACPIMemoryNVS.
 
-.. note:: 
-   Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. UEFI 2.0 clarified the situation moving forward. Also, only OSes conforming to UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServiceData.
+.. note:: Previous EFI specifications allowed ACPI tables loaded at runtime to be in the EfiReservedMemoryType and there was no guidance provided for other EFI Configuration Tables. EfiReservedMemoryType is not intended to be used by firmware. UEFI 2.0 clarified the situation moving forward. Also, only OSes conforming to UEFI Specification are guaranteed to handle SMBIOS table in memory of type EfiBootServiceData.
 
 
 Handoff Statue
@@ -1395,7 +1377,7 @@ All UEFI image takes two parameters, these are UEFI image handle and the pointer
 Detailed Calling Convention
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-LoongArch architecture defines 32 general-purpose registers, and the ABI refer to https://loongson.github.io/LoongArch-Documentation/LoongArch-ELF-ABI-EN.html. 
+LoongArch architecture defines 32 general-purpose registers, and the ABI refer to https://loongson.github.io/LoongArch-Documentation/LoongArch-ELF-ABI-EN.html.
 The basic principle of the LoongArch procedure calling convention is to pass arguments in registers as much as possible (i.e. floating-point arguments are passed in floating-point registers and non floating-point arguments are passed in general-purpose registers, as much as possible); arguments are passed on the stack only when no appropriate register is available.
 
 Eight general-purpose register r4-r11(general-purpose argument registers, ABI name: a0-a7) used for pass integer arguments, with a0-a1 reused to return values. Eight floating-point registers f0-f7(floating-point argument registers, ABI name: fa0-fa7) used for pass floating-point arguments, and fa0-fa1 are also used to return values.
@@ -1405,7 +1387,7 @@ Generally, the general-purpose argument registers are used to pass fixed-point a
 .. _protocols:
 
 Protocols
-----------
+---------
 
 The protocols that a device handle supports are discovered through the  :ref:`efi-boot-services-handleprotocol` Boot Service or  :ref:`efi-boot-services-openprotocol` Boot Service. Each protocol has a specification that includes the following:
 
@@ -1425,8 +1407,8 @@ The Figue below shows the construction of a protocol. The UEFI driver contains f
 
 
 .. figure:: Images/Overview-5.png
-   :width: 60% 
-   :name: construction-of-a-protocol 
+   :width: 60%
+   :name: construction-of-a-protocol
 
    Construction of a Protocol
 
@@ -1438,18 +1420,18 @@ The following C code fragment illustrates the use of protocols:
 
    // There is a global "EffectsDevice" structure. This
    // structure contains information  to the device.
-   
+
    // Connect to the ILLUSTRATION_PROTOCOL on the EffectsDevice,
    // by calling HandleProtocol with the device’s EFI device handle
    // and the ILLUSTRATION_PROTOCOL GUID.
-  
+
    EffectsDevice.Handle = DeviceHandle;
    Status = HandleProtocol (
       EffectsDevice.EFIHandle,
       &IllustrationProtocolGuid,
       &EffectsDevice.IllustrationProtocol
       );
- 
+
    // Use the EffectsDevice illustration protocol’s "MakeEffects"
    // service to make flashy and noisy effects.
 
@@ -1469,129 +1451,129 @@ The Table below, :ref:`uefi-protocols` , lists the UEFI protocols defined by thi
 
    * - **Protocol**
      - **Description**
-   * - :ref:`efi-loaded-image-protocol` 
+   * - :ref:`efi-loaded-image-protocol`
      - Provides information on the image.
-   * -  :ref:`efi-loaded-image-device-path-protocol` 
+   * -  :ref:`efi-loaded-image-device-path-protocol`
      - Specifies the device path that was used when a PE/COFF image was loaded through the EFI Boot Service LoadImage().
-   * - :ref:`efi-device-path-protocol` 
+   * - :ref:`efi-device-path-protocol`
      - Provides the location of the device.
-   * - :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` 
+   * - :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`
      - Provides services to determine if an UEFI driver supports a given controller, and services to start and stop a given controller.
-   * - :ref:`efi-driver-family-override-protocol-protocols-uefi-driver-model` 
+   * - :ref:`efi-driver-family-override-protocol-protocols-uefi-driver-model`
      - Provides a the Driver Family Override mechanism for selecting the best driver for a given controller.
-   * - :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model` 
+   * - :ref:`efi-platform-driver-override-protocol-protocols-uefi-driver-model`
      - Provide a platform specific override mechanism for the selection of the best driver for a given controller.
-   * - :ref:`efi-bus-specific-driver-override-protocol-protocols-uefi-driver-model` 
+   * - :ref:`efi-bus-specific-driver-override-protocol-protocols-uefi-driver-model`
      - Provides a bus specific override mechanism for the selection of the best driver for a given controller.
-   * - :ref:`efi-driver-diagnostics2-protocol-protocols-uefi-driver-model` 
+   * - :ref:`efi-driver-diagnostics2-protocol-protocols-uefi-driver-model`
      - Provides diagnostics services for the controllers that UEFI drivers are managing.
-   * - :ref:`efi-component-name2-protocol-protocols-uefi-driver-model` 
+   * - :ref:`efi-component-name2-protocol-protocols-uefi-driver-model`
      - Provides human readable names for UEFI Drivers and the controllers that the drivers are managing.
-   * - :ref:`efi-simple-text-input-protocol` 
+   * - :ref:`efi-simple-text-input-protocol`
      - Protocol interfaces for devices that support simple console style text input.
-   * - :ref:`efi-simple-text-output-protocol` 
+   * - :ref:`efi-simple-text-output-protocol`
      - Protocol interfaces for devices that support console style text displaying.
-   * - :ref:`efi-simple-pointer-protocol` 
+   * - :ref:`efi-simple-pointer-protocol`
      - Protocol interfaces for devices such as mice and trackballs.
-   * - :ref:`efi-serial-io-protocol` 
+   * - :ref:`efi-serial-io-protocol`
      - Protocol interfaces for devices that support serial character transfer.
-   * - :ref:`efi-load-file-protocol` 
+   * - :ref:`efi-load-file-protocol`
      - Protocol interface for reading a file from an arbitrary device.
-   * - :ref:`efi-load-file2-protocol` 
+   * - :ref:`efi-load-file2-protocol`
      - Protocol interface for reading a non-boot option file from an arbitrary device
-   * - :ref:`efi-simple-file-system-protocol` 
+   * - :ref:`efi-simple-file-system-protocol`
      - Protocol interfaces for opening disk volume containing a UEFI file system.
-   * - :ref:`efi-file-protocol` 
+   * - :ref:`efi-file-protocol`
      - Provides access to supported file systems.
-   * - :ref:`efi-disk-io-protocol` 
+   * - :ref:`efi-disk-io-protocol`
      - A protocol interface that layers onto any BLOCK_IO or BLOCK_IO_EX interface.
-   * - :ref:`efi-block-io-protocol` 
+   * - :ref:`efi-block-io-protocol`
      - Protocol interfaces for devices that support block I/O style accesses.
-   * - :ref:`efi-block-io2-protocol` 
+   * - :ref:`efi-block-io2-protocol`
      - Protocol interfaces for devices that support block I/O style accesses. This interface is capable of non-blocking transactions.
-   * - :ref:`efi-unicode-collation-protocol-protocols-string-services` 
+   * - :ref:`efi-unicode-collation-protocol-protocols-string-services`
      - Protocol interfaces for string comparison operations.
-   * - :ref:`efi-pci-root-bridge-io-protocol` 
+   * - :ref:`efi-pci-root-bridge-io-protocol`
      - Protocol interfaces to abstract memory, I/O, PCI configuration, and DMA accesses to a PCI root bridge controller.
-   * - :ref:`efi-pci-io-protocol` 
+   * - :ref:`efi-pci-io-protocol`
      - Protocol interfaces to abstract memory, I/O, PCI configuration, and DMA accesses to a PCI controller on a PCI bus.
-   * - :ref:`efi-usb-io-protocol` 
+   * - :ref:`efi-usb-io-protocol`
      - Protocol interfaces to abstract access to a USB controller.
-   * - :ref:`efi-simple-network-protocol` 
+   * - :ref:`efi-simple-network-protocol`
      - Provides interface for devices that support packet based transfers.
-   * - :ref:`efi-pxe-base-code-protocol` 
+   * - :ref:`efi-pxe-base-code-protocol`
      - Protocol interfaces for devices that support network booting.
-   * - :ref:`efi-bis-protocol` 
+   * - :ref:`efi-bis-protocol`
      - Protocol interfaces to validate boot images before they are loaded and invoked.
-   * - :ref:`efi-debug-support-protocol` 
+   * - :ref:`efi-debug-support-protocol`
      - Protocol interfaces to save and restore processor context and hook processor exceptions.
-   * - :ref:`efi-debugport-protocol` 
+   * - :ref:`efi-debugport-protocol`
      - Protocol interface that abstracts a byte stream connection between a debug host and a debug target system.
-   * - :ref:`efi-decompress-protocol` 
+   * - :ref:`efi-decompress-protocol`
      - Protocol interfaces to decompress an image that was compressed using the EFI Compression Algorithm.
-   * - :ref:`efi-ebc-protocol-efi-byte-code-virtual-machine` 
+   * - :ref:`efi-ebc-protocol-efi-byte-code-virtual-machine`
      - Protocols interfaces required to support an EFI Byte Code interpreter.
-   * - :ref:`efi-graphics-output-protocol` 
+   * - :ref:`efi-graphics-output-protocol`
      - Protocol interfaces for devices that support graphical output.
-   * - :ref:`efi-nvm-express-pass-thru-protocol` 
+   * - :ref:`efi-nvm-express-pass-thru-protocol`
      - Protocol interfaces that allow NVM Express commands to be issued to an NVM Express controller.
-   * - :ref:`efi-ext-scsi-pass-thru-protocol` 
+   * - :ref:`efi-ext-scsi-pass-thru-protocol`
      - Protocol interfaces for a SCSI channel that allows SCSI Request Packets to be sent to SCSI devices.
-   * - :ref:`efi-usb2-hc-protocol` 
+   * - :ref:`efi-usb2-hc-protocol`
      - Protocol interfaces to abstract access to a USB Host Controller.
-   * - :ref:`efi-authentication-info-protocol` 
+   * - :ref:`efi-authentication-info-protocol`
      - Provides access for generic authentication information associated with specific device paths
-   * - :ref:`efi-device-path-utilities-protocol` 
+   * - :ref:`efi-device-path-utilities-protocol`
      - Aids in creating and manipulating device paths.
-   * - :ref:`efi-device-path-to-text-protocol`  
+   * - :ref:`efi-device-path-to-text-protocol`
      - Converts device nodes and paths to text.
-   * - :ref:`efi-device-path-from-text-protocol` 
+   * - :ref:`efi-device-path-from-text-protocol`
      - Converts text to device paths and device nodes.
-   * - :ref:`efi-edid-discovered-protocol` 
+   * - :ref:`efi-edid-discovered-protocol`
      - Contains the EDID information retrieved from a video output device.
-   * - :ref:`efi-edid-active-protocol` 
+   * - :ref:`efi-edid-active-protocol`
      - Contains the EDID information for an active video output device.
-   * - :ref:`efi-edid-override-protocol` 
+   * - :ref:`efi-edid-override-protocol`
      - Produced by the platform to allow the platform to provide EDID information to the producer of the Graphics Output protocol
-   * - :ref:`efi-iscsi-initiator-name-protocol` 
+   * - :ref:`efi-iscsi-initiator-name-protocol`
      - Sets and obtains the iSCSI Initiator Name.
-   * - :ref:`efi-tape-io-protocol`    
+   * - :ref:`efi-tape-io-protocol`
      - Provides services to control and access a tape drive.
    * - :ref:`efi-managed-network-protocol`
      - Used to locate communication devices that are supported by an MNP driver and create and destroy instances of the MNP child protocol driver that can use the underlying communications devices.
-   * - :ref:`efi-arp-service-binding-protocol` 
+   * - :ref:`efi-arp-service-binding-protocol`
      - Used to locate communications devices that are supported by an ARP driver and to create and destroy instances of the ARP child protocol driver.
-   * - :ref:`efi-arp-protocol` 
+   * - :ref:`efi-arp-protocol`
      - Used to resolve local network protocol addresses into network hardware addresses.
-   * - :ref:`efi-dhcp4-service-binding-protocol` 
+   * - :ref:`efi-dhcp4-service-binding-protocol`
      - Used to locate communication devices that are supported by an EFI DHCPv4 Protocol driver and to create and destroy EFI DHCPv4 Protocol child driver instances that can use the underlying communications devices.
-   * - :ref:`efi-dhcp4-protocol` 
+   * - :ref:`efi-dhcp4-protocol`
      - Used to collect configuration information for the EFI IPv4 Protocol drivers and to provide DHCPv4 server and PXE boot server discovery services.
    * - :ref:`efi-tcp4-service-binding-protocol`
      - Used to locate EFI TCPv4Protocol drivers to create and destroy child of the driver to communicate with other host using TCP protocol.
-   * -  :ref:`efi-tcp4-protocol` 
+   * -  :ref:`efi-tcp4-protocol`
      - Provides services to send and receive data stream.
-   * - :ref:`efi-ip4-service-binding-protocol` 
+   * - :ref:`efi-ip4-service-binding-protocol`
      - Used to locate communication devices that are supported by an EFI IPv4 Protocol Driver and to create and destroy instances of the EFI IPv4 Protocol child protocol driver that can use the underlying communication device.
-   * - :ref:`efi-ip4-protocol` 
+   * - :ref:`efi-ip4-protocol`
      - Provides basic network IPv4 packet I/O services.
-   * - :ref:`efi-ip4-config2-protocol` 
+   * - :ref:`efi-ip4-config2-protocol`
      - The EFI IPv4 Config Protocol driver performs platform- and policy-dependent configuration of the EFI IPv4 Protocol driver.
-   * - :ref:`efi-ip4-config2-protocol` 
+   * - :ref:`efi-ip4-config2-protocol`
      - The EFI IPv4 Configuration II Protocol driver performs platform- and policy-dependent configuration of the EFI IPv4 Protocol driver.
-   * - :ref:`efi-udp4-service-binding-protocol` 
+   * - :ref:`efi-udp4-service-binding-protocol`
      - Used to locate communication devices that are supported by an EFI UDPv4 Protocol driver and to create and destroy instances of the EFI UDPv4 Protocol child protocol driver that can use the underlying communication device.
-   * - :ref:`efi-udp4-protocol` 
+   * - :ref:`efi-udp4-protocol`
      - Provides simple packet-oriented services to transmit and receive UDP packets.
-   * - :ref:`efi-mtftp4-service-binding-protocol` 
+   * - :ref:`efi-mtftp4-service-binding-protocol`
      - Used to locate communication devices that are supported by an EFI MTFTPv4 Protocol driver and to create and destroy instances of the EFI MTFTPv4 Protocol child protocol driver that can use the underlying communication device.
-   * - :ref:`efi-mtftp4-protocol` 
+   * - :ref:`efi-mtftp4-protocol`
      - Provides basic services for client-side unicast or multicast TFTP operations.
-   * - :ref:`efi-hash-protocol` 
+   * - :ref:`efi-hash-protocol`
      - Allows creating a hash of an arbitrary message digest using one or more hash algorithms.
-   * - :ref:`efi-hash-service-binding-protocol` 
+   * - :ref:`efi-hash-service-binding-protocol`
      - Used to locate hashing services support provided by a driver and create and destroy instances of the EFI Hash Protocol so that a multiple drivers can use the underlying hashing services.
-   * - :ref:`efi-sd-mmc-pass-thru-protocol` 
+   * - :ref:`efi-sd-mmc-pass-thru-protocol`
      - Protocol interface that allows SD/eMMC commands to be sent to an SD/eMMC controller.
 
 
@@ -1702,7 +1684,7 @@ Legacy option ROMs assume a PC-AT-like system architecture. Many of them include
 
 UEFI Driver Model design considerations:
 
-  \* Drivers should use well-defined protocols to interact with system hardware, system input devices, and systemoutput devices. 
+  \* Drivers should use well-defined protocols to interact with system hardware, system input devices, and systemoutput devices.
 
 
 .. _ambiguities-in-specification-and-workarounds-born-of-experience:
@@ -1729,7 +1711,7 @@ Driver Initialization
 The file for a driver image must be loaded from some type of media. This could include ROM, FLASH, hard drives, floppy drives, CD-ROM, or even a network connection. Once a driver image has been found, it can be loaded into system memory with the boot service :ref:`efi_boot_services-loadimage` . LoadImage() loads a PE/COFF formatted image into system memory. A handle is created for the driver, and a Loaded Image Protocol instance is placed on that handle. A handle that contains a Loaded Image Protocol instance is called an *Image Handle*. At this point, the driver has not been started. It is just sitting in memory waiting to be started. The figure below shows the state of an image handle for a driver after LoadImage() has been called.
 
 
-.. figure:: Images/Overview-8.png 
+.. figure:: Images/Overview-8.png
    :width: 65%
    :name: overview-driver-image-handle
 
@@ -1739,7 +1721,7 @@ The file for a driver image must be loaded from some type of media. This could i
 After a driver has been loaded with the boot service LoadImage(), it must be started with the boot service  :ref:`efi-boot-services-startimage`. This is true of all types of UEFI Applications and UEFI Drivers that can be loaded and started on an UEFI-compliant system. The entry point for a driver that follows the UEFI Driver Model must follow some strict rules. First, it is not allowed to touch any hardware. Instead, the driver is only allowed to install protocol instances onto its own *Image Handle*. A driver that follows the UEFI Driver Model is *required* to install an instance of the Driver Binding Protocol onto its own *Image Handle* . It may optionally install the Driver Configuration Protocol, the Driver Diagnostics Protocol, or the Component Name Protocol. In addition, if a driver wishes to be unloadable it may optionally update the Loaded Image Protocol ( :ref:`efi-loaded-image-protocol` ) to provide its own Unload()  :ref:`efi-loaded-image-protocol-unload` function. Finally, if a driver needs to perform any special operations when the boot service :ref:`efi-boot-services-exitbootservices` is called, it may optionally create an event with a notification function that is triggered when the boot service ExitBootServices() is called. An *Image Handle* that contains a Driver Binding Protocol instance is known as a *Driver Image Handle* .  :ref:`driver-image-handle` shows a possible configuration for the Image Handle from :numref:`overview-driver-image-handle` after the boot service StartImage() has been called.
 
 
-.. figure:: Images/Overview-9.png 
+.. figure:: Images/Overview-9.png
    :width: 75%
    :name: driver-image-handle
 
@@ -1756,7 +1738,7 @@ Drivers are not allowed to touch any hardware in the driver’s entry point. As 
 A platform can be viewed as a set of processors and a set of core chipset components that may produce one or more host buses. The following figure shows a platform with n processors (CPUs), and a set of core chipset components that produce m host bridges.
 
 
-.. figure:: Images/Overview-10.png 
+.. figure:: Images/Overview-10.png
    :width: 60%
    :name: host-bus-controller-1
 
@@ -1767,7 +1749,7 @@ Each host bridge is represented in UEFI as a device handle that contains a Devic
 
 
 .. figure:: Images/Overview-11.png
-   :width: 60% 
+   :width: 60%
    :name: pci-root-bridge-device-handle
 
    **PCI Root Bridge Device Handle**
@@ -1805,7 +1787,6 @@ Bus Drivers
 Bus drivers and device drivers are virtually identical from the UEFI Driver Model ’s point of view. The only difference is that a bus driver creates new device handles for the child controllers that the bus driver discovers on its bus. As a result, bus drivers are slightly more complex than device drivers, but this in turn simplifies the design and implementation of device drivers. There are two major types of bus drivers. The first creates handles for all child controllers on the first call to Start() . The other type allows the handles for the child controllers to be created across multiple calls to Start() . This second type of bus driver is very useful in supporting a rapid boot capability. It allows a few child handles or even one child handle to be created. On buses that take a long time to enumerate all of their children (e.g. SCSI), this can lead to a very large timesaving in booting a platform.  :ref:`connecting-bus-drivers` shows the tree st ructure of a bus controller before and after Start() is called. The dashed line coming into the bus controller node represents a link to the bus controller’s parent controller. If the bus controller is a Host Bus Controller , then it will not have a parent controller. Nodes A, B, C ,D, and E represent the child controllers of the bus controller.
 
 
-
 .. figure:: Images/Overview-13.png
    :name: connecting-bus-drivers
    :width: 75%
@@ -1817,7 +1798,6 @@ Bus drivers and device drivers are virtually identical from the UEFI Driver Mode
 A bus driver that supports creating one child on each call to Start() might choose to create child C first, and then child E, and then the remaining children A, B, and D. The Supported() , Start() , and Stop() functions of the Driver Binding Protocol are flexible enough to allow this type of behavior.
 
 A bus driver must install protocol interfaces onto every child handle that is creates. At a minimum, it must install a protocol interface that provides an I/O abstraction of the bus’s services to the child controllers. If the bus driver creates a child handle that represents a physical device, then the bus driver must also install a Device Path Protocol instance onto the child handle. A bus driver may optionally install a Bus Specific Driver Override Protocol onto each child handle. This protocol is used when drivers are connected to the child controllers. The boot service :ref:`efi-boot-services-connectcontroller`  uses architecturally defined precedence rules to choose the best set of drivers for a given controller. The Bus Specific Driver Override Protocol has higher precedence than a general driver search algorithm, and lower precedence than platform overrides. An example of a bus specific driver selection occurs with PCI. A PCI Bus Driver gives a driver stored in a PCI controller’s option ROM a higher precedence than drivers stored elsewhere in the platform.  :ref:`child-device-handle-with-a-bus-specific-override` shows an example child device handle that was created by the XYZ Bus Driver that supports a bus specific driver override mechanism.
-
 
 
 .. figure:: Images/Overview-14.png
@@ -1896,27 +1876,27 @@ Required Elements
 :ref:`required-uefi-implementation-elements` lists the required elements. Any system that is designed to conform to this specification must provide a complete implementation of all these elements. This means that all the required service functions and protocols must be present and the implementation must deliver the full semantics defined in the specification for all combinations of calls and parameters. Implementers of applications, drivers or operating system loaders that are designed to run on a broad range of systems conforming to the UEFI specification may assume that all such systems implement all the required elements.
 
 .. list-table:: Required UEFI Implementation Elements
-   :widths: 30 30  
-   :name: required-uefi-implementation-elements 
+   :widths: 30 30
+   :name: required-uefi-implementation-elements
    :class: longtable
 
    * - **Element**
      - **Description**
-   * -  :ref:`efi-system-table` 
+   * -  :ref:`efi-system-table`
      - Provides access to UEFI Boot Services, UEFI Runtime Services, consoles, firmware vendor information, and the system configuration tables.
-   * -  :ref:`efi-boot-services` 
+   * -  :ref:`efi-boot-services`
      - All functions defined as boot services.
-   * -  :ref:`efi-runtime-services` 
+   * -  :ref:`efi-runtime-services`
      - All functions defined as runtime services.
-   * - :ref:`efi-loaded-image-protocol` 
+   * - :ref:`efi-loaded-image-protocol`
      - Provides information on the image.
-   * - :ref:`efi-loaded-image-device-path-protocol` 
+   * - :ref:`efi-loaded-image-device-path-protocol`
      - Specifies the device path that was used when a PE/COFF image was loaded through the EFI Boot Service LoadImage().
-   * - :ref:`efi-device-path-protocol` 
+   * - :ref:`efi-device-path-protocol`
      - Provides the location of the device.
-   * -  :ref:`efi-decompress-protocol` 
+   * -  :ref:`efi-decompress-protocol`
      - Protocol interfaces to decompress an image that was compressed using the EFI Compression Algorithm.
-   * - :ref:`efi-device-path-utilities-protocol` 
+   * - :ref:`efi-device-path-utilities-protocol`
      - Protocol interfaces to create and manipulate UEFI device paths and UEFI device path nodes.
 
 
@@ -1935,11 +1915,11 @@ There are a number of elements that can be added or removed depending on the spe
 
   4. If a platform includes a pointer device as part of its console support, :ref:`efi-simple-pointer-protocol` must be implemented.
 
-  5. If a platform includes the ability to boot from a disk device, then :ref:`efi-block-io-protocol`, :ref:`efi-disk-io-protocol`, :ref:`efi-simple-file-system-protocol`, and :ref:`efi-unicode-collation-protocol-protocols-string-services` are required. In addition, partition support for MBR, GPT, and El Torito must be implemented. For disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set :ref:`efi-storage-security-command-protocol` is also required. An external driver may produce the Block I/O Protocol and the :ref:`efi-storage-security-command-protocol` . All other protocols required to boot from a disk device must be carried as part of the platform. 
+  5. If a platform includes the ability to boot from a disk device, then :ref:`efi-block-io-protocol`, :ref:`efi-disk-io-protocol`, :ref:`efi-simple-file-system-protocol`, and :ref:`efi-unicode-collation-protocol-protocols-string-services` are required. In addition, partition support for MBR, GPT, and El Torito must be implemented. For disk devices supporting the security commands of the SPC-4 or ATA8-ACS command set :ref:`efi-storage-security-command-protocol` is also required. An external driver may produce the Block I/O Protocol and the :ref:`efi-storage-security-command-protocol` . All other protocols required to boot from a disk device must be carried as part of the platform.
 
   6. If a platform includes the ability to perform a TFTP-based boot from a network device, then  :ref:`efi-pxe-base-code-protocol` is required. The platform must be prepared to produce this protocol on any of :ref:`efi-network-interface-identifier-protocol` (UNDI), :ref:`efi-simple-network-protocol`, or  :ref:`efi-managed-network-protocol` . If a platform includes the ability to validate a boot image received through a network device, it is also required that image verification be supported, including SetupMode equal zero and the boot image hash or a verification certificate corresponding to the image exist in the 'db' variable and not in the 'dbx' variable. An external driver may produce the UNDI interface. All other protocols required to boot from a network device must be carried by the platform.
 
-  7. If a platform supports UEFI general purpose network applications, then the :ref:`efi-managed-network-protocol`, :ref:`efi-managed-network-service-binding-protocol`, :ref:`efi-arp-protocol`, :ref:`efi-arp-service-binding-protocol`, :ref:`efi-dhcp4-protocol`, :ref:`efi-dhcp4-service-binding-protocol`, :ref:`efi-tcp4-protocol`, :ref:`efi-tcp4-service-binding-protocol`, :ref:`efi-ip4-config2-protocol`, :ref:`efi-ip4-service-binding-protocol`,  :ref:`efi-ip4-config2-protocol`, :ref:`efi-udp4-protocol`, and :ref:`efi-udp4-service-binding-protocol` are required. If additional IPv6 support is needed for the platform, then :ref:`efi-dhcp6-protocol`, :ref:`efi-dhcp6-service-binding-protocol`, :ref:`efi-tcp6-protocol`, :ref:`efi-tcp6-service-binding-protocol`, :ref:`efi-ip6-protocol`, :ref:`efi-ip6-service-binding-protocol` , :ref:`efi-ip6-config-protocol` :ref:`efi-udp6-protocol` . :ref:`efi-udp6-service-binding-protocol` are additionally required. If the network application requires DNS capability, :ref:`efi-dns4-service-binding-protocol` and  :ref:`efi-dns4-protocol` are required for the IPv4 stack.  :ref:`efi-dns6-service-binding-protocol` and  :ref:`efi-dns6-protocol` are required for the IPv6 stack. If the network environment requires TLS feature, :ref:`efi-tls-service-binding-protocol`, :ref:`efi-tls-protocol` . :ref:`efi-tls-configuration-protocol` are required. If the network environment requires IPSEC feature, :ref:`efi-ipsec-config-protocol` and :ref:`efi-ipsec2-protocol` are required. If the network environment requires VLAN features, :ref:`efi_vlan_config_protocol` is required. 
+  7. If a platform supports UEFI general purpose network applications, then the :ref:`efi-managed-network-protocol`, :ref:`efi-managed-network-service-binding-protocol`, :ref:`efi-arp-protocol`, :ref:`efi-arp-service-binding-protocol`, :ref:`efi-dhcp4-protocol`, :ref:`efi-dhcp4-service-binding-protocol`, :ref:`efi-tcp4-protocol`, :ref:`efi-tcp4-service-binding-protocol`, :ref:`efi-ip4-config2-protocol`, :ref:`efi-ip4-service-binding-protocol`,  :ref:`efi-ip4-config2-protocol`, :ref:`efi-udp4-protocol`, and :ref:`efi-udp4-service-binding-protocol` are required. If additional IPv6 support is needed for the platform, then :ref:`efi-dhcp6-protocol`, :ref:`efi-dhcp6-service-binding-protocol`, :ref:`efi-tcp6-protocol`, :ref:`efi-tcp6-service-binding-protocol`, :ref:`efi-ip6-protocol`, :ref:`efi-ip6-service-binding-protocol` , :ref:`efi-ip6-config-protocol` :ref:`efi-udp6-protocol` . :ref:`efi-udp6-service-binding-protocol` are additionally required. If the network application requires DNS capability, :ref:`efi-dns4-service-binding-protocol` and  :ref:`efi-dns4-protocol` are required for the IPv4 stack.  :ref:`efi-dns6-service-binding-protocol` and  :ref:`efi-dns6-protocol` are required for the IPv6 stack. If the network environment requires TLS feature, :ref:`efi-tls-service-binding-protocol`, :ref:`efi-tls-protocol` . :ref:`efi-tls-configuration-protocol` are required. If the network environment requires IPSEC feature, :ref:`efi-ipsec-config-protocol` and :ref:`efi-ipsec2-protocol` are required. If the network environment requires VLAN features, :ref:`efi_vlan_config_protocol` is required.
 
   8. If a platform includes a byte-stream device such as a UART, then the  :ref:`efi-serial-io-protocol`  must be implemented.
 
@@ -1981,7 +1961,7 @@ There are a number of elements that can be added or removed depending on the spe
 
   27. If a platform permits the installation of Load Option Variables, (Boot####, or Driver####, or SysPrep####), the platform must support and recognize all defined values for Attributes within the variable and report these capabilities in BootOptionSupport. If a platform supports installation of Load Option Variables of type Driver####, all installed Driver#### variables must be processed and the indicated driver loaded and initialized during every boot. And all installed SysPrep#### options must be processed prior to processing Boot#### options.
 
-  28. If the platform supports UEFI secure boot as described in :ref:`secure-boot-and-driver-signing`, the platform must provide the PKCS verification functions described in :ref:`pkcs7-verify-protocol` . 
+  28. If the platform supports UEFI secure boot as described in :ref:`secure-boot-and-driver-signing`, the platform must provide the PKCS verification functions described in :ref:`pkcs7-verify-protocol` .
 
   29. If a platform includes an I/O subsystem that utilizes SD or eMMC command packets, then the  :ref:`efi-sd-mmc-pass-thru-protocol`  must be implemented.
 
@@ -1999,8 +1979,7 @@ There are a number of elements that can be added or removed depending on the spe
 
   36. RISC-V platform firmware must implement the RISCV_EFI_BOOT_PROTOCOL. OS loaders should use the RISCV_EFI_BOOT_PROTOCOL.GetBootHartId() to obtain the boot hart ID. The boot hart ID information provided by either SMBIOS or Device Tree is to be ignored by OS loaders. See “Links to UEFI Specification-Related Document” on https://uefi.org/uefi under the heading "RISC-V EFI Boot Protocol."
 
-.. note::
-   Some of the required protocol instances are created by the corresponding Service Binding Protocol. For example, EFI_IP4_PROTOCOL is created by EFI_IP4_SERVICE_BINDING_PROTOCOL. Please refer to the corresponding sections of Service Binding Protocol for the details.
+.. note:: Some of the required protocol instances are created by the corresponding Service Binding Protocol. For example, EFI_IP4_PROTOCOL is created by EFI_IP4_SERVICE_BINDING_PROTOCOL. Please refer to the corresponding sections of Service Binding Protocol for the details.
 
 
 .. _driver-specific-elements:
@@ -2018,7 +1997,7 @@ The following list includes possible driver features, and the UEFI elements that
 
 #. If a driver requires diagnostics, the :ref:`efi-driver-diagnostics2-protocol-protocols-uefi-driver-model`  must be implemented. In order to support low boot times, limit diagnostics during normal boots. Time consuming diagnostics should be deferred until the :ref:`efi-driver-diagnostics2-protocol-protocols-uefi-driver-model`  is invoked.
 
-#. If a bus supports devices that are able to provide containers for drivers (e.g. option ROMs), then the bus driver for that bus type must implement the :ref:`efi-bus-specific-driver-override-protocol-protocols-uefi-driver-model` . 
+#. If a bus supports devices that are able to provide containers for drivers (e.g. option ROMs), then the bus driver for that bus type must implement the :ref:`efi-bus-specific-driver-override-protocol-protocols-uefi-driver-model` .
 
 #. If a driver is written for a console output device, then the :ref:`efi-simple-text-output-protocol`  must be implemented.
 

@@ -2,9 +2,9 @@
 .. _protocols-console-support:
 
 Protocols — Console Support
-============================
+===========================
 
-This section explores console support protocols, including SimpleText Input, Simple Text Output, Simple Pointer, Serial IO, andGraphics Output protocols.
+This section explores console support protocols, including SimpleText Input, Simple Text Output, Simple Pointer, Serial IO, and Graphics Output protocols.
 
 .. _console-io-protocol:
 
@@ -31,7 +31,6 @@ ConsoleIn Definition
 ####################
 
 The *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* defines an input stream that contains Unicode characters and required EFI scan codes. Only the control characters defined in :ref:`supported-unicode-control-characters` have meaning in the Unicode input or output streams. The control characters are defined to be characters U+0000 through U+001F. The input stream does not support any software flow control.
-
 
 
 .. list-table:: Supported Unicode Control Characters
@@ -61,8 +60,7 @@ The *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* defines an input stream that contains Unico
 
 The input stream supports Scan Codes in addition to Unicode characters. If the Scan Code is set to 0x00 then the Unicode character is valid and should be used. If the Scan Code is set to a non-0x00 value it represents a special key as defined by the Table :ref:`efi-scan-codes-for-efi-simple-text-input-protocol`.
 
-.. note:: 
-   duplicate table removed for EFI Scan Codes for EFI_SIMPLE_TEXT_INPUT_PROTOCOL. See more detailed version of this table in appendix B (references now direct to that one).
+.. note:: Duplicate table removed for EFI Scan Codes for EFI_SIMPLE_TEXT_INPUT_PROTOCOL. See more detailed version of this table in appendix B (references now direct to that one).
 
 
 .. _simple-text-input-ex-protocol:
@@ -70,7 +68,7 @@ The input stream supports Scan Codes in addition to Unicode characters. If the S
 Simple Text Input Ex Protocol
 -----------------------------
 
-The Simple Text Input Ex protocol defines an extension to the Simple Text Input protocol which enables various new capabilities describes in this section. 
+The Simple Text Input Ex protocol defines an extension to the Simple Text Input protocol which enables various new capabilities describes in this section.
 
 
 .. _efi-simple-text-input-ex-protocol:
@@ -80,7 +78,7 @@ EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL
 
 **Summary**
 
-This protocol is used to obtain input from the *ConsoleIn* device. The EFI specification requires that the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* supports the same languages as the corresponding *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.* 
+This protocol is used to obtain input from the *ConsoleIn* device. The EFI specification requires that the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* supports the same languages as the corresponding *EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.*
 
 
 **GUID**
@@ -108,22 +106,22 @@ This protocol is used to obtain input from the *ConsoleIn* device. The EFI speci
 
 **Parameters**
 
-Reset 
-  Reset the *ConsoleIn* device. See *Reset().* 
+Reset
+  Reset the *ConsoleIn* device. See *Reset().*
 
-ReadKeyStrokeEx 
+ReadKeyStrokeEx
   Returns the next input character. See *ReadKeyStrokeEx()*.
 
-WaitForKeyEx 
-  Event to use with *WaitForEvent()* to wait for a key to be available. An Event will only be triggered if *KeyData.Key* has information contained within it. 
+WaitForKeyEx
+  Event to use with *WaitForEvent()* to wait for a key to be available. An Event will only be triggered if *KeyData.Key* has information contained within it.
 
-SetState 
+SetState
   Set the *EFI_KEY_TOGGLE_STATE* state settings for the input device.
 
-RegisterKeyNotify 
+RegisterKeyNotify
   Register a notification function to be called when a given key sequence is hit.
 
-UnregisterKeyNotify 
+UnregisterKeyNotify
   Removes a specific notification function.
 
 
@@ -143,8 +141,8 @@ Resets the input device hardware.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_INPUT_RESET_EX) (
@@ -154,20 +152,20 @@ Resets the input device hardware.
 
 **Parameters**
 
-This 
+This
   A pointer to the *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* instance. Type *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* is defined in this section.
 
-ExtendedVerification 
+ExtendedVerification
   Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
 
 
 **Description**
 
-The *Reset()* function resets the input device hardware. 
+The *Reset()* function resets the input device hardware.
 
-The implementation of Reset is required to clear the contents of any input queues resident in memory used for buffering keystroke data and put the input stream in a known empty state. 
+The implementation of Reset is required to clear the contents of any input queues resident in memory used for buffering keystroke data and put the input stream in a known empty state.
 
-As part of initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the *ExtendedVerification* flag is *TRUE* the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
+As part of initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the *ExtendedVerification* flag is *TRUE* the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible.
 
 The hardware verification process is not defined by this specification and is left up to the platform firmware or driver to implement.
 
@@ -205,7 +203,7 @@ Reads the next keystroke from the input device.
 
 **Parameters**
 
-This 
+This
   A pointer to the *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* instance. Type *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* is defined in this section.
 
 KeyData
@@ -225,10 +223,10 @@ KeyData
    } EFI_KEY_DATA
 
 
-Key 
+Key
  The EFI scan code and Unicode value returned from the input device.
 
-KeyState 
+KeyState
  The current state of various toggled attributes as well as input modifier values.
 
  .. code-block::
@@ -246,14 +244,13 @@ KeyState
    } EFI_KEY_STATE;
 
 
-
-KeyShiftState 
+KeyShiftState
  Reflects the currently pressed shift modifiers for the input device. The returned value is valid only if the high order bit has been set.
 
-KeyToggleState 
+KeyToggleState
  Reflects the current internal state of various toggled attributes. The returned value is valid only if the high order bit has been set.
 
-.. code-block:: 
+.. code-block::
 
    #define EFI_SHIFT_STATE_VALID          0x80000000
    #define EFI_RIGHT_SHIFT_PRESSED        0x00000001
@@ -317,22 +314,22 @@ EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.SetState()
 Set certain state for the input device.
 
 **Prototype**
-  
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI \*EFI_SET_STATE) (  
-    IN EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL         *This,  
-    IN EFI_KEY_TOGGLE_STATE                      *KeyToggleState  
+
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI \*EFI_SET_STATE) (
+    IN EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL         *This,
+    IN EFI_KEY_TOGGLE_STATE                      *KeyToggleState
     );
-  
+
 **Parameters**
 
-This 
+This
   A pointer to the *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* instance. Type *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* is defined in this section.
 
-KeyToggleState 
+KeyToggleState
   Pointer to the *EFI_KEY_TOGGLE_STATE* to set the state for the input device. Type *EFI_KEY_TOGGLE_STATE* is defined in "Related Definitions" for *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.ReadKeyStrokeEx()* , above.
 
   The SetState() function allows the input device hardware to have state settings adjusted. By calling the SetState() function with the *EFI_KEY_STATE_EXPOSED* bit active in the *KeyToggleState* parameter, this will enable the *ReadKeyStrokeEx* function to return incomplete keystrokes such as the holding down of certain keys which are expressed as a part of KeyState when there is no Key data.
@@ -372,15 +369,15 @@ Register a notification function for a particular keystroke for the input device
     IN EFI_KEY_DATA                                 *KeyData,
     IN EFI_KEY_NOTIFY_FUNCTION                      KeyNotificationFunction,
     OUT VOID                                        **NotifyHandle
-    );  
+    );
 
 **Parameters**
 
-*This* 
+*This*
 
 A pointer to the *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* instance. Type *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* is defined in this section.
 
-*KeyData* 
+*KeyData*
 
 A pointer to a buffer that is filled in with the keystroke information for the key that was pressed. If KeyData.Key, KeyData.KeyState.KeyToggleState and KeyData.KeyState.KeyShiftState are 0, then any incomplete keystroke will trigger a notification of the KeyNotificationFunction.
 
@@ -388,7 +385,7 @@ A pointer to a buffer that is filled in with the keystroke information for the k
 
 Points to the function to be called when the key sequence is typed specified by *KeyData* . This notification function should be called at <= *TPL_CALLBACK.* See *EFI_KEY_NOTIFY_FUNCTION* below.
 
-*NotifyHandle* 
+*NotifyHandle*
 
 Points to the unique handle assigned to the registered notification.
 
@@ -399,7 +396,7 @@ The *RegisterKeystrokeNotify()* function registers a function which will be call
 **Related Definitions**
 
 .. code-block::
-  
+
    //******************************************************
    // EFI_KEY_NOTIFY
    //******************************************************
@@ -408,7 +405,7 @@ The *RegisterKeystrokeNotify()* function registers a function which will be call
    (EFIAPI \*EFI_KEY_NOTIFY_FUNCTION) (
     IN EFI_KEY_DATA                          *KeyData
     );
-  
+
 
 **Status Codes Returned**
 
@@ -418,7 +415,7 @@ The *RegisterKeystrokeNotify()* function registers a function which will be call
 
    * - EFI_SUCCESS
      - Key notify was registered successfully.
-   * - EFI_OUT_OF_RESOURCES 
+   * - EFI_OUT_OF_RESOURCES
      - Unable to allocate necessary data structures.
 
 
@@ -434,20 +431,20 @@ Remove the notification that was previously registered.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_UNREGISTER_KEYSTROKE_NOTIFY) (  
-    IN EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL *This,  
-    IN VOID                              *NotificationHandle 
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_UNREGISTER_KEYSTROKE_NOTIFY) (
+    IN EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL *This,
+    IN VOID                              *NotificationHandle
     );
- 
+
  **Parameters**
 
-This 
+This
   A pointer to the *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* instance. Type *EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL* is defined in this section.
 
-NotificationHandle 
+NotificationHandle
   The handle of the notification function being unregistered.
 
 **Description**
@@ -460,7 +457,7 @@ The *UnregisterKeystrokeNotify()* function removes the notification which was pr
 .. list-table::
    :widths: 35 70
    :class: longtable
-  
+
    * - EFI_SUCCESS
      - Key notify was unregistered successfully.
    * - EFI_INVALID_PARAMETER
@@ -508,13 +505,13 @@ This protocol is used to obtain input from the ConsoleIn device. The EFI specifi
 
 **Parameters**
 
-Reset 
+Reset
   Reset the ConsoleIn device, :ref:`efi-simple-text-input-protocol-reset` .
 
-ReadKeyStroke 
+ReadKeyStroke
   Returns the next input character, :ref:`efi-simple-text-input-protocol-readkeystroke` .
 
-WaitForKey 
+WaitForKey
   Event to use with :ref:`efi-boot-services-waitforevent`  to wait for a key to be available.
 
 
@@ -536,35 +533,35 @@ Resets the input device hardware.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_INPUT_RESET) (  
-    IN EFI_SIMPLE_TEXT_INPUT_PROTOCOL                 *This,  
-    IN BOOLEAN                                        ExtendedVerification  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_INPUT_RESET) (
+    IN EFI_SIMPLE_TEXT_INPUT_PROTOCOL                 *This,
+    IN BOOLEAN                                        ExtendedVerification
     );
-  
+
 
 **Parameters**
 
 This
-  A pointer to the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* instance. Type EFI_SIMPLE_TEXT_INPUT_PROTOCOL is defined in  :ref:`efi-simple-text-input-protocol`   
+  A pointer to the *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* instance. Type EFI_SIMPLE_TEXT_INPUT_PROTOCOL is defined in  :ref:`efi-simple-text-input-protocol`
 
 
 ExtendedVerification
-  Indicates that the driver may perform a more exhaustive verification operation of the device during reset. 
+  Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
 
 
 **Description**
 
-The Reset() function resets the input device hardware. 
+The Reset() function resets the input device hardware.
 
-The implementation of Reset is required to clear the contents of any input queues resident in memory used for buffering keystroke data and put the input stream in a known empty state. 
+The implementation of Reset is required to clear the contents of any input queues resident in memory used for buffering keystroke data and put the input stream in a known empty state.
 
-As part of initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the ExtendedVerification flag is **TRUE** the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
+As part of initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the ExtendedVerification flag is **TRUE** the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible.
 
 The hardware verification process is not defined by this specification and is left up to the platform firmware or driver to implement.
- 
+
 
 **Status Codes Returned**
 
@@ -592,20 +589,20 @@ Reads the next keystroke from the input device.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI \*EFI_INPUT_READ_KEY) (  
-    IN EFI_SIMPLE_TEXT_INPUT_PROTOCOL              *This,  
-    OUT EFI_INPUT_KEY                              *Key 
+
+   typedef
+   EFI_STATUS
+   (EFIAPI \*EFI_INPUT_READ_KEY) (
+    IN EFI_SIMPLE_TEXT_INPUT_PROTOCOL              *This,
+    OUT EFI_INPUT_KEY                              *Key
     );
 
 **Parameters**
 
-This 
+This
   A pointer to the EFI_SIMPLE_TEXT_INPUT_PROTOCOL instance. Type EFI_SIMPLE_TEXT_INPUT_PROTOCOL is defined in :ref:`efi-simple-text-input-protocol`
 
-Key 
+Key
   A pointer to a buffer that is filled in with the keystroke information for the key that was pressed. Type EFI_INPUT_KEY is defined in "Related Definitions" below.
 
 
@@ -699,31 +696,31 @@ This protocol is used to control text-based output devices.
 Reset
   Reset the ConsoleOut device. :ref:`efi-simple-text-output-protocol-reset`.
 
-OutputString 
+OutputString
   Displays the string on the device at the current cursor location. See OutputString() :ref:`efi-simple-text-output-protocol-outputstring` .
 
-TestString 
+TestString
   Tests to see if the ConsoleOut device supports this string. See TestString() :ref:`efi-simple-text-output-protocol-TestString` .
 
-QueryMode 
+QueryMode
   Queries information concerning the output device’s supported text mode. See QueryMode() :ref:`efi-simple-text-output-protocol-QueryMode` .
 
-SetMode 
+SetMode
   Sets the current mode of the output device. :ref:`efi-simple-text-output-protocol-SetMode`  .
 
-SetAttribute 
+SetAttribute
   Sets the foreground and background color of the text that is output. :ref:`efi-simple-text-output-protocol-SetAttribute` .
 
-ClearScreen 
+ClearScreen
   Clears the screen with the currently set background color. See ClearScreen() :ref:`efi-simple-text-output-protocol-clearscreen`.
 
-SetCursorPosition 
+SetCursorPosition
   Sets the current cursor position. See SetCursorPosition() :ref:`efi-simple-text-output-protocol-SetCursorPosition` .
 
-EnableCursor 
+EnableCursor
   Turns the visibility of the cursor on/off. See EnableCursor() :ref:`efi-simple-text-output-protocol-EnableCursor` .
 
-Mode 
+Mode
   Pointer to SIMPLE_TEXT_OUTPUT_MODE data. Type SIMPLE_TEXT_OUTPUT_MODE is defined in "Related Definitions" below.
 
 
@@ -732,27 +729,26 @@ The following data values in the SIMPLE_TEXT_OUTPUT_MODE interface are read-only
 MaxMode
   The number of modes supported by QueryMode() and SetMode().
 
-Mode 
+Mode
   The text mode of the output device(s).
 
-Attribute 
+Attribute
   The current character output attribute.
 
-CursorColumn 
+CursorColumn
   The cursor’s column.
 
-CursorRow 
+CursorRow
   The cursor’s row.
 
-CursorVisible 
+CursorVisible
   The cursor is currently visible or not.
-
 
 
 **Related Definitions**
 
 .. code-block::
-  
+
    //******************************************************
    // SIMPLE_TEXT_OUTPUT_MODE
    //******************************************************
@@ -788,14 +784,14 @@ Resets the text output device hardware.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI \*EFI_TEXT_RESET) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL       *This,  
-    IN BOOLEAN                               ExtendedVerification  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI \*EFI_TEXT_RESET) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL       *This,
+    IN BOOLEAN                               ExtendedVerification
     );
-  
+
 
 **Parameters**
 
@@ -839,28 +835,28 @@ Writes a string to the output device.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TEXT_STRING) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL    *This,  
-    IN CHAR16                             *String  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TEXT_STRING) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL    *This,
+    IN CHAR16                             *String
     );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol` .
 
-String 
+String
   The Null-terminated string to be displayed on the output device(s). All output devices must also support the Unicode drawing character codes defined in "Related Definitions."
 
- 
+
 **Related Definitions**
 
 .. code-block::
-  
+
    //******************************************************
    // UNICODE DRAWING CHARACTERS
    //******************************************************
@@ -942,8 +938,6 @@ String
 The OutputString() :ref:`efi-simple-text-output-protocol-outputstring` function writes a string to the output device. This is the most basic output mechanism on an output device. The String is displayed at the current cursor location on the output device(s) and the cursor is advanced according to the rules listed in  :ref:`efi-cursor-location-advance-rules` .
 
 
-
-
 .. list-table:: EFI Cursor Location/Advance Rules
    :name: efi-cursor-location-advance-rules
    :widths: 5 5 30
@@ -1002,17 +996,17 @@ target device.
 
 .. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TEXT_TEST_STRING) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL       *This,  
-    IN CHAR16                                *String  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TEXT_TEST_STRING) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL       *This,
+    IN CHAR16                                *String
     );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol`.
 
 String
@@ -1050,27 +1044,27 @@ Returns information for an available text mode that the output
 device(s) supports.
 
 **Prototype**
- 
+
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TEXT_QUERY_MODE) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL          *This,  
-    IN UINTN                                    ModeNumber,  
-    OUT UINTN                                   *Columns,  
-    OUT UINTN                                   *Rows  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TEXT_QUERY_MODE) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL          *This,
+    IN UINTN                                    ModeNumber,
+    OUT UINTN                                   *Columns,
+    OUT UINTN                                   *Rows
     );
-  
+
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-simple-text-output-protocol`  instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of  :ref:`simple-text-output-protocol`.
 
-ModeNumber 
-  The mode number to return information on. 
+ModeNumber
+  The mode number to return information on.
 
-Columns, Rows 
+Columns, Rows
   Returns the geometry of the text output device for the request ModeNumber.
 
 
@@ -1108,14 +1102,14 @@ Sets the output device(s) to a specified mode.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (* EFIAPI EFI_TEXT_SET_MODE) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL          *This,  
-    IN UINTN                                    ModeNumber  
+
+   typedef
+   EFI_STATUS
+   (* EFIAPI EFI_TEXT_SET_MODE) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL          *This,
+    IN UINTN                                    ModeNumber
     );
-  
+
 **Parameters**
 
 This
@@ -1156,73 +1150,73 @@ Sets the background and foreground colors for the OutputString(), :ref:`efi-simp
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TEXT_SET_ATTRIBUTE) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL        *This,  
-    IN UINTN                                  Attribute  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TEXT_SET_ATTRIBUTE) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL        *This,
+    IN UINTN                                  Attribute
     );
 
 
 **Parameters**
 
-This 
-  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined inthe "Related Definitions" :ref:`simple-text-output-protocol` .
+This
+  A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" :ref:`simple-text-output-protocol` .
 
-Attribute 
+Attribute
   The attribute to set. Bits 0..3 are the foreground color, and bits 4..6 are the background color. All other bits are reserved. See "Related Definitions" below.
 
 
 **Related Definitions**
 
 .. code-block::
-  
+
     //*******************************************************
-    // Attributes  
+    // Attributes
     //*******************************************************
-    #define EFI_BLACK                              0x00  
-    #define EFI_BLUE                               0x01  
-    #define EFI_GREEN                              0x02  
-    #define EFI_CYAN                               0x03  
-    #define EFI_RED                                0x04  
-    #define EFI_MAGENTA                            0x05  
-    #define EFI_BROWN                              0x06  
-    #define EFI_LIGHTGRAY                          0x07  
-    #define EFI_BRIGHT                             0x08  
-    #define EFI_DARKGRAY(EFI_BLACK \| EFI_BRIGHT)  0x08  
-    #define EFI_LIGHTBLUE                          0x09  
-    #define EFI_LIGHTGREEN                         0x0A  
-    #define EFI_LIGHTCYAN                          0x0B  
-    #define EFI_LIGHTRED                           0x0C  
-    #define EFI_LIGHTMAGENTA                       0x0D  
-    #define EFI_YELLOW                             0x0E  
-    #define EFI_WHITE                              0x0F  
+    #define EFI_BLACK                              0x00
+    #define EFI_BLUE                               0x01
+    #define EFI_GREEN                              0x02
+    #define EFI_CYAN                               0x03
+    #define EFI_RED                                0x04
+    #define EFI_MAGENTA                            0x05
+    #define EFI_BROWN                              0x06
+    #define EFI_LIGHTGRAY                          0x07
+    #define EFI_BRIGHT                             0x08
+    #define EFI_DARKGRAY(EFI_BLACK \| EFI_BRIGHT)  0x08
+    #define EFI_LIGHTBLUE                          0x09
+    #define EFI_LIGHTGREEN                         0x0A
+    #define EFI_LIGHTCYAN                          0x0B
+    #define EFI_LIGHTRED                           0x0C
+    #define EFI_LIGHTMAGENTA                       0x0D
+    #define EFI_YELLOW                             0x0E
+    #define EFI_WHITE                              0x0F
 
 
-    #define EFI_BACKGROUND_BLACK                   0x00  
-    #define EFI_BACKGROUND_BLUE                    0x10  
-    #define EFI_BACKGROUND_GREEN                   0x20  
-    #define EFI_BACKGROUND_CYAN                    0x30  
-    #define EFI_BACKGROUND_RED                     0x40  
-    #define EFI_BACKGROUND_MAGENTA                 0x50  
-    #define EFI_BACKGROUND_BROWN                   0x60  
-    #define EFI_BACKGROUND_LIGHTGRAY               0x70  
-    //  
-    // Macro to accept color values in their raw form to create  
-    // a value that represents both a foreground and background  
-    // color in a single byte.  
-    // For Foreground, and EFI_\* value is valid from EFI_BLACK(0x00)  
-    // to EFI_WHITE (0x0F).  
-    // For Background, only EFI_BLACK, EFI_BLUE, EFI_GREEN,  
-    // EFI_CYAN, EFI_RED, EFI_MAGENTA, EFI_BROWN, and EFI_LIGHTGRAY  
-    // are acceptable.  
-    //  
-    // Do not use EFI_BACKGROUND_xxx values with this macro.  
-    //#define EFI_TEXT_ATTR(Foreground,Background) \  
+    #define EFI_BACKGROUND_BLACK                   0x00
+    #define EFI_BACKGROUND_BLUE                    0x10
+    #define EFI_BACKGROUND_GREEN                   0x20
+    #define EFI_BACKGROUND_CYAN                    0x30
+    #define EFI_BACKGROUND_RED                     0x40
+    #define EFI_BACKGROUND_MAGENTA                 0x50
+    #define EFI_BACKGROUND_BROWN                   0x60
+    #define EFI_BACKGROUND_LIGHTGRAY               0x70
+    //
+    // Macro to accept color values in their raw form to create
+    // a value that represents both a foreground and background
+    // color in a single byte.
+    // For Foreground, and EFI_\* value is valid from EFI_BLACK(0x00)
+    // to EFI_WHITE (0x0F).
+    // For Background, only EFI_BLACK, EFI_BLUE, EFI_GREEN,
+    // EFI_CYAN, EFI_RED, EFI_MAGENTA, EFI_BROWN, and EFI_LIGHTGRAY
+    // are acceptable.
+    //
+    // Do not use EFI_BACKGROUND_xxx values with this macro.
+    //#define EFI_TEXT_ATTR(Foreground,Background) \
     ((Foreground) | ((Background) << 4))
-  
+
 
 **Description**
 
@@ -1257,16 +1251,16 @@ Clears the output device(s) display to the currently selected background color.
 **Prototype**
 
 .. code-block::
-  
-   typedef   
-   EFI_STATUS  
-   (EFIAPI \*EFI_TEXT_CLEAR_SCREEN) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL             *This  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI \*EFI_TEXT_CLEAR_SCREEN) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL             *This
     );
 
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of  :ref:`simple-text-output-protocol`.
 
 
@@ -1303,21 +1297,21 @@ Sets the current coordinates of the cursor position.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TEXT_SET_CURSOR_POSITION) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL             *This,  
-    IN UINTN                                       Column,  
-    IN UINTN                                       Row  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TEXT_SET_CURSOR_POSITION) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL             *This,
+    IN UINTN                                       Column,
+    IN UINTN                                       Row
     );
-  
+
 **Parameters**
 
 This
   A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol` .
 
-Column, Row 
+Column, Row
   The position to set the cursor to. Must greater than or equal to zero and less than the number of columns and rows returned by :ref:`efi-simple-text-output-protocol-querymode` .
 
 
@@ -1351,15 +1345,15 @@ Makes the cursor visible or invisible.
 
 
 **Prototype**
- 
+
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TEXT_ENABLE_CURSOR) (  
-    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL             *This,  
-    IN BOOLEAN                                     Visible  
-    );  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TEXT_ENABLE_CURSOR) (
+    IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL             *This,
+    IN BOOLEAN                                     Visible
+    );
 
 
 **Parameters**
@@ -1367,7 +1361,7 @@ Makes the cursor visible or invisible.
 This
   A pointer to the :ref:`efi-simple-text-output-protocol` instance. Type EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL is defined in the "Related Definitions" of :ref:`simple-text-output-protocol` .
 
-Visible 
+Visible
   If **TRUE**, the cursor is set to be visible. If **FALSE**, the cursor is set to be invisible.
 
 
@@ -1437,21 +1431,20 @@ Provides services that allow information about a pointer device to be retrieved.
 Reset
   Resets the pointer device. :ref:`efi-simple-pointer-protocol-reset` function description.
 
-GetState 
+GetState
   Retrieves the current state of the pointer device, :ref:`efi-simple-pointer-protocol-getstate` function description.
 
-WaitForInput 
+WaitForInput
   Event to use with :ref:`efi-boot-services-waitforevent`  to wait for input from the pointer device.
 
-Mode 
+Mode
   Pointer to *EFI_SIMPLE_POINTER_MODE* data. The type *EFI_SIMPLE_POINTER_MODE* is defined in "Related Definitions" below.
-
 
 
 **Related Definitions**
 
 .. code-block::
-  
+
    //******************************************************
    // EFI_SIMPLE_POINTER_MODE
    //******************************************************
@@ -1463,22 +1456,22 @@ Mode
     BOOLEAN                   RightButton;
    } EFI_SIMPLE_POINTER_MODE;
 
-  
+
 The following data values in the EFI_SIMPLE_POINTER_MODE interface are read-only and are changed by using the appropriate interface functions:
 
-ResolutionX 
+ResolutionX
  The resolution of the pointer device on the x-axis in counts/mm. If 0, then the pointer device does not support an x-axis.
 
-ResolutionY 
+ResolutionY
  The resolution of the pointer device on the y-axis in counts/mm. If 0, then the pointer device does not support a y-axis.
 
-ResolutionZ 
+ResolutionZ
  The resolution of the pointer device on the z-axis in counts/mm. If 0, then the pointer device does not support a z-axis.
 
-LeftButton 
+LeftButton
  **TRUE** if a left button is present on the pointer device. Otherwise **FALSE**.
 
-RightButton 
+RightButton
  **TRUE** if a right button is present on the pointer device. Otherwise **FALSE**.
 
 
@@ -1501,14 +1494,14 @@ Resets the pointer device hardware.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_SIMPLE_POINTER_RESET) (  
-    IN EFI_SIMPLE_POINTER_PROTOCOL              *This,  
-    IN BOOLEAN                                  ExtendedVerification  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_SIMPLE_POINTER_RESET) (
+    IN EFI_SIMPLE_POINTER_PROTOCOL              *This,
+    IN BOOLEAN                                  ExtendedVerification
     );
- 
+
 
 **Parameters**
 
@@ -1549,30 +1542,29 @@ Retrieves the current state of a pointer device.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_SIMPLE_POINTER_GET_STATE)  
-    IN EFI_SIMPLE_POINTER_PROTOCOL              *This,  
-    OUT EFI_SIMPLE_POINTER_STATE                *State  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_SIMPLE_POINTER_GET_STATE)
+    IN EFI_SIMPLE_POINTER_PROTOCOL              *This,
+    OUT EFI_SIMPLE_POINTER_STATE                *State
     );
-  
+
 
 **Parameters**
 
-This 
+This
   A pointer to the EFI_SIMPLE_POINTER_PROTOCOL instance. Type EFI_SIMPLE_POINTER_PROTOCOL is defined in is defined in the "Related Definitions" of :ref:`simple-pointer-protocol`
 
 
-
-State 
+State
   A pointer to the state information on the pointer device. Type EFI_SIMPLE_POINTER_STATE is defined in "Related Definitions" below.
 
 
 **Related Definitions**
 
 .. code-block::
-  
+
    //******************************************************
    // EFI_SIMPLE_POINTER_STATE
    //******************************************************
@@ -1582,22 +1574,22 @@ State
     INT32                  RelativeMovementZ;
     BOOLEAN                LeftButton;
     BOOLEAN                RightButton;
-   } EFI_SIMPLE_POINTER_STATE;  
+   } EFI_SIMPLE_POINTER_STATE;
 
 
-RelativeMovementX 
+RelativeMovementX
   The signed distance in counts that the pointer device has been moved along the x-axis. The actual distance moved is RelativeMovementX / ResolutionX millimeters. If the ResolutionX field of the EFI_SIMPLE_POINTER_MODE see  `EFI_SIMPLE_POINTER_PROTOCOL`_ structure is 0, then this pointer device does not support an x-axis, and this field must be ignored.
 
-RelativeMovementY 
+RelativeMovementY
   The signed distance in counts that the pointer device has been moved along the y-axis. The actual distance moved is RelativeMovementY / ResolutionY millimeters. If the ResolutionY field of the EFI_SIMPLE_POINTER_MODE see  `EFI_SIMPLE_POINTER_PROTOCOL`_  structure is 0, then this pointer device does not support a y-axis, and this field must be ignored.
 
-RelativeMovementZ 
+RelativeMovementZ
   The signed distance in counts that the pointer device has been moved along the z-axis. The actual distance moved is RelativeMovementZ / ResolutionZ millimeters. If the ResolutionZ field of the EFI_SIMPLE_POINTER_MODE structure is 0, then this pointer device does not support a z-axis, and this field must be ignored.
 
-LeftButton 
+LeftButton
   If **TRUE**, then the left button of the pointer device is being pressed. If **FALSE**, then the left button of the pointer device is not being pressed. If the LeftButton field of the EFI_SIMPLE_POINTER_MODE see  `EFI_SIMPLE_POINTER_PROTOCOL`_  structure is **FALSE**, then this field is not valid, and must be ignored.
 
-RightButton 
+RightButton
   If **TRUE**, then the right button of the pointer device is being pressed. If **FALSE**, then the right button of the pointer device is not being pressed. If the RightButton field of the EFI_SIMPLE_POINTER_MODE structure is **FALSE**, then this field is not valid, and must be ignored.
 
 
@@ -1725,8 +1717,6 @@ The Table below shows an example device path for a PS/2 mouse that is located be
    ACPI(PNP0A03,0)/PCI(7,0)/ACPI(PNP0501,0)/UART(1200,N,8,1)/ACPI(PNP0F01,0)
 
 
-
-
 .. list-table:: Serial Mouse Device Path
    :name: serial-mouse-device-path
    :widths: 10 10 10 40
@@ -1750,7 +1740,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
      - Length - 0x0C bytes
    * - 0x04
      - 0x04
-     - 0x41D0, 
+     - 0x41D0,
        | 0x0A03
      - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
@@ -1871,8 +1861,6 @@ See :ref:`usb-mouse-device-path` shows an example device path for a USB mouse th
    ACPI(PNP0A03,0)/PCI(7,2)/USB(0,0)
 
 
-
-
 .. list-table:: USB Mouse Device Path
    :name: usb-mouse-device-path
    :widths: 10 10 10 30
@@ -1965,7 +1953,7 @@ This section defines the Absolute Pointer Protocol and a detailed description of
 
 The *EFI_ABSOLUTE_POINTER_PROTOCOL* allows information about a pointer device to be retrieved. This would include the status of buttons and the coordinates of the pointer device on the last time it was activated. This protocol is attached to the device handle of an absolute pointer device, and can be used for input from the user in the preboot environment.
 
-Supported devices may return 1, 2, or 3 axis of information. The Z axis may optionally be used to return pressure data measurements derived from user pen force. 
+Supported devices may return 1, 2, or 3 axis of information. The Z axis may optionally be used to return pressure data measurements derived from user pen force.
 
 All supported devices must support a touch-active status. Supported devices may optionally support a second input button, for example, a pen side-button.
 
@@ -2004,13 +1992,13 @@ Provides services that allow information about an absolute pointer device to be 
 
 **Parameters**
 
-Reset 
+Reset
   Resets the pointer device. See the *Reset()* function description.
 
-GetState 
+GetState
   Retrieves the current state of the pointer device. See the *GetState()* function description.
 
-WaitForInput 
+WaitForInput
   Event to use with *WaitForEvent()* to wait for input from the pointer device.
 
 Mode
@@ -2020,11 +2008,11 @@ Mode
 **Related Definitions**
 
 .. code-block::
-  
-   //****************************************************** 
-   // EFI_ABSOLUTE_POINTER_MODE 
-   //****************************************************** 
-   typedef struct { 
+
+   //******************************************************
+   // EFI_ABSOLUTE_POINTER_MODE
+   //******************************************************
+   typedef struct {
     UINT64                     AbsoluteMinX;
     UINT64                     AbsoluteMinY;
     UINT64                     AbsoluteMinZ;
@@ -2033,37 +2021,37 @@ Mode
     UINT64                     AbsoluteMaxZ;
     UINT32                     Attributes;
    } EFI_ABSOLUTE_POINTER_MODE;
-  
-              
+
+
 The following data values in the EFI_ABSOLUTE_POINTER_MODE interface are read-only and are changed by using the appropriate interface functions:
 
 AbsoluteMinX
   The Absolute Minimum of the device on the x-axis
 
-AbsoluteMinY 
+AbsoluteMinY
   The Absolute Minimum of the device on the y -axis.
 
-AbsoluteMinZ 
+AbsoluteMinZ
   The Absolute Minimum of the device on the z-axis.
 
-AbsoluteMaxX 
+AbsoluteMaxX
   The Absolute Maximum of the device on the x-axis. If 0, and the AbsoluteMinX is 0, then the pointer device does not support a x-axis.
 
-AbsoluteMaxY 
+AbsoluteMaxY
   The Absolute Maximum of the device on the y -axis. If 0, and the AbsoluteMinY is 0, then the pointer device does not support a y-axis.
 
-AbsoluteMaxZ 
+AbsoluteMaxZ
   The Absolute Maximum of the device on the z-axis. If 0, and the AbsoluteMinZ is 0, then the pointer device does not support a z-axis.
 
-Attributes 
+Attributes
   The following bits are set as needed (or'd together) to indicate the capabilities of the device supported. The remaining bits are undefined and should be returned as 0.
-  
-              
+
+
 .. code-block::
 
-   #define EFI_ABSP_SupportsAltActive     0x00000001  
+   #define EFI_ABSP_SupportsAltActive     0x00000001
    #define EFI_ABSP_SupportsPressureAsZ   0x00000002
-              
+
    EFI_ABSP_SupportsAltActive
     If set, indicates this device supports an alternate button input.
 
@@ -2092,27 +2080,27 @@ Resets the pointer device hardware.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ABSOLUTE_POINTER_RESET) (  
-    IN EFI_ABSOLUTE_POINTER_PROTOCOL            *This,  
-    IN BOOLEAN                                  ExtendedVerification  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ABSOLUTE_POINTER_RESET) (
+    IN EFI_ABSOLUTE_POINTER_PROTOCOL            *This,
+    IN BOOLEAN                                  ExtendedVerification
     );
 
 
 **Parameters**
 
-This 
+This
   A pointer to the :ref:`efi-absolute-pointer-protocol` instance. Type EFI_ABSOLUTE_POINTER_PROTOCOL is defined in this section.
 
-ExtendedVerification 
+ExtendedVerification
   Indicates that the driver may perform a more exhaustive verification operation of the device during reset.
 
 
 **Description**
 
-This Reset() function resets the pointer device hardware. As part of initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the ExtendedVerification flag is **TRUE** the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible. 
+This Reset() function resets the pointer device hardware. As part of initialization process, the firmware/device will make a quick but reasonable attempt to verify that the device is functioning. If the ExtendedVerification flag is **TRUE** the firmware may take an extended amount of time to verify the device is operating on reset. Otherwise the reset operation is to occur as quickly as possible.
 
 The hardware verification process is not defined by this specification and is left up to the platform firmware or driver to implement.
 
@@ -2124,9 +2112,9 @@ The hardware verification process is not defined by this specification and is le
    :widths: 15 30
 
    * - EFI_SUCCESS
-     - The device was reset. 
+     - The device was reset.
    * - EFI_DEVICE_ERROR
-     - The device is not functioning correctly and could not be reset. 
+     - The device is not functioning correctly and could not be reset.
 
 
 .. _efi-absolute-pointer-protocol-getstate:
@@ -2143,64 +2131,64 @@ Retrieves the current state of a pointer device.
 
 .. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_ABSOLUTE_POINTER_GET_STATE) (  
-    IN EFI_ABSOLUTE_POINTER_PROTOCOL            *This,  
-    OUT EFI_ABSOLUTE_POINTER_STATE              *State  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_ABSOLUTE_POINTER_GET_STATE) (
+    IN EFI_ABSOLUTE_POINTER_PROTOCOL            *This,
+    OUT EFI_ABSOLUTE_POINTER_STATE              *State
     );
 
-  
+
 **Parameters**
 
-This 
+This
   A pointer to EFI_ABSOLUTE_POINTER_PROTOCOL instance. Type EFI_ABSOLUTE_POINTER_PROTOCOL is defined in :ref:`efi-absolute-pointer-protocol` .
 
-State 
+State
   A pointer to the state information on the pointer device. Type EFI_ABSOLUTE_POINTER_STATE is defined in "Related Definitions" below.
 
 
 **Related Definitions**
 
 .. code-block::
-  
-   //******************************************************  
-      // EFI_ABSOLUTE_POINTER_STATE  
-      //****************************************************** 
-      typedef struct {  
-       UINT64                 CurrentX;  
-       UINT64                 CurrentY;  
-       UINT64                 CurrentZ;  
-       UINT32                 ActiveButtons;  
-      } EFI_ABSOLUTE_POINTER_STATE;  
-           
-  
-CurrentX 
+
+   //******************************************************
+      // EFI_ABSOLUTE_POINTER_STATE
+      //******************************************************
+      typedef struct {
+       UINT64                 CurrentX;
+       UINT64                 CurrentY;
+       UINT64                 CurrentZ;
+       UINT32                 ActiveButtons;
+      } EFI_ABSOLUTE_POINTER_STATE;
+
+
+CurrentX
   The unsigned position of the activation on the x axis If the AboluteMinX and the AboluteMaxX fields of the EFI_ABSOLUTE_POINTER_MODE structure are both 0, then this pointer device does not support an x-axis, and this field must be ignored.
 
-CurrentY 
+CurrentY
   The unsigned position of the activation on the y axis If the AboluteMinY and the AboluteMaxY fields of the EFI_ABSOLUTE_POINTER_MODE structure are both 0, then this pointer device does not support a y-axis, and this field must be ignored.
 
-CurrentZ 
+CurrentZ
   The unsigned position of the activation on the z axis, or the pressure measurement. If the AboluteMinZ and the AboluteMaxZ fields of the EFI_ABSOLUTE_POINTER_MODE structure are both 0, then this pointer device does not support a z-axis, and this field must be ignored.
 
-ActiveButtons 
+ActiveButtons
   Bits are set to 1 in this structure item to indicate that device buttons are active.
-  
+
 
 **Related Definitions**
 
 .. code-block::
-  
-   //*****************************  
-   //definitions of bits within ActiveButtons  
-   //*****************************  
-   #define EFI_ABSP_TouchActive     0x00000001  
+
+   //*****************************
+   //definitions of bits within ActiveButtons
+   //*****************************
+   #define EFI_ABSP_TouchActive     0x00000001
    #define EFI_ABS_AltActive        0x00000002
-              
+
        EFI_ABSP_TouchActive  This bit is set if the touch sensor is active
        EFI_ABS_AltActive This bit is set if the alt sensor, such as pen-side button, is active.
-  
+
 
 **Description**
 
@@ -2276,38 +2264,38 @@ This protocol is used to communicate with any type of character-based I/O device
 
 **Parameters**
 
-Revision 
+Revision
   The revision to which the EFI_SERIAL_IO_PROTOCOL adheres. All future revisions must be backwards compatible. If a future version is not back wards compatible, it is not the same GUID.
 
-Reset 
+Reset
   Resets the hardware device.
 
-SetAttributes 
+SetAttributes
   Sets communication parameters for a serial device. These include the baud rate, receive FIFO depth, transmit/receive time out, parity, data bits, and stop bit attributes.
 
 SetControl
   Sets the control bits on a serial device. These include Request to Send and Data Terminal Ready.
 
-GetControl 
+GetControl
   Reads the status of the control bits on a serial device. These include Clear to Send, Data Set Ready, Ring Indicator, and Carrier Detect.
 
-Write 
+Write
   Sends a buffer of characters to a serial device.
 
-Read 
+Read
   Receives a buffer of characters from a serial device.
 
-Mode 
+Mode
   Pointer to SERIAL_IO_MODE data. Type SERIAL_IO_MODE is defined in "Related Definitions" below.
 
-DeviceTypeGuid 
+DeviceTypeGuid
   Pointer to a GUID identifying the device connected to the serial port. This field is NULL when the protocol is installed by the serial port driver and may be populated by a platform driver for a serial port with a known device attached. The field will remain NULL if there is no platform serial device identification information available.
 
 
 **Related Definitions**
 
 .. code-block::
-  
+
    //******************************************************
    // SERIAL_IO_MODE
    //******************************************************
@@ -2319,13 +2307,13 @@ DeviceTypeGuid
       UINT64            BaudRate;
       UINT32            ReceiveFifoDepth;
       UINT32            DataBits;
-      UINT32            Parity; 
+      UINT32            Parity;
       UINT32            StopBits;
    } SERIAL_IO_MODE;
 
- 
-The data values in the SERIAL_IO_MODE are read-only and are updated by the code that produces the EFI_SERIAL_IO_PROTOCOL functions:  
- 
+
+The data values in the SERIAL_IO_MODE are read-only and are updated by the code that produces the EFI_SERIAL_IO_PROTOCOL functions:
+
 ControlMask
   A mask of the Control bits that the device supports. The device must always support the Input Buffer Empty control bit.
 
@@ -2350,9 +2338,9 @@ StopBits
 
 .. _efi-parity-type:
 
-  
+
 .. code-block::
-  
+
    //******************************************************
    // EFI_PARITY_TYPE
    //******************************************************
@@ -2406,7 +2394,7 @@ Serial device drivers for non-terminal devices that will co-exist with backwards
 Serial Device Type GUIDs
 ########################
 
-.. code-block:: 
+.. code-block::
 
    #define EFI_SERIAL_TERMINAL_DEVICE_TYPE_GUID \
       { 0x6ad9a60f, 0x5815, 0x4c7c, \
@@ -2438,24 +2426,24 @@ Resets the serial device.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_SERIAL_RESET) (  
-    IN EFI_SERIAL_IO_PROTOCOL       *This  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_SERIAL_RESET) (
+    IN EFI_SERIAL_IO_PROTOCOL       *This
     );
 
-  
+
 **Parameters**
 
-This 
+This
 
 A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in `Serial I/O Protocol`_ .
 
 **Description**
 
 The Reset() function resets the hardware of a serial device.
- 
+
 **Status Codes Returned**
 
 .. list-table::
@@ -2464,7 +2452,7 @@ The Reset() function resets the hardware of a serial device.
 
    * - EFI_SUCCESS
      - The serial device was reset.
-   * - EFI_DEVICE_ERROR 
+   * - EFI_DEVICE_ERROR
      - The serial device could not be reset.
 
 
@@ -2480,21 +2468,21 @@ Sets the baud rate, receive FIFO depth, transmit/receive time out, parity, data 
 
 
 .. code-block::
-  
-   EFI_STATUS  
-   (EFIAPI *EFI_SERIAL_SET_ATTRIBUTES) (  
-    IN EFI_SERIAL_IO_PROTOCOL              *This,  
-    IN UINT64                              BaudRate,  
-    IN UINT32                              ReceiveFifoDepth,  
-    IN UINT32                              Timeout  
-    IN EFI_PARITY_TYPE                     Parity,  
-    IN UINT8                               DataBits,  
-    IN EFI_STOP_BITS_TYPE                  StopBits  
+
+   EFI_STATUS
+   (EFIAPI *EFI_SERIAL_SET_ATTRIBUTES) (
+    IN EFI_SERIAL_IO_PROTOCOL              *This,
+    IN UINT64                              BaudRate,
+    IN UINT32                              ReceiveFifoDepth,
+    IN UINT32                              Timeout
+    IN EFI_PARITY_TYPE                     Parity,
+    IN UINT8                               DataBits,
+    IN EFI_STOP_BITS_TYPE                  StopBits
     );
 
 **Parameters**
 
-This 
+This
   A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in :ref:`serial-io-protocol`.
 
 BaudRate
@@ -2549,19 +2537,19 @@ Sets the control bits on a serial device.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_SERIAL_SET_CONTROL_BITS) (  
-    IN EFI_SERIAL_IO_PROTOCOL                   *This,  
-    IN UINT32                                   Control  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_SERIAL_SET_CONTROL_BITS) (
+    IN EFI_SERIAL_IO_PROTOCOL                   *This,
+    IN UINT32                                   Control
     );
 
 
 **Parameters**
 
-This 
-  A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in `Serial I/O Protocol`_ . 
+This
+  A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in `Serial I/O Protocol`_ .
 
 Control
   Sets the bits of Control that are settable. See "Related Definitions" below.
@@ -2609,9 +2597,9 @@ Only the REQUEST_TO_SEND, DATA_TERMINAL_READY, HARDWARE_LOOPBACK_ENABLE, SOFTWAR
      - The new control bits were set on the serial device.
    * - EFI_UNSUPPORTED
      - The serial device does not support this operation.
-   * - EFI_DEVICE_ERROR 
+   * - EFI_DEVICE_ERROR
      - The serial device is not functioning correctly.
- 
+
 
 .. _efi-serial-io-protocol-getcontrol:
 
@@ -2627,19 +2615,19 @@ Retrieves the status of the control bits on a serial device.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_SERIAL_GET_CONTROL_BITS) (  
-    IN EFI_SERIAL_IO_PROTOCOL             *This,  
-    OUT UINT32                            *Control  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_SERIAL_GET_CONTROL_BITS) (
+    IN EFI_SERIAL_IO_PROTOCOL             *This,
+    OUT UINT32                            *Control
     );
-  
+
 
 **Parameters**
 
-This 
-  A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in `Serial I/O Protocol`_ . 
+This
+  A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in `Serial I/O Protocol`_ .
 
 Control
   A pointer to return the current control signals from the serial device. See "Related Definitions" below.
@@ -2648,9 +2636,9 @@ Control
 **Related Definitions**
 
 .. code-block::
-  
-   //******************************************************  
-      // CONTROL BITS  
+
+   //******************************************************
+      // CONTROL BITS
       //******************************************************
 
       #define EFI_SERIAL_CLEAR_TO_SEND                   0x0010
@@ -2664,7 +2652,6 @@ Control
       #define EFI_SERIAL_HARDWARE_LOOPBACK_ENABLE        0x1000
       #define EFI_SERIAL_SOFTWARE_LOOPBACK_ENABLE        0x2000
       #define EFI_SERIAL_HARDWARE_FLOW_CONTROL_ENABLE    0x4000
-  
 
 
 **Description**
@@ -2680,7 +2667,7 @@ The GetControl() function retrieves the status of the control bits on a serial d
 
    * - EFI_SUCCESS
      - The control bits were read from the serial device.
-   * - EFI_DEVICE_ERROR 
+   * - EFI_DEVICE_ERROR
      - The serial device is not functioning correctly.
 
 
@@ -2698,7 +2685,7 @@ Writes data to a serial device.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_SERIAL_WRITE) (
@@ -2711,7 +2698,7 @@ Writes data to a serial device.
 **Parameters**
 
 This
-  A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in  See `Serial I/O Protocol`_ . 
+  A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in  See `Serial I/O Protocol`_ .
 
 BufferSize
   On input, the size of the Buffer. On output, the amount of data actually written.
@@ -2733,7 +2720,7 @@ The Write() function writes the specified number of bytes to a serial device. If
 
    * - EFI_SUCCESS
      - The data was written.
-   * - EFI_DEVICE_ERROR 
+   * - EFI_DEVICE_ERROR
      - The device reported an error.
    * - EFI_TIMEOUT
      - The data write was stopped due to a timeout.
@@ -2753,13 +2740,13 @@ Reads data from a serial device.
 **Prototype**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_SERIAL_READ) (  
-    IN EFI_SERIAL_IO_PROTOCOL           *This,  
-    IN OUT UINTN                        *BufferSize,  
-    OUT VOID                            *Buffer  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_SERIAL_READ) (
+    IN EFI_SERIAL_IO_PROTOCOL           *This,
+    IN OUT UINTN                        *BufferSize,
+    OUT VOID                            *Buffer
     );
 
 
@@ -2833,7 +2820,6 @@ Each software Blt buffer entry represents a pixel that is comprised of a 32-bit 
    Software BLT Buffer
 
 
-
 .. _efi-graphics-output-protocol:
 
 EFI_GRAPHICS_OUTPUT_PROTOCOL
@@ -2884,136 +2870,136 @@ Mode
 **Related Definitions**
 
 .. code-block::
-  
-   typedef struct {  
-    UINT32              RedMask;  
-    UINT32              GreenMask;  
-    UINT32              BlueMask;  
-    UINT32              ReservedMask;  
+
+   typedef struct {
+    UINT32              RedMask;
+    UINT32              GreenMask;
+    UINT32              BlueMask;
+    UINT32              ReservedMask;
    } EFI_PIXEL_BITMASK;
-  
-              
+
+
   If a bit is set in RedMask, GreenMask, or BlueMask then those bits of the pixel represent the corresponding color. Bits in RedMask, GreenMask, BlueMask, and ReserverdMask must not over lap bit positions. The values for the red, green, and blue components in the bit mask represent the color intensity. The color intensities must increase as the color values for a each color mask increase with a minimum intensity of all bits in a color mask clear to a maximum intensity of all bits in a color mask set.
 
-  
+
 .. code-block::
 
-   typedef enum {  
-     PixelRedGreenBlueReserved8BitPerColor,  
-     PixelBlueGreenRedReserved8BitPerColor,  
-     PixelBitMask,  
-     PixelBltOnly,  
-     PixelFormatMax  
+   typedef enum {
+     PixelRedGreenBlueReserved8BitPerColor,
+     PixelBlueGreenRedReserved8BitPerColor,
+     PixelBitMask,
+     PixelBltOnly,
+     PixelFormatMax
    } EFI_GRAPHICS_PIXEL_FORMAT;
-  
+
 PixelRedGreenBlueReserved8BitPerColor
   A pixel is 32-bits and byte zero represents red, byte one represents green, byte two represents blue, and byte three is reserved. This is the definition for the physical frame buffer. The byte values for the red, green, and blue components represent the color intensity. This color intensity value range from a minimum intensity of 0 to maximum intensity of 255.
-  
+
 PixelBlueGreenRedReserved8BitPerColor
   A pixel is 32-bits and byte zero represents blue, byte one represents green, byte two represents red, and byte three is reserved. This is the definition for the physical frame buffer. The byte values for the red, green, and blue components represent the color intensity. This color intensity value range from a minimum intensity of 0 to maximum intensity of 255.
-  
-PixelBitMask 
+
+PixelBitMask
   The pixel definition of the physical frame buffer is defined by EFI_PIXEL_BITMASK.
-  
-PixelBltOnly 
+
+PixelBltOnly
   This mode does not support a physical frame buffer.
-  
-PixelFormatMax 
+
+PixelFormatMax
   Valid EFI_GRAPHICS_PIXEL_FORMAT enum values are less than this value.
- 
+
 
  .. code-block::
-  
-   typedef struct {  
-    UINT32                    Version;  
-    UINT32                    HorizontalResolution;  
-    UINT32                    VerticalResolution;  
-    EFI_GRAPHICS_PIXEL_FORMAT PixelFormat;  
-    EFI_PIXEL_BITMASK         PixelInformation;  
-    UINT32                    PixelsPerScanLine;  
-   } EFI_GRAPHICS_OUTPUT_MODE_INFORMATION;  
 
-              
+   typedef struct {
+    UINT32                    Version;
+    UINT32                    HorizontalResolution;
+    UINT32                    VerticalResolution;
+    EFI_GRAPHICS_PIXEL_FORMAT PixelFormat;
+    EFI_PIXEL_BITMASK         PixelInformation;
+    UINT32                    PixelsPerScanLine;
+   } EFI_GRAPHICS_OUTPUT_MODE_INFORMATION;
+
+
 Version
   The version of this data structure. A value of zero represents the EFI_GRAPHICS_OUTPUT_MODE_INFORMATION structure as defined in this specification. Future version of this specification may extend this data structure in a backwards compatible way and increase the value of Version.
-  
+
 HorizontalResolution
-  The size of video screen in pixels in the X dimension. 
+  The size of video screen in pixels in the X dimension.
 
 VerticalResolution
   The size of video screen in pixels in the Y dimension.
-  
+
 PixelFormat
   Enumeration that defines the physical format of the pixel. A value of PixelBltOnly implies that a linear frame buffer is not available for this mode.
-  
+
 PixelInformation
   This bit-mask is only valid if PixelFormat is set to PixelPixelBitMask. A bit being set defines what bits are used for what purpose such as Red, Green, Blue, or Reserved.
-  
+
 PixelsPerScanLine
   Defines the number of pixel elements per video memory line. For performance reasons, or due to hardware restrictions, scan lines may be padded to an amount of memory alignment. These padding pixel elements are outside the area covered by *HorizontalResolution* and are not visible. For direct frame buffer access, this number is used as a span between starts of pixel lines in video memory. Based on the size of an individual pixel element and *PixelsPerScanline* , the offset in video memory from pixel element (x, y) to pixel element (x, y+1) has to be calculated as "sizeof( PixelElement ) \* PixelsPerScanLine", not "sizeof( PixelElement ) \* HorizontalResolution", though in many cases those values can coincide. This value can depend on video hardware and mode resolution. GOP implementation is responsible for providing accurate value for this field.
-  
+
 **Note**: *The following code sample is an example of the intended
 field usage*:
 
 .. code-block::
 
-   INTN  
-   GetPixelElementSize (  
+   INTN
+   GetPixelElementSize (
     IN EFI_PIXEL_BITMASK   *PixelBits
-    )  
-   {  
-    INTN HighestPixel = -1;  
-                 
-    INTN BluePixel;  
-    INTN RedPixel;  
-    INTN GreenPixel;  
-    INTN RsvdPixel;              
-     
+    )
+   {
+    INTN HighestPixel = -1;
+
+    INTN BluePixel;
+    INTN RedPixel;
+    INTN GreenPixel;
+    INTN RsvdPixel;
+
     BluePixel = FindHighestSetBit (PixelBits->BlueMask);
     RedPixel = FindHighestSetBit (PixelBits->RedMask);
     GreenPixel = FindHighestSetBit (PixelBits->GreenMask);
     RsvdPixel = FindHighestSetBit (PixelBits->ReservedMask);
-     
+
     HighestPixel = max (BluePixel, RedPixel);
     HighestPixel = max (HighestPixel, GreenPixel);
     HighestPixel = max (HighestPixel, RsvdPixel);
-     
+
     return HighestPixel;
    }
-     
+
    EFI_PHYSICAL_ADDRESS                   NewPixelAddress;
    EFI_PHYSICAL_ADDRESS                   CurrentPixelAddress* ;
    EFI_GRAPHICS_OUTPUT_MODE_INFORMATION   OutputInfo;
    INTN                                   PixelElementSize;
-     
+
    switch (OutputInfo.PixelFormat) {
     case PixelBitMask:
      PixelElementSize =
       GetPixelElementSize (&OutputInfo.PixelInformation);
      break;
-     
+
     case PixelBlueGreenRedReserved8BitPerColor:
     case PixelRedGreenBlueReserved8BitPerColor:
      PixelElementSize =
      sizeof (EFI_GRAPHICS_OUTPUT_BLT_PIXEL);
      break;
    }
-     
+
    //
    // NewPixelAddress after execution points to the pixel
    // positioned one line below the one pointed by
    // CurrentPixelAddress
    //
    NewPixelAddress = CurrentPixelAddress +
-           (PixelElementSize * 
+           (PixelElementSize *
            OutputInfo.PixelsPerScanLine);
-  
-              
+
+
 End of note code sample.
-  
-              
-.. code-block::  
-              
+
+
+.. code-block::
+
    typedef struct {
      UINT32                                    MaxMode;
      UINT32                                    Mode;
@@ -3022,27 +3008,27 @@ End of note code sample.
      EFI_PHYSICAL_ADDRESS                      FrameBufferBase;
      UINTN                                     FrameBufferSize;
    } EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE;
-  
+
 The EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE is read-only and values are only changed by using the appropriate interface functions:
-  
+
 MaxMode
   The number of modes supported by QueryMode() and EFI_GRAPHICS_OUTPUT_PROTOCOL.SetMode()_.
 
 Mode
   Current Mode of the graphics device. Valid mode numbers are 0 to MaxMode -1.
-  
+
 Info
   Pointer to read-only EFI_GRAPHICS_OUTPUT_MODE_INFORMATION data.
-  
+
 SizeOfInfo
   Size of Info structure in bytes. Future versions of this specification may increase the size of the EFI_GRAPHICS_OUTPUT_MODE_INFORMATION data.
-  
+
 FrameBufferBase
   Base address of graphics linear frame buffer. Info contains information required to allow software to draw directly to the frame buffer without using Blt().Offset zero in FrameBufferBase represents the upper left pixel of the display.
-  
+
 FrameBufferSize
   Amount of frame buffer needed to support the active mode as defined by *PixelsPerScanLine* x *VerticalResolution* x *PixelElementSize* .
-  
+
 **Description**
 
 The EFI_GRAPHICS_OUTPUT_PROTOCOL provides a software abstraction to allow pixels to be drawn directly to the frame buffer. The EFI_GRAPHICS_OUTPUT_PROTOCOL is designed to be lightweight and to support the basic needs of graphics output prior to Operating System boot.
@@ -3061,16 +3047,16 @@ Returns information for an available graphics mode that the graphics device and 
 **Prototype**
 
 .. code-block::
-     
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE) (  
-    IN EFI_GRAPHICS_OUTPUT_PROTOCOL              *This,  
-    IN UINT32                                    ModeNumber,  
-    OUT UINTN                                    *SizeOfInfo  
-    OUT EFI_GRAPHICS_OUTPUT_MODE_INFORMATION     **Info  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE) (
+    IN EFI_GRAPHICS_OUTPUT_PROTOCOL              *This,
+    IN UINT32                                    ModeNumber,
+    OUT UINTN                                    *SizeOfInfo
+    OUT EFI_GRAPHICS_OUTPUT_MODE_INFORMATION     **Info
     );
-  
+
 **Parameters**
 
 This
@@ -3079,10 +3065,10 @@ This
 ModeNumber
   The mode number to return information on. The current mode and valid modes are read-only values in the Mode structure of the *EFI_GRAPHICS_OUTPUT_PROTOCOL* .
 
-SizeOfInfo 
+SizeOfInfo
   A pointer to the size, in bytes, of the Info buffer.
 
-Info 
+Info
   A pointer to a callee allocated buffer that returns information about ModeNumber.
 
 **Description**
@@ -3121,17 +3107,17 @@ Set the video device into the specified mode and clears the visible portions of 
 **Prototype**
 
 .. code-block::
-     
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE) (  
-    IN EFI_GRAPHICS_OUTPUT_PROTOCOL                *This,  
-    IN UINT32                                      ModeNumber  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE) (
+    IN EFI_GRAPHICS_OUTPUT_PROTOCOL                *This,
+    IN UINT32                                      ModeNumber
     );
-  
+
 **Parameters**
 
-This 
+This
   The :ref:`efi-graphics-output-protocol`  instance. Type EFI_GRAPHICS_OUTPUT_PROTOCOL is defined in this section.
 
 ModeNumber
@@ -3171,14 +3157,14 @@ Blt a rectangle of pixels on the graphics screen. Blt stands for BLock Transfer.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct {
     UINT8                        Blue;
     UINT8                        Green;
     UINT8                        Red;
     UINT8                        Reserved;
    } EFI_GRAPHICS_OUTPUT_BLT_PIXEL;
-     
+
    typedef enum {
     EfiBltVideoFill,
     EfiBltVideoToBltBuffer,
@@ -3186,7 +3172,7 @@ Blt a rectangle of pixels on the graphics screen. Blt stands for BLock Transfer.
     EfiBltVideoToVideo,
     EfiGraphicsOutputBltOperationMax
    } EFI_GRAPHICS_OUTPUT_BLT_OPERATION;
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT) (
@@ -3209,7 +3195,7 @@ This
   The :ref:`efi-graphics-output-protocol` instance.
 
 BltBuffer
-  The data to transfer to the graphics screen. Size is at least Width*Height*sizeof(EFI_GRAPHICS_OUTPUT_BLT_PIXEL). 
+  The data to transfer to the graphics screen. Size is at least Width*Height*sizeof(EFI_GRAPHICS_OUTPUT_BLT_PIXEL).
 
 BltOperation
   The operation to perform when copying BltBuffer on to the graphics screen.
@@ -3242,8 +3228,6 @@ The BltBuffer represents a rectangle of Height by Width pixels that will be draw
 :ref:`blt-operation-table` describes the BltOperations that are supported on rectangles. Rectangles have coordinates (left, upper) (right, bottom):
 
 
-
-
 .. list-table:: Blt Operation Table
    :name: blt-operation-table
    :widths: 15 75
@@ -3255,7 +3239,7 @@ The BltBuffer represents a rectangle of Height by Width pixels that will be draw
      - Write data from the BltBuffer pixel (0,0) directly to every pixel of the video display rectangle (DestinationX, DestinationY) (DestinationX + Width, DestinationY + Height). Only one pixel will be used from the BltBuffer. Delta is NOT used.
    * - Efibltvideotobltbuffer
      - Read data from the video display rectangle (SourceX, SourceY) (SourceX + Width, SourceY + Height) and place it in the BltBuffer rectangle (DestinationX, DestinationY ) (DestinationX + Width, DestinationY + Height). If DestinationX or DestinationY is not zero then Delta must be set to the length in bytes of a row in the BltBuffer.
-   * - Efibltbuffertovideo 
+   * - Efibltbuffertovideo
      - Write data from the BltBuffer rectangle (SourceX, SourceY) (SourceX + Width, SourceY + Height) directly to the video display rectangle (DestinationX, DestinationY) (DestinationX + Width, DestinationY + Height). If SourceX or SourceY is not zero then Delta must be set to the length in bytes of a row in the BltBuffer.
    * - Efibltvideotovideo
      - Copy from the video display rectangle (SourceX, SourceY) (SourceX + Width, SourceY + Height) to the video display rectangle(DestinationX, DestinationY) (DestinationX + Width, DestinationY + Height. The BltBuffer and Delta are not used in this mode. There is no limitation on the overlapping of the source and destination rectangles.
@@ -3289,7 +3273,7 @@ video output device.
 
 **GUID**
 
-.. code-block::                
+.. code-block::
 
    #define EFI_EDID_DISCOVERED_PROTOCOL_GUID \
     {0x1c0c34f6,0xd380,0x41fa,\
@@ -3298,8 +3282,8 @@ video output device.
 
 **Protocol Interface Structure**
 
-.. code-block::  
-              
+.. code-block::
+
    typedef struct {
     UINT32                              SizeOfEdid;
     UINT8                               *Edid;
@@ -3332,7 +3316,7 @@ This protocol contains the EDID information for an active video output device. T
 
 **GUID**
 
-.. code-block::  
+.. code-block::
 
    #define EFI_EDID_ACTIVE_PROTOCOL_GUID \
     {0xbd8c1056,0x9f36,0x44ec,\
@@ -3341,8 +3325,8 @@ This protocol contains the EDID information for an active video output device. T
 
 **Protocol Interface Structure**
 
-.. code-block::  
-              
+.. code-block::
+
    typedef struct {
     UINT32                             SizeOfEdid;
     UINT8                              *Edid;
@@ -3376,7 +3360,7 @@ This protocol is produced by the platform to allow the platform to provide EDID 
 
 **GUID**
 
-.. code-block::  
+.. code-block::
 
    #define EFI_EDID_OVERRIDE_PROTOCOL_GUID \
     {0x48ecb431,0xfb72,0x45c0,\
@@ -3385,7 +3369,7 @@ This protocol is produced by the platform to allow the platform to provide EDID 
 
 **Protocol Interface Structure**
 
-.. code-block::  
+.. code-block::
 
    typedef struct _EFI_EDID_OVERRIDE_PROTOCOL {
     EFI_EDID_OVERRIDE_PROTOCOL_GET_EDID      GetEdid;
@@ -3417,7 +3401,7 @@ Returns policy information and potentially a replacement EDID for the specified 
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI \*EFI_EDID_OVERRIDE_PROTOCOL_GET_EDID) (
@@ -3428,7 +3412,7 @@ Returns policy information and potentially a replacement EDID for the specified 
     OUT UINT8                                         **Edid
     );
 
-  
+
 **Parameters**
 
 This
@@ -3452,10 +3436,9 @@ Edid
 **Related Definitions**
 
 .. code-block::
-  
+
    #define EFI_EDID_OVERRIDE_DONT_OVERRIDE 0x01
    #define EFI_EDID_OVERRIDE_ENABLE_HOT_PLUG 0x02
-
 
 
 .. list-table:: Attributes Definition Table
@@ -3494,7 +3477,7 @@ Edid
 
 **Description**
 
-This protocol is optionally provided by the platform to override or provide EDID information and/or output device display properties to the producer of the Graphics Output protocol. If ChildHandle does not represent a video output device, or there are no override for the video output device specified by ChildHandle, then EFI_UNSUPPORTED is returned. Otherwise, the Attributes, EdidSize, and Edid parameters are returned along with a status of EFI_SUCCESS.  The :ref:`attributes-definition-table`  defines the behavior for the combinations of the Attribute and EdidSize parameters when EFI_SUCCESS is returned. 
+This protocol is optionally provided by the platform to override or provide EDID information and/or output device display properties to the producer of the Graphics Output protocol. If ChildHandle does not represent a video output device, or there are no override for the video output device specified by ChildHandle, then EFI_UNSUPPORTED is returned. Otherwise, the Attributes, EdidSize, and Edid parameters are returned along with a status of EFI_SUCCESS.  The :ref:`attributes-definition-table`  defines the behavior for the combinations of the Attribute and EdidSize parameters when EFI_SUCCESS is returned.
 
 
 **Status Codes Returned**
@@ -3563,6 +3546,6 @@ Plug in graphics device
 
 -  A mode required in a platform design guide
 
--  800 x 600 with 32-bit color depth or 640 x 480 with 32-bit color depth and a pixel format described by PixelRedGreenBlueReserved8BitPerColor or PixelBlueGreenRedReserved8BitPerColor. 
+-  800 x 600 with 32-bit color depth or 640 x 480 with 32-bit color depth and a pixel format described by PixelRedGreenBlueReserved8BitPerColor or PixelBlueGreenRedReserved8BitPerColor.
 
 If graphics output device supports both landscape and portrait mode displays it must return a different mode via QueryMode(). For example, landscape mode could be 800 horizontal and 600 vertical while the equivalent portrait mode would be 600 horizontal and 800 vertical.

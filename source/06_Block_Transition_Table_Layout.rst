@@ -3,7 +3,7 @@
 Block Translation Table (BTT) Layout
 ====================================
 
-This specification defines the Block Translation Table (BTT) metadata layout. The following sub-sections outline the BTT format that is utilized on the media, the data structures involved, and a detailed description of how SW is to interpret the BTT layout. 
+This specification defines the Block Translation Table (BTT) metadata layout. The following sub-sections outline the BTT format that is utilized on the media, the data structures involved, and a detailed description of how SW is to interpret the BTT layout.
 
 
 .. _block-translation-table-btt-background:
@@ -18,7 +18,7 @@ A namespace defines a contiguously-addressed range of Non-Volatile Memory concep
 Any namespace being utilized for block storage may contain a Block Translation Table (BTT), which is a layout and set of rules for doing block I/O that provide powerfail write atomicity of a single block. Traditional block storage, including hard disks and SSDs, usually protect against torn sectors, which are sectors partially written when interrupted by power failure. Existing software, mostly file systems, depend on this behavior, often without the authors realizing it. To enable such software to work correctly on namespaces supporting block storage access, the BTT layout defined by this document sub-divides a namespace into one or more BTT Arenas, which are large sections of the namespace that contain the metadata required to provide the desired write atomicity. Each of these BTT Arenas contains a metadata layout as shown in Figures 6-1 and 6-2 below.
 
 .. figure:: Images/Block_Transition_Table_Layout-2.png
-   :width: 85%   
+   :width: 85%
    :name: btt-layout-in-a-btt-arena
 
    **The BTT Layout in a BTT Arena**
@@ -27,7 +27,7 @@ Each arena contains the layout shown in Figure 6-1 (above), the primary info blo
 
 
 .. figure:: Images/Block_Transition_Table_Layout-3.png
-   :width: 85% 
+   :width: 85%
    :name:  btt-with-multiple-arenas-in-a-large-namespace
 
    **A BTT With Multiple Arenas in a Large Namespace**
@@ -81,7 +81,7 @@ BTT Info Block
     UINT64    InfoOff;
     CHAR8     Unused[EFI_BTT_INFO_UNUSED_LEN];
     UINT64    Checksum;
-  }  EFI_BTT_INFO_BLOCK 
+  }  EFI_BTT_INFO_BLOCK
 
 
 Sig
@@ -90,7 +90,7 @@ Sig
 UUID
   UUID identifying this BTT instance. A new UUID is created each time the initial BTT Arenas are written. This value shall be identical across all BTT Info Blocks within all arenas within a namespace.
 
-ParentUuid 
+ParentUuid
   UUID of containing namespace, used when validating the BTT Info Block to ensure this instance of the BTT layout is intended for the current surrounding namespace, and not left over from a previous namespace that used the same area of the media. This value shall be identical across all BTT Info Blocks within all arenas within a namespace.
 
 Flags
@@ -105,7 +105,7 @@ Minor
   Minor version number. Currently at version 0. This value shall be identical across all BTT Info Blocks within all arenas within a namespace.
 
 ExternalLbaSize
-  Advertised LBA size in bytes. I/O requests shall be in this size chunk. This value shall be identical across all BTT Info Blocks within all arenas within a namespace. 
+  Advertised LBA size in bytes. I/O requests shall be in this size chunk. This value shall be identical across all BTT Info Blocks within all arenas within a namespace.
 
 ExternalNLba
   Advertised number of LBAs in this arena. The sum of this field, across all BTT Arenas, is the total number of available LBAs in the namespace.
@@ -228,7 +228,7 @@ Lba1
   Alternate lba entry
 
 OldMap1
-  Alternate old entry 
+  Alternate old entry
 
 NewMap1
   Alternate new entry
@@ -244,7 +244,7 @@ The BTT Flog is so named to illustrate that it is both a free list and a log, ro
 
 .. _btt-data-area:
 
-BTT Data Area 
+BTT Data Area
 #############
 
 Starting from the low address to high, the BTT Data Area starts immediately after the BTT Info Block and extends to the beginning of the BTT Map data structure. The number of internal data blocks that can be stored in an arena is calculated by first calculating the necessary space required for the BTT Info Blocks, map, and flog (plus any alignment required), subtracting that amount from the total arena size, and then calculating how many blocks fit into the resulting space.
@@ -258,7 +258,7 @@ NVDIMM Label Protocol Address Abstraction Guid
 This version of the BTT layout and behavior is collectively described by the AddressAbstractionGuid in the UEFI NVDIMM Label protocol section utilizing this GUID:
 
 
-.. code-block::  
+.. code-block::
 
    #define EFI_BTT_ABSTRACTION_GUID \
      {0x18633bfc,0x1735,0x4217,
@@ -280,7 +280,7 @@ A specific instance of the BTT layout depends on the size of the namespace and t
 
 The BTT data structures do not support an **InternalLbaSize** smaller than 512 bytes, so if **ExternalLbaSize** is smaller than 512 bytes, the **InternalLbaSize** shall be rounded up to 512. For performance, the **InternalLbaSize** may also include some padding bytes. For example, a BTT layout supporting 520-byte blocks may use 576-byte blocks internally in order to round up the size to a multiple of a 64-byte cache line size. In this example, the **ExternalLbaSize**, visible to software above the BTT software, would be 520 bytes, but the **InternalLbaSize** would be 576 bytes.
 
-Once these administrative choices above are determined, the namespace is divided up into *arenas*, as described in the **BTT Arenas** section, where each arena uses the same values for **ExternalLbaSize**, **InternalLbaSize**, and **Nfree**. 
+Once these administrative choices above are determined, the namespace is divided up into *arenas*, as described in the **BTT Arenas** section, where each arena uses the same values for **ExternalLbaSize**, **InternalLbaSize**, and **Nfree**.
 
 
 .. _btt-arenas:
@@ -294,7 +294,7 @@ Within an arena, the amount of space used for the Flog is **NFree** times the am
 
 .. code-block::
 
-  FlogSize = roundup(NFree * roundup(sizeof(EFI_BTT_FLOG), 
+  FlogSize = roundup(NFree * roundup(sizeof(EFI_BTT_FLOG),
   EFI_BTT_FLOG_ENTRY_ALIGNMENT), EFI_BTT_ALIGNMENT)
 
 Within an arena, the amount of space available for data blocks and the associated Map is the arena size minus the space used for the BTT Info Blocks and the Flog:
@@ -308,21 +308,21 @@ Within an arena, the number of data blocks is calculated by dividing the availab
 
 .. code-block::
 
-  InternalNLba = (DataAndMapSize - EFI_BTT_ALIGNMENT) / (InternalLbaSize + 
+  InternalNLba = (DataAndMapSize - EFI_BTT_ALIGNMENT) / (InternalLbaSize +
   sizeof(EFI_BTT_MAP_ENTRY)
 
 With the InternalNLba value known, the calculation for the number of external LBAs subtracts off NFree for the pool of unadvertised free blocks:
 
 .. code-block::
 
-  ExternalNLba = InternalNLba – Nfree 
+  ExternalNLba = InternalNLba – Nfree
 
 
 Within an arena, the number of bytes required for the BTT Map is one entry for each external LBA, plus any alignment required to maintain an alignment of EFI_BTT_ALIGNMENT for the entire map:
 
 .. code-block::
 
-  MapSize = roundup(ExternalNLba * sizeof(EFI_BTT_MAP_ENTRY), 
+  MapSize = roundup(ExternalNLba * sizeof(EFI_BTT_MAP_ENTRY),
   EFI_BTT_ALIGNMENT)
 
 The number of concurrent writes allowed for an arena is based on the **NFree** value chosen at BTT layout time. For example, choosing **NFree** of 256 means the BTT Arena shall have 256 free blocks to use for in-flight write operations. Since BTT Arenas each have **NFree** free blocks, the number of concurrent writes allowed in a namespace may be larger when there are multiple arenas and the writes are spread out between multiple arenas.
@@ -402,14 +402,14 @@ The following tests shall pass before software considers the BTT layout to be va
 
     * If the primary BTT Info Block contains an incorrect **Checksum** it is invalid, goto ReadAndVerifyBackupBttInfoBlock
 
-    * The primary BTT Info Block is valid. Use the **NextOff** field to find the start of the next arena and continue BTT Info Block validation, goto ReadAndVerifyPrimaryBttInfoBlock 
-  
+    * The primary BTT Info Block is valid. Use the **NextOff** field to find the start of the next arena and continue BTT Info Block validation, goto ReadAndVerifyPrimaryBttInfoBlock
+
   * ReadAndVerifyBackupBttInfoBlock
 
     * Determine the location of the backup BTT Info Block:
 
       #.  All of the arenas shall be the full 512GiB data area size except the last arena which is at least 16MiB.
-      
+
       #.  The backup BTT Info Block is the last EFI_BTT_ALIGNMENT aligned block in the arena.
 
     * If the read of the backup BTT Info Block at the high address of the BTT Arena fails, neither copy could be read, and software shall assume that there is no valid BTT metadata layout for the namespace
@@ -432,9 +432,9 @@ After validating the BTT Info Blocks as described in the **Validating BTT Arenas
 
 Note that the Flog entry recovery outlined here is intended to happen single-threaded, on an *inactive* BTT (before the BTT block namespace is allowed to accept I/O requests). The maximum amount of time required for recovery is determined by **NFree**, but is only a few loads and a single store (and the corresponding cache flushes) for each incomplete write discovered.
 
-The following steps are executed for each flog entry in each arena, to recover any interrupted writes and to verify the flog entries are consistent at start up. Any consistency issues found during these steps results in setting the error state (EFI_BTT_INFO_BLOCK_FLAGS_ERROR) for the arena and terminates the flog validation process for this arena. 
+The following steps are executed for each flog entry in each arena, to recover any interrupted writes and to verify the flog entries are consistent at start up. Any consistency issues found during these steps results in setting the error state (EFI_BTT_INFO_BLOCK_FLAGS_ERROR) for the arena and terminates the flog validation process for this arena.
 
-1.  The **Seq0** and **Seq1** fields are examined for the flog entry. If both fields are zero, or both fields are equal to each  other, the flog entry is inconsistent. Otherwise, the higher  Seq field indicates which set of flog fields to use for the next steps (**Lba0**, **OldMap0**, **NewMap0**, versus **Lba1**, **OldMap1**, **NewMap1**). From this point on in this section, the chosen fields are referenced as Lba, OldMap, and NewMap. 
+1.  The **Seq0** and **Seq1** fields are examined for the flog entry. If both fields are zero, or both fields are equal to each  other, the flog entry is inconsistent. Otherwise, the higher  Seq field indicates which set of flog fields to use for the next steps (**Lba0**, **OldMap0**, **NewMap0**, versus **Lba1**, **OldMap1**, **NewMap1**). From this point on in this section, the chosen fields are referenced as Lba, OldMap, and NewMap.
 
 #.  If OldMap and NewMap are equal, this is a flog entry that was never used since the initial layout of the BTT was created.
 
@@ -462,17 +462,17 @@ in the **Figure: BTT Read Path Overview** below:
 
 #. If both the **Zero** and **Error** bits are set in the map entry, this indicates a normal entry. The PostMapLba field in the  Map entry is used to index into the arena Data Area by  multiplying it by the **InternalLbaSize** and adding the result to the **DataOff** field from the arena’s BTT Info Block. This  provides the location of the data in the arena and software then copies **ExternalLbaSize** bytes into the provided buffer to satisfy the read request.
 
-#.  Otherwise, if only the **Error** bit is set in the map entry, a read error is returned. 
+#.  Otherwise, if only the **Error** bit is set in the map entry, a read error is returned.
 
 #. Otherwise, if only the **Zero** bit is set in the map entry, a block of **ExternalLbaSize** bytes of zeros is copied into the  provided buffer to satisfy the read request.
 
-#. Finally, if both **Zero** and **Error** bits are clear, this the initial identity mapping and the pre-map LBA is used to index into the arena Data Area by multiplying it by the **InternalLbaSize** and adding the result to the **DataOff** field from the arena’s BTT Info Block. This provides the location of the data in the arena and software then copies **ExternalLbaSize** bytes into the provided buffer to satisfy the read request. 
+#. Finally, if both **Zero** and **Error** bits are clear, this the initial identity mapping and the pre-map LBA is used to index into the arena Data Area by multiplying it by the **InternalLbaSize** and adding the result to the **DataOff** field from the arena’s BTT Info Block. This provides the location of the data in the arena and software then copies **ExternalLbaSize** bytes into the provided buffer to satisfy the read request.
 
 
 .. figure:: Images/Block_Transition_Table_Layout-5.png
    :width: 85%
    :name:  btt-read-path-overview
-  
+
    BTT Read Path Overview
 
 
@@ -498,11 +498,11 @@ a single block of data while utilizing the BTT as is illustrated in the **Figure
 
 #. Update the Map entry with the free block chosen above.
 
-#. Drop the map lock acquired in step 4 above. The write request is now satisfied.  
+#. Drop the map lock acquired in step 4 above. The write request is now satisfied.
 
 
 .. figure:: Images/Block_Transition_Table_Layout-6.png
-   :width: 75% 
+   :width: 75%
    :name: btt-write-path-overview
 
    BTT Write Path Overview

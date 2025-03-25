@@ -80,7 +80,7 @@ SetPackageInfo
   Updates information about the firmware package.
 
 
-.. _efi-firmware-mamagement-protocol-getimageinfo:
+.. _efi-firmware-management-protocol-getimageinfo:
 
 EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImageInfo()
 ################################################
@@ -139,31 +139,31 @@ PackageVersionName
 **Related Definitions**
 
 .. code-block::
-  
-   //*************************************************************  
-   // EFI_FIRMWARE_IMAGE_DESCRIPTOR  
-   //*************************************************************  
-   typedef struct {  
-     UINT8                    ImageIndex;  
-     EFI_GUID                 ImageTypeId;  
-     UINT64                   ImageId  
-     CHAR16                   *ImageIdName;  
-     UINT32                   Version;  
-     CHAR16                   *VersionName;  
-     UINTN                    Size;  
-     UINT64                   AttributesSupported;  
-     UINT64                   AttributesSetting;  
-     UINT64                   Compatibilities;  
-   //Introduced with DescriptorVersion 2+  
-     UINT32                   LowestSupportedImageVersion; \  
-   //Introduced with DescriptorVersion 3+  
+
+   //*************************************************************
+   // EFI_FIRMWARE_IMAGE_DESCRIPTOR
+   //*************************************************************
+   typedef struct {
+     UINT8                    ImageIndex;
+     EFI_GUID                 ImageTypeId;
+     UINT64                   ImageId
+     CHAR16                   *ImageIdName;
+     UINT32                   Version;
+     CHAR16                   *VersionName;
+     UINTN                    Size;
+     UINT64                   AttributesSupported;
+     UINT64                   AttributesSetting;
+     UINT64                   Compatibilities;
+   //Introduced with DescriptorVersion 2+
+     UINT32                   LowestSupportedImageVersion; \
+   //Introduced with DescriptorVersion 3+
      UINT32                   LastAttemptVersion;
      UINT32                   LastAttemptStatus;
-     UINT64                   HardwareInstance;  
-   //Introduced with DescriptorVersion 4+  
-     EFI_FMP_DEP              *Dependencies;  
+     UINT64                   HardwareInstance;
+   //Introduced with DescriptorVersion 4+
+     EFI_FMP_DEP              *Dependencies;
    } EFI_FIRMWARE_IMAGE_DESCRIPTOR;
-  
+
 
 ImageIndex
   A unique number identifying the firmware image within the device. The number is between 1 and *DescriptorCount.*
@@ -181,13 +181,13 @@ Version
   Identifies the version of the device firmware. The format is vendor specific and new version must have a greater value than an old version.
 
 VersionName
-  A pointer to a null-terminated string representing the firmware image version name.  
+  A pointer to a null-terminated string representing the firmware image version name.
 
 Size
   Size of the image in bytes. If size=0, then only *ImageIndex* and *ImageTypeId* are valid.
 
 AttributesSupported
-  Image attributes that are supported by this device. See "Image Attribute Definitions" for possible returned values of this parameter. A value of 1 indicates the attribute is supported and the current setting value is indicated in *AttributesSetting*. A value of 0 indicates the attribute is not supported and the current setting value in *AttributesSetting* is meaningless. 
+  Image attributes that are supported by this device. See "Image Attribute Definitions" for possible returned values of this parameter. A value of 1 indicates the attribute is supported and the current setting value is indicated in *AttributesSetting*. A value of 0 indicates the attribute is not supported and the current setting value in *AttributesSetting* is meaningless.
 
 AttributesSetting
   Image attributes. See "Image Attribute Definitions" for possible returned values of this parameter.
@@ -205,10 +205,10 @@ LastAttemptStatus
   Describes the status that was last attempted to update. If no update has been attempted the value will be *LAST_ATTEMPT_STATUS_SUCCESS*. See "Related Definitions" in  `EFI_SYSTEM_RESOURCE_TABLE`_ for Last Attempt Status values. Only present in version 3 or higher.
 
 HardwareInstance
-  An optional number to identify the unique hardware instance within the system for devices that may have multiple instances (Example: a plug in PCI network card). This number must be unique within the namespace of the *ImageTypeId* GUID and *ImageIndex*. For FMP instances that have multiple descriptors for a single hardware instance, all descriptors must have the same *HardwareInstance* value. This number must be consistent between boots and should be based on some sort of hardware identified unique id (serial number, etc) whenever possible. If a hardware based number is not available the FMP provider may use some other characteristic such as device path, bus/dev/function, slot num, etc for generating the *HardwareInstance*. For implementations that will never have more than one instance a zero can be used. A zero means the FMP provider is not able to determine a unique hardware instance number or a hardware instance number is not needed. Only present in version 3 or higher. 
+  An optional number to identify the unique hardware instance within the system for devices that may have multiple instances (Example: a plug in PCI network card). This number must be unique within the namespace of the *ImageTypeId* GUID and *ImageIndex*. For FMP instances that have multiple descriptors for a single hardware instance, all descriptors must have the same *HardwareInstance* value. This number must be consistent between boots and should be based on some sort of hardware identified unique id (serial number, etc) whenever possible. If a hardware based number is not available the FMP provider may use some other characteristic such as device path, bus/dev/function, slot num, etc for generating the *HardwareInstance*. For implementations that will never have more than one instance a zero can be used. A zero means the FMP provider is not able to determine a unique hardware instance number or a hardware instance number is not needed. Only present in version 3 or higher.
 
 Dependencies
-  A pointer to an array of FMP depex expression op-codes that are terminated by an *EFI_FMP_DEP_END* op-code. 
+  A pointer to an array of FMP depex expression op-codes that are terminated by an *EFI_FMP_DEP_END* op-code.
 
 
 .. code-block::
@@ -238,15 +238,15 @@ The attribute *IMAGE_ATTRIBUTE_DEPENDENCY* indicates that there is an *EFI_FIRMW
 
 
 Dependencies
-  An array of FMP depex expression op-codes that are terminated by an END op-code (see related definitions below.) 
+  An array of FMP depex expression op-codes that are terminated by an END op-code (see related definitions below.)
 
 The attribute *IMAGE_ATTRIBUTE_IMAGE_UPDATABLE* indicates this device supports firmware image update.
 
-The attribute *IMAGE_ATTRIBUTE_RESET_REQUIRED* indicates a reset of the device is required for the new firmware image to take effect after a firmware update. The device is the device hosting the firmware image. 
+The attribute *IMAGE_ATTRIBUTE_RESET_REQUIRED* indicates a reset of the device is required for the new firmware image to take effect after a firmware update. The device is the device hosting the firmware image.
 
-The attribute *IMAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED* indicates authentication is required to perform the following image operations: *GetImage(),* *SetImage(),* and *CheckImage()*. See "Image Attribute - Authentication". 
+The attribute *IMAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED* indicates authentication is required to perform the following image operations: *GetImage(),* *SetImage(),* and *CheckImage()*. See "Image Attribute - Authentication".
 
-The attribute I *MAGE_ATTRIBUTE_IN_USE* indicates the current state of the firmware image. This distinguishes firmware images in a device that supports redundant images. 
+The attribute I *MAGE_ATTRIBUTE_IN_USE* indicates the current state of the firmware image. This distinguishes firmware images in a device that supports redundant images.
 
 The attribute *IMAGE_ATTRIBUTE_UEFI_IMAGE* indicates that this image is an EFI compatible image.
 
@@ -294,22 +294,22 @@ AuthInfo
 
 **Description**
 
-*GetImageInfo()* is the only required function. *GetImage()* , *SetImage(),* *CheckImage(),* *GetPackageInfo(),* and *SetPackageInfo()* shall return *EFI_UNSUPPORTED* if not supported by the driver. 
+*GetImageInfo()* is the only required function. *GetImage()* , *SetImage(),* *CheckImage(),* *GetPackageInfo(),* and *SetPackageInfo()* shall return *EFI_UNSUPPORTED* if not supported by the driver.
 
-A package can have one to many firmware images. The firmware images can have the same version naming or different version naming. *PackageVersion* may be used as the representative version for all the firmware images. *PackageVersion* can be obtained from *GetPackageInfo().* *PackageVersion* is also available in *GetImageInfo()* as *GetPackageInfo()* is optional. It also ensures the package version is in sync with the versions of the images within the package by returning the package version and image version(s) in a single function call. 
+A package can have one to many firmware images. The firmware images can have the same version naming or different version naming. *PackageVersion* may be used as the representative version for all the firmware images. *PackageVersion* can be obtained from *GetPackageInfo().* *PackageVersion* is also available in *GetImageInfo()* as *GetPackageInfo()* is optional. It also ensures the package version is in sync with the versions of the images within the package by returning the package version and image version(s) in a single function call.
 
-The value of *ImageTypeID* is implementation specific. This feature facilitates vendor to target a single firmware release to cover multiple products within a product family. As an example, a vendor has an initial product A and then later developed a product B that is of the same product family. Product A and product B will have the same *ImageTypeID* to indicate firmware compatibility between the two products. 
+The value of *ImageTypeID* is implementation specific. This feature facilitates vendor to target a single firmware release to cover multiple products within a product family. As an example, a vendor has an initial product A and then later developed a product B that is of the same product family. Product A and product B will have the same *ImageTypeID* to indicate firmware compatibility between the two products.
 
-To determine image attributes, software must use both *AttributesSupported* and *AttributesSetting*. An attribute setting in *AttributesSetting* is meaningless if the corresponding attribute is not supported in *AttributesSupported*. 
+To determine image attributes, software must use both *AttributesSupported* and *AttributesSetting*. An attribute setting in *AttributesSetting* is meaningless if the corresponding attribute is not supported in *AttributesSupported*.
 
-*Compatibilities* are used to ensure the targeted firmware image supports the current hardware configuration. *Compatibilities* are set based on the current hardware configuration and firmware update policy should match the current settings to those supported by the new firmware image, and only permits update to proceed if the new firmware image settings are equal or greater than the current hardware configuration settings. For example, if this function returns *Compatibilities* = 0x0000000000070001 and the new firmware image supports settings=0x0000000000030001, then the update policy should block the firmware update and notify the user that updating the hardware with the new firmware image may render the hardware inoperable. This situation usually occurs when updating the hardware with an older version of firmware. 
+*Compatibilities* are used to ensure the targeted firmware image supports the current hardware configuration. *Compatibilities* are set based on the current hardware configuration and firmware update policy should match the current settings to those supported by the new firmware image, and only permits update to proceed if the new firmware image settings are equal or greater than the current hardware configuration settings. For example, if this function returns *Compatibilities* = 0x0000000000070001 and the new firmware image supports settings=0x0000000000030001, then the update policy should block the firmware update and notify the user that updating the hardware with the new firmware image may render the hardware inoperable. This situation usually occurs when updating the hardware with an older version of firmware.
 
-The authentication support leverages the authentication scheme employed in variable authentication. Please reference *EFI_VARIABLE_AUTHENTICATION* in the "Variable Services" section of "Services - Runtime Services" chapter. 
+The authentication support leverages the authentication scheme employed in variable authentication. Please reference *EFI_VARIABLE_AUTHENTICATION* in the "Variable Services" section of "Services - Runtime Services" chapter.
 
-If *IMAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED* is supported and clear, then authentication is not required to perform the firmware image operations. In firmware image operations, the image pointer points to the start of the firmware image and the image size is the firmware image. 
+If *IMAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED* is supported and clear, then authentication is not required to perform the firmware image operations. In firmware image operations, the image pointer points to the start of the firmware image and the image size is the firmware image.
 
 
-.. figure:: Images/Firmware_Update_and_Reporting-2.png 
+.. figure:: Images/Firmware_Update_and_Reporting-2.png
    :width: 70%
    :name: firmware-image-with-no-authentication-support
 
@@ -330,7 +330,7 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
 
 
 .. figure:: Images/Firmware_Update_and_Reporting-4.png
-   :width: 60% 
+   :width: 60%
    :name: firmware-image-with-dependency-authenticationsupport
 
    Firmware Image with Dependency/AuthenticationSupport
@@ -340,7 +340,7 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
 
 .. list-table::
    :widths: 35 70
-   :class: longtable 
+   :class: longtable
 
    * - EFI_SUCCESS
      - The image information was successfully returned.
@@ -362,7 +362,6 @@ If *IMAGE_ATTRIBUTE_DEPENDENCY* is supported and set, then there are dependencie
      - *\*ImageInfoSize* is NULL.
    * - EFI_DEVICE_ERROR
      - Valid information could not be returned. Possible corrupted image.
-
 
 
 .. _efi-firmware-management-protocol-getimage:
@@ -495,28 +494,28 @@ AbortReason
 **Related Definitions**
 
 .. code-block::
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_FIRMWARE_MANAGEMENT_UPDATE_IMAGE_PROGRESS) (  
-     IN UINTN         Completion  
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_FIRMWARE_MANAGEMENT_UPDATE_IMAGE_PROGRESS) (
+     IN UINTN         Completion
    ) ;
-  
+
 Completion
-  A value between 1 and 100 indicating the current completion progress of the firmware update. Completion progress is reported as from 1 to 100 percent. A value of 0 is used by the driver to indicate that progress reporting is not supported. 
+  A value between 1 and 100 indicating the current completion progress of the firmware update. Completion progress is reported as from 1 to 100 percent. A value of 0 is used by the driver to indicate that progress reporting is not supported.
 
 On *EFI_SUCCESS,* *SetImage()* continues to do the callback if supported. On NOT *EFI_SUCCESS,* *SetImage()* discontinues the callback and completes the update and returns.
 
 
 **Description**
 
-This function updates the hardware with the new firmware image. 
+This function updates the hardware with the new firmware image.
 
-This function returns *EFI_UNSUPPORTED* if the firmware image is not updatable. 
+This function returns *EFI_UNSUPPORTED* if the firmware image is not updatable.
 
-If the firmware image is updatable, the function should perform the following minimal validations before proceeding to do the firmware image update. 
+If the firmware image is updatable, the function should perform the following minimal validations before proceeding to do the firmware image update.
 
--  Validate the image authentication if image has attribute *IMAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED*. The function returns *EFI_SECURITY_VIOLATION* if the validation fails. 
+-  Validate the image authentication if image has attribute *IMAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED*. The function returns *EFI_SECURITY_VIOLATION* if the validation fails.
 -  Validate the image is a supported image for this device. The function returns *EFI_ABORTED* if the image is unsupported. The function can optionally provide more detailed information on why the image is not a supported image.
 -  Validate the data from *VendorCode* if not null. Image validation must be performed before *VendorCode* data validation. *VendorCode* data is ignored or considered invalid if image validation failed. The function returns *EFI_ABORTED* if the data is invalid.
 
@@ -541,7 +540,6 @@ If the firmware image is updatable, the function should perform the following mi
      - The operation is not supported.
    * - EFI_SECURITY_VIOLATION
      - The operation could not be performed due to an authentication failure.
-
 
 
 .. _efi-firmware-management-protocol-checkimage:
@@ -587,19 +585,18 @@ ImageUpdatable
 
 **Related Definitions**
 
-.. code-block:: 
-  
-   //**************************************************************  
-   // ImageUpdatable Definitions  
-   //**************************************************************  
-   #define IMAGE_UPDATABLE_VALID 0x0000000000000001  
-   #define IMAGE_UPDATABLE_INVALID 0x0000000000000002  
-   #define IMAGE_UPDATABLE_INVALID_TYPE 0x0000000000000004  
-   #define IMAGE_UPDATABLE_INVALID_OLD 0x0000000000000008  
-   #define IMAGE_UPDATABLE_VALID_WITH_VENDOR_CODE \ 0x0000000000000010
-  
+.. code-block::
 
-  
+   //**************************************************************
+   // ImageUpdatable Definitions
+   //**************************************************************
+   #define IMAGE_UPDATABLE_VALID 0x0000000000000001
+   #define IMAGE_UPDATABLE_INVALID 0x0000000000000002
+   #define IMAGE_UPDATABLE_INVALID_TYPE 0x0000000000000004
+   #define IMAGE_UPDATABLE_INVALID_OLD 0x0000000000000008
+   #define IMAGE_UPDATABLE_VALID_WITH_VENDOR_CODE \ 0x0000000000000010
+
+
 IMAGE_UPDATABLE_VALID
   indicates *SetImage()* will accept the new image and update the device with the new image.The version of the new image could be higher or lower than the current image. *SetImage* *VendorCode i* s optional but can be used for vendor specific action.
 
@@ -634,7 +631,6 @@ This function allows firmware update application to validate the firmware image 
      - The operation is not supported.
    * - EFI_SECURITY_VIOLATION
      - The operation could not be performed due to an authentication failure.
-
 
 
 .. _efi-firmware-management-protocol-getpackageinfo:
@@ -687,15 +683,15 @@ AttributesSetting
 
 **Related Definitions**
 
-.. code-block:: 
-  
-   //**************************************************************  
-   // Package Attribute Definitions  
-   //**************************************************************  
-   #define PACKAGE_ATTRIBUTE_VERSION_UPDATABLE          0x0000000000000001  
-   #define PACKAGE_ATTRIBUTE_RESET_REQUIRED             0x0000000000000002  
+.. code-block::
+
+   //**************************************************************
+   // Package Attribute Definitions
+   //**************************************************************
+   #define PACKAGE_ATTRIBUTE_VERSION_UPDATABLE          0x0000000000000001
+   #define PACKAGE_ATTRIBUTE_RESET_REQUIRED             0x0000000000000002
    #define PACKAGE_ATTRIBUTE_AUTHENTICATION_REQUIRED    0x0000000000000004
-  
+
 
 The attribute *PACKAGE_ATTRIBUTE_VERSION_UPDATABLE* indicates this device supports the update of the firmware package version.
 
@@ -770,9 +766,9 @@ PackageVersionName
 
 **Description**
 
-This function updates package information. 
+This function updates package information.
 
-This function returns *EFI_UNSUPPORTED* if the package information is not updatable. 
+This function returns *EFI_UNSUPPORTED* if the package information is not updatable.
 
 *VendorCode* enables vendor to implement vendor-specific package information update policy. Null if the caller did not specify this policy or use the default policy.
 
@@ -798,23 +794,21 @@ This function returns *EFI_UNSUPPORTED* if the package information is not updata
 Dependency Expression Instruction Set
 -------------------------------------
 
-The following topics describe each of the firmware management protocol dependency expression (depex) opcodes in detail. Information includes a description of the instruction functionality, binary encoding, and any limitations or unique behaviors of the instruction. 
+The following topics describe each of the firmware management protocol dependency expression (depex) opcodes in detail. Information includes a description of the instruction functionality, binary encoding, and any limitations or unique behaviors of the instruction.
 
-Several of the opcodes require a GUID operand. The GUID operand is a 16-byte value that matches the type *EFI_GUID* that is described in Chapter 2 of the UEFI 2.0 specification. These GUIDs represent the *EFI_FIRMWARE_IMAGE_DESCRIPTOR* *.ImageTypeId* that are exposed by an *EFI_FIRMWARE_MANAGE_PROTOCOL* instance. A dependency expression is a packed byte stream of opcodes and operands. As a result, some of the GUID operands will not be aligned on natural boundaries. Care must be taken on processor architectures that do allow unaligned accesses. 
+Several of the opcodes require a GUID operand. The GUID operand is a 16-byte value that matches the type *EFI_GUID* that is described in Chapter 2 of the UEFI 2.0 specification. These GUIDs represent the *EFI_FIRMWARE_IMAGE_DESCRIPTOR* *.ImageTypeId* that are exposed by an *EFI_FIRMWARE_MANAGE_PROTOCOL* instance. A dependency expression is a packed byte stream of opcodes and operands. As a result, some of the GUID operands will not be aligned on natural boundaries. Care must be taken on processor architectures that do allow unaligned accesses.
 
-The dependency expression is stored in a packed byte stream using postfix notation. As a dependency expression is evaluated, the operands are pushed onto a stack. Operands are popped off the stack to perform an operation. After the last operation is performed, the value on the top of the stack represents the evaluation of the entire dependency expression. If a push operation causes a stack overflow, then the entire dependency expression evaluates to *FALSE*. If a pop operation causes a stack underflow, then the entire dependency expression evaluates to *FALSE*. Reasonable implementations of a dependency expression evaluator should not make arbitrary assumptions about the maximum stack size it will support. Instead, it should be designed to grow the dependency expression stack as required. In addition, FMP images that contain dependency expressions should make an effort to keep their dependency expressions as small as possible to help reduce the size of the FMP image. 
+The dependency expression is stored in a packed byte stream using postfix notation. As a dependency expression is evaluated, the operands are pushed onto a stack. Operands are popped off the stack to perform an operation. After the last operation is performed, the value on the top of the stack represents the evaluation of the entire dependency expression. If a push operation causes a stack overflow, then the entire dependency expression evaluates to *FALSE*. If a pop operation causes a stack underflow, then the entire dependency expression evaluates to *FALSE*. Reasonable implementations of a dependency expression evaluator should not make arbitrary assumptions about the maximum stack size it will support. Instead, it should be designed to grow the dependency expression stack as required. In addition, FMP images that contain dependency expressions should make an effort to keep their dependency expressions as small as possible to help reduce the size of the FMP image.
 
-All opcodes are 8-bit values, and if an invalid opcode is encountered, then the entire dependency expression evaluates to *FALSE*. 
+All opcodes are 8-bit values, and if an invalid opcode is encountered, then the entire dependency expression evaluates to *FALSE*.
 
-When the dependency expression is being evaluated and a GUID specified cannot be found, then the result of the conditional operation evaluates to *FALSE*. 
+When the dependency expression is being evaluated and a GUID specified cannot be found, then the result of the conditional operation evaluates to *FALSE*.
 
-If, when evaluating two popped values from the stack, it is determined that they are of different types (e.g. BOOLEAN value and 32-bit value), then the entire dependency expression evaluates to *FALSE*. 
+If, when evaluating two popped values from the stack, it is determined that they are of different types (e.g. BOOLEAN value and 32-bit value), then the entire dependency expression evaluates to *FALSE*.
 
 If an END opcode is not present in a dependency expression, then the entire dependency expression evaluates to *FALSE*.
- 
+
 The final evaluation of the dependency expression results in either a *TRUE* or *FALSE* result.
-
-
 
 
 .. list-table:: Dependency Expression Opcode Summary
@@ -871,7 +865,7 @@ PUSH_GUID
 
 **Description**
 
-Pushes the GUID value onto the stack. This GUID should be exposed by an *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* instance. The GUID should match one of the *EFI_FIRMWARE_IMAGE_DESCRIPTOR*. ImageTypeId values exposed through the GetImageInfo() function. 
+Pushes the GUID value onto the stack. This GUID should be exposed by an *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* instance. The GUID should match one of the *EFI_FIRMWARE_IMAGE_DESCRIPTOR*. ImageTypeId values exposed through the GetImageInfo() function.
 
 
 **Operation**
@@ -883,8 +877,6 @@ Pushes the GUID value onto the stack. This GUID should be exposed by an *EFI_FIR
    b - If it doesn’t match the GUID and no other instances match either, POP all values from the stack and PUSH **FALSE** onto the stack when evaluating a conditional operation involving the missing GUID.
 
 #. Having found the matching *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* instance, use the GetImageInfo() function and push the ImageInfo->Version value onto the stack.
-
-
 
 
 .. list-table:: PUSH_GUID Instruction Encoding
@@ -902,7 +894,7 @@ Pushes the GUID value onto the stack. This GUID should be exposed by an *EFI_FIR
 
 **Behaviors and Restrictions**
 
-None. 
+None.
 
 
 .. _push-version:
@@ -925,18 +917,15 @@ PUSH_VERSION
 Pushes the 32-bit version value to compare against onto the stack. This value will be used to compare against Version values exposed through the *GetImageInfo()* function.
 
 
-
-
-
 .. list-table:: PUSH_VERSION Instruction Encoding
    :name: push_version-instruction-encoding
    :widths: 15 75
 
-   * - **Byte** 
+   * - **Byte**
      - **Description**
-   * - 0    
+   * - 0
      - 0x01
-   * - 1..4 
+   * - 1..4
      - A 32-bit version to compare against.
 
 
@@ -963,16 +952,15 @@ DECLARE_VERSION_NAME
 Declares an optional null-terminated version string that is the equivalent of the VersionName in the *EFI_FIRMWARE_MANAGEMENT_DESCRIPTOR*. Due to the OEM/IHV-specific format of version strings, this null-terminated string will not be used for purposes of comparison. Only the 32-bit integer values will be used for comparisons.
 
 
-
 .. list-table:: DECLARE_VERSION_NAME Instruction Encoding
    :name: declare_version_name-instruction-encoding
    :widths: 15 75
 
-   * - **Byte** 
+   * - **Byte**
      - **Description**
-   * - 0    
+   * - 0
      - 0x02
-   * - 1..n 
+   * - 1..n
      - A null-terminated UNICODE string.
 
 
@@ -1009,13 +997,11 @@ Pops two Boolean operands off the stack, performs a Boolean AND operation betwee
    PUSH Result
 
 
-
-
 .. list-table:: AND Instruction Encoding
    :name: and-instruction-encoding
    :widths: 5 30
 
-   * - **Byte** 
+   * - **Byte**
      - **Description**
    * - 0
      - 0x03
@@ -1057,9 +1043,9 @@ Pops two Boolean operands off the stack, performs a Boolean OR operation between
    :name: firmware-update-and-reporting-or-instruction-encoding
    :widths: 15 75
 
-   * - **Byte** 
+   * - **Byte**
      - **Description**
-   * - 0    
+   * - 0
      - 0x04
 
 
@@ -1093,12 +1079,11 @@ Pops a Boolean operand off the stack, performs a Boolean NOT operation on the op
    Result <= NOT Operand PUSH Result
 
 
-
 .. list-table:: NOT Instruction Encoding
    :name: not-instruction-encoding
    :widths: 15 75
-   
-   * - **Byte** 
+
+   * - **Byte**
      - **Description**
    * - 0
      - 0x05
@@ -1132,15 +1117,13 @@ Pushes a Boolean *TRUE* onto the stack.
    PUSH **TRUE**
 
 
-
-
 .. list-table:: TRUE Instruction Encoding
    :name: true-instruction-encoding
    :widths: 15 75
 
    * - **Byte**
      - **Description**
-   * - 0    
+   * - 0
      - 0x06
 
 
@@ -1180,7 +1163,7 @@ Pushes a Boolean **FALSE** onto the stack.
 
    * - **Byte**
      - **Description**
-   * - 0    
+   * - 0
      - 0x07
 
 
@@ -1216,16 +1199,13 @@ Pops two 32-bit operands off the stack, performs a Boolean equals comparison ope
    PUSH Result
 
 
-
-
-
 .. list-table:: EQ Instruction Encoding
    :name: eq-instruction-encoding
    :widths: 15 75
 
    * - **Byte**
      - **Description**
-   * - 0 
+   * - 0
      - 0x08
 
 
@@ -1248,7 +1228,7 @@ GT
 
 **Description**
 
-Pops two 32-bit operands off the stack, performs a Boolean greater-than comparison operation between the two operands, and pushes the result back onto the stack. 
+Pops two 32-bit operands off the stack, performs a Boolean greater-than comparison operation between the two operands, and pushes the result back onto the stack.
 
 **Operation**
 
@@ -1260,17 +1240,14 @@ Pops two 32-bit operands off the stack, performs a Boolean greater-than comparis
    PUSH Result
 
 
-
-
-
 .. list-table:: GT Instruction Encoding
    :name: gt-instruction-encoding
    :widths: 15 75
 
    * - **Byte**
      - **Description**
-   * - 0    
-     - 0x09 
+   * - 0
+     - 0x09
 
 
 **Behaviors and Restrictions**
@@ -1302,8 +1279,6 @@ Pops two 32-bit operands off the stack, performs a Boolean greater-than-or-equal
    Operand2 ? POP 32-bit stack element
    Result ? Operand1 GTE Operand2
    PUSH Result
-
-
 
 
 .. list-table:: GTE Instruction Encoding
@@ -1348,16 +1323,13 @@ Pops two 32-bit operands off the stack, performs a Boolean less-than comparison 
    PUSH Result
 
 
-
-
-
 .. list-table:: LT Instruction Encoding
    :name: lt-instruction-encoding
    :widths: 15 75
 
    * - **Byte**
      - **Description**
-   * - 0    
+   * - 0
      - 0x0B
 
 
@@ -1393,16 +1365,13 @@ Pops two 32-bit operands off the stack, performs a Boolean less-than-or-equal co
    PUSH Result
 
 
-
-
-
 .. list-table:: LTE Instruction Encoding
    :name: lte-instruction-encoding
    :widths: 15 75
 
    * - **Byte**
      - **Description**
-   * - 0 
+   * - 0
      - 0x0C
 
 
@@ -1439,17 +1408,15 @@ evaluator.
    RETURN Result
 
 
-
-
-.. list-table:: END Instruction Encoding 
+.. list-table:: END Instruction Encoding
    :name: end-instruction-encoding
    :widths: 15 75
 
    * - **Byte**
      - **Description**
-   * - 0    
+   * - 0
      - 0x0D
- 
+
 
 **Behaviors and Restrictions**
 
@@ -1473,16 +1440,14 @@ DECLARE_LENGTH
 Declares an 32-bit byte length of the entire dependency expression.
 
 
-
-
-.. list-table:: DECLARE_LENGTH Instruction Encoding 
+.. list-table:: DECLARE_LENGTH Instruction Encoding
    :name: declare_length-instruction-encoding
    :widths: 15 75
 
    * - **Byte**
      - **Description**
    * - 0
-     - | 0X0e  1..4 
+     - | 0X0e  1..4
        | A 32-bit byte length for the entire dependency expression.
 
 
@@ -1520,11 +1485,11 @@ EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID
 
 **Description**
 
-This GUID is used in the *CapsuleGuid* field of *EFI_CAPSULE_HEADER* struct within a capsule constructed according to the definitions of section :ref:`capsule-definition`. Use of this GUID indicates a capsule with body conforming to the additional structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ . 
+This GUID is used in the *CapsuleGuid* field of *EFI_CAPSULE_HEADER* struct within a capsule constructed according to the definitions of section :ref:`capsule-definition`. Use of this GUID indicates a capsule with body conforming to the additional structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ .
 
-When delivered to platform firmware *QueryCapsuleCapabilities()* the capsule will be examined according to the structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ .  and if it is possible for the platform to process *EFI_SUCCESS* will be returned. 
+When delivered to platform firmware *QueryCapsuleCapabilities()* the capsule will be examined according to the structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ .  and if it is possible for the platform to process *EFI_SUCCESS* will be returned.
 
-When delivered to platform firmware *UpdateCapsule()* the capsule will be examined according to the structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ . and if it is possible for the platform to process the update will be processed. 
+When delivered to platform firmware *UpdateCapsule()* the capsule will be examined according to the structure defined in `DEFINED FIRMWARE MANAGEMENT PROTOCOL DATA CAPSULE STRUCTURE`_ . and if it is possible for the platform to process the update will be processed.
 
 By definition Firmware Management protocol services are not available in EFI runtime and depending upon platform capabilities, EFI runtime delivery of this capsule may not be supported and may return an error when delivered in EFI runtime with *CAPSULE_FLAGS_PERSIST_ACROSS_RESET* bit defined. However, any platform supporting this capability is required to accept this form of capsule in Boot Services, including optional use of *CAPSULE_FLAGS_PERSIST_ACROSS_RESET* bit.
 
@@ -1541,7 +1506,7 @@ Generic EFI Capsule Body is defined in  :ref:`capsule-definition`. When an EFI C
 
 
 .. figure:: Images/Firmware_Update_and_Reporting-5.png
-   :width: 60% 
+   :width: 60%
    :name: Optional-Scatter-Gather-Construction-of-Capsule-Submitted-to-Update-Capsule
 
    Optional Scatter-Gather Construction of Capsule Submitted to Update Capsule()
@@ -1554,7 +1519,7 @@ Generic EFI Capsule Body is defined in  :ref:`capsule-definition`. When an EFI C
    Capsule Header and Firmware Management Capsule Header
 
 
-.. figure:: Images/Firmware_Update_and_Reporting-7.png 
+.. figure:: Images/Firmware_Update_and_Reporting-7.png
    :width: 75%
    :name: Firmware-Management-and-Firmware-Image-Management-headers
 
@@ -1563,8 +1528,8 @@ Generic EFI Capsule Body is defined in  :ref:`capsule-definition`. When an EFI C
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    #pragma pack(1)
    typedef struct {
      UINT32               Version;
@@ -1607,7 +1572,7 @@ Version
   Version of the structure, initially *0x00000003*.
 
 UpdateImageTypeId
-  Used to identify device firmware targeted by this update. This guid is matched by system firmware against *ImageTypeId* field within a *EFI_FIRMWARE_IMAGE_DESCRIPTOR* returned by an instance of *EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImageInfo()* in the system. 
+  Used to identify device firmware targeted by this update. This guid is matched by system firmware against *ImageTypeId* field within a *EFI_FIRMWARE_IMAGE_DESCRIPTOR* returned by an instance of *EFI_FIRMWARE_MANAGEMENT_PROTOCOL.GetImageInfo()* in the system.
 
 UpdateImageIndex
   Passed as *ImageIndex* in call to *EFI_FIRMWARE_MANAGEMENT_PROTOCOL.SetImage()*
@@ -1622,19 +1587,19 @@ UpdateHardwareInstance
   The *HardwareInstance* to target with this update. If value is zero it means match all *HardwareInstances*. This field allows update software to target only a single device in cases where there are more than one device with the same *ImageTypeId* GUID. This header is outside the signed data of the Authentication Info structure and therefore can be modified without changing the Auth data.
 
 ImageCapsuleSupport
-  A 64-bit bitmask that determines what sections are added to the payload. 
+  A 64-bit bitmask that determines what sections are added to the payload.
 
 .. code-block::
 
-   #define CAPSULE_SUPPORT_AUTHENTICATION 0x0000000000000001 
+   #define CAPSULE_SUPPORT_AUTHENTICATION 0x0000000000000001
    #define CAPSULE_SUPPORT_DEPENDENCY 0x0000000000000002
 
 
 **Description**
 
-The *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* structure is located at the lowest offset within the body of the capsule identified by *EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID*. The structure is variable length with the number of element offsets within of the *ItemOffsetList* array determined by the count of drivers within the capsule plus the count of binary payload elements. It is expected that drivers whose presence is indicated by non-zero *EmbeddedDriverCount* will be used to supply an implementation of *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* for devices that lack said protocol within the image to be updated. 
+The *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* structure is located at the lowest offset within the body of the capsule identified by *EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID*. The structure is variable length with the number of element offsets within of the *ItemOffsetList* array determined by the count of drivers within the capsule plus the count of binary payload elements. It is expected that drivers whose presence is indicated by non-zero *EmbeddedDriverCount* will be used to supply an implementation of *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* for devices that lack said protocol within the image to be updated.
 
-Each payload item contained within the capsule body is preceded by a *EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER* struct used to provide information required to prepare the payload item as an image for delivery to a instance of *EFI_FIRMWARE_MANAGEMENT_PROTOCOL.SetImage()* function. 
+Each payload item contained within the capsule body is preceded by a *EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER* struct used to provide information required to prepare the payload item as an image for delivery to a instance of *EFI_FIRMWARE_MANAGEMENT_PROTOCOL.SetImage()* function.
 
 **NOTE**: *[Caution] The capsule identified by* EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID *uses packed structures and structure fields may not be naturally aligned within the capsule buffer as delivered. Drivers and binary payload elements may start on byte boundary with no padding. Processing firmware may need to copy content elements during capsule unpacking in order to achieve any required natural alignment.*
 
@@ -1643,9 +1608,9 @@ Each payload item contained within the capsule body is preceded by a *EFI_FIRMWA
 Firmware Processing of the Capsule Identified by EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID
 #########################################################################################
 
-#. Capsule is presented to system firmware via call to *UpdateCapsule()* or using mass storage delivery procedure of  :ref:`delivery-of-capsules-via-file-on-mass-storage-device`. The capsule must be constructed to consist of a single *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* structure with the 0 or more drivers and 0 or more binary payload items. However, a capsule in which driver count and payload count are both zero is not processed. 
+#. Capsule is presented to system firmware via call to *UpdateCapsule()* or using mass storage delivery procedure of  :ref:`delivery-of-capsules-via-file-on-mass-storage-device`. The capsule must be constructed to consist of a single *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER* structure with the 0 or more drivers and 0 or more binary payload items. However, a capsule in which driver count and payload count are both zero is not processed.
 
-#. Capsule is recognized by *EFI_CAPSULE_HEADER* member *CapsuleGuid* equal to *EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID*. *CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE* flag must be 0. 
+#. Capsule is recognized by *EFI_CAPSULE_HEADER* member *CapsuleGuid* equal to *EFI_FIRMWARE_MANAGEMENT_CAPSULE_ID_GUID*. *CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE* flag must be 0.
 
 #. If system is not in boot services and platform does not support persistence of capsule across reset when initiated within EFI Runtime, *EFI_OUT_OF_RESOURCES* error is returned.
 
@@ -1657,7 +1622,7 @@ Firmware Processing of the Capsule Identified by EFI_FIRMWARE_MANAGEMENT_CAPSULE
 
 #. Examining *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER,* if *EmbeddedDriverCount* is non-zero, for each of the included drivers up to indicated count, the portion of the capsule body starting at the offset indicated by *ItemOffsetList[n]* and continuing for a size encompassing all bytes up to the next element’s offset stored in *ItemOffsetList[n+1]* or the end of the capsule, will be copied to a buffer. The driver contained within the capsule body may not be naturally aligned and the exact driver size in bytes should be respected to ensure successful security validation. In the case where a driver is last element in the *ItemOffsetList* array, the driver size may be calculated by reference to body size as calculated from *CapsuleImageSize* in *EFI_CAPSULE_HEADER*
 
-#. Each extracted driver is placed into a buffer and passed to *LoadImage()*. The driver image passed to *LoadImage()* must successfully pass all image format, platform type, and security checks including those related to UEFI secure boot, if enabled on the platform. After *LoadImage()* returns the processing of the capsule is continued with next driver if present until all drivers have been passed to *LoadImage()*. The driver being installed must check for matching hardware and instantiate any required protocols during call to *EFI_IMAGE_ENTRY_POINT*. In case where matching hardware is not found the driver should exit with error. In case where capsule creator has preference as to which of several included drivers to be made resident, later drivers in the capsule should confirm earlier driver successfully loaded and then exit with load error. 
+#. Each extracted driver is placed into a buffer and passed to *LoadImage()*. The driver image passed to *LoadImage()* must successfully pass all image format, platform type, and security checks including those related to UEFI secure boot, if enabled on the platform. After *LoadImage()* returns the processing of the capsule is continued with next driver if present until all drivers have been passed to *LoadImage()*. The driver being installed must check for matching hardware and instantiate any required protocols during call to *EFI_IMAGE_ENTRY_POINT*. In case where matching hardware is not found the driver should exit with error. In case where capsule creator has preference as to which of several included drivers to be made resident, later drivers in the capsule should confirm earlier driver successfully loaded and then exit with load error.
 
 #. After driver processing is complete the platform firmware examines *PayloadItemCount,* and if zero the capsule processing is complete. Otherwise platform firmware sequentially locates each *EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER* found within the capsule and processes according to steps 10-14.
 
@@ -1671,7 +1636,7 @@ Firmware Processing of the Capsule Identified by EFI_FIRMWARE_MANAGEMENT_CAPSULE
 
 #. In the situation where platform configuration or policy prohibits the processing of a capsule or individual FMP payload, the error *EFI_NOT_READY* will be returned in capsule result variable *CapsuleStatus* field. Otherwise *SetImage()* parameters are constructed using the *UpdateImageIndex,* *UpdateImageSize* and *UpdateVendorCodeSize* fields within *EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER*. In the case of capsule containing multiple payloads, or a payload matching multiple FMP instances, a separate Capsule Result Variable will be created with the results of each call to *SetImage()*. If any call to *SetImage()* selected per above matching algorithm returns an error, the processing of additional FMP instances or payload items in that capsule will be skipped and *EFI_ABORTED* returned in Capsule Result Variable for each potential call to *SetImage()* that was skipped.
 
-#.  *SetImage()* performs any required image authentication as described in that functions definition within this chapter. 
+#.  *SetImage()* performs any required image authentication as described in that functions definition within this chapter.
 
 #. Note: if multiple separate component updates including multiple *ImageIndex* values are required then additional *EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER* structures and image binaries are included within the capsule.
 
@@ -1730,22 +1695,22 @@ Entries
 
 **Related Definitions**
 
-.. code-block:: 
-  
-   // Current Entry Version  
-   #define EFI_SYSTEM_RESOURCE_TABLE_FIRMWARE_RESOURCE_VERSION 1  
+.. code-block::
 
-   typedef struct {  
-     EFI_GUID       FwClass;  
-     UINT32         FwType;  
-     UINT32         FwVersion;  
-     UINT32         LowestSupportedFwVersion;  
-     UINT32         CapsuleFlags;  
-     UINT32         LastAttemptVersion;  
-     UINT32         LastAttemptStatus;  
+   // Current Entry Version
+   #define EFI_SYSTEM_RESOURCE_TABLE_FIRMWARE_RESOURCE_VERSION 1
+
+   typedef struct {
+     EFI_GUID       FwClass;
+     UINT32         FwType;
+     UINT32         FwVersion;
+     UINT32         LowestSupportedFwVersion;
+     UINT32         CapsuleFlags;
+     UINT32         LastAttemptVersion;
+     UINT32         LastAttemptStatus;
    }   EFI_SYSTEM_RESOURCE_ENTRY;
 
-    
+
 FwClass
   The firmware class field contains a GUID that identifies a firmware component that can be updated via *UpdateCapsule().* This GUID must be unique within all entries of the ESRT.
 
@@ -1802,7 +1767,7 @@ LastAttemptStatus
    // The LastAttemptStatus values of 0x1000 - 0x4000 are reserved for vendor usage.
    #define LAST_ATTEMPT_STATUS_ERROR_UNSUCCESSFUL_VENDOR_RANGE_MIN 0x00001000
    #define LAST_ATTEMPT_STATUS_ERROR_UNSUCCESSFUL_VENDOR_RANGE_MAX 0x00004000
-  
+
 
 .. _adding-and-removing-devices-from-the-esrt:
 
@@ -1840,11 +1805,9 @@ Firmware management Protocol descriptors define most of the information needed f
 -  In the case where *DescriptorCount* returned by *GetImageInfo()* is greater than one, firmware shall populate the ESRT according to system policy, noting however that multiple ESRT entries with identical FwClass values are not permitted.
 
 
-
-
 .. list-table:: ESRT and FMP Fields
    :name: esrt-and-fmp-fields
-   :widths: 15 15 30 
+   :widths: 15 15 30
    :class: longtable
 
    * - **ESRT Field**
@@ -1858,7 +1821,7 @@ Firmware management Protocol descriptors define most of the information needed f
      - Represents the current version of device firmware for an FMP instance.
    * - *LowestSupported FwVersion*
      - *LowestSupported ImageVersion*
-     - 
+     -
    * - *LastAttemptVersion*
      - *LastAttemptVersion*
      - To be set after the completion of a firmware update attempt. In descriptor v3+ only. Default value is 0.
@@ -1896,11 +1859,11 @@ EFI_JSON_CAPSULE_ID_GUID
 
 **Description**
 
-This GUID is used in the *CapsuleGuid* field of *EFI_CAPSULE_HEADER* struct within a capsule constructed according to the definitions of :ref:`update-capsule`. Use of this GUID indicates a capsule with body conforming to the additional structure defined in `Defined JSON Capsule Data Structure`_ . 
+This GUID is used in the *CapsuleGuid* field of *EFI_CAPSULE_HEADER* struct within a capsule constructed according to the definitions of :ref:`update-capsule`. Use of this GUID indicates a capsule with body conforming to the additional structure defined in `Defined JSON Capsule Data Structure`_ .
 
-When delivered to platform firmware *QueryCapsuleCapabilities()* the capsule will be examined according to the structure defined in `Defined JSON Capsule Data Structure`_  , and if it is possible for the platform to process that then *EFI_SUCCESS* will be returned. 
+When delivered to platform firmware *QueryCapsuleCapabilities()* the capsule will be examined according to the structure defined in `Defined JSON Capsule Data Structure`_  , and if it is possible for the platform to process that then *EFI_SUCCESS* will be returned.
 
-When delivered to platform firmware *UpdateCapsule()* the capsule will be examined according to the structure defined in `Defined JSON Capsule Data Structure`_ , and if it is possible for the platform to process that the update will be processed. 
+When delivered to platform firmware *UpdateCapsule()* the capsule will be examined according to the structure defined in `Defined JSON Capsule Data Structure`_ , and if it is possible for the platform to process that the update will be processed.
 
 By definition, firmware configuration and firmware update are not available in EFI runtime. Depending on platform capabilities, EFI runtime delivery of the capsule may not be supported, and may return an error when delivered in EFI runtime with *CAPSULE_FLAGS_PERSIST_ACROSS_RESET* bit defined. However, any platform supporting this capability is required to accept this form of capsule in Boot Services, including optional use of the *CAPSULE_FLAGS_PERSIST_ACROSS_RESET* bit.
 
@@ -1918,16 +1881,16 @@ A generic EFI Capsule Body is defined in :ref:`update-capsule`.  When an EFI Cap
 
 **Related Definitions**
 
-.. code-block:: 
-  
-   #pragma pack(1)  
-   typedef struct {  
-     UINT32       Version;  
-     UINT32       CapsuleId;  
-     UINT32       PayloadLength;  
-     UINT8        Payload[];  
-   } EFI_JSON_CAPSULE_HEADER;  
-   #pragma pack ()  
+.. code-block::
+
+   #pragma pack(1)
+   typedef struct {
+     UINT32       Version;
+     UINT32       CapsuleId;
+     UINT32       PayloadLength;
+     UINT8        Payload[];
+   } EFI_JSON_CAPSULE_HEADER;
+   #pragma pack ()
 
 
 Version
@@ -1938,13 +1901,13 @@ CapsuleId
 
 PayloadLength
   The length of the JSON payload immediately following this header, in bytes.
- 
+
 Payload
   Variable length buffer containing the JSON payload that should be parsed and applied to the system. The definition of the JSON schema used in the payload is beyond the scope of this specification.
 
 **Description**
 
-The *EFI_JSON_CAPSULE_HEADER* structure is located at the lowest offset within the body of the capsule identified by *EFI_JSON_CAPSULE_ID_GUID*. It is expected that drivers which process the JSON payload have the specific knowledge of the JSON schema used in the payload. The drivers should parse the JSON payload firstly to understand whether the capsule wants to perform firmware configure or firmware update then route the JSON payload to corresponding modules. For instance, the capsule may be delivered to *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* instance to update the firmware image. 
+The *EFI_JSON_CAPSULE_HEADER* structure is located at the lowest offset within the body of the capsule identified by *EFI_JSON_CAPSULE_ID_GUID*. It is expected that drivers which process the JSON payload have the specific knowledge of the JSON schema used in the payload. The drivers should parse the JSON payload firstly to understand whether the capsule wants to perform firmware configure or firmware update then route the JSON payload to corresponding modules. For instance, the capsule may be delivered to *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* instance to update the firmware image.
 
 
 **Structure of the Configuration Data**
@@ -1954,8 +1917,8 @@ During the system boot, current configuration data or cached configuration data 
 
 **Related Definitions**
 
-.. code-block:: 
-  
+.. code-block::
+
    #pragma pack(1)
    typedef struct {
      UINT32                       Version;
@@ -1991,7 +1954,7 @@ ConfigData
 **Description**
 
 For supporting multiple groups of configuration data, a list of *EFI_JSON_CONFIG_DATA_ITEM* are included in *EFI_JSON_CAPSULE_CONFIG_DATA* and each item indicates one group of configuration data. It is expected that particular drivers have the specific knowledge of the JSON schema used in the payload so that they can describe system configuration data in JSON then install to the EFI System Configuration Table. The drivers should check *EFI_OS_INDICATIONS_JSON_CONFIG_DATA_REFRESH* bit in *OsIndications* to understand whether they need collect current configuration firstly.
-  
+
 
 .. _firmware-processing-of-the-capsule-identified-by-efi-json-capsule-id-guid:
 
@@ -2014,4 +1977,4 @@ Firmware Processing of the Capsule Identified by EFI_JSON_CAPSULE_ID_GUID
 
 #. The system configuration driver should check EFI System Configuration Table and parse the JSON payload, to identify the configuration data type of JSON payload, and route the JSON payload to corresponding modules. The corresponding capsule pointer shall be removed from the EFI System Configuration Table and also be cleared after it is processed.
 
-#. The processing result shall be installed to EFI System Configuration Table using the format of EFI_CAPSULE_RESULT_VARIABLE_HEADER and EFI_CAPSULE_RESULT_VARIABLE_JSON defined in Section 8.5.6 with EFI_JSON_CAPSULE_RESULT_TABLE_GUID. If the capsule is delivered via mass storage device, the process result shall be recorded by using UEFI variables as described in :ref:`uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart` . 
+#. The processing result shall be installed to EFI System Configuration Table using the format of EFI_CAPSULE_RESULT_VARIABLE_HEADER and EFI_CAPSULE_RESULT_VARIABLE_JSON defined in Section 8.5.6 with EFI_JSON_CAPSULE_RESULT_TABLE_GUID. If the capsule is delivered via mass storage device, the process result shall be recorded by using UEFI variables as described in :ref:`uefi-variable-reporting-on-the-success-or-any-errors-encountered-in-processing-of-capsules-after-restart` .

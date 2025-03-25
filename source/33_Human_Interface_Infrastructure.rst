@@ -55,7 +55,7 @@ Support automated configuration without a display.
 Design Discussion
 -----------------
 
-This section describes the basic concepts behind the Human Interface Infrastructure. This is a set of protocols that allow a UEFI driver to provide the ability to register user interface and configuration content with the platform firmware. Unlike legacy option ROMs, the configuration of drivers and controllers is delayed until a platform management utility chooses to use the services of these protocols. UEFI drivers are not allowed to perform setup-like operations outside the context of these protocols. This means that a driver is not allowed to interact with the user outside the context of this protocol. 
+This section describes the basic concepts behind the Human Interface Infrastructure. This is a set of protocols that allow a UEFI driver to provide the ability to register user interface and configuration content with the platform firmware. Unlike legacy option ROMs, the configuration of drivers and controllers is delayed until a platform management utility chooses to use the services of these protocols. UEFI drivers are not allowed to perform setup-like operations outside the context of these protocols. This means that a driver is not allowed to interact with the user outside the context of this protocol.
 
 The following example shows a basic platform configuration or "setup" model. The drivers and applications install elements (such as fonts, strings, images and forms) into the HII Database, which acts as a central repository for the entire platform. The Forms Browser uses these elements to render the user interface on the display devices and receive information from the user via HID devices. When complete, the changes made by the user in the Forms Browser are saved, either to the UEFI global variable storage--( *GetVariable()* and *SetVariable()--* or to variable storage provided by the individual drivers.
 
@@ -74,21 +74,21 @@ Drivers And Applications
 
 The user interface elements in the form of package lists are carried by the drivers and applications. Drivers and applications can create the package lists dynamically, or they can be pre-built and carried as resources in the driver/application image.
 
-If they are stored as resources, then an editor can be used to modify the user interface elements without recompiling. For example, display elements can be modified or deleted, new languages added, and default values modified. 
+If they are stored as resources, then an editor can be used to modify the user interface elements without recompiling. For example, display elements can be modified or deleted, new languages added, and default values modified.
 
 
 .. figure:: Images/HII-3.png
    :width: 60%
    :name: hii-resources-in-drivers-and-applications
 
-   HII Resources In Drivers & Applications 
+   HII Resources In Drivers & Applications
 
 
 The means by which the string, font, image and form resources are created is beyond the scope of this specification. The following diagram shows a few possible implementations. In both cases, the GUI design is an optional element and the user-interface elements are stored within a text-based resource file. Eventually, this source file is converted into a RES file (PE/COFF Resource Section) which can be linked with the main application.
 
 
 .. figure:: Images/HII-4.png
-   :width: 35%  
+   :width: 35%
    :name: creating-ui-resources-with-resource-files
 
    Creating UI Resources With Resource Files
@@ -97,12 +97,11 @@ The means by which the string, font, image and form resources are created is bey
 ..
 
 
-.. figure:: Images/HII-5.png 
+.. figure:: Images/HII-5.png
    :width: 35%
-   :name: creating-ui-resources-with-Intermediate-Source-Representation            
+   :name: creating-ui-resources-with-Intermediate-Source-Representation
 
    Creating UI Resources With Intermediate Source Representation
-
 
 
 .. _platform-and-driver-configuration:
@@ -235,8 +234,8 @@ The forms data encodes how to store the changes per configuration question. The 
 
 
 .. figure:: Images/HII-12.png
-   :width: 75%  
-   :name: platform-data-storage 
+   :width: 75%
+   :name: platform-data-storage
 
    **Platform Data Storage**
 
@@ -249,11 +248,10 @@ Localization
 Localization is the process by which the interface is adapted to a particular language. The table below discusses issues with localization and provides possible solutions.
 
 
-
 .. list-table:: Localization Issues
    :widths: 15 15 15 45
    :name: localization-issues
-   :class: longtable 
+   :class: longtable
 
    * - **Issue**
      - **Example**
@@ -266,7 +264,7 @@ Localization is the process by which the interface is adapted to a particular la
    * - Punctuation
      - Punctuation is directional. A comma in a right-to-left language is different from a comma in a left-to-right language.
      - Character choice is the choice of the author or translator.
-     - 
+     -
    * - Line breakage
      - Rules vary from language to language.
      - The UEFI preboot GUI performs little or no formatting.
@@ -274,7 +272,7 @@ Localization is the process by which the interface is adapted to a particular la
    * - Date and time
      - Most Europeans would write July 4, 1776, as 4/7/1776 while the United States would write it 7/4/1776 and others would write 1776/7/4. The separator characters between the parts of both date and time vary as well.
      - Generally left to the creator of the user interface.
-     - 
+     -
    * - Numbers
      - 12,345.67 in one language is presented as 12.345,67 in another.
      - Print only integers and do not insert separator characters.
@@ -300,9 +298,9 @@ Input from other devices, such as limited keys on a front panel, can be handled 
 
 -  Programmatically make the limited keys mimic a keyboard or mouse-like pointing device.
 
-Pointing devices require no localization. They are universally understood by the subset of the world population addressed in this specification. For example, if a person does not know how to use a mouse or other pointing device, it is probably not a good idea to allow that person to change a system’s configuration. 
+Pointing devices require no localization. They are universally understood by the subset of the world population addressed in this specification. For example, if a person does not know how to use a mouse or other pointing device, it is probably not a good idea to allow that person to change a system’s configuration.
 
-On the other hand, keyboards are localized at the keycaps but not in the electronics. In other words, a French keyboard and a German keyboard might have very different keys but the software inside the keyboard--let alone the software in the system at the other end of the wire--cannot know which set of keycaps are installed. 
+On the other hand, keyboards are localized at the keycaps but not in the electronics. In other words, a French keyboard and a German keyboard might have very different keys but the software inside the keyboard--let alone the software in the system at the other end of the wire--cannot know which set of keycaps are installed.
 
 This specification proposes to solve this issue by using the keys that are common between keyboards and ignoring language-specific keys. Keys that are available on USB keyboards in preboot mode include the following:
 
@@ -320,7 +318,7 @@ This specification proposes to solve this issue by using the keys that are commo
 
 -  Number lock
 
-The scan codes for these keys do not vary from language to language. These keys are the standard keys used for browser navigation although most end-users are unaware of this fact. Help for form-entry-specific keys must be provided to enable a useful keys-only interface. The one case where other, language-specific keys may be used is to enter passwords. Because passwords are never displayed, there is no requirement to translate scan code to Unicode character codes (keyboard localization) or scan codes to font glyphs. 
+The scan codes for these keys do not vary from language to language. These keys are the standard keys used for browser navigation although most end-users are unaware of this fact. Help for form-entry-specific keys must be provided to enable a useful keys-only interface. The one case where other, language-specific keys may be used is to enter passwords. Because passwords are never displayed, there is no requirement to translate scan code to Unicode character codes (keyboard localization) or scan codes to font glyphs.
 
 Additional data can be provided to enable a richer set of input characters. This input is necessary to support features such as arbitrary text input and passwords.
 
@@ -335,7 +333,7 @@ Keyboard Layout
 Keyboard Mapping
 $$$$$$$$$$$$$$$$
 
-UEFI’s keyboard mapping loosely based definitions on ISO 9995. It bases the naming mechanism on the figure below. The keys highlighted in brown are the keys that nearly all keyboard layouts use for customizations. However, customization does not necessarily mean that all the keys are different. In fact, most of the keys are likely to be the same. When modifying the mapping, one can normally reference the keys in brown as the likely candidates (for whom to create modifications).
+UEFI's keyboard mapping loosely based definitions on ISO 9995. It bases the naming mechanism on the figure below. The keys highlighted in brown are the keys that nearly all keyboard layouts use for customizations. However, customization does not necessarily mean that all the keys are different. In fact, most of the keys are likely to be the same. When modifying the mapping, one can normally reference the keys in brown as the likely candidates (for whom to create modifications).
 
 
 .. figure:: Images/HII-13.png
@@ -345,7 +343,7 @@ UEFI’s keyboard mapping loosely based definitions on ISO 9995. It bases the na
    **Keyboard Layout**
 
 
-Instead of referencing keys in hardware-specific ways such as scan codes, the HII specification defines an *EFI_KEY* enumeration that allows for a simple method of referencing this hardware abstraction. Type *EFI_KEY* is defined in  :ref:`efi-hii-database-protocol-getkeyboardlayout`. It also provides a way to update the keyboard layout with a great deal of flexibility. Any of the keys can be mapped to any 16-bit Unicode character code or control code value. 
+Instead of referencing keys in hardware-specific ways such as scan codes, the HII specification defines an *EFI_KEY* enumeration that allows for a simple method of referencing this hardware abstraction. Type *EFI_KEY* is defined in  :ref:`efi-hii-database-protocol-getkeyboardlayout`. It also provides a way to update the keyboard layout with a great deal of flexibility. Any of the keys can be mapped to any 16-bit Unicode character code or control code value.
 
 When defining the values for a particular key, there are six elements that are pertinent to the key:
 
@@ -362,7 +360,7 @@ When defining the values for a particular key, there are six elements that are p
 **Modifier key value** — Defines the nonprintable special function that this key has
 assigned to it.
 
--  Under normal circumstances, a key that has any Unicode character code definitions generally has a modifier key value of *EFI_NULL_MODIFIER.* This value means the key has no special function other than the printing of a character. An exception to the rule is if any of the Unicode character codes have a value of 0xFFFF. Although rarely used, this value is the one case in which a key might have both a printable character and an active control key value. 
+-  Under normal circumstances, a key that has any Unicode character code definitions generally has a modifier key value of *EFI_NULL_MODIFIER.* This value means the key has no special function other than the printing of a character. An exception to the rule is if any of the Unicode character codes have a value of 0xFFFF. Although rarely used, this value is the one case in which a key might have both a printable character and an active control key value.
 
 
 An example of this exception would be the numeric keypad’s insert key. The definition for this key on a standard US keyboard is as follows:
@@ -371,12 +369,12 @@ An example of this exception would be the numeric keypad’s insert key. The def
 
    Key = EfiKeyZero
    Unicode = 0x0030 (basically a ‘0’)
-   ShiftedUnicode = 0xFFFF (the exception to the rule)  
+   ShiftedUnicode = 0xFFFF (the exception to the rule)
    AltGrUnicode = 0x0000
    ShiftedAltGrUnicode = 0x0000
    Modifier = EFI_INSERT_MODIFIER
 
-This key is one of the few keys that, under normal circumstances, prints something out but also has a special function. These special functions are generally limited to the numeric keypad; however, this general limitation does not prevent someone from having the flexibility of defining these types of variations. 
+This key is one of the few keys that, under normal circumstances, prints something out but also has a special function. These special functions are generally limited to the numeric keypad; however, this general limitation does not prevent someone from having the flexibility of defining these types of variations.
 
 
 .. _modifier-keys:
@@ -384,7 +382,7 @@ This key is one of the few keys that, under normal circumstances, prints somethi
 Modifier Keys
 $$$$$$$$$$$$$
 
-The definitions of the modifier keys allow for special functionality that is not necessarily accomplished by a printable character. Many of these modifier keys are flags to toggle certain state bits on and off inside of a keyboard driver. An example is **EFI_CAPS_LOCK_MODIFIER**. This state being active could alter what the typing of a particular key produces. Other control keys, such as **EFI_LEFT_ARROW_MODIFIER** and **EFI_END_MODIFIER**, affect the position of the cursor. One modifier key is likely unfamiliar to most people who exclusively use US keyboards, and that key is the **EFI_ALT_GR_MODIFIER** key. This key’s primary purpose is to activate a secondary type of shift modifier that exposes additional printable characters on certain keys. In some keyboard layouts, this key does not exist and is normally the **EFI_RIGHT_ALT_MODIFIER** key. None of the other modifier key functions should be a mystery to someone familiar with the usage of a standard computer keyboard. 
+The definitions of the modifier keys allow for special functionality that is not necessarily accomplished by a printable character. Many of these modifier keys are flags to toggle certain state bits on and off inside of a keyboard driver. An example is **EFI_CAPS_LOCK_MODIFIER**. This state being active could alter what the typing of a particular key produces. Other control keys, such as **EFI_LEFT_ARROW_MODIFIER** and **EFI_END_MODIFIER**, affect the position of the cursor. One modifier key is likely unfamiliar to most people who exclusively use US keyboards, and that key is the **EFI_ALT_GR_MODIFIER** key. This key’s primary purpose is to activate a secondary type of shift modifier that exposes additional printable characters on certain keys. In some keyboard layouts, this key does not exist and is normally the **EFI_RIGHT_ALT_MODIFIER** key. None of the other modifier key functions should be a mystery to someone familiar with the usage of a standard computer keyboard.
 
 An example of a few descriptor entries would be as follows:
 
@@ -400,7 +398,7 @@ An example of a few descriptor entries would be as follows:
    }
 
 
-See "Related Definitions" in  :ref:`efi-hii-database-protocol-getkeyboardlayout` for the defined modifier values. 
+See "Related Definitions" in  :ref:`efi-hii-database-protocol-getkeyboardlayout` for the defined modifier values.
 
 
 .. _non-spacing-keys:
@@ -408,9 +406,9 @@ See "Related Definitions" in  :ref:`efi-hii-database-protocol-getkeyboardlayout`
 Non-Spacing Keys
 $$$$$$$$$$$$$$$$
 
-Non-spacing keys are a concept that provides the ability to *OR* together an accent key and another printable character. Non-spacing keys are defined as special types of modifier characters. They are typically accent keys that do not advance the cursor and in essence are a type of modifier key in that they maintain some level of state. 
+Non-spacing keys are a concept that provides the ability to *OR* together an accent key and another printable character. Non-spacing keys are defined as special types of modifier characters. They are typically accent keys that do not advance the cursor and in essence are a type of modifier key in that they maintain some level of state.
 
-The way a person uses a non-spacing key is that the non-spacing key that maybe has the function of overlaying an umlaut (two dots) onto whatever the next character might be. The user presses the umlaut non-spacing key and follows it with a capital A, which yields an "Ä." 
+The way a person uses a non-spacing key is that the non-spacing key that maybe has the function of overlaying an umlaut (two dots) onto whatever the next character might be. The user presses the umlaut non-spacing key and follows it with a capital A, which yields an "Ä."
 
 An example of a few descriptor entries would be as follows:
 
@@ -449,7 +447,7 @@ An example of a few descriptor entries would be as follows:
    }
 
 
-In the above example, a key located at E0 is designated as a dead key. Using a common German keyboard layout as the example, a circumflex accent "^" is defined as a dead key at the E0 location. The A, E, I, O, and U characters are valid keys that can be pressed after the dead key and will produce a valid printable character. These characters are located at C1, D3, D8, D9, and D7 respectively. 
+In the above example, a key located at E0 is designated as a dead key. Using a common German keyboard layout as the example, a circumflex accent "^" is defined as a dead key at the E0 location. The A, E, I, O, and U characters are valid keys that can be pressed after the dead key and will produce a valid printable character. These characters are located at C1, D3, D8, D9, and D7 respectively.
 
 The results of the *Layout* definition provided above would allow for the production of the following characters: âÂêÊîÎôÔûÛ.
 
@@ -469,15 +467,15 @@ This specification describes how a UEFI driver or application may present a form
    **Forms-based Interface Example**
 
 
-The forms are stored in the HII database, along with the strings, fonts and images. The various attributes of the forms and questions are encoded in IFR (Internal Forms Representation)--with each object and attribute a byte stream. 
+The forms are stored in the HII database, along with the strings, fonts and images. The various attributes of the forms and questions are encoded in IFR (Internal Forms Representation)--with each object and attribute a byte stream.
 
-Other applications (so-called "Forms Processors") may use the information within the forms to validate configuration setting values without a user interface at all. 
+Other applications (so-called "Forms Processors") may use the information within the forms to validate configuration setting values without a user interface at all.
 
 The Forms Browser provides a forms-based user interface which understands how to read the contents of the forms, interact with the user, and save the resulting values. The Forms Browser uses forms data installed by an application or driver during initialization in the HII database. The Forms Browser organizes the forms so that a user may navigate between the forms, select the individual questions and change the values using the HID and display devices. When the user has finished making modifications, the Forms Browser saves the values, either to the global EFI variable store or else to a private variable store provided by the driver or application.
 
 
 .. figure:: Images/HII-15.png
-   :width: 60% 
+   :width: 60%
    :name: platform-configuration-overview-2
 
    **Platform Configuration Overview**
@@ -511,11 +509,11 @@ Each forms set has the following attributes:
 
 **Description**
 
-Within a form set, there is one parent form and zero or more child forms. The parent form is the first enabled, visible form in the form set. The child forms are the second or later enabled, visible forms in the form set. In general, the Forms Browser will provide a means to navigate to the parent form. A :ref:`Cross-Reference` is used to navigate between forms within a form set or between forms in different form sets. 
+Within a form set, there is one parent form and zero or more child forms. The parent form is the first enabled, visible form in the form set. The child forms are the second or later enabled, visible forms in the form set. In general, the Forms Browser will provide a means to navigate to the parent form. A :ref:`Cross-Reference` is used to navigate between forms within a form set or between forms in different form sets.
 
-Variable stores are declared within a form set. Variable stores describe the means for retrieval and storage of configuration settings, and location information within that variable store. For more information, see `Storage`_. 
+Variable stores are declared within a form set. Variable stores describe the means for retrieval and storage of configuration settings, and location information within that variable store. For more information, see `Storage`_.
 
-Default stores are declared within a form set. Default stores group together different types of default settings (normal, manufacturing, etc.) and give them a name. See `Defaults`_ for more information. 
+Default stores are declared within a form set. Default stores group together different types of default settings (normal, manufacturing, etc.) and give them a name. See `Defaults`_ for more information.
 
 The form set can control whether or not to process an individual form by nesting it inside of an *EFI_IFR_DISABLE_IF* expression. :ref:`enabledisable-1` for more information. The form set can control whether or not to display an individual form by nesting it inside of an *EFI_IFR_SUPPRESS_IF* expression.
 
@@ -559,18 +557,18 @@ Each form has the following attributes:
 
 **Image** — Optional title image for the form. The Forms Browser may use this image to display the nature and purpose of the form in a window title.
 
-**Animation** — 
+**Animation** —
 Optional title animation for the form set.
 
 **Modal** — If a form is modal, then the on-form interaction must be completed prior to navigating to another form. See "User Interaction",  `User Interaction`_.
 
-The form can control whether or not to process a statement by nesting it inside of an *EFI_IFR_DISABLE_IF* expression. See :ref:`enabledisable-2` for more information. 
+The form can control whether or not to process a statement by nesting it inside of an *EFI_IFR_DISABLE_IF* expression. See :ref:`enabledisable-2` for more information.
 
 .. TODO: please make sure the above ref is correct. renamed enabledisable to 1 and 2 since there were 2 with the same heading
 
-The form can control whether a particular statement is selectable by nesting it inside of an *EFI_IFR_GRAY_OUT_IF* expression. Statements that cannot be selected are displayed by Form Browsers, but cannot be selected by a user. *EFI_IFR_GRAY_OUT_IF* causes statements to be displayed with some visual indication. See `Evaluation Of Selectable Statements`_ for more information. 
+The form can control whether a particular statement is selectable by nesting it inside of an *EFI_IFR_GRAY_OUT_IF* expression. Statements that cannot be selected are displayed by Form Browsers, but cannot be selected by a user. *EFI_IFR_GRAY_OUT_IF* causes statements to be displayed with some visual indication. See `Evaluation Of Selectable Statements`_ for more information.
 
-The form can control whether to display a statement by nesting it inside of an *EFI_IFR_SUPPRESS_IF* expression. See  `EFI_IFR_SUPPRESS_IF`_ for more information. 
+The form can control whether to display a statement by nesting it inside of an *EFI_IFR_SUPPRESS_IF* expression. See  `EFI_IFR_SUPPRESS_IF`_ for more information.
 
 
 **Syntax**
@@ -650,7 +648,6 @@ $$$$$$$$$$
 All displayable items within the body of a form are statements. Statements provide information or capabilities to the user. Questions ( `Questions`_ ) are a specialized form of statement with a value. Statements are used only by Forms Browsers and are ignored by other Forms Processors.
 
 
-
 **Attributes**
 
 Statements have the following attributes:
@@ -674,7 +671,7 @@ Other than Questions, there are three types of statements:
 
 .. code-block::
 
-   statement:= subtitle | static-text | reset button 
+   statement:= subtitle | static-text | reset button
    statement-tag-list := statement-tag statement-tag-list |
    <empty>
    statement-tag := EFI_IFR_IMAGE |
@@ -687,7 +684,7 @@ Other than Questions, there are three types of statements:
 Display
 %%%%%%%
 
-Statement display depends on the Forms Browser. Statements do not describe how the statement must be displayed but rather provide resources (such as text and images) for use by the Forms Browser. The Forms Browser uses this information to create the necessary user interface. 
+Statement display depends on the Forms Browser. Statements do not describe how the statement must be displayed but rather provide resources (such as text and images) for use by the Forms Browser. The Forms Browser uses this information to create the necessary user interface.
 
 The Forms Browser may use the visibility ( `Visibility-1`_ ) or selectability ( `Evaluation Of Selectable Statements`_ ) of the statements to change the way the item is displayed. The *EFI_IFR_GRAY_OUT_IF* expression explicitly requires that nested statements have visual differentiation from normal statements.
 
@@ -715,7 +712,7 @@ Suppressed statements will not be displayed. Statements are displayed unless:
 
 -  The parent statement or question is suppressed.
 
--  The statement is disabled :ref:`enabledisable-1` 
+-  The statement is disabled :ref:`enabledisable-1`
 
 .. TODO this is the other enabledisable header please check
 
@@ -733,7 +730,7 @@ A user in a Forms Browser can choose statements which are selectable. Statements
 
 -  The parent statement or question is not selectable.
 
--  The statement is suppressed :ref:`enabledisable-2` 
+-  The statement is suppressed :ref:`enabledisable-2`
 
 -  The statement is nested inside an *EFI_IFR_GRAY_OUT_IF* expression which evaluated to **FALSE**.
 
@@ -747,7 +744,7 @@ Modifiability
 
 A statement can be locked so that a Forms Editor will not change it. Statements are unlocked unless:
 
--  The parent form or parent statement/question is locked. 
+-  The parent form or parent statement/question is locked.
 
 -  The statement has an *EFI_IFR_LOCKED* in its scope.
 
@@ -839,7 +836,6 @@ Questions have the following attributes (in addition to those of statements):
 **Callback** —  If set, the callback will be called when the question’s value is changed. In some cases, the presence of these callbacks prevents the question’s value from being edited while disconnected. The question can control whether a particular option can be displayed by nesting it inside of an *EFI_IFR_SUPPRESS_IF* expression. Form Browsers do not display Suppressed Options, but Suppressed Options may still be examined by Form Processors.
 
 
-
 **Syntax**
 
 .. code-block::
@@ -874,21 +870,21 @@ Other unknown opcodes are permitted but are ignored.
 Values
 %%%%%%
 
-Question values are a data type listed in `Data Types`_. During initialization of the Forms Processor or Forms Browser, the values of all enabled questions are retrieved. If the value cannot be retrieved, then the question’s value is *Undefined.* 
+Question values are a data type listed in `Data Types`_. During initialization of the Forms Processor or Forms Browser, the values of all enabled questions are retrieved. If the value cannot be retrieved, then the question’s value is *Undefined.*
 
-A question with the value of type *Undefined* will be suppressed. This suppression will be reevaluated based on Value Refresh or when any question value on the selected form is changed. 
+A question with the value of type *Undefined* will be suppressed. This suppression will be reevaluated based on Value Refresh or when any question value on the selected form is changed.
 
-When the form is submitted, the modified values are written to Value Storage. When the form is reset, the question value is set to the default question value. If there is no default question value, the question value is unchanged. 
+When the form is submitted, the modified values are written to Value Storage. When the form is reset, the question value is set to the default question value. If there is no default question value, the question value is unchanged.
 
 When a question value is retrieved, the following process is used:
 
 #. Set the this internal constant to have the same value as the one read from the question’s storage.**
 
-#. If present, change the current question value to the value returned by a question’s nested *EFI_IFR_READ* operator. 
+#. If present, change the current question value to the value returned by a question’s nested *EFI_IFR_READ* operator.
 
 
-.. figure:: Images/HII-16.png 
-   :width: 65% 
+.. figure:: Images/HII-16.png
+   :width: 65%
    :name: question-value-retrieval-process
 
    Question Value Retrieval Process
@@ -904,7 +900,7 @@ When a question value is changed, the following process is used:
 
 
 .. figure:: Images/HII-17.png
-   :width: 70% 
+   :width: 70%
    :name: question-value-change-process
 
    Question Value Change Process
@@ -954,16 +950,16 @@ Action buttons have no additional attributes other than the common question attr
 Boolean
 %%%%%%%
 
-Boolean questions are those that allow a choice between **TRUE** and **FALSE**. The question’s value is Boolean. In general, construct questions so that the prompt text asks questions resulting in ‘yes/enabled/on’ is ‘true’ and ‘no/disabled/off’ is ‘false’. 
+Boolean questions are those that allow a choice between **TRUE** and **FALSE**. The question’s value is Boolean. In general, construct questions so that the prompt text asks questions resulting in ‘yes/enabled/on’ is ‘true’ and ‘no/disabled/off’ is ‘false’.
 
-Boolean questions may be displayed as a check box, two radio buttons, a selection list, a list box, or a drop list box. 
+Boolean questions may be displayed as a check box, two radio buttons, a selection list, a list box, or a drop list box.
 
 
 **Attributes**
 
 Boolean questions have no additional attributes other than the common question attributes:
 
-**Storage** — 
+**Storage** —
 If the boolean question uses Buffer storage or EFI Variable (see `Storage`_ ), then the size is exactly one byte, with the **FALSE** condition is zero and the **TRUE** value is 1.
 
 **Results** —  The results are represented as either 0 ( *FALSE* ) or 1 ( *TRUE* ).
@@ -994,7 +990,7 @@ Date questions have the following attributes:
 
 **Day Suppressed** —  The day will not be displayed or updated.
 
-**UEFI Storage** —  In addition to normal question Value Storage, Date questions can optionally be instructed to save the date to either the system time or system wake-up time using the UEFI runtime services *SetTime()* or *SetWakeupTime().* In this case, the date and time will be read first, the modifications made and changes will be written back. 
+**UEFI Storage** —  In addition to normal question Value Storage, Date questions can optionally be instructed to save the date to either the system time or system wake-up time using the UEFI runtime services *SetTime()* or *SetWakeupTime().* In this case, the date and time will be read first, the modifications made and changes will be written back.
 
 Conversion to and from strings to a date depends on the system localization.
 
@@ -1002,7 +998,7 @@ The date value is stored an *EFI_HII_TIME* structure. The TimeZone field is alwa
 
 **Storage** —  If the date question uses Buffer storage or EFI Variable storage ( `Storage`_ ), then the stored result will occupy exactly the size of *EFI_HII_DATE.*
 
-**Results** —  Results for date questions are represented as a hex dump of the *EFI_HII_DATE* structure. If used in a question, the value will be a buffer containing the contents of the *EFI_HII_DATE* structure.  
+**Results** —  Results for date questions are represented as a hex dump of the *EFI_HII_DATE* structure. If used in a question, the value will be a buffer containing the contents of the *EFI_HII_DATE* structure.
 
 
 **Syntax**
@@ -1024,11 +1020,11 @@ Number questions allow modification of an integer value up to 64-bits. Number qu
 
 Number questions have the following attributes:
 
-**Radix** —  Hint describes the output radix of numbers. The possible values are unsigned decimal, signed decimal or hexadecimal. Numbers displayed in hexadecimal will be prefixed by ‘0x’  
+**Radix** —  Hint describes the output radix of numbers. The possible values are unsigned decimal, signed decimal or hexadecimal. Numbers displayed in hexadecimal will be prefixed by ‘0x’
 
-**Minimum Value** —  The minimum unsigned value which can be accepted for this question.  
+**Minimum Value** —  The minimum unsigned value which can be accepted for this question.
 
-**Maximum Value** —  The maximum unsigned value which can be accepted for this question.  
+**Maximum Value** —  The maximum unsigned value which can be accepted for this question.
 
 **Skip Value** —  Defines the minimum increment between values.
 
@@ -1049,7 +1045,7 @@ Number questions have the following attributes:
 Set
 %%%
 
-Sets are questions where n containers can be filled with any of m pre-defined choices. This supports both lists where a given value can only appear in one of the slots or where the same choice can appear many times. 
+Sets are questions where n containers can be filled with any of m pre-defined choices. This supports both lists where a given value can only appear in one of the slots or where the same choice can appear many times.
 
 Each of the containers takes the form of an option which a name, a value and (optionally) an image.
 
@@ -1058,11 +1054,11 @@ Each of the containers takes the form of an option which a name, a value and (op
 
 Set questions have the following attributes:
 
-**Container Count** —  Specifies the number of available selectable options.  
+**Container Count** —  Specifies the number of available selectable options.
 
-**Unique** —  If set, then each choice may be used at most, once.  
+**Unique** —  If set, then each choice may be used at most, once.
 
-**NoEmpty** —  All slots must be filled with a non-zero value.  
+**NoEmpty** —  All slots must be filled with a non-zero value.
 
 **Storage** —  The set questions are stored as a Buffer with one byte for each Container.
 
@@ -1105,17 +1101,17 @@ String questions allow modification of a string.
 
 String questions have the following attributes:
 
-**Minimum Length** —  Hint describes the minimum length of the string, in characters.  
+**Minimum Length** —  Hint describes the minimum length of the string, in characters.
 
-**Maximum Length** —  Hint describes the maximum length of the string, in characters.  
+**Maximum Length** —  Hint describes the maximum length of the string, in characters.
 
-**Multi-Line** —  Hint describes that the string might contain multiple lines.  
+**Multi-Line** —  Hint describes that the string might contain multiple lines.
 
-**Output Mask** —  If set, the text entered will not be displayed.  
+**Output Mask** —  If set, the text entered will not be displayed.
 
-**Storage** —  The string questions are stored as a *NULL* -terminated string. If the time question uses Buffer or EFI Variable storage ( `Storage`_ ), then the buffer size must exceed the size of the NULL-terminated string. If the string is shorter than the length of the buffer, the remainder of the buffer is filled with *NULL* characters.  
+**Storage** —  The string questions are stored as a *NULL* -terminated string. If the time question uses Buffer or EFI Variable storage ( `Storage`_ ), then the buffer size must exceed the size of the NULL-terminated string. If the string is shorter than the length of the buffer, the remainder of the buffer is filled with *NULL* characters.
 
-**Results** —  Results for string questions are represented as hex dump of the string, including the terminating *NULL* character. 
+**Results** —  Results for string questions are represented as hex dump of the string, including the terminating *NULL* character.
 
 
 **Syntax**
@@ -1138,17 +1134,17 @@ Cross-reference questions provide a selectable means by which users navigate to 
 
 Cross references can have the following attributes:
 
-**Form Identifier** —  The identifier of the target form.  
+**Form Identifier** —  The identifier of the target form.
 
-**Form Set Identifier** —  Optionally specifies an alternate form-set which contains the target form. If specified, then the focus will be on form within the form set specified by Form Identifier. If the Form Identifier is not specified, then the first form in the Form Set is used.  
+**Form Set Identifier** —  Optionally specifies an alternate form-set which contains the target form. If specified, then the focus will be on form within the form set specified by Form Identifier. If the Form Identifier is not specified, then the first form in the Form Set is used.
 
-**Question Identifier** —  Optionally specifies the question identifier of the target question on the target form. If specified then focus will be placed on the question specified by this question identifier. Otherwise, the focus will be on the first question within the specified form.  
+**Question Identifier** —  Optionally specifies the question identifier of the target question on the target form. If specified then focus will be placed on the question specified by this question identifier. Otherwise, the focus will be on the first question within the specified form.
 
-**Device Path** —  Optionally, the device path which contains the Form Identifier. Otherwise, the device path associated with the form set containing this cross-reference will be used.  
+**Device Path** —  Optionally, the device path which contains the Form Identifier. Otherwise, the device path associated with the form set containing this cross-reference will be used.
 
-**Storage** —  Storage is optional for a cross-reference question. It is only present when the cross-reference question does not supply any target (i.e., REF5). If the question uses Buffer or EFI Variable storage ( `Storage`_ ), then the buffer size must be exactly the size of the *EFI_HII_REF* structure.  
+**Storage** —  Storage is optional for a cross-reference question. It is only present when the cross-reference question does not supply any target (i.e., REF5). If the question uses Buffer or EFI Variable storage ( `Storage`_ ), then the buffer size must be exactly the size of the *EFI_HII_REF* structure.
 
-**Results** —  Results for cross-reference questions are represented as a hex dump of the question identifier, form identifier, form set GUID and null-terminated device path text. If used in a question, the question value will be a buffer containing the *EFI_HII_REF* structure..  
+**Results** —  Results for cross-reference questions are represented as a hex dump of the question identifier, form identifier, form set GUID and null-terminated device path text. If used in a question, the question value will be a buffer containing the *EFI_HII_REF* structure..
 
 
 **Syntax**
@@ -1170,21 +1166,21 @@ Time questions allow modification of part or all of a time. The format of the ti
 
 Time questions have the following attributes:
 
-**Hour Suppressed** —   The hour will not be displayed or updated.  
+**Hour Suppressed** —   The hour will not be displayed or updated.
 
-**Minute Suppressed** —   The minute will not be displayed or updated.  
+**Minute Suppressed** —   The minute will not be displayed or updated.
 
-**Second Suppressed** —   The second will not be displayed or updated.   
+**Second Suppressed** —   The second will not be displayed or updated.
 
-**UEFI Storage** —   In addition to normal question Value Storage, time questions can be instructed to save the time to either the system time or system wake-up time using the UEFI runtime services *SetTime* or *SetWakeupTime.* In these instances, the date and time is read first, the modifications made and changes are then written back. 
+**UEFI Storage** —   In addition to normal question Value Storage, time questions can be instructed to save the time to either the system time or system wake-up time using the UEFI runtime services *SetTime* or *SetWakeupTime.* In these instances, the date and time is read first, the modifications made and changes are then written back.
 
 Conversion to and from strings to a time depends on the system localization.
 
 The time value is stored as part of an *EFI_HII_TIME* structure. The contents of the other fields are undetermined.
 
-**Storage** —   If the time question uses Buffer or EFI Variable storage ( `Storage`_ ), then the buffer size must be exactly the size of the *EFI_HII_TIME* structure..  
+**Storage** —   If the time question uses Buffer or EFI Variable storage ( `Storage`_ ), then the buffer size must be exactly the size of the *EFI_HII_TIME* structure..
 
-**Results** —   Results for time questions are represented as a hex dump of the *EFI_HII_TIME* structure. If used in a question, the value will be a buffer containing the contents of the *EFI_HII_TIME* structure.  
+**Results** —   Results for time questions are represented as a hex dump of the *EFI_HII_TIME* structure. If used in a question, the value will be a buffer containing the contents of the *EFI_HII_TIME* structure.
 
 
 **Syntax**
@@ -1199,24 +1195,24 @@ The time value is stored as part of an *EFI_HII_TIME* structure. The contents of
 Options
 $$$$$$$
 
-Use Options within questions to give text or graphic description of a particular question value. They may also describe the choices in the set data type. 
+Use Options within questions to give text or graphic description of a particular question value. They may also describe the choices in the set data type.
 
 
 **Attributes**
 
 Options have the following attributes:
 
-**Text** —   The text for the option.  
+**Text** —   The text for the option.
 
 **Image** —   The optional image for the option.
-  
-**Animation** —   The optional animation for the option.  
+
+**Animation** —   The optional animation for the option.
 
 **Value** —   The value for the option.
-  
-**Default** —   If set, this is the option selected when the user asks for the defaults. Only one visible option can have this bit set within a question’s scope.  
 
-**Manufacturing Default** —   If set, this is the option selected when manufacturing defaults are set. Only one visible option can have this bit set within a question’s scope. 
+**Default** —   If set, this is the option selected when the user asks for the defaults. Only one visible option can have this bit set within a question’s scope.
+
+**Manufacturing Default** —   If set, this is the option selected when manufacturing defaults are set. Only one visible option can have this bit set within a question’s scope.
 
 **Syntax**
 
@@ -1246,25 +1242,23 @@ The suppression of the options is evaluated each time the option is displayed.
 Storage
 $$$$$$$
 
-Question values are stored in Variable Stores, which are application, platform or device repositories for configuration settings. In many cases, this is non-volatile storage. In other cases, it holds only the current behavior of a driver or application. 
+Question values are stored in Variable Stores, which are application, platform or device repositories for configuration settings. In many cases, this is non-volatile storage. In other cases, it holds only the current behavior of a driver or application.
 
-Question values are retrieved from the variable store when the form is initialized. They are updated periodically based on question settings and stored back in the variable store when the form is submitted. 
+Question values are retrieved from the variable store when the form is initialized. They are updated periodically based on question settings and stored back in the variable store when the form is submitted.
 
-It is possible for a question to have no associated Variable Store. This happens when the VarStoreId associated with the question is set to zero and, for Date/Time questions, the UEFI Storage is disabled. For questions with no associated Variable Store, the question must either support the RETRIEVE and CHANGED callback actions ( :ref:`efi-hii-config-access-protocol-callback-hii-configuration-processing-and-browser-protocol` ) or contain an embedded READ or WRITE opcode: *EFI_HII_IFR_READ_OP* and *EFI_IFR_WRITE_OP* ( `EFI_IFR_READ`_  and `EFI_IFR_WRITE`_ ). 
+It is possible for a question to have no associated Variable Store. This happens when the VarStoreId associated with the question is set to zero and, for Date/Time questions, the UEFI Storage is disabled. For questions with no associated Variable Store, the question must either support the RETRIEVE and CHANGED callback actions ( :ref:`efi-hii-config-access-protocol-callback-hii-configuration-processing-and-browser-protocol` ) or contain an embedded READ or WRITE opcode: *EFI_HII_IFR_READ_OP* and *EFI_IFR_WRITE_OP* ( `EFI_IFR_READ`_  and `EFI_IFR_WRITE`_ ).
 
 Because the value associated with a question contained in a Variable Store can be shared by multiple questions, the questions must all treat the shared information as compatible data types.There are four types of variable stores:
 
-**Buffer Storage** —   With buffer storage, the application, platform or driver provides the definition of a buffer which contains the values for one or more questions. The size of the entire buffer is defined in the *EFI_IFR_VARSTORE* definition. Each question defines a field in the buffer by providing an offset within the buffer and the size of the required storage. These variable stores are exposed by the app/driver using the *EFI_HII_CONFIG_ACCESS_PROTOCOL,* which is installed on the same handle as the package list. Question values are retrieved via *EFI_HII_CONFIG_ACCESS_PROTOCOL.ExtractConfig()* and updated via *EFI_HII_CONFIG_ACCESS_PROTOCOL.RouteConfig().* Rather than access the buffer as a whole, Buffer Storage Variable Stores access each field independently, via a list of one or more (field offset, value) pairs encoded as variable length text strings as defined for the *EFI_HII_CONFIG_ACCESS_PROTOCOL.*  
+**Buffer Storage** —   With buffer storage, the application, platform or driver provides the definition of a buffer which contains the values for one or more questions. The size of the entire buffer is defined in the *EFI_IFR_VARSTORE* definition. Each question defines a field in the buffer by providing an offset within the buffer and the size of the required storage. These variable stores are exposed by the application/driver using the *EFI_HII_CONFIG_ACCESS_PROTOCOL,* which is installed on the same handle as the package list. Question values are retrieved via *EFI_HII_CONFIG_ACCESS_PROTOCOL.ExtractConfig()* and updated via *EFI_HII_CONFIG_ACCESS_PROTOCOL.RouteConfig().* Rather than access the buffer as a whole, Buffer Storage Variable Stores access each field independently, via a list of one or more (field offset, value) pairs encoded as variable length text strings as defined for the *EFI_HII_CONFIG_ACCESS_PROTOCOL.*
 
-**Name/Value Storage** —   With name/value storage, the application provides a string which contains the encoded values for a single question. These variable stores are exposed by the app/driver using the *EFI_HII_CONFIG_ACCESS_PROTOCOL,* which is installed on the same handle as the package list.  
+**Name/Value Storage** —   With name/value storage, the application provides a string which contains the encoded values for a single question. These variable stores are exposed by the application/driver using the *EFI_HII_CONFIG_ACCESS_PROTOCOL,* which is installed on the same handle as the package list.
 
-**EFI Variable Storage** —   This is a specialized form of Buffer Storage, which uses the EFI runtime services *GetVariable()* and *SetVariable()* to access the entire buffer defined for the Variable Store as a single binary object. 
- 
-**EFI Date/Time Storage** —   For date and time-related questions, the question values can be retrieved using the EFI runtime services *GetTime()* and *GetWakeupTime()* and stored using the EFI runtime services *SetTime()* and *SetWakeupTime().* 
+**EFI Variable Storage** —   This is a specialized form of Buffer Storage, which uses the EFI runtime services *GetVariable()* and *SetVariable()* to access the entire buffer defined for the Variable Store as a single binary object.
+
+**EFI Date/Time Storage** —   For date and time-related questions, the question values can be retrieved using the EFI runtime services *GetTime()* and *GetWakeupTime()* and stored using the EFI runtime services *SetTime()* and *SetWakeupTime().*
 
 The following table summarizes the types of information needed for each type of storage and where it is retrieved from.
-
-
 
 
 .. list-table:: Information for Types of Storage
@@ -1281,56 +1275,56 @@ The following table summarizes the types of information needed for each type of 
    * - Buffer Storage
      - Driver Handle
      - Handle specified with *NewPackageList()* or derived from *EFI_IFR_VARSTORE_DEVICE.DevicePath*
-   * - 
+   * -
      - Variable ID
-     - | Variable store specified by 
-       | *EFI_IFR_QUESTION_HEADER.VarStoreId.* 
+     - | Variable store specified by
+       | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
        | EFI_IFR_VARSTORE_DEVICE.DevicePath*
-   * - 
+   * -
      - Variable Name
-     - | Variable store specified by 
+     - | Variable store specified by
        | *EFI_IFR_QUESTION_HEADER.VarStoreId*
-   * - 
+   * -
      - Variable Store Offset
      - Variable store offset specified by *EFI_IFR_QUESTION_HEADER.VarOffset.*
    * - Name/Value Storage
      - Driver Handle
      - Handle specified with *NewPackageList()* or derived from *EFI_IFR_VARSTORE_DEVICE.DevicePath*
-   * - 
+   * -
      - Variable ID
      - | Variable store specified by
        | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
-   * - 
+   * -
      - Variable Name
-     - | Variable name specified by 
+     - | Variable name specified by
        | *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarName.*
    * - EFI Variable Storage
      - Driver Handle
      - None
-   * - 
+   * -
      - Variable ID
-     - | Variable store specified by 
+     - | Variable store specified by
        | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
-   * - 
+   * -
      - EFI_Variable GUID (for Variable Services)
      - EFI variable GUID specified by *EFI_IFR_VARSTORE_EFI.Guid.*
-   * - 
+   * -
      - EFI_Variable Name (for Variable Services)
      - EFI variable name specified by *EFI_IFR_VARSTORE_EFI.Name.*
-   * - 
+   * -
      - Variable Name
      - | Variable name specified by
        | *EFI_IFR_QUESTION_HEADER.VarStoreId.*
-   * - 
+   * -
      - Variable Store Offset
-     - Variable store offset specified by *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarOffset.*  
+     - Variable store offset specified by *EFI_IFR_QUESTION_HEADER.VarStoreInfo.VarOffset.*
    * - EFI Date/Time Storage
      - Driver Handle
      - None
-   * - 
+   * -
      - Variable ID
      - None
-   * - 
+   * -
      - Variable Name
      - None
 
@@ -1344,18 +1338,18 @@ This section describes the expressions used in various expressions in IFR. The e
 
 The opcodes fall into these categories:
 
-**Unary operators.** —  Functions taking a single sub-expression.  
+**Unary operators.** —  Functions taking a single sub-expression.
 
-**Binary operators.** —  Functions taking two sub-expressions.  
+**Binary operators.** —  Functions taking two sub-expressions.
 
-**Ternary operators.** —  Functions taking three sub-expressions.  
+**Ternary operators.** —  Functions taking three sub-expressions.
 
-**Built-in functions.** —  Operators taking zero or more sub-expressions.  
+**Built-in functions.** —  Operators taking zero or more sub-expressions.
 
-**Constants.** —  Numeric and string constants. 
+**Constants.** —  Numeric and string constants.
 
 
-**Question Values.** — 
+**Question Values.** —
 Specified by their question identifier.
 
 All integer operations are performed at 64-bit precision.
@@ -1384,13 +1378,13 @@ Data Types
 
 The expressions use five basic data types:
 
-**Boolean** —  **TRUE** or **FALSE**.  
+**Boolean** —  **TRUE** or **FALSE**.
 
-**Unsigned Integer** —  64-bit unsigned integer.  
+**Unsigned Integer** —  64-bit unsigned integer.
 
 **String** —  Null-terminated string.
 
-**Buffer** — Fixed size array of unsigned 8-bit integers. 
+**Buffer** — Fixed size array of unsigned 8-bit integers.
 
 **Undefined** — Undetermined value. Used when the value cannot be calculated or for run-time errors.
 
@@ -1415,7 +1409,7 @@ The Ref question values are converted to the Buffer data type and filled with th
      EFI_IFR_MAP
    expression-pair-list := expression-pair-list expression expression |
      <empty>
-    
+
    optional-expression := expression |
       <empty>
 
@@ -1485,7 +1479,7 @@ The Ref question values are converted to the Buffer data type and filled with th
 Defaults
 $$$$$$$$
 
-To ensure consistent behavior when a platform attempts to restore settings to defaults, each question op-code must have an active default setting. Defaults are pre-defined question values. The question values may be changed to their defaults either through a Forms Processor-defined means or when the user selects an *EFI_IFR_RESET_BUTTON* statement ( `Reset Button`_ ). 
+To ensure consistent behavior when a platform attempts to restore settings to defaults, each question op-code must have an active default setting. Defaults are pre-defined question values. The question values may be changed to their defaults either through a Forms Processor-defined means or when the user selects an *EFI_IFR_RESET_BUTTON* statement ( `Reset Button`_ ).
 
 Each question may have zero or more default values, with each default value used for different purposes. For example, there might be a "standard" default value, a default value used for manufacturing and a "safe" default value. A group of default values used to configure a platform or device for a specific purpose is called default store.
 
@@ -1510,7 +1504,7 @@ Each default store has a user-readable name
 **Identifier**
 
 A 16-bit unsigned integer. The values between 0x0000 and 0x3fff are reserved for use by the UEFI specification. The values between 0x4000 and 0x7fff are reserved for platform providers. The values between 0x8000 and 0xbfff are reserved for hardware vendors. The values between 0xc000 and 0xffff are reserved for firmware vendors.
-   
+
 .. code-block::
 
    #define EFI_HII_DEFAULT_CLASS_STANDARD           0x0000
@@ -1522,9 +1516,9 @@ A 16-bit unsigned integer. The values between 0x0000 and 0x3fff are reserved for
    #define EFI_HII_DEFAULT_CLASS_HARDWARE_END       0xbfff
    #define EFI_HII_DEFAULT_CLASS_FIRMWARE_BEGIN     0xc000
    #define EFI_HII_DEFAULT_CLASS_FIRMWARE_END       0xffff
-   
 
-Users of these ranges are encouraged to use the specification defined ranges for maximum interoperability. Questions or platforms may support defaults for only a sub-set of the possible default stores. Support for default store 0 ("standard") is recommended. 
+
+Users of these ranges are encouraged to use the specification defined ranges for maximum interoperability. Questions or platforms may support defaults for only a sub-set of the possible default stores. Support for default store 0 ("standard") is recommended.
 
 
 **Defaulting**
@@ -1533,9 +1527,9 @@ When retrieving the default values for a question, the Forms Processor uses one 
 
 #. The value returned from the *Callback()* memberfunction of the Config Access protocol associated with the question when called with the *Action* set to one of the*EFI_BROWSER_ACTION_DEFAULT_x* values ( :ref:`efi-hii-configuration-access-protocol-hii-configuration-processing-and-browser-protocol`  ) . It is recommended that this form only be used for questions where the default value alters dynamically at runtime.**
 
-#. The value returned in the *Response* parameter of the *ConfigAccess()* member function (using the ALTCFG form). See :ref:`String-Syntax-hii-configuration-processing-and-browser-protocol` . 
+#. The value returned in the *Response* parameter of the *ConfigAccess()* member function (using the ALTCFG form). See :ref:`String-Syntax-hii-configuration-processing-and-browser-protocol` .
 
-#. The value specified by an *EFI_IFR_DEFAULT* opcodes appear within the scope of a question. ( `EFI_IFR_DEFAULT`_ ) 
+#. The value specified by an *EFI_IFR_DEFAULT* opcodes appear within the scope of a question. ( `EFI_IFR_DEFAULT`_ )
 
 #. One of the Options ( `Options`_ ) has its Standard Default or Manufacturing Default attribute set.
 
@@ -1571,7 +1565,7 @@ First, it takes place while the value is being edited with a Forms Browser. The 
 Question-Level Validation
 %%%%%%%%%%%%%%%%%%%%%%%%%
 
-Second, it takes place when the value has changed, normally when the user attempts to leave the control, navigate between the portions of the control or selects one of the option values. At this point, an error occurs if: 
+Second, it takes place when the value has changed, normally when the user attempts to leave the control, navigate between the portions of the control or selects one of the option values. At this point, an error occurs if:
 
 -  For a String ( `String`_ ), if the string length is less than the Minimum Length, then the Forms Processor generates an error.
 
@@ -1610,13 +1604,13 @@ Error Handling
 
 The Forms Processor may encounter problems in interpreting the IFR. This section describes the standard ways of handling these issues:
 
-**Unknown Opcodes.** —  Unknown opcodes have a type which is not recognized by the Forms Processor. In general, the Forms Processor ignores the opcode, along with any nested opcodes.  
+**Unknown Opcodes.** —  Unknown opcodes have a type which is not recognized by the Forms Processor. In general, the Forms Processor ignores the opcode, along with any nested opcodes.
 
-**Malformed Opcodes.** —  Malformed objects have a length which is less than the minimum length for that object type. In this case, the entire form is disabled.  
+**Malformed Opcodes.** —  Malformed objects have a length which is less than the minimum length for that object type. In this case, the entire form is disabled.
 
-**Extended Opcodes.** —  Extended objects have a length longer than that expected by the Forms Processor. In this case, the Forms Processor interprets the object normally and ignores the extra data.  
+**Extended Opcodes.** —  Extended objects have a length longer than that expected by the Forms Processor. In this case, the Forms Processor interprets the object normally and ignores the extra data.
 
-**Malformed Forms Sets** —  Malformed forms sets occur when an object’s length would cause it extend beyond the end of the forms set, or when the end of the forms set occurs while a scope is still open. In this case, the entire forms set is ignored.  
+**Malformed Forms Sets** —  Malformed forms sets occur when an object’s length would cause it extend beyond the end of the forms set, or when the end of the forms set occurs while a scope is still open. In this case, the entire forms set is ignored.
 
 **Reserved Bits Set.** — The Forms Processor should ignore all set reserved bits.
 
@@ -1634,9 +1628,9 @@ This section describes considerations for Forms Editors, which are a specialized
 Locking
 %%%%%%%
 
-Locking indicates that a question or statement,--along with its related options, prompts, help text or images--should not be moved or edited. A statement or question is locked when the *IFR_LOCKED* opcode is found within its scope. 
+Locking indicates that a question or statement,--along with its related options, prompts, help text or images--should not be moved or edited. A statement or question is locked when the *IFR_LOCKED* opcode is found within its scope.
 
-UEFI-compliant Forms Editors must allow statements or questions within an image to be locked, but should not allow them to be unlocked. UEFI-compliant Forms Editors must not allow modification of locked statements or questions or any of their associated data (including options, text or images). 
+UEFI-compliant Forms Editors must allow statements or questions within an image to be locked, but should not allow them to be unlocked. UEFI-compliant Forms Editors must not allow modification of locked statements or questions or any of their associated data (including options, text or images).
 
 **NOTE:** *This mechanism cannot prevent unauthorized modification. However, it does clearly state the intent of the driver creator that they should not be modified*.
 
@@ -1662,14 +1656,14 @@ Moving Questions
 
 When questions are moved between form sets, the related data (such as images and strings) need to be moved and references to results-processing and storage may need to be revised. For example:
 
-**String and Images.** —  If the question is being moved to another form set, then all strings and images associated with the question must be moved to the package list containing the form set and removed from the current one.  
+**String and Images.** —  If the question is being moved to another form set, then all strings and images associated with the question must be moved to the package list containing the form set and removed from the current one.
 
-**Form Set.** —  If the question is moved to a package list installed by a different driver, then the *EFI_IFR_VAR_STORAGE_DEVICE* ( `EFI_IFR_VARSTORE_DEVICE`_ ) should be nested in the scope of the question, describing the driver installation device path.  
+**Form Set.** —  If the question is moved to a package list installed by a different driver, then the *EFI_IFR_VAR_STORAGE_DEVICE* ( `EFI_IFR_VARSTORE_DEVICE`_ ) should be nested in the scope of the question, describing the driver installation device path.
 
-**Question References.** —  If a question value in another form set is referred to in any expressions (such as *EFI_IFR_INCONSISTENT_IF* or *EFI_IFR_NO_SUBMIT_IF* or *EFI_IFR_WARNING_IF* ) using either *EFI_IFR_QUESTION_REF2* ( `EFI_IFR_Question_REF2`_) or *EFI_IFR_QUESTION_REF1* ( `EFI_IFR_Question_REF1`_) then these must be converted to a form of *EFI_IFR_QUESTION_REF3* (`EFI_IFR_Question_REF3`_) specifying the EFI_GUID of the form set and/or the device path of the package list containing the form set wherein the question referred to is defined.  
+**Question References.** —  If a question value in another form set is referred to in any expressions (such as *EFI_IFR_INCONSISTENT_IF* or *EFI_IFR_NO_SUBMIT_IF* or *EFI_IFR_WARNING_IF* ) using either *EFI_IFR_QUESTION_REF2* ( `EFI_IFR_Question_REF2`_) or *EFI_IFR_QUESTION_REF1* ( `EFI_IFR_Question_REF1`_) then these must be converted to a form of *EFI_IFR_QUESTION_REF3* (`EFI_IFR_Question_REF3`_) specifying the EFI_GUID of the form set and/or the device path of the package list containing the form set wherein the question referred to is defined.
 
 
-When questions are moved between forms, whether in the same form list or another form list, question behavior reliant on the current form may need revision. One example is the use of `EFI_IFR_RULE_REF`_ in expressions. Here, rules are shortcuts for common expressions used in a form. If a question is moved to another form, the references to any rules in expressions must be replaced by the expression itself. 
+When questions are moved between forms, whether in the same form list or another form list, question behavior reliant on the current form may need revision. One example is the use of `EFI_IFR_RULE_REF`_ in expressions. Here, rules are shortcuts for common expressions used in a form. If a question is moved to another form, the references to any rules in expressions must be replaced by the expression itself.
 
 
 .. _forms-processing-security-privileges:
@@ -1677,13 +1671,13 @@ When questions are moved between forms, whether in the same form list or another
 Forms Processing & Security Privileges
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The IFR provides a way for a Forms Processor to identify which forms, statements, questions and even question values are available only to users with specific privilege levels and enforce those privilege levels. 
+The IFR provides a way for a Forms Processor to identify which forms, statements, questions and even question values are available only to users with specific privilege levels and enforce those privilege levels.
 
-Setup access security privileges are described in terms of GUIDs. The current user profile either has the specified privilege or it does not. The *EFI_IFR_SECURITY* opcode returns whether or not the current user profile has the specified setup access privilege. Combined with the expressions such as *EFI_IFR_DISABLE_IF,* *EFI_IFR_SUPPRESS_IF,* *EFI_IFR_GRAY_OUT_IF,* *EFI_IFR_WARNING_IF,* *EFI_IFR_INCONSISTENT_IF* and *EFI_IFR_NOSUBMIT_IF,* the author of a form can control access to specific forms, statements and questions, or even control whether specific values are valid. 
+Setup access security privileges are described in terms of GUIDs. The current user profile either has the specified privilege or it does not. The *EFI_IFR_SECURITY* opcode returns whether or not the current user profile has the specified setup access privilege. Combined with the expressions such as *EFI_IFR_DISABLE_IF,* *EFI_IFR_SUPPRESS_IF,* *EFI_IFR_GRAY_OUT_IF,* *EFI_IFR_WARNING_IF,* *EFI_IFR_INCONSISTENT_IF* and *EFI_IFR_NOSUBMIT_IF,* the author of a form can control access to specific forms, statements and questions, or even control whether specific values are valid.
 
-Forms Processors on systems with multiple setup-related user privilege levels must support report these correctly when processing the *EFI_IFR_SECURITY* opcode. 
+Forms Processors on systems with multiple setup-related user privilege levels must support report these correctly when processing the *EFI_IFR_SECURITY* opcode.
 
-Forms Processors on systems which support the UEFI User Authentication proposal must correctly inquire from the current user profile whether or not it has security privileges on *EFI_USER_INFO_ACCESS_SETUP*  and   :ref:`user-manager-protocol` on *EFI_USER_MANAGER_PROTOCOL.GetInfo()* ). 
+Forms Processors on systems which support the UEFI User Authentication proposal must correctly inquire from the current user profile whether or not it has security privileges on *EFI_USER_INFO_ACCESS_SETUP*  and   :ref:`user-manager-protocol` on *EFI_USER_MANAGER_PROTOCOL.GetInfo()* ).
 
 Forms Processors on systems which support re-identification during the platform configuration process must support reevaluation of the *EFI_IFR_SUPPRESS_IF* and *EFI_IFR_GRAY_OUT_IF* upon receipt of notification that the current user profile has been changed by using the UEFI Boot Service *CreateEventEx()* and the *EFI_USER_PROFILE_CHANGED_EVENT_GUID.*
 
@@ -1693,7 +1687,7 @@ Forms Processors on systems which support re-identification during the platform 
 Strings
 #######
 
-Strings in the UEFI environment are defined using UCS-2, which is a 16-bit-per-character representation. For user-interface purposes, strings are one of the types of resources which can be installed into the HII Database ( `HII Database`_ ). 
+Strings in the UEFI environment are defined using UCS-2, which is a 16-bit-per-character representation. For user-interface purposes, strings are one of the types of resources which can be installed into the HII Database ( `HII Database`_ ).
 
 In order to facilitate localization, users reference strings by an identifier unique to the package list which the driver installed. Each identifier may have several translations associated with it, such as English, French, and Traditional Chinese. When displaying a string, the Forms Browser selects the actual text to display based on the current platform language setting.
 
@@ -1751,7 +1745,7 @@ The Unicode specification has two 16-bit character representations: UCS-2 and UT
 Non-Spacing Characters
 %%%%%%%%%%%%%%%%%%%%%%
 
-Unicode uses the concept of a nonspacing character. These glyphs are used to add accents, and so on, to other characters by what amounts to logically OR’ing the glyph over the previous glyph. There does not appear to be any predictable range in the Unicode encoding to determine nonspacing characters, yet these characters appear in many languages. Further, these characters enable spelling of several languages including many African languages and Vietnamese.
+Unicode uses the concept of a nonspacing character. These glyphs are used to add accents, and so on, to other characters by what amounts to logically OR'ing the glyph over the previous glyph. There does not appear to be any predictable range in the Unicode encoding to determine nonspacing characters, yet these characters appear in many languages. Further, these characters enable spelling of several languages including many African languages and Vietnamese.
 
 
 .. _common-control-codes:
@@ -1764,7 +1758,6 @@ This specification allows the encoding of font display information within the st
 In single-byte encoding, these are in the form *0x7F* *0xyy* or *0x7F* *0x0y* *0xzz.* Single-byte encoding is used only when coupled with the Standard Compression Scheme for Unicode, described in `String Encoding`_.
 
 In double-byte encoding, these are in the form *0xF6yy,* *0xF7zz* or *0xF8zz.* When converted to UCS-2, all control codes should use the *0xFxyy* form.
-
 
 
 .. list-table:: Common Control Codes for Font Display Information
@@ -1845,35 +1838,35 @@ This section describes the use of control characters to determine where break op
 
 In general, any of the following space characters is a line-break opportunity:
 
-.. list-table:: 
+.. list-table::
    :widths: 15 75
    :class: longtable
 
-   * - 0020 
-     - SPACE  
-   * - 1680 
+   * - 0020
+     - SPACE
+   * - 1680
      - OGHAM SPACE MARK
-   * - 2000 
+   * - 2000
      - EN QUAD
-   * - 2001 
+   * - 2001
      - EM QUAD
-   * - 2002 
+   * - 2002
      - EN SPACE
-   * - 2003 
+   * - 2003
      - EM SPACE
-   * - 2004 
+   * - 2004
      - THREE-PER-EM SPACE
-   * - 2005 
+   * - 2005
      - FOUR-PER-EM SPACE
-   * - 2006 
+   * - 2006
      - SIX-PER-EM SPACE
-   * - 2008 
+   * - 2008
      - PUNCTUATION SPACE
-   * - 2009 
+   * - 2009
      - THIN SPACE
-   * - 200A 
+   * - 200A
      - HAIR SPACE
-   * - 205F 
+   * - 205F
      - MEDIUM MATHEMATICAL SPACE
 
 
@@ -1881,14 +1874,14 @@ When a space is desired without a line-break opportunity, one of the
 following spaces should be used:
 
 
-.. list-table:: 
+.. list-table::
    :widths: 15 75
    :class: longtable
 
-   * - 00A0 
+   * - 00A0
      - NO-BREAK SPACE (NBSP)
-   * - 202F 
-     - NARROW NO-BREAK SPACE (NNBSP) 
+   * - 202F
+     - NARROW NO-BREAK SPACE (NNBSP)
 
 
 **In-Word Break Opportunities**
@@ -1896,11 +1889,11 @@ following spaces should be used:
 In some cases, allowing line-breaks in a word is desirable. These line break opportunities should be explicitly described using one of the characters from the following list:
 
 
-.. list-table:: 
+.. list-table::
    :widths: 15 75
    :class: longtable
 
-   * - 200B 
+   * - 200B
      - ZERO WIDTH SPACE (ZWSP)
 
 
@@ -1909,44 +1902,43 @@ In some cases, allowing line-breaks in a word is desirable. These line break opp
 The following characters are hyphens and other characters which
 describe line break opportunities after the character.
 
-.. list-table:: 
+.. list-table::
    :widths: 15 75
    :class: longtable
 
-   * - 058A 
+   * - 058A
      - ARMENIAN HYPHEN
-   * - 2010 
+   * - 2010
      - HYPHEN
-   * - 2012 
+   * - 2012
      - FIGURE DASH
-   * - 2013 
+   * - 2013
      - EN DASH
-   * - 0F0B 
+   * - 0F0B
      - TIBETAN MARK INTERSYLLABIC TSHEG
-   * - 1361 
+   * - 1361
      - ETHIOPIC WORDSPACE
-   * - 17D5 
+   * - 17D5
      - KHMER SIGN BARIYOOSAN
 
 
 The following characters describe line break opportunities before and after them, but not between a pair of them:
 
-.. list-table:: 
+.. list-table::
    :widths: 15 75
    :class: longtable
 
-   * - 2014 
+   * - 2014
      - EM DASH
 
 The following characters describe a hyphen which is not a line-breaking opportunity:
 
-.. list-table:: 
+.. list-table::
    :widths: 15 75
    :class: longtable
 
-   * - 2011 
+   * - 2011
      - NON-BREAKING HYPHEN (NBHY)
-
 
 
 The following characters force a line-break:
@@ -1955,15 +1947,15 @@ The following characters force a line-break:
    :widths: 15 75
    :class: longtable
 
-   * - 000A 
+   * - 000A
      - NEW LINE
-   * - 000C 
+   * - 000C
      - FORM FEED
-   * - 000D 
+   * - 000D
      - CARRIAGE RETURN
-   * - 2028 
+   * - 2028
      - LINE SEPARATOR
-   * - 2029 
+   * - 2029
      - PARAGRAPH SEPARATOR
 
 
@@ -1985,11 +1977,11 @@ $$$$$$$$$$$$$$$
 
 Fonts have the following attributes:
 
-**Font Name** —  The font name describes, in broad terms, the visual style of the font. For example, "Arial" or "Times New Roman" The standard font always has the name "sysdefault".  
+**Font Name** —  The font name describes, in broad terms, the visual style of the font. For example, "Arial" or "Times New Roman" The standard font always has the name "sysdefault".
 
 **Font Size** —  The font size describes the maximum height of the character cell, in p** — s. The standard font always has the font size of 19.
 
-**Font Style** —  The font style describes standard visual modifies to the base visual style of a font. Supported font styles include: bold, italic, underline, double-underline, embossed, outline and shadowed. Some font styles may also be simulated by the font rendering engine. The standard font always has no additional font styles.  
+**Font Style** —  The font style describes standard visual modifies to the base visual style of a font. Supported font styles include: bold, italic, underline, double-underline, embossed, outline and shadowed. Some font styles may also be simulated by the font rendering engine. The standard font always has no additional font styles.
 
 
 .. _limiting-glyphs:
@@ -1997,27 +1989,27 @@ Fonts have the following attributes:
 Limiting Glyphs
 $$$$$$$$$$$$$$$
 
-Strings in the UEFI environment can be presented in environments with very different limitations. The most constrained environment is in the firmware phases prior to discovery of a boot device with a system partition. The main limitation in this environment is storage space. If unexpected strings could be displayed before system partition availability, the UEFI environment would have to store glyphs for all characters in a Unicode font. After system partition discovery, all glyphs could be made available. 
+Strings in the UEFI environment can be presented in environments with very different limitations. The most constrained environment is in the firmware phases prior to discovery of a boot device with a system partition. The main limitation in this environment is storage space. If unexpected strings could be displayed before system partition availability, the UEFI environment would have to store glyphs for all characters in a Unicode font. After system partition discovery, all glyphs could be made available.
 
-Careful user interface design can limit to a manageable number, the quantity of unexpected characters that the system could be called on to display. Knowing what strings the firmware is going to display limits the number of glyphs it is required to carry. 
+Careful user interface design can limit to a manageable number, the quantity of unexpected characters that the system could be called on to display. Knowing what strings the firmware is going to display limits the number of glyphs it is required to carry.
 
-In addition, carefully designed firmware can support a system where a limited number of strings are displayed before system partition availability. This may be done while enabling the input and display of large numbers of characters/glyphs using a full font file stored on the system partition. In such a situation, the designer must ensure that enough information can be displayed. The designer must also ensure that the configuration can be changed using only information from firmware-based non-volatile storage to obtain access to a satisfactory system partition. 
+In addition, carefully designed firmware can support a system where a limited number of strings are displayed before system partition availability. This may be done while enabling the input and display of large numbers of characters/glyphs using a full font file stored on the system partition. In such a situation, the designer must ensure that enough information can be displayed. The designer must also ensure that the configuration can be changed using only information from firmware-based non-volatile storage to obtain access to a satisfactory system partition.
 
-UEFI requires platform support of a font containing the basic Latin character set. 
+UEFI requires platform support of a font containing the basic Latin character set.
 
-While the system firmware will carry this standard font, there might be times when a UEFI application or driver requires the printing of a character not contained within the platform firmware. In this case, a UEFI driver or application can carry this font data and add it to the font already present in the HII Database. New font glyphs are accepted when there is no font glyph definition for the Unicode character already in the specified font. 
+While the system firmware will carry this standard font, there might be times when a UEFI application or driver requires the printing of a character not contained within the platform firmware. In this case, a UEFI driver or application can carry this font data and add it to the font already present in the HII Database. New font glyphs are accepted when there is no font glyph definition for the Unicode character already in the specified font.
 
-In addition, the standard system font and fonts extended by UEFI applications or drivers, it is possible for drivers that implement the EFI HII Font Glyph Generator Protocol to render additional font glyphs with specific font name, style, and size information, and add the new font packages to the HII Database. That is when HII Font Ex searches the glyph block in the existing HII font packages, it will try to locate *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* protocol for generating the corresponding glyph block and inserting the new glyph block into HII font package if the glyph block information is not exist in any HII font package. The HII font package which the new glyph block inserted can be an existing HII font package or a new HII font package created by HII Font Ex according to the *EFI_FONT_DISPLAY_INFO* of character. 
+In addition, the standard system font and fonts extended by UEFI applications or drivers, it is possible for drivers that implement the EFI HII Font Glyph Generator Protocol to render additional font glyphs with specific font name, style, and size information, and add the new font packages to the HII Database. That is when HII Font Ex searches the glyph block in the existing HII font packages, it will try to locate *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* protocol for generating the corresponding glyph block and inserting the new glyph block into HII font package if the glyph block information is not exist in any HII font package. The HII font package which the new glyph block inserted can be an existing HII font package or a new HII font package created by HII Font Ex according to the *EFI_FONT_DISPLAY_INFO* of character.
 
 The figure below shows how fonts interact with the HII database and UEFI drivers, even if the font does not already exist in the database.
 
 .. _fonts-1:
 
-.. figure:: Images/HII-19.png 
+.. figure:: Images/HII-19.png
    :width: 60%
    :name: fonts-HII
 
-   Fonts 
+   Fonts
 
 ..
 
@@ -2026,22 +2018,22 @@ The figure below shows how fonts interact with the HII database and UEFI drivers
 Fixed Font Description
 $$$$$$$$$$$$$$$$$$$$$$
 
-To allow a UEFI application or driver to extend the existing fonts with additional characters, the UEFI driver must be able to provide characters that fit aesthetically with the system font. For this reason, the capability to define attributes of different fonts and to suggest a reasonable default target for these parameters is important. 
+To allow a UEFI application or driver to extend the existing fonts with additional characters, the UEFI driver must be able to provide characters that fit aesthetically with the system font. For this reason, the capability to define attributes of different fonts and to suggest a reasonable default target for these parameters is important.
 
 Fonts can vary in width, style, baseline, height, size, and so on. The fixed font definition includes white space and the glyph data, as well as the positioning of the glyph data. This prevents characters of different fixed fonts from being adjusted at runtime to fit aesthetically together. To provide UEFI drivers with a basic description of how to design fixed font characters, a subset of industry standard font terms are defined below:
 
-**baseline** —  The distance from upper left corner of cell to the base of the Caps (A, B, C,...)  
+**baseline** —  The distance from upper left corner of cell to the base of the Caps (A, B, C,...)
 
-**cap_height** —  The distance from the base of the Caps to the top of the Caps  
+**cap_height** —  The distance from the base of the Caps to the top of the Caps
 
-**x_height** —  The distance from the baseline to the top of the lower case ‘x’  
+**x_height** —  The distance from the baseline to the top of the lower case ‘x’
 
-**descender** —  The distance some characters extended below the baseline (g, j, p, q, y)  
+**descender** —  The distance some characters extended below the baseline (g, j, p, q, y)
 
-**ascender** —  The distance from the top of the lower case ‘x’ to the tall lower case characters (b, d, f, h, k, l) 
+**ascender** —  The distance from the top of the lower case ‘x’ to the tall lower case characters (b, d, f, h, k, l)
 
 
-The following figure illustrates the font description terms:      
+The following figure illustrates the font description terms:
 
 
 .. figure:: Images/HII-20.png
@@ -2050,9 +2042,9 @@ The following figure illustrates the font description terms:
 
    Font Description Terms
 
-.. 
+..
 
-This 8x19 system font example (above), follows the original VGA 8x16 definition and creating double wide vertical lines, giving a bold look to the font (style = bold). Along with matching the 8x19 base system font, if a UEFI driver wants to extend the DBCS (Double Byte Character Set) font, it must be aware of the parameters that describe the 16x19 font, as shown below.    
+This 8x19 system font example (above), follows the original VGA 8x16 definition and creating double wide vertical lines, giving a bold look to the font (style = bold). Along with matching the 8x19 base system font, if a UEFI driver wants to extend the DBCS (Double Byte Character Set) font, it must be aware of the parameters that describe the 16x19 font, as shown below.
 
 
 .. figure:: Images/HII-21.png
@@ -2063,7 +2055,7 @@ This 8x19 system font example (above), follows the original VGA 8x16 definition 
 
 ..
 
-This 16x19 font example (above) has a style of plain (single width vertical lines) instead of bold like the 8x19 font, since there is not enough horizontal resolution to cleanly define the DBCS glyphs. The 16x19 ASCII characters have also been designed in a style matching the DBCS characters, allowing them to fit aesthetically together. Note that the default 16x19 fixed width characters are not stored like 1-bit images, one row after another; but instead stored with the left column (19 bytes) first, followed by the right column (19 bytes) of character data. The figure below shows how the characters of the previous figure would be laid out in the font structure.    
+This 16x19 font example (above) has a style of plain (single width vertical lines) instead of bold like the 8x19 font, since there is not enough horizontal resolution to cleanly define the DBCS glyphs. The 16x19 ASCII characters have also been designed in a style matching the DBCS characters, allowing them to fit aesthetically together. Note that the default 16x19 fixed width characters are not stored like 1-bit images, one row after another; but instead stored with the left column (19 bytes) first, followed by the right column (19 bytes) of character data. The figure below shows how the characters of the previous figure would be laid out in the font structure.
 
 
 .. figure:: Images/HII-22.png
@@ -2083,34 +2075,32 @@ System Fixed Font Design Guidelines
 To allow a UEFI application or driver to extend the fixed font character set, the UEFI system fonts must adhere, at least roughly, to the design guidelines in the table below:
 
 
-
-
 .. list-table:: Guidelines for UEFI System Fonts
    :widths: 15 15 15
    :name: guidelines-for-uefi-system-fonts
    :class: longtable
 
    * - **Term**
-     - **8 x 19 Font** 
+     - **8 x 19 Font**
      - **16 x 19 Font**
    * - baseline
      - 15 pixels
      - 14 pixels
-   * - cap_height 
-     - 12 pixels   
+   * - cap_height
+     - 12 pixels
      - 11 pixels
    * - x_height
-     - 8 pixels    
+     - 8 pixels
      - 7 pixels
-   * - descender  
-     - 3 pixels    
+   * - descender
+     - 3 pixels
      - 4 pixels
    * - ascender
      - 4 pixels
      - 4 pixels
 
 
-In the table above lists the terms in priority order. The most critical guideline to match is the baseline, followed by cap_height and x_height. The terms descender and ascender are not as critical to the aesthetic look of the font as are the other terms. These font design parameters are only guidelines. Failing to match them will not prevent reasonable operation of a UEFI driver that attempting to extend the system font. 
+In the table above lists the terms in priority order. The most critical guideline to match is the baseline, followed by cap_height and x_height. The terms descender and ascender are not as critical to the aesthetic look of the font as are the other terms. These font design parameters are only guidelines. Failing to match them will not prevent reasonable operation of a UEFI driver that attempting to extend the system font.
 
 
 .. _proportional-fonts-description:
@@ -2118,9 +2108,9 @@ In the table above lists the terms in priority order. The most critical guidelin
 Proportional Fonts Description
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Unlike the fixed fonts, proportional fonts do not have a predefined character cell; instead the character cell is created based on the characters that are being displayed in the current line. In a proportional font only the glyph data is defined, no whitespace. Instead, the proportional font defines five parameters (Width, Height, Offset_X, Offset_Y, & Advance), which allow the glyph data to be position in the character cell and calculate the origin of the next character. 
+Unlike the fixed fonts, proportional fonts do not have a predefined character cell; instead the character cell is created based on the characters that are being displayed in the current line. In a proportional font only the glyph data is defined, no whitespace. Instead, the proportional font defines five parameters (Width, Height, Offset_X, Offset_Y, & Advance), which allow the glyph data to be position in the character cell and calculate the origin of the next character.
 
-In the figure below, you can see these parameters (in ‘[...]’) for the characters shown, in addition, you can see the actual byte storage (the padding to the nearest byte is shown shaded).    
+In the figure below, you can see these parameters (in ‘[...]’) for the characters shown, in addition, you can see the actual byte storage (the padding to the nearest byte is shown shaded).
 
 
 .. figure:: Images/HII-23.png
@@ -2141,14 +2131,13 @@ The font *line* *height* is calculated by adding *baseline* with the largest by 
 Aligning Glyphs to the Baseline
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-To display a line of proportional glyphs, *baseline* and *line height* have to be determined. If all the characters to be displayed are from the same font, the baseline and *line* *height* are the *baseline* and *line* *height* of the font. 
+To display a line of proportional glyphs, *baseline* and *line height* have to be determined. If all the characters to be displayed are from the same font, the baseline and *line* *height* are the *baseline* and *line* *height* of the font.
 
-If the characters being displayed are from different fonts, scan glyphs of the characters to be displayed calculating sum of Height and Offset_Y for each glyph. The largest value of the sum defines location of the *baseline.*  
+If the characters being displayed are from different fonts, scan glyphs of the characters to be displayed calculating sum of Height and Offset_Y for each glyph. The largest value of the sum defines location of the *baseline.*
 
-The *line height* is calculated by adding *baseline* with the largest by absolute value negative Offset_Y among all the characters to be displayed. 
+The *line height* is calculated by adding *baseline* with the largest by absolute value negative Offset_Y among all the characters to be displayed.
 
-As shown in the following figure, once the baseline value is found it is added to the starting position of the line to calculate the Origin. From the Origin, each and every glyph can be generated based on the individual glyph parameters, including the calculation of the next glyph’s Origin.   
-
+As shown in the following figure, once the baseline value is found it is added to the starting position of the line to calculate the Origin. From the Origin, each and every glyph can be generated based on the individual glyph parameters, including the calculation of the next glyph's Origin.
 
 
 .. figure:: Images/HII-24.png
@@ -2158,8 +2147,7 @@ As shown in the following figure, once the baseline value is found it is added t
    Aligning Glyphs
 
 
-
-The starting position (upper left hand corner) of the glyph is defined by (Origin_X + Offset_X), (Origin_Y - (Offset_Y + Height)). The Origin of the next glyph is defined by (Origin_X + Advance), (Origin_Y). 
+The starting position (upper left hand corner) of the glyph is defined by (Origin_X + Offset_X), (Origin_Y - (Offset_Y + Height)). The Origin of the next glyph is defined by (Origin_X + Advance), (Origin_Y).
 
 In addition, to determining the line height and baseline values; the scan of the characters also calculates the line width by totaling up all of the advance values.
 
@@ -2176,9 +2164,9 @@ This method of aligning glyphs to a baseline allows one to place wildly differen
 Images
 ######
 
-The format of the images to be stored in the Human Interface Infrastructure (HII) database have been created to conform to the industry standard 1-bit, 4-bit, 8-bit, and 24-bit video memory layouts. The 24-bit and 32-bit display systems have the exact same display capabilities and the exact same pixel definition. The difference is that the 32-bit pixels are DWORD aligned for improve CPU efficiency when accessing video memory. The extra byte that is inserted from the 24-bit and the 32-bit layout has no bearing on the actual screen. 
+The format of the images to be stored in the Human Interface Infrastructure (HII) database have been created to conform to the industry standard 1-bit, 4-bit, 8-bit, and 24-bit video memory layouts. The 24-bit and 32-bit display systems have the exact same display capabilities and the exact same pixel definition. The difference is that the 32-bit pixels are DWORD aligned for improve CPU efficiency when accessing video memory. The extra byte that is inserted from the 24-bit and the 32-bit layout has no bearing on the actual screen.
 
-Video memory is arranged left-to-right, and then top-to-bottom. In a 1-bit or monochrome display, the most significant bit of the first byte defines the screen’s upper left most pixel. In a 4-bit or 16 color, display the most significant nibble of the first byte defines the screen’s upper left most pixel. In a 8-bit or 256 color display, the first byte defines the screen’s upper left most pixel. 
+Video memory is arranged left-to-right, and then top-to-bottom. In a 1-bit or monochrome display, the most significant bit of the first byte defines the screen’s upper left most pixel. In a 4-bit or 16 color, display the most significant nibble of the first byte defines the screen’s upper left most pixel. In a 8-bit or 256 color display, the first byte defines the screen’s upper left most pixel.
 
 In both the 24-bit and 32-bit TrueColor displays, the first three bytes defines the screen’s upper left most pixel. The first byte is the pixel’s blue component value, the next byte is the pixel’s green component value, and the third byte is the pixel’s red component value (B,G,R). Each color component value can vary from 0x00 (color off) to 0xFF (color full on), allowing 16.8 million colors that can be specified. In the 32-bit TrueColor display modes, the fourth byte is a don’t care.
 
@@ -2188,11 +2176,11 @@ In both the 24-bit and 32-bit TrueColor displays, the first three bytes defines 
 Converting to a 32-bit Display
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The UEFI recommended video mode for computer-like devices uses a 32-bit Linear Frame Buffer video mode. All images stored in the HII database will need conversion to 32-bit before display. 
+The UEFI recommended video mode for computer-like devices uses a 32-bit Linear Frame Buffer video mode. All images stored in the HII database will need conversion to 32-bit before display.
 
-To display a 24-bit image into 32-bit video memory, a pixel of the image is retrieved (read DWORD value advance pixel offset by 3) and then written to the video memory (write DWORD value advance pixel offset by 4). 
+To display a 24-bit image into 32-bit video memory, a pixel of the image is retrieved (read DWORD value advance pixel offset by 3) and then written to the video memory (write DWORD value advance pixel offset by 4).
 
-To display any of the non-TrueColor images (1-bit, 4-bit, and 8-bit), there is an extra step of indirection through the palette definition to get the TrueColor pixel value. First retrieve the palette index value by isolating the corresponding bits, then index into the associated palette to retrieve the 24-bit (B,G,R) color entry (read DWORD value), then write it to the video memory (write DWORD value advance pixel offset by 4). For this reason, the palette color entry definition is defined exactly the same as the image color pixel (B,G,R). 
+To display any of the non-TrueColor images (1-bit, 4-bit, and 8-bit), there is an extra step of indirection through the palette definition to get the TrueColor pixel value. First retrieve the palette index value by isolating the corresponding bits, then index into the associated palette to retrieve the 24-bit (B,G,R) color entry (read DWORD value), then write it to the video memory (write DWORD value advance pixel offset by 4). For this reason, the palette color entry definition is defined exactly the same as the image color pixel (B,G,R).
 
 
 .. _non-truecolor-displays:
@@ -2200,7 +2188,7 @@ To display any of the non-TrueColor images (1-bit, 4-bit, and 8-bit), there is a
 Non-TrueColor Displays
 $$$$$$$$$$$$$$$$$$$$$$
 
-It is possible to display the HII database images on non-TrueColor video modes. You cannot however, display images beyond the bit depth of the target screen resolution. For example, you would be able to display 1-bit, 4-bit, and 8-bit images in a 256 color video mode. To do this you must create a global palette (256 entries), by merging all images color needs to a best fit palette and then programming the hardware palette with that data. 
+It is possible to display the HII database images on non-TrueColor video modes. You cannot however, display images beyond the bit depth of the target screen resolution. For example, you would be able to display 1-bit, 4-bit, and 8-bit images in a 256 color video mode. To do this you must create a global palette (256 entries), by merging all images color needs to a best fit palette and then programming the hardware palette with that data.
 
 The hardware palette color definition (R,G,B) is backwards from the screen pixel definition (B,G,R), and will have to be swapped before programming. In addition, the hardware palette may only support 6-bit of magnitude per color component instead of the 8-bit defined in the palette information section; therefore, the values will have to be shifted before writing.
 
@@ -2210,9 +2198,9 @@ The hardware palette color definition (R,G,B) is backwards from the screen pixel
 HII Database
 ############
 
-The Human Interface Infrastructure (HII) database is the resource that serves as the repository of all the form, string, image and font data for the system. Drivers that contain information that is appropriate for the database will export this data to the HII database. 
+The Human Interface Infrastructure (HII) database is the resource that serves as the repository of all the form, string, image and font data for the system. Drivers that contain information that is appropriate for the database will export this data to the HII database.
 
-For example, one driver might contain all the motherboard-specific data (the traditional "Setup" for the system). Additionally, add-in cards may contain their own drivers, which, in turn, have their own Setup-related data. All of the drivers that contain Setup-related data would export their information to the HII database, as shown in the figure below.    
+For example, one driver might contain all the motherboard-specific data (the traditional "Setup" for the system). Additionally, add-in cards may contain their own drivers, which, in turn, have their own Setup-related data. All of the drivers that contain Setup-related data would export their information to the HII database, as shown in the figure below.
 
 
 .. figure:: Images/HII-25.png
@@ -2228,10 +2216,9 @@ For example, one driver might contain all the motherboard-specific data (the tra
 Forms Browser
 #############
 
-The UEFI Forms Browser is the service that reads the contents of the HII Database and interprets the forms data in order to present it to the user. For example, the Forms Browser can be used to gather all setup-related data and presents it to the user. This service also takes the user input and allows for changes to be saved into non-volatile storage. 
+The UEFI Forms Browser is the service that reads the contents of the HII Database and interprets the forms data in order to present it to the user. For example, the Forms Browser can be used to gather all setup-related data and presents it to the user. This service also takes the user input and allows for changes to be saved into non-volatile storage.
 
-The figure below shows the relationship between the HII database, UEFI drivers, and the UEFI Forms Browser.   
-
+The figure below shows the relationship between the HII database, UEFI drivers, and the UEFI Forms Browser.
 
 
 .. figure:: Images/HII-26.png
@@ -2255,7 +2242,7 @@ The Forms Browser implementer has great flexibility as to the type of actual use
 Forms Browser Details
 %%%%%%%%%%%%%%%%%%%%%
 
-The forms browser maintains a collection of one or more forms. The forms browser is required to provide navigation for these forms if there is more than one ( :ref:`efi-form-browser2-protocol-hii-configuration-processing-and-browser-protocol` , "Form Browser Protocol"). 
+The forms browser maintains a collection of one or more forms. The forms browser is required to provide navigation for these forms if there is more than one ( :ref:`efi-form-browser2-protocol-hii-configuration-processing-and-browser-protocol` , "Form Browser Protocol").
 
 The forms browser maintains one or more *active forms*. An active form is any form where the forms browser is maintaining a set of question values. A form is considered active after all question values have been read from storage and the* *EFI_BROWSER_ACTION_FORM_OPEN* *action has been sent to all questions on the form which require callback. A form is considered inactive after all question values have been either discarded or written to storage and the* *EFI_BROWSER_ACTION_FORM_CLOSE* action has been sent to all questions on the form which require callback.
 
@@ -2263,11 +2250,11 @@ The forms browser maintains a *selected* form. The selected form contains the se
 
 The standards form navigation behaviors are:
 
-**Navigate Forms.** —  When the user chooses this required behavior, a new form is selected and, if any questions on the form are selectable ( `Evaluation of Selectable Statements`_ ), a question is selected. Forms browsers are required to provide navigation to (at least) the first form in all form sets when FormId is zero (:ref:`form-browser-protocol-hii-configuration-processing-and-browser-protocol` ). This behavior cannot be selected if the current form is modal (see :ref:`Forms` , "Forms").  
+**Navigate Forms.** —  When the user chooses this required behavior, a new form is selected and, if any questions on the form are selectable ( `Evaluation of Selectable Statements`_ ), a question is selected. Forms browsers are required to provide navigation to (at least) the first form in all form sets when FormId is zero (:ref:`form-browser-protocol-hii-configuration-processing-and-browser-protocol` ). This behavior cannot be selected if the current form is modal (see :ref:`Forms` , "Forms").
 
-**Exit Browser/Discard All.** —  When the user chooses this optional behavior, the question values for active forms are discarded, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_EXIT.* This behavior cannot be selected if the current form is modal ( :ref:`Forms` ).  
+**Exit Browser/Discard All.** —  When the user chooses this optional behavior, the question values for active forms are discarded, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_EXIT.* This behavior cannot be selected if the current form is modal ( :ref:`Forms` ).
 
-**Exit Browser/Submit All.** —  When the user chooses optional behavior, the question values are written to storage, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_SUBMIT* or *EFI_BROWSER_ACTION_REQUEST_RESET.* This behavior cannot be selected if the current form is modal ( :ref:`Forms` , "Forms").  
+**Exit Browser/Submit All.** —  When the user chooses optional behavior, the question values are written to storage, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_SUBMIT* or *EFI_BROWSER_ACTION_REQUEST_RESET.* This behavior cannot be selected if the current form is modal ( :ref:`Forms` , "Forms").
 
 **Default.** —  When the user chooses this optional behavior, the current question values for the questions on the focus form are updated from one of the default stores and then the *EFI_IFR_BROWSER_ACTION_REQUEST_DEFAULT_x* action is sent for each of the questions with the Callback attribute. This behavior can be initiated by a Reset Button question ( `Reset Button`_).
 
@@ -2279,33 +2266,33 @@ Selected Form
 
 When a form is made active, the forms browser sends the *EFI_BROWSER_ACTION_FORM_OPEN* for all questions supporting callback, retrieves the current question values, saves those as the original question values and begins refreshing any questions that support it.
 
-The forms browser maintains a current question value for each question on active forms. The current question value is the last value that the forms browser read from storage/callback (`Values`_ ) or the last value committed by the user. The form is considered modified if any of the current question values are modified (see Questions, below). The forms browser refreshes the current question values of at least questions on the selected with a non-zero refresh interval. 
+The forms browser maintains a current question value for each question on active forms. The current question value is the last value that the forms browser read from storage/callback (`Values`_ ) or the last value committed by the user. The form is considered modified if any of the current question values are modified (see Questions, below). The forms browser refreshes the current question values of at least questions on the selected with a non-zero refresh interval.
 
 The forms browser maintains a selected question on the selected form. The selected question is the primary focus of the user’s interaction. When a form is selected, the forms browser must choose a selectable question (   `Evaluation of Selectable Statements`_ , "Evaluation of Selectable Statements") as the selected question, if one is present on the form.
 
 The standard active form behaviors are:
 
-**Exit Browser/Discard All.** —   *When the user chooses this required behavior, the question values for active forms are discarded, the active forms are deactivated and the forms browser exits with an action request of* *EFI_BROWSER_ACTION_REQUEST_EXIT* *. This behavior can be initiated by the function associated with a question with the Callback attribute.*  
+**Exit Browser/Discard All.** —   *When the user chooses this required behavior, the question values for active forms are discarded, the active forms are deactivated and the forms browser exits with an action request of* *EFI_BROWSER_ACTION_REQUEST_EXIT* *. This behavior can be initiated by the function associated with a question with the Callback attribute.*
 
-**Exit Browser/ Submit All.** —   When the user chooses this required behavior, the current question values for active forms are validated (see nosubmitif,   `EFI_IFR_NOT_EQUAL`_ ) and, if successful, question values for active forms are written to storage, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_SUBMIT.* This behavior can be initiated by the function associated with a question with the Callback attribute.  
+**Exit Browser/ Submit All.** —   When the user chooses this required behavior, the current question values for active forms are validated (see nosubmitif,   `EFI_IFR_NOT_EQUAL`_ ) and, if successful, question values for active forms are written to storage, the active forms are deactivated and the forms browser exits with an action request of *EFI_BROWSER_ACTION_REQUEST_SUBMIT.* This behavior can be initiated by the function associated with a question with the Callback attribute.
 
-**Exit Browser/Discard All/Reset Platform.** —   *When the user chooses this required behavior, the question values for active forms are discarded, the active forms are deactivated and the form browser exits with an action request of* *EFI_BROWSER_ACTION_REQUEST_RESET* *. This behavior can be initiated by the function associated with a question with the Callback attribute.*  
+**Exit Browser/Discard All/Reset Platform.** —   *When the user chooses this required behavior, the question values for active forms are discarded, the active forms are deactivated and the form browser exits with an action request of* *EFI_BROWSER_ACTION_REQUEST_RESET* *. This behavior can be initiated by the function associated with a question with the Callback attribute.*
 
-**Exit Form/Submit Form.** —   Apply Form. When the user chooses this required behavior, the question values for the selected form are validated (see ->nosubmitif, BUGBUG<-) and, if successful, question values for the selected form are written to storage and the selected form is deselected. This behavior can be initiated by the function associated with a question with the Callback attribute.  
+**Exit Form/Submit Form.** —   Apply Form. When the user chooses this required behavior, the question values for the selected form are validated (see ->nosubmitif, BUGBUG<-) and, if successful, question values for the selected form are written to storage and the selected form is deselected. This behavior can be initiated by the function associated with a question with the Callback attribute.
 
-**Exit Form/Discard Form.** —   When the user chooses this required behavior, the question values for the selected form are discarded and the selected form is deselected. This behavior can be initiated by the function associated with a question with the Callback attribute.  
+**Exit Form/Discard Form.** —   When the user chooses this required behavior, the question values for the selected form are discarded and the selected form is deselected. This behavior can be initiated by the function associated with a question with the Callback attribute.
 
-**Apply Form.** —   When the user chooses this required behavior, the question values for the selected form are validated (see nosubmitif, BUGBUG) and, if successful, question values for the selected form are written to storage. This behavior can be initiated by the function associated with a question with the Callback attribute.  
+**Apply Form.** —   When the user chooses this required behavior, the question values for the selected form are validated (see nosubmitif, BUGBUG) and, if successful, question values for the selected form are written to storage. This behavior can be initiated by the function associated with a question with the Callback attribute.
 
-**Discard Form.** —   When the user chooses this required behavior, the question values for the selected form are discarded. This behavior can be initiated by the function associated with a question with the Callback attribute.  
+**Discard Form.** —   When the user chooses this required behavior, the question values for the selected form are discarded. This behavior can be initiated by the function associated with a question with the Callback attribute.
 
-**Default.** —   When the user chooses this required behavior, the current question values for the questions on the selected form are updated from a default store. This behavior can be initiated by a Reset Button question (see  `Reset Button`_ ).  
+**Default.** —   When the user chooses this required behavior, the current question values for the questions on the selected form are updated from a default store. This behavior can be initiated by a Reset Button question (see  `Reset Button`_ ).
 
 **Navigate To Question.** —   When the user chooses this required behavior, the selected question is deselected and another question on the same form is selected. The types of navigation provided between questions on the same form are beyond the scope of this specification.
 
-**Navigate To Form.** —   When the user chooses this required behavior, the selected form is deselected and the form specified by the question is selected. This behavior can be initiated by a Cross-Reference question. Note that this behavior is distinct from the Navigate Forms behavior described in Forms Navigation. 
+**Navigate To Form.** —   When the user chooses this required behavior, the selected form is deselected and the form specified by the question is selected. This behavior can be initiated by a Cross-Reference question. Note that this behavior is distinct from the Navigate Forms behavior described in Forms Navigation.
 
-From these basic behaviors, more complex behaviors can be constructed. For example, a forms browser might check whether the form is modified and, if so, prompt the user to select between the Exit Browser/Discard All and Exit Browser/Submit All behaviors. 
+From these basic behaviors, more complex behaviors can be constructed. For example, a forms browser might check whether the form is modified and, if so, prompt the user to select between the Exit Browser/Discard All and Exit Browser/Submit All behaviors.
 
 
 .. _selected-question:
@@ -2313,21 +2300,21 @@ From these basic behaviors, more complex behaviors can be constructed. For examp
 Selected Question
 %%%%%%%%%%%%%%%%%%
 
-When the user navigates to a question or the forms browser selects a form with a selectable question, the forms browser places the question in the static state. When the user is choosing another question values for the selected question (by typing or from a menu or other means), the forms browser places the question in the changing state. When the user finalizes selection of a question value the forms browser returns the question to the static state. 
+When the user navigates to a question or the forms browser selects a form with a selectable question, the forms browser places the question in the static state. When the user is choosing another question values for the selected question (by typing or from a menu or other means), the forms browser places the question in the changing state. When the user finalizes selection of a question value the forms browser returns the question to the static state.
 
-The forms browser refreshes all questions in at least the selected form with a non-zero refresh interval that are not modified. Typically, a forms browser will not update the displayed question value while the selected question is in the changing state, but will when the selected question is in the static state. A question is considered modified if there is storage associated with the question (i.e., a variable store was specified) and the current question value is different from the original question value. 
+The forms browser refreshes all questions in at least the selected form with a non-zero refresh interval that are not modified. Typically, a forms browser will not update the displayed question value while the selected question is in the changing state, but will when the selected question is in the static state. A question is considered modified if there is storage associated with the question (i.e., a variable store was specified) and the current question value is different from the original question value.
 
 The standard active question behaviors are:
 
 **Change** —   When the user chooses this required behavior, the forms browser places the selected question in the changing state and allows the user to specify a new current question value for the active question. For example, selecting items in a drop box or beginning to type a new value in an edit box.
 
-With some question types and user interface styles, this behavior is hidden from the user. For example, with check boxes or radio buttons as found in most windowed user-interfaces, the user changes and commits the value with one action. Likewise, with action buttons, selecting the action button implies both the question value and the commit action. 
+With some question types and user interface styles, this behavior is hidden from the user. For example, with check boxes or radio buttons as found in most windowed user-interfaces, the user changes and commits the value with one action. Likewise, with action buttons, selecting the action button implies both the question value and the commit action.
 
-This behavior corresponds to the CHANGING browser action request for questions that support callback.  
+This behavior corresponds to the CHANGING browser action request for questions that support callback.
 
-**Commit** —   When the user chooses this required behavior, the forms browser validates the specified question value (see *EFI_IPF_INCONSISTENT_IF* , `EFI_IFR_INCONSISTENT_IF`_ ) and, if successful, places the selected question in the static state and updates the current question value to that specified while in the changing state. If the selected question’s current question value is different than the selected question’s original question value, the selected question is considered modified. The form browser must then re-evaluate the modifiability, selectability and visibility of other questions in the selected form. 
+**Commit** —   When the user chooses this required behavior, the forms browser validates the specified question value (see *EFI_IPF_INCONSISTENT_IF* , `EFI_IFR_INCONSISTENT_IF`_ ) and, if successful, places the selected question in the static state and updates the current question value to that specified while in the changing state. If the selected question’s current question value is different than the selected question’s original question value, the selected question is considered modified. The form browser must then re-evaluate the modifiability, selectability and visibility of other questions in the selected form.
 
-This behavior corresponds to the CHANGED browser action request for questions that support callback.  
+This behavior corresponds to the CHANGED browser action request for questions that support callback.
 
 **Discard** —   When the user chooses this required behavior, the forms browser places the question in the changed state.
 
@@ -2337,11 +2324,11 @@ This behavior corresponds to the CHANGED browser action request for questions th
 Configuration Settings
 ######################
 
-In order to save user changes to configuration settings after the system reset or power-off, there must be some form of non-volatile storage available. There are two types of non-volatile storage: system non-volatile storage or add-in card non-volatile storage. Both types are supported. 
+In order to save user changes to configuration settings after the system reset or power-off, there must be some form of non-volatile storage available. There are two types of non-volatile storage: system non-volatile storage or add-in card non-volatile storage. Both types are supported.
 
-In general, settings are not saved to non-volatile storage until the user specifically directs the Forms Browser to do so. There are exceptions, such as when operating in a batch or script mode, setting a system password, and updating the system date and time. The underlying platform support dictates whether or not hardware configuration changes are committed immediately. 
+In general, settings are not saved to non-volatile storage until the user specifically directs the Forms Browser to do so. There are exceptions, such as when operating in a batch or script mode, setting a system password, and updating the system date and time. The underlying platform support dictates whether or not hardware configuration changes are committed immediately.
 
-As shown in the figure below, when a system reset occurs, the firmware’s initialization routines will launch the UEFI drivers (e.g. option ROMs). Drivers enabled to take direction from a non-volatile setting read the updated settings during their initialization.    
+As shown in the figure below, when a system reset occurs, the firmware’s initialization routines will launch the UEFI drivers (e.g. option ROMs). Drivers enabled to take direction from a non-volatile setting read the updated settings during their initialization.
 
 
 .. figure:: Images/HII-27.png
@@ -2358,16 +2345,16 @@ As shown in the figure below, when a system reset occurs, the firmware’s initi
 OS Runtime Utilization
 $$$$$$$$$$$$$$$$$$$$$$
 
-Due to the static nature of the data that is contained in the HII Database and the fact that certain classes of non-volatile storage can be updated during OS run-time, it is possible for an application running under an OS to read the HII information, make configuration changes and even make changes. 
+Due to the static nature of the data that is contained in the HII Database and the fact that certain classes of non-volatile storage can be updated during OS run-time, it is possible for an application running under an OS to read the HII information, make configuration changes and even make changes.
 
-The figure below shows how an OS makes use of the HII database during runtime. In this case, the contents of the HII Database is exported to a buffer. The pointer to the buffer is placed in the EFI System Configuration Table, where it can be retrieved by an OS application.    
+The figure below shows how an OS makes use of the HII database during runtime. In this case, the contents of the HII Database is exported to a buffer. The pointer to the buffer is placed in the EFI System Configuration Table, where it can be retrieved by an OS application.
 
 
 .. _os-runtime-utilization-1:
 
 .. figure:: Images/HII-28.png
    :width: 85%
-   :name: 
+   :name:
 
    OS Runtime Utilization
 
@@ -2399,8 +2386,7 @@ For those configuration settings which are not stored in UEFI variables, the OS 
 Working with a UEFI Configuration Language
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-By defining the concept of a language that may provide hints to a consumer that the string payload may contain pre-defined standard keyword content, the user of this solution can export their configuration data for evaluation. This evaluation enables the consumer to determine if a particular platform supports a given configuration language, and in-turn be able to adjust known settings that are stored in a platform-specific manner. An example of this is illustrated below which uses various component described in this and the other HII chapters of this specification. In the example, a fictional technology called XYZ exists, and this particular platform supports it. The question is, how does a standard application which is not privy to the platform’s construction know how this setting is stored? To-date, this is not a reasonably solvable problem, but in the illustration below, this example shows how one might go about solving this issue.   
-
+By defining the concept of a language that may provide hints to a consumer that the string payload may contain pre-defined standard keyword content, the user of this solution can export their configuration data for evaluation. This evaluation enables the consumer to determine if a particular platform supports a given configuration language, and in-turn be able to adjust known settings that are stored in a platform-specific manner. An example of this is illustrated below which uses various component described in this and the other HII chapters of this specification. In the example, a fictional technology called XYZ exists, and this particular platform supports it. The question is, how does a standard application which is not privy to the platform’s construction know how this setting is stored? To-date, this is not a reasonably solvable problem, but in the illustration below, this example shows how one might go about solving this issue.
 
 
 .. figure:: Images/HII-29.png
@@ -2416,14 +2402,14 @@ By defining the concept of a language that may provide hints to a consumer that 
 Form Callback Logic
 ###################
 
-Since it has been the design intent that the forms processor not need to understand the underlying hardware implementations or design paradigms of the platform, there were certain needs that could only be met by calling a more platform knowledgeable component. In this case, the component would typically be associated with some hardware device (e.g. motherboard, add-in card, etc.). To facilitate this interaction, some formal interfaces were declared for more platform-specific components to advertise and the forms processor could then call. 
+Since it has been the design intent that the forms processor not need to understand the underlying hardware implementations or design paradigms of the platform, there were certain needs that could only be met by calling a more platform knowledgeable component. In this case, the component would typically be associated with some hardware device (e.g. motherboard, add-in card, etc.). To facilitate this interaction, some formal interfaces were declared for more platform-specific components to advertise and the forms processor could then call.
 
-Note that the need for the forms processor to call into an alternate component driver should be limited as much as possible. The two primary reasons for this are the cases where off-line or O/S-present configuration is important. The three flow charts which follow describe the typical decisions that a forms processor would make with regards to handling processes which necessitate a callback. 
+Note that the need for the forms processor to call into an alternate component driver should be limited as much as possible. The two primary reasons for this are the cases where off-line or O/S-present configuration is important. The three flow charts which follow describe the typical decisions that a forms processor would make with regards to handling processes which necessitate a callback.
 
 
 .. figure:: Images/HII-30.png
    :width: 60%
-   :name: typical-froms-processor-decisions-necessitating-a-callback-1  
+   :name: typical-froms-processor-decisions-necessitating-a-callback-1
 
    **Typical Forms Processor Decisions Necessitating a Callback (1)**
 
@@ -2436,7 +2422,7 @@ Note that the need for the forms processor to call into an alternate component d
 
 
 .. figure:: Images/HII-32.png
-   :width: 60% 
+   :width: 60%
    :name: typical-froms-processor-decisions-necessitating-a-callback-3
 
    **Typical Forms Processor Decisions Necessitating a Callback (3)**
@@ -2446,9 +2432,9 @@ Note that the need for the forms processor to call into an alternate component d
 Driver Model Interaction
 ########################
 
-The ability for a UEFI driver to interact with a target controller is abstracted through the Configuration Access Protocol. If a particular piece of hardware managed by a controller needs configuration services, it is the responsibility of that controller to provide this configuration abstraction for the given device. Regardless of whether a device driver or bus driver is abstracting the hardware configuration, the interaction with a configured device is identical. 
+The ability for a UEFI driver to interact with a target controller is abstracted through the Configuration Access Protocol. If a particular piece of hardware managed by a controller needs configuration services, it is the responsibility of that controller to provide this configuration abstraction for the given device. Regardless of whether a device driver or bus driver is abstracting the hardware configuration, the interaction with a configured device is identical.
 
-Note that the ability for a driver to provide these access protocols might be done fairly early in the initialization process. Depending on the hardware capabilities, one might be advantaged in providing configuration access very early so that being able to determine a given device’s current settings can be done without a full enumeration of certain bus devices. Also note that the same recommendations that are made in the DriverBinding sections should still be maintained. These cover the Supported, Started, and Stopped functions.    
+Note that the ability for a driver to provide these access protocols might be done fairly early in the initialization process. Depending on the hardware capabilities, one might be advantaged in providing configuration access very early so that being able to determine a given device’s current settings can be done without a full enumeration of certain bus devices. Also note that the same recommendations that are made in the DriverBinding sections should still be maintained. These cover the Supported, Started, and Stopped functions.
 
 
 .. figure:: Images/HII-33.png
@@ -2464,7 +2450,7 @@ Note that the ability for a driver to provide these access protocols might be do
 Human Interface Component Interactions
 ######################################
 
-The figure below depicts the model used inside a common deployment of HII to manage human interface components.    
+The figure below depicts the model used inside a common deployment of HII to manage human interface components.
 
 
 .. figure:: Images/HII-34.png
@@ -2480,11 +2466,11 @@ The figure below depicts the model used inside a common deployment of HII to man
 Standards Map Forms
 ###################
 
-Configuration settings are configuration settings. But the way in which they are controlled is driven by different requirements. For example, the UEFI HII infrastructure focuses primarily on the way in which the configuration settings can be browsed and manipulated by a user. Other standards such as the DMTF Command-Line Protocol, focus on the way in which configuration settings can be manipulated via text commands. 
+Configuration settings are configuration settings. But the way in which they are controlled is driven by different requirements. For example, the UEFI HII infrastructure focuses primarily on the way in which the configuration settings can be browsed and manipulated by a user. Other standards such as the DMTF Command-Line Protocol, focus on the way in which configuration settings can be manipulated via text commands.
 
-Each *configuration method* tends to view the configuration settings a different way. In the end, they are changing the same configuration setting, but their means of exposing the control differs. The means by which a configuration method (HII, DMTF, WMI, SNMP, etc.) exposes an individual configuration setting is called a *question.* 
+Each *configuration method* tends to view the configuration settings a different way. In the end, they are changing the same configuration setting, but their means of exposing the control differs. The means by which a configuration method (HII, DMTF, WMI, SNMP, etc.) exposes an individual configuration setting is called a *question.*
 
-In many cases, there is a one-to-one mapping between the questions exposed by these different configuration methods. That is, a question, as exposed by one configuration method matches the semantic meaning of the configuration setting exactly. 
+In many cases, there is a one-to-one mapping between the questions exposed by these different configuration methods. That is, a question, as exposed by one configuration method matches the semantic meaning of the configuration setting exactly.
 
 However, in other cases, there is not a one-to-one mapping. These cases break down into three broad categories:
 
@@ -2492,10 +2478,10 @@ However, in other cases, there is not a one-to-one mapping. These cases break do
 
 #. One-To-Many. In this case, the configuration setting maps to two or more questions exposed by a configuration method. For example, the configuration setting might have the following enumerated values:
 
-   | a.   0 = Disable Serial Port  
+   | a.   0 = Disable Serial Port
    | b.   1 = Enable Serial Port, I/O Port 0x3F8, IRQ 4
    | c.   2 = Enable Serial Port, I/O Port 0x2F8, IRQ 3
-   | d.   3 = Enable Serial Port, I/O Port 0x3E8, IRQ 4  
+   | d.   3 = Enable Serial Port, I/O Port 0x3E8, IRQ 4
 
 
 But in the configuration method, the serial port is controlled by three separate questions:
@@ -2518,25 +2504,25 @@ So, in order to change the configuration setting to the value of 1 would require
    EFI IFR Form Set configuration
 
 
-3. Many-To-One. In this case, the conditions are reversed from the example described in #2 above. Now there are three configuration settings which map to a single configuration method question. 
+3. Many-To-One. In this case, the conditions are reversed from the example described in #2 above. Now there are three configuration settings which map to a single configuration method question.
 
 For example, the configuration settings are described using three separate questions:
 
 | a.   Question #1: 0 = disable, 1 = enable
 | b.   Question #2: I/O Port (disabled if Question #1 = 0)
-| c.   Question #3: IRQ (disabled if Question #1 = 0).  
+| c.   Question #3: IRQ (disabled if Question #1 = 0).
 
-.. 
+..
 
-But in the configuration method, the serial port is controlled by a single question with the following enumerated values: 
+But in the configuration method, the serial port is controlled by a single question with the following enumerated values:
 
-| a.   0 = Disable Serial Port 
+| a.   0 = Disable Serial Port
 | b.   1 = Enable Serial Port, I/O Port 0x3F8, IRQ 4
 | c.   2 = Enable Serial Port, I/O Port 0x2F8, IRQ 3
 | d.   3 = Enable Serial Port, I/O Port 0x3E8, IRQ 4
 | e.   4 = Enable Serial Port, I/O Port 0x2E8, IRQ 3
 
-.. 
+..
 
 So, in order to change the configuration method to the value of 1 would require three configuration settings to change value: Question #1=1, Question #2=0x3F8, Question #3=IRQ 4.
 
@@ -2548,9 +2534,9 @@ So, in order to change the configuration method to the value of 1 would require 
    **EFI IFR Form Set Question Changes**
 
 
-Some configuration settings may involve more than one of these mappings. 
+Some configuration settings may involve more than one of these mappings.
 
-Standards map forms describe the questions exposed by these other configuration methods and how they map back to the configuration settings exposed by the UEFI drivers. Each standards map form describes the mapping for a single configuration method, along with that configuration method’s name and version. 
+Standards map forms describe the questions exposed by these other configuration methods and how they map back to the configuration settings exposed by the UEFI drivers. Each standards map form describes the mapping for a single configuration method, along with that configuration method’s name and version.
 
 The questions within standards map forms are encoded using IFR in the same fashion as those within other UEFI forms. The prompt strings for these questions are tied back to the names for those questions within the configuration method (e.g., DMTF CLP).
 
@@ -2560,44 +2546,44 @@ The questions within standards map forms are encoded using IFR in the same fashi
 Create A Question’s Value By Combing MultipleConfiguration Settings
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Rather than reading directly from storage, these standards map questions retrieve their value using the *EFI_IFR_READ* (  `EFI_IFR_Read`_ ) operator. This operator can aggregate a value from more than one configuration settings using *EFI_IFR_GET* ( `EFI_IFR_Get`_ ). This operator can also change the type (integer, string, Boolean) of the value so that, say, a configuration setting with a type of integer can be represented in a standards map form as a string. 
+Rather than reading directly from storage, these standards map questions retrieve their value using the *EFI_IFR_READ* (  `EFI_IFR_Read`_ ) operator. This operator can aggregate a value from more than one configuration settings using *EFI_IFR_GET* ( `EFI_IFR_Get`_ ). This operator can also change the type (integer, string, Boolean) of the value so that, say, a configuration setting with a type of integer can be represented in a standards map form as a string.
 
 For example, to map a single question to three configuration settings (CS1, CS2 and CS3) as described in scenario #3 in :ref:`strings` , above would have the following truth table:
 
 
-.. list-table:: Truth Table: Mapping A Single Question To Three Configuration Settings 
-   :widths: 30 30 30 30  
-   :name: truth-table-mapping-a-single-question-to-three-configuration-settings  
+.. list-table:: Truth Table: Mapping A Single Question To Three Configuration Settings
+   :widths: 30 30 30 30
+   :name: truth-table-mapping-a-single-question-to-three-configuration-settings
    :class: longtable
 
-   * - **CS1**     
-     - **CS2**            
-     - **CS3**             
-     - **Q** 
+   * - **CS1**
+     - **CS2**
+     - **CS3**
+     - **Q**
    * - **FALSE**
-     - X 
+     - X
      - X
      - 0
    * - **TRUE**
-     - 0x3F8           
-     - 4               
-     - 1
-   * - **TRUE**  
-     - 0x2F8           
-     - 3               
-     - 2
-   * - **TRUE**  
-     - 0x3E8           
-     - 4               
-     - 3
-   * - **TRUE**  
-     - 0x2E8           
-     - 3               
+     - 0x3F8
      - 4
-   * - **TRUE**  
-     - any other value 
+     - 1
+   * - **TRUE**
+     - 0x2F8
+     - 3
+     - 2
+   * - **TRUE**
+     - 0x3E8
+     - 4
+     - 3
+   * - **TRUE**
+     - 0x2E8
+     - 3
+     - 4
+   * - **TRUE**
      - any other value
-     - *Undefined*  
+     - any other value
+     - *Undefined*
 
 
 These become the following equations:
@@ -2609,13 +2595,12 @@ These become the following equations:
    x2: Map(Get(CS2),0x3f8,1,0x2F8,2,0x3E8,3,0x2E8,4)
 
 
-
 .. _changing-multiple-configuration-settings-from-one-questions-value:
 
 Changing Multiple Configuration Settings From One Question’s Value
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Rather than writing directly to storage, these standards map questions change their value using the *EFI_IFR_WRITE* ( `EFI_IFR_Write`_ ) operator. This operator can, in turn, use the *EFI_IFR_SET* ( `EFI_IFR_Set`_ ) operator to change one or more configuration settings. This operator can also change the type (integer, string, Boolean, etc.) of the value written so that, say, a configuration setting with a type of integer can be represented in a standards map form as a string question. 
+Rather than writing directly to storage, these standards map questions change their value using the *EFI_IFR_WRITE* ( `EFI_IFR_Write`_ ) operator. This operator can, in turn, use the *EFI_IFR_SET* ( `EFI_IFR_Set`_ ) operator to change one or more configuration settings. This operator can also change the type (integer, string, Boolean, etc.) of the value written so that, say, a configuration setting with a type of integer can be represented in a standards map form as a string question.
 
 For example, in example #2 above, the following table applies:
 
@@ -2624,32 +2609,32 @@ For example, in example #2 above, the following table applies:
 
 
 .. list-table:: Multiple Configuration Settings Example #2
-   :widths: 15 15 15 15 
+   :widths: 15 15 15 15
    :class: longtable
 
-   * - CS1   
-     - CS2   
-     - CS3 
+   * - CS1
+     - CS2
+     - CS3
      - Q
-   * - **FALSE** 
-     - X     
-     - X   
+   * - **FALSE**
+     - X
+     - X
      - 0
-   * - **TRUE**  
-     - 0x3F8 
-     - 4   
+   * - **TRUE**
+     - 0x3F8
+     - 4
      - 1
-   * - **TRUE**  
-     - 0x3E8 
-     - 3   
-     - 2
-   * - **TRUE**  
-     - 0x2F8 
-     - 4   
+   * - **TRUE**
+     - 0x3E8
      - 3
-   * - **TRUE**  
-     - 0x2E8 
-     - 3   
+     - 2
+   * - **TRUE**
+     - 0x2F8
+     - 4
+     - 3
+   * - **TRUE**
+     - 0x2E8
+     - 3
      - 4
 
 .. code-block::
@@ -2659,16 +2644,14 @@ For example, in example #2 above, the following table applies:
    Set (CS3,Map(this,1,4,2,3,3,4,4,3)
 
 
-
 .. _value-shifting:
 
 Value Shifting
 $$$$$$$$$$$$$$
 
-Value shifting is facilitated by the EFI_IFR_MAP ( `EFI_IFR_Map`_ ) operator. If this operator finds a value in a list, it replaces it with another value from the list, even if the other value is a different type. 
+Value shifting is facilitated by the EFI_IFR_MAP ( `EFI_IFR_Map`_ ) operator. If this operator finds a value in a list, it replaces it with another value from the list, even if the other value is a different type.
 
 For example, consider the following list of values
-
 
 
 .. list-table:: Values
@@ -2676,21 +2659,21 @@ For example, consider the following list of values
    :name: values-1
    :class: longtable
 
-   * - 1  
+   * - 1
      - PEI Module
-   * - 2  
+   * - 2
      - DXE Boot Service Driver
-   * - 3  
+   * - 3
      - DXE Runtime Driver
-   * - 10 
+   * - 10
      - UEFI Boot Service Driver
-   * - 11 
+   * - 11
      - UEFI Runtime Driver
-   * - 12 
+   * - 12
      - UEFI Application
 
 
-If the integer value 10 were supplied, the value "UEFI Boot Service Driver" would be returned. If the integer value 20 were supplied, Undefined would be returned. 
+If the integer value 10 were supplied, the value "UEFI Boot Service Driver" would be returned. If the integer value 20 were supplied, Undefined would be returned.
 
 
 .. _prompts:
@@ -2738,7 +2721,7 @@ The header found at the start of each package.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct {
      UINT32            Length:24;
      UINT32            Type:8;
@@ -2758,12 +2741,11 @@ Data
   The package data, the format of which is determined by *Type.*
 
 
-
 **Description**
 
 Each package starts with a header, as defined above, which indicates the size and type of the package. When added to a pointer pointing to the start of the header, *Length* points at the next package. The package lists form a package list when concatenated together and terminated with an *EFI_HII_PACKAGE_HEADER* with a *Type* of *EFI_HII_PACKAGE_END.*
 
-The type *EFI_HII_PACKAGE_TYPE_GUID* is used for vendor-defined HII packages, whose contents are determined by the *Guid.* 
+The type *EFI_HII_PACKAGE_TYPE_GUID* is used for vendor-defined HII packages, whose contents are determined by the *Guid.*
 
 The range of package types starting with *EFI_HII_PACKAGE_TYPE_SYSTEM_BEGIN* through *EFI_HII_PACKAGE_TYPE_SYSTEM_END* are reserved for system firmware implementers.
 
@@ -2771,7 +2753,7 @@ The range of package types starting with *EFI_HII_PACKAGE_TYPE_SYSTEM_BEGIN* thr
 **Related Definitions**
 
 .. code-block::
-  
+
    #define EFI_HII_PACKAGE_TYPE_ALL           0x00
    #define EFI_HII_PACKAGE_TYPE_GUID          0x01
    #define EFI_HII_PACKAGE_FORMS              0x02
@@ -2819,7 +2801,6 @@ The range of package types starting with *EFI_HII_PACKAGE_TYPE_SYSTEM_BEGIN* thr
      - Package types reserved for use by platform firmware implementations.
 
 
-
 .. _efi-package-list-header:
 
 EFI_HII_PACKAGE_LIST_HEADER
@@ -2834,10 +2815,10 @@ The header found at the start of each package list.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct {  
-     EFI_GUID           PackageListGuid;  
-     UINT32             PackagLength;  
+
+   typedef struct {
+     EFI_GUID           PackageListGuid;
+     UINT32             PackagLength;
    }   EFI_HII_PACKAGE_LIST_HEADER;
 
 
@@ -2880,7 +2861,7 @@ A simplified font package consists of a font header followed by a series of glyp
 
 .. code-block::
 
-  
+
    typedef struct _EFI_HII_SIMPLE_FONT_PACKAGE_HDR {
      EFI_HII_PACKAGE_HEADER                Header;
      UINT16                            NumberOfNarrowGlyphs;
@@ -2905,7 +2886,7 @@ NarrowGlyphs
   An array of *EFI_NARROW_GLYPH* entries. The number of entries is specified by *NumberOfNarrowGlyphs.*
 
 WideGlyphs
-  An array of *EFI_WIDE_GLYPH* entries. The number of entries is specified by *NumberOfWideGlyphs.* To calculate the offset of *WideGlyphs,* use the offset of *NarrowGlyphs* and add the size of *EFI_NARROW_GLYPH* multiplied by the *NumberOfNarrowGlyphs.* 
+  An array of *EFI_WIDE_GLYPH* entries. The number of entries is specified by *NumberOfWideGlyphs.* To calculate the offset of *WideGlyphs,* use the offset of *NarrowGlyphs* and add the size of *EFI_NARROW_GLYPH* multiplied by the *NumberOfNarrowGlyphs.*
 
 
 **Description**
@@ -2930,7 +2911,7 @@ The *EFI_NARROW_GLYPH* has a preferred dimension (w x h) of 8 x 19 pixels.
 
 .. code-block::
 
-  
+
    typedef struct {
      CHAR16             UnicodeWeight;
      UINT8              Attributes;
@@ -2947,7 +2928,7 @@ Attributes
   The data element containing the glyph definitions; see "Related Definitions" below.
 
 GlyphCol1
-  The column major glyph representation of the character. Bits with values of one indicate that the corresponding pixel is to be on when normally displayed; those with zero are off. 
+  The column major glyph representation of the character. Bits with values of one indicate that the corresponding pixel is to be on when normally displayed; those with zero are off.
 
 
 **Description**
@@ -2955,13 +2936,10 @@ GlyphCol1
 Glyphs are represented by two structures, one each for the two sizes of glyphs. The narrow glyph ( *EFI_NARROW_GLYPH* ) is the normal glyph used for text display.
 
 
-
-
-
 **Related Definitions**
 
 .. code-block::
-  
+
    // Contents of EFI_NARROW_GLYPH.Attributes
    #define EFI_GLYPH_NON_SPACING       0x01
    #define EFI_GLYPH_WIDE              0x02
@@ -2969,14 +2947,13 @@ Glyphs are represented by two structures, one each for the two sizes of glyphs. 
    #define EFI_GLYPH_WIDTH             8
 
 
-  
 Following is a description of the fields in the above definition:
-  
-EFI_GLYPH_NON_SPACING 
-  This symbol is to be printed "on top of" ( *OR* ’d with) the previous glyph beforedisplay.  
+
+EFI_GLYPH_NON_SPACING
+  This symbol is to be printed "on top of" ( *OR* ’d with) the previous glyph beforedisplay.
 
 EFI_GLYPH_WIDE
-  This symbol uses 16x19 formats rather than 8x19.                                   
+  This symbol uses 16x19 formats rather than 8x19.
 
 
 .. _efi-wide-glyph:
@@ -2993,13 +2970,13 @@ The *EFI_WIDE_GLYPH* has a preferred dimension (w x h) of 16 x 19 pixels, which 
 **Prototype**
 
 .. code-block::
-  
-   typedef struct {  
-     CHAR16       UnicodeWeight;  
-     UINT8        Attributes;  
-     UINT8        GlyphCol1[EFI_GLYPH_HEIGHT];  
-     UINT8        GlyphCol2[EFI_GLYPH_HEIGHT];  
-     UINT8        Pad[3];  
+
+   typedef struct {
+     CHAR16       UnicodeWeight;
+     UINT8        Attributes;
+     UINT8        GlyphCol1[EFI_GLYPH_HEIGHT];
+     UINT8        GlyphCol2[EFI_GLYPH_HEIGHT];
+     UINT8        Pad[3];
    } EFI_WIDE_GLYPH;
 
 
@@ -3011,11 +2988,11 @@ UnicodeWeight
 Attributes
   The data element containing the glyph definitions; see "Related Definitions" in *EFI_NARROW_GLYPH* for attribute values.
 
-GlyphCol1 and GlyphCol2 
+GlyphCol1 and GlyphCol2
   The column major glyph representation of the character. Bits with values of one indicate that the corresponding pixel is to be on when normally displayed; those with zero are off.
 
 Pad
-  Ensures that *sizeof (EFI_WIDE_GLYPH)* is twice the *sizeof (EFI_NARROW_GLYPH).* The contents of *Pad* must be zero. 
+  Ensures that *sizeof (EFI_WIDE_GLYPH)* is twice the *sizeof (EFI_NARROW_GLYPH).* The contents of *Pad* must be zero.
 
 
 **Description**
@@ -3063,7 +3040,7 @@ Cell
   This contains the measurement of the widest and tallest characters in the font ( *Cell.Width* and *Cell.Height* ). It also contains the default offset to the horizontal and vertical origin point of the character cell ( *Cell.OffsetX* and *Cell.OffsetY* ). Finally, it contains the default *AdvanceX.*
 
 FontStyle
-  The design style of the font, 1 bit per style. See *EFI_HII_FONT_STYLE.* 
+  The design style of the font, 1 bit per style. See *EFI_HII_FONT_STYLE.*
 
 FontFamily
   The null-terminated string with the name of the font family to which the font belongs.
@@ -3072,17 +3049,17 @@ FontFamily
 **Related Definitions**
 
 .. code-block::
-  
-   typedef UINT32 EFI_HII_FONT_STYLE;  
-   #define EFI_HII_FONT_STYLE_NORMAL       0x00000000  
-   #define EFI_HII_FONT_STYLE_BOLD         0x00000001  
-   #define EFI_HII_FONT_STYLE_ITALIC       0x00000002  
-   #define EFI_HII_FONT_STYLE_EMBOSS       0x00010000  
-   #define EFI_HII_FONT_STYLE_OUTLINE      0x00020000  
-   #define EFI_HII_FONT_STYLE_SHADOW       0x00040000  
-   #define EFI_HII_FONT_STYLE_UNDERLINE    0x00080000  
+
+   typedef UINT32 EFI_HII_FONT_STYLE;
+   #define EFI_HII_FONT_STYLE_NORMAL       0x00000000
+   #define EFI_HII_FONT_STYLE_BOLD         0x00000001
+   #define EFI_HII_FONT_STYLE_ITALIC       0x00000002
+   #define EFI_HII_FONT_STYLE_EMBOSS       0x00010000
+   #define EFI_HII_FONT_STYLE_OUTLINE      0x00020000
+   #define EFI_HII_FONT_STYLE_SHADOW       0x00040000
+   #define EFI_HII_FONT_STYLE_UNDERLINE    0x00080000
    #define EFI_HII_FONT_STYLE_DBL_UNDER    0x00100000
-  
+
 
 .. _glyph-information:
 
@@ -3096,99 +3073,95 @@ Each block begins with a single byte, which contains the block type.
 
 .. figure:: Images/HII-37.png
    :width: 60%
-   :name: glyph-information-encoded-in-blocks  
+   :name: glyph-information-encoded-in-blocks
 
    Glyph Information Encoded in Blocks
-
 
 
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_GLYPH_BLOCK {  
-     UINT8           BlockType;  
-     UINT8           BlockBody[];  
+
+   typedef struct _EFI_HII_GLYPH_BLOCK {
+     UINT8           BlockType;
+     UINT8           BlockBody[];
    }   EFI_HII_GLYPH_BLOCK;
-  
+
 
 **Members**
 
 
 The following table describes the different block types:
 
-.. list-table:: 
+.. list-table::
    :widths: 40,10,50
    :class: longtable
 
-   * - **Name**                        
-     - **Value**  
-     - **Description**                 
+   * - **Name**
+     - **Value**
+     - **Description**
    * - EFI_HII_GIBT_END
-     - 0x00   
-     - The end of the glyph information.                
+     - 0x00
+     - The end of the glyph information.
    * - EFI_HII_GIBT_GLYPH
-     - 0x10   
+     - 0x10
      - Glyph information for a single character value, bit-packed.
-   * - EFI_HII_GIBT_GLYPHS          
-     - 0x11   
-     - Glyph information for multiple character values.  
-   * - EFI_HII_GIBT_GLYPH_DEFAULT   
+   * - EFI_HII_GIBT_GLYPHS
+     - 0x11
+     - Glyph information for multiple character values.
+   * - EFI_HII_GIBT_GLYPH_DEFAULT
      - 0x12
-     - | Glyph information for a single character value, 
+     - | Glyph information for a single character value,
        | using the default character cell information.
-   * - EFI_HII_GIBT_GLYPHS_DEFAULT  
-     - 0x13   
-     - | Glyph information for multiple character values, using the 
+   * - EFI_HII_GIBT_GLYPHS_DEFAULT
+     - 0x13
+     - | Glyph information for multiple character values, using the
        | default character cell information.
    * - EFI_HII_GIBT_GLYPH_VARIABILITY
      - 0x14
      - Glyph information for the _GIBT_GLYPH_VARIABILITY variable glyph.
    * - EFI_HII_GIBT_DUPLICATE
-     - 0x20   
-     - | Create a duplicate of an existing glyph but 
+     - 0x20
+     - | Create a duplicate of an existing glyph but
        | with a new character value.
    * - EFI_HII_GIBT_SKIP2
-     - 0x21   
-     - Skip a number (1-65535) character values.           
+     - 0x21
+     - Skip a number (1-65535) character values.
    * - EFI_HII_GIBT_SKIP1
-     - 0x22   
-     - Skip a number (1-255) character values.           
+     - 0x22
+     - Skip a number (1-255) character values.
    * - EFI_HII_GIBT_DEFAULTS
-     - 0x23   
+     - 0x23
      - Set default glyph information for subsequent glyph blocks.
-   * - EFI_HII_GIBT_EXT1 
-     - 0x30   
+   * - EFI_HII_GIBT_EXT1
+     - 0x30
      - For future expansion (one byte length field)
    * - EFI_HII_GIBT_EXT2
-     - 0x31   
-     - For future expansion (two byte length field) 
+     - 0x31
+     - For future expansion (two byte length field)
    * - EFI_HII_GIBT_EXT4
-     - 0x32   
-     - For future expansion (four byte length field) 
+     - 0x32
+     - For future expansion (four byte length field)
 
 
-
-**Description**  
+**Description**
 
 In order to recreate all glyphs, start at the first block and process them all until a *EFI_HII_GIBT_END* block is found. When processing the glyph blocks, each block refers to the current character value ( *CharValueCurrent* ), which is initially set to one (1).
 
 Glyph blocks of an unknown type should be skipped. If they cannot be skipped, then processing halts.
 
 
-
 .. figure:: Images/HII-38.png
-   :width: 60%  
+   :width: 60%
    :name: glyph-block-processing
 
    Glyph Block Processing
 
 
-
 **Related Definitions**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_GLYPH_INFO {
      UINT16          Width;
      UINT16          Height;
@@ -3196,7 +3169,6 @@ Glyph blocks of an unknown type should be skipped. If they cannot be skipped, th
      INT16           OffsetY;
      INT16           AdvanceX;
    }   EFI_HII_GLYPH_INFO;
-
 
 
 Width
@@ -3213,7 +3185,7 @@ OffsetY
 
 AdvanceX
   Number of pixels to advance to the right when moving from the *origin* of the current glyph to the origin of the next glyph.
-  
+
 
 .. _efi-hii-gibt-defaults:
 
@@ -3229,12 +3201,12 @@ Changes the default character cell information.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_GIBT_DEFAULTS_BLOCK {  
-     EFI_HII_GLYPH_BLOCK             Header;  
-     EFI_HII_GLYPH_INFO              Cell;  
+
+   typedef struct _EFI_HII_GIBT_DEFAULTS_BLOCK {
+     EFI_HII_GLYPH_BLOCK             Header;
+     EFI_HII_GLYPH_INFO              Cell;
    }   EFI_HII_GIBT_DEFAULTS_BLOCK;
-  
+
 
 **Members**
 
@@ -3261,11 +3233,10 @@ EFI_HII_GIBT_DUPLICATE
 Assigns a new character value to a previously defined glyph.
 
 
-
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_GIBT_DUPLICATE_BLOCK {
      EFI_HII_GLYPH_BLOCK          Header;
      CHAR16                       CharValue;
@@ -3300,9 +3271,9 @@ Marks the end of the glyph information.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_GLYPH_GIBT_END_BLOCK {  
-     EFI_HII_GLYPH_BLOCK                Header;  
+
+   typedef struct _EFI_GLYPH_GIBT_END_BLOCK {
+     EFI_HII_GLYPH_BLOCK                Header;
    }   EFI_GLYPH_GIBT_END_BLOCK;
 
 
@@ -3331,24 +3302,24 @@ Future expansion block types which have a length byte.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_GIBT_EXT1_BLOCK {  
-    EFI_HII_GLYPH_BLOCK    Header;  
-     UINT8                 BlockType2;  
-     UINT8                 Length;  
-   }   EFI_HII_GIBT_EXT1_BLOCK;  
 
-   typedef struct _EFI_HII_GIBT_EXT2_BLOCK {  
-     EFI_HII_GLYPH_BLOCK   Header;  
-     UINT8                 BlockType2;  
-     UINT16                Length;  
-   }   EFI_HII_GIBT_EXT2_BLOCK;  
+   typedef struct _EFI_HII_GIBT_EXT1_BLOCK {
+    EFI_HII_GLYPH_BLOCK    Header;
+     UINT8                 BlockType2;
+     UINT8                 Length;
+   }   EFI_HII_GIBT_EXT1_BLOCK;
 
-   typedef struct _EFI_HII_GIBT_EXT4_BLOCK {  
-     EFI_HII_GLYPH_BLOCK   Header;  
-     UINT8                 BlockType2;  
-     UINT32                Length;  
-   }   EFI_HII_GIBT_EXT4_BLOCK;  
+   typedef struct _EFI_HII_GIBT_EXT2_BLOCK {
+     EFI_HII_GLYPH_BLOCK   Header;
+     UINT8                 BlockType2;
+     UINT16                Length;
+   }   EFI_HII_GIBT_EXT2_BLOCK;
+
+   typedef struct _EFI_HII_GIBT_EXT4_BLOCK {
+     EFI_HII_GLYPH_BLOCK   Header;
+     UINT8                 BlockType2;
+     UINT32                Length;
+   }   EFI_HII_GIBT_EXT4_BLOCK;
 
 
 **Members**
@@ -3360,7 +3331,7 @@ Length
   Size of the glyph block, in bytes.
 
 BlockType2
-  Indicates the type of extended block. Currently all extended block types are reserved for future expansion.  
+  Indicates the type of extended block. Currently all extended block types are reserved for future expansion.
 
 
 **Description**
@@ -3382,7 +3353,7 @@ Provide the bitmap for a single glyph.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_GIBT_GLYPH_BLOCK {
      EFI_HII_GLYPH_BLOCK             Header;
      EFI_HII_GLYPH_INFO              Cell;
@@ -3402,7 +3373,7 @@ GlyphCount
   The number of glyph bitmaps.
 
 BitmapData
-  The bitmap data specifies a series of pixels, one bit per pixel, left-to-right, top-to-bottom. Each glyph bitmap only encodes the portion of the bitmap enclosed by its character-bounding box, but the entire glyph is padded out to the nearest byte. The number of bytes per bitmap can be calculated as: (( *Cell.Width + 7)/8)* \* *Cell.Height.* 
+  The bitmap data specifies a series of pixels, one bit per pixel, left-to-right, top-to-bottom. Each glyph bitmap only encodes the portion of the bitmap enclosed by its character-bounding box, but the entire glyph is padded out to the nearest byte. The number of bytes per bitmap can be calculated as: (( *Cell.Width + 7)/8)* \* *Cell.Height.*
 
 
 **Description**
@@ -3424,10 +3395,10 @@ Provide the bitmaps for multiple glyphs with the same cell information
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_GIBT_GLYPHS_BLOCK {  
-     EFI_HII_GLYPH_BLOCK            Header;  
-     EFI_HII_GLYPH_INFO             Cell;  
+
+   typedef struct _EFI_HII_GIBT_GLYPHS_BLOCK {
+     EFI_HII_GLYPH_BLOCK            Header;
+     EFI_HII_GLYPH_INFO             Cell;
      UINT16                         Count
      UINT8                          BitmapData[1];
    }   EFI_HII_GIBT_GLYPHS_BLOCK;
@@ -3442,12 +3413,12 @@ Cell
   Contains the width and height of the encoded bitmap ( *Cell.Width* and *Cell.Height*  ), the number of pixels (signed) right of the character cell origin where the left edge of the bitmap should be placed ( *Cell.OffsetX* ), the number of pixels above the character cell origin where the top edge of the bitmap should be placed ( *Cell.OffsetY* ) and the number of pixels (signed) to move right to find the origin for the next character cell ( *Cell.AdvanceX* ).
 
 BitmapData
-  The bitmap data specifies a series of pixels, one bit per pixel, left-to-right, top-to-bottom, for each glyph. Each glyph bitmap only encodes the portion of the bitmap enclosed by its character-bounding box. The number of bytes per bitmap can be calculated as: (( *Cell.Width + 7)/8)* \* *Cell.Height.* 
+  The bitmap data specifies a series of pixels, one bit per pixel, left-to-right, top-to-bottom, for each glyph. Each glyph bitmap only encodes the portion of the bitmap enclosed by its character-bounding box. The number of bytes per bitmap can be calculated as: (( *Cell.Width + 7)/8)* \* *Cell.Height.*
 
 
 **Description**
 
-Provides the bitmaps for the characters with the values *CharValueCurrent* through *CharValueCurrent* + *Count* -1 and increments *CharValueCurrent* by *Count.* These glyphs have identical cell information and the encoded bitmaps are exactly the same number of byes. 
+Provides the bitmaps for the characters with the values *CharValueCurrent* through *CharValueCurrent* + *Count* -1 and increments *CharValueCurrent* by *Count.* These glyphs have identical cell information and the encoded bitmaps are exactly the same number of byes.
 
 
 .. _efi-hii-gibt-glyph-default:
@@ -3464,12 +3435,12 @@ Provide the bitmap for a single glyph, using the default cell information.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_GIBT_GLYPH_DEFAULT_BLOCK {
      EFI_HII_GLYPH_BLOCK         Header;
      UINT8                       BitmapData[];
    }   EFI_HII_GIBT_GLYPH_DEFAULT_BLOCK;
-  
+
 
 **Members**
 
@@ -3499,11 +3470,11 @@ Provide the bitmaps for multiple glyphs with the default cell information
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_GIBT_GLYPHS_DEFAULT_BLOCK {  
-     EFI_HII_GLYPH_BLOCK            Header;  
-     UINT16                         Count;  
-     UINT8                          BitmapData [];  
+
+   typedef struct _EFI_HII_GIBT_GLYPHS_DEFAULT_BLOCK {
+     EFI_HII_GLYPH_BLOCK            Header;
+     UINT16                         Count;
+     UINT8                          BitmapData [];
    }   EFI_HII_GIBT_GLYPHS_DEFAULT_BLOCK;
 
 
@@ -3516,7 +3487,7 @@ Count
   Number of glyphs in the glyph block.
 
 BitmapData
-  The bitmap data specifies a series of pixels, one bit per pixel, left-to-right, top-to-bottom, for each glyph. Each glyph bitmap only encodes the portion of the bitmap enclosed by its character-bounding box. The number of bytes per bitmap can be calculated as: (( *Global.Cell.Width + 7)/8)* \* *Global.Cell.Height.* 
+  The bitmap data specifies a series of pixels, one bit per pixel, left-to-right, top-to-bottom, for each glyph. Each glyph bitmap only encodes the portion of the bitmap enclosed by its character-bounding box. The number of bytes per bitmap can be calculated as: (( *Global.Cell.Width + 7)/8)* \* *Global.Cell.Height.*
 
 
 **Description**
@@ -3538,17 +3509,17 @@ Increments the current character value *CharValueCurrent* by the number specifie
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_GIBT_SKIP2_BLOCK {
-     EFI_HII_GLYPH_BLOCK                Header;  
-     UINT16                             SkipCount;  
-   }   EFI_HII_GIBT_SKIP2_BLOCK;  
 
-   typedef struct _EFI_HII_GIBT_SKIP1_BLOCK {  
-     EFI_HII_GLYPH_BLOCK                Header;  
-     UINT8                              SkipCount;  
+   typedef struct _EFI_HII_GIBT_SKIP2_BLOCK {
+     EFI_HII_GLYPH_BLOCK                Header;
+     UINT16                             SkipCount;
+   }   EFI_HII_GIBT_SKIP2_BLOCK;
+
+   typedef struct _EFI_HII_GIBT_SKIP1_BLOCK {
+     EFI_HII_GLYPH_BLOCK                Header;
+     UINT8                              SkipCount;
    }   EFI_HII_GIBT_SKIP1_BLOCK;
-  
+
 
 **Members**
 
@@ -3573,7 +3544,7 @@ EFI_HII_GIBT_GLYPH_VARIABILITY
 **Related Definitions**
 
 .. code-block::
-  
+
    //************************************************************
    // EFI_HII_GIBT_GLYPH_VARIABILITY (0x14)
    //************************************************************
@@ -3604,11 +3575,11 @@ GlyphPackInBits
   | *GIBT_VARIABILITY_BLOCK_8_BIT,*
   | *GIBT_VARIABILITY_BLOCK_16_BIT,*
   | *GIBT_VARIABILITY_BLOCK_24_BIT,*
-  | *GIBT_VARIABILTY_BLOCK_32_BIT* 
-  
+  | *GIBT_VARIABILTY_BLOCK_32_BIT*
+
   ..
 
-  HII Font Ex protocol has no idea about how to decode the bitmap of glyph if the glyph is declared as *EFI_HII_GIBT_GLYPH_VARIABLITY.* The bitmap decoding is resolved in *EFI_HII_FONT_GLPHY_GENERATOR_PROTOCOL.* This field is used to determine the length of entire glyph block. 
+  HII Font Ex protocol has no idea about how to decode the bitmap of glyph if the glyph is declared as *EFI_HII_GIBT_GLYPH_VARIABLITY.* The bitmap decoding is resolved in *EFI_HII_FONT_GLPHY_GENERATOR_PROTOCOL.* This field is used to determine the length of entire glyph block.
 
 BitmapData
   The raw data of the glyph pixels. The format of the glyph pixel depends on the glyph generator. Only EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL knows how to draw the glyph.
@@ -3618,11 +3589,11 @@ BitmapData
    :width: 60%
    :name: efi-hii-gibt-glyph-variablity-glyph-drawing-processing
 
-   EFI_HII_GIBT_GLYPH_VARIABLITY Glyph Drawing Processing 
+   EFI_HII_GIBT_GLYPH_VARIABLITY Glyph Drawing Processing
 
 ..
 ..
-.. _device-path-package: 
+.. _device-path-package:
 
 Device Path Package
 ###################
@@ -3636,12 +3607,12 @@ The device path package is used to carry a device path associated with the packa
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_DEVICE_PATH_PACKAGE {  
-     EFI_HII_PACKAGE_HEADER                  Header;  
-   //EFI_DEVICE_PATH_PROTOCOL                DevicePath [];  
+
+   typedef struct _EFI_HII_DEVICE_PATH_PACKAGE {
+     EFI_HII_PACKAGE_HEADER                  Header;
+   //EFI_DEVICE_PATH_PROTOCOL                DevicePath [];
    }   EFI_HII_DEVICE_PATH_PACKAGE;
-  
+
 
 **Parameters**
 
@@ -3667,18 +3638,18 @@ The GUID package is used to carry data where the format is defined by a GUID.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_GUID_PACKAGE_HDR {  
-     EFI_HII_PACKAGE_HEADER            Header;  
-     EFI_GUID                          Guid;  
-   // Data per GUID definition may follow  
+
+   typedef struct _EFI_HII_GUID_PACKAGE_HDR {
+     EFI_HII_PACKAGE_HEADER            Header;
+     EFI_GUID                          Guid;
+   // Data per GUID definition may follow
    }   EFI_HII_GUID_PACKAGE_HDR;
 
 
 **Members**
 
 Header
-  The standard package header, where *Header.Type* = *EFI_HII_PACKAGE_TYPE_GUID.* 
+  The standard package header, where *Header.Type* = *EFI_HII_PACKAGE_TYPE_GUID.*
 
 Guid
   Identifier which describes the remaining data within the package.
@@ -3709,13 +3680,13 @@ The fixed header consists of a standard record header and then the string identi
 
 .. code-block::
 
-   typedef struct _EFI_HII_STRING_PACKAGE_HDR {  
-   EFI_HII_PACKAGE_HEADER     Header;  
-     UINT32                   HdrSize;  
-     UINT32                   StringInfoOffset;  
-     CHAR16                   LanguageWindow[16];  
-     EFI_STRING_ID            LanguageName;  
-     CHAR8                    Language [... ];  
+   typedef struct _EFI_HII_STRING_PACKAGE_HDR {
+   EFI_HII_PACKAGE_HEADER     Header;
+     UINT32                   HdrSize;
+     UINT32                   StringInfoOffset;
+     CHAR16                   LanguageWindow[16];
+     EFI_STRING_ID            LanguageName;
+     CHAR8                    Language [... ];
    }   EFI_HII_STRING_PACKAGE_HDR;
 
 
@@ -3737,8 +3708,8 @@ LanguageName
   String identifier within the current string package of the full name of the language specified by *Language*.
 
 Language
-  The null-terminated ASCII string that specifies the language of the strings in the package. The languages are described as specified by :ref:`appendix-m-formats-language-codes-and-language-code-arrays-apx-m-formats-language-codes-and-language-code-arrays`. 
- 
+  The null-terminated ASCII string that specifies the language of the strings in the package. The languages are described as specified by :ref:`appendix-m-formats-language-codes-and-language-code-arrays-apx-m-formats-language-codes-and-language-code-arrays`.
+
 
 **Related Definition**
 
@@ -3753,9 +3724,9 @@ Language
 String Information
 $$$$$$$$$$$$$$$$$$
 
-For each string identifier, the string information gives the string’s text and font. The string information is encoded as a series of blocks, each with a single byte header. The blocks must be processed in order, using the current string identifier ( *StringIdCurrent* ), which is set initially to one (1). Processing continues until an *EFI_SIBT_END* block is found. 
+For each string identifier, the string information gives the string’s text and font. The string information is encoded as a series of blocks, each with a single byte header. The blocks must be processed in order, using the current string identifier ( *StringIdCurrent* ), which is set initially to one (1). Processing continues until an *EFI_SIBT_END* block is found.
 
-The types of blocks are: string blocks, duplicate blocks, font blocks, and skip blocks. String blocks specify the text and font for the current string identifier and increment to the next string identifier. Duplicate blocks copy the text of a previous string identifier and increment to the next string identifier. Skip bocks skip string identifiers, leaving them blank.    
+The types of blocks are: string blocks, duplicate blocks, font blocks, and skip blocks. String blocks specify the text and font for the current string identifier and increment to the next string identifier. Duplicate blocks copy the text of a previous string identifier and increment to the next string identifier. Skip bocks skip string identifiers, leaving them blank.
 
 
 .. figure:: Images/HII-40.png
@@ -3767,7 +3738,7 @@ The types of blocks are: string blocks, duplicate blocks, font blocks, and skip 
 
 Each block begins with a single byte, which contains the block type.
 
-.. code-block:: 
+.. code-block::
 
    typedef struct {
      UINT8           BlockType;
@@ -3783,60 +3754,59 @@ The following table describes the different block types:
    :class: longtable
 
    * - **Name**
-     - **Value**  
-     - **Description**                 
-   * - EFI_HII_SIBT_END             
-     - 0x00   
+     - **Value**
+     - **Description**
+   * - EFI_HII_SIBT_END
+     - 0x00
      - The end of the string information.
-   * - EFI_HII_SIBT_STRING_SCSU 
-     - 0x10  
+   * - EFI_HII_SIBT_STRING_SCSU
+     - 0x10
      - Single string using default font information.
-   * - EFI_HII_SIBT_STRING_SCSU_FONT 
-     - 0x11   
-     - Single string with font information. 
-   * - EFI_HII_SIBT_STRINGS_SCSU    
-     - 0x12   
+   * - EFI_HII_SIBT_STRING_SCSU_FONT
+     - 0x11
+     - Single string with font information.
+   * - EFI_HII_SIBT_STRINGS_SCSU
+     - 0x12
      - Multiple strings using default font information.
    * - EFI_HII_SIBT_STRINGS_SCSU_FONT
-     - 0x13   
+     - 0x13
      - Multiple strings with font information.
-   * - EFI_HII_SIBT_STRING_UCS2     
-     - 0x14 
+   * - EFI_HII_SIBT_STRING_UCS2
+     - 0x14
      - Single UCS-2 string using default font information.
    * - EFI_HII_SIBT_STRING_UCS2_FONT
      - 0x15
      - Single UCS-2 string with font information
-   * - EFI_HII_SIBT_STRINGS_UCS2    
-     - 0x16   
+   * - EFI_HII_SIBT_STRINGS_UCS2
+     - 0x16
      - Multiple UCS-2 strings using default font information.
-   * - EFI_HII_SIBT_STRINGS_UCS2_FONT 
-     - 0x17   
-     - Multiple UCS-2 strings with font information.           
-   * - EFI_HII_SIBT_DUPLICATE 
-     - 0x20   
-     - Create a duplicate of an existing string.            
+   * - EFI_HII_SIBT_STRINGS_UCS2_FONT
+     - 0x17
+     - Multiple UCS-2 strings with font information.
+   * - EFI_HII_SIBT_DUPLICATE
+     - 0x20
+     - Create a duplicate of an existing string.
    * - EFI_HII_SIBT_SKIP2
-     - 0x21   
-     - Skip a certain number of string identifiers.         
+     - 0x21
+     - Skip a certain number of string identifiers.
    * - EFI_HII_SIBT_SKIP1
-     - 0x22   
-     - Skip a certain number of string identifiers.         
+     - 0x22
+     - Skip a certain number of string identifiers.
    * - EFI_HII_SIBT_EXT1
-     - 0x30   
-     - For future expansion (one byte length field)          
+     - 0x30
+     - For future expansion (one byte length field)
    * - EFI_HII_SIBT_EXT2
-     - 0x31   
-     - For future expansion (two byte length field)          
+     - 0x31
+     - For future expansion (two byte length field)
    * - EFI_HII_SIBT_EXT4
-     - 0x32   
-     - For future expansion (four byte length field)          
+     - 0x32
+     - For future expansion (four byte length field)
    * - EFI_HII_SIBT_FONT
      - 0x40
-     - Font information.           
+     - Font information.
 
 
 When processing the string blocks, each block type refers and modifies the current string identifier ( *StringIdCurrent* ).
-
 
 
 .. figure:: Images/HII-41.png
@@ -3846,8 +3816,6 @@ When processing the string blocks, each block type refers and modifies the curre
    String Block Processing: Base Processing
 
 
-
-
 .. figure:: Images/HII-42.png
    :width: 85%
    :name: string-block-processing-scsu-processing
@@ -3855,15 +3823,11 @@ When processing the string blocks, each block type refers and modifies the curre
    String Block Processing: SCSU Processing
 
 
-
-
 .. figure:: Images/HII-43.png
    :width: 85%
    :name: string-block-processing-utf-processing
 
    **String Block Processing: UTF Processing**
-
-
 
 
 .. _efi-hii-sibt-duplicate:
@@ -3880,12 +3844,12 @@ Creates a duplicate of a previously defined string.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_SIBT_DUPLICATE_BLOCK {
      EFI_HII_STRING_BLOCK               Header;
      EFI_STRING_ID                      StringId;
    }   EFI_HII_SIBT_DUPLICATE_BLOCK;
-  
+
 
 **Members**
 
@@ -3893,7 +3857,7 @@ Header
   Standard string block header, where *Header.BlockType = EFI_HII_SIBT_DUPLICATE.*
 
 StringId
-  The string identifier of a previously defined string with the exact same string text. 
+  The string identifier of a previously defined string with the exact same string text.
 
 
 **Description**
@@ -3915,11 +3879,11 @@ Marks the end of the string information.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_END_BLOCK {  
-     EFI_HII_STRING_BLOCK          Header;  
+
+   typedef struct _EFI_HII_SIBT_END_BLOCK {
+     EFI_HII_STRING_BLOCK          Header;
    }   EFI_HII_SIBT_END_BLOCK;
-  
+
 
 **Members**
 
@@ -3927,7 +3891,7 @@ Header
   Standard extended header, where *Header.Header.BlockType* = *EFI_HII_SIBT_EXT2* and *Header.BlockType2* = *EFI_HII_SIBT_FONT.*
 
 BlockType2
-  Indicates the type of extended block. See `String Information`_ for a list of all block types. 
+  Indicates the type of extended block. See `String Information`_ for a list of all block types.
 
 
 **Description**
@@ -3949,25 +3913,25 @@ Future expansion block types which have a length byte.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_EXT1_BLOCK {  
-   EFI_HII_STRING_BLOCK       Header;  
-     UINT8                    BlockType2;  
-     UINT8                    Length;  
+
+   typedef struct _EFI_HII_SIBT_EXT1_BLOCK {
+   EFI_HII_STRING_BLOCK       Header;
+     UINT8                    BlockType2;
+     UINT8                    Length;
    }   EFI_HII_SIBT_EXT1_BLOCK;
 
-   typedef struct _EFI_HII_SIBT_EXT2_BLOCK {  
-   EFI_HII_STRING_BLOCK       Header;  
-     UINT8                    BlockType2;  
-     UINT16                   Length;  
-   }   EFI_HII_SIBT_EXT2_BLOCK;  
+   typedef struct _EFI_HII_SIBT_EXT2_BLOCK {
+   EFI_HII_STRING_BLOCK       Header;
+     UINT8                    BlockType2;
+     UINT16                   Length;
+   }   EFI_HII_SIBT_EXT2_BLOCK;
 
-   typedef struct _EFI_HII_SIBT_EXT4_BLOCK {  
-   EFI_HII_STRING_BLOCK       Header;  
-     UINT8                    BlockType2;  
-     UINT32                   Length;  
+   typedef struct _EFI_HII_SIBT_EXT4_BLOCK {
+   EFI_HII_STRING_BLOCK       Header;
+     UINT8                    BlockType2;
+     UINT32                   Length;
    }   EFI_HII_SIBT_EXT4_BLOCK;
-  
+
 
 **Members**
 
@@ -3978,7 +3942,7 @@ Length
   Size of the string block, in bytes.
 
 BlockType2
-  Indicates the type of extended block. See `String Information`_ for a list of all block types. 
+  Indicates the type of extended block. See `String Information`_ for a list of all block types.
 
 
 **Description**
@@ -4000,7 +3964,7 @@ Provide information about a single font.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_SIBT_FONT_BLOCK {
      EFI_HII_SIBT_EXT2_BLOCK         Header;
      UINT8                           FontId;
@@ -4008,7 +3972,7 @@ Provide information about a single font.
      EFI_HII_FONT_STYLE              FontStyle;
      CHAR16                          FontName[...];
    } EFI_HII_SIBT_FONT_BLOCK;
-  
+
 
 **Members**
 
@@ -4023,7 +3987,7 @@ FontSize
 
 FontStyle
   Font style. Type *EFI_HII_FONT_STYLE* is defined in "Related Definitions" in *EFI_HII_FONT_PACKAGE_HDR.*
- 
+
 FontName
   Null-terminated font family name.
 
@@ -4047,13 +4011,12 @@ Skips string identifiers.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_SKIP1_BLOCK {  
-   EFI_HII_STRING_BLOCK        Header;  
-   UINT8                       SkipCount;  
+
+   typedef struct _EFI_HII_SIBT_SKIP1_BLOCK {
+   EFI_HII_STRING_BLOCK        Header;
+   UINT8                       SkipCount;
    } EFI_HII_SIBT_SKIP1_BLOCK;
-  
-  
+
 
 **Members**
 
@@ -4083,13 +4046,12 @@ Skips string ids.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_SKIP2_BLOCK {  
-     EFI_HII_STRING_BLOCK            Header;  
-     UINT16                          SkipCount;  
+
+   typedef struct _EFI_HII_SIBT_SKIP2_BLOCK {
+     EFI_HII_STRING_BLOCK            Header;
+     UINT16                          SkipCount;
    }   EFI_HII_SIBT_SKIP2_BLOCK;
-  
-  
+
 
 **Members**
 
@@ -4098,7 +4060,6 @@ Header
 
 SkipCount
   The unsigned 16-bit value to add to *StringIdCurrent.*
-
 
 
 **Description**
@@ -4120,12 +4081,12 @@ Describe a string encoded using SCSU, in the default font.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_STRING_SCSU_BLOCK {  
-     EFI_HII_STRING_BLOCK             Header;  
-     UINT8                            StringText[];  
+
+   typedef struct _EFI_HII_SIBT_STRING_SCSU_BLOCK {
+     EFI_HII_STRING_BLOCK             Header;
+     UINT8                            StringText[];
    }   EFI_HII_SIBT_STRING_SCSU_BLOCK;
-   
+
 
 **Members**
 
@@ -4133,7 +4094,7 @@ Header
   Standard header where *Header.BlockType* = *EFI_HII_SIBT_STRING_SCSU.*
 
 StringText
-  The string text is a null-terminated string, which is assigned to the string identifier *StringIdCurrent.* 
+  The string text is a null-terminated string, which is assigned to the string identifier *StringIdCurrent.*
 
 
 **Description**
@@ -4155,14 +4116,13 @@ Describe a string in the specified font.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_STRING_SCSU_FONT_BLOCK {  
-     EFI_HII_STRING_BLOCK           Header;  
-     UINT8                          FontIdentifier;  
-     UINT8                          StringText[];  
+
+   typedef struct _EFI_HII_SIBT_STRING_SCSU_FONT_BLOCK {
+     EFI_HII_STRING_BLOCK           Header;
+     UINT8                          FontIdentifier;
+     UINT8                          StringText[];
    }   EFI_HII_SIBT_STRING_SCSU_FONT_BLOCK;
-  
-  
+
 
 **Members**
 
@@ -4173,7 +4133,7 @@ FontIdentifier
   The identifier of the font to be used as the starting font for the entire string. The identifier must either be 0 for the default font or an identifier previously specified by an *EFI_HII_SIBT_FONT* block. Any string characters that deviate from this font family, size or style must provide an explicit control character. See `Common Control Codes`_ .
 
 StringText
-  The string text is a null-terminated encoded string, which is assigned to the string identifier *StringIdCurrent.* 
+  The string text is a null-terminated encoded string, which is assigned to the string identifier *StringIdCurrent.*
 
 
 **Description**
@@ -4195,13 +4155,13 @@ Describe strings in the default font.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_STRINGS_SCSU_BLOCK {  
-     EFI_HII_STRING_BLOCK        Header;  
-     UINT16                      StringCount;  
-     UINT8                       StringText[];  
+
+   typedef struct _EFI_HII_SIBT_STRINGS_SCSU_BLOCK {
+     EFI_HII_STRING_BLOCK        Header;
+     UINT16                      StringCount;
+     UINT8                       StringText[];
    }   EFI_HII_SIBT_STRINGS_SCSU_BLOCK;
-  
+
 
 **Members**
 
@@ -4212,7 +4172,7 @@ StringCount
   Number of strings in *StringText.*
 
 StringText
-  The strings, where each string is a null-terminated encoded string. 
+  The strings, where each string is a null-terminated encoded string.
 
 
 **Description**
@@ -4234,14 +4194,14 @@ Describe strings in the specified font.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_STRINGS_SCSU_FONT_BLOCK {  
-     EFI_HII_STRING_BLOCK               Header;  
-     UINT8                              FontIdentifier;  
-     UINT16                             StringCount;  
-     UINT8                              StringText[];  
-   } EFI_HII_SIBT_STRINGS_SCSU_FONT_BLOCK;  
-  
+
+   typedef struct _EFI_HII_SIBT_STRINGS_SCSU_FONT_BLOCK {
+     EFI_HII_STRING_BLOCK               Header;
+     UINT8                              FontIdentifier;
+     UINT16                             StringCount;
+     UINT8                              StringText[];
+   } EFI_HII_SIBT_STRINGS_SCSU_FONT_BLOCK;
+
 
 **Members**
 
@@ -4255,7 +4215,7 @@ FontIdentifier
   The identifier of the font to be used as the starting font for the entire string. The identifier must either be 0 for the default font or an identifier previously specified by an *EFI_HII_SIBT_FONT* block. Any string characters that deviate from this font family, size or style must provide an explicit control character. See `Common Control Codes`_.
 
 StringText
-  The strings, where each string is a null-terminated encoded string. 
+  The strings, where each string is a null-terminated encoded string.
 
 
 **Description**
@@ -4277,12 +4237,12 @@ Describe a string in the default font.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_STRING_UCS2_BLOCK {  
-     EFI_HII_STRING_BLOCK               Header;  
-     CHAR16                             StringText[];  
+
+   typedef struct _EFI_HII_SIBT_STRING_UCS2_BLOCK {
+     EFI_HII_STRING_BLOCK               Header;
+     CHAR16                             StringText[];
    }   EFI_HII_SIBT_STRING_UCS2_BLOCK;
-   
+
 
 **Members**
 
@@ -4290,7 +4250,7 @@ Header
   Standard header where *Header.BlockType* = *EFI_HII_SIBT_STRING_UCS2.*
 
 StringText
-  The string text is a null-terminated UCS-2 string, which is assigned to the string identifier *StringIdCurrent*. 
+  The string text is a null-terminated UCS-2 string, which is assigned to the string identifier *StringIdCurrent*.
 
 
 **Description**
@@ -4312,13 +4272,13 @@ Describe a string in the specified font.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_STRING_UCS2_FONT_BLOCK {  
-     EFI_HII_STRING_BLOCK           Header;  
-     UINT8                          FontIdentifier;  
-     CHAR16                         StringText[];  
+
+   typedef struct _EFI_HII_SIBT_STRING_UCS2_FONT_BLOCK {
+     EFI_HII_STRING_BLOCK           Header;
+     UINT8                          FontIdentifier;
+     CHAR16                         StringText[];
    } EFI_HII_SIBT_STRING_UCS2_FONT_BLOCK;
-  
+
 
 **Members**
 
@@ -4329,7 +4289,7 @@ FontIdentifier
   The identifier of the font to be used as the starting font for the entire string. The identifier must either be 0 for the default font or an identifier previously specified by an *EFI_HII_SIBT_FONT* block. Any string characters that deviate from this font family, size or style must provide an explicit control character. See `Common Control Codes`_ .
 
 StringText
-  The string text is a null-terminated UCS-2 string, which is assigned to the string identifier *StringIdCurrent.* 
+  The string text is a null-terminated UCS-2 string, which is assigned to the string identifier *StringIdCurrent.*
 
 
 **Description**
@@ -4351,13 +4311,13 @@ Describes strings in the default font.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_SIBT_STRINGS_UCS2_BLOCK {
      EFI_HII_STRING_BLOCK           Header;
      UINT16                         StringCount;
      CHAR16                         StringText[];
    }   EFI_HII_SIBT_STRINGS_UCS2_BLOCK;
-  
+
 
 **Members**
 
@@ -4376,7 +4336,6 @@ StringText
 This string block provides the UCS-2 encoded text for the strings in the default font with string identifiers *StringIdCurrent* to *StringIdCurrent* + *StringCount* - 1 and increments *StringIdCurrent* by *StringCount.*
 
 
-
 .. _efi-hii-sibt-strings-ucs2-font:
 
 EFI_HII_SIBT_STRINGS_UCS2_FONT
@@ -4391,14 +4350,14 @@ Describes strings in the specified font.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_SIBT_STRINGS_UCS2_FONT_BLOCK {  
-     EFI_HII_STRING_BLOCK           Header;  
-     UINT8                          FontIdentifier;  
-     UINT16                         StringCount;  
-     CHAR16                         StringText[];  
+
+   typedef struct _EFI_HII_SIBT_STRINGS_UCS2_FONT_BLOCK {
+     EFI_HII_STRING_BLOCK           Header;
+     UINT8                          FontIdentifier;
+     UINT16                         StringCount;
+     CHAR16                         StringText[];
    }   EFI_HII_SIBT_STRINGS_UCS2_FONT_BLOCK;
-  
+
 
 **Members**
 
@@ -4433,9 +4392,9 @@ Each of the following sections describes part of how string text is encoded.
 Standard Compression Scheme for Unicode (SCSU)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-The Unicode consortium provides a standard text compression algorithm, which minimizes the amount of storage required for multiple-language strings. For more information, see "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Unicode Compression Scheme". 
+The Unicode consortium provides a standard text compression algorithm, which minimizes the amount of storage required for multiple-language strings. For more information, see "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Unicode Compression Scheme".
 
-This specification extends the technique described in the following ways: 
+This specification extends the technique described in the following ways:
 
 -  The strings use the control code 0x7F to introduce the control codes described in `Common Control Codes`_ . The following byte is the control code. The character value 0x7F will be encoded as 0x01 (SQ0) 0x7F.
 -  The language information contains default static and dynamic code windows, whereas SCSU provides fixed values for these.
@@ -4468,20 +4427,19 @@ $$$$$$$$$$$$
 
 **Summary**
 
-The fixed header consists of a standard record header and the offsets of the image and palette information.   
+The fixed header consists of a standard record header and the offsets of the image and palette information.
 
 
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_IMAGE_PACKAGE_HDR {  
-     EFI_HII_PACKAGE_HEADER            Header;  
-     UINT32                            ImageInfoOffset;  
-     UINT32                            PaletteInfoOffset;  
+
+   typedef struct _EFI_HII_IMAGE_PACKAGE_HDR {
+     EFI_HII_PACKAGE_HEADER            Header;
+     UINT32                            ImageInfoOffset;
+     UINT32                            PaletteInfoOffset;
    }   EFI_HII_IMAGE_PACKAGE_HDR;
-  
-  
+
 
 **Members**
 
@@ -4500,13 +4458,12 @@ PaletteInfoOffset
 Image Information
 $$$$$$$$$$$$$$$$$
 
-For each image identifier, the image information gives the bitmap and the relevant palette. The image information is encoded as a series of blocks, each with a single byte header. The blocks must be processed in order. Each block begins with a single byte, which contains the block type.   
-
+For each image identifier, the image information gives the bitmap and the relevant palette. The image information is encoded as a series of blocks, each with a single byte header. The blocks must be processed in order. Each block begins with a single byte, which contains the block type.
 
 
 .. figure:: Images/HII-44.png
    :width: 60%
-   :name: image-information-encoded-in-blocks       
+   :name: image-information-encoded-in-blocks
 
    Image Information Encoded in Blocks
 
@@ -4518,12 +4475,12 @@ For each image identifier, the image information gives the bitmap and the releva
      UINT8                    BlockType;
      UINT8                    BlockBody[];
    }   EFI_HII_IMAGE_BLOCK;
-  
+
 
 The following table describes the different block types:
 
 .. list-table:: Block Types
-   :widths: 45 15 45 
+   :widths: 45 15 45
    :name: block-types
    :class: longtable
 
@@ -4602,13 +4559,13 @@ Marks the end of the image information.
 **Prototype**
 
 .. code-block::
-  
-   # define EFI_HII_IIBT_END 0x00  
 
-   typedef struct _EFI_HII_IIBT_END_BLOCK {  
-     EFI_HII_IMAGE_BLOCK            Header; 
+   # define EFI_HII_IIBT_END 0x00
+
+   typedef struct _EFI_HII_IIBT_END_BLOCK {
+     EFI_HII_IMAGE_BLOCK            Header;
    }   EFI_HII_IIBT_END_BLOCK;
-  
+
 
 **Members**
 
@@ -4616,7 +4573,7 @@ Header
   Standard image block header, where *Header.BlockType* = *EFI_HII_IIBT_END_BLOCK.*
 
 BlockType2
-  Indicates the type of extended block. See `String Information`_ for a list of all block types. 
+  Indicates the type of extended block. See `String Information`_ for a list of all block types.
 
 
 **Description**
@@ -4638,7 +4595,7 @@ Generic prefix for image information with a 1-byte length.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_HII_IIBT_EXT1 0x30
    typedef struct _EFI_HII_IIBT_EXT1_BLOCK {
    EFI_HII_IMAGE_BLOCK           Header;
@@ -4661,8 +4618,7 @@ Generic prefix for image information with a 1-byte length.
      UINT8                       BlockType2;
      UINT32                      Length;
    }   EFI_HII_IIBT_EXT4_BLOCK;
-  
-  
+
 
 **Members**
 
@@ -4695,21 +4651,21 @@ One bit-per-pixel graphics image with palette information.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_IIBT_IMAGE_1BIT_BASE {  
-     UINT16                         Width;  
-     UINT16                         Height;  
-     UINT8                          Data[... ];  
-   }   EFI_HII_IIBT_IMAGE_1BIT_BASE; 
 
-   #define EFI_HII_IIBT_IMAGE_1BIT 0x10  
+   typedef struct _EFI_HII_IIBT_IMAGE_1BIT_BASE {
+     UINT16                         Width;
+     UINT16                         Height;
+     UINT8                          Data[... ];
+   }   EFI_HII_IIBT_IMAGE_1BIT_BASE;
 
-   typedef struct _EFI_HII_IIBT_IMAGE_1BIT_BLOCK {  
-     EFI_HII_IMAGE_BLOCK            Header;  
-     UINT8                          PaletteIndex;  
-     EFI_HII_IIBT_IMAGE_1BIT_BASE   Bitmap;  
+   #define EFI_HII_IIBT_IMAGE_1BIT 0x10
+
+   typedef struct _EFI_HII_IIBT_IMAGE_1BIT_BLOCK {
+     EFI_HII_IMAGE_BLOCK            Header;
+     UINT8                          PaletteIndex;
+     EFI_HII_IIBT_IMAGE_1BIT_BASE   Bitmap;
    }   EFI_HII_IIBIT_IMAGE_1BIT_BLOCK;
-   
+
 
 **Members**
 
@@ -4731,7 +4687,7 @@ PaletteIndex
 
 **Description**
 
-This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the most significant bit of the first bitmap byte. An example of a *EFI_HII_IIBT_IMAGE_1BIT* structure is shown below: 
+This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the most significant bit of the first bitmap byte. An example of a *EFI_HII_IIBT_IMAGE_1BIT* structure is shown below:
 
 
 .. code-block::
@@ -4760,7 +4716,6 @@ This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* iden
    00000001b,10000000b
 
 
-
 .. _efi-hii-iibt-image-1bit-trans:
 
 EFI_HII_IIBT_IMAGE_1BIT_TRANS
@@ -4776,15 +4731,15 @@ One bit-per-pixel graphics image with palette information and transparency.
 
 
 .. code-block::
-  
+
    #define EFI_HII_IIBT_IMAGE_1BIT_TRANS 0x11
 
-   typedef struct _EFI_HII_IIBT_IMAGE_1BIT_TRANS_BLOCK {  
-     EFI_HII_IMAGE_BLOCK               Header;  
-     UINT8                             PaletteIndex;  
-     EFI_HII_IIBT_IMAGE_1BIT_BASE      Bitmap;  
+   typedef struct _EFI_HII_IIBT_IMAGE_1BIT_TRANS_BLOCK {
+     EFI_HII_IMAGE_BLOCK               Header;
+     UINT8                             PaletteIndex;
+     EFI_HII_IIBT_IMAGE_1BIT_BASE      Bitmap;
    }   EFI_HII_IIBT_IMAGE_1BIT_TRANS_BLOCK;
-   
+
 
 **Members**
 
@@ -4795,12 +4750,12 @@ PaletteIndex
   Index of the palette in the palette information.
 
 Bitmap
-  The bitmap specifies a series of pixels, one bit per pixel, left-to-right, top-to-bottom, and is padded out to the nearest byte. The number of bytes per bitmap can be calculated as: (( *Width* + 7)/8) \* *Height.* 
+  The bitmap specifies a series of pixels, one bit per pixel, left-to-right, top-to-bottom, and is padded out to the nearest byte. The number of bytes per bitmap can be calculated as: (( *Width* + 7)/8) \* *Height.*
 
 
 **Description**
 
-This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IIBT_IMAGE_1BIT_TRANS* structure is exactly the same as the *EFI_HII_IIBT_IMAGE_1BIT* structure, the difference is how the data is treated. 
+This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IIBT_IMAGE_1BIT_TRANS* structure is exactly the same as the *EFI_HII_IIBT_IMAGE_1BIT* structure, the difference is how the data is treated.
 
 The bitmap pixel value 0 is the ‘transparency’ value and will not be written to the screen. The bitmap pixel value 1 will be translated to the color specified by Palette.
 
@@ -4819,20 +4774,20 @@ A 24 bit-per-pixel graphics image.
 **Prototype**
 
 .. code-block::
-  
-   #define EFI_HII_IIBT_IMAGE_24BIT 0x16  
 
-   typedef struct _EFI_HII_IIBT_IMAGE_24BIT_BASE  
-     UINT16                           Width;  
-     UINT16                           Height;  
-     EFI_HII_RGB_PIXEL                Bitmap[... ];  
+   #define EFI_HII_IIBT_IMAGE_24BIT 0x16
+
+   typedef struct _EFI_HII_IIBT_IMAGE_24BIT_BASE
+     UINT16                           Width;
+     UINT16                           Height;
+     EFI_HII_RGB_PIXEL                Bitmap[... ];
    }   EFI_HII_IIBT_IMAGE_24BIT_BASE;
 
-   typedef struct _EFI_HII_IIBT_IMAGE_24BIT_BLOCK {  
-     EFI_HII_IMAGE_BLOCK              Header;  
-     EFI_HII_IIBT_IMAGE_24BIT_BASE    Bitmap;  
-   }   EFI_HII_IIBT_IMAGE_24BIT_BASE; 
-  
+   typedef struct _EFI_HII_IIBT_IMAGE_24BIT_BLOCK {
+     EFI_HII_IMAGE_BLOCK              Header;
+     EFI_HII_IIBT_IMAGE_24BIT_BASE    Bitmap;
+   }   EFI_HII_IIBT_IMAGE_24BIT_BASE;
+
 
 **Members**
 
@@ -4846,9 +4801,9 @@ Header
   Standard image header, where *Header.BlockType* = *EFI_HII_IIBT_IMAGE_24BIT.*
 
 Bitmap
-  The bitmap specifies a series of pixels, 24 bits per pixel, left-to-right, top-to-bottom. The number of bytes per bitmap can be calculated as: (Width \* 3) \* Height. Type *EFI_HII_RGB_PIXEL* is defined in "Related Definitions" below. 
+  The bitmap specifies a series of pixels, 24 bits per pixel, left-to-right, top-to-bottom. The number of bytes per bitmap can be calculated as: (Width \* 3) \* Height. Type *EFI_HII_RGB_PIXEL* is defined in "Related Definitions" below.
 
-.. TODO the line about width / height is wrong. Not sure how to correct. 
+.. TODO the line about width / height is wrong. Not sure how to correct.
 
 **Description**
 
@@ -4858,11 +4813,11 @@ This record assigns the 24-bit-per-pixel bitmap data to the *ImageIdCurrent* ide
 **Related Definitions**
 
 .. code-block::
-  
-   typedef struct _EFI_HII_RGB_PIXEL {  
-     UINT8     b;  
-     UINT8     g;  
-     UINT8     r;  
+
+   typedef struct _EFI_HII_RGB_PIXEL {
+     UINT8     b;
+     UINT8     g;
+     UINT8     r;
    }   EFI_HII_RGB_PIXEL;
 
 
@@ -4890,14 +4845,14 @@ A 24 bit-per-pixel graphics image with transparency.
 **Prototype**
 
 .. code-block::
-  
+
    #define _EFI_HII_IIBT_IMAGE_24BIT_TRANS 0x17
 
-   typedef struct EFI_HII_IIBT_IMAGE_24BIT_TRANS_BLOCK {  
-     EFI_HII_IMAGE_BLOCK                  Header;  
-     EFI_HII_IIBT_IMAGE_24BIT_BASE        Bitmap;  
+   typedef struct EFI_HII_IIBT_IMAGE_24BIT_TRANS_BLOCK {
+     EFI_HII_IMAGE_BLOCK                  Header;
+     EFI_HII_IIBT_IMAGE_24BIT_BASE        Bitmap;
    }   EFI_HII_IIBT_IMAGE_24BIT_TRANS_BLOCK;
-  
+
 
 **Members**
 
@@ -4915,7 +4870,7 @@ Height
 
 **Description**
 
-This record assigns the 24-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IMAGE_24BIT_TRANS* structure is exactly the same as the *EFI_HII_IMAGE_24BIT* structure, the difference is how the data is treated. 
+This record assigns the 24-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IMAGE_24BIT_TRANS* structure is exactly the same as the *EFI_HII_IMAGE_24BIT* structure, the difference is how the data is treated.
 
 The bitmap pixel value 0x00, 0x00, 0x00 is the ‘transparency’ value and will not be written to the screen. All other bitmap pixel values will be written as defined to the screen. Since the ‘transparency’ value replaces true black, for image to display black they should use the color 0x00, 0x00, 0x01 (very dark red)
 
@@ -4934,7 +4889,7 @@ Four bits-per-pixel graphics image with palette information.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_IIBT_IMAGE_4BIT_BASE {
      UINT16                         Width;
      UINT16                         Height;
@@ -4947,7 +4902,7 @@ Four bits-per-pixel graphics image with palette information.
      EFI_HII_IMAGE_BLOCK            Header;
      UINT8                          PaletteIndex;
      EFI_HII_IIBT_IMAGE_4BIT_BASE   Bitmap;
-   }   EFI_HII_IIBT_IMAGE_4BIT_BLOCK;  
+   }   EFI_HII_IIBT_IMAGE_4BIT_BLOCK;
 
 **Members**
 
@@ -4968,7 +4923,7 @@ Bitmap
 
 **Description**
 
-This record assigns the 4-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the most significant nibble of the first bitmap byte. 
+This record assigns the 4-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the most significant nibble of the first bitmap byte.
 
 
 .. _efi-hii-iibt-image-4bit-trans:
@@ -4984,16 +4939,16 @@ Four bits-per-pixel graphics image with palette information and transparency.
 
 **Prototype**
 
-.. code-block::  
-  
-   #define EFI_HII_IIBT_IMAGE_4BIT_TRANS 0x13 
+.. code-block::
 
-   typedef struct _EFI_HII_IIBT_IMAGE_4BIT_TRANS_BLOCK {  
-     EFI_HII_IMAGE_BLOCK               Header;  
-     UINT8                             PaletteIndex;  
-     EFI_HII_IIBT_IMAGE_4BIT_BASE      Bitmap;  
+   #define EFI_HII_IIBT_IMAGE_4BIT_TRANS 0x13
+
+   typedef struct _EFI_HII_IIBT_IMAGE_4BIT_TRANS_BLOCK {
+     EFI_HII_IMAGE_BLOCK               Header;
+     UINT8                             PaletteIndex;
+     EFI_HII_IIBT_IMAGE_4BIT_BASE      Bitmap;
    }   EFI_HII_IIBT_IMAGE_4BIT_TRANS_BLOCK;
-  
+
 
 **Members**
 
@@ -5004,7 +4959,7 @@ PaletteIndex
   Index of the palette in the palette information.
 
 Bitmap
-  The bitmap specifies a series of pixels, four bits per pixel, left-to-right, top-to-bottom, and is padded out to the nearest byte. The number of bytes per bitmap can be calculated as: (( *Width* + 1)/2) \* *Height.* 
+  The bitmap specifies a series of pixels, four bits per pixel, left-to-right, top-to-bottom, and is padded out to the nearest byte. The number of bytes per bitmap can be calculated as: (( *Width* + 1)/2) \* *Height.*
 
 
 **Description**
@@ -5028,21 +4983,21 @@ Eight bits-per-pixel graphics image with palette information.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_HII-IIBT_IMAGE_8BIT 0x14
 
-   typedef struct _EFI_HII-IIBT_IMAGE_8BIT_BASE {  
-     UINT16                         Width;  
-     UINT16                         Height;  
-     UINT8                          Data[... ];  
+   typedef struct _EFI_HII-IIBT_IMAGE_8BIT_BASE {
+     UINT16                         Width;
+     UINT16                         Height;
+     UINT8                          Data[... ];
    }   EFI_HII-IIBT_IMAGE_8BIT_BASE;
 
-   typedef struct _EFI_HII-IIBT_IMAGE_8BIT_BLOCK {  
-     EFI_HII-IMAGE_BLOCK            Header;  
-     UINT8                          PaletteIndex;  
-     EFI_HII-IIBT_IMAGE_8BIT_BASE   Bitmap;  
+   typedef struct _EFI_HII-IIBT_IMAGE_8BIT_BLOCK {
+     EFI_HII-IMAGE_BLOCK            Header;
+     UINT8                          PaletteIndex;
+     EFI_HII-IIBT_IMAGE_8BIT_BASE   Bitmap;
    }   EFI_HII-IIBT_IMAGE_8BIT_BLOCK;
-  
+
 
 **Members**
 
@@ -5059,7 +5014,7 @@ PaletteIndex
   Index of the palette in the palette information.
 
 Bitmap
-  The bitmap specifies a series of pixels, eight bits per pixel, left-to-right, top-to-bottom. The number of bytes per bitmap can be calculated as: *Width* * *Height*. 
+  The bitmap specifies a series of pixels, eight bits per pixel, left-to-right, top-to-bottom. The number of bytes per bitmap can be calculated as: *Width* * *Height*.
 
 
 **Description**
@@ -5075,13 +5030,13 @@ EFI_HII_IIBT_IMAGE_8BIT_TRANS
 
 **Summary**
 
-Eight bits-per-pixel graphics image with palette information and transparency.   
+Eight bits-per-pixel graphics image with palette information and transparency.
 
 
-**Prototype**   
+**Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    #define EFI_HII_IIBT_IMAGE_8BIT_TRANS 0x15
 
    typedef struct _EFI_HII_IIBT_IMAGE_8BIT_TRANS_BLOCK {
@@ -5089,7 +5044,7 @@ Eight bits-per-pixel graphics image with palette information and transparency.
      UINT8                             PaletteIndex;
      EFI_HII_IIBT_IMAGE_8BIT_BASE      Bitmap;
    }   EFI_HII_IIBT_IMAGE_8BIT_TRANS_BLOCK;
-   
+
 
 **Members**
 
@@ -5100,12 +5055,12 @@ PaletteIndex
   Index of the palette in the palette information.
 
 Bitmap
-  The bitmap specifies a series of pixels, eight bits per pixel, left-to-right, top-to-bottom. The number of bytes per bitmap can be calculated as: *Width* \* *Height.* 
+  The bitmap specifies a series of pixels, eight bits per pixel, left-to-right, top-to-bottom. The number of bytes per bitmap can be calculated as: *Width* \* *Height.*
 
 
 **Description**
 
-This record assigns the 8-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IMAGE_8BIT_TRANS* structure is exactly the same as the *EFI_HII_IMAGE_8BIT* structure, the difference is how the data is treated. 
+This record assigns the 8-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IMAGE_8BIT_TRANS* structure is exactly the same as the *EFI_HII_IMAGE_8BIT* structure, the difference is how the data is treated.
 
 The bitmap pixel value 0 is the ‘transparency’ value and will not be written to the screen. All the other bitmap pixel values will be translated to the color specified by Palette.
 
@@ -5124,14 +5079,14 @@ Assigns a new character value to a previously defined image.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_HII_IIBT_DUPLICATE 0x20
 
    typedef struct _EFI_HII_IIBT_DUPLICATE_BLOCK {
    EFI_HII_IMAGE_BLOCK           Header;
    EFI_IMAGE_ID                  ImageId;
-   } EFI_HII_IIBT_DUPLICATE_BLOCK; 
-  
+   } EFI_HII_IIBT_DUPLICATE_BLOCK;
+
 
 **Members**
 
@@ -5161,7 +5116,7 @@ A true-color bitmap is encoded with JPEG image compression.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_HII_IIBT_IMAGE_JPEG 0x18
 
    typedef struct _EFI_HII_IIBT_JPEG_BLOCK {
@@ -5201,7 +5156,7 @@ Skips image IDs.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_HII_IIBT_SKIP1 0x22
 
 
@@ -5209,7 +5164,7 @@ Skips image IDs.
      EFI_HII_IMAGE_BLOCK            Header;
      UINT8                          SkipCount;
    }   EFI_HII_IIBT_SKIP1_BLOCK;
-  
+
 
 **Members**
 
@@ -5239,14 +5194,14 @@ Skips image IDs.
 **Prototype**
 
 .. code-block::
-  
-   #define EFI_HII_IIBT_SKIP2 0x21  
 
-   typedef struct _EFI_HII_IIBT_SKIP2_BLOCK {  
-     EFI_HII_IMAGE_BLOCK         Header;  
-     UINT16                      SkipCount;  
+   #define EFI_HII_IIBT_SKIP2 0x21
+
+   typedef struct _EFI_HII_IIBT_SKIP2_BLOCK {
+     EFI_HII_IMAGE_BLOCK         Header;
+     UINT16                      SkipCount;
    }   EFI_HII_IIBT_SKIP2_BLOCK;
-  
+
 
 **Members**
 
@@ -5260,21 +5215,21 @@ SkipCount
 **Description**
 
 Increments the current image ID *ImageIdCurrent* by the number specified.
- 
+
 
 .. _efi_hii-iibt_png_block:
 
 EFI_HII_IIBT_PNG_BLOCK
 %%%%%%%%%%%%%%%%%%%%%%
 
-Add a new image block structure for *EFI_HII_IIBT_IMAGE_PNG* . This supports the PNG image format in EFI HII image database.   
+Add a new image block structure for *EFI_HII_IIBT_IMAGE_PNG* . This supports the PNG image format in EFI HII image database.
 
 
 **Related Definitions**
 
 .. code-block::
 
-  
+
    //***********************************************************
    // EFI_HII_IIBT_IMAGE_PNG(0x19)
    //***********************************************************
@@ -5305,13 +5260,13 @@ $$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-This section describes the palette information within an image package.   
+This section describes the palette information within an image package.
 
 
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_IMAGE_PALETTE_INFO_HEADER {
      UINT16 PaletteCount;
    }   EFI_HII_IMAGE_PALETTE_INFO_HEADER;
@@ -5342,7 +5297,7 @@ A single palette
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_IMAGE_PALETTE_INFO {
      UINT16                      PaletteSize;
      EFI_HII_RGB_PIXEL           PaletteValue[_];
@@ -5370,13 +5325,13 @@ A black & white 1-bit image would have the following palette structure:
 
    Palette Structure of a Black & White, One-BitImage
 
-..   
+..
 
 A 4-bit image would have the following palette structure:
 
 
 .. figure:: Images/HII-46.png
-   :width: 45% 
+   :width: 45%
    :name: palette-structure-of-a-four-bitimage
 
    Palette Structure of a Four-Bit Image
@@ -5386,12 +5341,10 @@ The image palette must only contain the palette entries specified in the bitmap.
 
 
 .. figure:: Images/HII-47.png
-   :width: 45% 
+   :width: 45%
    :name: palette-structure-of-a-four-bit-six-color-image
-  
+
    Palette Structure of a Four-Bit, Six-ColorImage
-
-
 
 
 Each palette entry specifies each unique color in the image. The above figure would be typical of light blue logo on a black background, with several shades of blue for anti-aliasing the blue logo on the black background.
@@ -5408,7 +5361,7 @@ The Forms package is used to carry forms-based encoding data.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_FORM_PACKAGE_HDR {
      EFI_HII_PACKAGE_HEADER *Header;
    //EFI_IFR_OP_HEADER *OpCodeHeader;
@@ -5422,7 +5375,7 @@ Header
   The standard package header, where Header.Type = EFI_HII_PACKAGE_FORMS.
 
 OpCodeHeader
-  The header for the first of what will be a series of op-codes associated with the forms data described in this package. The syntax of the forms can be referenced in :ref:`Forms` . 
+  The header for the first of what will be a series of op-codes associated with the forms data described in this package. The syntax of the forms can be referenced in :ref:`Forms` .
 
 
 **Description**
@@ -5445,8 +5398,7 @@ Scope. If set, this opens up a new scope. Certain objects describe attributes or
 
 The binary objects are encoded as byte stream. Every object begins with a standard header ( *EFI_IFR_OP_HEADER* ), which describes the opcode type, length and scope.
 
-The simple binary object consists of a standard header, which contains a single 8-bit opcode, a 7-bit length and a 1-bit nesting indicator. The length specifies the number of bytes in the opcode, including the header. The simple binary object may also have zero or more bytes of fixed, object-specific, data.   
-
+The simple binary object consists of a standard header, which contains a single 8-bit opcode, a 7-bit length and a 1-bit nesting indicator. The length specifies the number of bytes in the opcode, including the header. The simple binary object may also have zero or more bytes of fixed, object-specific, data.
 
 
 .. figure:: Images/HII-48.png
@@ -5454,7 +5406,6 @@ The simple binary object consists of a standard header, which contains a single 
    :name: simple-binary-object
 
    Simple Binary Object
-
 
 
 When the *Scope* bit is set, it marks the beginning of a new scope which applies to all subsequent opcodes until the matching *EFI_IFR_END* opcode is found to close the scope. Those opcodes may, in turn, open new scopes as well, creating nested scopes.
@@ -5477,17 +5428,16 @@ EFI_IFR_OP_HEADER
 Standard opcode header
 
 
-
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_IFR_OP_HEADER {
      UINT8              OpCode;
      UINT8              Length:7;
      UINT8              Scope:1;
    }   EFI_IFR_OP_HEADER;
-  
+
 
 **Members**
 
@@ -5498,29 +5448,29 @@ Length
   Defines the number of bytes in the opcode, including this header.
 
 Scope
-  If this bit is set, the opcode begins a new scope, which is ended by an *EFI_IFR_END* opcode. 
+  If this bit is set, the opcode begins a new scope, which is ended by an *EFI_IFR_END* opcode.
 
 
 **Description**
 
-Forms are represented in a binary format roughly similar to processor instructions. 
+Forms are represented in a binary format roughly similar to processor instructions.
 
-Each header contains an opcode, a length and a scope indicator. 
+Each header contains an opcode, a length and a scope indicator.
 
-If *Scope* indicator is set, the scope exists until it reaches a corresponding *EFI_IFR_END* opcode. Scopes may be nested within other scopes. 
+If *Scope* indicator is set, the scope exists until it reaches a corresponding *EFI_IFR_END* opcode. Scopes may be nested within other scopes.
 
 
 **Related Definitions**
 
 .. code-block::
-  
-   typedef UINT16 EFI_QUESTION_ID;  
-   typedef UINT16 EFI_IMAGE_ID;  
-   typedef UINT16 EFI_STRING_ID;  
-   typedef UINT16 EFI_FORM_ID;  
-   typedef UINT16 EFI_VARSTORE_ID;  
+
+   typedef UINT16 EFI_QUESTION_ID;
+   typedef UINT16 EFI_IMAGE_ID;
+   typedef UINT16 EFI_STRING_ID;
+   typedef UINT16 EFI_FORM_ID;
+   typedef UINT16 EFI_VARSTORE_ID;
    typedef UINT16 EFI_ANIMATION_ID;
-  
+
 
 .. _efi-ifr-question-header:
 
@@ -5536,18 +5486,18 @@ Standard question header.
 **Prototype**
 
 .. code-block::
-  
-   typedef struct _EFI_IFR_QUESTION_HEADER {  
-     EFI_IFR_STATEMENT_HEADER          Header;  
-     EFI_QUESTION_ID                   QuestionId;  
-     EFI_VARSTORE_ID                   VarStoreId;  
-     union {  
-       EFI_STRING_ID                   VarName;  
-       UINT16                          VarOffset;  
-     }                                 VarStoreInfo;  
-     UINT8                             Flags;  
+
+   typedef struct _EFI_IFR_QUESTION_HEADER {
+     EFI_IFR_STATEMENT_HEADER          Header;
+     EFI_QUESTION_ID                   QuestionId;
+     EFI_VARSTORE_ID                   VarStoreId;
+     union {
+       EFI_STRING_ID                   VarName;
+       UINT16                          VarOffset;
+     }                                 VarStoreInfo;
+     UINT8                             Flags;
    }   EFI_IFR_QUESTION_HEADER;
-  
+
 
 **Members**
 
@@ -5564,7 +5514,7 @@ VarStoreId
   Specifies the identifier of a previously declared variable store to use when storing the question’s value. A value of zero indicates no associated variable store.
 
 VarStoreInfo
-  If *VarStoreId* refers to Buffer Storage ( *EFI_IFR_VARSTORE* or *EFI_IFR_VARSTORE_EFI* ), then *VarStoreInfo* contains a 16-bit Buffer Storage offset ( *VarOffset* ). If *VarStoreId* refers to Name/Value Storage ( *EFI_IFR_VARSTORE_NAME_VALUE* ), then *VarStoreInfo* contains the String ID of the name ( *VarName* ) for this name/value pair. 
+  If *VarStoreId* refers to Buffer Storage ( *EFI_IFR_VARSTORE* or *EFI_IFR_VARSTORE_EFI* ), then *VarStoreInfo* contains a 16-bit Buffer Storage offset ( *VarOffset* ). If *VarStoreId* refers to Name/Value Storage ( *EFI_IFR_VARSTORE_NAME_VALUE* ), then *VarStoreInfo* contains the String ID of the name ( *VarName* ) for this name/value pair.
 
 
 **Description**
@@ -5575,7 +5525,7 @@ This is the standard header for questions.
 **Related Definitions**
 
 .. code-block::
-  
+
    //****************************************************
    // Flags values
    //****************************************************
@@ -5587,24 +5537,22 @@ This is the standard header for questions.
    #define EFI_IFR_FLAG_OPTIONS_ONLY         0x80
 
 
-
 .. list-table::
    :widths: 45 45
    :class: longtable
 
-   * - EFI_IFR_FLAG_READ_ONLY           
-     - The question is read-only         
-   * - EFI_IFR_FLAG_CALLBACK            
-     - Designates if a particular opcode is to be treated as something that will initiate a callback to a registered driver.              
+   * - EFI_IFR_FLAG_READ_ONLY
+     - The question is read-only
+   * - EFI_IFR_FLAG_CALLBACK
+     - Designates if a particular opcode is to be treated as something that will initiate a callback to a registered driver.
    * - EFI_IFR_FLAG_RESET_REQUIRED
-     - If a particular choice is modified, designates that a return flag will be activated upon exiting of the browser, which indicates that the changes that the user requested require a reset to enact.                   
+     - If a particular choice is modified, designates that a return flag will be activated upon exiting of the browser, which indicates that the changes that the user requested require a reset to enact.
    * - EFI_IFR_FLAG_REST_STYLE
-     - Designates if a question supports REST architectural style operation. This flag can be omitted if the formset class guid already contains EFI_HII_REST_STYLE_FORMSET_GUID.  
-   * - EFI_IFR_FLAG_RECONNECT_REQUIRED  
-     - If a particular choice is modified, designates that a return flag will be activated upon exiting of the formset or the browser, which indicates that the changes that the user requested require a reconnect to enact.                            
+     - Designates if a question supports REST architectural style operation. This flag can be omitted if the formset class guid already contains EFI_HII_REST_STYLE_FORMSET_GUID.
+   * - EFI_IFR_FLAG_RECONNECT_REQUIRED
+     - If a particular choice is modified, designates that a return flag will be activated upon exiting of the formset or the browser, which indicates that the changes that the user requested require a reconnect to enact.
    * - EFI_IFR_FLAG_OPTIONS_ONLY
-     - For questions with options, this indicates that only the options will be available for user choice. 
-
+     - For questions with options, this indicates that only the options will be available for user choice.
 
 
 .. _efi-ifr-statement-header:
@@ -5618,7 +5566,7 @@ EFI_IFR_STATEMENT_HEADER
 Standard statement header.
 
 
-**Prototype** 
+**Prototype**
 
 .. code-block::
 
@@ -5627,7 +5575,7 @@ Standard statement header.
      EFI_STRING_ID                          Prompt;
      EFI_STRING_ID                          Help;
    }   EFI_IFR_STATEMENT_HEADER;
-                 
+
 
 **Members**
 
@@ -5635,7 +5583,7 @@ Prompt
   The string identifier of the prompt string for this particular statement. The value 0 indicates no prompt string.
 
 Help
-  The string identifier of the help string for this particular statement. The value 0 indicates no help string. 
+  The string identifier of the help string for this particular statement. The value 0 indicates no help string.
 
 
 **Description**
@@ -5648,9 +5596,7 @@ This is the standard header for statements, including questions.
 Opcode Reference
 $$$$$$$$$$$$$$$$$
 
-This section describes each of the IFR opcode encodings in detail. The table below lists the opcodes in numeric order while the reference section lists them in alphabetic order. 
-
-
+This section describes each of the IFR opcode encodings in detail. The table below lists the opcodes in numeric order while the reference section lists them in alphabetic order.
 
 
 .. list-table:: IFR Opcodes
@@ -5982,7 +5928,7 @@ Create an action button.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_ACTION_OP 0x0C
    typedef struct _EFI_IFR_ACTION {
      EFI_IFR_OP_HEADER             Header;
@@ -5994,7 +5940,7 @@ Create an action button.
      EFI_IFR_OP_HEADER             Header;
      EFI_IFR_QUESTION_HEADER       Question;
    } _EFI_IFR_ACTION_1;
-  
+
 
 **Members**
 
@@ -6005,12 +5951,12 @@ Question
   The standard question header. See *EFI_IFR_QUESTION_HEADER* ( `EFI_IFR_QUESTION_HEADER`_ ) for more information.
 
 QuestionConfig
-  The results string which is in *<ConfigResp>* format will be processed when the button is selected by the user. 
+  The results string which is in *<ConfigResp>* format will be processed when the button is selected by the user.
 
 
 **Description**
 
-Creates an action question. When the question is selected, the configuration string specified by *QuestionConfig* will be processed. If *QuestionConfig* is 0 or is not present, then no no configuration string will be processed. This is useful when using an action button only for the callback. 
+Creates an action question. When the question is selected, the configuration string specified by *QuestionConfig* will be processed. If *QuestionConfig* is 0 or is not present, then no configuration string will be processed. This is useful when using an action button only for the callback.
 
 If the question is marked read-only (see *EFI_IFR_QUESTION_HEADER* ) then the action question cannot be selected.
 
@@ -6029,13 +5975,13 @@ Creates an image for a statement or question.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_ANIMATION_OP 0x1F
    typedef struct _EFI_IFR_ANIMATION {
      EFI_IFR_OP_HEADER        Header;
      EFI_ANIMATION_ID         Id;
    }   EFI_IFR_ANIMATION;
-   
+
 
 **Members**
 
@@ -6043,7 +5989,7 @@ Header
   Standard opcode header, where *Header.OpCode* is *EFI_IFR_ANIMATION_OP*
 
 Id
-  Animation identifier in the HII database. 
+  Animation identifier in the HII database.
 
 
 **Description**
@@ -6065,17 +6011,17 @@ Pops two unsigned integers, adds them and pushes the result.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_ADD_OP 0x3a
    typedef struct _EFI_IFR_ADD {
      EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_ADD;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *Header.OpCode* *= EFI_IFR_ADD_OP.* 
+  Standard opcode header, where *Header.OpCode* *= EFI_IFR_ADD_OP.*
 
 
 **Description**
@@ -6090,7 +6036,7 @@ This opcode performs the following actions:
 
 #. Add the left-hand value to right-hand value.
 
-#. Push the lower 64-bits of the result. Overflow is ignored.  
+#. Push the lower 64-bits of the result. Overflow is ignored.
 
 
 .. _efi-ifr-and:
@@ -6107,23 +6053,22 @@ Pops two booleans, push *TRUE* if both are *TRUE,* otherwise push *FALSE.*
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_AND_OP 0x15
    typedef struct _EFI_IFR_AND {
      EFI_IFR_OP_HEADER        Header;
    }   EFI_IFR_AND;
-  
-  
+
 
 **Members**
 
 Header
-  The standard opcode header, where *Header.OpCode* *= EFI_IFR_AND_OP.* 
+  The standard opcode header, where *Header.OpCode* *= EFI_IFR_AND_OP.*
 
 
 **Description**
 
-This opcode performs the following actions:  
+This opcode performs the following actions:
 
 #. Pop two expressions from the expressionstack.
 
@@ -6140,18 +6085,18 @@ EFI_IFR_BITWISE_AND
 
 **Summary**
 
-Pops two unsigned integers, perform bitwise AND and push the result.   
+Pops two unsigned integers, perform bitwise AND and push the result.
 
 
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_BITWISE_AND_OP 0x35
    typedef struct _EFI_IFR_BITWISE_AND {
      EFI_IFR_OP_HEADER                Header;
    }   EFI_IFR_BITWISE_AND;
-  
+
 
 **Members**
 
@@ -6171,29 +6116,29 @@ This opcode performs the following actions:
 
 #. Perform a bitwise-AND on the two values.
 
-#. Push the result. 
+#. Push the result.
 
 
 .. _efi-ifr-bitwise-not:
 
 EFI_IFR_BITWISE_NOT
-%%%%%%%%%%%%%%%%%%%  
+%%%%%%%%%%%%%%%%%%%
 
 
 **Summary**
 
-Pop an unsigned integer, perform a bitwise NOT and push the result.   
+Pop an unsigned integer, perform a bitwise NOT and push the result.
 
 
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_BITWISE_NOT_OP 0x37
    typedef struct _EFI_IFR_BITWISE_NOT {
      EFI_IFR_OP_HEADER                Header;
    }   EFI_IFR_BITWISE_NOT;
-   
+
 
 **Members**
 
@@ -6232,13 +6177,13 @@ Pops two unsigned integers, perform bitwise OR and push the result.
 
 .. code-block::
 
-  
+
    #define EFI_IFR_BITWISE_OR_OP 0x36
    typedef struct _EFI_IFR_BITWISE_OR {
      EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_BITWISE_OR;
-  
-  
+
+
 **Members**
 
 Header
@@ -6268,30 +6213,30 @@ EFI_IFR_CATENATE
 
 **Summary**
 
-Pops two buffers or strings, concatenates them and pushes the result.   
+Pops two buffers or strings, concatenates them and pushes the result.
 
 
 **Prototype**
 
 .. code-block::
-  
-   #define EFI_IFR_CATENATE_OP 0x5e  
-   typedef struct _EFI_IFR_CATENATE {  
-     EFI_IFR_OP_HEADER           Header;  
+
+   #define EFI_IFR_CATENATE_OP 0x5e
+   typedef struct _EFI_IFR_CATENATE {
+     EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_CATENATE;
-   
+
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_CATENATE_OP.* 
+  Standard opcode header, where *OpCode* is *EFI_IFR_CATENATE_OP.*
 
 
 **Description**
 
 This opcode performs the following actions:
 
-#. Pop two expressions from the expressionstack. The first expression popped is the left value and the second value popped is the *right* value. 
+#. Pop two expressions from the expressionstack. The first expression popped is the left value and the second value popped is the *right* value.
 
 #.  If the left or right values cannot be evaluated as a string or a buffer, push Undefined. If the left or right values are of different types, then push Undefined.
 
@@ -6323,7 +6268,7 @@ Creates a boolean checkbox.
      UINT8                       Flags;
    }   EFI_IFR_CHECKBOX;
 
-  
+
 **Members**
 
 Header
@@ -6333,16 +6278,16 @@ Question
   The standard question header. See *EFI_IFR_QUESTION_HEADER* ( `EFI_IFR_QUESTION_HEADER`_ ) for more information.
 
 Flags
-  Flags that describe the behavior of the question. All undefined bits should be zero. See *EFI_IFR_CHECKBOX_x* in "Related Definitions" for more information. 
+  Flags that describe the behavior of the question. All undefined bits should be zero. See *EFI_IFR_CHECKBOX_x* in "Related Definitions" for more information.
 
 
 **Description**
 
-Creates a Boolean checkbox question and adds it to the current form. The checkbox has two values: *FALSE* if the box is not checked and *TRUE* if it is. 
+Creates a Boolean checkbox question and adds it to the current form. The checkbox has two values: *FALSE* if the box is not checked and *TRUE* if it is.
 
-There are three ways to specify defaults for this question: the *Flags* field (lowest priority), one or more nested *EFI_IFR_ONE_OF_OPTION,* or nested *EFI_IFR_DEFAULT* (highest priority). 
+There are three ways to specify defaults for this question: the *Flags* field (lowest priority), one or more nested *EFI_IFR_ONE_OF_OPTION,* or nested *EFI_IFR_DEFAULT* (highest priority).
 
-An image may be associated with the question using a nested *EFI_IFR_IMAGE.* An animation may be associated with the option using a nested *EFI_IFR_ANIMATION.*   
+An image may be associated with the question using a nested *EFI_IFR_IMAGE.* An animation may be associated with the option using a nested *EFI_IFR_ANIMATION.*
 
 
 **Related Definitions**
@@ -6351,7 +6296,7 @@ An image may be associated with the question using a nested *EFI_IFR_IMAGE.* An 
 
    #define EFI_IFR_CHECKBOX_DEFAULT 0x01
    #define EFI_IFR_CHECKBOX_DEFAULT_MFG 0x02
-  
+
 
 .. _efi-ifr-conditional:
 
@@ -6361,7 +6306,7 @@ EFI_IFR_CONDITIONAL
 
 **Summary**
 
-Pops two values and a boolean, pushes one of the values depending on the boolean.   
+Pops two values and a boolean, pushes one of the values depending on the boolean.
 
 
 **Prototype**
@@ -6374,12 +6319,11 @@ Pops two values and a boolean, pushes one of the values depending on the boolean
      EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_CONDITIONAL;
 
-  
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_CONDITIONAL_OP.*  
+  Standard opcode header, where *OpCode* is *EFI_IFR_CONDITIONAL_OP.*
 
 **Description**
 
@@ -6416,8 +6360,7 @@ Create a date question.
      EFI_IFR_QUESTION_HEADER     Question;
      UINT8                       Flags;
    }   EFI_IFR_DATE;
-  
-  
+
 
 **Members**
 
@@ -6446,7 +6389,7 @@ Flags
 
 **Description**
 
-Create a Date question ( `Date`_ ) and add it to the current form. 
+Create a Date question ( `Date`_ ) and add it to the current form.
 
 There are two ways to specify defaults for this question: one or more nested *EFI_IFR_ONE_OF_OPTION* (lowest priority) or nested *EFI_IFR_DEFAULT* (highest priority). An image may be associated with the option using a nested *EFI_IFR_IMAGE* . An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*
 
@@ -6480,7 +6423,7 @@ Provides a default value for the current question
      UINT16                   DefaultId;
      UINT8                    Type;
    }   EFI_IFR_DEFAULT_2;
-  
+
 
 **Members**
 
@@ -6494,7 +6437,7 @@ Type
   The type of data in the Value field. See *EFI_IFR_TYPE_x* in *EFI_IFR_ONE_OF_OPTION.*
 
 Value
-  The default value. The actual size of this field depends on *Type.* If *Type* is *EFI_IFR_TYPE_OTHER,* then the default value is provided by a nested *EFI_IFR_VALUE.* 
+  The default value. The actual size of this field depends on *Type.* If *Type* is *EFI_IFR_TYPE_OTHER,* then the default value is provided by a nested *EFI_IFR_VALUE.*
 
 
 **Description**
@@ -6524,7 +6467,7 @@ Provides a declaration for the type of default values that a question can be ass
      EFI_STRING_ID                  DefaultName;
      UINT16                         DefaultId;
    }   EFI_IFR_DEFAULTSTORE;
-  
+
 
 **Members**
 
@@ -6564,17 +6507,17 @@ Disable all nested questions and expressions if the expression evaluates to *TRU
    typedef struct _EFI_IFR_DISABLE_IF {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_DISABLE_IF;
- 
+
 
 **Members**
 
 Header
-  The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_DISABLE_IF_OP.* 
+  The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_DISABLE_IF_OP.*
 
 
 **Description**
 
-All nested statements, questions, options or expressions will not be processed if the expression appearing as the first nested object evaluates to **TRUE**. If the expression consists of more than a single opcode, then the first opcode in the expression must have the Scope bit set and the expression must end with *EFI_IFR_END.* 
+All nested statements, questions, options or expressions will not be processed if the expression appearing as the first nested object evaluates to **TRUE**. If the expression consists of more than a single opcode, then the first opcode in the expression must have the Scope bit set and the expression must end with *EFI_IFR_END.*
 
 When this opcode appears under a form set, the expression must only rely on constants. When this opcode appears under a form, the expression may rely on question values in the same form which are not inside of an *EFI_DISABLE_IF* expression.
 
@@ -6598,8 +6541,7 @@ Pops two unsigned integers, divide one by the other and pushes the result.
    typedef struct _EFI_IFR_DIVIDE {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_DIVIDE;
-  
-  
+
 
 **Members**
 
@@ -6636,11 +6578,11 @@ Duplicate the top value on the expression stack.
 .. code-block::
 
 
-   #define EFI_IFR_DUP_OP 0x57  
-   typedef struct _EFI_IFR_DUP {  
-     EFI_IFR_OP_HEADER        Header;  
+   #define EFI_IFR_DUP_OP 0x57
+   typedef struct _EFI_IFR_DUP {
+     EFI_IFR_OP_HEADER        Header;
    }   EFI_IFR_DUP;
-   
+
 
 **Members**
 
@@ -6674,12 +6616,12 @@ End of the current scope.
    typedef struct _EFI_IFR_END {
      EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_END;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_END_OP.* 
+  Standard opcode header, where *OpCode* is *EFI_IFR_END_OP.*
 
 
 **Description**
@@ -6695,18 +6637,18 @@ EFI_IFR_EQUAL
 
 **Summary**
 
-Pop two values, compare and push *TRUE* if equal, *FALSE* if not.   
+Pop two values, compare and push *TRUE* if equal, *FALSE* if not.
 
 
 **Prototype**
-   
+
 .. code-block::
 
    #define EFI_IFR_EQUAL_OP 0x2f
    typedef struct _EFI_IFR_EQUAL {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_EQUAL;
-  
+
 
 **Members**
 
@@ -6726,7 +6668,7 @@ The opcode performs the following actions:
 
 #. Compare the two values. Strings are compared    lexicographically.
 
-#. If the two values are equal then push *TRUE* on the    expression stack. If they are not equal, push *FALSE* . 
+#. If the two values are equal then push *TRUE* on the    expression stack. If they are not equal, push *FALSE* .
 
 
 .. _efi-ifr-eq-id-id:
@@ -6749,7 +6691,7 @@ EFI_IFR_EQ_ID_ID
      EFI_QUESTION_ID                QuestionId1;
      EFI_QUESTION_ID                QuestionId2;
    }   EFI_IFR_EQ_ID_ID;
-  
+
 
 **Members**
 
@@ -6757,7 +6699,7 @@ Header
   Standard opcode header, where *OpCode* is *EFI_IFR_EQ_ID_ID_OP.*
 
 QuestionId1,
-  *QuestionId2* Specifies the identifier of the questions whose values will be compared. 
+  *QuestionId2* Specifies the identifier of the questions whose values will be compared.
 
 
 **Description**
@@ -6801,7 +6743,7 @@ ListLength
   Number of entries in *ValueList.*
 
 ValueList
-  Zero or more unsigned integer values to compare against. 
+  Zero or more unsigned integer values to compare against.
 
 
 **Description**
@@ -6830,7 +6772,7 @@ Push **TRUE** if a question’s value is equal to a 16-bit unsigned integer, oth
      EFI_QUESTION_ID QuestionId;
      UINT16 Value;
    }   EFI_IFR_EQ_ID_VAL;
-  
+
 
 **Members**
 
@@ -6863,11 +6805,11 @@ Push a **FALSE** on to the expression stack.
 
 .. code-block::
 
-   #define EFI_IFR_FALSE_OP 0x47  
-   typedef struct _EFI_IFR_FALSE {  
-     EFI_IFR_OP_HEADER           Header;  
+   #define EFI_IFR_FALSE_OP 0x47
+   typedef struct _EFI_IFR_FALSE {
+     EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_FALSE;
-  
+
 
 **Members**
 
@@ -6891,17 +6833,16 @@ EFI_IFR_FIND
 Pop two strings and an unsigned integer, find one string in the other and the index where found.
 
 
-
 **Prototype**
 
 .. code-block::
 
-   #define EFI_IFR_FIND_OP 0x4c  
-   typedef struct _EFI_IFR_FIND {  
-     EFI_IFR_OP_HEADER     Header;  
-     UINT8                 Format;  
+   #define EFI_IFR_FIND_OP 0x4c
+   typedef struct _EFI_IFR_FIND {
+     EFI_IFR_OP_HEADER     Header;
+     UINT8                 Format;
    }   EFI_IFR_FIND;
-  
+
 
 **Members**
 
@@ -6915,8 +6856,8 @@ Format
 **Related Definitions**
 
 .. code-block::
-  
-   #define EFI_IFR_FF_CASE_SENSITIVE      0x00  
+
+   #define EFI_IFR_FF_CASE_SENSITIVE      0x00
    #define EFI_IFR_FF_CASE_INSENSITIVE    0x01
 
 
@@ -6956,7 +6897,7 @@ Creates a form.
      EFI_FORM_ID              FormId;
      EFI_STRING_ID            FormTitle;
    }   EFI_IFR_FORM;
-  
+
 
 **Members**
 
@@ -6989,7 +6930,7 @@ Creates a standards map form.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_FORM_MAP_OP 0x5D
    typedef struct _EFI_IFR_FORM_MAP_METHOD {
      EFI_STRING_ID                  MethodTitle;
@@ -7001,7 +6942,6 @@ Creates a standards map form.
      EFI_FORM_ID                    FormId;
      //EFI_IFR_FORM_MAP_METHOD      Methods[];
    }   EFI_IFR_FORM_MAP;
-  
 
 
 **Parameters**
@@ -7019,7 +6959,7 @@ MethodTitle
   The string identifier which provides the human-readable name of the configuration method for this standards map form.
 
 MethodIdentifier
-  Identifier which uniquely specifies the configuration methods associated with this standards map form. See "Related Definitions" for current identifiers. 
+  Identifier which uniquely specifies the configuration methods associated with this standards map form. See "Related Definitions" for current identifiers.
 
 
 **Description**
@@ -7030,14 +6970,14 @@ A standards map form describes how the configuration settings are represented fo
 **Related Definitions**
 
 .. code-block::
-  
+
    #define EFI_HII_STANDARD_FORM_GUID \
        { 0x3bd2f4ec, 0xe524, 0x46e4, \
        { 0xa9, 0xd8, 0x51, 0x01, 0x17, 0x42, 0x55, 0x62 } }
-  
+
 
 An *EFI_IFR_FORM_MAP* where the method identifier is *EFI_HII_STANDARD_FORM_GUID* is semantically identical to a normal *EFI_IFR_FORM.*
-  
+
 
 .. _efi-ifr-form-set:
 
@@ -7084,8 +7024,7 @@ Flags
   Flags which describe additional features of the form set. Bits 0:1 = number of members in *ClassGuid.* Bits 2:7 = Reserved. Should be set to zero.
 
 ClassGuid
-  Zero to four class identifiers. The standard class identifiers are described in *EFI_HII_FORM_BROWSER2_PROTOCOL.SendForm().* They do not need to be unique in the form set. 
-
+  Zero to four class identifiers. The standard class identifiers are described in *EFI_HII_FORM_BROWSER2_PROTOCOL.SendForm().* They do not need to be unique in the form set.
 
 
 **Description**
@@ -7139,44 +7078,44 @@ VarStoreType
 
 **Description**
 
-This operator takes the value from storage and pushes it on to the expression stack. If the value could not be retrieved from storage, then *Undefined* is pushed on to the expression stack. 
+This operator takes the value from storage and pushes it on to the expression stack. If the value could not be retrieved from storage, then *Undefined* is pushed on to the expression stack.
 
 The type of value retrieved from storage depends on the setting of *VarStoreType,* as described in the following table:
 
 
-.. list-table:: VarStoreType Descriptions 
+.. list-table:: VarStoreType Descriptions
    :widths: 45 45
    :name: varstoretype-descriptions
    :class: longtable
 
    * - **VarStoreType**
      - **Storage Description**
-   * - *EFI_IFR_TYPE_NUM_SIZE_8*  
-     - 8-bit unsigned integer  
-   * - *EFI_IFR_TYPE_NUM_SIZE_16* 
-     - 16-bit unsigned integer  
-   * - *EFI_IFR_TYPE_NUM_SIZE_32* 
-     - 32-bit unsigned integer  
-   * - *EFI_IFR_TYPE_NUM_SIZE_64* 
+   * - *EFI_IFR_TYPE_NUM_SIZE_8*
+     - 8-bit unsigned integer
+   * - *EFI_IFR_TYPE_NUM_SIZE_16*
+     - 16-bit unsigned integer
+   * - *EFI_IFR_TYPE_NUM_SIZE_32*
+     - 32-bit unsigned integer
+   * - *EFI_IFR_TYPE_NUM_SIZE_64*
      - 64-bit unsigned integer
-   * - *EFI_IFR_TYPE_BOOLEAN*     
+   * - *EFI_IFR_TYPE_BOOLEAN*
      - 8-bit boolean (0 = **FALSE**, 1 = **TRUE**)
-   * - *EFI_IFR_TYPE_TIME*        
+   * - *EFI_IFR_TYPE_TIME*
      - *EFI_HII_TIME*
-   * - *EFI_IFR_TYPE_DATE*        
+   * - *EFI_IFR_TYPE_DATE*
      - *EFI_HII_DATE*
-   * - *EFI_IFR_TYPE_STRING*      
+   * - *EFI_IFR_TYPE_STRING*
      - Null-terminated string
-   * - *EFI_IFR_TYPE_OTHER*       
+   * - *EFI_IFR_TYPE_OTHER*
      - Invalid
-   * - *EFI_IFR_TYPE_ACTION*      
+   * - *EFI_IFR_TYPE_ACTION*
      - Null-Terminated string
-   * - *EFI_IFR_TYPE_UNDEFINED*   
+   * - *EFI_IFR_TYPE_UNDEFINED*
      - Invalid
-   * - *EFI_IFR_TYPE_BUFFER*      
+   * - *EFI_IFR_TYPE_BUFFER*
      - Buffer
-   * - *EFI_IFR_TYPE_REF*         
-     - *EFI_HII_REF* 
+   * - *EFI_IFR_TYPE_REF*
+     - *EFI_HII_REF*
 
 
 .. _efi-ifr-gray-out-if:
@@ -7198,18 +7137,17 @@ Creates a group of statements or questions which are conditionally grayed-out.
    typedef struct _EFI_IFR_GRAY_OUT_IF {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_GRAY_OUT_IF;
-  
-  
+
 
 **Members**
 
 Header
-  The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_GRAY_OUT_IF_OP.* 
+  The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_GRAY_OUT_IF_OP.*
 
 
 **Description**
 
-All nested statements or questions will be grayed out (not selectable and visually distinct) if the expression appearing as the first nested object evaluates to *TRUE.* If the expression consists of more than a single opcode, then the first opcode in the expression must have the Scope bit set and the expression must end with *EFI_IFR_END.* 
+All nested statements or questions will be grayed out (not selectable and visually distinct) if the expression appearing as the first nested object evaluates to *TRUE.* If the expression consists of more than a single opcode, then the first opcode in the expression must have the Scope bit set and the expression must end with *EFI_IFR_END.*
 
 Different browsers may support this option to varying degrees. For example, HTML has no similar construct so it may not support this facility.
 
@@ -7229,16 +7167,16 @@ Pop two values, compare, push *TRUE* if first is greater than or equal the secon
 
 .. code-block::
 
-   #define EFI_IFR_GREATER_EQUAL_OP 0x32  
-   typedef struct _EFI_IFR_GREATER_EQUAL {  
-     EFI_IFR_OP_HEADER                 Header;  
+   #define EFI_IFR_GREATER_EQUAL_OP 0x32
+   typedef struct _EFI_IFR_GREATER_EQUAL {
+     EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_GREATER_EQUAL;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_GREATER_EQUAL* _OP. 
+  Standard opcode header, where *OpCode* is *EFI_IFR_GREATER_EQUAL* _OP.
 
 
 **Description**
@@ -7253,7 +7191,7 @@ This opcode performs the following actions:
 
 #. Compare the two values. Strings are compared lexicographically.
 
-#. If the left-hand value is greater than or equal to the right-hand value, push *TRUE.* Otherwise push *FALSE* . 
+#. If the left-hand value is greater than or equal to the right-hand value, push *TRUE.* Otherwise push *FALSE* .
 
 
 .. _efi-ifr-greater-than:
@@ -7275,12 +7213,12 @@ Pop two values, compare, push **TRUE** if first is greater than the second, othe
    typedef struct _EFI_IFR_GREATER_THAN {
      EFI_IFR_OP_HEADER *Header;
    }   EFI_IFR_GREATER_THAN;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_GREATER_THAN* _OP 
+  Standard opcode header, where *OpCode* is *EFI_IFR_GREATER_THAN* _OP
 
 
 **Description**
@@ -7306,20 +7244,19 @@ EFI_IFR_GUID
 
 **Summary**
 
-A GUIDed operation. This op-code serves as an extensible op-code which can be defined by the Guid value to have various functionality. It should be noted that IFR browsers or scripts which cannot interpret the meaning of this GUIDed op-code will skip it. 
+A GUIDed operation. This op-code serves as an extensible op-code which can be defined by the Guid value to have various functionality. It should be noted that IFR browsers or scripts which cannot interpret the meaning of this GUIDed op-code will skip it.
 
 
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_GUID_OP 0x5F
    typedef struct _EFI_IFR_GUID {
      EFI_IFR_OP_HEADER           Header;
      EFI_GUID                    Guid;
    //Optional Data Follows
    }   EFI_IFR_GUID;
-  
 
 
 **Parameters**
@@ -7350,7 +7287,7 @@ Creates an image for a statement or question.
    typedef struct _EFI_IFR_IMAGE {
      EFI_IMAGE_ID          Id;
    }   EFI_IFR_IMAGE;
-  
+
 
 **Members**
 
@@ -7378,12 +7315,12 @@ Creates a validation expression and error message for a question.
 
 .. code-block::
 
-   #define EFI_IFR_INCONSISTENT_IF_OP 0x011  
-   typedef struct _EFI_IFR_INCONSISTENT_IF {  
-     EFI_IFR_OP_HEADER                 Header;  
-     EFI_STRING_ID                     Error;  
+   #define EFI_IFR_INCONSISTENT_IF_OP 0x011
+   typedef struct _EFI_IFR_INCONSISTENT_IF {
+     EFI_IFR_OP_HEADER                 Header;
+     EFI_STRING_ID                     Error;
    }   EFI_IFR_INCONSISTENT_IF;
-  
+
 
 **Members**
 
@@ -7391,12 +7328,12 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_INCONSISTENT_IF_OP.*
 
 Error
-  The string token reference to the string that will be used for the consistency check message. 
+  The string token reference to the string that will be used for the consistency check message.
 
 
 **Description**
 
-This tag uses a Boolean expression to allow the IFR creator to check options in a richer manner than provided by the question tags themselves. For example, this tag might be used to validate that two options are not using the same address or that the numbers that were entered align to some pattern (such as leap years and February in a date input field). The tag provides a string to be used in a error display to alert the user to the issue. Inconsistency tags will be evaluated when the user traverses from tag to tag. The user should not be allowed to submit the results of a form inconsistency. 
+This tag uses a Boolean expression to allow the IFR creator to check options in a richer manner than provided by the question tags themselves. For example, this tag might be used to validate that two options are not using the same address or that the numbers that were entered align to some pattern (such as leap years and February in a date input field). The tag provides a string to be used in a error display to alert the user to the issue. Inconsistency tags will be evaluated when the user traverses from tag to tag. The user should not be allowed to submit the results of a form inconsistency.
 
 
 .. _efi-ifr-length:
@@ -7414,16 +7351,16 @@ Pop a string or buffer, push its length.
 
 .. code-block::
 
-   #define EFI_IFR_LENGTH_OP 0x56  
-   typedef struct _EFI_IFR_LENGTH {  
-     EFI_IFR_OP_HEADER              Header;  
+   #define EFI_IFR_LENGTH_OP 0x56
+   typedef struct _EFI_IFR_LENGTH {
+     EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_LENGTH;
-  
+
 
 **Members**
 
 Header
-Standard opcode header, where *OpCode* is *EFI_IFR_LENGTH_OP.* 
+Standard opcode header, where *OpCode* is *EFI_IFR_LENGTH_OP.*
 
 
 **Description**
@@ -7436,7 +7373,7 @@ This opcode performs the following actions:
 
 #. If the value can be evaluated as a buffer, push the length of the buffer, in bytes.
 
-#. If the value can be evaluated as a string, push the length of the string, in characters. 
+#. If the value can be evaluated as a string, push the length of the string, in characters.
 
 
 .. _efi-ifr-less-equal:
@@ -7463,7 +7400,7 @@ Pop two values, compare, push *TRUE* if first is less than or equal to the secon
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_LESS_EQUAL* _OP. 
+  Standard opcode header, where *OpCode* is *EFI_IFR_LESS_EQUAL* _OP.
 
 
 **Description**
@@ -7500,12 +7437,12 @@ Pop two values, compare, push *TRUE* if the first is less than the second, other
    typedef struct _EFI_IFR_LESS_THAN {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_LESS_THAN;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_LESS_THAN* _OP. 
+  Standard opcode header, where *OpCode* is *EFI_IFR_LESS_THAN* _OP.
 
 
 **Description**
@@ -7520,7 +7457,7 @@ This opcode performs the following actions:
 
 #. Compare the two values. Strings are compared lexicographically.
 
-#. If the left-hand value is less than the right-hand value, push **TRUE.** Otherwise push **FALSE.** 
+#. If the left-hand value is less than the right-hand value, push **TRUE.** Otherwise push **FALSE.**
 
 
 .. _efi-ifr-locked:
@@ -7548,7 +7485,7 @@ Specifies that the statement or question is locked.
 
 Header
   Standard opcode header, where *Header.Opcode* is *EFI_IFR_LOCKED_OP.*
-  
+
 
 **Members**
 
@@ -7579,13 +7516,12 @@ Pops value, compares against an array of comparison values, pushes the correspon
    typedef struct _EFI_IFR_MAP {
      EFI_IFR_OP_HEADER Header;
    }   EFI_IFR_MAP;
-  
 
 
 **Parameters**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_MAP_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_MAP_OP*
 
 
 **Description**
@@ -7618,16 +7554,16 @@ Pop a source string and a pattern string, push **TRUE** if the source string mat
 
 .. code-block::
 
-   #define EFI_IFR_MATCH_OP 0x2a  
-   typedef struct _EFI_IFR_MATCH {  
-     EFI_IFR_OP_HEADER           Header;  
+   #define EFI_IFR_MATCH_OP 0x2a
+   typedef struct _EFI_IFR_MATCH {
+     EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_MATCH;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *Header.Opcode* is *EFI_IFR_MATCH_OP.* 
+  Standard opcode header, where *Header.Opcode* is *EFI_IFR_MATCH_OP.*
 
 
 **Description**
@@ -7663,23 +7599,23 @@ Pop a string or buffer and two unsigned integers, push an extracted portion of t
    typedef struct _EFI_IFR_MID {
      EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_MID;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_MID_OP.* 
+  Standard opcode header, where *OpCode* is *EFI_IFR_MID_OP.*
 
 
 **Description**
 
-#. Pop three values from the expression stack.The first value popped is the right value and the second value popped is the middle value and the last expression popped is the left value.** 
+#. Pop three values from the expression stack.The first value popped is the right value and the second value popped is the middle value and the last expression popped is the left value.**
 
 #. If the left value cannot be evaluated as a string or a buffer, push Undefined. If the middle or right value cannot be evaluated as unsigned integers, push Undefined.
 
 #. If the left value is a string, then the middle value is the 0-based index of the first character in the string to extract and the right value is the length of the string to extract. If the right value is zero or the middle value is greater than or equal the string’s length, then push an Empty string. Push the extracted string on the expression stack. If the right value would cause extraction to extend beyond the end of the string, then only the characters up to and include the last character of the string are in the pushed result.
 
-#. If the left value is a buffer, then the middle value is the 0-based index of the first byte in the buffer to extract and the right value is the length of the buffer to extract. If the right value is zero or the middle value is greater than the buffer’s length, then push an empty buffer. Push the extracted buffer on the expression stack. If the right value would cause extraction to extend beyond the end of the buffer, then only the bytes up to and include the last byte of the buffer are in the pushed result. 
+#. If the left value is a buffer, then the middle value is the 0-based index of the first byte in the buffer to extract and the right value is the length of the buffer to extract. If the right value is zero or the middle value is greater than the buffer’s length, then push an empty buffer. Push the extracted buffer on the expression stack. If the right value would cause extraction to extend beyond the end of the buffer, then only the bytes up to and include the last byte of the buffer are in the pushed result.
 
 
 .. _efi-ifr-modal-tag:
@@ -7701,7 +7637,7 @@ Specify that the current form is a modal form.
    typedef struct _EFI_IFR_MODAL_TAG {
      EFI_IFR_OP_HEADER *Header;
    }   EFI_IFR_MODAL_TAG;
-  
+
 
 **Members**
 
@@ -7727,18 +7663,18 @@ When a modal form is activated, it is also selected. A modal form is deactivated
    | —   *EFI_BROWSER_ACTION_REQUEST_EXIT*
    | —   *EFI_BROWSER_ACTION_REQUEST_FORM_SUBMIT_EXIT*
    | —   *EFI_BROWSER_ACTION_REQUEST_FORM_DISCARD_EXIT*
-   | 
+   |
 
-A modal form cannot be deactivated using other navigation behaviors, including: 
+A modal form cannot be deactivated using other navigation behaviors, including:
 
--  Navigate Forms 
+-  Navigate Forms
 
 -  Exit Browser/Discard All (except when initiated by a callback as indicated above)
 
 -  Exit Browser/Submit All (except when initiated by a callback as indicated above)
 
 -  Exit Browser/Discard All/Reset Platform (except when initiated by a callback as indicated above)
- 
+
 
 .. _efi-ifr-modulo:
 
@@ -7755,16 +7691,16 @@ Pop two unsigned integers, divide one by the other and push the remainder.
 
 .. code-block::
 
-   #define EFI_IFR_MODULO_OP 0x3e  
-   typedef struct _EFI_IFR_MODULO {  
-     EFI_IFR_OP_HEADER *Header;  
+   #define EFI_IFR_MODULO_OP 0x3e
+   typedef struct _EFI_IFR_MODULO {
+     EFI_IFR_OP_HEADER *Header;
    }   EFI_IFR_MODULO;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_MODULO* _OP. 
+  Standard opcode header, where *OpCode* is *EFI_IFR_MODULO* _OP.
 
 
 **Description**
@@ -7777,7 +7713,7 @@ This opcode performs the following actions:
 
 #. Zero-extend the values to 64-bits. Then, divide the left-hand value by the right-hand value.
 
-#.  Push the difference between the left-hand value and the product of the right-hand value and the calculated quotient. 
+#.  Push the difference between the left-hand value and the product of the right-hand value and the calculated quotient.
 
 
 .. _efi-ifr-multiply:
@@ -7800,12 +7736,11 @@ Multiply one unsigned integer by another and push the result.
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_MULTPLY;
 
-  
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_MULTIPLY_OP.* 
+  Standard opcode header, where *OpCode* is *EFI_IFR_MULTIPLY_OP.*
 
 
 **Description**
@@ -7816,7 +7751,7 @@ This opcode performs the following actions:
 
 #. If the two values do not evaluate to unsigned integers, push Undefined.
 
-#. Zero-extend the values to 64-bits. Then, multiply the right-hand value by the left-hand value. Push the lower 64-bits of the result. 
+#. Zero-extend the values to 64-bits. Then, multiply the right-hand value by the left-hand value. Push the lower 64-bits of the result.
 
 
 .. _efi-ifr-not:
@@ -7843,7 +7778,7 @@ Pop a boolean and, if **TRUE,** push **FALSE.** If **FALSE,** push **TRUE.**
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_NOT_OP.* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_NOT_OP.*
 
 
 **Description**
@@ -7876,13 +7811,12 @@ Pop two values, compare and push **TRUE** if not equal, otherwise push **FALSE.*
    typedef struct _EFI_IFR_NOT_EQUAL {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_NOT_EQUAL;
-  
+
 
 **Members**
 
 Header* Standard opcode header, where *OpCode* is
 *EFI_IFR_NOT_EQUAL_OP.*
-
 
 
 **Description**
@@ -7914,13 +7848,13 @@ Creates a validation expression and error message for a question.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_NO_SUBMIT_IF_OP 0x10
    typedef struct _EFI_IFR_NO_SUBMIT_IF {
      EFI_IFR_OP_HEADER                 Header;
      EFI_STRING_ID                     Error;
    }   EFI_IFR_NO_SUBMIT_IF;
-  
+
 
 **Members**
 
@@ -7980,14 +7914,14 @@ Creates a number question.
      } u64;
      } data;
    }   EFI_IFR_NUMERIC;
-  
+
 
 **Members**
 
 Header
   The sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_NUMERIC_OP.*
 
-Question 
+Question
   The standard question header. xxxx See `EFI_IFR_QUESTION_HEADER`_  for more information.
 
 Flags
@@ -8000,12 +7934,12 @@ MaxValue
   The maximum value to be accepted by the browser for this opcode. The size of the data field may vary from 8 to 64 bits.
 
 Step
-  Defines the amount to increment or decrement the value each time a user requests a value change. If the step value is 0, then the input mechanism for the numeric value is to be free-form and require the user to type in the actual value. The size of the data field may vary from 8 to 64 bits. 
+  Defines the amount to increment or decrement the value each time a user requests a value change. If the step value is 0, then the input mechanism for the numeric value is to be free-form and require the user to type in the actual value. The size of the data field may vary from 8 to 64 bits.
 
 
 **Description**
 
-Creates a number question on the current form, with built-in error checking and default information. The storage size depends on the *EFI_IFR_NUMERIC_SIZE* portion of the *Flags* field. 
+Creates a number question on the current form, with built-in error checking and default information. The storage size depends on the *EFI_IFR_NUMERIC_SIZE* portion of the *Flags* field.
 
 There are two ways to specify defaults for this question: one or more nested *EFI_IFR_ONE_OF_OPTION* (lowest priority) or nested *EFI_IFR_DEFAULT* (highest priority). An image may be associated with the option using a nested *EFI_IFR_IMAGE* . An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*
 
@@ -8013,7 +7947,7 @@ There are two ways to specify defaults for this question: one or more nested *EF
 **Related Definitions**
 
 .. code-block::
-  
+
    #define EFI_IFR_NUMERIC_SIZE        0x03
    #define EFI_IFR_NUMERIC_SIZE_1      0x00
    #define EFI_IFR_NUMERIC_SIZE_2      0x01
@@ -8026,9 +7960,9 @@ There are two ways to specify defaults for this question: one or more nested *EF
    #define EFI_IFR_DISPLAY_UINT_HEX    0x20
 
 
-**EFI_IFR_NUMERIC_SIZE** — Specifies the size of the numeric value, the  storage required and the size of the *MinValue,* *MaxValue* and *Step* values in  the opcode header.                           
+**EFI_IFR_NUMERIC_SIZE** — Specifies the size of the numeric value, the  storage required and the size of the *MinValue,* *MaxValue* and *Step* values in  the opcode header.
 
-**EFI_IFR_DISPLAY** — The value will be displayed in signed         decimal, unsigned decimal or unsigned hexadecimal. Input is still allowed in any form.                                       
+**EFI_IFR_DISPLAY** — The value will be displayed in signed         decimal, unsigned decimal or unsigned hexadecimal. Input is still allowed in any form.
 
 **NOTE:**   *IFR expressions do not support signed types* ( `Data Types`_ Data Types). *The value of a numeric question is treated during expression evaluation as an unsigned integer even if* EFI_IFR_DISPLAY_INT_DEC *flag is specified. However, the* EFI_IFR_DISPLAY_INT_DEC *flag is taken into consideration while validating question's current or default value against* MinValue *and* MaxValue. *When* EFI_IFR_DISPLAY_INT_DEC *flag is specified, forms processor must treat* MinValue, MaxValue, *current question value, and default question value as signed integers*.
 
@@ -8048,16 +7982,16 @@ Push a one on to the expression stack.
 
 .. code-block::
 
-   #define EFI_IFR_ONE_OP 0x53  
-   typedef struct _EFI_IFR_ONE {  
-     EFI_IFR_OP_HEADER           Header;  
+   #define EFI_IFR_ONE_OP 0x53
+   typedef struct _EFI_IFR_ONE {
+     EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_ONE;
-  
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_ONE_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_ONE_OP*
 
 
 **Description**
@@ -8079,17 +8013,17 @@ Push 0xFFFFFFFFFFFFFFFF on to the expression stack.
 **Prototype**
 
 .. code-block::
- 
+
    #define EFI_IFR_ONES_OP 0x54
    typedef struct _EFI_IFR_ONES {
      EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_ONES;
-  
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_ONES_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_ONES_OP*
 
 
 **Description**
@@ -8101,8 +8035,6 @@ Push 0xFFFFFFFFFFFFFFFF on to the expression stack.
 
 EFI_IFR_ONE_OF
 %%%%%%%%%%%%%%
-
-
 
 
 **Summary**
@@ -8145,7 +8077,7 @@ Creates a select-one-of question.
      }   u64;
      }   data;
    }   EFI_IFR_ONE_OF;
-   
+
 
 **Members**
 
@@ -8165,7 +8097,7 @@ MaxValue
   The maximum value to be accepted by the browser for this opcode. The size of the data field may vary from 8 to 64 bits, depending on the size specified in *Flags*
 
 Step
-  Defines the amount to increment or decrement the value each time a user requests a value change. If the step value is 0, then the input mechanism for the numeric value is to be free-form and require the user to type in the actual value. The size of the data field may vary from 8 to 64 bits, depending on the size specified in *Flags* 
+  Defines the amount to increment or decrement the value each time a user requests a value change. If the step value is 0, then the input mechanism for the numeric value is to be free-form and require the user to type in the actual value. The size of the data field may vary from 8 to 64 bits, depending on the size specified in *Flags*
 
 
 **Description**
@@ -8197,8 +8129,8 @@ Creates a pre-defined option for a question.
      UINT8                             Flags;
      UINT8                             Type;
      EFI_IFR_TYPE_VALUE Value;
-   }   EFI_IFR_ONE_OF_OPTION;  
-  
+   }   EFI_IFR_ONE_OF_OPTION;
+
 
 **Members**
 
@@ -8211,7 +8143,7 @@ Option
 Flags
   Specifies the flags associated with the current option. See *EFI_IFR_OPTION_x.*
 
-Type 
+Type
   Specifies the type of the option’s value. See *EFI_IFR_TYPE.*
 
 Value
@@ -8221,7 +8153,7 @@ Value
 **Related Definitions**
 
 .. code-block::
-  
+
    typedef union {
      UINT8 u8; // EFI_IFR_TYPE_NUM_SIZE_8
      UINT16 u16; // EFI_IFR_TYPE_NUM_SIZE_16
@@ -8233,7 +8165,7 @@ Value
      EFI_STRING_ID string; // EFI_IFR_TYPE_STRING,EFI_IFR_TYPE_ACTION
      EFI_HII_REF ref; // EFI_IFR_TYPE_REF
    // UINT8 buffer[]; // EFI_IFR_TYPE_BUFFER
-   } EFI_IFR_TYPE_VALUE; 
+   } EFI_IFR_TYPE_VALUE;
 
    typedef struct {
      UINT8 Hour;
@@ -8297,16 +8229,16 @@ Pop two Booleans, push **TRUE** if either is **TRUE.** Otherwise push **FALSE.**
 
 .. code-block::
 
-   #define EFI_IFR_OR_OP 0x16  
-   typedef struct _EFI_IFR_OR {  
-     EFI_IFR_OP_HEADER                 Header;  
+   #define EFI_IFR_OR_OP 0x16
+   typedef struct _EFI_IFR_OR {
+     EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_OR;
-  
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_OR* _OP. 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_OR* _OP.
 
 
 **Description**
@@ -8357,7 +8289,7 @@ Question
 MaxContainers
   The maximum number of entries for which this tag will maintain an order. This value also identifies the size of the storage associated with this tag’s ordering array.
 
-Flags 
+Flags
   A bit-mask that determines which unique settings are active for this opcode.
 
 
@@ -8365,7 +8297,7 @@ Flags
 
 Create an ordered list question in the current form. One thing to note is that valid values for the options in ordered lists should never be a 0. The value of 0 is used to determine if a particular "slot" in the array is empty. Therefore, if in the previous example 3 was followed by a 4 and then followed by a 0, the valid options to be displayed would be 3 and 4 only.
 
-An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*   
+An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*
 
 
 **Related Definitions**
@@ -8377,7 +8309,7 @@ An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An an
 
 
 These flags determine whether all entries in the list must be unique ( *EFI_IFR_UNIQUE_SET* ) and whether there can be any empty items in the ordered list ( *EFI_IFR_NO_EMPTY_SET* ).
-  
+
 
 .. _efi-ifr-password:
 
@@ -8401,7 +8333,7 @@ Creates a password question
      UINT16                        MinSize;
      UINT16                        MaxSize;
    }   EFI_IFR_PASSWORD;
-    
+
 
 **Members**
 
@@ -8415,24 +8347,23 @@ MinSize
   The minimum number of characters that can be accepted for this opcode.
 
 MaxSize
-  The maximum number of characters that can be accepted for this opcode. 
+  The maximum number of characters that can be accepted for this opcode.
 
 
 **Description**
 
 Creates a password question in the current form.
 
-An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*The password question has two modes of operation. The first is when the Header.Flags has the *EFI_IFR_FLAG_CALLBACK* bit not set. If the bit isn't set, the browser will handle all password operations itself, including string comparisons as needed. If the password question has the *EFI_IFR_FLAG_CALLBACK* bit set, then there will be a formal handshake initiated between the browser and the registered driver that would accept the callback. See the flowchart represented in  the Figures, below, for details.
+An image may be associated with the option using a nested *EFI_IFR_IMAGE.* An animation may be associated with the question using a nested *EFI_IFR_ANIMATION.*The password question has two modes of operation. The first is when the Header.Flags has the *EFI_IFR_FLAG_CALLBACK* bit not set. If the bit is not set, the browser will handle all password operations itself, including string comparisons as needed. If the password question has the *EFI_IFR_FLAG_CALLBACK* bit set, then there will be a formal handshake initiated between the browser and the registered driver that would accept the callback. See the flowchart represented in  the Figures, below, for details.
 
 (This flowchart is provided in two parts because of page formatting but should be viewed as a single continuous chart.)
 
 
 .. figure:: Images/HII-49.png
-   :name: password-flowchart-part-one  
+   :name: password-flowchart-part-one
    :width: 100%
 
    Password Flowchart (part one)
-
 
 
 .. figure:: Images/HII-50.png
@@ -8457,12 +8388,12 @@ Push a question’s value on the expression stack.
 
 .. code-block::
 
-   #define EFI_IFR_QUESTION_REF1_OP 0x40  
-   typedef struct _EFI_IFR_QUESTION_REF1 {  
-     EFI_IFR_OP_HEADER              Header;  
-     EFI_QUESTION_ID                QuestionId;  
+   #define EFI_IFR_QUESTION_REF1_OP 0x40
+   typedef struct _EFI_IFR_QUESTION_REF1 {
+     EFI_IFR_OP_HEADER              Header;
+     EFI_QUESTION_ID                QuestionId;
    }   EFI_IFR_QUESTION_REF1;
-  
+
 
 **Members**
 
@@ -8470,7 +8401,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_QUESTION_REF1_OP.*
 
 QuestionId
-  The question’s identifier, which must be unique within the form set. 
+  The question’s identifier, which must be unique within the form set.
 
 
 **Description**
@@ -8486,7 +8417,7 @@ EFI_IFR_QUESTION_REF2
 
 **Summary**
 
-Pop an integer from the expression stack, convert it to a question id, and push the question value associated with that question id onto the expression stack. 
+Pop an integer from the expression stack, convert it to a question id, and push the question value associated with that question id onto the expression stack.
 
 
 **Prototype**
@@ -8497,12 +8428,12 @@ Pop an integer from the expression stack, convert it to a question id, and push 
    typedef struct _EFI_IFR_QUESTION_REF2 {
      EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_QUESTION_REF2;
-  
+
 
 **Members**
 
 Header
-  The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_QUESTION_REF2_OP.* 
+  The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_QUESTION_REF2_OP.*
 
 
 **Description**
@@ -8516,7 +8447,7 @@ This opcode performs the following actions:
 #. Push the question value associated with that question id onto the expression stack.
 
 If the popped expression cannot be evaluated as an
-unsigned integer or the value of the unsigned integer is greater than 0xFFFF, then push Undefined onto the expression stack in step 3. If the value of the question specified by the unsigned integer, after converted to a question id, cannot be determined or the question does not exist, also push Undefined onto the expression stack in step 3. 
+unsigned integer or the value of the unsigned integer is greater than 0xFFFF, then push Undefined onto the expression stack in step 3. If the value of the question specified by the unsigned integer, after converted to a question id, cannot be determined or the question does not exist, also push Undefined onto the expression stack in step 3.
 
 
 .. _efi-ifr-question-ref3:
@@ -8549,7 +8480,7 @@ Pop an integer from the expression stack, convert it to a question id, and push 
      EFI_STRING_ID                       DevicePath;
      EFI_GUID                            Guid;
    }   EFI_IFR_QUESTION_REF3_3;
-  
+
 
 **Members**
 
@@ -8560,7 +8491,7 @@ DevicePath
   Specifies the text representation of the device path containing the form set where the question is defined. If this is not present or the value is 0 then the device path installed on the *EFI_HANDLE* which was registered with the form set containing the current question is used.
 
 Guid
-  Specifies the GUID of the form set where the question is defined. If the value is Nil or this field is not present, then the current form set is used (if *DevicePath* is 0) or the only form set attached to the device path specified by *DevicePath* is used. If the value is Nil and there is more than one form set on the specified device path, then the value Undefined will be pushed. 
+  Specifies the GUID of the form set where the question is defined. If the value is Nil or this field is not present, then the current form set is used (if *DevicePath* is 0) or the only form set attached to the device path specified by *DevicePath* is used. If the value is Nil and there is more than one form set on the specified device path, then the value Undefined will be pushed.
 
 
 **Description**
@@ -8571,9 +8502,9 @@ This opcode performs the following actions:
 
 #. Convert it to a question id
 
-#. Push the question value associated with that question id onto the expression stack. 
+#. Push the question value associated with that question id onto the expression stack.
 
-If the popped expression cannot be evaluated as an unsigned integer or the value of the unsigned integer is greater than 0xFFFF, then push Undefined onto the expression stack in step 3. If the value of the question specified by the unsigned integer, after converted to a question id, cannot be determined or the question does not exist, also push Undefined onto the expression stack in step 3. 
+If the popped expression cannot be evaluated as an unsigned integer or the value of the unsigned integer is greater than 0xFFFF, then push Undefined onto the expression stack in step 3. If the value of the question specified by the unsigned integer, after converted to a question id, cannot be determined or the question does not exist, also push Undefined onto the expression stack in step 3.
 
 This version allows question values from other forms to be referenced in expressions.
 
@@ -8591,18 +8522,17 @@ Provides a value for the current question or default.
 **Prototype**
 
 .. code-block::
- 
+
    #define EFI_IFR_READ_OP 0x2D
    typedef struct _EFI_IFR_READ {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_READ;
 
 
-
 **Parameters**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_READ_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_READ_OP*
 
 
 **Description**
@@ -8661,7 +8591,7 @@ Creates a cross-reference statement.
      EFI_IFR_OP_HEADER           Header;
      EFI_IFR_QUESTION_HEADER     Question;
    }   EFI_IFR_REF5;
-  
+
 
 **Members**
 
@@ -8669,7 +8599,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_REF_OP.*
 
 Question
-  Standard question header. xxxx See `EFI_IFR_QUESTION_HEADER`_ 
+  Standard question header. xxxx See `EFI_IFR_QUESTION_HEADER`_
 
 FormId
   The form to which this link is referring. If this is zero, then the link is on the current form. If this is missing, then the link is determined by the nested *EFI_IFR_VALUE.*
@@ -8681,7 +8611,7 @@ FormSetId
   The form set to which this link is referring. If it is all zeroes or not present, and *DevicePath* is not present, then the link is to the current form set. If it is all zeroes (or not present) and the *DevicePath* is present, then the link is to the first form set associated with the *DevicePath.*
 
 DevicePath
-  The string identifier that specifies the string containing the text representation of the device path to which the form set containing the form specified by *FormId* . If this field is not present (determined by the opcode’s length) or the value is zero, then the link refers to the current page. The format of the device path string that this field references is compatible with the Text format that is specified in the Text Device Node Reference ( :ref:`text-device-node-reference` ) 
+  The string identifier that specifies the string containing the text representation of the device path to which the form set containing the form specified by *FormId* . If this field is not present (determined by the opcode’s length) or the value is zero, then the link refers to the current page. The format of the device path string that this field references is compatible with the Text format that is specified in the Text Device Node Reference ( :ref:`text-device-node-reference` )
 
 
 **Description**
@@ -8717,7 +8647,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_REFRESH_OP.*
 
 RefreshInterval
-  Minimum number of seconds before the question value should be refreshed. A value of zero indicates the question should not be refreshed automatically. 
+  Minimum number of seconds before the question value should be refreshed. A value of zero indicates the question should not be refreshed automatically.
 
 
 **Description**
@@ -8739,13 +8669,13 @@ Mark an Question for an asynchronous refresh.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_REFRESH_ID_OP 0x62
    typedef struct _EFI_IFR_REFRESH_ID {
      EFI_IFR_OP_HEADER              Header;
      EFI_GUID                       RefreshEventGroupId;
    }   EFI_IFR_REFRESH_ID;
-  
+
 
 **Members**
 
@@ -8753,7 +8683,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_REFRESH_ID_OP.*
 
 RefreshEventGroupId
-  The GUID associated with the event group which will be used to initiate a re-evaluation of an element in a set of forms. 
+  The GUID associated with the event group which will be used to initiate a re-evaluation of an element in a set of forms.
 
 
 **Description**
@@ -8788,7 +8718,7 @@ Create a reset or submit button on the current form.
 
 .. code-block::
 
- 
+
    #define EFI_IFR_RESET_BUTTON_OP 0x0d
    typedef struct _EFI_IFR_RESET_BUTTON {
      EFI_IFR_OP_HEADER                 Header;
@@ -8797,7 +8727,7 @@ Create a reset or submit button on the current form.
    }   EFI_IFR_RESET_BUTTON;
 
    typedef UINT16 EFI_DEFAULT_ID;
-  
+
 
 **Members**
 
@@ -8808,7 +8738,7 @@ Statement
   Standard statement header, including the prompt and help text.
 
 DefaultId
-  Specifies the set of default store to use when restoring the defaults to the questions on this form. xxxx See `EFI_IFR_DEFAULTSTORE`_  for more information. 
+  Specifies the set of default store to use when restoring the defaults to the questions on this form. xxxx See `EFI_IFR_DEFAULTSTORE`_  for more information.
 
 
 **Description**
@@ -8831,12 +8761,12 @@ Create a rule for use in a form and associate it with an identifier.
 
 .. code-block::
 
-   #define EFI_IFR_RULE_OP 0x18  
-   typedef struct _EFI_IFR_RULE {  
-     EFI_IFR_OP_HEADER           Header;  
-     UINT8                       RuleId;  
+   #define EFI_IFR_RULE_OP 0x18
+   typedef struct _EFI_IFR_RULE {
+     EFI_IFR_OP_HEADER           Header;
+     UINT8                       RuleId;
    }   EFI_IFR_RULE;
-  
+
 
 **Members**
 
@@ -8844,7 +8774,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_RULE_OP.*
 
 RuleId
-  Unique identifier for the rule. There can only one rule within a form with the specified *RuleId.* If another already exists, then the form is marked as invalid. 
+  Unique identifier for the rule. There can only one rule within a form with the specified *RuleId.* If another already exists, then the form is marked as invalid.
 
 
 **Description**
@@ -8866,13 +8796,13 @@ Evaluate a form rule and push its result on the expression stack.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_RULE_REF_OP 0x3f
    typedef struct _EFI_IFR_RULE_REF {
      EFI_IFR_OP_HEADER              Header;
      UINT8                          RuleId;
    }   EFI_IFR_RULE_REF;
-  
+
 
 **Members**
 
@@ -8880,7 +8810,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_RULE_REF_OP.*
 
 RuleId
-  The rule’s identifier, which must be unique within the form. 
+  The rule’s identifier, which must be unique within the form.
 
 
 **Description**
@@ -8902,13 +8832,13 @@ Push **TRUE** if the current user profile contains the specified setup access pe
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_SECURITY_OP      0x60
    typedef struct _EFI_IFR_SECURITY {
      EFI_IFR_OP_HEADER              Header;
      EFI_GUID                       Permissions;
    }   EFI_IFR_SECURITY;
-   
+
 
 **Members**
 
@@ -8917,7 +8847,6 @@ Header
 
 Permissions
   Security permission level.
-
 
 
 **Description**
@@ -8968,7 +8897,7 @@ VarStoreInfo
   Depending on the type of variable store selected, this contains either a 16-bit Buffer Storage offset ( *VarOffset* ) or a Name/Value or EFI Variable name ( *VarName* ).
 
 VarStoreType
-  Specifies the type used for storage. The storage types *EFI_IFR_TYPE_x* are defined in *EFI_IFR_ONE_OF_OPTION.* 
+  Specifies the type used for storage. The storage types *EFI_IFR_TYPE_x* are defined in *EFI_IFR_ONE_OF_OPTION.*
 
 
 **Description**
@@ -8994,17 +8923,17 @@ Pop two unsigned integers, shift one left by the number of bits specified by the
 **Prototype**
 
 .. code-block::
-  
-   #define EFI_IFR_SHIFT_LEFT_OP 0x38  
-   typedef struct _EFI_IFR_SHIFT_LEFT {  
-     EFI_IFR_OP_HEADER                 Header;  
+
+   #define EFI_IFR_SHIFT_LEFT_OP 0x38
+   typedef struct _EFI_IFR_SHIFT_LEFT {
+     EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_SHIFT_LEFT;
 
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_SHIFT_LEFT* _OP. 
+  Standard opcode header, where *OpCode* is *EFI_IFR_SHIFT_LEFT* _OP.
 
 
 **Description**
@@ -9037,7 +8966,7 @@ Pop two unsigned integers, shift one right by the number of bits specified by th
    typedef struct _EFI_IFR_SHIFT_RIGHT {
      EFI_IFR_OP_HEADER                    Header;
    }   EFI_IFR_SHIFT_RIGHT;
-   
+
 
 **Members**
 
@@ -9070,13 +8999,13 @@ Pop two strings and an unsigned integer, find the first character from one strin
 **Prototype**
 
 .. code-block::
-  
-   #define EFI_IFR_SPAN_OP 0x59  
-   typedef struct _EFI_IFR_SPAN {  
-     EFI_IFR_OP_HEADER           Header;  
-     UINT8                       Flags;  
+
+   #define EFI_IFR_SPAN_OP 0x59
+   typedef struct _EFI_IFR_SPAN {
+     EFI_IFR_OP_HEADER           Header;
+     UINT8                       Flags;
    }   EFI_IFR_SPAN;
-   
+
 
 **Members**
 
@@ -9084,7 +9013,7 @@ Header
   The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_SPAN_OP.*
 
 Flags
-  Specifies whether to find the first matching string ( *EFI_IFR_FLAGS_FIRST_MATCHING* ) or the first non-matching string ( *EFI_IFR_FLAGS_FIRST_NON_MATCHING* ). 
+  Specifies whether to find the first matching string ( *EFI_IFR_FLAGS_FIRST_MATCHING* ) or the first non-matching string ( *EFI_IFR_FLAGS_FIRST_NON_MATCHING* ).
 
 
 **Description**
@@ -9097,17 +9026,17 @@ This opcode performs the following actions:
 
 #. The left string is the string to scan. The middle string consists of character pairs representing the low-end of a range and the high-end of a range of characters. The right unsigned integer represents the starting location for the scan.
 
-#. The operation will push the zero-based index of the first character after the right value which falls within any one of the ranges ( *EFI_IFR_FLAGS_FIRST_MATCHING* ) or falls within none of the ranges ( *EFI_IFR_FLAGS_FIRST_NON_MATCHING* ).     
+#. The operation will push the zero-based index of the first character after the right value which falls within any one of the ranges ( *EFI_IFR_FLAGS_FIRST_MATCHING* ) or falls within none of the ranges ( *EFI_IFR_FLAGS_FIRST_NON_MATCHING* ).
 
 
 **Related Definitions**
-   
+
 .. code-block::
-  
+
    #define EFI_IFR_FLAGS_FIRST_MATCHING      0x00
 
    #define EFI_IFR_FLAGS_FIRST_NON_MATCHING  0x01
-  
+
 
 .. _efi-ifr-string:
 
@@ -9132,7 +9061,7 @@ Defines the string question.
      UINT8                          MaxSize;
      UINT8                          Flags;
    }   EFI_IFR_STRING;
-  
+
 
 **Members**
 
@@ -9149,7 +9078,7 @@ MaxSize
   The maximum number of characters that can be accepted for this opcode.
 
 Flags
-  Flags which control the string editing behavior. See "Related Definitions" below. 
+  Flags which control the string editing behavior. See "Related Definitions" below.
 
 
 **Description**
@@ -9160,15 +9089,15 @@ An image may be associated with the question using a nested *EFI_IFR_IMAGE.* An 
 
 There are two ways to specify defaults for this question: one or more nested *EFI_IFR_ONE_OF_OPTION* (lowest priority) or nested *EFI_IFR_DEFAULT* (highest priority).
 
-If *EFI_IFR_STRING_MULTI_LINE* is set, it is a hint to the Forms Browser that multi-line text can be allowed. If it is clear, then multi-line editing should not be allowed.   
+If *EFI_IFR_STRING_MULTI_LINE* is set, it is a hint to the Forms Browser that multi-line text can be allowed. If it is clear, then multi-line editing should not be allowed.
 
 
 **Related Definitions**
 
 .. code-block::
-  
+
    #define EFI_IFR_STRING_MULTI_LINE 0x01
-  
+
 
 .. _efi-ifr-string-ref1:
 
@@ -9190,7 +9119,7 @@ Push a string on the expression stack.
      EFI_IFR_OP_HEADER                Header;
      EFI_STRING_ID                    StringId;
    }   EFI_IFR_STRING_REF1;
-  
+
 
 **Members**
 
@@ -9225,7 +9154,7 @@ Pop a string identifier, push the associated string.
    typedef struct _EFI_IFR_STRING_REF2 {
      EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_STRING_REF2;
-  
+
 
 **Members**
 
@@ -9267,7 +9196,7 @@ Creates a sub-title in the current form.
      EFI_IFR_STATEMENT_HEADER       Statement;
      UINT8                          Flags;
    }   EFI_IFR_SUBTITLE;
-  
+
 
 **Members**
 
@@ -9284,15 +9213,15 @@ Subtitle strings are intended to be used by authors to separate sections of ques
 
 If *EFI_IFR_FLAGS_HORIZONTAL* is set, then this provides a hint that the nested statements or questions should be horizontally arranged. Otherwise, they are assumed to be vertically arranged.
 
-An image may be associated with the statement using a nested *EFI_IFR_IMAGE.* An animation may be associated with the statement using a nested *EFI_IFR_ANIMATION.*   
+An image may be associated with the statement using a nested *EFI_IFR_IMAGE.* An animation may be associated with the statement using a nested *EFI_IFR_ANIMATION.*
 
 
 **Related Definitions**
-   
+
 .. code-block::
-  
+
    #define EFI_IFR_FLAGS_HORIZONTAL 0x01
-  
+
 
 .. _efi-ifr-subtract:
 
@@ -9313,12 +9242,12 @@ Pop two unsigned integers, subtract one from the other, push the result.
    typedef struct _EFI_IFR_SUBTRACT {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_SUBTRACT;
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *Header.OpCode* is *EFI_IFR_SUBTRACT* _OP. 
+  Standard opcode header, where *Header.OpCode* is *EFI_IFR_SUBTRACT* _OP.
 
 
 **Description**
@@ -9333,7 +9262,7 @@ This opcode performs the following operations:
 
 #. Subtract the right-hand value from the left-hand value.
 
-#. Push the lower 64-bits of the result. 
+#. Push the lower 64-bits of the result.
 
 
 .. _efi-ifr-suppress-if:
@@ -9355,12 +9284,12 @@ Creates a group of statements or questions which are conditionally invisible.
    typedef struct _EFI_IFR_SUPPRESS_IF {
      EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_SUPPRESS_IF;
-  
+
 
 **Members**
 
 Header
-  The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_SUPPRESS_IF_OP.* 
+  The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_SUPPRESS_IF_OP.*
 
 
 **Description**
@@ -9391,7 +9320,7 @@ Creates a static text and image.
      EFI_IFR_STATEMENT_HEADER       Statement;
      EFI_STRING_ID                  TextTwo;
    }   EFI_IFR_TEXT;
-   
+
 
 **Members**
 
@@ -9402,7 +9331,7 @@ Statement
   Standard statement header.
 
 TextTwo
-  The string token reference to the secondary string for this opcode. 
+  The string token reference to the secondary string for this opcode.
 
 
 **Description**
@@ -9431,12 +9360,12 @@ Push current question’s value.
    typedef struct _EFI_IFR_THIS {
      EFI_IFR_OP_HEADER           Header;
    }   EFI_IFR_THIS;
-  
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_THIS_OP.* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_THIS_OP.*
 
 
 **Description**
@@ -9465,7 +9394,7 @@ Create a Time question.
      EFI_IFR_QUESTION_HEADER        Question;
      UINT8                          Flags;
    }   EFI_IFR_TIME;
-  
+
 
 **Members**
 
@@ -9476,19 +9405,19 @@ Question
   The standard question header. xxxx See `EFI_IFR_QUESTION_HEADER`_ for more information.
 
 Flags
-  A bit-mask that determines which unique settings are active for this opcode. 
+  A bit-mask that determines which unique settings are active for this opcode.
 
   | QF_TIME_HOUR_SUPPRESS 0x01
   | QF_TIME_MINUTE_SUPPRESS 0x02
   | QF_TIME_SECOND_SUPPRESS 0x04
   | QF_TIME_STORAGE 0x30
   |
-  
+
   For *QF_TIME_STORAGE,* there are currently three valid values:
 
   | QF_TIME_STORAGE_NORMAL 0x00
   | QF_TIME_STORAGE_TIME 0x10
-  | QF_TIME_STORAGE_WAKEUP 0x20  
+  | QF_TIME_STORAGE_WAKEUP 0x20
 
 
 **Description**
@@ -9517,13 +9446,12 @@ Pop two strings and an unsigned integer, then push the nth section of the first 
    typedef struct _EFI_IFR_TOKEN {
      EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_TOKEN;
- 
-  
+
 
 **Members**
 
 Header
-  Standard opcode header, where *OpCode* is *EFI_IFR_TOKEN_OP.* 
+  Standard opcode header, where *OpCode* is *EFI_IFR_TOKEN_OP.*
 
 
 **Description**
@@ -9560,12 +9488,12 @@ Pop a value, convert to Boolean and push the result.
    typedef struct _EFI_IFR_TO_BOOLEAN{
      EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_TO_BOOLEAN;
-  
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_TO_BOOLEAN_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_TO_BOOLEAN_OP*
 
 
 **Description**
@@ -9600,12 +9528,12 @@ Convert a string on the expression stack to lower case.
    typedef struct _EFI_IFR_TO_LOWER {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_TO_LOWER;
-   
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_TO_LOWER_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_TO_LOWER_OP*
 
 
 **Description**
@@ -9634,14 +9562,13 @@ Pop a value, convert to a string, push the result.
      UINT8                                Format;
    }   EFI_IFR_TO_STRING;
 
-  
 
 **Members**
 
 Header
   The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_TO_STRING_OP*
 
-Format 
+Format
   When converting from unsigned integers, these flags control the format:
 
   | 0 = unsigned decimal
@@ -9649,7 +9576,7 @@ Format
   | 2 = hexadecimal (lower-case alpha)
   | 3 = hexadecimal (upper-case alpha)
   |
-  
+
   When converting from a buffer, these flags control the format:
 
   | 0 = ASCII
@@ -9667,7 +9594,7 @@ string, push Undefined.
 
 #. Convert the value to a string. When converting from an unsigned integer, the number will be converted to a unsigned decimal string (Format = 0), signed decimal string (Format = 1) or a hexadecimal string (Format = 2 or 3).
 
-When converting from a boolean, the boolean will be converted to "True" (True) or "False" (False). When converting from a buffer, each 8-bit (Format = 0) or 16-bit (Format = 8) value will be converted into a character and appended to the string, up until the end of the buffer or a NULL character. 4. Push the result. 
+When converting from a boolean, the boolean will be converted to "True" (True) or "False" (False). When converting from a buffer, each 8-bit (Format = 0) or 16-bit (Format = 8) value will be converted into a character and appended to the string, up until the end of the buffer or a NULL character. 4. Push the result.
 
 
 .. _efi-ifr-to-uint:
@@ -9689,7 +9616,7 @@ Pop a value, convert to an unsigned integer, push the result.
    typedef struct _EFI_IFR_TO_UINT {
      EFI_IFR_OP_HEADER                 Header;
    }   EFI_IFR_TO_UINT;
-   
+
 
 **Members**
 
@@ -9706,7 +9633,7 @@ Header
 #. Convert the value to an unsigned integer. When converting from a boolean, if **TRUE**, push 1 and if **FALSE**, push 0. When converting from a string, whitespace is skipped. The prefix ‘0x’ or ‘0X’ indicates to convert from a hexadecimal string while the prefix ‘-‘ indicates conversion from a signed integer string. When converting from a buffer, if the buffer is greater than 8 bytes in length, push Undefined. Otherwise, zero-extend the contents of the buffer to 64-bits.
 
 #. Push the result.
- 
+
 
 .. _efi-ifr-to-upper:
 
@@ -9727,7 +9654,7 @@ Convert a string on the expression stack to upper case.
    typedef struct _EFI_IFR_TO_UPPER {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_TO_UPPER;
-  
+
 
 **Members**
 
@@ -9759,12 +9686,12 @@ Push a TRUE on to the expression stack.
    typedef struct _EFI_IFR_TRUE {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_TRUE;
-   
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_TRUE_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_TRUE_OP*
 
 
 **Description**
@@ -9787,7 +9714,7 @@ Push an unsigned integer on to the expression stack.
 
 .. code-block::
 
-  
+
    #define EFI_IFR_UINT8_OP 0x42
    typedef struct _EFI_IFR_UINT8 {
      EFI_IFR_OP_HEADER           Header;
@@ -9822,7 +9749,6 @@ Value
   The unsigned integer.
 
 
-
 **Description**
 
 Push the specified unsigned integer, zero-extended to 64-bits, on to the expression stack.
@@ -9842,10 +9768,10 @@ Push an Undefined to the expression stack.
 **Prototype**
 
 .. code-block::
-  
-   #define EFI_IFR_UNDEFINED_OP 0x55  
-   typedef struct _EFI_IFR_UNDEFINED {  
-    EFI_IFR_OP_HEADER               Header;  
+
+   #define EFI_IFR_UNDEFINED_OP 0x55
+   typedef struct _EFI_IFR_UNDEFINED {
+    EFI_IFR_OP_HEADER               Header;
    }   EFI_IFR_UNDEFINED;
 
 
@@ -9879,12 +9805,12 @@ Provides a value for the current question or default.
    typedef struct _EFI_IFR_VALUE {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_VALUE;
- 
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_VALUE_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_VALUE_OP*
 
 
 **Description**
@@ -9908,7 +9834,7 @@ Creates a variable storage short-cut for linear buffer storage.
 **Prototype**
 
 .. code-block::
-  
+
    #define EFI_IFR_VARSTORE_OP 0x24
    typedef struct {
      EFI_IFR_OP_HEADER        Header;
@@ -9917,7 +9843,7 @@ Creates a variable storage short-cut for linear buffer storage.
      UINT16                   Size;
      //UINT8                  Name[];
    }   EFI_IFR_VARSTORE;
-  
+
 
 **Members**
 
@@ -9934,7 +9860,7 @@ Size
   The size of the variable store.
 
 Name
-  A null-terminated ASCII string that specifies the name associated with the variable store. The field is not actually included in the structure but is included here to help illustrate the encoding of the opcode. The size of the string, including the null termination, is included in the opcode's header size. 
+  A null-terminated ASCII string that specifies the name associated with the variable store. The field is not actually included in the structure but is included here to help illustrate the encoding of the opcode. The size of the string, including the null termination, is included in the opcode's header size.
 
 
 **Description**
@@ -9958,14 +9884,14 @@ Creates a variable storage short-cut for name/value storage.
 **Prototype**
 
 .. code-block::
- 
+
    #define EFI_IFR_VARSTORE_NAME_VALUE_OP 0x25
    typedef struct _EFI_IFR_VARSTORE_NAME_VALUE {
      EFI_IFR_OP_HEADER              Header;
      EFI_VARSTORE_ID                VarStoreId;
      EFI_GUID                       Guid;
    }   EFI_IFR_VARSTORE_NAME_VALUE;
- 
+
 
 **Members**
 
@@ -9976,7 +9902,7 @@ Guid
   The variable’s GUID definition. This field comprises one half of the variable name, with the other half being the human-readable aspect of the name, which is specified in the *VariableName* field in the question’s header (see *EFI_IFR_QUESTION_HEADER* ). Type *EFI_GUID* is defined in *InstallProtocolInterface()* in the UEFI Specification.
 
 VarStoreId
-  The variable store identifier, which is unique within the current form set. This field is the value that uniquely identifies this variable store definition instance from others. Question headers refer to this value to designate which is the active variable that is being used. A value of zero is invalid. 
+  The variable store identifier, which is unique within the current form set. This field is the value that uniquely identifies this variable store definition instance from others. Question headers refer to this value to designate which is the active variable that is being used. A value of zero is invalid.
 
 
 **Description**
@@ -10010,7 +9936,7 @@ Creates a variable storage short-cut for EFI variable storage.
      UINT16                         Size;
      //UINT8                        Name[];
    }   EFI_IFR_VARSTORE_EFI;
-  
+
 
 **Members**
 
@@ -10030,12 +9956,12 @@ Size
   The size of the variable store.
 
 Name
-  A null-terminated ASCII string that specifies one half of the EFI name for this variable store. The other half is specified in the *Guid* field (above). The *Name* field is not actually included in the structure but is included here to help illustrate the encoding of the opcode. The size of the string, including the null termination, is included in the opcode's header size. 
+  A null-terminated ASCII string that specifies one half of the EFI name for this variable store. The other half is specified in the *Guid* field (above). The *Name* field is not actually included in the structure but is included here to help illustrate the encoding of the opcode. The size of the string, including the null termination, is included in the opcode's header size.
 
 
 **Description**
 
-This opcode describes an EFI Variable Variable Store within a form set. The Guid and Name specified here will be used with *GetVariable()* and *SetVariable().*
+This opcode describes an EFI Variable Store within a form set. The Guid and Name specified here will be used with *GetVariable()* and *SetVariable().*
 
 -  A question can select this variable store by setting the *VarStoreId* field in its question header.
 
@@ -10064,7 +9990,7 @@ Select the device which contains the variable store.
      EFI_IFR_OP_HEADER                 Header;
      EFI_STRING_ID                     DevicePath;
    }   EFI_IFR_VARSTORE_DEVICE;
- 
+
 
 **Members**
 
@@ -10072,7 +9998,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode* = *EFI_IFR_VARSTORE_DEVICE_OP.*
 
 DevicePath
-  Specifies the string which contains the device path of the device where the variable store resides. 
+  Specifies the string which contains the device path of the device where the variable store resides.
 
 
 **Description**
@@ -10099,7 +10025,7 @@ Push the version of the UEFI specification to which the Forms Processor conforms
    typedef struct _EFI_IFR_VERSION {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_VERSION;
- 
+
 
 **Members**
 
@@ -10107,19 +10033,19 @@ Header
   The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_VERSION_OP.*
 
 
-**Description** 
+**Description**
 
-Returns the revision level of the UEFI specification with which the Forms Processor is compliant as a 16-bit unsigned integer, with the form:  
+Returns the revision level of the UEFI specification with which the Forms Processor is compliant as a 16-bit unsigned integer, with the form:
 
-|  [15:8] Major revision 
-|  [7:4] Tens digit of the minor revision 
-|  [3:0] Ones digit of the minor revision 
-| 
+|  [15:8] Major revision
+|  [7:4] Tens digit of the minor revision
+|  [3:0] Ones digit of the minor revision
+|
 |  The fields of the version have the following correlation with the revision of the UEFI system table.
 |
-|  Major revision: EFI_SYSTEM_TABLE_REVISION >> 16 
-|  Tens digit of the minor revision: (EFI_SYSTEM_TABLE_REVISION & 0xFFFF)/10 
-|  Ones digit of the minor revision: (EFI_SYSTEM_TABLE_REVISION & 0xFFFF)%10         
+|  Major revision: EFI_SYSTEM_TABLE_REVISION >> 16
+|  Tens digit of the minor revision: (EFI_SYSTEM_TABLE_REVISION & 0xFFFF)/10
+|  Ones digit of the minor revision: (EFI_SYSTEM_TABLE_REVISION & 0xFFFF)%10
 
 
 .. _efi-ifr-write:
@@ -10141,13 +10067,12 @@ Change a value for the current question.
    typedef struct _EFI_IFR_WRITE {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_WRITE;
-  
 
 
 **Parameters**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_WRITE_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_WRITE_OP*
 
 
 **Description**
@@ -10174,12 +10099,12 @@ Push a zero on to the expression stack.
    typedef struct _EFI_IFR_ZERO {
      EFI_IFR_OP_HEADER              Header;
    }   EFI_IFR_ZERO;
- 
+
 
 **Members**
 
 Header
-  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_ZERO_OP* 
+  The sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode =* *EFI_IFR_ZERO_OP*
 
 
 **Description**
@@ -10208,7 +10133,7 @@ Creates a validation expression and warning message for a question.
      EFI_STRING_ID                  Warning;
      UINT8                          TimeOut;
    }   EFI_IFR_WARNING_IF;
- 
+
 
 **Members**
 
@@ -10219,7 +10144,7 @@ Warning
   The string token reference to the string that will be used for the warning check message.
 
 TimeOut
-  The number of seconds for the warning message to be displayed before it is timed out or acknowledged by the user. A value of zero indicates that the message is displayed indefinitely until the user acknowledges it. 
+  The number of seconds for the warning message to be displayed before it is timed out or acknowledged by the user. A value of zero indicates that the message is displayed indefinitely until the user acknowledges it.
 
 
 **Description**
@@ -10247,7 +10172,7 @@ Pop a source string and a pattern string, push **TRUE** if the source string mat
      EFI_IFR_OP_HEADER           Header;
      EFI_GUID                    SyntaxType;
    }   EFI_IFR_MATCH2;
- 
+
 
 **Members**
 
@@ -10255,7 +10180,7 @@ Header
   Standard opcode header, where *Header.Opcode* is *EFI_IFR_MATCH2_OP.*
 
 SyntaxType
-  A GUID that identifies the regular expression syntax type to use for the *pattern* string. See *EFI_REGULAR_EXPRESSION_PROTOCOL* for current syntax definitions. 
+  A GUID that identifies the regular expression syntax type to use for the *pattern* string. See *EFI_REGULAR_EXPRESSION_PROTOCOL* for current syntax definitions.
 
 
 **Description**
@@ -10331,7 +10256,7 @@ The fixed header consists of a standard record header and the
    EFI_HII_ANIMATION_PACKAGE           Header;
    UINT32                              AnimationInfoOffset;
    } EFI_HII_ANIMATION_PACKAGE_HDR;
- 
+
 
 **Members**
 
@@ -10347,7 +10272,7 @@ AnimationInfoOffset
 Animation Information
 $$$$$$$$$$$$$$$$$$$$$$
 
-For each animated image identifier, the animation information gives a sequence of EFI images to display and how and when to transition to the next image. The animation information is encoded as a series of blocks, with each block prefixed by a single byte header ( *EFI_HII_ANIMATION_BLOCK* ) or one of the extension headers ( *EFI_HII_AIBT_EXTx_BLOCK* ). The blocks must be processed in order. 
+For each animated image identifier, the animation information gives a sequence of EFI images to display and how and when to transition to the next image. The animation information is encoded as a series of blocks, with each block prefixed by a single byte header ( *EFI_HII_ANIMATION_BLOCK* ) or one of the extension headers ( *EFI_HII_AIBT_EXTx_BLOCK* ). The blocks must be processed in order.
 
 .. figure:: Images/HII-51.png
    :name: animation-information-encoded-in-blocks
@@ -10369,7 +10294,6 @@ For each animated image identifier, the animation information gives a sequence o
 The following table describes the different block types:
 
 
-
 .. list-table:: Animation Block Types
    :widths: 50,10,40
    :name: animation-block-types
@@ -10378,7 +10302,7 @@ The following table describes the different block types:
    * - Name
      - Value
      - Description
-   * - EFI_HII_AIBT_END  
+   * - EFI_HII_AIBT_END
      - 0x00
      - The end of the animation information.
    * - EFI_HII_AIBT_OVERLAY_IMAGES
@@ -10438,7 +10362,7 @@ Marks the end of the animation information.
 **Prototype**
 
 .. code-block::
-  
+
    None
 
 
@@ -10543,15 +10467,15 @@ CellCount
   The number of *EFI_HII_ANIMATION_CELL* contained in the animation sequence.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" below. 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" below.
 
 
 **Description**
 
-This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to be displayed only once (it is not a repeating sequence). Each image in the sequence will remain on the screen for the specified delay before the next image in the sequence is displayed. 
+This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to be displayed only once (it is not a repeating sequence). Each image in the sequence will remain on the screen for the specified delay before the next image in the sequence is displayed.
 
-The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_OVERLAY_IMAGES.* 
- 
+The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_OVERLAY_IMAGES.*
+
 
 **Related Definition**
 
@@ -10575,8 +10499,8 @@ ImageId
   The image to display at the specified offset from the upper left hand corner of the logical window.
 
 Delay
-  The number of milliseconds to delay after displaying the indexed image and before continuing on to the next linked image. If value is zero, no delay. 
- 
+  The number of milliseconds to delay after displaying the indexed image and before continuing on to the next linked image. If value is zero, no delay.
+
 
 **Related Description**
 
@@ -10597,7 +10521,7 @@ An animation block to describe an animation sequence that does not cycle, and wh
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_AIBT_CLEAR_IMAGES_BLOCK {
 
    EFI_IMAGE_ID DftImageId;
@@ -10621,7 +10545,7 @@ DftImageId
   This is image that is to be reference by the image protocols, if the animation function is not supported or disabled. This image can be one particular image from the animation sequence (if any one of the animation frames has a complete image) or an alternate image that can be displayed alone. If the value is zero, no image is displayed.
 
 Width
-  The overall width of the set of images (logical window width). 
+  The overall width of the set of images (logical window width).
 
 Height
   The overall height of the set of images (logical window height).
@@ -10633,7 +10557,7 @@ BackgndColor
   The color to clear the logical window to before displaying the indexed image.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES.* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES.*
 
 
 **Description**
@@ -10682,14 +10606,14 @@ CellCount
   The number of EFI_HII_ANIMATION_CELL contained in the animation sequence.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES.* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES.*
 
 
 **Description**
 
-This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to be displayed only once (it is not a repeating sequence). Before the first image is displayed, the entire defined logical window is saved to a buffer. Then each image in the sequence will remain on the screen for the specified delay before the logical window is restored to the original state and the next image is displayed. 
+This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to be displayed only once (it is not a repeating sequence). Before the first image is displayed, the entire defined logical window is saved to a buffer. Then each image in the sequence will remain on the screen for the specified delay before the logical window is restored to the original state and the next image is displayed.
 
-If memory buffers are not available to save the logical window, this structure is treated as *EFI_HII_AIBT_CLEAR_IMAGES* structure, with the *BackgndColor* value set to black. 
+If memory buffers are not available to save the logical window, this structure is treated as *EFI_HII_AIBT_CLEAR_IMAGES* structure, with the *BackgndColor* value set to black.
 
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_RESTORE_SCRN.*
 
@@ -10708,7 +10632,7 @@ An animation block to describe an animation sequence that continuously cycles, a
 **Prototype**
 
 .. code-block::
- 
+
    typedef EFI_HII_AIBT_OVERLAY_IMAGES_BLOCK
    EFI_HII_AIBT_OVERLAY_IMAGES_LOOP_BLOCK {
      EFI_IMAGE_ID                   DftImageId;
@@ -10734,12 +10658,12 @@ CellCount
   The number of EFI_HII_ANIMATION_CELL contained in the animation sequence.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES*
 
 
 **Description**
 
-This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to continuously cycle until stopped or paused. Each image in the sequence will remain on the screen for the specified delay before the next image in the sequence is displayed. 
+This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to continuously cycle until stopped or paused. Each image in the sequence will remain on the screen for the specified delay before the next image in the sequence is displayed.
 
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_OVERLAY_IMAGES_LOOP.*
 
@@ -10787,12 +10711,12 @@ BackgndColor
   The color to clear the logical window to before displaying the indexed image.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES*
 
 
 **Description**
 
-This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to continuously cycle until stopped or paused. Each image in the sequence will remain on the screen for the specified delay before the logical window is cleared to the specified color (BackgndColor) and the next image is displayed. The logical window is also cleared to the specified color before displaying the *DftImageId* image. 
+This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to continuously cycle until stopped or paused. Each image in the sequence will remain on the screen for the specified delay before the logical window is cleared to the specified color (BackgndColor) and the next image is displayed. The logical window is also cleared to the specified color before displaying the *DftImageId* image.
 
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_CLEAR_IMAGES_LOOP.*
 
@@ -10805,7 +10729,7 @@ EFI_AIBT_RESTORE_SCRN_LOOP
 
 **Summary**
 
-An animation block to describe an animation sequence that continuously cycles, and where the screen is restored to the original state before the next image is displayed. 
+An animation block to describe an animation sequence that continuously cycles, and where the screen is restored to the original state before the next image is displayed.
 
 
 **Prototype**
@@ -10843,14 +10767,14 @@ CellCount
   The number of *EFI_HII_ANIMATION_CELL* contained in the animation sequence.
 
 AnimationCell
-  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES* 
+  An array of *CellCount* animation cells. The type *EFI_HII_ANIMATION_CELL* is defined in "Related Definitions" in *EFI_HII_AIBT_OVERLAY_IMAGES*
 
 
 **Description**
 
-This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to continuously cycle until stopped or paused. Before the first image is displayed, the entire defined logical window is saved to a buffer. Then each image in the sequence will remain on the screen for the specified delay before the logical window is restored to the original state and the next image is displayed. 
+This record assigns the animation sequence data to the *AnimationIdCurrent* identifier and increment *AnimationIdCurrent* by one. This animation sequence is meant to continuously cycle until stopped or paused. Before the first image is displayed, the entire defined logical window is saved to a buffer. Then each image in the sequence will remain on the screen for the specified delay before the logical window is restored to the original state and the next image is displayed.
 
-If memory buffers are not available to save the logical window, this structure is treated as *EFI_HII_AIBT_CLEAR_IMAGES_LOOP* structure, with the BackgndColor value set to black. 
+If memory buffers are not available to save the logical window, this structure is treated as *EFI_HII_AIBT_CLEAR_IMAGES_LOOP* structure, with the BackgndColor value set to black.
 
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_RESTORE_SCRN_LOOP.*
 
@@ -10878,13 +10802,13 @@ Assigns a new character value to a previously defined animation sequence.
 **Members**
 
 AnimationId
-  The previously defined animation ID with the exact same animation information. 
+  The previously defined animation ID with the exact same animation information.
 
 
 **Discussion**
 
 
-Indicates that the animation sequence with animation ID *AnimationIdCurrent* has the same animation information as a previously defined animation ID and increments *AnimationIdCurrent* by one. 
+Indicates that the animation sequence with animation ID *AnimationIdCurrent* has the same animation information as a previously defined animation ID and increments *AnimationIdCurrent* by one.
 
 The header type (either *BlockType* in *EFI_HII_ANIMATION_BLOCK* or *BlockType2* in *EFI_HII_AIBT_EXTx_BLOCK* ) will be set to *EFI_HII_AIBT_DUPLICATE.*
 
@@ -10933,11 +10857,11 @@ Skips animation IDs.
 **Prototype**
 
 .. code-block::
-  
+
    typedef struct _EFI_HII_AIBT_SKIP2_BLOCK {
      UINT16                   SkipCount;
    }   EFI_HII_AIBT_SKIP2_BLOCK;
-  
+
 
 **Members**
 

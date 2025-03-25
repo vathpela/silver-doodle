@@ -26,8 +26,8 @@ This is the main entry point for a UEFI Image. This entry point is the same for 
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IMAGE_ENTRY_POINT) (
@@ -38,14 +38,14 @@ This is the main entry point for a UEFI Image. This entry point is the same for 
 **Parameters**
 
 ImageHandle
-  The firmware allocated handle for the UEFI image. 
+  The firmware allocated handle for the UEFI image.
 
 SystemTable
   A pointer to the EFI System Table.
 
 **Description**
 
-This function is the entry point to an EFI image. An EFI image is loaded and relocated in system memory by the EFI Boot Service :ref:`efi_boot_services-loadimage` . An EFI image is invoked through the EFI Boot Service  :ref:`efi-boot-services-startimage`.  
+This function is the entry point to an EFI image. An EFI image is loaded and relocated in system memory by the EFI Boot Service :ref:`efi_boot_services-loadimage` . An EFI image is invoked through the EFI Boot Service  :ref:`efi-boot-services-startimage`.
 
 The first argument is the image’s image handle. The second argument is a pointer to the image’s system table. The system table contains the standard output and input handles, plus pointers to the   :ref:`efi-boot-services`  and   :ref:`efi-runtime-services` tables. The service tables contain the entry points in the firmware for accessing the core EFI system functionality. The handles in the system table are used to obtain basic access to the console. In addition, the System Table contains pointers to other standard tables that a loaded image may use if the associated pointers are initialized to nonzero values. Examples of such tables are ACPI, SMBIOS, SAL System Table, etc.
 
@@ -86,13 +86,13 @@ Data structure that precedes all of the standard EFI table types.
 **Related Definitions**
 
 .. code-block::
-  
-    typedef struct {  
-      UINT64      Signature;  
-      UINT32      Revision;  
-      UINT32      HeaderSize;  
-      UINT32      CRC32; 
-      UINT32      Reserved;  
+
+    typedef struct {
+      UINT64      Signature;
+      UINT32      Revision;
+      UINT32      HeaderSize;
+      UINT32      CRC32;
+      UINT32      Reserved;
      } EFI_TABLE_HEADER;
 
 
@@ -122,7 +122,7 @@ HeaderSize
   The size, in bytes, of the entire table including the EFI_TABLE_HEADER.
 
 CRC32
-  The 32-bit CRC for the entire table. This value is computed by setting this field to 0, and computing the 32-bit CRC for HeaderSize bytes. 
+  The 32-bit CRC for the entire table. This value is computed by setting this field to 0, and computing the 32-bit CRC for HeaderSize bytes.
 
 Reserved
   Reserved field that must be set to 0.
@@ -153,7 +153,7 @@ Contains pointers to the runtime and boot services tables.
 
 .. code-block::
 
-   #define EFI_SYSTEM_TABLE_SIGNATURE 0x5453595320494249  
+   #define EFI_SYSTEM_TABLE_SIGNATURE 0x5453595320494249
    #define EFI_2_100_SYSTEM_TABLE_REVISION ((2<<16) | (100))
    #define EFI_2_90_SYSTEM_TABLE_REVISION  ((2<<16) | (90))
    #define EFI_2_80_SYSTEM_TABLE_REVISION  ((2<<16) | (80))
@@ -170,23 +170,23 @@ Contains pointers to the runtime and boot services tables.
    #define EFI_1_02_SYSTEM_TABLE_REVISION  ((1<<16) | (02))
    #define EFI_SPECIFICATION_VERSION       EFI_SYSTEM_TABLE_REVISION
    #define EFI_SYSTEM_TABLE_REVISION       EFI_2_100_SYSTEM_TABLE_REVISION
-  
-   typedef struct {  
-     EFI_TABLE_HEADER                 Hdr;  
-     CHAR16                           *FirmwareVendor;  
-     UINT32                           FirmwareRevision;  
-     EFI_HANDLE                       ConsoleInHandle;  
-     EFI_SIMPLE_TEXT_INPUT_PROTOCOL   *ConIn;  
-     EFI_HANDLE                       ConsoleOutHandle;  
-     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *ConOut;  
-     EFI_HANDLE                       StandardErrorHandle;  
-     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *StdErr;  
-     EFI_RUNTIME_SERVICES             *RuntimeServices;  
-     EFI_BOOT_SERVICES                *BootServices;  
-     UINTN                            NumberOfTableEntries;  
-     EFI_CONFIGURATION_TABLE          *ConfigurationTable;  
+
+   typedef struct {
+     EFI_TABLE_HEADER                 Hdr;
+     CHAR16                           *FirmwareVendor;
+     UINT32                           FirmwareRevision;
+     EFI_HANDLE                       ConsoleInHandle;
+     EFI_SIMPLE_TEXT_INPUT_PROTOCOL   *ConIn;
+     EFI_HANDLE                       ConsoleOutHandle;
+     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *ConOut;
+     EFI_HANDLE                       StandardErrorHandle;
+     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *StdErr;
+     EFI_RUNTIME_SERVICES             *RuntimeServices;
+     EFI_BOOT_SERVICES                *BootServices;
+     UINTN                            NumberOfTableEntries;
+     EFI_CONFIGURATION_TABLE          *ConfigurationTable;
    } EFI_SYSTEM_TABLE;
-  
+
 
 **Parameters**
 
@@ -194,7 +194,7 @@ Hdr
   The table header for the EFI System Table. This header contains the EFI_SYSTEM_TABLE_SIGNATURE and EFI_SYSTEM_TABLE_REVISION values along with the size of the EFI_SYSTEM_TABLE structure and a 32-bit CRC to verify that the contents of the EFI System Table are valid.
 
 FirmwareVendor
-  A pointer to a null terminated string that identifies the vendor that produces the system firmware for the platform. 
+  A pointer to a null terminated string that identifies the vendor that produces the system firmware for the platform.
 
 FirmwareRevision
   A firmware vendor specific value that identifies the revision of the system firmware for the platform.
@@ -202,11 +202,11 @@ FirmwareRevision
 ConsoleInHandle
   The handle for the active console input device. This handle must support :ref:`efi-simple-text-input-protocol` and :ref:`efi-simple-text-input-ex-protocol`. If there is no active console, these protocols must still be present.
 
-ConIn 
+ConIn
   A pointer to the :ref:`efi-simple-text-input-protocol` interface that is associated with *ConsoleInHandle*.
 
 ConsoleOutHandle
-  The handle for the active console output device. This  handle must support the  :ref:`efi-simple-text-output-protocol`.  
+  The handle for the active console output device. This  handle must support the  :ref:`efi-simple-text-output-protocol`.
 
   If there is no active console, this protocol must still be present.
 
@@ -217,13 +217,13 @@ StandardErrorHandle
   The handle for the active standard error console                   device. This handle must support the                   EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL. If there is no                   active console, this protocol must still be present.
 
 StdErr
-  A pointer to the EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL                   interface that is associated with *StandardErrorHandle*.                   
+  A pointer to the EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL                   interface that is associated with *StandardErrorHandle*.
 
 RuntimeServices
-  A pointer to the :ref:`efi-runtime-services-table`. 
+  A pointer to the :ref:`efi-runtime-services-table`.
 
 BootServices
-  A pointer to the EFI Boot Services Table. See ref:`efi-boot-services-table_efi_system_table`.
+  A pointer to the EFI Boot Services Table. See :ref:`efi-boot-services-table_efi_system_table`.
 
 NumberOfTableEntries
   The number of system configuration tables in the                   buffer *ConfigurationTable*.
@@ -252,100 +252,100 @@ Contains a table header and pointers to all of the boot services.
 **Related Definitions**
 
 .. code-block::
-  
-   #define EFI_BOOT_SERVICES_SIGNATURE 0x56524553544f4f42  
+
+   #define EFI_BOOT_SERVICES_SIGNATURE 0x56524553544f4f42
    #define EFI_BOOT_SERVICES_REVISION EFI_SPECIFICATION_VERSION
-  
-   typedef struct {  
+
+   typedef struct {
      EFI_TABLE_HEADER     Hdr;
-  
-     //  
-     // Task Priority Services  
-     //  
-     EFI_RAISE_TPL        RaiseTPL;       // EFI 1.0+  
+
+     //
+     // Task Priority Services
+     //
+     EFI_RAISE_TPL        RaiseTPL;       // EFI 1.0+
      EFI_RESTORE_TPL      RestoreTPL;     // EFI 1.0+
-  
-       //  
-       // Memory Services  
-       //  
-       EFI_ALLOCATE_PAGES   AllocatePages;  // EFI 1.0+  
-       EFI_FREE_PAGES       FreePages;      // EFI 1.0+  
-       EFI_GET_MEMORY_MAP   GetMemoryMap;   // EFI 1.0+  
-       EFI_ALLOCATE_POOL    AllocatePool;   // EFI 1.0+  
+
+       //
+       // Memory Services
+       //
+       EFI_ALLOCATE_PAGES   AllocatePages;  // EFI 1.0+
+       EFI_FREE_PAGES       FreePages;      // EFI 1.0+
+       EFI_GET_MEMORY_MAP   GetMemoryMap;   // EFI 1.0+
+       EFI_ALLOCATE_POOL    AllocatePool;   // EFI 1.0+
        EFI_FREE_POOL        FreePool;       // EFI 1.0+
-  
-       //  
-       // Event & Timer Services  
-       //  
-       EFI_CREATE_EVENT     CreateEvent;    // EFI 1.0+  
-       EFI_SET_TIMER        SetTimer;       // EFI 1.0+  
-       EFI_WAIT_FOR_EVENT   WaitForEvent;   // EFI 1.0+  
-       EFI_SIGNAL_EVENT     SignalEvent;    // EFI 1.0+  
-       EFI_CLOSE_EVENT      CloseEvent;     // EFI 1.0+  
-       EFI_CHECK_EVENT      CheckEvent;     // EFI 1.0+  
-          
-       //  
-       // Protocol Handler Services  
-       //  
-       EFI_INSTALL_PROTOCOL_INTERFACE     InstallProtocolInterface;            // EFI 1.0+  
-       EFI_REINSTALL_PROTOCOL_INTERFACE   ReinstallProtocolInterface;          // EFI 1.0+  
-       EFI_UNINSTALL_PROTOCOL_INTERFACE   UninstallProtocolInterface;          // EFI 1.0+  
+
+       //
+       // Event & Timer Services
+       //
+       EFI_CREATE_EVENT     CreateEvent;    // EFI 1.0+
+       EFI_SET_TIMER        SetTimer;       // EFI 1.0+
+       EFI_WAIT_FOR_EVENT   WaitForEvent;   // EFI 1.0+
+       EFI_SIGNAL_EVENT     SignalEvent;    // EFI 1.0+
+       EFI_CLOSE_EVENT      CloseEvent;     // EFI 1.0+
+       EFI_CHECK_EVENT      CheckEvent;     // EFI 1.0+
+
+       //
+       // Protocol Handler Services
+       //
+       EFI_INSTALL_PROTOCOL_INTERFACE     InstallProtocolInterface;            // EFI 1.0+
+       EFI_REINSTALL_PROTOCOL_INTERFACE   ReinstallProtocolInterface;          // EFI 1.0+
+       EFI_UNINSTALL_PROTOCOL_INTERFACE   UninstallProtocolInterface;          // EFI 1.0+
        EFI_HANDLE_PROTOCOL                HandleProtocol;                      // EFI 1.0+
-    VOID*   Reserved;    // EFI 1.0+  
-       EFI_REGISTER_PROTOCOL_NOTIFY       RegisterProtocolNotify;              // EFI  1.0+  
-       EFI_LOCATE_HANDLE                  LocateHandle;                        // EFI 1.0+  
-       EFI_LOCATE_DEVICE_PATH             LocateDevicePath;                    // EFI 1.0+  
-    EFI_INSTALL_CONFIGURATION_TABLE       InstallConfigurationTable;           // EFI 1.0+   
-  
-       //   
-       // Image Services  
-       //  
-       EFI_IMAGE_UNLOAD               LoadImage;        // EFI 1.0+  
-       EFI_IMAGE_START                StartImage;       // EFI 1.0+  
-       EFI_EXIT                       Exit;             // EFI 1.0+  
-       EFI_IMAGE_UNLOAD               UnloadImage;      // EFI 1.0+  
+    VOID*   Reserved;    // EFI 1.0+
+       EFI_REGISTER_PROTOCOL_NOTIFY       RegisterProtocolNotify;              // EFI  1.0+
+       EFI_LOCATE_HANDLE                  LocateHandle;                        // EFI 1.0+
+       EFI_LOCATE_DEVICE_PATH             LocateDevicePath;                    // EFI 1.0+
+    EFI_INSTALL_CONFIGURATION_TABLE       InstallConfigurationTable;           // EFI 1.0+
+
+       //
+       // Image Services
+       //
+       EFI_IMAGE_UNLOAD               LoadImage;        // EFI 1.0+
+       EFI_IMAGE_START                StartImage;       // EFI 1.0+
+       EFI_EXIT                       Exit;             // EFI 1.0+
+       EFI_IMAGE_UNLOAD               UnloadImage;      // EFI 1.0+
        EFI_EXIT_BOOT_SERVICES         ExitBootServices; // EFI 1.0+
-  
-       //  
-       // Miscellaneous Services  
-       //  
-       EFI_GET_NEXT_MONOTONIC_COUNT   GetNextMonotonicCount; // EFI 1.0+  
-       EFI_STALL                      Stall;                 // EFI 1.0+  
+
+       //
+       // Miscellaneous Services
+       //
+       EFI_GET_NEXT_MONOTONIC_COUNT   GetNextMonotonicCount; // EFI 1.0+
+       EFI_STALL                      Stall;                 // EFI 1.0+
        EFI_SET_WATCHDOG_TIMER         SetWatchdogTimer;      // EFI 1.0+
-  
-       //  
-       // DriverSupport Services  
-       //  
-       EFI_CONNECT_CONTROLLER         ConnectController;     // EFI 1.1  
+
+       //
+       // DriverSupport Services
+       //
+       EFI_CONNECT_CONTROLLER         ConnectController;     // EFI 1.1
        EFI_DISCONNECT_CONTROLLER      DisconnectController;  // EFI 1.1+
-  
-       //  
-       // Open and Close Protocol Services  
-       //  
-       EFI_OPEN_PROTOCOL              OpenProtocol;           // EFI 1.1+  
-       EFI_CLOSE_PROTOCOL             CloseProtocol;          // EFI 1.1+  
+
+       //
+       // Open and Close Protocol Services
+       //
+       EFI_OPEN_PROTOCOL              OpenProtocol;           // EFI 1.1+
+       EFI_CLOSE_PROTOCOL             CloseProtocol;          // EFI 1.1+
     EFI_OPEN_PROTOCOL_INFORMATION     OpenProtocolInformation;// EFI 1.1+
-  
-       //  
-       // Library Services  
-       //  
-       EFI_PROTOCOLS_PER_HANDLE       ProtocolsPerHandle;     // EFI 1.1+  
-       EFI_LOCATE_HANDLE_BUFFER       LocateHandleBuffer;     // EFI 1.1+  
-       EFI_LOCATE_PROTOCOL            LocateProtocol;         // EFI 1.1+  
-     EFI_UNINSTALL_MULTIPLE_PROTOCOL_INTERFACES  InstallMultipleProtocolInterfaces;    // EFI 1.1+  
+
+       //
+       // Library Services
+       //
+       EFI_PROTOCOLS_PER_HANDLE       ProtocolsPerHandle;     // EFI 1.1+
+       EFI_LOCATE_HANDLE_BUFFER       LocateHandleBuffer;     // EFI 1.1+
+       EFI_LOCATE_PROTOCOL            LocateProtocol;         // EFI 1.1+
+     EFI_UNINSTALL_MULTIPLE_PROTOCOL_INTERFACES  InstallMultipleProtocolInterfaces;    // EFI 1.1+
      EFI_UNINSTALL_MULTIPLE_PROTOCOL_INTERFACES UninstallMultipleProtocolInterfaces;   // EFI 1.1+*
-  
-       //  
-       // 32-bit CRC Services  
-       //  
+
+       //
+       // 32-bit CRC Services
+       //
        EFI_CALCULATE_CRC32    CalculateCrc32;     // EFI 1.1+
 
-       //  
-       // Miscellaneous Services  
-       //  
-       EFI_COPY_MEM           CopyMem;        // EFI 1.1+  
-       EFI_SET_MEM            SetMem;         // EFI 1.1+  
-       EFI_CREATE_EVENT_EX    CreateEventEx;  // UEFI 2.0+  
+       //
+       // Miscellaneous Services
+       //
+       EFI_COPY_MEM           CopyMem;        // EFI 1.1+
+       EFI_SET_MEM            SetMem;         // EFI 1.1+
+       EFI_CREATE_EVENT_EX    CreateEventEx;  // UEFI 2.0+
      } EFI_BOOT_SERVICES;
 
 **Parameters**
@@ -365,13 +365,13 @@ AllocatePages
 FreePages
   Frees allocated pages.
 
-GetMemoryMap 
+GetMemoryMap
   Returns the current boot services memory map and memory map key.
 
-AllocatePool 
+AllocatePool
   Allocates a pool of a particular type.
 
-FreePool 
+FreePool
   Frees allocated pool.
 
 CreateEvent
@@ -380,16 +380,16 @@ CreateEvent
 SetTimer
   Sets an event to be signaled at a particular time.
 
-WaitForEvent 
+WaitForEvent
   Stops execution until an event is signaled.
 
-SignalEvent 
+SignalEvent
   Signals an event.
 
-CloseEvent 
+CloseEvent
   Closes and frees an event structure.
 
-CheckEvent 
+CheckEvent
   Checks whether an event is in the signaled state.
 
 InstallProtocolInterface
@@ -401,10 +401,10 @@ ReinstallProtocolInterface
 UninstallProtocolInterface
   Removes a protocol interface from a device handle.
 
-HandleProtocol 
+HandleProtocol
   Queries a handle to determine if it supports a specified protocol.
 
-Reserved 
+Reserved
   Reserved. Must be NULL.
 
 RegisterProtocolNotify
@@ -422,20 +422,20 @@ InstallConfigurationTable
 LoadImag
   Loads an EFI image into memory.
 
-StartImage 
+StartImage
   Transfers control to a loaded image’s entry point.
 
-Exit 
+Exit
   Exits the image’s entry point.
 
-UnloadImage 
+UnloadImage
   Unloads an image.
 
-ExitBootServices 
+ExitBootServices
   Terminates boot services.
 
-GetNextMonotonicCount 
-  Returns a monotonically increasing count for the platform. 
+GetNextMonotonicCount
+  Returns a monotonically increasing count for the platform.
 
 Stall
   Stalls the processor.
@@ -452,7 +452,7 @@ DisconnectController
 OpenProtocol
   Adds elements to the list of agents consuming a protocol interface.
 
-CloseProtocol 
+CloseProtocol
   Removes elements from the list of agents consuming a protocol interface.
 
 OpenProtocolInformtion
@@ -508,56 +508,56 @@ Contains a table header and pointers to all of the runtime services.
 
 .. code-block::
 
-   #define EFI_RUNTIME_SERVICES_SIGNATURE 0x56524553544e5552  
-   #define EFI_RUNTIME_SERVICES_REVISION EFI_SPECIFICATION_VERSION  
-   typedef struct {  
+   #define EFI_RUNTIME_SERVICES_SIGNATURE 0x56524553544e5552
+   #define EFI_RUNTIME_SERVICES_REVISION EFI_SPECIFICATION_VERSION
+   typedef struct {
        EFI_TABLE_HEADER                 Hdr;
-  
-       //  
-       // Time Services  
-       //  
-       EFI_GET_TIME                     GetTime; 
-       EFI_SET_TIME                     SetTime;
-       EFI_GET_WAKEUP_TIME              GetWakeupTime;  
-       EFI_SET_WAKEUP_TIME              SetWakeupTime;
-  
-       //  
-       // Virtual Memory Services  
-       //  
-       EFI_SET_VIRTUAL_ADDRESS_MAP      SetVirtualAddressMap;  
-     EFI_CONVERT_POINTER                ConvertPointer;
-  
-       //  
-       // Variable Services  
-       //  
-       EFI_GET_VARIABLE                 GetVariable;  
-       EFI_GET_NEXT_VARIABLE_NAME       GetNextVariableName;  
-       EFI_SET_VARIABLE                 SetVariable;  
 
-  
-       //  
-       // Miscellaneous Services  
-       //  
-       EFI_GET_NEXT_HIGH_MONO_COUNT     GetNextHighMonotonicCount;  
-       EFI_RESET_SYSTEM                 ResetSystem;  
-  
-      //  
-      // UEFI 2.0 Capsule Services  
-      //  
-      EFI_UPDATE_CAPSULE               UpdateCapsule;  
-      EFI_QUERY_CAPSULE_CAPABILITIES   QueryCapsuleCapabilities;  
-        
-  
-    //  
-    // Miscellaneous UEFI 2.0 Service  
-    //  
-     EFI_QUERY_VARIABLE_INFO          QueryVariableInfo;  
+       //
+       // Time Services
+       //
+       EFI_GET_TIME                     GetTime;
+       EFI_SET_TIME                     SetTime;
+       EFI_GET_WAKEUP_TIME              GetWakeupTime;
+       EFI_SET_WAKEUP_TIME              SetWakeupTime;
+
+       //
+       // Virtual Memory Services
+       //
+       EFI_SET_VIRTUAL_ADDRESS_MAP      SetVirtualAddressMap;
+     EFI_CONVERT_POINTER                ConvertPointer;
+
+       //
+       // Variable Services
+       //
+       EFI_GET_VARIABLE                 GetVariable;
+       EFI_GET_NEXT_VARIABLE_NAME       GetNextVariableName;
+       EFI_SET_VARIABLE                 SetVariable;
+
+
+       //
+       // Miscellaneous Services
+       //
+       EFI_GET_NEXT_HIGH_MONO_COUNT     GetNextHighMonotonicCount;
+       EFI_RESET_SYSTEM                 ResetSystem;
+
+      //
+      // UEFI 2.0 Capsule Services
+      //
+      EFI_UPDATE_CAPSULE               UpdateCapsule;
+      EFI_QUERY_CAPSULE_CAPABILITIES   QueryCapsuleCapabilities;
+
+
+    //
+    // Miscellaneous UEFI 2.0 Service
+    //
+     EFI_QUERY_VARIABLE_INFO          QueryVariableInfo;
    } EFI_RUNTIME_SERVICES;
 
 
 **Parameters**
 
-Hdr 
+Hdr
   The table header for the EFI Runtime Services Table.                 This header contains the EFI_RUNTIME_SERVICES_SIGNATURE                 and EFI_RUNTIME_SERVICES_REVISION values along with the size of the EFI_RUNTIME_SERVICES structure and a 32-bit CRC to verify that the contents of the EFI Runtime Services Table are valid.
 
 GetTime
@@ -588,7 +588,7 @@ SetVariable
   Sets the value of a variable.
 
 GetNextHighMonotonicCount
-  Returns the next high 32 bits of the platform’s monotonic counter.    
+  Returns the next high 32 bits of the platform’s monotonic counter.
 
 ResetSyste
   Resets the entire platform.
@@ -623,10 +623,10 @@ Contains a set of GUID/pointer pairs comprised of  *ConfigurationTable* field in
 **Related Definitions**
 
 .. code-block::
-  
-   typedef struct{  
-     EFI_GUID           VendorGuid;  
-     VOID               *VendorTable;  
+
+   typedef struct{
+     EFI_GUID           VendorGuid;
+     VOID               *VendorTable;
    }   EFI_CONFIGURATION_TABLE;
 
 
@@ -735,7 +735,7 @@ EFI_RT_PROPERTIES_TABLE
 
 This table should be published by a platform if it no longer supports all EFI runtime services once ExitBootServices() has been called by the OS. Note that this is merely a hint to the OS, which it is free to ignore, and so the platform is still required to provide callable implementations of unsupported runtime services that simply return EFI_UNSUPPORTED.
 
-.. code-block:: 
+.. code-block::
 
     #define EFI_RT_PROPERTIES_TABLE_GUID \\
       { 0xeb66918a, 0x7eef, 0x402a, \\
@@ -752,14 +752,14 @@ Version
   Version of the table, must be 0x1
 
 .. code-block::
-      
+
    #define EFI_RT_PROPERTIES_TABLE_VERSION 0x1
 
 
 Length
   Size in bytes of the entire EFI_RT_PROPERTIES_TABLE, must be 8.
 
-RuntimeServicesSupported 
+RuntimeServicesSupported
   Bitmask of which calls are or are not supported, where a bit         set to 1 indicates that the call is supported, and 0 indicates that it is not.
 
 .. code-block::
@@ -797,18 +797,18 @@ The address reported in the EFI configuration table entry of this type will be r
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   #define EFI_MEMORY_ATTRIBUTES_TABLE_GUID \  
-     {0xdcfa911d, 0x26eb, 0x469f, \ 
+   #define EFI_MEMORY_ATTRIBUTES_TABLE_GUID \
+     {0xdcfa911d, 0x26eb, 0x469f, \
        {0xa2, 0x20, 0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20}}
-  
+
 With the following data structure::
 
-   /**********************************************  
+   /**********************************************
    /* EFI_MEMORY_ATTRIBUTES_TABLE
-   /**********************************************  
-   typedef struct {  
+   /**********************************************
+   typedef struct {
      UINT32                       Version ;
      UINT32                       NumberOfEntries ;
      UINT32                       DescriptorSize ;
@@ -818,15 +818,15 @@ With the following data structure::
 
 Version
   The version of this table. Present version is 0x00000002
-  
+
 NumberOfEntries
   Count of EFI_MEMORY_DESCRIPTOR entries provided. This is typically the total number of PE/COFF sections within all UEFI modules that comprise the UEFI Runtime and all UEFI  Data regions (e.g. runtime heap).
-  
+
 Entry
-  Array of *Entries* of type EFI_MEMORY_DESCRIPTOR. 
+  Array of *Entries* of type EFI_MEMORY_DESCRIPTOR.
 
 DescriptorSize
-  Size of the memory descriptor.     
+  Size of the memory descriptor.
 
 Flags
   Flags to provide more information for the memory attributes
@@ -846,7 +846,7 @@ For each array entry, the EFI_MEMORY_DESCRIPTOR . *Attribute* field can inform a
    :name: usage-of-memory-attribute-definitions
    :class: longtable
 
-   * - 
+   * -
      - **EFI_MEMORY_RO**
      - **EFI_MEMORY_XP**
      - **EFI _MEMORY_RUNTIME**
@@ -905,7 +905,7 @@ The number of conformance profiles GUIDs present in ConformanceProfiles.
 
 *ConformanceProfiles*
 
-An array of conformance profile GUIDs that are supported by this system. 
+An array of conformance profile GUIDs that are supported by this system.
 
 The address reported in the EFI configuration table entry of this type will be referenced as physical and will not be fixed up when transition from preboot to runtime phase.
 
@@ -948,7 +948,7 @@ Image Entry Point Examples
 
 The following example shows the image entry point for a UEFI Application. This application makes use of the EFI System Table, the EFI Boot Services Table, and the EFI Runtime Services Table.
 
-.. code-block:: 
+.. code-block::
 
    EFI_SYSTEM_TABLE                *gST;
    EFI_BOOT_SERVICES               *gBS;
@@ -996,14 +996,14 @@ The following example shows the image entry point for a UEFI Application. This a
       return Status;
      }
 
-     return Status;  
+     return Status;
   }
 
 
 The following example shows the UEFI image entry point for a driver that does not follow the UEFI *Driver Model* . Since this driver returns  EFI_SUCCESS , it will stay resident in memory after it exits.
 
-.. code-block:: 
- 
+.. code-block::
+
    EFI_SYSTEM_TABLE         *gST;
    EFI_BOOT_SERVICES        *gBS;
    EFI_RUNTIME_SERVICES     *gRT;
@@ -1180,7 +1180,7 @@ EFI Driver Model Example (Multiple Instances)
 
 The following is the same as the first UEFI *Driver Model* example, except it produces three   :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` instances. The first one is installed onto the driver’s image handle. The other two are installed onto newly created handles.
 
-.. code-block:: 
+.. code-block::
 
    extern EFI_GUID             gEfiDriverBindingProtocolGuid;
    EFI_BOOT_SERVICES           *gBS;

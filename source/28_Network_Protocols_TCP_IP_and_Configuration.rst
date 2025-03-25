@@ -1,7 +1,7 @@
 .. _network-protocols:
 
 Network Protocols — TCP, IP, IPsec, FTP, TLS and Configurations
-================================================================
+===============================================================
 
 
 .. _efi-tcpv4-protocol:
@@ -22,7 +22,7 @@ TCP4 Service Binding Protocol
 
 EFI_TCP4_SERVICE_BINDING_PROTOCOL
 #################################
-  
+
 
 **Summary**
 
@@ -40,9 +40,9 @@ The EFI TCPv4 Service Binding Protocol is used to locate EFI TCPv4 Protocol driv
 
 **Description**
 
-A network application that requires TCPv4 I/O services can call one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search devices that publish an EFI TCPv4 Service Binding Protocol GUID. Such device supports the EFI TCPv4 Protocol and may be available for use. 
+A network application that requires TCPv4 I/O services can call one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search devices that publish an EFI TCPv4 Service Binding Protocol GUID. Such device supports the EFI TCPv4 Protocol and may be available for use.
 
-After a successful call to the *EFI_TCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function, the newly created child EFI TCPv4 Protocol driver is in an un-configured state; it is not ready to do any operation except *Poll()* send and receive data packets until configured as the purpose of the user and perhaps some other indispensable function belonged to TCPv4 Protocol driver is called properly. 
+After a successful call to the *EFI_TCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function, the newly created child EFI TCPv4 Protocol driver is in an un-configured state; it is not ready to do any operation except *Poll()* send and receive data packets until configured as the purpose of the user and perhaps some other indispensable function belonged to TCPv4 Protocol driver is called properly.
 
 Every successful call to the *EFI_TCP4_SERVICE_BINDING_PROTOCOL* *.CreateChild()* function must be matched with a call to the *EFI_TCP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function to release the protocol driver.
 
@@ -55,8 +55,8 @@ TCP4 Protocol
 .. _efi-tcp4-protocol:
 
 EFI_TCP4_PROTOCOL
-##################
-  
+#################
+
 
 **Summary**
 
@@ -87,10 +87,10 @@ The EFI TCPv4 Protocol provides services to send and receive data stream.
      EFI_TCP4_CLOSE                 Close;
      EFI_TCP4_CANCEL                Cancel;
      EFI_TCP4_POLL                  Poll;
-   }   EFI_TCP4_PROTOCOL; 
+   }   EFI_TCP4_PROTOCOL;
 
 
-**Parameters** 
+**Parameters**
 
 GetModeData
   Get the current operational status. See the *GetModeData()* function description.
@@ -143,19 +143,19 @@ Get the current operational status.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP4_GET_MODE_DATA) (
-     IN EFI_TCP4_PROTOCOL                 *This, 
+     IN EFI_TCP4_PROTOCOL                 *This,
      OUT EFI_TCP4_CONNECTION_STATE        *Tcp4State OPTIONAL,
      OUT EFI_TCP4_CONFIG_DATA             *Tcp4ConfigData OPTIONAL,
      OUT EFI_IPv4_MODE_DATA               *Ip4ModeData OPTIONAL,
      OUT EFI_MANAGED_NETWORK_CONFIG_DATA  *MnpConfigData OPTIONAL,
      OUT EFI_SIMPLE_NETWORK_MODE          *SnpModeData OPTIONAL
      );
- 
+
 
 **Parameters**
 
@@ -204,7 +204,7 @@ StationAddress
  The local IP address assigned to this EFI TCPv4 Protocol instance. The EFI TCPv4 and EFI IPv4 Protocol drivers will only deliver incoming packets whose destination addresses exactly match the IP address. Not used when *UseDefaultAddress* is **TRUE**.
 
 SubnetMask
- The subnet mask associated with the station address. Not used when *UseDefaultAddress* is *TRUE*. 
+ The subnet mask associated with the station address. Not used when *UseDefaultAddress* is *TRUE*.
 
 StationPort
   The local port number to which this EFI TCPv4 Protocol instance is bound. If the instance doesn’t care the local port number, set *StationPort* to zero to use an ephemeral port.
@@ -236,7 +236,7 @@ ActiveFlag
      BOOLEAN            EnableTimeStamp;
      BOOLEAN            EnableWindowScaling;
      BOOLEAN            EnableSelectiveAck;
-     BOOLEAN            EnablePathMtuDiscovery; 
+     BOOLEAN            EnablePathMtuDiscovery;
    }   EFI_TCP4_OPTION;
 
 ReceiveBufferSize
@@ -303,7 +303,7 @@ Option setting with digital value will be modified by driver if it is set out of
      // TCP Control Options
      EFI_TCP4_OPTION          ControlOption;
 
-   }   EFI_TCP4_CONFIG_DATA; 
+   }   EFI_TCP4_CONFIG_DATA;
 
 
 TypeOfService
@@ -357,7 +357,7 @@ ControlOption
 
 EFI_TCP4_PROTOCOL.Configure()
 #############################
-  
+
 
 **Summary**
 
@@ -366,8 +366,8 @@ Initialize or brutally reset the operational parameters for this EFI TCPv4 insta
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP4_CONFIGURE) (
@@ -393,7 +393,7 @@ The *Configure()* function does the following:
 
 -  Reset this TCPv4 instance brutally, i.e., cancel all pending asynchronous tokens, flush transmission and receiving buffer directly without informing the communication peer.
 
-No other TCPv4 Protocol operation can be executed by this instance until it is configured properly. For an active TCP4 instance, after a proper configuration it may call *Connect()* to initiates the three-way handshake. For a passive TCP4 instance, its state will transit to Tcp4StateListen after configuration, and *Accept()* may be called to listen the incoming TCP connection request. If *TcpConfigData* is set to *NULL,* the instance is reset. Resetting process will be done brutally, the state machine will be set to Tcp4StateClosed directly, the receive queue and transmit queue will be flushed, and no traffic is allowed through this instance. 
+No other TCPv4 Protocol operation can be executed by this instance until it is configured properly. For an active TCP4 instance, after a proper configuration it may call *Connect()* to initiates the three-way handshake. For a passive TCP4 instance, its state will transit to Tcp4StateListen after configuration, and *Accept()* may be called to listen the incoming TCP connection request. If *TcpConfigData* is set to *NULL,* the instance is reset. Resetting process will be done brutally, the state machine will be set to Tcp4StateClosed directly, the receive queue and transmit queue will be flushed, and no traffic is allowed through this instance.
 
 
 **Status Codes Returned**
@@ -410,18 +410,18 @@ No other TCPv4 Protocol operation can be executed by this instance until it is c
      - | One or more following conditions are TRUE:
        | • This is NULL.
        | • TcpConfigData
-       |   -\> AccessPoint.StationAddress isn’t a valid unicast IPv4 address when TcpConfigData  
+       |   -\> AccessPoint.StationAddress isn’t a valid unicast IPv4 address when TcpConfigData
        |   -\> AccessPoint.UseDefaultAddress is FALSE.
-       | • TcpConfigData 
-       |   -\> AccessPoint.SubnetMask isn’t a valid IPv4 address mask when TcpConfigData  
-       |   -\> AccessPoint.UseDefaultAddress is FALSE. The subnet mask must be contiguous. 
-       | • TcpConfigData 
+       | • TcpConfigData
+       |   -\> AccessPoint.SubnetMask isn’t a valid IPv4 address mask when TcpConfigData
+       |   -\> AccessPoint.UseDefaultAddress is FALSE. The subnet mask must be contiguous.
+       | • TcpConfigData
        |   -\> AccessPoint.RemoteAddress isn’t a valid unicast IPv4 address.
-       | • TcpConfigData 
-       |   -\> AccessPoint.RemoteAddress is zero or TcpConfigData  
-       |   -\> AccessPoint.RemotePort is zero when  TcpConfigData 
-       |   -\> AccessPoint.ActiveFlag is TRUE. 
-       | • A same access point has been configured in other TCP instance properly. 
+       | • TcpConfigData
+       |   -\> AccessPoint.RemoteAddress is zero or TcpConfigData
+       |   -\> AccessPoint.RemotePort is zero when  TcpConfigData
+       |   -\> AccessPoint.ActiveFlag is TRUE.
+       | • A same access point has been configured in other TCP instance properly.
    * - EFI_ACCESS_DENIED
      - Configuring TCP instance when it is configured without calling *Configure()* with **NULL** to reset it.
    * - EFI_DEVICE_ERROR
@@ -445,8 +445,8 @@ Add or delete routing entries.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP4_ROUTES) (
@@ -456,7 +456,7 @@ Add or delete routing entries.
      IN EFI_IPv4_ADDRESS   *SubnetMask,
      IN EFI_IPv4_ADDRESS   *GatewayAddress
      );
-     
+
 
 **Parameters**
 
@@ -478,17 +478,17 @@ GatewayAddress
 
 **Description**
 
-The *Routes()* function adds or deletes a route from the instance’s routing table. 
+The *Routes()* function adds or deletes a route from the instance’s routing table.
 
-The most specific route is selected by comparing the *SubnetAddress* with the destination IP address’s arithmetical *AND* to the *SubnetMask*. 
+The most specific route is selected by comparing the *SubnetAddress* with the destination IP address’s arithmetical *AND* to the *SubnetMask*.
 
-The default route is added with both *SubnetAddress* and *SubnetMask* set to 0.0.0.0. The default route matches all destination IP addresses if there is no more specific route. 
+The default route is added with both *SubnetAddress* and *SubnetMask* set to 0.0.0.0. The default route matches all destination IP addresses if there is no more specific route.
 
-Direct route is added with *GatewayAddress* set to 0.0.0.0. Packets are sent to the destination host if its address can be found in the Address Resolution Protocol (ARP) cache or it is on the local subnet. If the instance is configured to use default address, a direct route to the local network will be added automatically. 
+Direct route is added with *GatewayAddress* set to 0.0.0.0. Packets are sent to the destination host if its address can be found in the Address Resolution Protocol (ARP) cache or it is on the local subnet. If the instance is configured to use default address, a direct route to the local network will be added automatically.
 
-Each TCP instance has its own independent routing table. Instance that uses the default IP address will have a copy of the *EFI_IP4_CONFIG2_PROTOCOL* ’s routing table. The copy will be updated automatically whenever the IP driver reconfigures its instance. As a result, the previous modification to the instance’s local copy will be lost. 
+Each TCP instance has its own independent routing table. Instance that uses the default IP address will have a copy of the *EFI_IP4_CONFIG2_PROTOCOL* ’s routing table. The copy will be updated automatically whenever the IP driver reconfigures its instance. As a result, the previous modification to the instance’s local copy will be lost.
 
-The priority of checking the route table is specific with IP implementation and every IP implementation must comply with RFC 1122. 
+The priority of checking the route table is specific with IP implementation and every IP implementation must comply with RFC 1122.
 
 **Note:** *There is no way to set up routes to other network interface cards (NICs) because each NIC has its own independent network stack that shares information only through* EFI TCP4 variable.
 
@@ -506,8 +506,8 @@ The priority of checking the route table is specific with IP implementation and 
    * - EFI_NO_MAPPING
      - When using a default address, configuration (DHCP, BOOTP, RARP, etc.) is not finished yet.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:    
-       | • *This* is **NULL**. 
+     - | One or more of the following conditions is **TRUE**:
+       | • *This* is **NULL**.
        | • *SubnetAddress* is **NULL**.
        | • *SubnetMask* is **NULL**.
        | • *GatewayAddress* is **NULL**.
@@ -528,7 +528,7 @@ The priority of checking the route table is specific with IP implementation and 
 
 EFI_TCP4_PROTOCOL.Connect()
 ###########################
-  
+
 
 **Summary**
 
@@ -537,15 +537,15 @@ Initiate a nonblocking TCP connection request for an active TCP instance.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP4_CONNECT) (
      IN EFI_TCP4_PROTOCOL           *This,
      IN EFI_TCP4_CONNECTION_TOKEN   *ConnectionToken,
      );
- 
+
 
 **Parameters**
 
@@ -572,7 +572,7 @@ The *Connect()* function will initiate an active open to the remote peer configu
      EFI_EVENT                Event;
      EFI_STATUS               Status;
    }   EFI_TCP4_COMPLETION_TOKEN;
-  
+
 
 Event
  The *Event* to signal after request is finished and *Status*  field is updated by the EFI TCPv4 Protocol driver. The type of *Event* must be *EVT_NOTIFY_SIGNAL,* and its Task Priority Level (TPL) must be lower than or equal to *TPL_CALLBACK*.
@@ -594,7 +594,7 @@ The EFI_TCP4_COMPLETION_TOKEN is used as a common header for various asynchronou
 
 
 Status
-  The *Status* in the *CompletionToken* will be set to one of the following values if the active open succeeds or an unexpected error happens: 
+  The *Status* in the *CompletionToken* will be set to one of the following values if the active open succeeds or an unexpected error happens:
 
   | **EFI_SUCCESS.** The active open succeeds and the instance is in  *Tcp4StateEstablished*.
 
@@ -616,7 +616,7 @@ Status
 
   | **EFI_ICMP_ERROR.** The connection establishment timer timeout and some other ICMP error is received.
 
-  | **EFI_DEVICE_ERROR.** An unexpected system or network error occurred. 
+  | **EFI_DEVICE_ERROR.** An unexpected system or network error occurred.
 
 
 **Status Codes Returned**
@@ -631,12 +631,12 @@ Status
      - This EFI TCPv4 Protocol instance has not been configured.
    * - EFI_ACCESS_DENIED
      - | One or more of the following conditions are **TRUE:**
-       | • This instance is not configured as an active one. 
+       | • This instance is not configured as an active one.
        | • This instance is not in *Tcp4StateClosed* state.
    * - EFI_INVALID_PARAMETER
      - |  One or more of the following are **TRUE**:
        | • *This* is **NULL**.
-       | • *ConnectionToken* is **NULL**. 
+       | • *ConnectionToken* is **NULL**.
        | • *ConnectionToken*  -> *CompletionToken*. *Event* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
      - The driver can’t allocate enough resource to initiate the active open.
@@ -648,7 +648,7 @@ Status
 
 EFI_TCP4_PROTOCOL.Accept()
 ##########################
-  
+
 
 **Summary**
 
@@ -657,13 +657,13 @@ Listen on the passive instance to accept an incoming connection request. This is
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP4_ACCEPT) (  
-     IN EFI_TCP4_PROTOCOL        *This,  
-     IN EFI_TCP4_LISTEN_TOKEN    *ListenToken  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP4_ACCEPT) (
+     IN EFI_TCP4_PROTOCOL        *This,
+     IN EFI_TCP4_LISTEN_TOKEN    *ListenToken
      );
 
 
@@ -695,7 +695,7 @@ Status
 
   | **EFI_CONNECTION_RESET**.  The accept fails because the connection is reset either by instance itself or communication peer.
 
-  | **EFI_ABORTED**.  The accept request has been aborted. 
+  | **EFI_ABORTED**.  The accept request has been aborted.
 
 NewChildHandle
  The new TCP instance handle created for the established connection.
@@ -703,9 +703,9 @@ NewChildHandle
 
 **Description**
 
-The *Accept()* function initiates an asynchronous accept request to wait for an incoming connection on the passive TCP instance. If a remote peer successfully establishes a connection with this instance, a new TCP instance will be created and its handle will be returned in *ListenToken->NewChildHandle*. The newly created instance is configured by inheriting the passive instance’s configuration and is ready for use upon return. The instance is in the Tcp4StateEstablished state. 
+The *Accept()* function initiates an asynchronous accept request to wait for an incoming connection on the passive TCP instance. If a remote peer successfully establishes a connection with this instance, a new TCP instance will be created and its handle will be returned in *ListenToken->NewChildHandle*. The newly created instance is configured by inheriting the passive instance’s configuration and is ready for use upon return. The instance is in the Tcp4StateEstablished state.
 
-The *ListenToken->CompletionToken.Event* will be signaled when a new connection is accepted, user aborts the listen or connection is reset. 
+The *ListenToken->CompletionToken.Event* will be signaled when a new connection is accepted, user aborts the listen or connection is reset.
 
 This function only can be called when current TCP instance is in Tcp4StateListen state.
 
@@ -740,7 +740,7 @@ This function only can be called when current TCP instance is in Tcp4StateListen
 
 EFI_TCP4_PROTOCOL.Transmit()
 ############################
-  
+
 
 **Summary**
 
@@ -749,15 +749,15 @@ Queues outgoing data into the transmit queue.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP4_TRANSMIT) (  
-     IN EFI_TCP4_PROTOCOL        *This,  
-     IN EFI_TCP4_IO_TOKEN        *Token  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP4_TRANSMIT) (
+     IN EFI_TCP4_PROTOCOL        *This,
+     IN EFI_TCP4_IO_TOKEN        *Token
      );
- 
+
 
 **Parameters**
 
@@ -786,14 +786,14 @@ The *Transmit()* function queues a sending request to this TCPv4 instance along 
        EFI_TCP4_RECEIVE_DATA      *RxData;
        EFI_TCP4_TRANSMIT_DATA     *TxData;
      }                Packet;
-   } EFI_TCP4_IO_TOKEN; 
+   } EFI_TCP4_IO_TOKEN;
 
 Status
   When transmission finishes or meets any unexpected error it will be set to one of the following values:
 
   | **EFI_SUCCESS.** The receiving or transmission operation completes successfully.
 
-  | **EFI_CONNECTION_FIN**: The receiving operation fails because the communication peer has closed the connection and there is no more data in the receive buffer of the instance. 
+  | **EFI_CONNECTION_FIN**: The receiving operation fails because the communication peer has closed the connection and there is no more data in the receive buffer of the instance.
 
   | **EFI_CONNECTION_RESET.** The receiving or transmission operation fails because this connection is reset either by instance itself or communication peer.
 
@@ -880,7 +880,7 @@ When TCPv4 driver wants to deliver received data to the application, it will pic
    }   EFI_TCP4_FRAGMENT_DATA;
 
 FragmentLength
- Length of data buffer in the fragment. 
+ Length of data buffer in the fragment.
 
 FragmentBuffer
  Pointer to the data buffer in the fragment.
@@ -943,8 +943,8 @@ The EFI TCPv4 Protocol user must fill this data structure before sending a packe
    * - EFI_ACCESS_DENIED
      - | One or more of the following conditions is **TRUE**:
        | • A transmit completion token with the same *Token-> CompletionToken.Event* was already in the transmission queue.
-       | • The current instance is in Tcp4StateClosed state. 
-       | • The current instance is a passive one and it is in *Tcp4StateListen* state. 
+       | • The current instance is in Tcp4StateClosed state.
+       | • The current instance is a passive one and it is in *Tcp4StateListen* state.
        | • User has called *Close()* to disconnect this connection.
    * - EFI_NOT_READY
      - The completion token could not be queued because the transmit queue is full.
@@ -960,7 +960,7 @@ The EFI TCPv4 Protocol user must fill this data structure before sending a packe
 
 EFI_TCP4_PROTOCOL.Receive()
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$
-  
+
 
 **Summary**
 
@@ -969,13 +969,13 @@ Places an asynchronous receive request into the receiving queue.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP4_RECEIVE) (  
-     IN EFI_TCP4_PROTOCOL        *This,  
-     IN EFI_TCP4_IO_TOKEN        *Token  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP4_RECEIVE) (
+     IN EFI_TCP4_PROTOCOL        *This,
+     IN EFI_TCP4_IO_TOKEN        *Token
      );
 
 
@@ -1006,8 +1006,8 @@ The *Receive()* function places a completion token into the receive packet queue
    * - EFI_NO_MAPPING
      - When using a default address, configuration (DHCP, BOOTP, RARP, etc.) is not finished yet.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE**:  
-       | • *This* is **NULL**. 
+     - | One or more of the following conditions is **TRUE**:
+       | • *This* is **NULL**.
        | • *Token* is **NULL**.
        | • *Token->CompletionToken.Event* is **NULL**.
        | • *Token->Packet.RxData* is **NULL**.
@@ -1020,8 +1020,8 @@ The *Receive()* function places a completion token into the receive packet queue
    * - EFI_ACCESS_DENIED
      - | One or more of the following conditions is **TRUE**:
        | • A receive completion token with the same *Token->CompletionToken.Event* was already in the receive queue.
-       | • The current instance is in Tcp4StateClosed state. 
-       | • The current instance is a passive one and it is in *Tcp4StateListen* state.  
+       | • The current instance is in Tcp4StateClosed state.
+       | • The current instance is a passive one and it is in *Tcp4StateListen* state.
        | • User has called *Close()* to disconnect this connection.
    * - EFI_CONNECTION_FIN
      - The communication peer has closed the connection and there is no any buffered data in the receive buffer of this instance.
@@ -1035,7 +1035,7 @@ The *Receive()* function places a completion token into the receive packet queue
 
 EFI_TCP4_PROTOCOL.Close()
 #########################
-  
+
 
 **Summary**
 
@@ -1044,8 +1044,8 @@ Disconnecting a TCP connection gracefully or reset a TCP connection. This functi
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP4_CLOSE)(
@@ -1078,7 +1078,7 @@ CloseToken
 Status
   When close finishes or meets any unexpected error it will be set to one of the following values:
 
-  | **EFI_SUCCESS.** The close operation completes successfully. 
+  | **EFI_SUCCESS.** The close operation completes successfully.
   | **EFI_ABORTED.** User called configure with NULL without close stopping.
 
 AbortOnClose
@@ -1105,7 +1105,7 @@ Initiate an asynchronous close token to TCP driver. After *Close()* is called, a
        | • *Configure()* has been called with *TcpConfigData* set to **NULL** and this function has not returned.
        | • Previous *Close()* call on this instance has not finished.
    * - EFI_INVALID_PARAMETER
-     - |  One or more of the following are **TRUE**: 
+     - |  One or more of the following are **TRUE**:
        | • *This* is **NULL**.
        | • *CloseToken* is **NULL**.
        | • *CloseToken->CompletionToken*. *Event* is **NULL**.
@@ -1119,7 +1119,7 @@ Initiate an asynchronous close token to TCP driver. After *Close()* is called, a
 
 EFI_TCP4_PROTOCOL.Cancel()
 ##########################
-  
+
 
 **Summary**
 
@@ -1128,15 +1128,15 @@ Abort an asynchronous connection, listen, transmission or receive request.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP4_CANCEL)(
      IN EFI_TCP4_PROTOCOL              *This,
      IN EFI_TCP4_COMPLETION_TOKEN      *Token OPTIONAL
      );
- 
+
 
 **Parameters**
 
@@ -1146,7 +1146,7 @@ This
 Token
   Pointer to a token that has been issued by
 
-  | **EFI_TCP4_PROTOCOL.Connect()**, 
+  | **EFI_TCP4_PROTOCOL.Connect()**,
   | **EFI_TCP4_PROTOCOL.Accept()**,
   | **EFI_TCP4_PROTOCOL.Transmit()** or
   | **EFI_TCP4_PROTOCOL.Receive()**. If **NULL**, all pending tokens issued by above four functions will be aborted. Type
@@ -1183,7 +1183,7 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
 
 EFI_TCP4_PROTOCOL.Poll()
 #########################
-  
+
 
 **Summary**
 
@@ -1192,14 +1192,14 @@ Poll to receive incoming data and transmit outgoing segments.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP4_POLL) (
      IN EFI_TCP4_PROTOCOL        *This
      );
- 
+
 
 **Parameters**
 
@@ -1209,7 +1209,7 @@ This
 
 **Description**
 
-The *Poll()* function increases the rate that data is moved between the network and application and can be called when the TCP instance is created successfully. Its use is optional.  
+The *Poll()* function increases the rate that data is moved between the network and application and can be called when the TCP instance is created successfully. Its use is optional.
 
 In some implementations, the periodical timer in the MNP driver may not poll the underlying communications device fast enough to avoid drop packets. Drivers and applications that are experiencing packet loss should try calling the *Poll()* function in a high frequency.
 
@@ -1249,7 +1249,7 @@ TCPv6 Service Binding Protocol
 
 EFI_TCP6_SERVICE_BINDING_PROTOCOL
 #################################
-  
+
 
 **Summary**
 
@@ -1262,16 +1262,16 @@ The EFI TCPv6 Service Binding Protocol is used to locate EFI TCPv6 Protocol driv
 
    #define EFI_TCP6_SERVICE_BINDING_PROTOCOL_GUID \
      {0xec20eb79,0x6c1a,0x4664,\
-       {0x9a,0x0d,0xd2,0xe4,0xcc,0x16,0xd6, 0x64}} 
+       {0x9a,0x0d,0xd2,0xe4,0xcc,0x16,0xd6, 0x64}}
 
 
 **Description**
 
-A network application that requires TCPv6 I/O services can call one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search devices that publish an EFI TCPv6 Service Binding Protocol GUID. Such device supports the EFI TCPv6 Protocol and may be available for use. 
+A network application that requires TCPv6 I/O services can call one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search devices that publish an EFI TCPv6 Service Binding Protocol GUID. Such device supports the EFI TCPv6 Protocol and may be available for use.
 
 After a successful call to the **EFI_TCP6_SERVICE_BINDING_PROTOCOL.CreateChild()** function, the newly created child EFI TCPv6 Protocol driver is in an un-configured state; it is not ready to do any operation except *Poll()* send and receive data packets until configured.
 
-Every successful call to the **EFI_TCP6_SERVICE_BINDING_PROTOCOL.CreateChild()** function must be matched with a call to the **EFI_TCP6_SERVICE_BINDING_PROTOCOL.DestroyChild()** function to release the protocol driver.   
+Every successful call to the **EFI_TCP6_SERVICE_BINDING_PROTOCOL.CreateChild()** function must be matched with a call to the **EFI_TCP6_SERVICE_BINDING_PROTOCOL.DestroyChild()** function to release the protocol driver.
 
 
 .. _tcpv6-protocol:
@@ -1284,7 +1284,7 @@ TCPv6 Protocol
 
 EFI_TCP6_PROTOCOL
 #################
-  
+
 
 **Summary**
 
@@ -1362,7 +1362,7 @@ Each instance has its own independent settings.
 
 EFI_TCP6_PROTOCOL.GetModeData()
 ###############################
-  
+
 
 **Summary**
 
@@ -1371,8 +1371,8 @@ Get the current operational status.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP6_GET_MODE_DATA) (
@@ -1383,9 +1383,9 @@ Get the current operational status.
      OUT EFI_MANAGED_NETWORK_CONFIG_DATA  *MnpConfigData OPTIONAL,
      OUT EFI_SIMPLE_NETWORK_MODE          *SnpModeData OPTIONAL
      );
-    
 
-**Parameters**  
+
+**Parameters**
 
 This
  Pointer to the *EFI_TCP6_PROTOCOL* instance.
@@ -1400,7 +1400,7 @@ Ip6ModeData
  The buffer in which the current IPv6 configuration data used by the TCP instance is returned. Type *EFI_IP6_MODE_DATA* is defined in *EFI_IP6_PROTOCOL.GetModeData()*.
 
 MnpConfigData
- The buffer in which the current MNP configuration data used indirectly by the TCP instance is returned. Type *EFI_MANAGED_NETWORK_CONFIG_DATA* is defined in *EFI_MANAGED_NETWORK_PROTOCOL.GetModeData()*. 
+ The buffer in which the current MNP configuration data used indirectly by the TCP instance is returned. Type *EFI_MANAGED_NETWORK_CONFIG_DATA* is defined in *EFI_MANAGED_NETWORK_PROTOCOL.GetModeData()*.
 
 SnpModeData
  The buffer in which the current SNP mode data used indirectly by the TCP instance is returned. Type *EFI_SIMPLE_NETWORK_MODE* is defined in the *EFI_SIMPLE_NETWORK_PROTOCOL*.
@@ -1434,7 +1434,7 @@ RemoteAddress
  The remote IP address to which this EFI TCPv6 Protocol instance is connected. If *ActiveFlag* is **FALSE** (i.e., a passive TCPv6 instance), the instance only accepts connections from the *RemoteAddress*. If *ActiveFlag* is **TRUE** the instance will connect to the *RemoteAddress,* i.e., outgoing segments will be sent to this address and only segments from this address will be delivered to the application. When *ActiveFlag* is *FALSE,* it can be set to zero and means that incoming connection requests from any address will be accepted.
 
 RemotePort
- The remote port to which this EFI TCPv6 Protocol instance connects or from which connection request will be accepted by this EFI TCPv6 Protocol instance. If *ActiveFlag* is **FALSE** it can be zero and means that incoming connection request from any port will be accepted. Its value can not be zero when *ActiveFlag* is **TRUE**. 
+ The remote port to which this EFI TCPv6 Protocol instance connects or from which connection request will be accepted by this EFI TCPv6 Protocol instance. If *ActiveFlag* is **FALSE** it can be zero and means that incoming connection request from any port will be accepted. Its value can not be zero when *ActiveFlag* is **TRUE**.
 
  ActiveFlag
   Set it to **TRUE** to initiate an active open. Set it to **FALSE** to initiate a passive open to act as a server.
@@ -1486,7 +1486,7 @@ TimeWaitTimeout
  How many seconds to wait in TIME_WAIT state before the TCP instance is closed. The timer is disabled completely to provide a method to close the TCP connection quickly if it is set to zero. It is against the related RFC documents.
 
 KeepAliveProbes
- The maximum number of TCP keep-alive probes to send before giving up and resetting the connection if no response from the other end. Set to zero to disable keep-alive probe. 
+ The maximum number of TCP keep-alive probes to send before giving up and resetting the connection if no response from the other end. Set to zero to disable keep-alive probe.
 
 KeepAliveTime
  The number of seconds a connection needs to be idle before TCP sends out periodical keep-alive probes. When set to zero, the value is implementation specific. It should be ignored if keep-alive probe is disabled.
@@ -1495,7 +1495,7 @@ KeepAliveInterval
  The number of seconds between TCP keep-alive probes after the periodical keep-alive probe if no response. When set to zero, the value is implementation specific. It should be ignored if keep-alive probe is disabled.
 
 EnableNagle
- Set it to **TRUE** to enable the Nagle algorithm as defined in RFC896. Set it to **FALSE** to disable it. 
+ Set it to **TRUE** to enable the Nagle algorithm as defined in RFC896. Set it to **FALSE** to disable it.
 
 EnableTimeStamp
  Set it to **TRUE** to enable TCP timestamps option as defined in RFC7323. Set to **FALSE** to disable it.
@@ -1507,7 +1507,7 @@ EnableSelectiveAck
  Set it to **TRUE** to enable selective acknowledge mechanism described in RFC 2018. Set it to **FALSE** to disable it. Implementation that supports SACK can optionally support DSAK as defined in RFC 2883.
 
 EnablePathMtudiscovery
- Set it to **TRUE** to enable path MTU discovery as defined in RFC 1191. Set to **FALSE** to disable it. 
+ Set it to **TRUE** to enable path MTU discovery as defined in RFC 1191. Set to **FALSE** to disable it.
 
 Option setting with digital value will be modified by driver if it is set out of the implementation specific range and an implementation specific default value will be set accordingly.
 
@@ -1570,14 +1570,14 @@ ControlOption
    * - EFI_NOT_STARTED
      - No configuration data is available because this instance hasn’t been started.
    * - EFI_INVALID_PARAMETER
-     - *This* is **NULL**. 
+     - *This* is **NULL**.
 
 
 .. _efi-tcp6-protocol-configure:
 
 EFI_TCP6_PROTOCOL.Configure()
 #############################
-  
+
 
 **Summary**
 
@@ -1587,23 +1587,23 @@ this TCP instance.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP6_CONFIGURE) (  
-     IN EFI_TCP6_PROTOCOL        *This,  
-     IN EFI_TCP6_CONFIG_DATA     *Tcp6ConfigData OPTIONAL  
-     ); 
- 
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP6_CONFIGURE) (
+     IN EFI_TCP6_PROTOCOL        *This,
+     IN EFI_TCP6_CONFIG_DATA     *Tcp6ConfigData OPTIONAL
+     );
+
 
 **Parameters**
 
 This
- Pointer to the *EFI_TCP6_PROTOCOL* instance. 
+ Pointer to the *EFI_TCP6_PROTOCOL* instance.
 
 Tcp6ConfigData
-  Pointer to the configure data to configure the instance. 
+  Pointer to the configure data to configure the instance.
 
 
 **Description**
@@ -1611,7 +1611,7 @@ Tcp6ConfigData
 The *Configure()* function does the following:
 
 -   Initialize this TCP instance, i.e., initialize the communication end settings and specify active open or passive open for an instance.
--   Reset this TCP instance brutally, i.e., cancel all pending asynchronous tokens, flush transmission and receiving buffer directly without informing the communication peer. 
+-   Reset this TCP instance brutally, i.e., cancel all pending asynchronous tokens, flush transmission and receiving buffer directly without informing the communication peer.
 
 No other TCPv6 Protocol operation except *Poll()* can be executed by this instance until it is configured properly. For an active TCP instance, after a proper configuration it may call *Connect()* to initiates the three-way handshake. For a passive TCP instance, its state will transit to *Tcp6StateListen* after configuration, and *Accept()* may be called to listen the incoming TCP connection requests. If *Tcp6ConfigData* is set to *NULL,* the instance is reset. Resetting process will be done brutally, the state machine will be set to *Tcp6StateClosed* directly, the receive queue and transmit queue will be flushed, and no traffic is allowed through this instance.
 
@@ -1628,9 +1628,9 @@ No other TCPv6 Protocol operation except *Poll()* can be executed by this instan
      - The underlying IPv6 driver was responsible for choosing a source address for this instance, but no source address was available for use.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions are **TRUE**:
-       | • *This* is **NULL**. 
+       | • *This* is **NULL**.
        | • *Tcp6Config Data->AccessPoint.StationAddress* is neither zero nor one of the configured IP addresses in the underlying IPv6 driver.
-       | • *Tcp6Confi gData->AccessPoint.RemoteAddress* isn’t a valid unicast IPv6 address. 
+       | • *Tcp6Confi gData->AccessPoint.RemoteAddress* isn’t a valid unicast IPv6 address.
        | • *Tcp6Confi gData->AccessPoint.RemoteAddress* is zero or *Tcp6Co nfigData->AccessPoint.RemotePort* is zero when *Tcp6Co nfigData->AccessPoint.ActiveFlag* is **TRUE**.
        | • A same access point has been configured in other TCP instance properly.
    * - EFI_ACCESS_DENIED
@@ -1647,7 +1647,7 @@ No other TCPv6 Protocol operation except *Poll()* can be executed by this instan
 
 EFI_TCP6_PROTOCOL.Connect()
 ###########################
-  
+
 
 **Summary**
 
@@ -1656,13 +1656,13 @@ Initiate a nonblocking TCP connection request for an active TCP instance.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP6_CONNECT) (  
-     IN EFI_TCP6_PROTOCOL              *This,  
-     IN EFI_TCP6_CONNECTION_TOKEN      *ConnectionToken  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP6_CONNECT) (
+     IN EFI_TCP6_PROTOCOL              *This,
+     IN EFI_TCP6_CONNECTION_TOKEN      *ConnectionToken
      );
 
 
@@ -1691,7 +1691,7 @@ The *Connect()* function will initiate an active open to the remote peer configu
      EFI_EVENT          Event;
      EFI_STATUS         Status;
    }   EFI_TCP6_COMPLETION_TOKEN;
-     
+
 
 Event
  The Event to signal after request is finished and Status  field is updated by the EFI TCPv6 Protocol driver. The type of Event must be *EVT_NOTIFY_SIGNAL*.
@@ -1715,7 +1715,7 @@ various asynchronous tokens.
 
 
 Status
-  The *Status* in the *CompletionToken* will be set to one of the following values if the active open succeeds or an unexpected error happens: 
+  The *Status* in the *CompletionToken* will be set to one of the following values if the active open succeeds or an unexpected error happens:
 
   | **EFI_SUCCESS**: The active open succeeds and the instance’s state is Tcp6StateEstablished.
 
@@ -1754,10 +1754,10 @@ Status
      - This EFI TCPv6 Protocol instance has not been configured.
    * - EFI_ACCESS_DENIED
      - | One or more of the following conditions are **TRUE:**
-       | • This instance is not configured as an active one.  
+       | • This instance is not configured as an active one.
        | • This instance is not in *Tcp6StateClosed* state.
-   * - EFI_INVALID_PARAMETER 
-     - | One or more of the following are **TRUE:**. *This* is **NULL**.  
+   * - EFI_INVALID_PARAMETER
+     - | One or more of the following are **TRUE:**. *This* is **NULL**.
        | • *ConnectionToken* is **NULL**.
        | • *ConnectionToken->CompletionToken.Event* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
@@ -1770,7 +1770,7 @@ Status
 
 EFI_TCP6_PROTOCOL.Accept()
 ###########################
-  
+
 
 **Summary**
 
@@ -1779,8 +1779,8 @@ Listen on the passive instance to accept an incoming connection request. This is
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP6_ACCEPT) (
@@ -1801,13 +1801,13 @@ ListenToken
 **Related Definition**
 
 .. code-block::
-  
-   //***********************************************  
-   // EFI_TCP6_LISTEN_TOKEN  
-   //***********************************************  
-   typedef struct {  
-     EFI_TCP6_COMPLETION_TOKEN      CompletionToken;  
-     EFI_HANDLE                     NewChildHandle;  
+
+   //***********************************************
+   // EFI_TCP6_LISTEN_TOKEN
+   //***********************************************
+   typedef struct {
+     EFI_TCP6_COMPLETION_TOKEN      CompletionToken;
+     EFI_HANDLE                     NewChildHandle;
    }   EFI_TCP6_LISTEN_TOKEN;
 
 
@@ -1846,12 +1846,12 @@ This function only can be called when current TCP instance is in *Tcp6StateListe
    * - EFI_NOT_STARTED
      - This EFI TCPv6 Protocol instance has not been configured.
    * - EFI_ACCESS_DENIED
-     - | One or more of the following are **TRUE:** 
+     - | One or more of the following are **TRUE:**
        | • This instance is not a passive instance.
        | • This instance is not in *Tcp6StateListen* state.
        | • The same listen token has already existed in the listen token queue of this TCP instance.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following are **TRUE:** 
+     - | One or more of the following are **TRUE:**
        | • *This* is **NULL**.
        | • *ListenToken* is **NULL**.
        | • *ListentToken->CompletionToken.Event* is **NULL**.
@@ -1865,7 +1865,7 @@ This function only can be called when current TCP instance is in *Tcp6StateListe
 
 EFI_TCP6_PROTOCOL.Transmit()
 #############################
-  
+
 
 **Summary**
 
@@ -1874,15 +1874,15 @@ Queues outgoing data into the transmit queue.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP6_TRANSMIT) (  
-     IN EFI_TCP6_PROTOCOL           *This,  
-     IN EFI_TCP6_IO_TOKEN           *Token  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP6_TRANSMIT) (
+     IN EFI_TCP6_PROTOCOL           *This,
+     IN EFI_TCP6_IO_TOKEN           *Token
      );
- 
+
 
 **Parameters**
 
@@ -1912,7 +1912,7 @@ The *Transmit()* function queues a sending request to this TCP instance along wi
      EFI_TCP6_TRANSMIT_DATA      *TxData;
    }                Packet;
    }   EFI_TCP6_IO_TOKEN;
-  
+
 
 Status
   When transmission finishes or meets any unexpected error it will be set to one of the following values:
@@ -1929,17 +1929,17 @@ Status
   | **EFI_ICMP_ERROR:** The transmission fails and some other ICMP error is received.
   | **EFI_DEVICE_ERROR:** An unexpected system or network error occurs.
   | **EFI_SECURITY_VIOLATION**: The receiving or transmission operation was failed because of IPSec policy check.
- 
+
 RxData
  When this token is used for receiving, *RxData* is a pointer to *EFI_TCP6_RECEIVE_DATA*. Type *EFI_TCP6_RECEIVE_DATA* is defined below.
 
 TxData
  When this token is used for transmitting, *TxData* is a pointer to *EFI_TCP6_TRANSMIT_DATA*. Type *EFI_TCP6_TRANSMIT_DATA* is defined below.
 
-The EFI_TCP6_IO_TOKEN structure is used for both transmit and receive operations. 
+The EFI_TCP6_IO_TOKEN structure is used for both transmit and receive operations.
 
 When used for transmitting, the CompletionToken.Event and TxData fields must be filled in by the user. After the transmit operation completes, the CompletionToken.Status
-field is updated by the instance and the Event is signaled. 
+field is updated by the instance and the Event is signaled.
 
 When used for receiving, the CompletionToken.Event and RxData fields must be filled in by the user. After a receive operation completes, RxData and Status are updated by the instance and the Event is signaled.
 
@@ -1969,7 +1969,7 @@ FragmentCount
 FragmentTable
  An array of fragment descriptors. Type *EFI_TCP6_FRAGMENT_DATA* is defined below.
 
-When TCPv6 driver wants to deliver received data to the application, it will pick up the first queued receiving token, update its *Token->Packet.RxData* then signal the *Token->CompletionToken.Event*. 
+When TCPv6 driver wants to deliver received data to the application, it will pick up the first queued receiving token, update its *Token->Packet.RxData* then signal the *Token->CompletionToken.Event*.
 
 The *FragmentBuffer* in *FragmentTable* is allocated by the application when calling *Receive()* function and received data will be copied to those buffers by the driver. FragmentTable may contain multiple buffers that are NOT in the continuous memory locations. The application should combine those buffers in the FragmentTable to process data if necessary.
 
@@ -1988,7 +1988,7 @@ FragmentLength
  Length of data buffer in the fragment.
 
 FragmentBuffer
- Pointer to the data buffer in the fragment. *EFI_TCP6_FRAGMENT_DATA* allows multiple receive or transmit buffers to be specified. The purpose of this structure is to provide scattered read and write. 
+ Pointer to the data buffer in the fragment. *EFI_TCP6_FRAGMENT_DATA* allows multiple receive or transmit buffers to be specified. The purpose of this structure is to provide scattered read and write.
 
 .. code-block::
 
@@ -2044,9 +2044,9 @@ The EFI TCPv6 Protocol user must fill this data structure before sending a packe
        | • *Token->Packet.FragmentCount* is zero.
        | • *Token->Packet.DataLength* is not equal to the sum of fragment lengths.
    * - EFI_ACCESS_DENIED
-     - | One or more of the following conditions are **TRUE:**  
+     - | One or more of the following conditions are **TRUE:**
        | • A transmit completion token with the same *Token-> CompletionToken.Event* was already in the transmission queue.
-       | • The current instance is in Tcp6StateClosed state.  
+       | • The current instance is in Tcp6StateClosed state.
        | • The current instance is a passive one and it is in *Tcp6StateListen* state.
        | • User has called *Close()* to disconnect this connection.
    * - EFI_NOT_READY
@@ -2063,7 +2063,7 @@ The EFI TCPv6 Protocol user must fill this data structure before sending a packe
 
 EFI_TCP6_PROTOCOL.Receive()
 ###########################
-  
+
 
 **Summary**
 
@@ -2072,13 +2072,13 @@ Places an asynchronous receive request into the receiving queue.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP6_RECEIVE) (  
-     IN EFI_TCP6_PROTOCOL        *This,  
-     IN EFI_TCP6_IO_TOKEN        *Token  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP6_RECEIVE) (
+     IN EFI_TCP6_PROTOCOL        *This,
+     IN EFI_TCP6_IO_TOKEN        *Token
      );
 
 
@@ -2109,7 +2109,7 @@ The *Receive* () function places a completion token into the receive packet queu
    * - EFI_NO_MAPPING
      - The underlying IPv6 driver was responsible for choosing a source address for this instance, but no source address was available for use.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE:**  
+     - | One or more of the following conditions is **TRUE:**
        | • *This* is **NULL**.
        | • *Token* is **NULL**.
        | • *Token->CompletionToken.Event* is **NULL**.
@@ -2138,7 +2138,7 @@ The *Receive* () function places a completion token into the receive packet queu
 
 EFI_TCP6_PROTOCOL.Close()
 #########################
-  
+
 
 **Summary**
 
@@ -2147,8 +2147,8 @@ Disconnecting a TCP connection gracefully or reset a TCP connection. This functi
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TCP6_CLOSE)(
@@ -2169,7 +2169,7 @@ CloseToken
 **Related Definition**
 
 .. code-block::
-  
+
    //************************************************
    // EFI_TCP6_CLOSE_TOKEN
    //************************************************
@@ -2226,7 +2226,7 @@ Initiate an asynchronous close token to TCP driver. After *Close()* is called, a
 
 EFI_TCP6_PROTOCOL.Cancel()
 ##########################
-  
+
 
 **Summary**
 
@@ -2235,15 +2235,15 @@ Abort an asynchronous connection, listen, transmission or receive request.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP6_CANCEL)(  
-     IN EFI_TCP6_PROTOCOL              *This,  
-     IN EFI_TCP6_COMPLETION_TOKEN      *Token OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP6_CANCEL)(
+     IN EFI_TCP6_PROTOCOL              *This,
+     IN EFI_TCP6_COMPLETION_TOKEN      *Token OPTIONAL
      );
- 
+
 
 **Parameters**
 
@@ -2253,12 +2253,12 @@ This
 Token
   Pointer to a token that has been issued by
 
-  | **EFI_TCP6_PROTOCOL.Connect(),** 
+  | **EFI_TCP6_PROTOCOL.Connect(),**
   | **EFI_TCP6_PROTOCOL.Accept(),**
-  | **EFII_TCP6_PROTOCOL.Transmit()** or  
-  | **EFI_TCP6_PROTOCOL.Receive()**. If **NULL**, all pending tokens issued by above four functions will be aborted. Type 
+  | **EFII_TCP6_PROTOCOL.Transmit()** or
+  | **EFI_TCP6_PROTOCOL.Receive()**. If **NULL**, all pending tokens issued by above four functions will be aborted. Type
   | **EFI_TCP6_COMPLETION_TOKEN** is defined in
-  | **EFI_TCP6_PROTOCOL.Connect()**. 
+  | **EFI_TCP6_PROTOCOL.Connect()**.
 
 
 **Description**
@@ -2288,7 +2288,7 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
 
 EFI_TCP6_PROTOCOL.Poll()
 ########################
-  
+
 
 **Summary**
 
@@ -2297,16 +2297,16 @@ Poll to receive incoming data and transmit outgoing segments.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TCP6_POLL) (  
-     IN EFI_TCP6_PROTOCOL       *This  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TCP6_POLL) (
+     IN EFI_TCP6_PROTOCOL       *This
      );
 
 
-**Parameters** 
+**Parameters**
 
 This
  Pointer to the *EFI_TCP6_PROTOCOL* instance.
@@ -2329,7 +2329,7 @@ function in a high frequency.
    * - EFI_SUCCESS
      - Incoming or outgoing data was processed.
    * - EFI_INVALID_PARAMETER
-     - *This* is **NULL**. 
+     - *This* is **NULL**.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
    * - EFI_NOT_READY
@@ -2347,7 +2347,7 @@ This section defines the EFI IPv4 (Internet Protocol version 4) Protocol interfa
 
 -  **EFI IPv4 Service Binding Protocol**
 -  **EFI IPv4 Variable**
--  **EFI IPv4 Protocol** 
+-  **EFI IPv4 Protocol**
 
 The EFI IPv4 Protocol provides basic network IPv4 packet I/O services, which includes support for a subset of the Internet Control Message Protocol (ICMP) and may include support for the Internet Group Management Protocol (IGMP).
 
@@ -2357,7 +2357,7 @@ The EFI IPv4 Protocol supports IPv4 classless IP addressing, and deprecates the 
 
 #. RFC 4632 — "Classless Inter-domain Routing (CIDR): The    Internet Address Assignment and Aggregation Plan",
 
-#. RFC 3021 — "Using 31-Bit Prefixes on IPv4 Point-to-Point    Links"  
+#. RFC 3021 — "Using 31-Bit Prefixes on IPv4 Point-to-Point    Links"
 
 
 .. _ip4-service-binding-protocol:
@@ -2370,7 +2370,7 @@ IP4 Service Binding Protocol
 
 EFI_IP4_SERVICE_BINDING_PROTOCOL
 ################################
-  
+
 
 **Summary**
 
@@ -2405,7 +2405,7 @@ IP4 Protocol
 
 EFI_IP4_PROTOCOL
 ################
-  
+
 
 **Summary**
 
@@ -2440,13 +2440,13 @@ The EFI IPv4 Protocol implements a simple packet-oriented interface that can be 
 **Parameters**
 
 GetModeData
- Gets the current operational settings for this instance of the EFI IPv4 Protocol driver. See the *GetModeData()* function description. 
+ Gets the current operational settings for this instance of the EFI IPv4 Protocol driver. See the *GetModeData()* function description.
 
 Configure
  Changes or resets the operational settings for the EFI IPv4 Protocol. See the *Configure()* function description.
 
 Groups
- Joins and leaves multicast groups. See the *Groups()* function description. 
+ Joins and leaves multicast groups. See the *Groups()* function description.
 
 Routes
  Adds and deletes routing table entries. See the *Routes()* function description.
@@ -2475,7 +2475,7 @@ The *EFI_IP4_PROTOCOL* defines a set of simple IPv4, ICMPv4, and IGMPv4 services
 
 EFI_IP4_PROTOCOL.GetModeData()
 ##############################
-  
+
 
 **Summary**
 
@@ -2484,16 +2484,16 @@ Gets the current operational settings for this instance of the EFI IPv4 Protocol
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP4_GET_MODE_DATA) (  
-     IN EFI_IP4_PROTOCOL                  *This,  
-     OUT EFI_IP4_MODE_DATA                *Ip4ModeData OPTIONAL,  
-     OUT EFI_MANAGED_NETWORK_CONFIG_DATA  *MnpConfigData OPTIONAL,  
-     OUT EFI_SIMPLE_NETWORK_MODE          *SnpModeData OPTIONAL  
-     ); 
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP4_GET_MODE_DATA) (
+     IN EFI_IP4_PROTOCOL                  *This,
+     OUT EFI_IP4_MODE_DATA                *Ip4ModeData OPTIONAL,
+     OUT EFI_MANAGED_NETWORK_CONFIG_DATA  *MnpConfigData OPTIONAL,
+     OUT EFI_SIMPLE_NETWORK_MODE          *SnpModeData OPTIONAL
+     );
 
 
 **Parameters**
@@ -2537,7 +2537,7 @@ The *GetModeData()* function returns the current operational mode data for this 
    }   EFI_IP4_MODE_DATA;
 
 IsStarted
- Set to **TRUE** after this EFI IPv4 Protocol instance has been successfully configured with operational parameters by calling the *Configure()* interface when EFI IPv4 Protocol instance is stopped All other fields in this structure are undefined until this field is **TRUE**. 
+ Set to **TRUE** after this EFI IPv4 Protocol instance has been successfully configured with operational parameters by calling the *Configure()* interface when EFI IPv4 Protocol instance is stopped All other fields in this structure are undefined until this field is **TRUE**.
 
  Set to **FALSE** when the instance's operational parameter has been reset.
 
@@ -2548,9 +2548,9 @@ ConfigData
  Current configuration settings. Undefined until *IsStarted* is **TRUE**. Type *EFI_IP4_CONFIG_DATA* is defined below.
 
 IsConfigured
- Set to **TRUE** when the EFI IPv4 Protocol instance has a station address and subnet mask. If it is using the default address, the default address has been acquired. 
+ Set to **TRUE** when the EFI IPv4 Protocol instance has a station address and subnet mask. If it is using the default address, the default address has been acquired.
 
- Set to **FALSE** when the EFI IPv4 Protocol driver is not configured. 
+ Set to **FALSE** when the EFI IPv4 Protocol driver is not configured.
 
 GroupCount
  Number of joined multicast groups. Undefined until *IsConfigured* is **TRUE**.
@@ -2574,7 +2574,7 @@ The *EFI_IP4_MODE_DATA* structure describes the operational state of this IPv4 i
 
 
 .. code-block::
-  
+
    //**********************************************
    // EFI_IP4_CONFIG_DATA
    //**********************************************
@@ -2638,10 +2638,10 @@ TransmitTimeout
  The timer timeout value (number of microseconds) for the transmit timeout event to be associated with each outgoing packet. Zero means do not drop outgoing packets.
 
 The *EFI_IP4_CONFIG_DATA* structure is used to report and change IPv4 session parameters.
-  
+
 
 .. code-block::
-  
+
    //**********************************************
    // EFI_IP4_ROUTE_TABLE
    //**********************************************
@@ -2649,7 +2649,7 @@ The *EFI_IP4_CONFIG_DATA* structure is used to report and change IPv4 session pa
      EFI_IPv4_ADDRESS        SubnetAddress;
      EFI_IPv4_ADDRESS        SubnetMask;
      EFI_IPv4_ADDRESS        GatewayAddress;
-   }   EFI_IP4_ROUTE_TABLE;  
+   }   EFI_IP4_ROUTE_TABLE;
 
 
 SubnetAddress
@@ -2662,10 +2662,10 @@ GatewayAddress
  The IPv4 address of the gateway that redirects packets to this subnet. If the IPv4 address is 0.0.0.0, then packets to this subnet are not redirected.
 
 *EFI_IP4_ROUTE_TABLE* is the entry structure that is used in routing tables.
-  
 
-.. code-block::  
-   
+
+.. code-block::
+
    //**********************************************
    // EFI_IP4_ICMP_TYPE
    //**********************************************
@@ -2673,7 +2673,6 @@ GatewayAddress
      UINT8        Type;
      UINT8        Code;
    }   EFI_IP4_ICMP_TYPE
-
 
 
 Type
@@ -2693,7 +2692,7 @@ EFI_IP4_ICMP_TYPE is used to describe those ICMP messages that are supported by 
 
    * - EFI_SUCCESS
      - The operation completed successfully.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
      - The required mode data could not be allocated.
@@ -2703,7 +2702,7 @@ EFI_IP4_ICMP_TYPE is used to describe those ICMP messages that are supported by 
 
 EFI_IP4_PROTOCOL.Configure()
 ############################
-  
+
 
 **Summary**
 
@@ -2712,8 +2711,8 @@ Assigns an IPv4 address and subnet mask to this EFI IPv4 Protocol driver instanc
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP4_CONFIGURE) (
@@ -2734,9 +2733,9 @@ IpConfigData
 **Description**
 
 
-The *Configure()* function is used to set, change, or reset the operational parameters and filter settings for this EFI IPv4 Protocol instance. Until these parameters have been set, no network traffic can be sent or received by this instance. Once the parameters have been reset (by calling this function with *IpConfigData* set to **NULL** ), no more traffic can be sent or received until these parameters have been set again. Each EFI IPv4 Protocol instance can be started and stopped independently of each other by enabling or disabling their receive filter settings with the *Configure()* function. 
+The *Configure()* function is used to set, change, or reset the operational parameters and filter settings for this EFI IPv4 Protocol instance. Until these parameters have been set, no network traffic can be sent or received by this instance. Once the parameters have been reset (by calling this function with *IpConfigData* set to **NULL** ), no more traffic can be sent or received until these parameters have been set again. Each EFI IPv4 Protocol instance can be started and stopped independently of each other by enabling or disabling their receive filter settings with the *Configure()* function.
 
-When *IpConfigData.UseDefaultAddress* is set to *FALSE,* the new station address will be appended as an alias address into the addresses list in the EFI IPv4 Protocol driver. While set to *TRUE,* *Configure()* will trigger the *EFI_IP4_CONFIG2_PROTOCOL* to retrieve the default IPv4 address if it is not available yet. Clients could frequently call *GetModeData()* to check the status to ensure that the default IPv4 address is ready. 
+When *IpConfigData.UseDefaultAddress* is set to *FALSE,* the new station address will be appended as an alias address into the addresses list in the EFI IPv4 Protocol driver. While set to *TRUE,* *Configure()* will trigger the *EFI_IP4_CONFIG2_PROTOCOL* to retrieve the default IPv4 address if it is not available yet. Clients could frequently call *GetModeData()* to check the status to ensure that the default IPv4 address is ready.
 
 If operational parameters are reset or changed, any pending transmit and receive requests will be cancelled. Their completion token status will be set to *EFI_ABORTED* and their events will be signaled.
 
@@ -2754,7 +2753,7 @@ If operational parameters are reset or changed, any pending transmit and receive
    * - EFI_IP_ADDRESS_CONFLICT
      - There is an address conflict in response to the Arp invocation
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE:**  
+     - | One or more of the following conditions is **TRUE:**
        | • *This* is **NULL**.
        | • *IpConfigData.StationAddress* is not a unicast IPv4 address.
        | • *IpConfigData.SubnetMask* is not a valid IPv4 subnet mask.
@@ -2766,14 +2765,14 @@ If operational parameters are reset or changed, any pending transmit and receive
    * - EFI_ALREADY_STARTED
      - The interface is already open and must be stopped before the IPv4 address or subnet mask can be changed. The interface must also be stopped when switching to/from raw packet mode.
    * - EFI_DEVICE_ERROR
-     - An unexpected system or network error occurred. The EFI IPv4 Protocol driver instance is not opened. 
+     - An unexpected system or network error occurred. The EFI IPv4 Protocol driver instance is not opened.
 
 
 .. _efi-ip4-protocol-groups:
 
 EFI_IP4_PROTOCOL.Groups()
 #########################
-  
+
 
 **Summary**
 
@@ -2782,16 +2781,16 @@ Joins and leaves multicast groups.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP4_GROUPS) (  
-     IN EFI_IP4_PROTOCOL      *This,  
-     IN BOOLEAN               JoinFlag,  
-     IN EFI_IPv4_ADDRESS      *GroupAddress OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP4_GROUPS) (
+     IN EFI_IP4_PROTOCOL      *This,
+     IN BOOLEAN               JoinFlag,
+     IN EFI_IPv4_ADDRESS      *GroupAddress OPTIONAL
      );
- 
+
 
 **Parameters**
 
@@ -2809,7 +2808,7 @@ GroupAddress
 
 The *Groups()* function is used to join and leave multicast group sessions. Joining a group will enable reception of matching multicast packets. Leaving a group will disable the multicast packet reception.
 
-If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups will be left. 
+If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups will be left.
 
 
 **Status Codes Returned**
@@ -2845,7 +2844,7 @@ If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups wil
 
 EFI_IP4_PROTOCOL.Routes()
 #########################
-  
+
 
 **Summary**
 
@@ -2854,18 +2853,18 @@ Adds and deletes routing table entries.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP4_ROUTES) (  
-     IN EFI_IP4_PROTOCOL      *This,  
-     IN BOOLEAN               DeleteRoute,  
-     IN EFI_IPv4_ADDRESS      *SubnetAddress,  
-     IN EFI_IPv4_ADDRESS      *SubnetMask,  
-     IN EFI_IPv4_ADDRESS      *GatewayAddress  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP4_ROUTES) (
+     IN EFI_IP4_PROTOCOL      *This,
+     IN BOOLEAN               DeleteRoute,
+     IN EFI_IPv4_ADDRESS      *SubnetAddress,
+     IN EFI_IPv4_ADDRESS      *SubnetMask,
+     IN EFI_IPv4_ADDRESS      *GatewayAddress
      );
- 
+
 
 **Parameters**
 
@@ -2882,20 +2881,20 @@ SubnetMask
  The subnet mask of *SubnetAddress*.
 
 GatewayAddress
- The unicast gateway IPv4 address for this route. 
+ The unicast gateway IPv4 address for this route.
 
 
 **Description**
 
-The *Routes()* function adds a route to or deletes a route from the routing table. 
+The *Routes()* function adds a route to or deletes a route from the routing table.
 
-Routes are determined by comparing the *SubnetAddress* with the destination IPv4 address arithmetically *AND* -ed with the *SubnetMask*. The gateway address must be on the same subnet as the configured station address. 
+Routes are determined by comparing the *SubnetAddress* with the destination IPv4 address arithmetically *AND* -ed with the *SubnetMask*. The gateway address must be on the same subnet as the configured station address.
 
-The default route is added with *SubnetAddress* and *SubnetMask* both set to 0.0.0.0. The default route matches all destination IPv4 addresses that do not match any other routes. 
+The default route is added with *SubnetAddress* and *SubnetMask* both set to 0.0.0.0. The default route matches all destination IPv4 addresses that do not match any other routes.
 
-A *GatewayAddress* that is zero is a nonroute. Packets are sent to the destination IP address if it can be found in the ARP cache or on the local subnet. One automatic nonroute entry will be inserted into the routing table for outgoing packets that are addressed to a local subnet (gateway address of 0.0.0.0). 
+A *GatewayAddress* that is zero is a nonroute. Packets are sent to the destination IP address if it can be found in the ARP cache or on the local subnet. One automatic nonroute entry will be inserted into the routing table for outgoing packets that are addressed to a local subnet (gateway address of 0.0.0.0).
 
-Each EFI IPv4 Protocol instance has its own independent routing table. Those EFI IPv4 Protocol instances that use the default IPv4 address will also have copies of the routing table that was provided by the *EFI_IP4_CONFIG2_PROTOCOL,* and these copies will be updated whenever the EIF IPv4 Protocol driver reconfigures its instances. As a result, client modification to the routing table will be lost. 
+Each EFI IPv4 Protocol instance has its own independent routing table. Those EFI IPv4 Protocol instances that use the default IPv4 address will also have copies of the routing table that was provided by the *EFI_IP4_CONFIG2_PROTOCOL,* and these copies will be updated whenever the EIF IPv4 Protocol driver reconfigures its instances. As a result, client modification to the routing table will be lost.
 
 **NOTE**:  *There is no way to set up routes to other network interface cards because each network interface card has its own independent network stack that shares information only through* EFI IPv4 variable.
 
@@ -2919,8 +2918,8 @@ Each EFI IPv4 Protocol instance has its own independent routing table. Those EFI
        | • *GatewayAddress* is **NULL**.
        | • * *SubnetAddress* is not a valid subnet address.
        | • * *SubnetMask* is not a valid subnet mask.
-       | • * *GatewayAddress* is not a valid unicast IPv4 address. 
-   * - EFI_OUT_OF_RESOURCES 
+       | • * *GatewayAddress* is not a valid unicast IPv4 address.
+   * - EFI_OUT_OF_RESOURCES
      - Could not add the entry to the routing table.
    * - EFI_NOT_FOUND
      - This route is not in the routing table (when *DeleteRoute* is **TRUE**).
@@ -2932,7 +2931,7 @@ Each EFI IPv4 Protocol instance has its own independent routing table. Those EFI
 
 EFI_IP4_PROTOCOL.Transmit()
 ###########################
-  
+
 
 **Summary**
 
@@ -2941,13 +2940,13 @@ Places outgoing data packets into the transmit queue.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP4_TRANSMIT) (  
-     IN EFI_IP4_PROTOCOL            *This,  
-     IN EFI_IP4_COMPLETION_TOKEN    *Token  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP4_TRANSMIT) (
+     IN EFI_IP4_PROTOCOL            *This,
+     IN EFI_IP4_COMPLETION_TOKEN    *Token
      );
 
 
@@ -2978,17 +2977,17 @@ The *Transmit()* function places a sending request in the transmit queue of this
      union {
        EFI_IP4_RECEIVE_DATA     *RxData;
        EFI_IP4_TRANSMIT_DATA    *TxData;
-     }              Packet; 
+     }              Packet;
    } EFI_IP4_COMPLETION_TOKEN;
-  
-           
+
+
 Event
  This *Event* will be signaled after the *Status* field is updated by the EFI IPv4 Protocol driver. The type of *Event* must be EFI_NOTIFY_SIGNAL. The Task Priority Level (TPL) of *Event* must be lower than or equal to TPL_CALLBACK.
 
 Status
   Will be set to one of the following values:
 
-  | **EFI_SUCCESS.** The receive or transmit completed successfully. 
+  | **EFI_SUCCESS.** The receive or transmit completed successfully.
   | **EFI_ABORTED.** The receive or transmit was aborted.
 
   | **EFI_TIMEOUT.** The transmit timeout expired.
@@ -3013,22 +3012,22 @@ When the structure is used for receiving, only the *Event* field must be filled 
 
 
 .. code-block::
-  
-   //**********************************************  
-   // EFI_IP4_RECEIVE_DATA  
-   //**********************************************  
-   typedef struct {  
-     EFI_TIME              TimeStamp;  
-     EFI_EVENT             RecycleSignal;  
-     UINT32                HeaderLength;  
-     EFI_IP4_HEADER        *Header;  
-     UINT32                OptionsLength;  
-     VOID                  *Options;  
-     UINT32                DataLength;  
-     UINT32                FragmentCount;  
-     EFI_IP4_FRAGMENT_DATA FragmentTable[1];    
+
+   //**********************************************
+   // EFI_IP4_RECEIVE_DATA
+   //**********************************************
+   typedef struct {
+     EFI_TIME              TimeStamp;
+     EFI_EVENT             RecycleSignal;
+     UINT32                HeaderLength;
+     EFI_IP4_HEADER        *Header;
+     UINT32                OptionsLength;
+     VOID                  *Options;
+     UINT32                DataLength;
+     UINT32                FragmentCount;
+     EFI_IP4_FRAGMENT_DATA FragmentTable[1];
    }   EFI_IP4_RECEIVE_DATA;
-  
+
 TimeStamp
  Time when the EFI IPv4 Protocol driver accepted the packet. *TimeStamp* is zero filled if receive timestamps are disabled or unsupported.
 
@@ -3058,7 +3057,7 @@ FragmentTable
 
 The EFI IPv4 Protocol receive data structure is filled in when IPv4 packets have been assembled (or when raw packets have been received). In the case of IPv4 packet assembly, the individual packet fragments are only verified and are not reorganized into a single linear buffer.
 
-The *FragmentTable* contains a sorted list of zero or more packet fragment descriptors. The referenced packet fragments may not be in contiguous memory locations. 
+The *FragmentTable* contains a sorted list of zero or more packet fragment descriptors. The referenced packet fragments may not be in contiguous memory locations.
 
 .. code-block::
 
@@ -3084,7 +3083,7 @@ The *FragmentTable* contains a sorted list of zero or more packet fragment descr
 The fields in the IPv4 header structure are defined in the Internet Protocol version 4 specification, which can be found at "Links to UEFI-Related Documents" (*http://uefi.org/uefi*) under the heading "Internet Protocol version 4 Specification".
 
 
-.. code-block:: 
+.. code-block::
 
    //**********************************************
    // EFI_IP4_FRAGMENT_DATA
@@ -3103,7 +3102,7 @@ FragmentBuffer
 The *EFI_IP4_FRAGMENT_DATA* structure describes the location and length of the IPv4 packet fragment to transmit or that has been received.
 
 
-.. code-block:: 
+.. code-block::
 
    //**********************************************
    // EFI_IP4_TRANSMIT_DATA
@@ -3116,14 +3115,14 @@ The *EFI_IP4_FRAGMENT_DATA* structure describes the location and length of the I
      UINT32                   TotalDataLength;
      UINT32                   FragmentCount;
      EFI_IP4_FRAGMENT_DATA    FragmentTable[1];
-   }   EFI_IP4_TRANSMIT_DATA; 
+   }   EFI_IP4_TRANSMIT_DATA;
 
-  
+
 DestinationAddress
- The destination IPv4 address. Ignored if *RawData* is **TRUE**. 
+ The destination IPv4 address. Ignored if *RawData* is **TRUE**.
 
 OverrideData
- If not **NULL,** the IPv4 transmission control override data. Ignored if *RawData* is **TRUE**. Type *EFI_IP4_OVERRIDE_DATA* is defined below. 
+ If not **NULL,** the IPv4 transmission control override data. Ignored if *RawData* is **TRUE**. Type *EFI_IP4_OVERRIDE_DATA* is defined below.
 
 OptionsLength
  Length of the IPv4 header options data. Must be zero if the IPv4 driver does not support IPv4 options. Ignored if *RawData* is **TRUE**.
@@ -3197,11 +3196,11 @@ The information and flags in the override data structure will override default p
        | • *Token.Event* is **NULL**.
        | • *Token.Packet.TxData* is **NULL**..
        | • *Token.Packet.TxData.OverrideData. GatewayAddress* in the override data structure is not a unicast IPv4 address if *OverrideData* is not **NULL**..
-       | • *Token.Packet.TxData.OverrideData*. *SourceAddress* is not a unicast IPv4 address if *OverrideData* is not **NULL**.  
+       | • *Token.Packet.TxData.OverrideData*. *SourceAddress* is not a unicast IPv4 address if *OverrideData* is not **NULL**.
        | • *Token.Packet.OptionsLength* is not zero and *Token.Packet.OptionsBuffer* is **NULL**..
        | • *Token.Packet.FragmentCount* is zero.
-       | • One or more of the *Tok en.Packet.TxData.FragmentTable[]. FragmentLength* fields is zero. 
-       | • One or more of the *Tok en.Packet.TxData.FragmentTable[]. FragmentBuffer* fields is **NULL**. 
+       | • One or more of the *Tok en.Packet.TxData.FragmentTable[]. FragmentLength* fields is zero.
+       | • One or more of the *Tok en.Packet.TxData.FragmentTable[]. FragmentBuffer* fields is **NULL**.
        | • *Tok en.Packet.TxData.TotalDataLength* is zero or not equal to the sum of fragment lengths.
        | • The IP header in *FragmentTable* is not a well-formed header when *RawData* is **TRUE**.
    * - EFI_ACCESS_DENIED
@@ -3224,7 +3223,7 @@ The information and flags in the override data structure will override default p
 
 EFI_IP4_PROTOCOL.Receive()
 ###########################
-  
+
 
 **Summary**
 
@@ -3233,13 +3232,13 @@ Places a receiving request into the receiving queue.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP4_RECEIVE) (  
-     IN EFI_IP4_PROTOCOL            *This,  
-     IN EFI_IP4_COMPLETION_TOKEN    *Token  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP4_RECEIVE) (
+     IN EFI_IP4_PROTOCOL            *This,
+     IN EFI_IP4_COMPLETION_TOKEN    *Token
      );
 
 
@@ -3272,7 +3271,7 @@ The *Token.Event* field in the completion token must be filled in by the caller 
    * - EFI_NO_MAPPING
      - When using the default address, configuration (DHCP, BOOTP, RARP, etc.) is not finished yet.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE:**  
+     - | One or more of the following conditions is **TRUE:**
        | • *This* is **NULL**.
        | • *Token* is **NULL**.
        | • *Token.Event* is **NULL**.
@@ -3294,7 +3293,7 @@ The *Token.Event* field in the completion token must be filled in by the caller 
 
 EFI_IP4_PROTOCOL.Cancel()
 #########################
-  
+
 
 **Summary**
 
@@ -3303,15 +3302,15 @@ Abort an asynchronous transmit or receive request.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP4_CANCEL)(  
-     IN EFI_IP4_PROTOCOL            *This,  
-     IN EFI_IP4_COMPLETION_TOKEN    *Token OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP4_CANCEL)(
+     IN EFI_IP4_PROTOCOL            *This,
+     IN EFI_IP4_COMPLETION_TOKEN    *Token OPTIONAL
      );
- 
+
 
 **Parameters**
 
@@ -3342,14 +3341,14 @@ The Cancel() function is used to abort a pending transmit or receive request. If
    * - EFI_NO_MAPPING
      - When using the default address, configuration (DHCP, BOOTP, RARP, etc.) is not finished yet.
    * - EFI_NOT_FOUND
-     - When *Token* is not **NULL,** the asynchronous I/O request was not found in the transmit or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*. 
+     - When *Token* is not **NULL,** the asynchronous I/O request was not found in the transmit or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*.
 
 
 .. _efi-ip4-protocol-poll:
 
 EFI_IP4_PROTOCOL.Poll()
 #######################
-  
+
 
 **Summary**
 
@@ -3358,12 +3357,12 @@ Polls for incoming data packets and processes outgoing data packets.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP4_POLL) (  
-     IN EFI_IP4_PROTOCOL         *This  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP4_POLL) (
+     IN EFI_IP4_PROTOCOL         *This
      );
 
 
@@ -3375,7 +3374,7 @@ This
 
 **Description**
 
-The *Poll()* function polls for incoming data packets and processes outgoing data packets. Network drivers and applications can call the *EFI_IP4_PROTOCOL* *.Poll()* function to increase the rate that data packets are moved between the communications device and the transmit and receive queues. 
+The *Poll()* function polls for incoming data packets and processes outgoing data packets. Network drivers and applications can call the *EFI_IP4_PROTOCOL* *.Poll()* function to increase the rate that data packets are moved between the communications device and the transmit and receive queues.
 
 In some systems the periodic timer event may not poll the underlying communications device fast enough to transmit and/or receive all data packets without missing incoming packets or dropping outgoing packets. Drivers and applications that are experiencing packet loss should try calling the *EFI_IP4_PROTOCOL* *.Poll()* function more often.
 
@@ -3391,7 +3390,7 @@ In some systems the periodic timer event may not poll the underlying communicati
    * - EFI_NOT_STARTED
      - This EFI IPv4 Protocol instance has not been started.
    * - EFI_INVALID_PARAMETER
-     - *This* is **NULL**.  
+     - *This* is **NULL**.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
    * - EFI_NOT_READY
@@ -3412,7 +3411,7 @@ This section provides a detailed description of the EFI IPv4 Configuration II Pr
 
 EFI_IP4_CONFIG2_PROTOCOL
 #########################
-  
+
 
 **Summary**
 
@@ -3468,7 +3467,7 @@ An EFI IPv4 Configuration II Protocol instance will be installed on each communi
 
 EFI_IP4_CONFIG2_PROTOCOL.SetData()
 ###################################
-  
+
 
 **Summary**
 
@@ -3477,8 +3476,8 @@ Set the configuration for the EFI IPv4 network stack running on the communicatio
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP4_CONFIG2_SET_DATA) (
@@ -3487,7 +3486,7 @@ Set the configuration for the EFI IPv4 network stack running on the communicatio
      IN UINTN                       DataSize,
      IN VOID                        *Data
      );
- 
+
 
 **Parameters**
 
@@ -3506,9 +3505,9 @@ Data
 
 **Description**
 
-This function is used to set the configuration data of type DataType for the EFI IPv4 network stack running on the communication device this EFI IPv4 Configuration II Protocol instance manages. The successfully configured data is valid after system reset or power-off. 
+This function is used to set the configuration data of type DataType for the EFI IPv4 network stack running on the communication device this EFI IPv4 Configuration II Protocol instance manages. The successfully configured data is valid after system reset or power-off.
 
-The DataSize is used to calculate the count of structure instances in the Data for some DataType that multiple structure instances are allowed. 
+The DataSize is used to calculate the count of structure instances in the Data for some DataType that multiple structure instances are allowed.
 
 This function is always non-blocking. When setting some type of configuration data, an asynchronous process is invoked to check the correctness of the data, such as doing address conflict detection on the manually set local IPv4 address. *EFI_NOT_READY* is returned immediately to indicate that such an asynchronous process is invoked and the process is not finished yet. The caller willing to get the result of the asynchronous process is required to call *RegisterDataNotify()* to register an event on the specified configuration data. Once the event is signaled, the caller can call *GetData()* to get back the configuration data in order to know the result. For other types of configuration data that do not require an asynchronous configuration process, the result of the operation is immediately returned.
 
@@ -3517,20 +3516,20 @@ This function is always non-blocking. When setting some type of configuration da
 
 .. code-block::
 
-  
-   //*********************************************  
-   // EFI_IP4_CONFIG2_DATA_TYPE  
-   //*********************************************  
-   typedef enum {  
-     Ip4Config2DataTypeInterfaceInfo,  
-     Ip4Config2DataTypePolicy,  
-     Ip4Config2DataTypeManualAddress,  
-     Ip4Config2DataTypeGateway,  
+
+   //*********************************************
+   // EFI_IP4_CONFIG2_DATA_TYPE
+   //*********************************************
+   typedef enum {
+     Ip4Config2DataTypeInterfaceInfo,
+     Ip4Config2DataTypePolicy,
+     Ip4Config2DataTypeManualAddress,
+     Ip4Config2DataTypeGateway,
      Ip4Config2DataTypeDnsServer,
-     Ip4Config2DataTypeMaximum  
+     Ip4Config2DataTypeMaximum
    } EFI_IP4_CONFIG2_DATA_TYPE;
 
-.. TODO: Please note above that DataType Maximum from code above IS MISSING in the list below.  
+.. TODO: Please note above that DataType Maximum from code above IS MISSING in the list below.
 
 Ip4Config2DataTypeInterfaceInfo
   The interface information of the communication device this EFI IPv4 Configuration II Protocol instance manages. This type of data is read only. The corresponding *Data* is of type *EFI_IP4_CONFIG2_INTERFACE_INFO*.
@@ -3569,7 +3568,6 @@ Ip4Config2DataTypeDnsServer
    }   EFI_IP4_CONFIG2_INTERFACE_INFO;
 
 
-
 Name
  The name of the interface. It is a NULL-terminated Unicode string.
 
@@ -3592,7 +3590,7 @@ RouteTableSize
  Size of the following *RouteTable,* in bytes. May be zero.
 
 RouteTable
- The route table of the IPv4 network stack runs on this interface. Set to NULL if *RouteTableSize* is zero. Type *EFI_IP4_ROUTE_TABLE* is defined in *EFI_IP4_PROTOCOL.GetModeData()*. 
+ The route table of the IPv4 network stack runs on this interface. Set to NULL if *RouteTableSize* is zero. Type *EFI_IP4_ROUTE_TABLE* is defined in *EFI_IP4_PROTOCOL.GetModeData()*.
 
 The *EFI_IP4_CONFIG2_INTERFACE_INFO* structure describes the operational state of the interface this EFI IPv4 Configuration II Protocol instance manages. This type of data is read-only. When reading, the caller allocated buffer is used to return all of the data, i.e., the first part of the buffer is *EFI_IP4_CONFIG2_INTERFACE_INFO* and the followings are the route table if present. The caller should NOT free the buffer pointed to by *RouteTable,* and the caller is only required to free the whole buffer if the data is not needed any more.
 
@@ -3631,7 +3629,7 @@ The configuration data of type *Ip4Config2DataTypeManualAddress,* *Ip4Config2Dat
   }   EFI_IP4_CONFIG2_MANUAL_ADDRESS;
 
 Address
- The IPv4 unicast address. 
+ The IPv4 unicast address.
 
 SubnetMask
  The subnet mask.
@@ -3639,7 +3637,7 @@ SubnetMask
 The *EFI_IP4_CONFIG2_MANUAL_ADDRESS* structure is used to set the station address information for the EFI IPv4 network stack manually when the policy is *Ip4Config2PolicyStatic*.
 
 The *EFI_IP4_CONFIG2_DATA_TYPE* includes current supported data types; this specification allows future extension to support more data types.
-  
+
 
 **Status Codes Returned**
 
@@ -3650,7 +3648,7 @@ The *EFI_IP4_CONFIG2_DATA_TYPE* includes current supported data types; this spec
    * - EFI_SUCCESS
      - The specified configuration data for the EFI IPv4 network stack is set successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following are **TRUE**: 
+     - | One or more of the following are **TRUE**:
        | • *This* is **NULL.**
        | • One or more fields in *Data* and *DataSize* do not match the requirement of the data type indicated by *DataType*.
    * - EFI_WRITE_PROTECTED
@@ -3673,7 +3671,7 @@ The *EFI_IP4_CONFIG2_DATA_TYPE* includes current supported data types; this spec
 
 EFI_IP4_CONFIG2_PROTOCOL.GetData()
 ##################################
-  
+
 
 **Summary**
 
@@ -3682,8 +3680,8 @@ Get the configuration data for the EFI IPv4 network stack running on the communi
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP4_CONFIG2_GET_DATA) (
@@ -3727,7 +3725,7 @@ The caller is responsible for allocating the buffer used to return the specified
    * - EFI_SUCCESS
      - The specified configuration data is got successfully.
    * - EFI_INVALID_PARAMETER*
-     - | One or more of the followings are **TRUE:** 
+     - | One or more of the followings are **TRUE:**
        | • This is **NULL**.
        | • DataSize is **NULL**.
        | • *Data* is **NULL** if *DataSize* is not zero.
@@ -3736,14 +3734,14 @@ The caller is responsible for allocating the buffer used to return the specified
    * - EFI_NOT_READY
      - The specified configuration data is not ready due to an already in progress asynchronous configuration process.
    * - EFI_NOT_FOUND
-     - The specified configuration data is not found. 
+     - The specified configuration data is not found.
 
 
 .. _efi-ip4-config2-protocol-registerdatanotify:
 
 EFI_IP4_CONFIG2_PROTOCOL.RegisterDataNotify ()
 ##############################################
-  
+
 
 **Summary**
 
@@ -3752,8 +3750,8 @@ Register an event that is to be signaled whenever a configuration process on the
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP4_CONFIG2_REGISTER_NOTIFY) (
@@ -3795,14 +3793,14 @@ This function registers an event that is to be signaled whenever a configuration
    * - EFI_OUT_OF_RESOURCES
      - Required system resources could not be allocated.
    * - EFI_ACCESS_DENIED
-     - The *Event* is already registered for the *DataType*. 
+     - The *Event* is already registered for the *DataType*.
 
 
 .. _efi-ip4-config2-protocol-unregisterdatanotify:
 
 EFI_IP4_CONFIG2_PROTOCOL.UnregisterDataNotify ()
 ################################################
-  
+
 
 **Summary**
 
@@ -3811,14 +3809,14 @@ Remove a previously registered event for the specified configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP4_CONFIG2_UNREGISTER_NOTIFY) (  
-     IN EFI_IP4_CONFIG2_PROTOCOL          *This,  
-     IN EFI_IP4_CONFIG2_DATA_TYPE         DataType,  
-     IN EFI_EVENT                         Event  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP4_CONFIG2_UNREGISTER_NOTIFY) (
+     IN EFI_IP4_CONFIG2_PROTOCOL          *This,
+     IN EFI_IP4_CONFIG2_DATA_TYPE         DataType,
+     IN EFI_EVENT                         Event
      );
 
 
@@ -3830,7 +3828,7 @@ This
 DataType
  The type of data to remove the previously registered event for. Type *EFI_IP4_CONFIG2_DATA_TYPE* is defined in EFI_IP4_CONFIG2_PROTOCOL.SetData().
 
-Event 
+Event
  The event to unregister.
 
 
@@ -3848,8 +3846,8 @@ This function removes a previously registered event for the specified configurat
    * - EFI_SUCCESS
      - The event registered for the specified configuration data is removed.
    * - EFI_INVALID_PARAMETER
-     - *This* is **NULL** or *Event* is **NULL**. 
-   * - EFI_NOT_FOUND 
+     - *This* is **NULL** or *Event* is **NULL**.
+   * - EFI_NOT_FOUND
      - The *Event* has not been registered for the specified *DataType*.
 
 
@@ -3877,7 +3875,7 @@ IPv6 Service Binding Protocol
 
 EFI_IP6_SERVICE_BINDING_PROTOCOL
 ################################
-  
+
 
 **Summary**
 
@@ -3985,7 +3983,7 @@ The *EFI_IP6_PROTOCOL* defines a set of simple IPv6, and ICMPv6 services that ca
 
 EFI_IP6_PROTOCOL.GetModeData()
 ##############################
-  
+
 
 **Summary**
 
@@ -3994,16 +3992,16 @@ Gets the current operational settings for this instance of the EFI IPv6 Protocol
 
 **Prototype**
 
-.. code-block::   
-  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP6_GET_MODE_DATA) (  
-     IN EFI_IP6_PROTOCOL                    *This,  
-     OUT EFI_IP6_MODE_DATA                  *Ip6ModeData OPTIONAL,  
-     OUT EFI_MANAGED_NETWORK_CONFIG_DATA    *MnpConfigData OPTIONAL,  
+.. code-block::
+
+   EFI_STATUS
+   (EFIAPI *EFI_IP6_GET_MODE_DATA) (
+     IN EFI_IP6_PROTOCOL                    *This,
+     OUT EFI_IP6_MODE_DATA                  *Ip6ModeData OPTIONAL,
+     OUT EFI_MANAGED_NETWORK_CONFIG_DATA    *MnpConfigData OPTIONAL,
      OUT EFI_SIMPLE_NETWORK_MODE            *SnpModeData OPTIONAL
      );
- 
+
 
 **Parameters**
 
@@ -4029,26 +4027,26 @@ The *GetModeData()* function returns the current operational mode data for this 
 
 .. code-block::
 
-   //***************************************  
-   // EFI_IP6_MODE_DATA  
-   //***************************************  
-   typedef struct {  
-     BOOLEAN                  IsStarted;  
-     UINT32                   MaxPacketSize;  
-     EFI_IP6_CONFIG_DATA      ConfigData;  
-     BOOLEAN                  IsConfigured;  
-     UINT32                   AddressCount;  
-     EFI_IP6_ADDRESS_INFO     *AddressList;  
-     UINT32                   GroupCount;  
-     EFI_IPv6_ADDRESS         *GroupTable;  
-     UINT32                   RouteCount;  
-     EFI_IP6_ROUTE_TABLE      *RouteTable;  
-     UINT32                   NeighborCount;  
-     EFI_IP6_NEIGHBOR_CACHE   *NeighborCache;  
-     UINT32                   PrefixCount;  
-     EFI_IP6_ADDRESS_INFO     *PrefixTable;  
-     UINT32                   IcmpTypeCount;  
-     EFI_IP6_ICMP_TYPE        *IcmpTypeList;  
+   //***************************************
+   // EFI_IP6_MODE_DATA
+   //***************************************
+   typedef struct {
+     BOOLEAN                  IsStarted;
+     UINT32                   MaxPacketSize;
+     EFI_IP6_CONFIG_DATA      ConfigData;
+     BOOLEAN                  IsConfigured;
+     UINT32                   AddressCount;
+     EFI_IP6_ADDRESS_INFO     *AddressList;
+     UINT32                   GroupCount;
+     EFI_IPv6_ADDRESS         *GroupTable;
+     UINT32                   RouteCount;
+     EFI_IP6_ROUTE_TABLE      *RouteTable;
+     UINT32                   NeighborCount;
+     EFI_IP6_NEIGHBOR_CACHE   *NeighborCache;
+     UINT32                   PrefixCount;
+     EFI_IP6_ADDRESS_INFO     *PrefixTable;
+     UINT32                   IcmpTypeCount;
+     EFI_IP6_ICMP_TYPE        *IcmpTypeList;
    }   EFI_IP6_MODE_DATA;
 
 IsStarted
@@ -4098,7 +4096,7 @@ IcmpTypeCount
 
 IcmpTypeList
  Array of ICMP types and codes that are supported by this EFI IPv6 Protocol driver. It is caller’s responsibility to free this buffer. Type *EFI_IP6_ICMP_TYPE* is defined below.
-  
+
 
 .. code-block::
 
@@ -4120,7 +4118,7 @@ IcmpTypeList
    } EFI_IP6_CONFIG_DATA;
 
 
-DefaultProtocol 
+DefaultProtocol
  For the IPv6 packet to send and receive, this is the default value of the ‘Next Header’ field in the last IPv6 extension header or in the IPv6 header if there are no extension headers. Ignored when *AcceptPromiscuous* is **TRUE**. An updated list of protocol numbers can be found at "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "IANA Assigned Internet Protocol Numbers". The following values are illegal: 0 (IPv6 Hop-by-Hop Option), 1(ICMP), 2(IGMP), 41(IPv6), 43(Routing Header for IPv6), 44(Fragment Header for IPv6), 59(No Next Header for IPv6), 60(Destination Options for IPv6), 124(ISIS over IPv4).
 
 AcceptAnyProtocol
@@ -4130,7 +4128,7 @@ AcceptIcmpErrors
  Set to **TRUE** to receive ICMP error report packets. Ignored when *AcceptPromiscuous* or *AcceptAnyProtocol* is **TRUE**.
 
 AcceptPromiscuous
- Set to **TRUE** to receive all IPv6 packets that are sent to any hardware address or any protocol address. Set to **FALSE** to stop receiving all promiscuous IPv6 packets. 
+ Set to **TRUE** to receive all IPv6 packets that are sent to any hardware address or any protocol address. Set to **FALSE** to stop receiving all promiscuous IPv6 packets.
 
 DestinationAddress
  The destination address of the packets that will be transmitted. Ignored if it is unspecified.
@@ -4151,7 +4149,7 @@ ReceiveTimeout
  The timer timeout value (number of microseconds) for the receive timeout event to be associated with each assembled packet. Zero means do not drop assembled packets.
 
 TransmitTimeout
- The timer timeout value (number of microseconds) for the transmit timeout event to be associated with each outgoing packet. Zero means do not drop outgoing packets. 
+ The timer timeout value (number of microseconds) for the transmit timeout event to be associated with each outgoing packet. Zero means do not drop outgoing packets.
 
  The EFI_IP6_CONFIG_DATA structure is used to report and change IPv6 session parameters.
 
@@ -4285,8 +4283,8 @@ Code
 
 .. code-block::
 
-  
-   //******************************************************* 
+
+   //*******************************************************
    // ICMPv6 type definition for informational messages
    //*******************************************************
    #define ICMP_V6_ECHO_REQUEST        0x80
@@ -4304,7 +4302,7 @@ Code
 
 .. code-block::
 
-  
+
    //*******************************************************
    // ICMPv6 code definitions for ICMP_V6_DEST_UNREACHABLE
    //*******************************************************
@@ -4319,7 +4317,7 @@ Code
 
 .. code-block::
 
-  
+
    //*******************************************************
    // ICMPv6 code definitions for ICMP_V6_TIME_EXCEEDED
    //*******************************************************
@@ -4327,9 +4325,9 @@ Code
    #define ICMP_V6_TIMEOUT_REASSEMBLE  0x1
 
 
-.. code-block:: 
+.. code-block::
 
-  
+
    //*******************************************************
    // ICMPv6 code definitions for ICMP_V6_PARAMETER_PROBLEM
    //*******************************************************
@@ -4356,7 +4354,7 @@ Code
 
 EFI_IP6_PROTOCOL.Configure()
 #############################
-  
+
 
 **Summary**
 
@@ -4365,8 +4363,8 @@ Assign IPv6 address and other configuration parameter to this EFI IPv6 Protocol 
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP6_CONFIGURE) (
@@ -4386,9 +4384,9 @@ Ip6ConfigData
 
 **Description**
 
-The *Configure()* function is used to set, change, or reset the operational parameters and filter settings for this EFI IPv6 Protocol instance. Until these parameters have been set, no network traffic can be sent or received by this instance. Once the parameters have been reset (by calling this function with *Ip6ConfigData* set to **NULL** ), no more traffic can be sent or received until these parameters have been set again. Each EFI IPv6 Protocol instance can be started and stopped independently of each other by enabling or disabling their receive filter settings with the *Configure()* function. 
+The *Configure()* function is used to set, change, or reset the operational parameters and filter settings for this EFI IPv6 Protocol instance. Until these parameters have been set, no network traffic can be sent or received by this instance. Once the parameters have been reset (by calling this function with *Ip6ConfigData* set to **NULL** ), no more traffic can be sent or received until these parameters have been set again. Each EFI IPv6 Protocol instance can be started and stopped independently of each other by enabling or disabling their receive filter settings with the *Configure()* function.
 
-If *Ip6ConfigData.StationAddress* is a valid non-zero IPv6 unicast address, it is required to be one of the currently configured IPv6 addresses list in the EFI IPv6 drivers, or else *EFI_INVALID_PARAMETER* will be returned. If *Ip6ConfigData.StationAddress* is unspecified, the IPv6 driver will bind a source address according to the source address selection algorithm. Clients could frequently call *GetModeData()* to check get currently configured IPv6 address list in the EFI IPv6 driver. If both *Ip6ConfigData.StationAddress* and *Ip6ConfigData.Destination* are unspecified, when transmitting the packet afterwards, the source address filled in each outgoing IPv6 packet is decided based on the destination of this packet. 
+If *Ip6ConfigData.StationAddress* is a valid non-zero IPv6 unicast address, it is required to be one of the currently configured IPv6 addresses list in the EFI IPv6 drivers, or else *EFI_INVALID_PARAMETER* will be returned. If *Ip6ConfigData.StationAddress* is unspecified, the IPv6 driver will bind a source address according to the source address selection algorithm. Clients could frequently call *GetModeData()* to check get currently configured IPv6 address list in the EFI IPv6 driver. If both *Ip6ConfigData.StationAddress* and *Ip6ConfigData.Destination* are unspecified, when transmitting the packet afterwards, the source address filled in each outgoing IPv6 packet is decided based on the destination of this packet.
 
 If operational parameters are reset or changed, any pending transmit and receive requests will be cancelled. Their completion token status will be set to *EFI_ABORTED* and their events will be signaled.
 
@@ -4403,9 +4401,9 @@ If operational parameters are reset or changed, any pending transmit and receive
      - The driver instance was successfully opened.
    * - EFI_INVALID_PARAMETER
      - | One or more of the following conditions is **TRUE:**
-       | *This* is **NULL**.  
-       | *Ip6ConfigData.StationAddress* is neither zero nor a unicast IPv6 address.  
-       | *Ip6ConfigData.StationAddress* is neither zero nor one of the configured IP addresses in the EFI IPv6 driver.  
+       | *This* is **NULL**.
+       | *Ip6ConfigData.StationAddress* is neither zero nor a unicast IPv6 address.
+       | *Ip6ConfigData.StationAddress* is neither zero nor one of the configured IP addresses in the EFI IPv6 driver.
        | *Ip6ConfigData.DefaultProtocol* is illegal.
    * - EFI_OUT_OF_RESOURCES
      - The EFI IPv6 Protocol driver instance data could not be allocated.
@@ -4416,7 +4414,7 @@ If operational parameters are reset or changed, any pending transmit and receive
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred. The EFI IPv6 Protocol driver instance is not opened.
    * - EFI_UNSUPPORTED
-     - | Default protocol specified through  
+     - | Default protocol specified through
        | *Ip6ConfigData.DefaulProtocol* isn’t supported.
 
 
@@ -4424,7 +4422,7 @@ If operational parameters are reset or changed, any pending transmit and receive
 
 EFI_IP6_PROTOCOL.Groups()
 #########################
-  
+
 
 **Summary**
 
@@ -4433,14 +4431,14 @@ Joins and leaves multicast groups.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP6_GROUPS) (  
-     IN EFI_IP6_PROTOCOL      *This,  
-     IN BOOLEAN               JoinFlag,  
-     IN EFI_IPv6_ADDRESS      *GroupAddress OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP6_GROUPS) (
+     IN EFI_IP6_PROTOCOL      *This,
+     IN BOOLEAN               JoinFlag,
+     IN EFI_IPv6_ADDRESS      *GroupAddress OPTIONAL
      );
 
 
@@ -4458,9 +4456,9 @@ GroupAddress
 
 **Description**
 
-The *Groups()* function is used to join and leave multicast group sessions. Joining a group will enable reception of matching multicast packets. Leaving a group will disable reception of matching multicast packets. Source-Specific Multicast isn’t required to be supported.  
+The *Groups()* function is used to join and leave multicast group sessions. Joining a group will enable reception of matching multicast packets. Leaving a group will disable reception of matching multicast packets. Source-Specific Multicast isn’t required to be supported.
 
-If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups will be left. 
+If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups will be left.
 
 
 **Status Codes Returned**
@@ -4495,7 +4493,7 @@ If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups wil
 
 EFI_IP6_PROTOCOL.Routes()
 #########################
-  
+
 
 **Summary**
 
@@ -4504,8 +4502,8 @@ Adds and deletes routing table entries.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP6_ROUTES) (
@@ -4515,7 +4513,7 @@ Adds and deletes routing table entries.
      IN UINT8                    PrefixLength,
      IN EFI_IPv6_ADDRESS         *GatewayAddress OPTIONAL
      );
- 
+
 
 **Parameters**
 
@@ -4529,7 +4527,7 @@ Destination
  The address prefix of the subnet that needs to be routed.
 
 PrefixLength
- The prefix length of *Destination*. Ignored if Destination  is **NULL**. 
+ The prefix length of *Destination*. Ignored if Destination  is **NULL**.
 
 GatewayAddress
  The unicast gateway IPv6 address for this route.
@@ -4559,11 +4557,11 @@ All EFI IPv6 Protocol instances share a routing table.
    * - EFI_NOT_STARTED
      - The driver instance has not been started.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE:**  
-       | *This* is **NULL**.  
-       | When *DeleteRoute* is **TRUE**, both *Destination* and *GatewayAddress* are **NULL**  
-       | When *DeleteRoute* is **FALSE,** either *Destination* or *GatewayAddress* is **NULL**   
-       | * *GatewayAddress* is not a valid unicast IPv6 address.  
+     - | One or more of the following conditions is **TRUE:**
+       | *This* is **NULL**.
+       | When *DeleteRoute* is **TRUE**, both *Destination* and *GatewayAddress* are **NULL**
+       | When *DeleteRoute* is **FALSE,** either *Destination* or *GatewayAddress* is **NULL**
+       | * *GatewayAddress* is not a valid unicast IPv6 address.
        | * *GatewayAddress* is one of the local configured IPv6 addresses.
    * - EFI_OUT_OF_RESOURCES
      - Could not add the entry to the routing table.
@@ -4577,7 +4575,7 @@ All EFI IPv6 Protocol instances share a routing table.
 
 EFI_IP6_PROTOCOL.Neighbors()
 ############################
-  
+
 
 **Summary**
 
@@ -4586,8 +4584,8 @@ Add or delete Neighbor cache entries.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP6_NEIGHBORS) (
@@ -4598,7 +4596,7 @@ Add or delete Neighbor cache entries.
      IN UINT32                      Timeout,
      IN BOOLEAN                     Override
      );
- 
+
 
 **Parameters**
 
@@ -4641,25 +4639,25 @@ The implementation should follow the neighbor cache timeout mechanism which is d
    * - EFI_NOT_STARTED
      - The driver instance has not been started.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following conditions is **TRUE:**  
-       | This is **NULL**.  
-       | *TargetIpAddress* is **NULL**.  
-       | * *TargetLinkAddress* is invalid when not **NULL.**  
-       | * *TargetIpAddress* is not a valid unicast IPv6 address.  
+     - | One or more of the following conditions is **TRUE:**
+       | This is **NULL**.
+       | *TargetIpAddress* is **NULL**.
+       | * *TargetLinkAddress* is invalid when not **NULL.**
+       | * *TargetIpAddress* is not a valid unicast IPv6 address.
        | * *TargetIpAddress* is one of the local configured IPv6 addresses.
    * - EFI_OUT_OF_RESOURCES
      - Could not add the entry to the neighbor cache.
    * - EFI_NOT_FOUND
      - This entry is not in the neighbor cache (when *DeleteFlag* is **TRUE** or when *DeleteFlag* is **FALSE** while *TargetLinkAddress* is **NULL.** ).
    * - EFI_ACCESS_DENIED
-     - The to-be-added entry is already defined in the neighbor cache, and that entry is tagged as un-overridden (when *DeleteFlag* is **FALSE**). 
+     - The to-be-added entry is already defined in the neighbor cache, and that entry is tagged as un-overridden (when *DeleteFlag* is **FALSE**).
 
 
 .. _efi-ip6-protocol-transmit:
 
 EFI_IP6_PROTOCOL.Transmit()
 ###########################
-  
+
 
 **Summary**
 
@@ -4668,8 +4666,8 @@ Places outgoing data packets into the transmit queue.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP6_TRANSMIT) (
@@ -4708,7 +4706,7 @@ The *Transmit(* ) function places a sending request in the transmit queue of thi
      }             Packet;
    } EFI_IP6_COMPLETION_TOKEN;
 
-  
+
 Event
  This *Event* will be signaled after the Status field is updated by the EFI IPv6 Protocol driver. The type of *Event* must be *EFI_NOTIFY_SIGNAL*.
 
@@ -4739,9 +4737,9 @@ When the structure is used for transmitting, the *Event* and *TxData* fields mus
 
 When the structure is used for receiving, only the *Event* field must be filled in by the EFI IPv6 Protocol client. After a packet is received, the EFI IPv6 Protocol driver fills in the RxData and *Status* fields and the Event is signaled
 
-  
+
 .. code-block::
-  
+
    //*******************************************
    // EFI_IP6_RECEIVE_DATA
    //*******************************************
@@ -4754,7 +4752,7 @@ When the structure is used for receiving, only the *Event* field must be filled 
      UINT32                   FragmentCount;
      EFI_IP6_FRAGMENT_DATA    FragmentTable[1];
    }   EFI_IP6_RECEIVE_DATA;
-  
+
 TimeStamp
  Time when the EFI IPv6 Protocol driver accepted the packet. *TimeStamp* *is zero filled if timestamps are disabled or unsupported*.
 
@@ -4799,7 +4797,7 @@ The *FragmentTable* contains a sorted list of zero or more packet fragment descr
      EFI_IPv6_ADDRESS     DestinationAddress;
    } EFI_IP6_HEADER;
    #pragma pack
-  
+
 
 The fields in the IPv6 header structure are defined in the Internet Protocol version6 specification, which can be found at "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "Internet Protocol version 6 Specification".
 
@@ -4863,7 +4861,7 @@ FragmentCount
 
 FragmentTable
  Start of the fragment data table. Type *EFI_IP6_FRAGMENT_DATA* is defined above.
-  
+
 The *EFI_IP6_TRANSMIT_DATA* structure describes a possibly fragmented packet to be transmitted.
 
 .. code-block::
@@ -4908,15 +4906,15 @@ The information and flags in the override data structure will override default p
        | • *Token* is **NULL**.
        | • *Token.Event* is **NULL**
        | • *Token.Packet.TxData* is **NULL**.
-       | • *Token.Packet.ExtHdrsLength* is not zero and 
-       |   *Token.Packet.ExtHdrs* is **NULL**. 
-       | • *Token.Packet.FragmentCount* is zero. 
+       | • *Token.Packet.ExtHdrsLength* is not zero and
+       |   *Token.Packet.ExtHdrs* is **NULL**.
+       | • *Token.Packet.FragmentCount* is zero.
        | • One or more of the
        |  *Token.Packet.TxDat FragmentTable[].FragmentLength* fields is zero.
        | • One or more of the *Token.Packet.TxDat FragmentTable[].FragmentBuffer* fields is **NULL**.
        | • *Token.Packet.TxData.DataLength* is zero or not equal to the sum of fragment lengths.
-       | • *Token.Packet.TxData.DestinationAddress* is non-zero when *DestinationAddress* is configured as non-zero when doing *Configure()* for this EFI IPv6 protocol instance. 
-       | • *Token. Packet.TxData.DestinationAddress* is unspecified when *DestinationAddress* is unspecified when doing *Configure()* for this EFI IPv6 protocol instance. 
+       | • *Token.Packet.TxData.DestinationAddress* is non-zero when *DestinationAddress* is configured as non-zero when doing *Configure()* for this EFI IPv6 protocol instance.
+       | • *Token. Packet.TxData.DestinationAddress* is unspecified when *DestinationAddress* is unspecified when doing *Configure()* for this EFI IPv6 protocol instance.
    * - EFI_ACCESS_DENIED
      - The transmit completion token with the same *Token.Event* was already in the transmit queue.
    * - EFI_NOT_READY
@@ -4939,7 +4937,7 @@ The information and flags in the override data structure will override default p
 
 EFI_IP6_PROTOCOL.Receive()
 ##########################
-  
+
 
 **Summary**
 
@@ -4948,15 +4946,15 @@ Places a receiving request into the receiving queue.
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
+   typedef
       EFI_STATUS
       (EFIAPI *EFI_IP6_RECEIVE) (
         IN EFI_IP6_PROTOCOL            *This,
         IN EFI_IP6_COMPLETION_TOKEN    *Token
-        ); 
- 
+        );
+
 
 **Parameters**
 
@@ -4969,7 +4967,7 @@ Token
 
 **Description**
 
-The *Receive()* function places a completion token into the receive packet queue. This function is always asynchronous.  
+The *Receive()* function places a completion token into the receive packet queue. This function is always asynchronous.
 
 The *Token.Event* field in the completion token must be filled in by the caller and cannot be **NULL**. When the receive operation completes, the EFI IPv6 Protocol driver updates the *Token.Status* and *Token.Packet.RxData* fields and the *Token.Event* is signaled.
 
@@ -5009,7 +5007,7 @@ The *Token.Event* field in the completion token must be filled in by the caller 
 
 EFI_IP6_PROTOCOL.Cancel()
 ##########################
-  
+
 
 **Summary**
 
@@ -5018,15 +5016,15 @@ Abort an asynchronous transmits or receive request.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP6_CANCEL)(  
-     IN EFI_IP6_PROTOCOL            *This,  
-     IN EFI_IP6_COMPLETION_TOKEN    *Token OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP6_CANCEL)(
+     IN EFI_IP6_PROTOCOL            *This,
+     IN EFI_IP6_COMPLETION_TOKEN    *Token OPTIONAL
      );
- 
+
 
 **Parameters**
 
@@ -5056,7 +5054,7 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
      - This instance has not been started.
    * - EFI_NOT_FOUND
      - When *Token* is not **NULL**, the asynchronous I/O request was not found in the transmit or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*.
-   * - EFI_DEVICE_ERROR 
+   * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
 
 
@@ -5064,7 +5062,7 @@ The *Cancel()* function is used to abort a pending transmit or receive request. 
 
 EFI_IP6_PROTOCOL.Poll()
 #######################
-  
+
 
 **Summary**
 
@@ -5074,7 +5072,7 @@ Polls for incoming data packets and processes outgoing data packets.
 **Prototype**
 
 .. code-block::
-  
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP6_POLL) (
@@ -5083,7 +5081,7 @@ Polls for incoming data packets and processes outgoing data packets.
 
 **Description**
 
-The *Poll()* function polls for incoming data packets and processes outgoing data packets. Network drivers and applications can call the *EFI_IP6_PROTOCOL.Poll()* function to increase the rate that data packets are moved between the communications device and the transmit and receive queues. 
+The *Poll()* function polls for incoming data packets and processes outgoing data packets. Network drivers and applications can call the *EFI_IP6_PROTOCOL.Poll()* function to increase the rate that data packets are moved between the communications device and the transmit and receive queues.
 
 In some systems the periodic timer event may not poll the underlying communications device fast enough to transmit and/or receive all data packets without missing incoming packets or dropping outgoing packets. Drivers and applications that are experiencing packet loss should try calling the *EFI_IP6_PROTOCOL.Poll()* function more often.
 
@@ -5121,7 +5119,7 @@ Configuration Protocol.
 
 EFI_IP6_CONFIG_PROTOCOL
 #######################
-  
+
 
 **Summary**
 
@@ -5175,7 +5173,7 @@ An EFI IPv6 Configuration Protocol instance will be installed on each communicat
 
 EFI_IP6_CONFIG_PROTOCOL.SetData()
 #################################
-  
+
 
 **Summary**
 
@@ -5184,15 +5182,15 @@ Set the configuration for the EFI IPv6 network stack running on the communicatio
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IP6_CONFIG_SET_DATA) (  
-     IN EFI_IP6_CONFIG_PROTOCOL        *This,  
-     IN EFI_IP6_CONFIG_DATA_TYPE       DataType,  
-     IN UINTN                          DataSize,  
-     IN VOID                           *Data  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IP6_CONFIG_SET_DATA) (
+     IN EFI_IP6_CONFIG_PROTOCOL        *This,
+     IN EFI_IP6_CONFIG_DATA_TYPE       DataType,
+     IN UINTN                          DataSize,
+     IN VOID                           *Data
      );
 
 
@@ -5213,9 +5211,9 @@ Data
 
 **Description**
 
-This function is used to set the configuration data of type DataType for the EFI IPv6 network stack running on the communication device this EFI IPv6 Configuration Protocol instance manages. 
+This function is used to set the configuration data of type DataType for the EFI IPv6 network stack running on the communication device this EFI IPv6 Configuration Protocol instance manages.
 
-The *DataSize* is used to calculate the count of structure instances in the Data for some *DataType* that multiple structure instances are allowed. 
+The *DataSize* is used to calculate the count of structure instances in the Data for some *DataType* that multiple structure instances are allowed.
 
 This function is always non-blocking. When setting some type of configuration data, an asynchronous process is invoked to check the correctness of the data, such as doing Duplicate Address Detection on the manually set local IPv6 addresses. *EFI_NOT_READY* is returned immediately to indicate that such an asynchronous process is invoked and the process is not finished yet. The caller willing to get the result of the asynchronous process is required to call *RegisterDataNotify()* to register an event on the specified configuration data. Once the event is signaled, the caller can call *GetData()* to get back the configuration data in order to know the result. For other types of configuration data that do not require an asynchronous configuration process, the result of the operation is immediately returned.
 
@@ -5238,10 +5236,10 @@ This function is always non-blocking. When setting some type of configuration da
      Ip6ConfigDataTypeMaximum
    }   EFI_IP6_CONFIG_DATA_TYPE;
 
-.. TODO: Ip6ConfigDataTypeMaximum is missing its explanatory text, which should be below. 
+.. TODO: Ip6ConfigDataTypeMaximum is missing its explanatory text, which should be below.
 
 
-Ip6ConfigDataTypeInterfaceInfo 
+Ip6ConfigDataTypeInterfaceInfo
  The interface information of the communication device this EFI IPv6 Configuration Protocol instance manages. This type of data is read only. The corresponding *Data* is of type *EFI_IP6_CONFIG_INTERFACE_INFO*.
 
 Ip6ConfigDataTypeAltInterfaceId
@@ -5261,7 +5259,7 @@ Ip6ConfigDataTypeGateway
 
 Ip6ConfigDataTypeDnsServer
  The DNS server list for the EFI IPv6 network stack running on the communication device this EFI IPv6 Configuration Protocol manages. It is not configurable when the policy is *Ip6ConfigPolicyAutomatic*.The DNS server addresses must be unicast IPv6 addresses. The corresponding Data is a pointer to an array of *EFI_IPv6_ADDRESS* instances. When *DataSize* is 0 and *Data* is *NULL,* the existing configuration is cleared from the EFI IPv6 Configuration Protocol instance.
-  
+
 
 .. code-block::
 
@@ -5284,7 +5282,7 @@ Name
  The name of the interface. It is a NULL-terminated string.
 
 IfType
- The interface type of the network interface. See RFC 3232, section "Number Hardware Type". 
+ The interface type of the network interface. See RFC 3232, section "Number Hardware Type".
 
 HwAddressSize
  The size, in bytes, of the network interface’s hardware address.
@@ -5345,7 +5343,7 @@ The configuration data of type *IpI6ConfigDataTypeManualAddress,* *Ip6ConfigData
    //*****************************************************
    // EFI_IP6_CONFIG_DUP_ADDR_DETECT_TRANSMITS
    //*****************************************************
-   typedef struct { 
+   typedef struct {
      UINT32             DupAddrDetectTransmits;
    }   EFI_IP6_CONFIG_DUP_ADDR_DETECT_TRANSMITS;
 
@@ -5385,7 +5383,7 @@ The EFI_IP6_CONFIG_MANUAL_ADDRESS structure is used to set the station address i
 
    * - EFI_SUCCESS
      - The specified configuration data for the EFI IPv6 network stack is set successfully.
-   * - EFI_INVALID_PARAMETER 
+   * - EFI_INVALID_PARAMETER
      - | One or more of the following are **TRUE:**
        | • *This* is **NULL**.
        | • One or more fields in *Data* and *DataSize* do not match the requirement of the data type indicated by *DataType*.
@@ -5409,7 +5407,7 @@ The EFI_IP6_CONFIG_MANUAL_ADDRESS structure is used to set the station address i
 
 EFI_IP6_CONFIG_PROTOCOL.GetData()
 #################################
-  
+
 
 **Summary**
 
@@ -5418,7 +5416,7 @@ Get the configuration data for the EFI IPv6 network stack running on the communi
 
 **Prototype**
 
-.. code-block::   
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -5472,14 +5470,14 @@ The caller is responsible for allocating the buffer used to return the specified
    * - EFI_NOT_READY
      - The specified configuration data is not ready due to an already in progress asynchronous configuration process.
    * - EFI_NOT_FOUND
-     - The specified configuration data is not found. 
+     - The specified configuration data is not found.
 
 
 .. _efi-ip6-config-protocol-registerdatanotify:
 
 EFI_IP6_CONFIG_PROTOCOL.RegisterDataNotify ()
 #############################################
-  
+
 
 **Summary**
 
@@ -5488,8 +5486,8 @@ Register an event that is to be signaled whenever a configuration process on the
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP6_CONFIG_REGISTER_NOTIFY) (
@@ -5538,7 +5536,7 @@ This function registers an event that is to be signaled whenever a configuration
 
 EFI_IP6_CONFIG_PROTOCOL.UnregisterDataNotify()
 ###############################################
-  
+
 
 **Summary**
 
@@ -5547,8 +5545,8 @@ Remove a previously registered event for the specified configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IP6_CONFIG_UNREGISTER_NOTIFY) (
@@ -5621,7 +5619,7 @@ This section provides a detailed description of the EFI IPsec Configuration Prot
 
 EFI_IPSEC_CONFIG_PROTOCOL
 #########################
-  
+
 
 **Summary**
 
@@ -5642,12 +5640,12 @@ The *EFI_IPSEC_CONFIG_PROTOCOL* provides the mechanism to set and retrieve secur
 .. code-block::
 
    typedef struct _EFI_IPSEC_CONFIG_PROTOCOL {
-     EFI_IPSEC_CONFIG_SET_DATA               SetData; 
+     EFI_IPSEC_CONFIG_SET_DATA               SetData;
      EFI_IPSEC_CONFIG_GET_DATA               GetData;
      EFI_IPSEC_CONFIG_GET_NEXT_SELECTOR      GetNextSelector;
      EFI_IPSEC_CONFIG_REGISTER_NOTIFY        RegisterDataNotify;
      EFI_IPSEC_CONFIG_UNREGISTER_NOTIFY      UnregisterDataNotify;
-   }   EFI_IPSEC_CONFIG_PROTOCOL; 
+   }   EFI_IPSEC_CONFIG_PROTOCOL;
 
 
 **Parameters**
@@ -5669,7 +5667,7 @@ UnregisterNotify
 
 **Description**
 
-The *EFI_IPSEC_CONFIG_PROTOCOL* provides the ability to set and lookup the IPsec SAD (Security Association Database), SPD (Security Policy Database) data entry and configure the security association management protocol such as IKEv2. This protocol is used as the central repository of any policy-specific configuration for EFI IPsec driver. 
+The *EFI_IPSEC_CONFIG_PROTOCOL* provides the ability to set and lookup the IPsec SAD (Security Association Database), SPD (Security Policy Database) data entry and configure the security association management protocol such as IKEv2. This protocol is used as the central repository of any policy-specific configuration for EFI IPsec driver.
 
 *EFI_IPSEC_CONFIG_PROTOCOL* can be bound to both IPv4 and IPv6 stack. User can use this protocol for IPsec configuration in both IPv4 and IPv6 environment.
 
@@ -5678,7 +5676,7 @@ The *EFI_IPSEC_CONFIG_PROTOCOL* provides the ability to set and lookup the IPsec
 
 EFI_IPSEC_CONFIG_PROTOCOL.SetData()
 ###################################
-  
+
 
 **Summary**
 
@@ -5687,8 +5685,8 @@ Set the security association, security policy and peer authorization configurati
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_IPSEC_CONFIG_SET_DATA) (
@@ -5698,7 +5696,7 @@ Set the security association, security policy and peer authorization configurati
      IN VOID                              *Data
      IN EFI_IPSEC_CONFIG_SELECTOR         *InsertBefore OPTIONAL
      );
-  
+
 
 **Parameters**
 
@@ -5722,7 +5720,7 @@ Data
 
 This function is used to set the IPsec configuration information of type *DataType* for the EFI IPsec driver.
 
-The IPsec configuration data has a unique selector/identifier separately to identify a data entry. The selector structure depends on *DataType’s* definition.
+The IPsec configuration data has a unique selector/identifier separately to identify a data entry. The selector structure depends on *DataType's* definition.
 
 Using *SetData()* with a *Data* of **NULL** causes the IPsec configuration data entry identified by *DataType* and Selector to be deleted.
 
@@ -5741,10 +5739,10 @@ Using *SetData()* with a *Data* of **NULL** causes the IPsec configuration data 
      IPsecConfigDataTypeMaximum
    }   EFI_IPSEC_CONFIG_DATA_TYPE;
 
-.. TODO: IPsecConfigDataTypeMaximum is missing its paragraph of explanation below. 
+.. TODO: IPsecConfigDataTypeMaximum is missing its paragraph of explanation below.
 
 IPsecConfigDataTypeSpd
-  The IPsec Security Policy Database (aka SPD) setting. In IPsec, an essential element of Security Association (SA) processing is underlying SPD that specifies what services are to be offered to IP datagram and in what fashion. The SPD must be consulted during the processing of all traffic (inbound and outbound), including traffic not protected by IPsec, that traverses the IPsec boundary. With this *DataType,* *SetData()* function is to set the SPD entry information, which may add one new entry, delete one existed entry or flush the whole database according to the parameter values. The corresponding Data is of type *EFI_IPSEC_SPD_DATA*. 
+  The IPsec Security Policy Database (aka SPD) setting. In IPsec, an essential element of Security Association (SA) processing is underlying SPD that specifies what services are to be offered to IP datagram and in what fashion. The SPD must be consulted during the processing of all traffic (inbound and outbound), including traffic not protected by IPsec, that traverses the IPsec boundary. With this *DataType,* *SetData()* function is to set the SPD entry information, which may add one new entry, delete one existed entry or flush the whole database according to the parameter values. The corresponding Data is of type *EFI_IPSEC_SPD_DATA*.
 
 IPsecConfigDataTypeSad
   The IPsec Security Association Database (aka SAD) setting. A SA is a simplex connection that affords security services to the traffic carried by it. Security services are afforded to an SA by the use of AH, or ESP, but not both. The corresponding Data is of type *EFI_IPSEC_SA_DATA2* or *EFI_IPSEC_SAD_DATA.* Compared with *EFI_IPSEC_SA_DATA,* the *EFI_IPSEC_SA_DATA2* contains the extra Tunnel Source Address and Tunnel Destination Address thus it is recommended to be use if the implementation supports tunnel mode.
@@ -5752,7 +5750,7 @@ IPsecConfigDataTypeSad
 IPsecConfigDataTypePad
   The IPsec Peer Authorization Database (aka PAD) setting, which provides the link between the SPD and a security association management protocol. The PAD entry specifies the authentication protocol (e.g. IKEv1, IKEv2) method used and the authentication data. The corresponding *Data* is of type *EFI_IPSEC_PAD_DATA*.
 
-.. code-block:: 
+.. code-block::
 
    //*****************************************************
    // EFI_IPSEC_CONFIG_SELECTOR
@@ -5781,7 +5779,7 @@ The *EFI_IPSEC_CONFIG_SELECTOR* describes the expected IPsec    configuration da
      UINT16                               LocalPort;
      UINT16                               LocalPortRange;
      UINT16                               RemotePort;
-     UINT16                               RemotePortRange; 
+     UINT16                               RemotePortRange;
    }   EFI_IPSEC_SPD_SELECTOR;
 
 LocalAddressCount
@@ -5791,7 +5789,7 @@ LocalAddress
   A list of ranges of IPv4 or IPv6 addresses, which refers to the addresses being protected by IPsec policy.
 
 RemoteAddressCount
- Specifies the actual number of entries in *RemoteAddress*. 
+ Specifies the actual number of entries in *RemoteAddress*.
 RemoteAddress
  A list of ranges of IPv4 or IPv6 addresses, which are peer entities to *LocalAddress*.
 
@@ -5812,7 +5810,7 @@ RemotePortRange
 
 **NOTE**: *The* LocalPort *and* RemotePort *selectors have different meaning depending on the* NextLayerProtocol *field. for example, if* NextLayerProtocol *value is ICMP*, LocalPort *and* RemotePort *describe the ICMP message type and code. This is described in section 4.4.1.1 of RFC 4301).*
 
-.. code-block:: 
+.. code-block::
 
    //****************************************************
    // EFI_IP_ADDRESS_INFO
@@ -5856,11 +5854,11 @@ PackageFlag
  |    Bit 1: **EFI_IPSEC_SPD_SELECTOR**. *RemoteAddress*
  |    Bit 2: **EFI_IPSEC_SPD_SELECTOR**. *NextLayerProtocol*
  |    Bit 3: **EFI_IPSEC_SPD_SELECTOR**. *LocalPort*
- |    Bit 4: **EFI_IPSEC_SPD_SELECTOR**. *RemotePort*   
+ |    Bit 4: **EFI_IPSEC_SPD_SELECTOR**. *RemotePort*
  |    Others: Reserved.
- 
+
 TrafficDirection
- The traffic direction of data gram. 
+ The traffic direction of data gram.
 
 Action
  Processing choices to indicate which action is required by this policy.
@@ -5932,7 +5930,7 @@ EfiIPsecActionProtect
    } EFI_IPSEC_PROCESS_POLICY;
 
 
-If required action of an SPD entry is *EfiIPsecActionProtect,* the *EFI_IPSEC_PROCESS_POLICY* structure describes a policy list for traffic processing. 
+If required action of an SPD entry is *EfiIPsecActionProtect,* the *EFI_IPSEC_PROCESS_POLICY* structure describes a policy list for traffic processing.
 
 ExtSeqNum
  Extended Sequence Number. Is this SA using extended sequence numbers. 64-bit counter is used if **TRUE**.
@@ -6163,7 +6161,7 @@ SpdSelector
  Link to one SPD entry.
 
 ManualSet
- Indication of whether it's manually set or negotiated automatically. If ManualSet is **FALSE**, the corresponding SA entry is inserted through IKE protocol negotiation
+ Indication of whether it is manually set or negotiated automatically. If ManualSet is **FALSE**, the corresponding SA entry is inserted through IKE protocol negotiation
 
 TunnelSourceAddress
  The tunnel header IP source address.
@@ -6298,7 +6296,7 @@ RevocationData
      EfiIPsecAuthMethodMaximum
    }   EFI_IPSEC_AUTH_METHOD;
 
-.. TODO: line in above code, EfiIPsecAuthMethodMaximum, is missing its explanatory text below 
+.. TODO: line in above code, EfiIPsecAuthMethodMaximum, is missing its explanatory text below
 
 
 EfiIPsecAuthMethodPreSharedScret
@@ -6321,7 +6319,7 @@ EfiIPsecAuthMethodCertificates
        | • *This* is **NULL**.
    * - EFI_UNSUPPORTED
      - The specified *DataType* is not supported.
-   * - EFI_OUT_OF_RESOURCES 
+   * - EFI_OUT_OF_RESOURCES
      - The required system resource could not be allocated.
 
 
@@ -6329,7 +6327,7 @@ EfiIPsecAuthMethodCertificates
 
 EFI_IPSEC_CONFIG_PROTOCOL.GetData()
 ###################################
-  
+
 
 **Summary**
 
@@ -6338,18 +6336,18 @@ Return the configuration value for the EFI IPsec driver.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IPSEC_CONFIG_GET_DATA) (  
-     IN EFI_IPSEC_CONFIG_PROTOCOL         *This,  
-     IN EFI_IPSEC_CONFIG_DATA_TYPE        DataType,  
-     IN EFI_IPSEC_CONFIG_SELECTOR         *Selector,  
-     IN OUT UINTN                         *DataSize,  
-     OUT VOID                             *Data  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IPSEC_CONFIG_GET_DATA) (
+     IN EFI_IPSEC_CONFIG_PROTOCOL         *This,
+     IN EFI_IPSEC_CONFIG_DATA_TYPE        DataType,
+     IN EFI_IPSEC_CONFIG_SELECTOR         *Selector,
+     IN OUT UINTN                         *DataSize,
+     OUT VOID                             *Data
    );
-  
+
 **Parameters**
 
 This
@@ -6362,7 +6360,7 @@ DataType
  | *EFI_IPSEC_CONFIG_PROTOCOL.SetData()*.
 
 Selector
- Pointer to an entry selector which is an identifier of the IPsec configuration data entry. Type 
+ Pointer to an entry selector which is an identifier of the IPsec configuration data entry. Type
 
  | *EFI_IPSEC_CONFIG_SELECTOR* is defined in the
  | *EFI_IPSEC_CONFIG_PROTOCOL.SetData()* function description.
@@ -6405,7 +6403,7 @@ This function lookup the data entry from IPsec database or IKEv2 configuration i
 
 EFI_IPSEC_CONFIG_PROTOCOL.GetNextSelector()
 ###########################################
-  
+
 
 **Summary**
 
@@ -6414,15 +6412,15 @@ Enumerates the current selector for IPsec configuration data entry.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IPSEC_CONFIG_GET_NEXT_SELECTOR) (  
-     IN EFI_IPSEC_CONFIG_PROTOCOL            *This,  
-     IN EFI_IPSEC_CONFIG_DATA_TYPE           DataType,  
-     IN OUT UINTN                            *SelectorSize,  
-     IN OUT EFI_IPSEC_CONFIG_SELECTOR        *Selector,   
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IPSEC_CONFIG_GET_NEXT_SELECTOR) (
+     IN EFI_IPSEC_CONFIG_PROTOCOL            *This,
+     IN EFI_IPSEC_CONFIG_DATA_TYPE           DataType,
+     IN OUT UINTN                            *SelectorSize,
+     IN OUT EFI_IPSEC_CONFIG_SELECTOR        *Selector,
      );
 
 
@@ -6432,21 +6430,21 @@ This
  Pointer to the *EFI_IPSEC_CONFIG_PROTOCOL* instance.
 
 DataType
- The type of IPsec configuration data to retrieve. Type *EFI_IPSEC_CONFIG_DATA_TYPE* is defined in  *EFI_IPSEC_CONFIG_PROTOCOL.SetData()*. 
+ The type of IPsec configuration data to retrieve. Type *EFI_IPSEC_CONFIG_DATA_TYPE* is defined in  *EFI_IPSEC_CONFIG_PROTOCOL.SetData()*.
 
 SelectorSize
- The size of the *Selector* buffer. 
+ The size of the *Selector* buffer.
 
 Selector
  On input, supplies the pointer to last *Selector* that was returned by *GetNextSelector* (). On output, returns one copy of the current entry *Selector* of a given *DataType*. Type *EFI_IPSEC_CONFIG_SELECTOR* is defined in the *EFI_IPSEC_CONFIG_PROTOCOL.SetData()* function description.
 
 
-**Description** 
+**Description**
 
 This function is called multiple times to retrieve the entry *Selector* in IPsec configuration database. On each call to *GetNextSelector(),* the next entry *Selector* are retrieved into the output interface. If the entire IPsec configuration database has been iterated, the error *EFI_NOT_FOUND* is returned. If the *Selector* buffer is too small for the next Selector copy, an *EFI_BUFFER_TOO_SMALL* error is returned, and SelectorSize is updated to reflect the size of buffer needed.
 
-On the initial call to *GetNextSelector()* to start the IPsec configuration database search, a pointer to the buffer with all zero value is passed in *Selector*. Calls to *SetData()* between calls to *GetNextSelector* may produce unpredictable results.  
- 
+On the initial call to *GetNextSelector()* to start the IPsec configuration database search, a pointer to the buffer with all zero value is passed in *Selector*. Calls to *SetData()* between calls to *GetNextSelector* may produce unpredictable results.
+
 
 **Status Codes Returned**
 
@@ -6460,7 +6458,7 @@ On the initial call to *GetNextSelector()* to start the IPsec configuration data
      - | One or more of the followings are **TRUE:**
        | • *This* is **NULL**.
        | • *SelectorSize* is **NULL**.
-       | • *Selector* is **NULL**. 
+       | • *Selector* is **NULL**.
    * - EFI_NOT_FOUND
      - The next configuration data entry was not found.
    * - EFI_UNSUPPORTED
@@ -6482,7 +6480,7 @@ Register an event that is to be signaled whenever a configuration process on the
 
 **Prototype**
 
-.. code-block::   
+.. code-block::
 
    typedef
    EFI_STATUS
@@ -6502,7 +6500,7 @@ DataType
  The type of data to be registered the event for. Type *EFI_IPSEC_CONFIG_DATA_TYPE* is defined in *EFI_IPSEC_CONFIG_PROTOCOL.SetData()* function description.
 
 Event
- The event to be registered. 
+ The event to be registered.
 
 
 **Description**
@@ -6530,7 +6528,7 @@ This function registers an event that is to be signaled whenever a configuration
 
 EFI_IPSEC_CONFIG_PROTOCOL.UnregisterDataNotify ()
 #################################################
-  
+
 
 **Summary**
 
@@ -6539,27 +6537,27 @@ Remove the specified event that is previously registered on the specified IPsec 
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_IPSEC_CONFIG_UNREGISTER_NOTIFY) (  
-     IN EFI_IPSEC_CONFIG_PROTOCOL           *This,  
-     IN EFI_IPSEC_CONFIG_DATA_TYPE          DataType,  
-     IN EFI_EVENT                           Event  
-     ); 
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_IPSEC_CONFIG_UNREGISTER_NOTIFY) (
+     IN EFI_IPSEC_CONFIG_PROTOCOL           *This,
+     IN EFI_IPSEC_CONFIG_DATA_TYPE          DataType,
+     IN EFI_EVENT                           Event
+     );
 
 
 **Parameters**
 
-This 
+This
  Pointer to the EFI_IPSEC_CONFIG_PROTOCOL instance.
 
 DataType
  The configuration data type to remove the registered event for. Type  *EFI_IPSEC_CONFIG_DATA_TYPE* is defined in *EFI_IPSEC_CONFIG_PROTOCOL.SetData()* function description.
 
 Event
- The event to be unregistered. 
+ The event to be unregistered.
 
 
 **Description**
@@ -6578,7 +6576,7 @@ This function removes a previously registered event for the specified configurat
    * - EFI_NOT_FOUND
      - The *Event* specified by *DataType* could not be found in the database.
    * - EFI_INVALID_PARAMETER
-     - *This* is **NULL** or *Event* is **NULL**. 
+     - *This* is **NULL** or *Event* is **NULL**.
    * - EFI_UNSUPPORTED
      - The notify registration unsupported or the specified *DataType* is not supported.
 
@@ -6595,7 +6593,7 @@ This section provides a detailed description of the *EFI_IPSEC_PROTOCOL*. This p
 
 EFI_IPSEC_PROTOCOL
 ##################
-  
+
 
 **Summary**
 
@@ -6644,7 +6642,7 @@ EFI_IPSEC_PROTOCOL can be consumed by both the IPv4 and IPv6 stack. A user can e
 
 EFI_IPSEC_PROTOCOL.Process()
 ############################
-  
+
 
 **Summary**
 
@@ -6653,22 +6651,22 @@ Handles IPsec packet processing for inbound and outbound IP packets.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
-   (EFIAPI *EFI_IPSEC_PROCESS) (  
-     IN EFI_IPSEC_PROTOCOL          *This,  
-     IN EFI_HANDLE                  NicHandle,  
-     IN UINT8                       IpVer,  
-     IN OUT VOID                    *IpHead,  
-     IN UINT8                       *LastHead,  
-     IN VOID                        *OptionsBuffer,  
-     IN UINT32                      OptionsLength,  
-     IN OUT EFI_IPSEC_FRAGMENT_DATA **FragmentTable,  
-     IN UINT32                      *FragmentCount,  
-     IN EFI_IPSEC_TRAFFIC_DIR       TrafficDirection,  
-     OUT EFI_EVENT                  *RecycleSignal  
+   (EFIAPI *EFI_IPSEC_PROCESS) (
+     IN EFI_IPSEC_PROTOCOL          *This,
+     IN EFI_HANDLE                  NicHandle,
+     IN UINT8                       IpVer,
+     IN OUT VOID                    *IpHead,
+     IN UINT8                       *LastHead,
+     IN VOID                        *OptionsBuffer,
+     IN UINT32                      OptionsLength,
+     IN OUT EFI_IPSEC_FRAGMENT_DATA **FragmentTable,
+     IN UINT32                      *FragmentCount,
+     IN EFI_IPSEC_TRAFFIC_DIR       TrafficDirection,
+     OUT EFI_EVENT                  *RecycleSignal
    )
 
 
@@ -6751,11 +6749,11 @@ This section provides a detailed description of the *EFI_IPSEC2_PROTOCOL*. This 
 
 EFI_IPSEC2_PROTOCOL
 ###################
-  
+
 
 **Summary**
 
-The *EFI_IPSEC2_PROTOCOL* is used to abstract the ability to deal with the individual packets sent and received by the host and provide packet-level security for IP datagram.. 
+The *EFI_IPSEC2_PROTOCOL* is used to abstract the ability to deal with the individual packets sent and received by the host and provide packet-level security for IP datagram..
 
 **GUID**
 
@@ -6800,7 +6798,7 @@ The *EFI_IPSEC2_PROTOCOL* provides the ability for securing IP communications by
 
 EFI_IPSEC2_PROTOCOL.ProcessExt()
 ################################
-  
+
 
 **Summary**
 
@@ -6855,7 +6853,7 @@ OptionsBuffer
  #. in transport mode and the traffic direction is inbound, if there are IP options (extension headers) protected by IPsec, IPsec will concatenate the those options after the input options (extension headers);
  #. on other situations, the output of contents of *OptionsBuffer* might be same with input’s. The caller should take the responsibility to free the buffer both on input and on output.
 
-OptionsLength 
+OptionsLength
  On input, the input length of the options buffer. On output, the output length of the options buffer.
 
 FragmentTable
@@ -6866,7 +6864,7 @@ FragmentTable
  #. in transport mode and the traffic direction is inbound, the fragments contains the IP payload which is from the next layer protocol to the last byte of the packet;*
  #. in transport mode and the traffic direction is outbound, the fragments contains the whole encapsulated payload which encapsulates the next layer protocol information between the encapsulated header and encapsulated trailer fields.*
 
-FragmentCount 
+FragmentCount
  *Number of fragments.*
 
 TrafficDirection
@@ -6896,10 +6894,10 @@ The *EFI_IPSEC_PROCESSEXT* process routine handles each inbound or outbound pack
    * - EFI_NOT_READY
      - The IKE negotiation is invoked and the packet was discarded.
    * - EFI_INVALID_PARAMETER
-     - | One of more of following are **TRUE**  
+     - | One of more of following are **TRUE**
        | If *OptionsBuffer* is **NULL;**
-       | If *OptionsLength* is **NULL;**  
-       | If *FragmentTable* is **NULL;**  
+       | If *OptionsLength* is **NULL;**
+       | If *FragmentTable* is **NULL;**
        | If *FragmentCount* is **NULL;**
 
 
@@ -6915,7 +6913,7 @@ This section defines the EFI FTPv4 (File Transfer Protocol version 4) Protocol t
 
 EFI_FTP4_SERVICE_BINDING_PROTOCOL Summary
 #########################################
-  
+
 
 **Summary**
 
@@ -6933,13 +6931,13 @@ The *EFI_FTP4_SERVICE_BINDING_PROTOCOL* is used to locate communication devices 
 
 **Description**
 
-A network application or driver that requires FTPv4 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish an EFI FTPv4 Service Binding Protocol GUID. Each device with a published EFI FTPv4 Service Binding Protocol GUID supports the EFI FTPv4 Protocol service and may be available for use. 
+A network application or driver that requires FTPv4 I/O services can use one of the protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish an EFI FTPv4 Service Binding Protocol GUID. Each device with a published EFI FTPv4 Service Binding Protocol GUID supports the EFI FTPv4 Protocol service and may be available for use.
 
-After a successful call to the *EFI_FTP4_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI FTPv4 Protocol driver instance is in an unconfigured state; it is not ready to transfer data. 
+After a successful call to the *EFI_FTP4_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the newly created child EFI FTPv4 Protocol driver instance is in an unconfigured state; it is not ready to transfer data.
 
-Before a network application terminates execution, every successful call to the *EFI_FTP4_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_FTP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function. 
+Before a network application terminates execution, every successful call to the *EFI_FTP4_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_FTP4_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
-Each instance of the EFI FTPv4 Protocol driver can support one file transfer operation at a time. To download two files at the same time, two instances of the EFI FTPv4 Protocol driver will need to be created. 
+Each instance of the EFI FTPv4 Protocol driver can support one file transfer operation at a time. To download two files at the same time, two instances of the EFI FTPv4 Protocol driver will need to be created.
 
 **NOTE**: *Byte Order: f not specifically specified, the IP addresses used in the* EFI_FTP4_PROTOCOL *are in network byte order and the ports are in host byte order*.
 
@@ -6948,7 +6946,7 @@ Each instance of the EFI FTPv4 Protocol driver can support one file transfer ope
 
 EFI_FTP4_PROTOCOL
 #################
-  
+
 
 **Summary**
 
@@ -7011,7 +7009,7 @@ Poll
 
 EFI_FTP4_PROTOCOL.GetModeData()
 ###############################
-  
+
 
 **Summary**
 
@@ -7020,15 +7018,15 @@ Gets the current operational settings.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_FTP4_GET_MODE_DATA)(  
-     IN EFI_FTP4_PROTOCOL              *This,  
-     OUT EFI_FTP4_CONFIG_DATA          *ModeData  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_FTP4_GET_MODE_DATA)(
+     IN EFI_FTP4_PROTOCOL              *This,
+     OUT EFI_FTP4_CONFIG_DATA          *ModeData
      );
- 
+
 
 **Parameters**
 
@@ -7036,7 +7034,7 @@ This
  Pointer to the *EFI_FTP4_PROTOCOL* instance.
 
 ModeData
- Pointer to storage for the EFI FTPv4 Protocol driver mode data. Type *EFI_FTP4_CONFIG_DATA* is defined in "Related Definitions" below. The string buffers for Username and Password in *EFI_FTP4_CONFIG_DATA* are allocated by the function, and the caller should take the responsibility to free the buffer later. 
+ Pointer to storage for the EFI FTPv4 Protocol driver mode data. Type *EFI_FTP4_CONFIG_DATA* is defined in "Related Definitions" below. The string buffers for Username and Password in *EFI_FTP4_CONFIG_DATA* are allocated by the function, and the caller should take the responsibility to free the buffer later.
 
 
 **Description**
@@ -7056,9 +7054,9 @@ settings of this EFI FTPv4 Protocol driver instance.
    * - EFI_SUCCESS
      - This function is called successfully.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following are **TRUE**:  
+     - | One or more of the following are **TRUE**:
        | • *This* is **NULL**.
-       | • *ModeData* is **NULL**. 
+       | • *ModeData* is **NULL**.
    * - EFI_NOT_STARTED
      - The EFI FTPv4 Protocol driver has not been started.
    * - EFI_OUT_OF_RESOURCES
@@ -7071,7 +7069,7 @@ settings of this EFI FTPv4 Protocol driver instance.
 
 EFI_FTP4_PROTOCOL.Connect()
 ###########################
-  
+
 
 **Summary**
 
@@ -7080,15 +7078,15 @@ Initiate a FTP connection request to establish a control connection with FTP ser
 
 **Prototype**
 
-.. code-block::   
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_FTP4_CONNECT) (  
-     IN EFI_FTP4_PROTOCOL           *This,  
-     IN EFI_FTP4_CONNECTION_TOKEN   *Token  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_FTP4_CONNECT) (
+     IN EFI_FTP4_PROTOCOL           *This,
+     IN EFI_FTP4_CONNECTION_TOKEN   *Token
      );
- 
+
 
 **Parameters**
 
@@ -7109,10 +7107,10 @@ Token
    typedef struct {
      EFI_EVENT               Event;
      EFI_STATUS              Status;
-   }   EFI_FTP4_CONNECTION_TOKEN;  
+   }   EFI_FTP4_CONNECTION_TOKEN;
 
 Event
-  The Event to signal after the connection is established and *Status* field is updated by the EFI FTP v4 Protocol driver. The type of *Event* must be *EVENT_NOTIFY_SIGNAL,* and its Task Priority Level (TPL) must be lower than or equal to *TPL_CALLBACK*. If it is set to NULL, this function will not return until the function completes  
+  The Event to signal after the connection is established and *Status* field is updated by the EFI FTP v4 Protocol driver. The type of *Event* must be *EVENT_NOTIFY_SIGNAL,* and its Task Priority Level (TPL) must be lower than or equal to *TPL_CALLBACK*. If it is set to NULL, this function will not return until the function completes
 
 Status
   The variable to receive the result of the completed operation.
@@ -7126,25 +7124,25 @@ Status
    :class: longtable
 
    * - EFI_SUCCESS
-     - The FTP connection is established successfully.                            
+     - The FTP connection is established successfully.
    * - EFI_ACCESS_DENIED
-     - The FTP server denied the access the user's request to access it.             
+     - The FTP server denied the access the user's request to access it.
    * - EFI_CONNECTION_RESET
-     - The connect fails because the connection is reset either by instance itself or communication peer.                      
+     - The connect fails because the connection is reset either by instance itself or communication peer.
    * - EFI_TIMEOUT
-     - The connection establishment timer expired and no more specific information is available.                            
-   * - EFI_NETWORK_UNREACHABLE   
-     - The active open fails because an ICMP network unreachable error is received.   
+     - The connection establishment timer expired and no more specific information is available.
+   * - EFI_NETWORK_UNREACHABLE
+     - The active open fails because an ICMP network unreachable error is received.
    * - EFI_HOST_UNREACHABLE
-     - The active open fails because an ICMP host unreachable error is received.      
-   * - EFI_PROTOCOL_UNREACHABLE  
-     - The active open fails because an ICMP protocol unreachable error is received.  
+     - The active open fails because an ICMP host unreachable error is received.
+   * - EFI_PROTOCOL_UNREACHABLE
+     - The active open fails because an ICMP protocol unreachable error is received.
    * - EFI_PORT_UNREACHABLE
-     - The connection establishment timer times out and an ICMP port unreachable error is received.                             
+     - The connection establishment timer times out and an ICMP port unreachable error is received.
    * - EFI_ICMP_ERROR
-     - The connection establishment timer timeout and some other ICMP error is received.                                
+     - The connection establishment timer timeout and some other ICMP error is received.
    * - EFI_DEVICE_ERROR
-     - An unexpected system or network error occurred.                                
+     - An unexpected system or network error occurred.
 
 
 **Description**
@@ -7152,7 +7150,7 @@ Status
 The Connect() function will initiate a connection request to the remote FTP server with the corresponding connection token. If this function returns EFI_SUCCESS, the connection sequence is initiated successfully. If the connection succeeds or failed due to any error, the Token->Event will be signaled and Token->Status will be updated accordingly.
 
 
-.. TODO:  Please check superscripts below, the computer put them in and ok in Sublime Text. Seemed to need a line space. 
+.. TODO:  Please check superscripts below, the computer put them in and ok in Sublime Text. Seemed to need a line space.
 
 **Status Codes Returned**
 
@@ -7163,20 +7161,20 @@ The Connect() function will initiate a connection request to the remote FTP serv
    * - EFI_SUCCESS
      - The connection sequence is successfully initiated.
    * - EFI_INVALID_PARAMETER
-     - | One or more of the following are **TRUE:** 
-       
-       | ² This is **NULL.**  
+     - | One or more of the following are **TRUE:**
 
-       | ² Token is **NULL.**  
+       | ² This is **NULL.**
 
-       | ² Token->Event is **NULL.** 
+       | ² Token is **NULL.**
+
+       | ² Token->Event is **NULL.**
    * - EFI_NOT_STARTED
      - The EFI FTPv4 Protocol driver has not been started.
    * - EFI_NO_MAPPING
      - When using a default address, configuration (DHCP, BOOTP, RARP, etc.) is not finished yet.
    * - EFI_OUT_OF_RESOURCES
      - Could not allocate enough resource to finish the operation.
-   * - EFI_DEVICE_ERROR 
+   * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
 
 
@@ -7184,7 +7182,7 @@ The Connect() function will initiate a connection request to the remote FTP serv
 
 EFI_FTP4_PROTOCOL.Close()
 #########################
-  
+
 
 **Summary**
 
@@ -7193,14 +7191,14 @@ Disconnecting a FTP connection gracefully.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_FTP4_CLOSE)(  
-     IN EFI_FTP4_PROTOCOL           *This,  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_FTP4_CLOSE)(
+     IN EFI_FTP4_PROTOCOL           *This,
      IN EFI_FTP4_CONNECTION_TOKEN   *Token
-     );  
+     );
 
 
 **Parameters**
@@ -7208,7 +7206,7 @@ Disconnecting a FTP connection gracefully.
 This
  Pointer to the *EFI_FTP4_PROTOCOL* instance.
 
-Token 
+Token
  Pointer to the token used to close control connection.
 
 
@@ -7244,7 +7242,7 @@ The *Close()* function will initiate a close request to the remote FTP server wi
 
 EFI_FTP4_PROTOCOL.Configure()
 #############################
-  
+
 
 **Summary**
 
@@ -7253,13 +7251,13 @@ Sets or clears the operational parameters for the FTP child driver.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_FTP4_CONFIGURE) (  
-     IN EFI_FTP4_PROTOCOL           *This,  
-     IN EFI_FTP4_CONFIG_DATA        *FtpConfigData OPTIONAL  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_FTP4_CONFIGURE) (
+     IN EFI_FTP4_PROTOCOL           *This,
+     IN EFI_FTP4_CONFIG_DATA        *FtpConfigData OPTIONAL
      );
 
 
@@ -7275,7 +7273,7 @@ FtpConfigData
 **Related Definition**
 
 .. code-block::
- 
+
    //***************************************************
    // EFI_FTP4_CONFIG_DATA
    //***************************************************
@@ -7294,8 +7292,8 @@ FtpConfigData
      UINT8              FileStruct;
      UINT8              TransMode;
    }   EFI_FTP4_CONFIG_DATA;
-  
-  
+
+
 Username
  Pointer to a ASCII string that contains user name. The caller is responsible for freeing *Username* after *GetModeData()* is called.
 
@@ -7327,15 +7325,15 @@ ALtDataPort
  FTPv4 server port number of data connection. If it is zero, use ( *ServerPort* - 1) by convention.
 
 RepType
- A byte indicate the representation type. The right 4 bit is used for first parameter, the left 4 bit is use for second parameter 
+ A byte indicate the representation type. The right 4 bit is used for first parameter, the left 4 bit is use for second parameter
 
  | • For the first parameter, 0x0 = image, 0x1 = EBCDIC, 0x2 = ASCII, 0x3 = local
  | • For the second parameter, 0x0 = Non-print, 0x1 = Telnet format effectors, 0x2 = Carriage Control
  | • If it is a local type, the second parameter is the local byte byte size.
  | • If it is a image type, the second parameter is undefined.
 
-FileStruct 
- Defines the file structure in FTP used. 0x00 = file, 0x01 = record, 0x02 = page 
+FileStruct
+ Defines the file structure in FTP used. 0x00 = file, 0x01 = record, 0x02 = page
 
 TransMode
  Defines the transfer mode used in FTP. 0x00 = stream, 0x01 = Block, 0x02 = Compressed
@@ -7353,29 +7351,29 @@ The *Configure()* function will configure the connected FTP session with the con
    :class: longtable
 
    * - EFI_SUCCESS
-     - The FTPv4 driver was configured successfully.                     
+     - The FTPv4 driver was configured successfully.
    * - EFI_INVALID_PARAMETER
      - | One or more following conditions are **TRUE:**
-       | • *This* is **NULL**.            
+       | • *This* is **NULL**.
        | • *FtpConfigData.RepType* is invalid.
        | • *FtpConfigData.FileStruct* in invalid.
        | • *FtpConfigData.TransMode* is invalid.
-       | • IP address in *FtpConfigData* is invalid. 
+       | • IP address in *FtpConfigData* is invalid.
    * - EFI_NO_MAPPING
      - When using a default address, configuration (DHCP, BOOTP, RARP, etc.) has not finished yet.
-   * - EFI_UNSUPPORTED 
-     - One or more of the configuration parameters are not supported by this implementation.              
+   * - EFI_UNSUPPORTED
+     - One or more of the configuration parameters are not supported by this implementation.
    * - EFI_OUT_OF_RESOURCES
-     - The EFI FTPv4 Protocol driver instance data could not be allocated.                        
+     - The EFI FTPv4 Protocol driver instance data could not be allocated.
    * - EFI_DEVICE_ERROR
-     - An unexpected system or network error occurred. The EFI FTPv4 Protocol driver instance is not configured.                        
+     - An unexpected system or network error occurred. The EFI FTPv4 Protocol driver instance is not configured.
 
 
 .. _efi-ftp4-protocol-readfile:
 
 EFI_FTP4_PROTOCOL.ReadFile()
 ############################
-  
+
 
 **Summary**
 
@@ -7384,15 +7382,15 @@ Downloads a file from an FTPv4 server.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_FTP4_READ_FILE)(
      IN EFI_FTP4_PROTOCOL          *This,
      IN EFI_FTP4_COMMAND_TOKEN     *Token
      );
- 
+
 
 **Parameters**
 
@@ -7407,7 +7405,7 @@ Token
 
 .. code-block::
 
-  
+
    //*****************************************************
    // EFI_FTP4_COMMAND_TOKEN
    //*****************************************************
@@ -7435,7 +7433,7 @@ DataBuffer
  Pointer to the data buffer. Data downloaded from FTP server through connection is downloaded here.
 
 DataCallback
- Pointer to a callback function. If it is receiving function that leads to inbound data, the callback function is called when databuffer is full. Then, old data in the data buffer should be flushed and new data is stored from the beginning of data buffer. If it is a transmit function that lead to outbound data and *DataBufferSize* of *Data* in *DataBuffer* has been transmitted, this callback function is called to supply additional data to be transmitted. The size of additional data to be transmitted is indicated in *DataBufferSize,* again. If there is no data remained, *DataBufferSize* should be set to 0 
+ Pointer to a callback function. If it is receiving function that leads to inbound data, the callback function is called when databuffer is full. Then, old data in the data buffer should be flushed and new data is stored from the beginning of data buffer. If it is a transmit function that lead to outbound data and *DataBufferSize* of *Data* in *DataBuffer* has been transmitted, this callback function is called to supply additional data to be transmitted. The size of additional data to be transmitted is indicated in *DataBufferSize,* again. If there is no data remained, *DataBufferSize* should be set to 0
 
 Context
  Pointer to the parameter for *DataCallback*.
@@ -7443,7 +7441,7 @@ Context
 Status
   The variable to receive the result of the completed operation.
 
-  | **EFI_SUCCESS** — The FTP command is completed successfully.  
+  | **EFI_SUCCESS** — The FTP command is completed successfully.
 
   | **EFI_ACCESS_DENIED** — The FTP server denied the access to the requested file.
 
@@ -7464,10 +7462,10 @@ Status
   | **EFI_DEVICE_ERROR** — An unexpected system or network error occurred.
 
 
-**Related Definition**  
+**Related Definition**
 
 .. code-block::
-  
+
    //**************************************************
    // EFI_FTP4_DATA_CALLBACK
    //**************************************************
@@ -7521,7 +7519,7 @@ Data will be downloaded from the FTPv4 server into Token.DataBuffer. If the file
 
 EFI_FTP4_PROTOCOL.WriteFile()
 #############################
-  
+
 
 **Summary**
 
@@ -7530,13 +7528,13 @@ Uploads a file from an FTPv4 server.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_FTP4_WRITE_FILE)(  
-     IN EFI_FTP4_PROTOCOL           *This,  
-     IN EFI_FTP4_COMMAND_TOKEN      *Token  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_FTP4_WRITE_FILE)(
+     IN EFI_FTP4_PROTOCOL           *This,
+     IN EFI_FTP4_COMMAND_TOKEN      *Token
      );
 
 
@@ -7569,10 +7567,10 @@ Data to be uploaded to server is stored into *Token.DataBuffer* . *Token.DataBuf
    * - EFI_INVALID_PARAMETER
      - | One or more of the parameters is not valid.
        | • This is **NULL**.
-       | • Token is **NULL**. 
+       | • Token is **NULL**.
        | • Token. Pathname is **NULL**.
        | • Token. DataBuffer is **NULL**.
-       | • Token. DataBufferSize is 0. 
+       | • Token. DataBufferSize is 0.
    * - EFI_NOT_STARTED
      - The EFI FTPv4 Protocol driver has not been started.
    * - EFI_NO_MAPPING
@@ -7587,7 +7585,7 @@ Data to be uploaded to server is stored into *Token.DataBuffer* . *Token.DataBuf
 
 EFI_FTP4_PROTOCOL.ReadDirectory()
 #################################
-  
+
 
 **Summary**
 
@@ -7596,15 +7594,15 @@ Download a data file "directory" from a FTPv4 server. May be unsupported in some
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_FTP4_READ_DIRECTORY) (
      IN EFI_FTP4_PROTOCOL              *This,
      IN EFI_FTP4_COMMAND_TOKEN         *Token
      );
- 
+
 
 **Parameters**
 
@@ -7634,11 +7632,11 @@ Data will be downloaded from the FTPv4 server into *Token.DataBuffer*. If the fi
      - The operation is not supported by this implementation.
    * - EFI_INVALID_PARAMETER
      - | One or more of the parameters is not valid.
-       | • *This* is **NULL**.  
+       | • *This* is **NULL**.
        | • *Token* is **NULL.**
-       | • *Token*. *DataBuffer* is **NULL.** 
+       | • *Token*. *DataBuffer* is **NULL.**
        | • *Token*. *DataBufferSize* is 0.
-   * - EFI_NOT_STARTED  
+   * - EFI_NOT_STARTED
      - The EFI FTPv4 Protocol driver has not been started.
    * - EFI_NO_MAPPING
      - When using a default address, configuration (DHCP, BOOTP, RARP, etc.) is not finished yet.
@@ -7652,7 +7650,7 @@ Data will be downloaded from the FTPv4 server into *Token.DataBuffer*. If the fi
 
 EFI_FTP4_PROTOCOL.Poll()
 ########################
-  
+
 
 **Summary**
 
@@ -7662,12 +7660,12 @@ packets.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_FTP4_POLL) (  
-     IN EFI_FTP4_PROTOCOL     *This 
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_FTP4_POLL) (
+     IN EFI_FTP4_PROTOCOL     *This
      );
 
 
@@ -7679,7 +7677,7 @@ This
 
 **Description**
 
-The *Poll()* function can be used by network drivers and applications to increase the rate that data packets are moved between the communications device and the transmit and receive queues. 
+The *Poll()* function can be used by network drivers and applications to increase the rate that data packets are moved between the communications device and the transmit and receive queues.
 
 In some systems, the periodic timer event in the managed network driver may not poll the underlying communications device fast enough to transmit and/or receive all data packets without missing incoming packets or dropping outgoing packets. Drivers and applications that are experiencing packet loss should try calling the *Poll()* function more often.
 
@@ -7699,7 +7697,7 @@ In some systems, the periodic timer event in the managed network driver may not 
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
    * - EFI_TIMEOUT
-     - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate. 
+     - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate.
 
 
 .. _efi-tls-protocols:
@@ -7716,7 +7714,7 @@ EFI TLS Service Binding Protocol
 
 EFI_TLS_SERVICE_BINDING_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-  
+
 
 **Summary**
 
@@ -7735,7 +7733,7 @@ The EFI TLS Service Binding Protocol is used to locate EFI TLS Protocol drivers 
 
 **Description**
 
-The TLS consumer need locate EFI_TLS_SERVICE_BINDING_PROTOCOL and call CreateChild() to create a new child of EFI_TLS_PROTOCOL and EFI_TLS_CONFIGURATION_PROTOCOL instance. Then usE EFI_TLS_CONFIGURATION_PROTOCOL to set TLS configuration data, and use EFI_TLS_PROTOCOL to start TLS session. After use, the TLS consumer needs to call DestroyChild() to destroy it. 
+The TLS consumer need locate EFI_TLS_SERVICE_BINDING_PROTOCOL and call CreateChild() to create a new child of EFI_TLS_PROTOCOL and EFI_TLS_CONFIGURATION_PROTOCOL instance. Then usE EFI_TLS_CONFIGURATION_PROTOCOL to set TLS configuration data, and use EFI_TLS_PROTOCOL to start TLS session. After use, the TLS consumer needs to call DestroyChild() to destroy it.
 
 
 .. _efi-tls-protocol:
@@ -7746,7 +7744,7 @@ EFI TLS Protocol
 
 EFI_TLS_PROTOCOL
 $$$$$$$$$$$$$$$$
-  
+
 
 **Summary**
 
@@ -7762,7 +7760,7 @@ This protocol provides the ability to manage TLS session.
        {0x95, 0xbc, 0xe4, 0x6c, 0x47, 0x51, 0x43, 0x90 }}
 
 
-**Protocol Interface Structure** 
+**Protocol Interface Structure**
 
 .. code-block::
 
@@ -7798,7 +7796,7 @@ The *EFI_TLS_PROTOCOL* is used to create, destroy and manage TLS session. For de
 
 EFI_TLS_PROTOCOL.SetSessionData ()
 ##################################
-  
+
 
 **Summary**
 
@@ -7807,8 +7805,8 @@ Set TLS session data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TLS_SET_SESSION_DATA)(
@@ -7817,7 +7815,7 @@ Set TLS session data.
      IN VOID                           *Data,
      IN UINTN                          DataSize
      );
- 
+
 
 **Parameters**
 
@@ -7842,7 +7840,7 @@ The *SetSessionData()* function set data for a new TLS session. All session data
 **Related Definition**
 
 .. code-block::
-     
+
    //*******************************************************
    // EFI_TLS_SESSION_DATA_TYPE
    //*******************************************************
@@ -7862,10 +7860,10 @@ The *SetSessionData()* function set data for a new TLS session. All session data
      EfiTlsSessionDataTypeMaximum
    } EFI_TLS_SESSION_DATA_TYPE;
 
-.. TODO: Please note that explanatory text for  EfiTlsSessionDataTypeMaximum is missing, below. 
+.. TODO: Please note that explanatory text for  EfiTlsSessionDataTypeMaximum is missing, below.
 
 EfiTlsVersion
- TLS session Version. The corresponding *Data* is of type *EFI_TLS_VERSION*. 
+ TLS session Version. The corresponding *Data* is of type *EFI_TLS_VERSION*.
 
 EfiTlsConnectionEnd
  TLS session as client or as server. The corresponding *Data* is of *EFI_TLS_CONNECTION_END*.
@@ -7942,7 +7940,7 @@ TLS connection end is to define TLS session as client or as server.
 **NOTE:** *The definition of EFI_TLS_CIPHER is from RFC 5246 A.4.1.Hello Messages. The value of EFI_TLS_CIPHER is from TLS Cipher Suite Registry of IANA*.
 
 
-.. code-block:: 
+.. code-block::
 
    //*******************************************************
    // EFI_TLS_COMPRESSION
@@ -8026,13 +8024,13 @@ HostName
 
 **EFI_TLS_VERIFY_FLAG_SINGLE_LABEL_SUBDOMAINS** restricts to only match direct child sub-domains which start with ".". For example, a name of ".example.com" would match "www.example.com" with this flag, but would not match "www.sub.example.com".
 
-**EFI_TLS_VERIFY_FLAG_NEVER_CHECK_SUBJECT** means never check the Subject Distinguished Name (DN) even there is no Subject Alternative Name (SAN) in the certificate. 
+**EFI_TLS_VERIFY_FLAG_NEVER_CHECK_SUBJECT** means never check the Subject Distinguished Name (DN) even there is no Subject Alternative Name (SAN) in the certificate.
 
 If both *EFI_TLS_VERIFY_FLAG_ALWAYS_CHECK_SUBJECT* and *EFI_TLS_VERIFY_FLAG_NEVER_CHECK_SUBJECT* are specified, *EFI_INVALID_PARAMETER* will be returned. If *EFI_TLS_VERIFY_FLAG_NO_WILDCARDS* is set with *EFI_TLS_VERIFY_FLAG_NO_PARTIAL_WILDCARDS* or *EFI_TLS_VERIFY_FLAG_MULTI_LABEL_WILDCARDS,* *EFI_INVALID_PARAMETER* will be returned.
 
 .. code-block::
 
-   //******************************************************* 
+   //*******************************************************
    // EFI_TLS_RANDOM
    //*******************************************************
    typedef struct {
@@ -8049,7 +8047,7 @@ If both *EFI_TLS_VERIFY_FLAG_ALWAYS_CHECK_SUBJECT* and *EFI_TLS_VERIFY_FLAG_NEVE
    //****************************************************
    typedef struct {
      UINT8 *Data[48];
-   }   EFI_TLS_MASTER_SECRET; 
+   }   EFI_TLS_MASTER_SECRET;
 
 
 **NOTE:** *The definition of* EFI_TLS_MASTER_SECRETE *is from RFC 5246   8.1. Computing the Master Secret*.
@@ -8063,7 +8061,7 @@ If both *EFI_TLS_VERIFY_FLAG_ALWAYS_CHECK_SUBJECT* and *EFI_TLS_VERIFY_FLAG_NEVE
    typedef struct {
      UINT16             Length;
      UINT8              Data[MAX_TLS_SESSION_ID_LENGTH];
-   }   EFI_TLS_SESSION_ID; 
+   }   EFI_TLS_SESSION_ID;
 
 
 **NOTE:** *The definition of* EFI_TLS_SESSION_ID *is from RFC 5246   A.4.1. Hello Messages.*
@@ -8080,7 +8078,7 @@ If both *EFI_TLS_VERIFY_FLAG_ALWAYS_CHECK_SUBJECT* and *EFI_TLS_VERIFY_FLAG_NEVE
     EfiTlsSessionClosing,
     EfiTlsSessionError,
     EfiTlsSessionStateMaximum
-  }   EFI_TLS_SESSION_STATE; 
+  }   EFI_TLS_SESSION_STATE;
 
 
 The definition of *EFI_TLS_SESSION_STATE* is below:
@@ -8114,7 +8112,7 @@ If any error happen during parsing ApplicationData content type, EFI_ABORT will 
    * - EFI_ACCESS_DENIED
      - | If the *DataType* is one of below:
        | • *EfiTlsClientRandom*
-       | • *EfiTlsServerRandom* 
+       | • *EfiTlsServerRandom*
        | • *EfiTlsKeyMaterial*
    * - EFI_NOT_READY
      - Current TLS session state is NOT *EfiTlsSessionStateNotStarted*.
@@ -8126,7 +8124,7 @@ If any error happen during parsing ApplicationData content type, EFI_ABORT will 
 
 EFI_TLS_PROTOCOL.GetSessionData ()
 ##################################
-  
+
 
 **Summary**
 
@@ -8135,18 +8133,18 @@ Get TLS session data.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TLS_GET_SESSION_DATA)(  
-     IN EFI_TLS_PROTOCOL            *This, 
-     IN EFI_TLS_SESSION_DATA_TYPE   DataType,  
-     IN OUT VOID                    *Data, OPTIONAL  
-     IN OUT UINTN                   *DataSize  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TLS_GET_SESSION_DATA)(
+     IN EFI_TLS_PROTOCOL            *This,
+     IN EFI_TLS_SESSION_DATA_TYPE   DataType,
+     IN OUT VOID                    *Data, OPTIONAL
+     IN OUT UINTN                   *DataSize
    );
 
-**Parameters** 
+**Parameters**
 
 This
  Pointer to the *EFI_TLS_PROTOCOL* instance.
@@ -8201,22 +8199,22 @@ Build response packet according to TLS state machine. This function is only vali
 
 **Prototype**
 
-.. code-block:: 
+.. code-block::
 
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TLS_BUILD_RESPONSE_PACKET)(  
-     IN EFI_TLS_PROTOCOL         *This,  
-     IN UINT8                    *RequestBuffer, OPTIONAL  
-     IN UINTN                    RequestSize, OPTIONAL  
-     OUT UINT8                   *Buffer, OPTIONAL  
-     IN OUT UINTN                *BufferSize  
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TLS_BUILD_RESPONSE_PACKET)(
+     IN EFI_TLS_PROTOCOL         *This,
+     IN UINT8                    *RequestBuffer, OPTIONAL
+     IN UINTN                    RequestSize, OPTIONAL
+     OUT UINT8                   *Buffer, OPTIONAL
+     IN OUT UINTN                *BufferSize
    );
 
 **Parameters**
 
 This
- Pointer to the *EFI_TLS_PROTOCOL* instance. 
+ Pointer to the *EFI_TLS_PROTOCOL* instance.
 
 RequestBuffer
  Pointer to the most recently received TLS packet. NULL means TLS need initiate the TLS session and response packet need to be ClientHello.
@@ -8250,20 +8248,20 @@ The *BuildResponsePacket()* function builds TLS response packet in response to t
        | • *RequestBuffer* is **NULL** but *RequestSize* is NOT 0.
        | • *RequestSize* is 0 but *RequestBuffer* is **NOT** **NULL**.
        | • *BufferSize* is **NULL**.
-       | • *Buffer* is **NULL**.if *BufferSize* is not zero. 
+       | • *Buffer* is **NULL**.if *BufferSize* is not zero.
    * - EFI_BUFFER_TOO_SMALL
      - *BufferSize* is too small to hold the response packet.
    * - EFI_NOT_READY
      - Current TLS session state is NOT ready to build *ResponsePacket*.
    * - EFI_ABORTED
-     - Something wrong build response packet. 
+     - Something wrong build response packet.
 
 
 .. _efi-tls-protocol-processpacket:
 
 EFI_TLS_PROTOCOL.ProcessPacket ()
 #################################
-  
+
 
 **Summary**
 
@@ -8272,8 +8270,8 @@ Decrypt or encrypt TLS packet during session. This function is only valid after 
 
 **Prototype**
 
-.. code-block:: 
-     
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TLS_PROCESS_PACKET)(
@@ -8282,7 +8280,6 @@ Decrypt or encrypt TLS packet during session. This function is only valid after 
      IN UINT32                           *FragmentCount,
      IN EFI_TLS_CRYPT_MODE               CryptMode
      );
-
 
 
 **Parameters**
@@ -8309,12 +8306,12 @@ The *ProcessPacket ()* function process each inbound or outbound TLS APP packet.
 
 .. code-block::
 
-   //*****************************************************  
-   // EFI_TLS_FRAGMENT_DATA  
-   //*****************************************************  
-   typedef struct {  
-     UINT32       FragmentLength;  
-     VOID         *FragmentBuffer;  
+   //*****************************************************
+   // EFI_TLS_FRAGMENT_DATA
+   //*****************************************************
+   typedef struct {
+     UINT32       FragmentLength;
+     VOID         *FragmentBuffer;
    }   EFI_TLS_FRAGMENT_DATA;
 
 
@@ -8361,7 +8358,7 @@ EfiTlsDecrypt
    * - EFI_ABORTED
      - Something wrong decryption the message. TLS session status will become EfiTlsSessionError. The caller need call *BuildResponsePacket()* to generate Error Alert message and send it out.
    * - EFI_OUT_OF_RESOURCES
-     - No enough resource to finish the operation. 
+     - No enough resource to finish the operation.
 
 
 .. _efi-tls-configuration-protocol:
@@ -8372,7 +8369,7 @@ EFI TLS Configuration Protocol
 
 EFI_TLS_CONFIGURATION_PROTOCOL
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-  
+
 
 **Summary**
 
@@ -8416,7 +8413,7 @@ The *EFI_TLS_CONFIGURATION_PROTOCOL* is designed to provide a way to set and get
 
 EFI_TLS_CONFIGURATION_PROTOCOL.SetData()
 ########################################
-  
+
 
 **Summary**
 
@@ -8425,8 +8422,8 @@ Set TLS configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
+.. code-block::
+
    typedef
    EFI_STATUS
    (EFIAPI *EFI_TLS_CONFIGURATION_SET_DATA)(
@@ -8434,8 +8431,8 @@ Set TLS configuration data.
      IN EFI_TLS_CONFIG_DATA_TYPE              DataType,
      IN VOID                                 *Data,
      IN UINTN                                DataSize
-     ); 
- 
+     );
+
 
 **Parameters**
 
@@ -8446,10 +8443,10 @@ DataType
  Configuration data type. See EFI_TLS_CONFIG_DATA_TYPE
 
 Data
- Pointer to configuration data. 
+ Pointer to configuration data.
 
 DataSize
- Total size of configuration data. 
+ Total size of configuration data.
 
 
 **Description**
@@ -8473,7 +8470,7 @@ storage or volatile storage.
      EfiTlsConfigDataTypeMaximum
    } EFI_TLS_CONFIG_DATA_TYPE;
 
-.. TODO: EfiTlsConfigDataTypeMaximum, listed abpve. does not have explanatory text below. 
+.. TODO: EfiTlsConfigDataTypeMaximum, listed above. does not have explanatory text below.
 
 EfiTlsConfigDataTypeHostPublicCert
   Local host configuration data: public certificate data.This data should be DER-encoded binary X.509 certificate or PEM-encoded X.509 certificate.
@@ -8510,7 +8507,7 @@ EfiTlsConfigDataTypeCertRevocationList
 
 EFI_TLS_CONFIGURATION_PROTOCOL.GetData()
 ########################################
-  
+
 
 **Summary**
 
@@ -8519,15 +8516,15 @@ Get TLS configuration data.
 
 **Prototype**
 
-.. code-block:: 
-  
-   typedef  
-   EFI_STATUS  
-   (EFIAPI *EFI_TLS_CONFIGURATION_GET_DATA)(  
-     IN EFI_TLS_CONFIGURATION_PROTOCOL          *This,  
-     IN EFI_TLS_CONFIG_DATA_TYPE                DataType,  
-     IN OUT VOID                                *Data, OPTIONAL  
-     IN OUT UINTN                               *DataSize  
+.. code-block::
+
+   typedef
+   EFI_STATUS
+   (EFIAPI *EFI_TLS_CONFIGURATION_GET_DATA)(
+     IN EFI_TLS_CONFIGURATION_PROTOCOL          *This,
+     IN EFI_TLS_CONFIG_DATA_TYPE                DataType,
+     IN OUT VOID                                *Data, OPTIONAL
+     IN OUT UINTN                               *DataSize
      );
 
 
@@ -8546,7 +8543,7 @@ DataSize
  Total size of configuration data. On input, it means the size of *Data* buffer. On output, it means the size of copied *Data* buffer if *EFI_SUCCESS,* and means the size of desired *Data* buffer if *EFI_BUFFER_TOO_SMALL*.
 
 
-**Description** 
+**Description**
 
 The *GetData()* function gets TLS configuration.
 

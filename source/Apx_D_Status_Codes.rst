@@ -2,10 +2,9 @@
 .. _appendix-d-status-codes-apx-d-status-codes:
 
 Status Codes
-==============
+============
 
 EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-codes-high-bit-clear-apx-d-status-codes` ,   :ref:`efi-status-error-codes-high-bit-set-apx-d-status-codes` ,   :ref:`efi-status-warning-codes-high-bit-clear-apx-d-status-codes` list these codes for success, errors, and warnings, respectively. The range of status codes that have the highest bit set and the next to highest bit clear are reserved for use by EFI. The range of status codes that have both the highest bit set and the next to highest bit set are reserved for use by OEMs. Success and warning codes have their highest bit clear, so all success and warning codes have positive values. The range of status codes that have both the highest bit clear and the next to highest bit clear are reserved for use by EFI. The range of status code that have the highest bit clear and the next to highest bit set are reserved for use by OEMs.  The Table below lists the status code ranges described above.
-
 
 
 .. list-table:: EFI_STATUS Code Ranges
@@ -36,21 +35,16 @@ EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-cod
      - Error codes reserved for OEM usage.
 
 
-
-
-
 .. list-table:: EFI_STATUS Success Codes (High Bit Clear)
    :name: efi-status-success-codes-high-bit-clear-apx-d-status-codes
    :widths: 35 10 45
 
-   * - **Mnemonic**    
-     - **Value** 
+   * - **Mnemonic**
+     - **Value**
      - **Description**
-   * - EFI_SUCCESS 
-     - 0     
+   * - EFI_SUCCESS
+     - 0
      - The operation completed successfully.
-
-
 
 
 .. list-table:: EFI_STATUS Error Codes (High Bit Set)
@@ -162,7 +156,6 @@ EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-cod
      - A HTTP error occurred during the network operation.
 
 
-
 .. list-table:: EFI_STATUS Warning Codes (High Bit Clear)
    :name: efi-status-warning-codes-high-bit-clear-apx-d-status-codes
    :widths: 35 10 45
@@ -192,7 +185,5 @@ EFI interfaces return an *EFI_STATUS* code.    See  :ref:`efi-status-success-cod
    * - EFI_WARN_RESET_REQUIRED
      - 7
      - The operation will be processed across a system reset.
-
-
 
 

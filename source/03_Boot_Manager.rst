@@ -803,7 +803,7 @@ To generate a file name when none is present in the FilePath, the firmware must 
      - 0x6264
 
 
-.. Note:: 
+.. Note::
    The PE Executable machine type is contained in the machine field of the COFF file header as defined in the Microsoft Portable Executable and Common Object File Format Specification, Revision 6.0*
 
 Media may support multiple architectures by simply having a file ``\EFI\BOOT\BOOT{machine type short-name}.EFI`` for each possible machine type.

@@ -60,7 +60,7 @@ The *EFI_SIMPLE_TEXT_INPUT_PROTOCOL* defines an input stream that contains Unico
 
 The input stream supports Scan Codes in addition to Unicode characters. If the Scan Code is set to 0x00 then the Unicode character is valid and should be used. If the Scan Code is set to a non-0x00 value it represents a special key as defined by the Table :ref:`efi-scan-codes-for-efi-simple-text-input-protocol`.
 
-.. note:: 
+.. note::
    duplicate table removed for EFI Scan Codes for EFI_SIMPLE_TEXT_INPUT_PROTOCOL. See more detailed version of this table in appendix B (references now direct to that one).
 
 

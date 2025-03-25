@@ -272,7 +272,7 @@ The error status definition provides the capability to abstract information from
    * - 16
      - ERR_BUS Error detected in the bus.
    * - **Detailed Internal Errors**
-     - 
+     -
    * - 4
      - ERR_MEM Storage error in memory (DRAM).
    * - 5
@@ -286,7 +286,7 @@ The error status definition provides the capability to abstract information from
    * - 9
      - ERR_FLOW Overflow or undervalue of internal queue.
    * - **Detailed Bus Errors**
-     - 
+     -
    * - 17
      - ERR_MAP Virtual address not found on IO-TLB or IO-PDIR.
    * - 18
@@ -390,11 +390,11 @@ Section Descriptor
        | • 0x62, 0xDE, 0x3E, 0x2C, 0x64}}
        | **Intel® VT** for Directed I/O specific DMAr section
        | • {0x71761D37, 0x32B2, 0x45cd, {0xA7, 0xD0, 0xB0,
-       | • 0xFE 0xDD, 0x93, 0xE8, 0xCF}}  
-       | **IOMMU specific DMAr section** 
-       | • {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57, 
-       | • 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}  
-       | CXL Component Events: see the :ref:`cxl-component-event-log-record`. 
+       | • 0xFE 0xDD, 0x93, 0xE8, 0xCF}}
+       | **IOMMU specific DMAr section**
+       | • {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57,
+       | • 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}
+       | CXL Component Events: see the :ref:`cxl-component-event-log-record`.
    * - FRU Id
      - 32
      - 16
@@ -402,12 +402,12 @@ Section Descriptor
    * - Section Severity
      - 48
      - 4
-     - | This field indicates the severity associated with the error section.  
-	   | 0 - Recoverable (also called non-fatal uncorrected)  
-	   | 1 - Fatal  
-	   | 2 - Corrected  
-	   | 3 - Informational  
-	   | All other values are reserved. 
+     - | This field indicates the severity associated with the error section.
+	   | 0 - Recoverable (also called non-fatal uncorrected)
+	   | 1 - Fatal
+	   | 2 - Corrected
+	   | 3 - Informational
+	   | All other values are reserved.
 	   | Note that severity of "Informational" indicates that the section contains extra information that can be safely ignored by error handling software.
    * - FRU Text
      - 52
@@ -1620,7 +1620,7 @@ This is a vendor specific structure. Please refer to your hardware vendor docume
 ARM Processor Context Information
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-As described above, the processor error section contains a collection of structures called Processor Context Information. These provide processor context state specific to the ARM processor architecture. This section details the layout of the Processor Error Context Information Header Structure ( See :numref:`arm-processor-error-context-information-headerstructure`) and the detailed processor context type information structures. 
+As described above, the processor error section contains a collection of structures called Processor Context Information. These provide processor context state specific to the ARM processor architecture. This section details the layout of the Processor Error Context Information Header Structure ( See :numref:`arm-processor-error-context-information-headerstructure`) and the detailed processor context type information structures.
 
 
 Care must be taken when reporting context information structures. The amount of context reported depends on the agent that is going to observe the data. The following are recommended guidelines:
@@ -2264,30 +2264,30 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
    * - Validation Bits
      - 0
      - 8
-     - | Indicates which of the following fields is valid:  
-       | Bit 0 -Port Type Valid  
-       | Bit 1 - Version Valid  
+     - | Indicates which of the following fields is valid:
+       | Bit 0 -Port Type Valid
+       | Bit 1 - Version Valid
        | Bit 2 - Command Status Valid
        | Bit 3 - Device ID Valid (PCI Config-Space)
-       | Bit 4 - Device Serial Number Valid  
-       | Bit 5 - Bridge Control Status Valid  
-       | Bit 6 - Capability Structure Status Valid  
-       | Bit 7 - AER Info Valid  
+       | Bit 4 - Device Serial Number Valid
+       | Bit 5 - Bridge Control Status Valid
+       | Bit 6 - Capability Structure Status Valid
+       | Bit 7 - AER Info Valid
        | Bit 8 - Device ID Valid (RCRB). Note: If this bit is set, then Bit 3 must be 0.
-       | Bit 9 - RCRB High Address Valid. Note: If this bit is 0, the RCRB High Address is assumed to be 0. 
+       | Bit 9 - RCRB High Address Valid. Note: If this bit is 0, the RCRB High Address is assumed to be 0.
        | Bit 10-63 - Reserved
    * - Port Type
      - 8
      - 4
-     - | PCIe Device/Port Type as defined in the PCI Express capabilities register:  
-       | 0: PCI Express End Point  
-       | 1: Legacy PCI End Point Device  
-       | 4: Root Port  
-       | 5: Upstream Switch Port  
-       | 6: Downstream Switch Port  
-       | 7: PCI Express to PCI/PCI-X Bridge  
-       | 8: PCI/PCI-X to PCI Express Bridge  
-       | 9: Root Complex Integrated Endpoint Device  
+     - | PCIe Device/Port Type as defined in the PCI Express capabilities register:
+       | 0: PCI Express End Point
+       | 1: Legacy PCI End Point Device
+       | 4: Root Port
+       | 5: Upstream Switch Port
+       | 6: Downstream Switch Port
+       | 7: PCI Express to PCI/PCI-X Bridge
+       | 8: PCI/PCI-X to PCI Express Bridge
+       | 9: Root Complex Integrated Endpoint Device
        | 10: Root Complex Event Collector
    * - Version
      - 12
@@ -2309,25 +2309,25 @@ Type: {0xD995E954, 0xBBC1, 0x430F, {0xAD, 0x91, 0xB4, 0x4D,
    * - Device ID
      - 24
      - 16
-     - | PCIe Root Port PCI/bridge PCI compatible device number and bus number information to uniquely identify the root port or bridge. 
+     - | PCIe Root Port PCI/bridge PCI compatible device number and bus number information to uniquely identify the root port or bridge.
        | Default values for both the bus numbers is zero.
        | Byte 0-1: Vendor ID
        | Byte 2-3: Device ID
        | Byte 4-6: Class Code
-       | 
+       |
        | If Bit 3 is set in Validation Bits:
        | Byte 7: Function Number
        | Byte 8: Device Number
        | Byte 9-10: Segment Number
-       | 
+       |
        | Else if Bit 8 is set in Validation Bits:
        | Byte 7-10: Lower DWord of the MMIO base address for the RCRB
-       | 
+       |
        | Byte 11: Root Port/Bridge Primary Bus Number or device bus number
-       | Byte 12: Root Port/Bridge Secondary Bus Number  
-       | Byte 13-14: 
-       |   Bit 0:2: Reserved 
-       |   Bit 3:15 Slot Number  
+       | Byte 12: Root Port/Bridge Secondary Bus Number
+       | Byte 13-14:
+       |   Bit 0:2: Reserved
+       |   Bit 3:15 Slot Number
        | Byte 15 Reserved
    * - Device Serial Number
      - 40
@@ -2886,7 +2886,7 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
        | 6 - This error was detected by a Downstream Switch Port
        | 7 - This error was detected by an Upstream Switch Port
        | 8-255 - Reserved
-       | In this table, the term "CXL Device" is used to refer to an RCD RCiEP Endpoint Device, CXL Logical Device, or a CXL Fabric Manager managed Logical Device. 
+       | In this table, the term "CXL Device" is used to refer to an RCD RCiEP Endpoint Device, CXL Logical Device, or a CXL Fabric Manager managed Logical Device.
        | In this table, the term "CXL Port" is used to refer to an RCH Downstream Port RCRB, CXL Root Port, CXL Downstream Switch Port, and Upstream Switch Port.
    * - Reserved
      - 9
@@ -2896,12 +2896,12 @@ Type: { 0x80B9EFB4, 0x52B5, 0x4DE3, { 0xA7, 0x77, 0x68, 0x78, 0x4B, 0x77, 0x10, 
      - 16
      - 8
      - | If this CXL agent is a CXL RCD RCiEP Endpoint Device, CXL Root Port, CXL Downstream Switch Port or CXL Upstream Switch Port, then the PCIe compatible device/function number, bus number, and segment number information are used to uniquely identify the Component:
-       | Byte 0 - Function number  
-       | Byte 1 - Device number  
-       | Byte 2 - Bus number  
-       | Bytes 3-4 - Segment number  
-       | Bytes 5-7 - Reserved    
-       | 
+       | Byte 0 - Function number
+       | Byte 1 - Device number
+       | Byte 2 - Bus number
+       | Bytes 3-4 - Segment number
+       | Bytes 5-7 - Reserved
+       |
        | If the CXL agent is an RCH Downstream Port RCRB:
        | Byte 0-7 - CXL Port RCRB Base address
    * - Device ID
@@ -3096,7 +3096,7 @@ The Hardware Identifier refers to a specific hardware block (e.g., Memory Contro
    * - Hardware Identifier Type
      - 8
      - 4
-     - | 0 – MCA_IPID register. 
+     - | 0 – MCA_IPID register.
        | All other values are reserved.
    * - Hardware Identifier Value
      - 12

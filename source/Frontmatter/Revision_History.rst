@@ -44,7 +44,7 @@ Many people have contributed to the contents of this specification, including th
    2.11 | 2476 - Correct the section header for EFI_CC_MEASUREMENT_PROTOCOL.GetEventLog | :numref:`efi_cc_measurement_protocol-geteventlog`
    2.11 | 2480 - Deprecate CryptoIndications variables | Modified :numref:`globally-defined-variables`, and removed Section 32.5 Firmware/OS Crypto Algorithm Exchange
    2.11 | 2483 - Collection of Non-Functional Fixes | Various content and references in spec
-   
+
 
 **Changes in previous releases**
 
@@ -120,8 +120,8 @@ Many people have contributed to the contents of this specification, including th
 
    * -   Revision
      -   Issue # - Description
-     -   Release Date 
-   * -   2.9    
+     -   Release Date
+   * -   2.9
      -   1866 GetInfo() of Adapter  Information Protocol should have a  provision for IHV to return no data
      -   March 2021
    * -   2.9

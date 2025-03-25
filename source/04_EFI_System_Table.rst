@@ -170,21 +170,21 @@ Contains pointers to the runtime and boot services tables.
    #define EFI_1_02_SYSTEM_TABLE_REVISION  ((1<<16) | (02))
    #define EFI_SPECIFICATION_VERSION       EFI_SYSTEM_TABLE_REVISION
    #define EFI_SYSTEM_TABLE_REVISION       EFI_2_100_SYSTEM_TABLE_REVISION
-  
-   typedef struct {  
-     EFI_TABLE_HEADER                 Hdr;  
-     CHAR16                           *FirmwareVendor;  
-     UINT32                           FirmwareRevision;  
-     EFI_HANDLE                       ConsoleInHandle;  
-     EFI_SIMPLE_TEXT_INPUT_PROTOCOL   *ConIn;  
-     EFI_HANDLE                       ConsoleOutHandle;  
-     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *ConOut;  
-     EFI_HANDLE                       StandardErrorHandle;  
-     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *StdErr;  
-     EFI_RUNTIME_SERVICES             *RuntimeServices;  
-     EFI_BOOT_SERVICES                *BootServices;  
-     UINTN                            NumberOfTableEntries;  
-     EFI_CONFIGURATION_TABLE          *ConfigurationTable;  
+
+   typedef struct {
+     EFI_TABLE_HEADER                 Hdr;
+     CHAR16                           *FirmwareVendor;
+     UINT32                           FirmwareRevision;
+     EFI_HANDLE                       ConsoleInHandle;
+     EFI_SIMPLE_TEXT_INPUT_PROTOCOL   *ConIn;
+     EFI_HANDLE                       ConsoleOutHandle;
+     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *ConOut;
+     EFI_HANDLE                       StandardErrorHandle;
+     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *StdErr;
+     EFI_RUNTIME_SERVICES             *RuntimeServices;
+     EFI_BOOT_SERVICES                *BootServices;
+     UINTN                            NumberOfTableEntries;
+     EFI_CONFIGURATION_TABLE          *ConfigurationTable;
    } EFI_SYSTEM_TABLE;
 
 

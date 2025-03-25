@@ -394,7 +394,7 @@ $$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-This protocol describes hashing functions for which the algorithm-required message padding and finalization are performed by the supporting driver. 
+This protocol describes hashing functions for which the algorithm-required message padding and finalization are performed by the supporting driver.
 
 
 **GUID**
@@ -1007,7 +1007,7 @@ ProtocolVersion
 ServiceId
   Optional GUID used to identify a specific KMS. This GUID may be supplied by the provider, by the implementation, or may be null. If it is null, then the *ServiceName* must not be null.
 
-ServiceName   
+ServiceName
   Optional pointer to a Unicode string which may be used to identify the KMS or provide other information about the supplier.
 
 ServiceVersion

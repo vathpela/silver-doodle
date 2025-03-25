@@ -552,29 +552,29 @@ These certificates can be validated using the contents of the signature database
    * - | WIN_CERT_TYPE_EFI_PKCS115
        | (Signature Size = 256 bytes)
      - EFI_CERT_RSA2048_GUID          (public key)
-   * - | WIN_CERT_TYPE_EFI_GUID 
+   * - | WIN_CERT_TYPE_EFI_GUID
        | (CertType = EFI_CERT_TYPE_RSA2048_SHA256_GUID)
      - EFI_CERT_RSA2048_GUID          (public key)
-   * - | WIN_CERT_TYPE_EFI_GUID 
+   * - | WIN_CERT_TYPE_EFI_GUID
        | (CertType = EFI_CERT_TYPE_PKCS7_GUID)
-     - | EFI_CERT_X509_GUID  
-       | EFI_CERT_RSA2048_GUID        (when applicable)  
-       | EFI_CERT_X509_SHA256_GUID    (when applicable)  
-       | EFI_CERT_X509_SHA384_GUID    (when applicable)  
+     - | EFI_CERT_X509_GUID
+       | EFI_CERT_RSA2048_GUID        (when applicable)
+       | EFI_CERT_X509_SHA256_GUID    (when applicable)
+       | EFI_CERT_X509_SHA384_GUID    (when applicable)
        | EFI_CERT_X509_SHA512_GUID    (when applicable)
 	   | EFI_CERT_X509_SM3_GUID       (when applicable)
    * - WIN_CERT_TYPE_PKCS_SIGNED_DATA
      - | EFI_CERT_X509_GUID
-       | EFI_CERT_RSA2048_GUID        (when applicable)  
-       | EFI_CERT_X509_SHA256_GUID    (when applicable)  
-       | EFI_CERT_X509_SHA384_GUID    (when applicable)  
+       | EFI_CERT_RSA2048_GUID        (when applicable)
+       | EFI_CERT_X509_SHA256_GUID    (when applicable)
+       | EFI_CERT_X509_SHA384_GUID    (when applicable)
        | EFI_CERT_X509_SHA512_GUID    (when applicable)
 	   | EFI_CERT_X509_SM3_GUID       (when applicable)
    * - (Always applicable regardless of whether a certificate is present or not)
-     - | EFI_CERT_SHA1_GUID, 
-       | EFI_CERT_SHA224_GUID, 
-       | EFI_CERT_SHA256_GUID, 
-       | EFI_CERT_SHA384_GUID, 
+     - | EFI_CERT_SHA1_GUID,
+       | EFI_CERT_SHA224_GUID,
+       | EFI_CERT_SHA256_GUID,
+       | EFI_CERT_SHA384_GUID,
        | EFI_CERT_SHA512_GUID,
 	   | EFI_CERT_SM3_GUID
        | In this case, the database contains the hash of the image.
@@ -1099,7 +1099,7 @@ This identifies a signature containing the SHA512 hash of an X.509 certificateâ€
      { 0x57347f87, 0x7a9b, 0x403a, \
      { 0xb9, 0x3c, 0xdc, 0x4a, 0xfb, 0x7a, 0xe, 0xbc } }
 
-This identifies a signature containing a SM3 hash. The SignatureHeader size shall always be 0. 
+This identifies a signature containing a SM3 hash. The SignatureHeader size shall always be 0.
 The SignatureSize shall always be 16 (size of SignatureOwner component) + 32 bytes.
 
 .. code-block::

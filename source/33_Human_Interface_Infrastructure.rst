@@ -1527,7 +1527,7 @@ When retrieving the default values for a question, the Forms Processor uses one 
 
 #. The value returned from the *Callback()* memberfunction of the Config Access protocol associated with the question when called with the *Action* set to one of the*EFI_BROWSER_ACTION_DEFAULT_x* values ( :ref:`efi-hii-configuration-access-protocol-hii-configuration-processing-and-browser-protocol`  ) . It is recommended that this form only be used for questions where the default value alters dynamically at runtime.**
 
-#. The value returned in the *Response* parameter of the *ConfigAccess()* member function (using the ALTCFG form). See :ref:`String-Syntax-hii-configuration-processing-and-browser-protocol` . 
+#. The value returned in the *Response* parameter of the *ConfigAccess()* member function (using the ALTCFG form). See :ref:`String-Syntax-hii-configuration-processing-and-browser-protocol` .
 
 #. The value specified by an *EFI_IFR_DEFAULT* opcodes appear within the scope of a question. ( `EFI_IFR_DEFAULT`_ )
 
@@ -1993,13 +1993,13 @@ Strings in the UEFI environment can be presented in environments with very diffe
 
 Careful user interface design can limit to a manageable number, the quantity of unexpected characters that the system could be called on to display. Knowing what strings the firmware is going to display limits the number of glyphs it is required to carry.
 
-In addition, carefully designed firmware can support a system where a limited number of strings are displayed before system partition availability. This may be done while enabling the input and display of large numbers of characters/glyphs using a full font file stored on the system partition. In such a situation, the designer must ensure that enough information can be displayed. The designer must also ensure that the configuration can be changed using only information from firmware-based non-volatile storage to obtain access to a satisfactory system partition. 
+In addition, carefully designed firmware can support a system where a limited number of strings are displayed before system partition availability. This may be done while enabling the input and display of large numbers of characters/glyphs using a full font file stored on the system partition. In such a situation, the designer must ensure that enough information can be displayed. The designer must also ensure that the configuration can be changed using only information from firmware-based non-volatile storage to obtain access to a satisfactory system partition.
 
 UEFI requires platform support of a font containing the basic Latin character set.
 
 While the system firmware will carry this standard font, there might be times when a UEFI application or driver requires the printing of a character not contained within the platform firmware. In this case, a UEFI driver or application can carry this font data and add it to the font already present in the HII Database. New font glyphs are accepted when there is no font glyph definition for the Unicode character already in the specified font.
 
-In addition, the standard system font and fonts extended by UEFI applications or drivers, it is possible for drivers that implement the EFI HII Font Glyph Generator Protocol to render additional font glyphs with specific font name, style, and size information, and add the new font packages to the HII Database. That is when HII Font Ex searches the glyph block in the existing HII font packages, it will try to locate *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* protocol for generating the corresponding glyph block and inserting the new glyph block into HII font package if the glyph block information is not exist in any HII font package. The HII font package which the new glyph block inserted can be an existing HII font package or a new HII font package created by HII Font Ex according to the *EFI_FONT_DISPLAY_INFO* of character. 
+In addition, the standard system font and fonts extended by UEFI applications or drivers, it is possible for drivers that implement the EFI HII Font Glyph Generator Protocol to render additional font glyphs with specific font name, style, and size information, and add the new font packages to the HII Database. That is when HII Font Ex searches the glyph block in the existing HII font packages, it will try to locate *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* protocol for generating the corresponding glyph block and inserting the new glyph block into HII font package if the glyph block information is not exist in any HII font package. The HII font package which the new glyph block inserted can be an existing HII font package or a new HII font package created by HII Font Ex according to the *EFI_FONT_DISPLAY_INFO* of character.
 
 The figure below shows how fonts interact with the HII database and UEFI drivers, even if the font does not already exist in the database.
 
@@ -2018,7 +2018,7 @@ The figure below shows how fonts interact with the HII database and UEFI drivers
 Fixed Font Description
 $$$$$$$$$$$$$$$$$$$$$$
 
-To allow a UEFI application or driver to extend the existing fonts with additional characters, the UEFI driver must be able to provide characters that fit aesthetically with the system font. For this reason, the capability to define attributes of different fonts and to suggest a reasonable default target for these parameters is important. 
+To allow a UEFI application or driver to extend the existing fonts with additional characters, the UEFI driver must be able to provide characters that fit aesthetically with the system font. For this reason, the capability to define attributes of different fonts and to suggest a reasonable default target for these parameters is important.
 
 Fonts can vary in width, style, baseline, height, size, and so on. The fixed font definition includes white space and the glyph data, as well as the positioning of the glyph data. This prevents characters of different fixed fonts from being adjusted at runtime to fit aesthetically together. To provide UEFI drivers with a basic description of how to design fixed font characters, a subset of industry standard font terms are defined below:
 
@@ -2110,7 +2110,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Unlike the fixed fonts, proportional fonts do not have a predefined character cell; instead the character cell is created based on the characters that are being displayed in the current line. In a proportional font only the glyph data is defined, no whitespace. Instead, the proportional font defines five parameters (Width, Height, Offset_X, Offset_Y, & Advance), which allow the glyph data to be position in the character cell and calculate the origin of the next character.
 
-In the figure below, you can see these parameters (in ‘[...]’) for the characters shown, in addition, you can see the actual byte storage (the padding to the nearest byte is shown shaded).    
+In the figure below, you can see these parameters (in ‘[...]’) for the characters shown, in addition, you can see the actual byte storage (the padding to the nearest byte is shown shaded).
 
 
 .. figure:: Images/HII-23.png
@@ -2188,7 +2188,7 @@ To display any of the non-TrueColor images (1-bit, 4-bit, and 8-bit), there is a
 Non-TrueColor Displays
 $$$$$$$$$$$$$$$$$$$$$$
 
-It is possible to display the HII database images on non-TrueColor video modes. You cannot however, display images beyond the bit depth of the target screen resolution. For example, you would be able to display 1-bit, 4-bit, and 8-bit images in a 256 color video mode. To do this you must create a global palette (256 entries), by merging all images color needs to a best fit palette and then programming the hardware palette with that data. 
+It is possible to display the HII database images on non-TrueColor video modes. You cannot however, display images beyond the bit depth of the target screen resolution. For example, you would be able to display 1-bit, 4-bit, and 8-bit images in a 256 color video mode. To do this you must create a global palette (256 entries), by merging all images color needs to a best fit palette and then programming the hardware palette with that data.
 
 The hardware palette color definition (R,G,B) is backwards from the screen pixel definition (B,G,R), and will have to be swapped before programming. In addition, the hardware palette may only support 6-bit of magnitude per color component instead of the 8-bit defined in the palette information section; therefore, the values will have to be shifted before writing.
 
@@ -4250,7 +4250,7 @@ Header
   Standard header where *Header.BlockType* = *EFI_HII_SIBT_STRING_UCS2.*
 
 StringText
-  The string text is a null-terminated UCS-2 string, which is assigned to the string identifier *StringIdCurrent*. 
+  The string text is a null-terminated UCS-2 string, which is assigned to the string identifier *StringIdCurrent*.
 
 
 **Description**
@@ -6036,7 +6036,7 @@ This opcode performs the following actions:
 
 #. Add the left-hand value to right-hand value.
 
-#. Push the lower 64-bits of the result. Overflow is ignored.  
+#. Push the lower 64-bits of the result. Overflow is ignored.
 
 
 .. _efi-ifr-and:
@@ -6236,7 +6236,7 @@ Header
 
 This opcode performs the following actions:
 
-#. Pop two expressions from the expressionstack. The first expression popped is the left value and the second value popped is the *right* value. 
+#. Pop two expressions from the expressionstack. The first expression popped is the left value and the second value popped is the *right* value.
 
 #.  If the left or right values cannot be evaluated as a string or a buffer, push Undefined. If the left or right values are of different types, then push Undefined.
 
@@ -7191,7 +7191,7 @@ This opcode performs the following actions:
 
 #. Compare the two values. Strings are compared lexicographically.
 
-#. If the left-hand value is greater than or equal to the right-hand value, push *TRUE.* Otherwise push *FALSE* . 
+#. If the left-hand value is greater than or equal to the right-hand value, push *TRUE.* Otherwise push *FALSE* .
 
 
 .. _efi-ifr-greater-than:
@@ -7609,7 +7609,7 @@ Header
 
 **Description**
 
-#. Pop three values from the expression stack.The first value popped is the right value and the second value popped is the middle value and the last expression popped is the left value.** 
+#. Pop three values from the expression stack.The first value popped is the right value and the second value popped is the middle value and the last expression popped is the left value.**
 
 #. If the left value cannot be evaluated as a string or a buffer, push Undefined. If the middle or right value cannot be evaluated as unsigned integers, push Undefined.
 

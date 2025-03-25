@@ -990,7 +990,7 @@ Read the statistical information regarding the operation of the Supplicant assoc
 
 This
  A pointer to the *EFI_EAP_MANAGEMENT_PROTOCOL* instance that indicates the calling context. Type *EFI_EAP_MANAGEMENT_PROTOCOL* is defined in `EAPManagement Protocol`_ .
-Statistics 
+Statistics
  Returns the statistical information regarding the operation of the Supplicant for the Port. Type *EFI_EAPOL_SUPPLICANT_PAE_STATISTICS* is defined in "Related Definitions".
 
 
@@ -1035,7 +1035,7 @@ EapResponseFramesTransmitted
   The number of valid EAP Response frames (other than Resp/Id frames) that have been transmitted by this Supplicant.
 
 EapReqIdFramesReceived
-  The number of EAP Req/Id frames that have been received by this Supplicant. 
+  The number of EAP Req/Id frames that have been received by this Supplicant.
 
 EapRequestFramesReceived
   The number of EAP Request frames (other than Rq/Id frames) that have been received by this Supplicant.

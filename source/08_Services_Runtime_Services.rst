@@ -217,22 +217,22 @@ Data
 
 .. code-block::
 
-   //******************************************************  
-   // Variable Attributes  
-   //******************************************************  
-   #define EFI_VARIABLE_NON_VOLATILE                           0x00000001  
-   #define EFI_VARIABLE_BOOTSERVICE_ACCESS                     0x00000002  
-   #define EFI_VARIABLE_RUNTIME_ACCESS                         0x00000004  
-   #define EFI_VARIABLE_HARDWARE_ERROR_RECORD                  0x00000008 \  
-   //This attribute is identified by the mnemonic 'HR' elsewhere  
-   //in this specification.  
-   Reserved                                                    0x00000010   
-   #define EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS  0x00000020  
-   #define EFI_VARIABLE_APPEND_WRITE                           0x00000040  
-   #define EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS          0x00000080  
-   //This attribute indicates that the variable payload begins  
-   //with an EFI_VARIABLE_AUTHENTICATION_3 structure, and  
-   //potentially more structures as indicated by fields of this  
+   //******************************************************
+   // Variable Attributes
+   //******************************************************
+   #define EFI_VARIABLE_NON_VOLATILE                           0x00000001
+   #define EFI_VARIABLE_BOOTSERVICE_ACCESS                     0x00000002
+   #define EFI_VARIABLE_RUNTIME_ACCESS                         0x00000004
+   #define EFI_VARIABLE_HARDWARE_ERROR_RECORD                  0x00000008 \
+   //This attribute is identified by the mnemonic 'HR' elsewhere
+   //in this specification.
+   Reserved                                                    0x00000010
+   #define EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS  0x00000020
+   #define EFI_VARIABLE_APPEND_WRITE                           0x00000040
+   #define EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS          0x00000080
+   //This attribute indicates that the variable payload begins
+   //with an EFI_VARIABLE_AUTHENTICATION_3 structure, and
+   //potentially more structures as indicated by fields of this
    //structure. See definition below and in SetVariable().
 
 
@@ -242,7 +242,7 @@ Each vendor may create and manage its own variables without the risk of name con
 
 If the *Data* buffer is too small to hold the contents of the variable, the error *EFI_BUFFER_TOO_SMALL* is returned and DataSize is set to the required buffer size to obtain the data.
 
-The EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS may be set in the returned *Attributes* bitmask parameter of a GetVariable() call. The EFI_VARIABLE_APPEND_WRITE attribute will never be set in the returned *Attributes* bitmask parameter. 
+The EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS may be set in the returned *Attributes* bitmask parameter of a GetVariable() call. The EFI_VARIABLE_APPEND_WRITE attribute will never be set in the returned *Attributes* bitmask parameter.
 
 Variables stored with the EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS attribute set will return metadata in addition to variable data when GetVariable() is called. If a GetVariable() call indicates that this attribute is set, the GetVariable() payload must be interpreted according to the metadata headers. In addition to the headers described in SetVariable(), the following header is used to indicate what certificate may be currently associated with a variable.
 
@@ -423,7 +423,7 @@ VendorGuid
 Attributes
   Attributes bitmask to set for the variable. Refer to the :ref:`getvariable` function description.
 
-DataSize 
+DataSize
   The size in bytes of the *Data* buffer. Unless the EFI_VARIABLE_APPEND_WRITE, EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS, EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS, or EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS attribute is set, a size of zero causes the variable to be deleted. When the EFI_VARIABLE_APPEND_WRITE attribute is set, then a SetVariable() call with a *DataSize* of zero will not cause any change to the variable value (the timestamp associated with the variable may be updated however, even if no new data value is provided; see the description of the EFI_VARIABLE_AUTHENTICATION_2 descriptor below). In this case the DataSize will not be zero since the EFI_VARIABLE_AUTHENTICATION_2 descriptor will be populated).
 
 Data
@@ -1964,7 +1964,7 @@ Returns if the capsule can be supported via UpdateCapsule().
 
 
 CapsuleHeaderArray
-  Virtual pointer to an array of virtual pointers to the capsules being passed into update capsule. The capsules are assumed to be stored in contiguous virtual memory. 
+  Virtual pointer to an array of virtual pointers to the capsules being passed into update capsule. The capsules are assumed to be stored in contiguous virtual memory.
 
 CapsuleCount*
   Number of pointers to EFI_CAPSULE_HEADER in *CapsuleHeaderArray*.
@@ -2042,7 +2042,7 @@ If set in the *OsIndicationsSupported* variable, the EFI_OS_INDICATIONS_JSON_CON
 
 
 .. code-block::
-  
+
    #define EFI_OS_INDICATIONS_BOOT_TO_FW_UI                           0x0000000000000001
    #define EFI_OS_INDICATIONS_TIMESTAMP_REVOCATION \                  0x0000000000000002
    #define EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED         0x0000000000000004
@@ -2051,7 +2051,7 @@ If set in the *OsIndicationsSupported* variable, the EFI_OS_INDICATIONS_JSON_CON
    #define EFI_OS_INDICATIONS_START_OS_RECOVERY                       0x0000000000000020
    #define EFI_OS_INDICATIONS_START_PLATFORM_RECOVERY \               0x0000000000000040
    #define EFI_OS_INDICATIONS_JSON_CONFIG_DATA_REFRESH \              0x0000000000000080
-  
+
 
 .. _delivery-of-capsules-via-file-on-mass-storage-device:
 

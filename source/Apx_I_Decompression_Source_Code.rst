@@ -444,7 +444,7 @@ Decompression Source Code
       if (i >= MaxTableLength) {
        return (UINT16) BAD_TABLE;
       }
-      Table[i] = Char;   
+      Table[i] = Char;
      }
 
    } else {

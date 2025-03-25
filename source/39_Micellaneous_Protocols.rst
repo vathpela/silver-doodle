@@ -104,7 +104,7 @@ Obtains timestamp counter properties including frequency and value limits.
 **Parameters**
 
 Properties
-  The properties of the timestamp counter. See"Related Definitions" below.
+  The properties of the timestamp counter. See "Related Definitions" below.
 
 
 **Description**

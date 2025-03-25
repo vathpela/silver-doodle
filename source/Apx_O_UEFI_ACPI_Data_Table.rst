@@ -72,6 +72,7 @@ To prevent ACPI namespace collision, a UEFI ACPI table format is defined. This a
      - Contains the rest of the UEFI table contents
 
 
+<<<<<<< HEAD
 The first use of this UEFI ACPI table format is the SMM Communication ACPI Table. This table describes a special software SMI that can be used to initiate inter-mode communication in the OS present environment by non-firmware agents with SMM code.
 
 **NOTE**: *The use of the SMM Communication ACPI table is deprecated in UEFI spec. 2.7. This is due to the lack of a use case for inter-mode communication by non-firmware agents with SMM code and support for initiating this form of communication in common OSes*.
@@ -146,6 +147,8 @@ The first use of this UEFI ACPI table format is the SMM Communication ACPI Table
      - Generic Address Structure (GAS) which provides the address of a register that must be written to with the address of a communication buffer to invoke a management mode service. Using this method of invocation is optional, and if not present this span of the table should be populated with zeros. See ACPI6.0 "Generic Address Structure"
 
 
+=======
+>>>>>>> main
 .. _invocation-method_uefi_acpi_tables:
 
 Invocation method

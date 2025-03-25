@@ -1,7 +1,11 @@
 .. Index file used by the Sphinx documentation generator
 
 =======================
+<<<<<<< HEAD
 UEFI Specification 2.10
+=======
+UEFI Specification 2.11
+>>>>>>> main
 =======================
 
 .. include:: Frontmatter/Acknowledgments.rst

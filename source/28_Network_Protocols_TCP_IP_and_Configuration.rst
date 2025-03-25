@@ -906,7 +906,7 @@ Push
  If *TRUE,* data must be transmitted promptly, and the PUSH bit in the last TCP segment created will be set. If *FALSE,* data transmission may be delay to combine with data from subsequent *Transmit()* s for efficiency.
 
 Urgent
- The data in the fragment table are urgent and urgent point is in effect if **TRUE**. Otherwise those data are NOT considered urgent.
+ The data in the fragment table are urgent and urgent point is in effect if **TRUE**. Otherwise, those data are NOT considered urgent.
 
 DataLength
  Length of the data in the fragments.
@@ -2009,7 +2009,7 @@ Push
  If **TRUE,** data must be transmitted promptly, and the PUSH bit in the last TCP segment created will be set. If **FALSE,** data transmission may be delayed to combine with data from subsequent *Transmit()* s for efficiency.
 
 Urgent
- The data in the fragment table are urgent and urgent point is in effect if **TRUE**. Otherwise those data are NOT considered urgent.
+ The data in the fragment table are urgent and urgent point is in effect if **TRUE**. Otherwise, those data are NOT considered urgent.
 
 DataLength
  Length of the data in the fragments.
@@ -2263,7 +2263,7 @@ Token
 
 **Description**
 
-The *Cancel()* function aborts a pending connection, listen, transmit or receive request. If *Token* is not **NULL** and the token is in the connection, listen, transmission or receive queue when it is being cancelled, its T *oken->Status* will be set to *EFI_ABORTED* and then *Token->Event* will be signaled. If the token is not in one of the queues, which usually means that the asynchronous operation has completed, *EFI_NOT_FOUND* is returned. If *Token* is **NULL** all asynchronous token issued by *Connect(),* *Accept(),* *Transmit()* and *Receive()* will be aborted.
+The *Cancel()* function aborts a pending connection, listen, transmit or receive request. If *Token* is not **NULL** and the token is in the connection, listen, transmission or receive queue when it is being cancelled, its *Token->Status* will be set to *EFI_ABORTED* and then *Token->Event* will be signaled. If the token is not in one of the queues, which usually means that the asynchronous operation has completed, *EFI_NOT_FOUND* is returned. If *Token* is **NULL** all asynchronous token issued by *Connect(),* *Accept(),* *Transmit()* and *Receive()* will be aborted.
 
 
 **Status Codes Returned**
@@ -3399,6 +3399,7 @@ In some systems the periodic timer event may not poll the underlying communicati
      - Data was dropped out of the transmit and/or receive queue.  Consider increasing the polling rate.
 
 
+<<<<<<< HEAD
 .. _efi-ipv4-configuration-protocol:
 
 EFI IPv4 Configuration Protocol
@@ -3703,6 +3704,8 @@ If *RouteTableSize* is not zero, then *RouteTable* contains a properly formatted
      - | * *IpConfigDataSize* is smaller than the configuration data buffer or *IpConfigData* is **NULL**.
 
 
+=======
+>>>>>>> main
 .. _efi-ipv4-configuration-ii-protocol:
 
 EFI IPv4 Configuration II Protocol
@@ -5547,7 +5550,7 @@ Ip6ConfigDataTypeInterfaceInfo
  The interface information of the communication device this EFI IPv6 Configuration Protocol instance manages. This type of data is read only. The corresponding *Data* is of type *EFI_IP6_CONFIG_INTERFACE_INFO*.
 
 Ip6ConfigDataTypeAltInterfaceId
- The alternative interface ID for the communication device this EFI IPv6 Configuration Protocol instance manages if the link local IPv6 address generated from the interfaced ID based on the default source the EFI IPv6 Protocol uses is a duplicate address. The length of the interface ID is 64 bit. The corresponding *Data* is of type *EFI_IP6_CONFIG_INTERFACE_ID*.
+ The alternative interface ID for the communication device this EFI IPv6 Configuration Protocol instance manages if the link local IPv6 address generated from the interfaced ID based on the default source the EFI IPv6 Protocol uses is a duplicate address. The length of the interface ID is 64-bit. The corresponding *Data* is of type *EFI_IP6_CONFIG_INTERFACE_ID*.
 
 Ip6ConfigDataTypePolicy
  The general configuration policy for the EFI IPv6 network stack running on the communication device this EFI IPv6 Configuration Protocol instance manages. The policy will affect other configuration settings. The corresponding *Data* is of type *EFI_IP6_CONFIG_POLICY*.
@@ -6237,7 +6240,7 @@ EfiIPsecActionProtect
 If required action of an SPD entry is *EfiIPsecActionProtect,* the *EFI_IPSEC_PROCESS_POLICY* structure describes a policy list for traffic processing.
 
 ExtSeqNum
- Extended Sequence Number. Is this SA using extended sequence numbers. 64 bit counter is used if **TRUE**.
+ Extended Sequence Number. Is this SA using extended sequence numbers. 64-bit counter is used if **TRUE**.
 
 SeqOverflow
  A flag indicating whether overflow of the sequence number counter should generate an auditable event and prevent transmission of additional packets on the SA, or whether rollover is permitted.

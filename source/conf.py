@@ -23,15 +23,15 @@ sys.path.append(os.path.abspath("./_ext"))
 # Project name displayed in upper left corner of HTML output
 project = 'UEFI Specification'
 
-copyright = '2022, UEFI Forum, Inc.'
+copyright = '2024, UEFI Forum, Inc.'
 
 # Author name displayed on PDF cover page
 author = 'UEFI Forum, Inc.'
 
 # The short X.Y version
-version = '2.10'
+version = '2.11'
 # The full version, including alpha/beta/rc tags
-release = '2.10'
+release = '2.11'
 
 
 # -- General configuration ---------------------------------------------------
@@ -50,7 +50,8 @@ extensions = [
     'sphinx.ext.ifconfig',
     'sphinx.ext.githubpages',
     'aslcode',
-    'appendix'
+    'appendix',
+    'sphinxcontrib.jquery'
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -98,13 +99,6 @@ html_theme = 'sphinx_rtd_theme'
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
-
-html_context = {
-    'css_files': [
-        '_static/theme-overrides.css',  # override wide tables in RTD theme
-        '_static/style.css',
-        ],
-     }
 
 # Custom sidebar templates, must be a dictionary that maps document names
 # to template names.
@@ -219,10 +213,11 @@ todo_include_todos = True
 # Refer to local CSS file for HTML output
 html_css_files = [
     'style.css',
+    'theme-overrides.css'
 ]
 
 # Turn on figure numbering
-numfig = True,
+numfig = True
 
 # Identify image file to use on PDF cover page. 
 latex_logo = 'UEFI_logo.png'

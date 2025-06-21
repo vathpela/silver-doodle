@@ -3194,7 +3194,7 @@ Buffer
 
 **Description**
 
-Returns device specific information based on the supplied identifier as a Unicode string. If the supplied *Buffer* isn't large enough, or is **NULL**, the method fails with *EFI_BUFFER_TOO_SMALL* and the required size is returned through *BufferSize*. All returned strings are in Unicode format.
+Returns device specific information based on the supplied identifier as a Unicode string. If the supplied *Buffer* is not large enough, or is **NULL**, the method fails with *EFI_BUFFER_TOO_SMALL* and the required size is returned through *BufferSize*. All returned strings are in Unicode format.
 
 An *Id* of *EfiUsbDeviceInfoUnknown* is treated as an invalid parameter.
 

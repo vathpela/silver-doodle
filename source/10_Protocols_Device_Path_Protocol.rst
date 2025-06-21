@@ -4387,7 +4387,7 @@ The following subsections describe the design considerations for conversion to a
 Standardized Display Format
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Before the UEFI 2.0, there was no standardized format for the conversion from the EFI Device Path protocol and text. Some de-facto standards arose, either as part of the standard implementation or in descriptive text in the EFI Device Driver Writer's Guide, although they didn't agree. The standardized format attempts to maintain at least the spirit of these earlier ideas.
+Before the UEFI 2.0, there was no standardized format for the conversion from the EFI Device Path protocol and text. Some de-facto standards arose, either as part of the standard implementation or in descriptive text in the EFI Device Driver Writer's Guide, although they did not agree. The standardized format attempts to maintain at least the spirit of these earlier ideas.
 
 .. _readability:
 

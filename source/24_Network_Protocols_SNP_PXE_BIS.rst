@@ -5342,7 +5342,7 @@ In the case of a home environment without a DHCP server, the above message excha
 Message in DNS Query/Reply
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The DNS Query/Reply is a standard process defined in DNS Protocol [RFC 1034, RFC 1035]. Multiple IP address might be retrieved from the DNS process. It's the HTTP Boot Client driver's responsibility to select proper IP address automatically or expose user interface for customer to decide proper IP address.
+The DNS Query/Reply is a standard process defined in DNS Protocol [RFC 1034, RFC 1035]. Multiple IP address might be retrieved from the DNS process. It is the HTTP Boot Client driver's responsibility to select proper IP address automatically or expose user interface for customer to decide proper IP address.
 
 
 .. _message-in-http-download-1:

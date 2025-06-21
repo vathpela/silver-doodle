@@ -39,7 +39,7 @@ For Intel Employees: In any of the installation steps below, if you are receivin
 
 7. Get Python 3 from https://www.python.org/downloads/.
 
-   - If you are installing on Windows, be sure to check the box for "Add Python to environment variables", or you'll have to manually edit your Windows   Environment Variables (PATH settings) to include your Python application directory.
+   - If you are installing on Windows, be sure to check the box for "Add Python to environment variables", or you will have to manually edit your Windows   Environment Variables (PATH settings) to include your Python application directory.
 
       - If you do not want to manually go in and change the PATH variable, you can run the Python installer again (the .exe file) and click on "Modify" then the "Next" button and that will get you to the Advanced Option page. Check the box that says "Add Python to environment variables" next to it and click "Install" to add Python to the PATH env variable
 

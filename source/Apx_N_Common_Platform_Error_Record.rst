@@ -2592,15 +2592,15 @@ Type: {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA, 0x62, 0xDE, 0x3E, 0x2C, 0x
      - 1
      - | 1h: Domain mapping table entry is not present
        | 2h: Invalid domain mapping table entry
-       | 3h: DMAr unit's attempt to access the domain mapping table resulted in an error
+       | 3h: DMAr unit is attempt to access the domain mapping table resulted in an error
        | 4h: Reserved bit set to non-zero value in the domain mapping table
        | 5h: DMA request to access an address beyond the device address width
        | 6h: Invalid read or write access
        | 7h: Invalid device request
-       | 8h: DMAr unit's attempt to access the address translation table resulted in an error
+       | 8h: DMAr unit is attempt to access the address translation table resulted in an error
        | 9h: Reserved bit set to non-zero value in the address translation table
        | Ah: Illegal command error
-       | Bh: DMAr unit's attempt to access the command buffer resulted in an error
+       | Bh: DMAr unit is attempt to access the command buffer resulted in an error
        | Other values are reserved
    * - Access Type
      - 5

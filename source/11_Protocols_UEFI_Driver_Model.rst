@@ -1980,7 +1980,7 @@ Response
 
 The EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL is used by the UEFI driver to query the platform for configuration information. The UEFI driver calls  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Query()`_ multiple times to get configuration information from the platform. For every call to Query() there must be a matching call to  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Response()`_ so the UEFI driver can inform the platform how it used the information passed in from Query().
 
-It's legal for a UEFI driver to use Response() to inform the platform it does not understand the data returned via Query() and thus no action was taken.
+It is legal for a UEFI driver to use Response() to inform the platform it does not understand the data returned via Query() and thus no action was taken.
 
 
 .. _efi-platform-to-driver-configuration-protocol-query-protocols-uefi-driver-model:
@@ -2139,7 +2139,7 @@ The platform is responsible for freeing ParameterBlock and the UEFI driver must 
 
 *EfiPlatformConfigurationActionNone*
 
-The controller specified by *ControllerHandle* is still in a usable state, it's configuration has been updated via parsing the *ParameterBlock* . If required by the parameter block and  the module supports an NVRAM store the configuration information from *ParameterBlock* was successfully saved to the NVRAM. No actions are required before this controller can be used again with the updated configuration settings.
+The controller specified by *ControllerHandle* is still in a usable state, it is configuration has been updated via parsing the *ParameterBlock* . If required by the parameter block and  the module supports an NVRAM store the configuration information from *ParameterBlock* was successfully saved to the NVRAM. No actions are required before this controller can be used again with the updated configuration settings.
 
 *EfiPlatformConfigurationStopController*
 

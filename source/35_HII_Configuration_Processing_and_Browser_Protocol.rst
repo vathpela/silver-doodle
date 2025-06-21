@@ -256,7 +256,7 @@ If the *<PathHdr>* element within *<KeywordRequest>* is omitted, then all instan
 
 If the Keyboard Handler protocol knows or detects that a particular Keyword is read-only, then the *<KeywordResp>* must include the "&READONLY" tag.
 
-The *<DataFilter>* element specifies the optional filter based on data type to use when a request is made. If no filtering is desired, then this element must be omitted from the *<KeywordRequest>*. Filtering is not guaranteed to work on any platform configuration language that isn't defined in the UEFI Configuration Namespace Document.
+The *<DataFilter>* element specifies the optional filter based on data type to use when a request is made. If no filtering is desired, then this element must be omitted from the *<KeywordRequest>*. Filtering is not guaranteed to work on any platform configuration language that is not defined in the UEFI Configuration Namespace Document.
 
 **DataFilter.Buffer**
 

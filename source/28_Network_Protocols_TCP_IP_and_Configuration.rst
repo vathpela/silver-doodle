@@ -348,7 +348,7 @@ ControlOption
    * - EFI_SUCCESS
      - The mode data was read.
    * - EFI_NOT_STARTED
-     - No configuration data is available because this instance hasn't been started.
+     - No configuration data is available because this instance has not been started.
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
 
@@ -410,13 +410,13 @@ No other TCPv4 Protocol operation can be executed by this instance until it is c
      - | One or more following conditions are TRUE:
        | • This is NULL.
        | • TcpConfigData
-       |   -\> AccessPoint.StationAddress isn't a valid unicast IPv4 address when TcpConfigData
+       |   -\> AccessPoint.StationAddress is not a valid unicast IPv4 address when TcpConfigData
        |   -\> AccessPoint.UseDefaultAddress is FALSE.
        | • TcpConfigData
-       |   -\> AccessPoint.SubnetMask isn't a valid IPv4 address mask when TcpConfigData
+       |   -\> AccessPoint.SubnetMask is not a valid IPv4 address mask when TcpConfigData
        |   -\> AccessPoint.UseDefaultAddress is FALSE. The subnet mask must be contiguous.
        | • TcpConfigData
-       |   -\> AccessPoint.RemoteAddress isn't a valid unicast IPv4 address.
+       |   -\> AccessPoint.RemoteAddress is not a valid unicast IPv4 address.
        | • TcpConfigData
        |   -\> AccessPoint.RemoteAddress is zero or TcpConfigData
        |   -\> AccessPoint.RemotePort is zero when  TcpConfigData
@@ -639,7 +639,7 @@ Status
        | • *ConnectionToken* is **NULL**.
        | • *ConnectionToken*  -> *CompletionToken*. *Event* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
-     - The driver can't allocate enough resource to initiate the active open.
+     - The driver cannot allocate enough resource to initiate the active open.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
 
@@ -1170,11 +1170,11 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NOT_STARTED
-     - This instance hasn't been configured.
+     - This instance has not been configured.
    * - EFI_NO_MAPPING
-     - When using the default address, configuration (DHCP, BOOTP, RARP, etc.) hasn't finished yet.
+     - When using the default address, configuration (DHCP, BOOTP, RARP, etc.) has not finished yet.
    * - EFI_NOT_FOUND
-     - The asynchronous I/O request isn't found in the transmission or receive queue. It has either completed or wasn't issued by *Transmit()* and *Receive()*.
+     - The asynchronous I/O request is not found in the transmission or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*.
    * - EFI_UNSUPPORTED
      - The implementation does not support this function.
 
@@ -1568,7 +1568,7 @@ ControlOption
    * - EFI_SUCCESS
      - The mode data was read.
    * - EFI_NOT_STARTED
-     - No configuration data is available because this instance hasn't been started.
+     - No configuration data is available because this instance has not been started.
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
 
@@ -1630,7 +1630,7 @@ No other TCPv6 Protocol operation except *Poll()* can be executed by this instan
      - | One or more of the following conditions are **TRUE**:
        | • *This* is **NULL**.
        | • *Tcp6Config Data->AccessPoint.StationAddress* is neither zero nor one of the configured IP addresses in the underlying IPv6 driver.
-       | • *Tcp6Confi gData->AccessPoint.RemoteAddress* isn't a valid unicast IPv6 address.
+       | • *Tcp6Confi gData->AccessPoint.RemoteAddress* is not a valid unicast IPv6 address.
        | • *Tcp6Confi gData->AccessPoint.RemoteAddress* is zero or *Tcp6Co nfigData->AccessPoint.RemotePort* is zero when *Tcp6Co nfigData->AccessPoint.ActiveFlag* is **TRUE**.
        | • A same access point has been configured in other TCP instance properly.
    * - EFI_ACCESS_DENIED
@@ -1761,7 +1761,7 @@ Status
        | • *ConnectionToken* is **NULL**.
        | • *ConnectionToken->CompletionToken.Event* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
-     - The driver can't allocate enough resource to initiate the active open.
+     - The driver cannot allocate enough resource to initiate the active open.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
 
@@ -2277,9 +2277,9 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NOT_STARTED
-     - This instance hasn't been configured.
+     - This instance has not been configured.
    * - EFI_NOT_FOUND
-     - The asynchronous I/O request isn't found in the transmission or receive queue. It has either completed or wasn't issued by *Transmit()* and *Receive()*.
+     - The asynchronous I/O request is not found in the transmission or receive queue. It has either completed or was not issued by *Transmit()* and *Receive()*.
    * - EFI_UNSUPPORTED
      - The implementation does not support this function.
 
@@ -4415,7 +4415,7 @@ If operational parameters are reset or changed, any pending transmit and receive
      - An unexpected system or network error occurred. The EFI IPv6 Protocol driver instance is not opened.
    * - EFI_UNSUPPORTED
      - | Default protocol specified through
-       | *Ip6ConfigData.DefaulProtocol* isn't supported.
+       | *Ip6ConfigData.DefaulProtocol* is not supported.
 
 
 .. _efi-ip6-protocol-groups:
@@ -4456,7 +4456,7 @@ GroupAddress
 
 **Description**
 
-The *Groups()* function is used to join and leave multicast group sessions. Joining a group will enable reception of matching multicast packets. Leaving a group will disable reception of matching multicast packets. Source-Specific Multicast isn't required to be supported.
+The *Groups()* function is used to join and leave multicast group sessions. Joining a group will enable reception of matching multicast packets. Leaving a group will disable reception of matching multicast packets. Source-Specific Multicast is not required to be supported.
 
 If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups will be left.
 
@@ -6116,7 +6116,7 @@ SpdSelector
  Link to one SPD entry.
 
 ManualSet
- Indication of whether it's manually set or negotiated automatically. If *ManualSet* is *FALSE,* the corresponding SA entry is inserted through IKE protocol negotiation.
+ Indication of whether it is manually set or negotiated automatically. If *ManualSet* is *FALSE,* the corresponding SA entry is inserted through IKE protocol negotiation.
 
  .. code-block::
 

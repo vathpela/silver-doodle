@@ -415,7 +415,7 @@ An example of a few descriptor entries would be as follows:
 .. code-block::
 
    //
-   // If it's a dead key, we need to pass a list of physical key
+   // If it is a dead key, we need to pass a list of physical key
    // names, each with a unicode, shifted, altgr, shiftedaltgr
    // character code. Each key name will have a Modifier value of
    // EFI_NS_KEY_MODIFIER for the first entry, and then the list of

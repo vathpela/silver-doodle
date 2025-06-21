@@ -97,7 +97,7 @@ Priority
 
 **Description**
 
-The *Set()* function is used to create a new VLAN device or change the VLAN configuration parameters. If the *VlanId* hasn't been configured in the physical Ethernet device, a new VLAN device will be created. If a VLAN with this *VlanId* is already configured, then related configuration will be updated as the input parameters.
+The *Set()* function is used to create a new VLAN device or change the VLAN configuration parameters. If the *VlanId* has not been configured in the physical Ethernet device, a new VLAN device will be created. If a VLAN with this *VlanId* is already configured, then related configuration will be updated as the input parameters.
 
 If *VlanId* is zero, the VLAN device will send and receive
 untagged frames. Otherwise, the VLAN device will send and
@@ -244,7 +244,7 @@ VlanId
 
 **Description**
 
-The *Remove()* function is used to remove the specified VLAN device. If the VlanId is out of the scope of (0-4094), *EFI_INVALID_PARAMETER* is returned. If specified VLAN hasn't been previously configured, *EFI_NOT_FOUND* is returned.
+The *Remove()* function is used to remove the specified VLAN device. If the VlanId is out of the scope of (0-4094), *EFI_INVALID_PARAMETER* is returned. If specified VLAN has not been previously configured, *EFI_NOT_FOUND* is returned.
 
 
 **Status Codes Returned**

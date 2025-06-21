@@ -483,10 +483,10 @@ Interfaces which retrieve the font information.
 **Members**
 
 StringToImageEx, StringIdToImageEx
-  Render a string to a bitmap or to the display. This function will try to use the external font glyph generator for generating the glyph if it can't find the glyph in the font database.
+  Render a string to a bitmap or to the display. This function will try to use the external font glyph generator for generating the glyph if it cannot find the glyph in the font database.
 
 GetGlphyEx
-  Return a specific glyph in a specific font. This function will try to use the external font glyph generator for generating the glyph if it can't find the glyph in the font database.
+  Return a specific glyph in a specific font. This function will try to use the external font glyph generator for generating the glyph if it cannot find the glyph in the font database.
 
 GetFontInfoEx
   Return the font information for a specific font, this protocol invokes original *EFI_HII_FONT_PROTOCOL.GetFontInfo()* implicitly.
@@ -702,7 +702,7 @@ GlyphInfo
 
 **Description**
 
-This function returns the glyph information of character in the specific font family. This function will locate all *EFI_HII_FONT_GLYPH_GENERATOR* protocol instances that are installed in the system, and attempt to use them if it can't find the glyph information in the font database. It returns *EFI_UNSUPPORTED* if neither the font database nor any instances of the *EFI_HII_FONT_GLYPH_GENERATOR* protocols support the font glyph in the specific font family. Otherwise, the *EFI_HII_GLYPH_INFO* is returned in *GlyphInfo.* This function only returns the glyph geometry information instead of allocating the buffer for *EFI_IMAGE_OUTPUT* and drawing the glyph in the buffer.
+This function returns the glyph information of character in the specific font family. This function will locate all *EFI_HII_FONT_GLYPH_GENERATOR* protocol instances that are installed in the system, and attempt to use them if it cannot find the glyph information in the font database. It returns *EFI_UNSUPPORTED* if neither the font database nor any instances of the *EFI_HII_FONT_GLYPH_GENERATOR* protocols support the font glyph in the specific font family. Otherwise, the *EFI_HII_GLYPH_INFO* is returned in *GlyphInfo.* This function only returns the glyph geometry information instead of allocating the buffer for *EFI_IMAGE_OUTPUT* and drawing the glyph in the buffer.
 
 
 .. figure:: Images/HII_Protocols-2.png
@@ -2106,7 +2106,7 @@ DecodeImage
    * - EFI_SUCCESS
      - The image information was returned to *Bitmap*.
    * - EFI_UNSUPPORTED
-     - The image decoder can't decode this image.
+     - The image decoder cannot decode this image.
    * - EFI_OUT_OF_RESOURCE
      - Not enough memory to decode this image.
    * - EFI_INVALID_PARAMETER
@@ -2238,7 +2238,7 @@ This function returns the image information of the given image raw data. This fu
    * - EFI_SUCCESS
      - The image information was returned to ImageInfo.
    * - EFI_UNSUPPORTED
-     - No image decoder for the given Image or the image decoder can't decode this image.
+     - No image decoder for the given Image or the image decoder cannot decode this image.
    * - EFI_OUT_OF_RESOURCE
      - Not enough memory to decode this image for getting the image information.
    * - EFI_INVALID_PARAMETER
@@ -2413,7 +2413,7 @@ If *Bitmap* is **NULL**, the image decoder allocates the memory buffer for the *
 Font Glyph Generator Protocol
 -----------------------------
 
-The EFI HII Font glyph generator protocol generates font glyphs of the requested characters according to the given font information. This protocol is utilized by the *EFI_HII_FONT_EX_PROTOCOL* when the character can't be found in the existing glyph database. That is when glyph is not found in any HII font package, *EFI_HII_FONT_EX_PROTOCOL* locates *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* to generate glyph block and insert glyph block into HII font package. The HII font package can be an existing HII font package or a new HII font package. This protocol can be provided by any driver that knows how to generate the glyph for a specific font family. For example, EFI application or driver may provide "Times new roman" font glyph generator driver. With this driver, platform can have "Times new roman" font supported on system.*
+The EFI HII Font glyph generator protocol generates font glyphs of the requested characters according to the given font information. This protocol is utilized by the *EFI_HII_FONT_EX_PROTOCOL* when the character cannot be found in the existing glyph database. That is when glyph is not found in any HII font package, *EFI_HII_FONT_EX_PROTOCOL* locates *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* to generate glyph block and insert glyph block into HII font package. The HII font package can be an existing HII font package or a new HII font package. This protocol can be provided by any driver that knows how to generate the glyph for a specific font family. For example, EFI application or driver may provide "Times new roman" font glyph generator driver. With this driver, platform can have "Times new roman" font supported on system.*
 
 
 .. _efi-hii-font-glyph-generator-protocol:
@@ -2513,7 +2513,7 @@ This function generates the glyph information of the character in the specific f
    * - EFI_OUT_OF_RESOURCE
      - Not enough memory to generate the glyph information.
    * - EFI_UNSUPPORTED
-     - The font glyph generator can't generate the glyph for the given *Char*. This may caused by the unsupported character, font name font style or font size.
+     - The font glyph generator cannot generate the glyph for the given *Char*. This may caused by the unsupported character, font name font style or font size.
 
 
 .. _efi-hii-font-glyp-generator-protocol-generateglyphimage:
@@ -2588,7 +2588,7 @@ This function generates the glyph image of the character in the specific font fa
    * - EFI_OUT_OF_RESOURCE
      - Not enough memory to generate image of the given glyph.
    * - EFI_UNSUPPORTED
-     - The font glyph generator can't generate the glyph for the given FontInfo. This may caused by the unsupported font name, font style or font size.
+     - The font glyph generator cannot generate the glyph for the given FontInfo. This may caused by the unsupported font name, font style or font size.
    * - EFI_INVALID_PARAMETER
      - One or more parameters of Cell, GlyphBuffe, FontInfo, Image, BltX or BltY was **NULL**.
 

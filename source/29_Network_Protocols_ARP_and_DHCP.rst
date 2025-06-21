@@ -1794,7 +1794,7 @@ PacketOptionList
 
 **Description**
 
-The Parse() function is used to retrieve the option list from a DHCP packet. If \*OptionCount isn't zero, and there is enough space for all the DHCP options in the Packet, each element of PacketOptionList is set to point to somewhere in the Packet->Dhcp4.Option where a new DHCP option begins. If RFC3396 is supported, the caller should reassemble the parsed DHCP options to get the finial result. If \*OptionCount is zero or there isn't enough space for all of them, the number of DHCP options in the Packet is returned in OptionCount.
+The Parse() function is used to retrieve the option list from a DHCP packet. If \*OptionCount is not zero, and there is enough space for all the DHCP options in the Packet, each element of PacketOptionList is set to point to somewhere in the Packet->Dhcp4.Option where a new DHCP option begins. If RFC3396 is supported, the caller should reassemble the parsed DHCP options to get the finial result. If \*OptionCount is zero or there is not enough space for all of them, the number of DHCP options in the Packet is returned in OptionCount.
 
 
 **Status Codes Returned**
@@ -2458,10 +2458,10 @@ Mrc
   Maximum retransmission count for one packet. If *Mrc* is zero, there's no upper limit for retransmission count.
 
 Mrt
-  Maximum retransmission timeout for each retry. It's the upper bound of the number of retransmission timeout. If *Mrt* is zero, there is no upper limit for retransmission timeout.
+  Maximum retransmission timeout for each retry. It is the upper bound of the number of retransmission timeout. If *Mrt* is zero, there is no upper limit for retransmission timeout.
 
 Mrd
-  Maximum retransmission duration for one packet. It's the upper bound of the numbers the client may retransmit a message. If *Mrd* is zero, there's no upper limit for retransmission duration.
+  Maximum retransmission duration for one packet. It is the upper bound of the numbers the client may retransmit a message. If *Mrd* is zero, there's no upper limit for retransmission duration.
 
 
 **Status Codes Returned**
@@ -2532,7 +2532,7 @@ The *Start()* function starts the DHCPv6 S.A.R.R process. This function can be c
    * - EFI_SUCCESS
      - The DHCPv6 S.A.R.R process is completed and at least one IPv6 address has been bound to the configured IA when *E FI_DHCP6_CONFIG_DATA.IaInfoEvent* is **NULL**.  The DHCPv6 S.A.R.R process is started when *E FI_DHCP6_CONFIG_DATA.IaInfoEvent* is not **NULL**.
    * - EFI_ACCESS_DENIED
-     - The EFI DHCPv6 Child instance hasn't been configured.
+     - The EFI DHCPv6 Child instance has not been configured.
    * - EFI_INVALID_PARAMETER
      - This is NULL.
    * - EFI_OUT_OF_RESOURCES
@@ -2717,7 +2717,7 @@ RebindRequest
 The *RenewRebind* () function is used to manually extend the valid and preferred lifetimes for the IPv6 addresses of the configured IA and update other configuration parameters by sending Renew or Rebind packet.
 
 -  When RebindRequest is **FALSE** and the state of the configured IA is Dhcp6Bound, it will send Renew packet to the previously DHCPv6 server and transfer the state of the configured IA to Dhcp6Renewing. If valid Reply packet received, the state transfers to Dhcp6Bound and the valid and preferred timer restarts. If fails, the state transfers to Dhcp6Bound but the timer continues.
--  When RebindRequest is **TRUE** and the state of the configured IA is Dhcp6Bound, it will send Rebind packet. If valid Reply packet received, the state transfers to Dhcp6Bound and the valid and preferred timer restarts. If fails, the state transfers to Dhcp6Init and the IA can't be used.
+-  When RebindRequest is **TRUE** and the state of the configured IA is Dhcp6Bound, it will send Rebind packet. If valid Reply packet received, the state transfers to Dhcp6Bound and the valid and preferred timer restarts. If fails, the state transfers to Dhcp6Init and the IA cannot be used.
 
 
 **Status Codes Returned**
@@ -2730,7 +2730,7 @@ The *RenewRebind* () function is used to manually extend the valid and preferred
      - | The DHCPv6 renew/rebind exchange process has completed and at least one IPv6 address of the configured IA has been bound again when *EFI_DHCP6_CONFIG_DATA.IaInfoEvent* is **NULL**.
        | The EFI DHCPv6 Protocol instance has sent Renew or Rebind packet when EFI_DHCP6_CONFIG_DATA.IaInfoEvent is not **NULL**.
    * - EFI_ACCESS_DENIED
-     - The EFI DHCPv6 Child instance hasn't been configured, or the state of the configured IA is not in *Dhcp6Bound.*
+     - The EFI DHCPv6 Child instance has not been configured, or the state of the configured IA is not in *Dhcp6Bound.*
    * - EFI_ALREADY_STARTED
      - | The state of the configured IA has already entered Dhcp6Renewing when *RebindRequest* is **FALSE**.
        | The state of the configured IA has already entered Dhcp6Rebinding when *RebindRequest* is **TRUE**.
@@ -2802,7 +2802,7 @@ The *Decline* () function is used to manually decline the assignment of IPv6 add
    * - EFI_NOT_FOUND
      - Any specified IPv6 address is not correlated with the configured IA for this instance.
    * - EFI_ACCESS_DENIED
-     - The EFI DHCPv6 Child instance hasn't been configured, or the state of the configured IA is not in *Dhcp6Bound.*
+     - The EFI DHCPv6 Child instance has not been configured, or the state of the configured IA is not in *Dhcp6Bound.*
    * - EFI_DEVICE_ERROR
      - An unexpected network or system error occurred.
    * - EFI_ABORTED
@@ -2866,7 +2866,7 @@ The *Release* () function is used to manually release the one or more IPv6 addre
    * - EFI_NOT_FOUND
      - Any specified IPv6 address is not correlated with the configured IA for this instance.
    * - EFI_ACCESS_DENIED
-     - The EFI DHCPv6 Child instance hasn't been configured, or the state of the configured IA is not in *Dhcp6Bound.*
+     - The EFI DHCPv6 Child instance has not been configured, or the state of the configured IA is not in *Dhcp6Bound.*
    * - EFI_DEVICE_ERROR
      - An unexpected network or system error occurred.
    * - EFI_ABORTED
@@ -3400,7 +3400,7 @@ IpList
    }  DNS_ADDR_TO_HOST_DATA;
 
 HostName
-  Pointer to the primary name for this host address. It's the caller's responsibility to free the response memory.
+  Pointer to the primary name for this host address. It is the caller's responsibility to free the response memory.
 
 
 .. code-block::
@@ -3418,7 +3418,7 @@ RRCount
  Number of returned matching RRs.
 
 RRList
- Pointer to the all the returned matching RRs. It's caller responsibility to free the allocated memory to hold the returned RRs.
+ Pointer to the all the returned matching RRs. It is caller responsibility to free the allocated memory to hold the returned RRs.
 
 
 .. code-block::
@@ -4221,7 +4221,7 @@ IpList
    }  DNS6_ADDR_TO_HOST_DATA;
 
 HostName
-  Pointer to the primary name for this host address. It's the caller's responsibility to free the response memory.
+  Pointer to the primary name for this host address. It is the caller's responsibility to free the response memory.
 
 .. code-block::
 
@@ -4238,7 +4238,7 @@ RRCount
   Number of returned matching RRs.
 
 RRList
-  Pointer to the all the returned matching RRs. It's caller responsibility to free the allocated memory to hold the returned RRs
+  Pointer to the all the returned matching RRs. It is caller responsibility to free the allocated memory to hold the returned RRs
 
 .. code-block::
 
@@ -5245,7 +5245,7 @@ The *Cancel()* function aborts a pending HTTP request or response transaction. I
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NOT_STARTED
-     - This instance hasn't been configured.
+     - This instance has not been configured.
    * - EFI_NOT_FOUND
      - The asynchronous request or response token is not found.
    * - EFI_UNSUPPORTED
@@ -6048,7 +6048,7 @@ The *SendReceive()* function sends a REST request to this REST service, and retu
 
 The memory buffers pointed by *ResponseMessage->Data.Response,* *ResponseMessage->Headers* and R *esponseMessage->Body* are allocated by this function, and it is the caller's responsibility to free the buffer when the caller no longer requires the buffer's contents.
 
-It's the REST protocol's responsibility to handle HTTP layer details and return the REST resource to the caller, when this function is implemented by using an underlying EFI HTTP protocol. For example, if an HTTP interim response (Informational 1xx in HTTP 1.1) is received from server, the REST protocol should deal with it and keep waiting for the final response, instead of return the interim response to the caller. Same principle should be observed if the REST protocol relies on other interfaces.
+It is the REST protocol's responsibility to handle HTTP layer details and return the REST resource to the caller, when this function is implemented by using an underlying EFI HTTP protocol. For example, if an HTTP interim response (Informational 1xx in HTTP 1.1) is received from server, the REST protocol should deal with it and keep waiting for the final response, instead of return the interim response to the caller. Same principle should be observed if the REST protocol relies on other interfaces.
 
 
 **Status Codes Returned**
@@ -6664,14 +6664,14 @@ RestExToken
   REST EX token which REST EX Protocol instance uses to notify REST client the status of response of asynchronous REST request. See related definition of *EFI_REST_EX_TOKEN.*
 
 TimeOutInMilliSeconds
-  The pointer to the timeout in milliseconds which REST EX Protocol driver instance refers as the duration to drop asynchronous REST request. **NULL** pointer means no timeout for this REST request. REST EX Protocol driver signals caller's event with *EFI_STATUS* set to *EFI_TIMEOUT* in *RestExToken* if REST EX Protocol can't get the response from REST service within TimeOutInMilliSeconds.
+  The pointer to the timeout in milliseconds which REST EX Protocol driver instance refers as the duration to drop asynchronous REST request. **NULL** pointer means no timeout for this REST request. REST EX Protocol driver signals caller's event with *EFI_STATUS* set to *EFI_TIMEOUT* in *RestExToken* if REST EX Protocol cannot get the response from REST service within TimeOutInMilliSeconds.
 
 
 **Description**
 
 This function is used to send REST request with asynchronous REST service response within certain timeout declared. REST service sometime takes long time to create resource. Sometimes REST service returns response to REST client late because of the shortage of bandwidth or bad network quality. To prevent from unfriendly user experience due to system stuck while waiting for the response from REST service, *EFI_REST_EX_PROTOCOL.AsyncSendReceive()* provides the capability to send asynchronous REST request. Caller sends the REST request and still can execute some other processes on background while waiting the event signaled by REST EX Protocol driver instance.
 
-The implementation of underlying mechanism of asynchronous REST request depends on the mechanism of REST service. HTTP protocol, In-Band management protocol and other protocols has its own way to support asynchronous REST request. Similar to *EFI_REST_EX_PROTOCOL* *.SendReceive(),* It's the REST EX protocol's responsibility to handle the implementation details and return only the REST resource to the caller. REST EX Protocol driver instance which doesn't support asynchronous REST request can just return *EFI_UNSUPPORTED* to caller. Also, this function must return *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from GetService() is *EFI_REST_EX_SERVICE_UNSPECIFIC.*
+The implementation of underlying mechanism of asynchronous REST request depends on the mechanism of REST service. HTTP protocol, In-Band management protocol and other protocols has its own way to support asynchronous REST request. Similar to *EFI_REST_EX_PROTOCOL* *.SendReceive(),* It is the REST EX protocol's responsibility to handle the implementation details and return only the REST resource to the caller. REST EX Protocol driver instance which doesn't support asynchronous REST request can just return *EFI_UNSUPPORTED* to caller. Also, this function must return *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from GetService() is *EFI_REST_EX_SERVICE_UNSPECIFIC.*
 
 REST clients do not have to know the preprocessors of asynchronous REST request between REST EX Protocol driver instance and REST service. The responsibility of REST EX Protocol driver instance is to monitor the status of resource readiness and to signal caller's *RestExToken* when the status of returning resource is ready. REST EX Protocol driver instance sets *Status* field in *RestExToken* to *EFI_SUCCESS* and sets *ResponseMessage* pointer to the final response from REST service. Then signal caller's event to notify REST client the desired REST resource is received. REST EX Protocol driver instance also has to create an EFI timer to handle the timeout situation. REST EX Protocol driver must drops the asynchronous REST request once the timeout is expired. In this case, REST EX Protocol driver instance sets Status field in RestExToken to *EFI_TIMEOUT* and signal caller's event token.
 

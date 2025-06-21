@@ -1205,7 +1205,7 @@ Many people have contributed to the contents of this specification, including th
      -   1122Correct misleading language in  the UEFI 2.4a specification about  the  EFI_ADAPTER_INFORMATION_PROTOCOL.E  FI_ADAPTER_INFO_GET_SUPPORTED_TYPES  function
      -   March 27, 2014
    * -   2.4B
-     -   1120 Make time stamp  handlingConsistent around all of  the networking API’s
+     -   1120 Make time stamp  handlingConsistent around all of  the networking API's
      -   March 27, 2014
    * -   2.4B
      -   1118 Network Performance  EnhancementsConcerning Volatile  Variables
@@ -1733,7 +1733,7 @@ Many people have contributed to the contents of this specification, including th
      -   771 SHA1 and MD5 references
      -   April 10, 2012
    * -   2.3.1A
-     -   MinorCorrections in toes to tickets  772, 785, 794, 804, also  formattingCorrection for  \_WIN_CERTIFICATE_UEFI_GUID  typedef’s parameters
+     -   MinorCorrections in toes to tickets  772, 785, 794, 804, also  formattingCorrection for  \_WIN_CERTIFICATE_UEFI_GUID  typedef's parameters
      -   September 7, 2011
    * -   2.3.1A
      -   820 Driver Health Needs to have  Mantis 0000169 implemented
@@ -2228,7 +2228,7 @@ Many people have contributed to the contents of this specification, including th
      -   514 HIIConfiguration String  SyntaxClarification
      -   Feb. 24, 2010
    * -   2.3B
-     -   507Clarify ACPI Protocol’s position  onChecksums
+     -   507Clarify ACPI Protocol's position  onChecksums
      -   Dec. 15, 2009
    * -   2.3B
      -   479 TPM guideline added to section  2.6.2
@@ -2582,7 +2582,7 @@ Many people have contributed to the contents of this specification, including th
      -   304 Errata to UpdateCapsule()
      -   July 25, 2008
    * -   2.2
-     -   303 Add ability to have a Capsule that initiates a reset & doesn’t return to the Caller
+     -   303 Add ability to have a Capsule that initiates a reset & doesn't return to the Caller
      -   July 25, 2008
    * -   2.2
      -   301 Errata to the Authentication  Protocol

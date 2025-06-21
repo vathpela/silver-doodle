@@ -25,7 +25,7 @@ To prevent ACPI namespace collision, a UEFI ACPI table format is defined. This a
    * - Signature
      - 4
      - 0
-     - ‘UEFI’ (0x55, 0x45, 0x46, 0x49). Signature for UEFI drivers that produce ACPI tables.
+     - 'UEFI' (0x55, 0x45, 0x46, 0x49). Signature for UEFI drivers that produce ACPI tables.
    * - Length
      - 4
      - 4

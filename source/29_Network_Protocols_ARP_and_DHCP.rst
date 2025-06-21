@@ -184,10 +184,10 @@ SwAddressType
  16-bit protocol type number in host byte order. For more information see "Links to UEFI-Related Documents" (*uefi.org/uefi*) under the heading "16-bit protocol type numbers".
 
 SwAddressLength
- Length in bytes of the station’s protocol address to register.
+ Length in bytes of the station's protocol address to register.
 
 StationAddress
- Pointer to the first byte of the protocol address to register. For example, if *SwAddressType* is 0x0800 (IP), then *StationAddress* points to the first byte of this station’s IP address stored in network byte order.
+ Pointer to the first byte of the protocol address to register. For example, if *SwAddressType* is 0x0800 (IP), then *StationAddress* points to the first byte of this station's IP address stored in network byte order.
 
 EntryTimeOut
  The timeout value in 100-ns units that is associated with each new dynamic ARP cache entry. If it is set to zero, the value is implementation-specific.
@@ -1745,7 +1745,7 @@ ListenPort
    * - EFI_OUT_OF_RESOURCES
      - Required system resources could not be allocated.
    * - EFI_UNSUPPORTED
-     - The implementation doesn’t support this function
+     - The implementation doesn't support this function
    * - EFI_NO_MEDIA
      - There was a media error.
    * - Others
@@ -1794,7 +1794,7 @@ PacketOptionList
 
 **Description**
 
-The Parse() function is used to retrieve the option list from a DHCP packet. If \*OptionCount isn’t zero, and there is enough space for all the DHCP options in the Packet, each element of PacketOptionList is set to point to somewhere in the Packet->Dhcp4.Option where a new DHCP option begins. If RFC3396 is supported, the caller should reassemble the parsed DHCP options to get the finial result. If \*OptionCount is zero or there isn’t enough space for all of them, the number of DHCP options in the Packet is returned in OptionCount.
+The Parse() function is used to retrieve the option list from a DHCP packet. If \*OptionCount isn't zero, and there is enough space for all the DHCP options in the Packet, each element of PacketOptionList is set to point to somewhere in the Packet->Dhcp4.Option where a new DHCP option begins. If RFC3396 is supported, the caller should reassemble the parsed DHCP options to get the finial result. If \*OptionCount is zero or there isn't enough space for all of them, the number of DHCP options in the Packet is returned in OptionCount.
 
 
 **Status Codes Returned**
@@ -2455,13 +2455,13 @@ Irt
   Initial retransmission timeout.
 
 Mrc
-  Maximum retransmission count for one packet. If *Mrc* is zero, there’s no upper limit for retransmission count.
+  Maximum retransmission count for one packet. If *Mrc* is zero, there's no upper limit for retransmission count.
 
 Mrt
-  Maximum retransmission timeout for each retry. It’s the upper bound of the number of retransmission timeout. If *Mrt* is zero, there is no upper limit for retransmission timeout.
+  Maximum retransmission timeout for each retry. It's the upper bound of the number of retransmission timeout. If *Mrt* is zero, there is no upper limit for retransmission timeout.
 
 Mrd
-  Maximum retransmission duration for one packet. It’s the upper bound of the numbers the client may retransmit a message. If *Mrd* is zero, there’s no upper limit for retransmission duration.
+  Maximum retransmission duration for one packet. It's the upper bound of the numbers the client may retransmit a message. If *Mrd* is zero, there's no upper limit for retransmission duration.
 
 
 **Status Codes Returned**
@@ -2532,7 +2532,7 @@ The *Start()* function starts the DHCPv6 S.A.R.R process. This function can be c
    * - EFI_SUCCESS
      - The DHCPv6 S.A.R.R process is completed and at least one IPv6 address has been bound to the configured IA when *E FI_DHCP6_CONFIG_DATA.IaInfoEvent* is **NULL**.  The DHCPv6 S.A.R.R process is started when *E FI_DHCP6_CONFIG_DATA.IaInfoEvent* is not **NULL**.
    * - EFI_ACCESS_DENIED
-     - The EFI DHCPv6 Child instance hasn’t been configured.
+     - The EFI DHCPv6 Child instance hasn't been configured.
    * - EFI_INVALID_PARAMETER
      - This is NULL.
    * - EFI_OUT_OF_RESOURCES
@@ -2717,7 +2717,7 @@ RebindRequest
 The *RenewRebind* () function is used to manually extend the valid and preferred lifetimes for the IPv6 addresses of the configured IA and update other configuration parameters by sending Renew or Rebind packet.
 
 -  When RebindRequest is **FALSE** and the state of the configured IA is Dhcp6Bound, it will send Renew packet to the previously DHCPv6 server and transfer the state of the configured IA to Dhcp6Renewing. If valid Reply packet received, the state transfers to Dhcp6Bound and the valid and preferred timer restarts. If fails, the state transfers to Dhcp6Bound but the timer continues.
--  When RebindRequest is **TRUE** and the state of the configured IA is Dhcp6Bound, it will send Rebind packet. If valid Reply packet received, the state transfers to Dhcp6Bound and the valid and preferred timer restarts. If fails, the state transfers to Dhcp6Init and the IA can’t be used.
+-  When RebindRequest is **TRUE** and the state of the configured IA is Dhcp6Bound, it will send Rebind packet. If valid Reply packet received, the state transfers to Dhcp6Bound and the valid and preferred timer restarts. If fails, the state transfers to Dhcp6Init and the IA can't be used.
 
 
 **Status Codes Returned**
@@ -2730,7 +2730,7 @@ The *RenewRebind* () function is used to manually extend the valid and preferred
      - | The DHCPv6 renew/rebind exchange process has completed and at least one IPv6 address of the configured IA has been bound again when *EFI_DHCP6_CONFIG_DATA.IaInfoEvent* is **NULL**.
        | The EFI DHCPv6 Protocol instance has sent Renew or Rebind packet when EFI_DHCP6_CONFIG_DATA.IaInfoEvent is not **NULL**.
    * - EFI_ACCESS_DENIED
-     - The EFI DHCPv6 Child instance hasn’t been configured, or the state of the configured IA is not in *Dhcp6Bound.*
+     - The EFI DHCPv6 Child instance hasn't been configured, or the state of the configured IA is not in *Dhcp6Bound.*
    * - EFI_ALREADY_STARTED
      - | The state of the configured IA has already entered Dhcp6Renewing when *RebindRequest* is **FALSE**.
        | The state of the configured IA has already entered Dhcp6Rebinding when *RebindRequest* is **TRUE**.
@@ -2802,7 +2802,7 @@ The *Decline* () function is used to manually decline the assignment of IPv6 add
    * - EFI_NOT_FOUND
      - Any specified IPv6 address is not correlated with the configured IA for this instance.
    * - EFI_ACCESS_DENIED
-     - The EFI DHCPv6 Child instance hasn’t been configured, or the state of the configured IA is not in *Dhcp6Bound.*
+     - The EFI DHCPv6 Child instance hasn't been configured, or the state of the configured IA is not in *Dhcp6Bound.*
    * - EFI_DEVICE_ERROR
      - An unexpected network or system error occurred.
    * - EFI_ABORTED
@@ -2866,7 +2866,7 @@ The *Release* () function is used to manually release the one or more IPv6 addre
    * - EFI_NOT_FOUND
      - Any specified IPv6 address is not correlated with the configured IA for this instance.
    * - EFI_ACCESS_DENIED
-     - The EFI DHCPv6 Child instance hasn’t been configured, or the state of the configured IA is not in *Dhcp6Bound.*
+     - The EFI DHCPv6 Child instance hasn't been configured, or the state of the configured IA is not in *Dhcp6Bound.*
    * - EFI_DEVICE_ERROR
      - An unexpected network or system error occurred.
    * - EFI_ABORTED
@@ -2913,7 +2913,7 @@ The *Stop()* function is used to stop the DHCPv6 S.A.R.R. process. If this funct
    :class: longtable
 
    * - EFI_SUCCESS
-     - The DHCPv6 S.A.R.R process has been stopped when *E FI_DHCP6_CONFIG_DATA.IaInfoEvent* is **NULL**.  The EFI DHCPv6 Protocol instance has sent Release packet if need release or has been stopped if needn’t, when *E FI_DHCP6_CONFIG_DATA.IaInfoEvent* is not **NULL**.
+     - The DHCPv6 S.A.R.R process has been stopped when *E FI_DHCP6_CONFIG_DATA.IaInfoEvent* is **NULL**.  The EFI DHCPv6 Protocol instance has sent Release packet if need release or has been stopped if needn't, when *E FI_DHCP6_CONFIG_DATA.IaInfoEvent* is not **NULL**.
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NO_MEDIA
@@ -3400,7 +3400,7 @@ IpList
    }  DNS_ADDR_TO_HOST_DATA;
 
 HostName
-  Pointer to the primary name for this host address. It’s the caller’s responsibility to free the response memory.
+  Pointer to the primary name for this host address. It's the caller's responsibility to free the response memory.
 
 
 .. code-block::
@@ -3418,7 +3418,7 @@ RRCount
  Number of returned matching RRs.
 
 RRList
- Pointer to the all the returned matching RRs. It’s caller responsibility to free the allocated memory to hold the returned RRs.
+ Pointer to the all the returned matching RRs. It's caller responsibility to free the allocated memory to hold the returned RRs.
 
 
 .. code-block::
@@ -3475,7 +3475,7 @@ The *HostNameToIp ()* function is used to translate the host name to host IP add
        | *Token.* Event is. **NULL**
        | *HostName* is **NULL**. *HostName* string is unsupported format.
    * - EFI_NO_MAPPING
-     - There’s no source address is available for use.
+     - There's no source address is available for use.
    * - EFI_NOT_STARTED
      - This instance has not been started.
 
@@ -3539,7 +3539,7 @@ The *IpToHostName ()* function is used to translate the host address to host nam
        | *Token*. Event is. **NULL**
        | *IpAddress* is not valid IP address.
    * - EFI_NO_MAPPING
-     - There’s no source address is available for use.
+     - There's no source address is available for use.
    * - EFI_ALREADY_STARTED
      - This *Token* is being used in another DNS session.
    * - EFI_OUT_OF_RESOURCES
@@ -3612,7 +3612,7 @@ Token
        | *Token.* Event is. **NULL**
        | *QName* is **NULL**.
    * - EFI_NO_MAPPING
-     - There’s no source address is available for use.
+     - There's no source address is available for use.
    * - EFI_ALREADY_STARTED
      - This *Token* is being used in another DNS session.
    * - EFI_OUT_OF_RESOURCES
@@ -4221,7 +4221,7 @@ IpList
    }  DNS6_ADDR_TO_HOST_DATA;
 
 HostName
-  Pointer to the primary name for this host address. It’s the caller’s responsibility to free the response memory.
+  Pointer to the primary name for this host address. It's the caller's responsibility to free the response memory.
 
 .. code-block::
 
@@ -4238,7 +4238,7 @@ RRCount
   Number of returned matching RRs.
 
 RRList
-  Pointer to the all the returned matching RRs. It’s caller responsibility to free the allocated memory to hold the returned RRs
+  Pointer to the all the returned matching RRs. It's caller responsibility to free the allocated memory to hold the returned RRs
 
 .. code-block::
 
@@ -4294,7 +4294,7 @@ The *HostNameToIp ()* function is used to translate the host name to host IP add
        | *Token.* Event is **NULL**.
        | *HostName* is **NULL** or buffer contained unsupported characters.
    * - EFI_NO_MAPPING
-     - There’s no source address is available for use.
+     - There's no source address is available for use.
    * - EFI_ALREADY_STARTED
      - This *Token* is being used in another DNS session.
    * - EFI_NOT_STARTED
@@ -4362,7 +4362,7 @@ The *IpToHostName ()* function is used to translate the host address to host nam
        | *Token* *.Event* is. **NULL**
        | *IpAddress* is not valid IP address .
    * - EFI_NO_MAPPING
-     - There’s no source address is available for use.
+     - There's no source address is available for use.
    * - EFI_NOT_STARTED
      - This instance has not been started.
    * - EFI_OUT_OF_RESOURCES
@@ -4435,7 +4435,7 @@ Token
        | *Token.* Event is. **NULL**
        | *QName* is **NULL**.
    * - EFI_NO_MAPPING
-     - There’s no source address is available for use.
+     - There's no source address is available for use.
    * - EFI_NOT_STARTED
      - This instance has not been started.
    * - EFI_OUT_OF_RESOURCES
@@ -4555,7 +4555,7 @@ In some systems, the periodic timer event in the managed network driver may not 
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NO_MAPPING
-     - There’s no source address is available for use.
+     - There's no source address is available for use.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
    * - EFI_TIMEOUT
@@ -4615,7 +4615,7 @@ The *Cancel()* function is used to abort a pending resolution request. After cal
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NO_MAPPING
-     - There’s no source address is available for use.
+     - There's no source address is available for use.
    * - EFI_NOT_FOUND
      - When Token is not **NULL** and the asynchronous DNS operation was not found in the transmit queue, It is either completed or was not issued by *HostNameToIp(),* *IpToHostName()* or *GeneralLookUp().*
 
@@ -5245,7 +5245,7 @@ The *Cancel()* function aborts a pending HTTP request or response transaction. I
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NOT_STARTED
-     - This instance hasn’t been configured.
+     - This instance hasn't been configured.
    * - EFI_NOT_FOUND
      - The asynchronous request or response token is not found.
    * - EFI_UNSUPPORTED
@@ -6048,7 +6048,7 @@ The *SendReceive()* function sends a REST request to this REST service, and retu
 
 The memory buffers pointed by *ResponseMessage->Data.Response,* *ResponseMessage->Headers* and R *esponseMessage->Body* are allocated by this function, and it is the caller's responsibility to free the buffer when the caller no longer requires the buffer's contents.
 
-It’s the REST protocol’s responsibility to handle HTTP layer details and return the REST resource to the caller, when this function is implemented by using an underlying EFI HTTP protocol. For example, if an HTTP interim response (Informational 1xx in HTTP 1.1) is received from server, the REST protocol should deal with it and keep waiting for the final response, instead of return the interim response to the caller. Same principle should be observed if the REST protocol relies on other interfaces.
+It's the REST protocol's responsibility to handle HTTP layer details and return the REST resource to the caller, when this function is implemented by using an underlying EFI HTTP protocol. For example, if an HTTP interim response (Informational 1xx in HTTP 1.1) is received from server, the REST protocol should deal with it and keep waiting for the final response, instead of return the interim response to the caller. Same principle should be observed if the REST protocol relies on other interfaces.
 
 
 **Status Codes Returned**
@@ -6155,7 +6155,7 @@ The EFI Service Binding Protocol in :ref:`efi-service-binding-protocol-protocols
 
 A REST service client application (or driver) that communicates to REST service can use one of protocol handler services, such as *BS->LocateHandleBuffer(),* to search for devices that publish a RESTEXSB GUID. Each device with a published RESTEXSB GUID supports REST EX Service Binding Protocol and may be available for use.
 
-After a successful call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child REST EX driver is in the unconfigured state. It is not ready to communicate with REST service at this moment. The child instance is ready to use to communicate with REST service after the successful *Configure()* is invoked. For EFI REST drivers which don’t require additional configuration process, *Configure()* is unnecessary to be invoked before using its child instance. This depends on EFI REST EX driver specific implementation.
+After a successful call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.CreateChild()* function, the child REST EX driver is in the unconfigured state. It is not ready to communicate with REST service at this moment. The child instance is ready to use to communicate with REST service after the successful *Configure()* is invoked. For EFI REST drivers which don't require additional configuration process, *Configure()* is unnecessary to be invoked before using its child instance. This depends on EFI REST EX driver specific implementation.
 
 Before a REST service client application terminates execution, every successful call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.CreateChild()* function must be matched with a call to the *EFI_REST_EX_SERVICE_BINDING_PROTOCOL.DestroyChild()* function.
 
@@ -6304,7 +6304,7 @@ This
   This is the *EFI_REST_EX_PROTOCOL* instance.
 
 RestExServiceInfo
-  Pointer to receive a pointer to *EFI_REST_EX_SERVICE_INFO* structure. The format of *EFI_REST_EX_SERVICE_INFO* is version controlled for the future extension. The version of *EFI_REST_EX_SERVICE_INFO* structure is returned in the header within this structure. EFI REST client refers to the correct format of structure according to the version number. The pointer to *EFI_REST_EX_SERVICE_INFO* is a memory block allocated by EFI REST EX driver instance. That is caller’s responsibility to free this memory when this structure is no longer needed. Refer to Related Definitions below for the definitions of *EFI_REST_EX_SERVICE_INFO* structure.
+  Pointer to receive a pointer to *EFI_REST_EX_SERVICE_INFO* structure. The format of *EFI_REST_EX_SERVICE_INFO* is version controlled for the future extension. The version of *EFI_REST_EX_SERVICE_INFO* structure is returned in the header within this structure. EFI REST client refers to the correct format of structure according to the version number. The pointer to *EFI_REST_EX_SERVICE_INFO* is a memory block allocated by EFI REST EX driver instance. That is caller's responsibility to free this memory when this structure is no longer needed. Refer to Related Definitions below for the definitions of *EFI_REST_EX_SERVICE_INFO* structure.
 
 
 **Description**
@@ -6637,7 +6637,7 @@ EFI_REST_EX_PROTOCOL.AsyncSendReceive()
 
 **Summary**
 
-This function sends REST request to REST service and signal caller’s event asynchronously when the final response is received by REST EX Protocol driver instance. The essential design of this function is to handle asynchronous send/receive implicitly according to REST service asynchronous request mechanism. Caller will get the notification once the final response is returned from the REST service.
+This function sends REST request to REST service and signal caller's event asynchronously when the final response is received by REST EX Protocol driver instance. The essential design of this function is to handle asynchronous send/receive implicitly according to REST service asynchronous request mechanism. Caller will get the notification once the final response is returned from the REST service.
 
 **Protocol Interface**
 
@@ -6664,18 +6664,18 @@ RestExToken
   REST EX token which REST EX Protocol instance uses to notify REST client the status of response of asynchronous REST request. See related definition of *EFI_REST_EX_TOKEN.*
 
 TimeOutInMilliSeconds
-  The pointer to the timeout in milliseconds which REST EX Protocol driver instance refers as the duration to drop asynchronous REST request. **NULL** pointer means no timeout for this REST request. REST EX Protocol driver signals caller’s event with *EFI_STATUS* set to *EFI_TIMEOUT* in *RestExToken* if REST EX Protocol can’t get the response from REST service within TimeOutInMilliSeconds.
+  The pointer to the timeout in milliseconds which REST EX Protocol driver instance refers as the duration to drop asynchronous REST request. **NULL** pointer means no timeout for this REST request. REST EX Protocol driver signals caller's event with *EFI_STATUS* set to *EFI_TIMEOUT* in *RestExToken* if REST EX Protocol can't get the response from REST service within TimeOutInMilliSeconds.
 
 
 **Description**
 
 This function is used to send REST request with asynchronous REST service response within certain timeout declared. REST service sometime takes long time to create resource. Sometimes REST service returns response to REST client late because of the shortage of bandwidth or bad network quality. To prevent from unfriendly user experience due to system stuck while waiting for the response from REST service, *EFI_REST_EX_PROTOCOL.AsyncSendReceive()* provides the capability to send asynchronous REST request. Caller sends the REST request and still can execute some other processes on background while waiting the event signaled by REST EX Protocol driver instance.
 
-The implementation of underlying mechanism of asynchronous REST request depends on the mechanism of REST service. HTTP protocol, In-Band management protocol and other protocols has its own way to support asynchronous REST request. Similar to *EFI_REST_EX_PROTOCOL* *.SendReceive(),* It’s the REST EX protocol’s responsibility to handle the implementation details and return only the REST resource to the caller. REST EX Protocol driver instance which doesn’t support asynchronous REST request can just return *EFI_UNSUPPORTED* to caller. Also, this function must return *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from GetService() is *EFI_REST_EX_SERVICE_UNSPECIFIC.*
+The implementation of underlying mechanism of asynchronous REST request depends on the mechanism of REST service. HTTP protocol, In-Band management protocol and other protocols has its own way to support asynchronous REST request. Similar to *EFI_REST_EX_PROTOCOL* *.SendReceive(),* It's the REST EX protocol's responsibility to handle the implementation details and return only the REST resource to the caller. REST EX Protocol driver instance which doesn't support asynchronous REST request can just return *EFI_UNSUPPORTED* to caller. Also, this function must return *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from GetService() is *EFI_REST_EX_SERVICE_UNSPECIFIC.*
 
-REST clients do not have to know the preprocessors of asynchronous REST request between REST EX Protocol driver instance and REST service. The responsibility of REST EX Protocol driver instance is to monitor the status of resource readiness and to signal caller’s *RestExToken* when the status of returning resource is ready. REST EX Protocol driver instance sets *Status* field in *RestExToken* to *EFI_SUCCESS* and sets *ResponseMessage* pointer to the final response from REST service. Then signal caller’s event to notify REST client the desired REST resource is received. REST EX Protocol driver instance also has to create an EFI timer to handle the timeout situation. REST EX Protocol driver must drops the asynchronous REST request once the timeout is expired. In this case, REST EX Protocol driver instance sets Status field in RestExToken to *EFI_TIMEOUT* and signal caller’s event token.
+REST clients do not have to know the preprocessors of asynchronous REST request between REST EX Protocol driver instance and REST service. The responsibility of REST EX Protocol driver instance is to monitor the status of resource readiness and to signal caller's *RestExToken* when the status of returning resource is ready. REST EX Protocol driver instance sets *Status* field in *RestExToken* to *EFI_SUCCESS* and sets *ResponseMessage* pointer to the final response from REST service. Then signal caller's event to notify REST client the desired REST resource is received. REST EX Protocol driver instance also has to create an EFI timer to handle the timeout situation. REST EX Protocol driver must drops the asynchronous REST request once the timeout is expired. In this case, REST EX Protocol driver instance sets Status field in RestExToken to *EFI_TIMEOUT* and signal caller's event token.
 
-REST EX Protocol driver instance must has capability to cancel the in process asynchronous REST request when caller asks to terminate specific asynchronous REST request. REST EX Protocol driver instance may not have capability to force REST service to cancel the specific request, however, REST EX Protocol driver instance at lease least can clean up its own internal resource of asynchronous REST request. Caller has to set RequestMessage to **NULL** with *RestExToken* set to *EFI_REST_EX_TOKEN* which was successfully sent to this function previously. REST EX Protocol driver instance finds the given *EFI_REST_EX_TOKEN* from its private database and clean up the associated resource if *EFI_REST_EX_TOKEN* is an in-process asynchronous REST request. REST EX Protocol driver instance then sets Status field in RestExToken to EFI_ABORT and signal caller’s event to indicate the asynchronous REST request has been canceled.
+REST EX Protocol driver instance must has capability to cancel the in process asynchronous REST request when caller asks to terminate specific asynchronous REST request. REST EX Protocol driver instance may not have capability to force REST service to cancel the specific request, however, REST EX Protocol driver instance at lease least can clean up its own internal resource of asynchronous REST request. Caller has to set RequestMessage to **NULL** with *RestExToken* set to *EFI_REST_EX_TOKEN* which was successfully sent to this function previously. REST EX Protocol driver instance finds the given *EFI_REST_EX_TOKEN* from its private database and clean up the associated resource if *EFI_REST_EX_TOKEN* is an in-process asynchronous REST request. REST EX Protocol driver instance then sets Status field in RestExToken to EFI_ABORT and signal caller's event to indicate the asynchronous REST request has been canceled.
 
 REST EX Protocol driver instance maintains the internal property, state machine, status of transfer of each asynchronous REST request. REST EX Protocol driver instance has to clean up the internal resource associated with each asynchronous REST request no matter the transfer is ended with success or fail.
 
@@ -6720,7 +6720,7 @@ ResponseMessage
    * - EFI_SUCCESS
      - Asynchronous REST request is established.
    * - EFI_UNSUPPORTED
-     - This REST EX Protocol driver instance doesn’t support asynchronous request.
+     - This REST EX Protocol driver instance doesn't support asynchronous request.
    * - EFI_TIMEOUT
      - Asynchronous REST request is not established and timeout is expired.
    * - EFI_ABORT
@@ -6739,7 +6739,7 @@ EFI_REST_EX_PROTOCOL.EventService()
 
 **Summary**
 
-This function sends REST request to a REST Event service and signals caller’s event token asynchronously when the URI resource change event is received by REST EX Protocol driver instance. The essential design of this function is to monitor event implicitly according to REST service event service mechanism. Caller will get the notification if certain resource is changed.
+This function sends REST request to a REST Event service and signals caller's event token asynchronously when the URI resource change event is received by REST EX Protocol driver instance. The essential design of this function is to monitor event implicitly according to REST service event service mechanism. Caller will get the notification if certain resource is changed.
 
 
 **EFI Protocol**
@@ -6773,7 +6773,7 @@ This function is used to subscribe an event through REST Event service if REST s
 
 The implementation of underlying mechanism of REST Event service depends on the interface of REST EX Protocol driver instance. HTTP protocol, In-Band management protocols or other protocols can have its own implementation to support REST Event Service request. REST EX Protocol driver instance has knowledge of how to handle the REST Event service. The REST client creates and submits an HTTP-like header/body content in *RequestMessage* which required by REST Event services. How does REST EX Protocol driver instance handle REST Event service and monitor event is REST service-specific. REST EX driver instance can just returns *EFI_UNSUPPORTED* if REST service has no event capability. Also, this function must return *EFI_UNSUPPORTED* if *EFI_REST_EX_SERVICE_TYPE* returned in *EFI_REST_EX_SERVICE_INFO* from *GetService()* is *EFI_REST_EX_SERVICE_UNSPECIFIC.*
 
-The REST EX Protocol driver instance is responsible to monitor the resource change event pushed from REST service. REST EX Protocol driver instance signals caller’s *RestExToken* when the event of resource change is pushed to REST EX Protocol driver instance. The way how REST service pushes event to REST EX Protocol driver instance is implementation-specific and transparent to REST client. REST EX Protocol driver instance sets Status field in *RestExToken* to *EFI_SUCCESS* and sets ResponseMessage pointer to the event resource returned from REST Event service. Then REST EX Protocol driver instance signals caller’s event to notify REST client a new REST event is received. REST EX Protocol driver instance also responsible to terminate event subscription and clear up the internal resource associated with REST Event service if the status of subscription resource is returned error.
+The REST EX Protocol driver instance is responsible to monitor the resource change event pushed from REST service. REST EX Protocol driver instance signals caller's *RestExToken* when the event of resource change is pushed to REST EX Protocol driver instance. The way how REST service pushes event to REST EX Protocol driver instance is implementation-specific and transparent to REST client. REST EX Protocol driver instance sets Status field in *RestExToken* to *EFI_SUCCESS* and sets ResponseMessage pointer to the event resource returned from REST Event service. Then REST EX Protocol driver instance signals caller's event to notify REST client a new REST event is received. REST EX Protocol driver instance also responsible to terminate event subscription and clear up the internal resource associated with REST Event service if the status of subscription resource is returned error.
 
 REST EX Protocol driver instance must has capability to remove event subscription created by REST client. Caller has to set RequestMessage to **NULL** with *RestExToken* set to *EFI_REST_EX_TOKEN* which was successfully sent to this function previously. REST EX Protocol driver instance finds the given *EFI_REST_EX_TOKEN* from its private database and delete the associated event from REST service.
 
@@ -6787,7 +6787,7 @@ REST EX Protocol driver instance must has capability to remove event subscriptio
    * - EFI_SUCCESS
      - Asynchronous REST request is established.
    * - EFI_UNSUPPORTED
-     - This REST EX Protocol driver instance doesn’t support asynchronous request.
+     - This REST EX Protocol driver instance doesn't support asynchronous request.
    * - EFI_ABORT
      - Previous asynchronous REST request has been canceled or event subscription has been delete from service
    * - EFI_DEVICE_ERROR
@@ -7003,7 +7003,7 @@ EFI REST JSON Resource to C Structure Converter
 Overview
 $$$$$$$$
 
-EFI REST JSON Structure Protocol is designed as the centralized REST JSON Resource IN-Structure OUT (JSON-IN Structure-OUT in short) and vice versa converter for EFI REST client drivers or EFI REST client applications. This protocol provides the registration function which is invoked by upper layer EFI driver to register converter as the plug-in converter for the well-known REST JSON resource. The EFI driver which provide REST JSON resource to structure converter is EFI REST JSON structure converter producer. In the other hand, EFI drivers or applications which utilize EFI REST JSON Structure protocol is the consumer of EFI REST JSON structure converter. The convert producer is required to register its converter functions with predefined REST JSON resource namespace and data type. EFI REST JSON Structure Protocol maintains the database of all plug-in converter and dispatches the consumer request to proper REST JSON resource structure converter. EFI REST JSON Structure Protocol doesn’t have knowledge about the exact structure for the particular REST JSON resource. It just dispatches JSON resource to the correct convert functions and returns the pointer of structure generated by convert producer. This protocol reduces the burdens of JSON resource parsing effort. This also provides the easier way to refer to specific REST JSON property using native C structure reference. Below figure delineates the software stack of EFI REST JSON resource to structure converter architecture.
+EFI REST JSON Structure Protocol is designed as the centralized REST JSON Resource IN-Structure OUT (JSON-IN Structure-OUT in short) and vice versa converter for EFI REST client drivers or EFI REST client applications. This protocol provides the registration function which is invoked by upper layer EFI driver to register converter as the plug-in converter for the well-known REST JSON resource. The EFI driver which provide REST JSON resource to structure converter is EFI REST JSON structure converter producer. In the other hand, EFI drivers or applications which utilize EFI REST JSON Structure protocol is the consumer of EFI REST JSON structure converter. The convert producer is required to register its converter functions with predefined REST JSON resource namespace and data type. EFI REST JSON Structure Protocol maintains the database of all plug-in converter and dispatches the consumer request to proper REST JSON resource structure converter. EFI REST JSON Structure Protocol doesn't have knowledge about the exact structure for the particular REST JSON resource. It just dispatches JSON resource to the correct convert functions and returns the pointer of structure generated by convert producer. This protocol reduces the burdens of JSON resource parsing effort. This also provides the easier way to refer to specific REST JSON property using native C structure reference. Below figure delineates the software stack of EFI REST JSON resource to structure converter architecture.
 
 
 .. figure:: Images/Network_Protocols_ARP_and_DHCP-13.png
@@ -7252,7 +7252,7 @@ This function converts the given JSON resource in text format into predefined st
 
 When *JsonRsrcIdentifier* is a non **NULL** pointer, *ResourceTypeName* in *EFI_REST_JSON_RESOURCE_TYPE_NAMESPACE* must be a non **NULL** string, however the revision in *EFI_REST_JSON_RESOURCE_TYPE_NAMESPACE* and data type in *EFI_REST_JSON_RESOURCE_TYPE* could be **NULL** string if REST JSON resource is non version controlled or no data type is defined. If *JsonRsrcIdentifier* is a non **NULL** pointer, *EFI_REST_JSON_STRUCTURE_PROTOCOL* looks for the proper converter from its database. Invokes the *ToStructure()* provided by the converter to convert JSON resource to structure.
 
-Another scenario is *JsonRsrcIdentifier* may passed in as **NULL**, this means the JSON resource type and version information of given *ResourceJsonText* is unsure. In this case, *EFI_REST_JSON_STRUCTURE_PROTOCOL* invokes and passes *ResourceJsonText* to *ToStructure()* of each registered converter with *JsonRsrcIdentifier* set to **NULL**. Converter producer may or may not automatically determine REST JSON resource type and version. Converter producer should return *EFI_UNSUPPORTED* if it doesn’t support automatically recognition of REST JSON resource. Or converter producer can recognize the given REST JSON resource by parsing the certain properties. This depends on the implementation of JSON resource to structure converter. If one of the registered converter producers can recognize the given *ResourceJsonText,* the *JsonRsrcIdentifier* in *EFI_REST_JSON_STRUCTURE_HEADER* is filled up with the proper REST JSON resource type, version and data type. With the information provided in *EFI_REST_JSON_STRUCTURE_HEADER,* consumer has idea about what the exact type of REST JSON structure is.
+Another scenario is *JsonRsrcIdentifier* may passed in as **NULL**, this means the JSON resource type and version information of given *ResourceJsonText* is unsure. In this case, *EFI_REST_JSON_STRUCTURE_PROTOCOL* invokes and passes *ResourceJsonText* to *ToStructure()* of each registered converter with *JsonRsrcIdentifier* set to **NULL**. Converter producer may or may not automatically determine REST JSON resource type and version. Converter producer should return *EFI_UNSUPPORTED* if it doesn't support automatically recognition of REST JSON resource. Or converter producer can recognize the given REST JSON resource by parsing the certain properties. This depends on the implementation of JSON resource to structure converter. If one of the registered converter producers can recognize the given *ResourceJsonText,* the *JsonRsrcIdentifier* in *EFI_REST_JSON_STRUCTURE_HEADER* is filled up with the proper REST JSON resource type, version and data type. With the information provided in *EFI_REST_JSON_STRUCTURE_HEADER,* consumer has idea about what the exact type of REST JSON structure is.
 
 
 **Related Definitions**

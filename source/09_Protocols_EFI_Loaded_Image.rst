@@ -48,7 +48,7 @@ Can be used on any image handle to obtain information about the loaded image.
       EFI_DEVICE_PATH_PROTOCOL      *FilePath;
       VOID                          *Reserved;
 
-      // Image’s load options
+      // Image's load options
       UINT32                        LoadOptionsSize;
       VOID                          *LoadOptions;
 
@@ -66,10 +66,10 @@ Revision
   Defines the revision of the EFI_LOADED_IMAGE_PROTOCOL structure. All future revisions will be backward compatible to the current revision.
 
 ParentHandle
-  Parent image’s image handle. NULL if the image is loaded directly from the firmware’s boot manager. Type EFI_HANDLE is defined in :ref:`services-boot-services`.
+  Parent image's image handle. NULL if the image is loaded directly from the firmware's boot manager. Type EFI_HANDLE is defined in :ref:`services-boot-services`.
 
 SystemTable
-  The image’s EFI system table pointer. Type EFI_SYSTEM_TABLE defined in :ref:`efi-system-table`.
+  The image's EFI system table pointer. Type EFI_SYSTEM_TABLE defined in :ref:`efi-system-table`.
 
 DeviceHandle
   The device handle that the EFI Image was loaded from. Type EFI_HANDLE is defined in :ref:`services-boot-services`.
@@ -84,7 +84,7 @@ LoadOptionsSize
   The size in bytes of LoadOptions.
 
 LoadOptions
-  A pointer to the image’s binary load options. See the OptionalData parameter in the :ref:`load-options` section of the Boot Manager chapter for information on the source of the LoadOptions data.
+  A pointer to the image's binary load options. See the OptionalData parameter in the :ref:`load-options` section of the Boot Manager chapter for information on the source of the LoadOptions data.
 
 ImageBase
   The base address at which the image was loaded.

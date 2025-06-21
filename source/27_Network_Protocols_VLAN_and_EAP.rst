@@ -97,7 +97,7 @@ Priority
 
 **Description**
 
-The *Set()* function is used to create a new VLAN device or change the VLAN configuration parameters. If the *VlanId* hasn’t been configured in the physical Ethernet device, a new VLAN device will be created. If a VLAN with this *VlanId* is already configured, then related configuration will be updated as the input parameters.
+The *Set()* function is used to create a new VLAN device or change the VLAN configuration parameters. If the *VlanId* hasn't been configured in the physical Ethernet device, a new VLAN device will be created. If a VLAN with this *VlanId* is already configured, then related configuration will be updated as the input parameters.
 
 If *VlanId* is zero, the VLAN device will send and receive
 untagged frames. Otherwise, the VLAN device will send and
@@ -244,7 +244,7 @@ VlanId
 
 **Description**
 
-The *Remove()* function is used to remove the specified VLAN device. If the VlanId is out of the scope of (0-4094), *EFI_INVALID_PARAMETER* is returned. If specified VLAN hasn’t been previously configured, *EFI_NOT_FOUND* is returned.
+The *Remove()* function is used to remove the specified VLAN device. If the VlanId is out of the scope of (0-4094), *EFI_INVALID_PARAMETER* is returned. If specified VLAN hasn't been previously configured, *EFI_NOT_FOUND* is returned.
 
 
 **Status Codes Returned**
@@ -589,7 +589,7 @@ SystemAuthControl
  Returns the value of the SystemAuthControl parameter of the System. *TRUE* means Enabled. *FALSE* means Disabled.
 
 PortInfo
- Returns *EFI_EAPOL_PORT_INFO* structure to describe the Port's information. This parameter can be NULL to ignore reading the Port’s information. Type *EFI_EAPOL_PORT_INFO* is defined in "Related Definitions".
+ Returns *EFI_EAPOL_PORT_INFO* structure to describe the Port's information. This parameter can be NULL to ignore reading the Port's information. Type *EFI_EAPOL_PORT_INFO* is defined in "Related Definitions".
 
 
 **Related Definitions**
@@ -621,7 +621,7 @@ PaeCapabilities
 
 **Description**
 
-The *GetSystemConfiguration()* function reads the system configuration information associated with the Port, including the value of the SystemAuthControl parameter of the System is returned in *SystemAuthControl* and the Port’s information is returned in the buffer pointed to by PortInfo. The Port’s information is optional. If P *ortInfo* is *NULL,* then reading the Port’s information is ignored.
+The *GetSystemConfiguration()* function reads the system configuration information associated with the Port, including the value of the SystemAuthControl parameter of the System is returned in *SystemAuthControl* and the Port's information is returned in the buffer pointed to by PortInfo. The Port's information is optional. If P *ortInfo* is *NULL,* then reading the Port's information is ignored.
 
 If *SystemAuthControl* is *NULL,* then *EFI_INVALID_PARAMETER* is returned.
 
@@ -1547,7 +1547,7 @@ ResultCode
     Indicates the scan state. Type *EFI_80211_SCAN_RESULT_CODE* is defined below.
 
 Result
-    Indicates the scan result. It is caller’s responsibility to free this
+    Indicates the scan result. It is caller's responsibility to free this
     buffer. Type *EFI_80211_SCAN_RESULT* is defined below.
 
 The *EFI_80211_SCAN_DATA_TOKEN* structure is defined to support the process of determining the characteristics of the available BSSs. As input, the *Data* field must be filled in by the caller of EFI Wireless MAC Connection Protocol. After the scan operation completes, the EFI Wireless MAC Connection Protocol driver updates the *Status,* *ResultCode* and *Result* field and the *Event* is signaled.
@@ -2022,7 +2022,7 @@ ConCapInfo
    One octet field to report condensed capability information.
 
 ConCountryStr
-   Two octet’s field to report condensed country string.
+   Two octet's field to report condensed country string.
 
 OperatingClass
    Indicates the operating class value for the operating channel.
@@ -2178,7 +2178,7 @@ ResultCode
    is defined below.
 
 Result
-   Indicates the association result. It is caller’s responsibility to
+   Indicates the association result. It is caller's responsibility to
    free this buffer. Type EFI_80211_ASSOCIATE_RESULT*
    is defined below.
 
@@ -2603,7 +2603,7 @@ ResultCode
    EFI_80211_AUTHENTICATE_RESULT_CODE is defined below.
 
 Result
-   Indicates the association result. It is caller’s
+   Indicates the association result. It is caller's
    responsibility to free this buffer.
    Type EFI_80211_AUTHENTICATE_RESULT is defined below.
 

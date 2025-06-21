@@ -618,7 +618,7 @@ Table below defines how the programmatic methods of the EFI_SIMPLE_TEXT_OUTPUT_P
      - EfiKeyC10
      - 0x33
      - 40
-   * - Key ‘ and "
+   * - Key ' and "
      - EfiKeyC11
      - 0x34
      - 41

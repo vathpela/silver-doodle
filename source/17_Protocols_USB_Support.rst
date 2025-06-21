@@ -21,7 +21,7 @@ The interfaces provided in the :ref:`efi-usb2-hc-protocol`  are used to manage d
 
 The *EFI_USB2_HC_PROTOCOL* abstracts basic functionality that is designed to operate with the EHCI, UHCI and OHCI standards. By using this protocol, a single USB bus driver can be implemented without knowing if the underlying USB host controller conforms to the XHCI, EHCI, OHCI or the UHCI standards.
 
-Each instance of the *EFI_USB2_HC_PROTOCOL* corresponds to a USB host controller in a platform. The protocol is attached to the device handle of a USB host controller that is created by a device driver for the USB host controller’s parent bus type. For example, a USB host controller that is implemented as a PCI device would require a PCI device driver to produce an instance of the *EFI_USB2_HC_PROTOCOL*.
+Each instance of the *EFI_USB2_HC_PROTOCOL* corresponds to a USB host controller in a platform. The protocol is attached to the device handle of a USB host controller that is created by a device driver for the USB host controller's parent bus type. For example, a USB host controller that is implemented as a PCI device would require a PCI device driver to produce an instance of the *EFI_USB2_HC_PROTOCOL*.
 
 
 .. _efi-usb2-hc-protocol:
@@ -347,7 +347,7 @@ EfiUsbHcStateSuspend
 
 **Description**
 
-This function is used to retrieve the USB host controller’s current state. The USB Host Controller Protocol publishes three states for USB host controller, as defined in **Related Definitions** below. If *State* is **NULL**, then *EFI_INVALID_PARAMETER* is returned. If a device error occurs while attempting to retrieve the USB host controllers current state, then *EFI_DEVICE_ERROR* is returned. Otherwise, the USB host controller’s current state is returned in *State*, and *EFI_SUCCESS* is returned.
+This function is used to retrieve the USB host controller's current state. The USB Host Controller Protocol publishes three states for USB host controller, as defined in **Related Definitions** below. If *State* is **NULL**, then *EFI_INVALID_PARAMETER* is returned. If a device error occurs while attempting to retrieve the USB host controllers current state, then *EFI_DEVICE_ERROR* is returned. Otherwise, the USB host controller's current state is returned in *State*, and *EFI_SUCCESS* is returned.
 
 
 **Status Codes Returned**
@@ -360,7 +360,7 @@ This function is used to retrieve the USB host controller’s current state. The
    * - EFI_INVALID_PARAMETER
      - State is **NULL**.
    * - EFI_DEVICE_ERROR
-     - An error was encountered while attempting to retrieve the host controller’s current state.
+     - An error was encountered while attempting to retrieve the host controller's current state.
 
 
 .. _efi-usb2-hc-protocol-setstate:
@@ -397,7 +397,7 @@ State
 
 **Description**
 
-This function is used to explicitly set a USB host controller’s state. There are three states defined for the USB host controller. These are the halt state, the operational state and the suspend state. The Figure below, :ref:`Software-Triggered-State-Transitions-of-a-USB-Host-Controller`,  illustrates the possible state transitions:
+This function is used to explicitly set a USB host controller's state. There are three states defined for the USB host controller. These are the halt state, the operational state and the suspend state. The Figure below, :ref:`Software-Triggered-State-Transitions-of-a-USB-Host-Controller`,  illustrates the possible state transitions:
 
 
 .. figure:: Images/Protocols_USB_Support-2.png
@@ -582,7 +582,7 @@ DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
 
 EndPointAddress
-  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is 0). It is the caller’s responsibility to make sure that the *EndPointAddress* represents a bulk endpoint.
+  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is 0). It is the caller's responsibility to make sure that the *EndPointAddress* represents a bulk endpoint.
 
 DeviceSpeed
   Indicates device speed. The supported values are *EFI_USB_SPEED_FULL,EFI_USB_SPEED_HIGH* or *EFI_USB_SPEED_SUPER.*.
@@ -622,7 +622,7 @@ Data represents a list of pointers to the data buffers. For full-speed bulk tran
 
 The data transfer direction is determined by the endpoint direction that is encoded in the *EndPointAddress* parameter. Refer to USB Specification, Revision 2.0 on the Endpoint Address encoding.
 
-The *DataToggle* parameter is used to track target endpoint’s data sequence toggle bits. The USB provides a mechanism to guarantee data packet synchronization between data transmitter and receiver across multiple transactions. The data packet synchronization is achieved with the data sequence toggle bits and the DATA0/DATA1 PIDs. A bulk endpoint’s toggle sequence is initialized to DATA0 when the endpoint experiences a configuration event. It toggles between DATA0 and DATA1 in each successive data transfer. It is host’s responsibility to track the bulk endpoint’s data toggle sequence and set the correct value for each data packet. The input *DataToggle* value points to the data toggle value for the first data packet of this bulk transfer; the output *DataToggle* value points to the data toggle value for the last successfully transferred data packet of this bulk transfer. The caller should record the data toggle value for use in subsequent bulk transfers to the same endpoint.
+The *DataToggle* parameter is used to track target endpoint's data sequence toggle bits. The USB provides a mechanism to guarantee data packet synchronization between data transmitter and receiver across multiple transactions. The data packet synchronization is achieved with the data sequence toggle bits and the DATA0/DATA1 PIDs. A bulk endpoint's toggle sequence is initialized to DATA0 when the endpoint experiences a configuration event. It toggles between DATA0 and DATA1 in each successive data transfer. It is host's responsibility to track the bulk endpoint's data toggle sequence and set the correct value for each data packet. The input *DataToggle* value points to the data toggle value for the first data packet of this bulk transfer; the output *DataToggle* value points to the data toggle value for the last successfully transferred data packet of this bulk transfer. The caller should record the data toggle value for use in subsequent bulk transfers to the same endpoint.
 
 If the bulk transfer is successful, then *EFI_SUCCESS* is returned. If USB transfer cannot be completed within the timeout specified by *Timeout*, then *EFI_TIMEOUT* is returned. If an error other than timeout occurs during the USB transfer, then *EFI_DEVICE_ERROR* is returned and the detailed status code is returned in *TransferResult*.
 
@@ -696,7 +696,7 @@ DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
 
 EndPointAddress
-  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is zero). It is the caller’s responsibility to make sure that the *EndPointAddress* represents an interrupt endpoint.
+  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is zero). It is the caller's responsibility to make sure that the *EndPointAddress* represents an interrupt endpoint.
 
 DeviceSpeed
   Indicates device speed. See **Related Definitions** in *EFI_USB2_HC_PROTOCOL.ControlTransfer()* for a list of the supported values.
@@ -730,7 +730,7 @@ Context
 
 This function is used to submit asynchronous interrupt transfer to a target endpoint of a USB device. The target endpoint is specified by *DeviceAddress* and *EndpointAddress*. In the USB Specification, Revision 2.0, interrupt transfer is one of the four USB transfer types. In the :ref:`efi-usb2-hc-protocol`, interrupt transfer is divided further into synchronous interrupt transfer and asynchronous interrupt transfer.
 
-An asynchronous interrupt transfer is typically used to query a device’s status at a fixed rate. For example, keyboard, mouse, and hub devices use this type of transfer to query their interrupt endpoints at a fixed rate. The asynchronous interrupt transfer is intended to support the interrupt transfer type of "submit once, execute periodically." Unless an explicit request is made, the asynchronous transfer will never retire.
+An asynchronous interrupt transfer is typically used to query a device's status at a fixed rate. For example, keyboard, mouse, and hub devices use this type of transfer to query their interrupt endpoints at a fixed rate. The asynchronous interrupt transfer is intended to support the interrupt transfer type of "submit once, execute periodically." Unless an explicit request is made, the asynchronous transfer will never retire.
 
 If *IsNewTransfer* is **TRUE**, then an interrupt transfer is started at a fixed rate. The rate is specified by *PollingInterval*, the size of the receive buffer is specified by *DataLength*, and the callback function is specified by *CallBackFunction*. *Context* specifies an optional context that is passed to the *CallBackFunction* each time it is called. The *CallBackFunction* is intended to provide a means for the host to periodically process interrupt transfer data.
 
@@ -803,7 +803,7 @@ DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
 
 EndPointAddress
-  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is zero). It is the caller’s responsibility to make sure that the *EndPointAddress* represents an interrupt endpoint.
+  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is zero). It is the caller's responsibility to make sure that the *EndPointAddress* represents an interrupt endpoint.
 
 DeviceSpeed
   Indicates device speed. See **Related Definitions** in  `EFI_USB2_HC_PROTOCOL.ControlTransfer()`_ for a list of the supported values.
@@ -914,7 +914,7 @@ DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
 
 EndPointAddress
-  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is 0). It is the caller’s responsibility to make sure that the *EndPointAddress* represents an isochronous endpoint.
+  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is 0). It is the caller's responsibility to make sure that the *EndPointAddress* represents an isochronous endpoint.
 
 DeviceSpeed
   Indicates device speed. The supported values are *EFI_USB_SPEED_FULL*, *EFI_USB_SPEED_HIGH*, or *EFI_USB_SPEED_SUPER*.
@@ -974,7 +974,7 @@ If the isochronous transfer is successful, then *EFI_SUCCESS* is returned. The i
    * - EFI_DEVICE_ERROR
      - The isochronous transfer failed due to host controller or device error. Caller should check TransferResult for detailed error information.
    * - EFI_UNSUPPORTED
-     - The implementation doesn’t support an Isochronous transfer function.
+     - The implementation doesn't support an Isochronous transfer function.
 
 
 .. _efi-usb2-hc-protocol-asyncisochronoustransfer:
@@ -1019,7 +1019,7 @@ DeviceAddress
   Represents the address of the target device on the USB, which is assigned during USB enumeration.
 
 EndPointAddress
-  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is zero). It is the caller’s responsibility to make sure that the *EndPointAddress* represents an isochronous endpoint.
+  The combination of an endpoint number and an endpoint direction of the target USB device. Each endpoint address supports data transfer in one direction except the control endpoint (whose default endpoint address is zero). It is the caller's responsibility to make sure that the *EndPointAddress* represents an isochronous endpoint.
 
 DeviceSpeed
   Indicates device speed. The supported values are *EFI_USB_SPEED_FULL*, *EFI_USB_SPEED_HIGH*, or *EFI_USB_SPEED_SUPER*.
@@ -1077,7 +1077,7 @@ Data represents a list of pointers to the data buffers. For full-speed isochrono
    * - EFI_INVALID_PARAMETER
      - Some parameters are invalid. The possible invalid parameters are described in "Description" above.
    * - EFI_UNSUPPORTED
-     - The implementation doesn’t support Isochronous transfer function
+     - The implementation doesn't support Isochronous transfer function
 
 
 .. _efi-usb2-hc-protocol-getroothubportstatus:
@@ -1187,7 +1187,7 @@ PortChangeStatus
    * - 5-7
      - Reserved  These bits return 0 when read.
    * - 8
-     - | Port Power: (USB_PORT_STAT_POWER) This field reflects a port’s logical, power control state.
+     - | Port Power: (USB_PORT_STAT_POWER) This field reflects a port's logical, power control state.
        | 0 = This port is in the Powered-off state
        | 1 = This port is not in the Powered-off state
    * - 9
@@ -1222,7 +1222,7 @@ PortChangeStatus
    * - **Bit**
      - **Description**
    * - 0
-     - | Connect Status Change: (USB_PORT_STAT_C_CONNECTION) Indicates a change has occurred in the port’s Current Connect Status.
+     - | Connect Status Change: (USB_PORT_STAT_C_CONNECTION) Indicates a change has occurred in the port's Current Connect Status.
        | 0 = No change has occurred to Current Connect status
        | 1 = Current Connect status has changed
    * - 1
@@ -1545,7 +1545,7 @@ When the periodic timer or the hubs notify event is signaled, the USB Bus Driver
 
 5. If a disconnect change, then a device has been    detached from the USB Bus. Perform the following:
 
-   a –  If the device is not a USB Hub, then find and deconfigure the USB Controllers within the device. Then, stop each USB controller with :ref:`efi-boot-services-disconnectcontroller`,    and uninstall the *EFI_DEVICE_PATH_PROTOCOL* and the *EFI_USB_IO_PROTOCOL* from the controller’s handle. If the :ref:`efi-boot-services-disconnectcontroller` call fails this process must be retried on a subsequent timer tick.
+   a –  If the device is not a USB Hub, then find and deconfigure the USB Controllers within the device. Then, stop each USB controller with :ref:`efi-boot-services-disconnectcontroller`,    and uninstall the *EFI_DEVICE_PATH_PROTOCOL* and the *EFI_USB_IO_PROTOCOL* from the controller's handle. If the :ref:`efi-boot-services-disconnectcontroller` call fails this process must be retried on a subsequent timer tick.
 
    b –  If the USB controller is USB hub controller, first find and deconfigure all its downstream USB devices (this is a recursive process, since there may be additional USB hub controllers on the downstream ports), then deconfigure USB hub controller itself.
 
@@ -1914,7 +1914,7 @@ EFI_USB_IO_PROTOCOL.UsbAsyncInterruptTransfer()
 
 **Summary**
 
-This function is used to manage a USB device with an interrupt transfer pipe. An Asynchronous Interrupt Transfer is typically used to query a device’s status at a fixed rate. For example, keyboard, mouse, and hub devices use this type of transfer to query their interrupt endpoints at a fixed rate.
+This function is used to manage a USB device with an interrupt transfer pipe. An Asynchronous Interrupt Transfer is typically used to query a device's status at a fixed rate. For example, keyboard, mouse, and hub devices use this type of transfer to query their interrupt endpoints at a fixed rate.
 
 
 **Prototype**
@@ -1944,7 +1944,7 @@ DeviceEndpoint
   The destination USB device endpoint to which the device request is being sent. DeviceEndpoint must be between 0x01 and 0x0F or between 0x81 and 0x8F, otherwise EFI_INVALID_PARAMETER is returned. If the endpoint is not an INTERRUPT endpoint, EFI_INVALID_PARAMETER is returned. The MSB of this parameter indicates the endpoint direction. The number "1" stands for an IN endpoint, and "0" stands for an OUT endpoint.
 
 IsNewTransfer
-  If **TRUE**, a new transfer will be submitted to USB controller. If **FALSE**, the interrupt transfer is deleted from the device’s interrupt transfer queue. If **TRUE**, and an interrupt transfer exists for the target end point, then EFI_INVALID_PARAMETER is returned.
+  If **TRUE**, a new transfer will be submitted to USB controller. If **FALSE**, the interrupt transfer is deleted from the device's interrupt transfer queue. If **TRUE**, and an interrupt transfer exists for the target end point, then EFI_INVALID_PARAMETER is returned.
 
 PollingInterval
   Indicates the periodic rate, in milliseconds, that the transfer is to be executed. This parameter is required when IsNewTransfer is **TRUE**. The value must be between 1 to 255, otherwise EFI_INVALID_PARAMETER is returned. The units are in milliseconds.
@@ -2190,7 +2190,7 @@ Status
 
 **Description**
 
-This function allows a USB device driver to communicate with a USB device with an Isochronous Transfer. The type of transfer is different than the other types because the USB Bus Driver will not attempt to perform error recovery if transfer fails. If the USB transfer is completed successfully, then *EFI_SUCCESS* is returned. The isochronous transfer is designed to be completed within 1 USB frame time, if it cannot be completed, *EFI_TIMEOUT* is returned. If the transfer fails due to other reasons, then *EFI_DEVICE_ERROR* is returned and the detailed error status is returned in *Status*. If the data length exceeds the maximum payload per USB frame time, then it is this function’s responsibility to divide the data into a set of smaller packets that fit into a USB frame time. If all the packets are transferred successfully, then *EFI_SUCCESS* is returned.
+This function allows a USB device driver to communicate with a USB device with an Isochronous Transfer. The type of transfer is different than the other types because the USB Bus Driver will not attempt to perform error recovery if transfer fails. If the USB transfer is completed successfully, then *EFI_SUCCESS* is returned. The isochronous transfer is designed to be completed within 1 USB frame time, if it cannot be completed, *EFI_TIMEOUT* is returned. If the transfer fails due to other reasons, then *EFI_DEVICE_ERROR* is returned and the detailed error status is returned in *Status*. If the data length exceeds the maximum payload per USB frame time, then it is this function's responsibility to divide the data into a set of smaller packets that fit into a USB frame time. If all the packets are transferred successfully, then *EFI_SUCCESS* is returned.
 
 
 **Status Codes Returned**
@@ -2210,7 +2210,7 @@ This function allows a USB device driver to communicate with a USB device with a
    * - EFI_DEVICE_ERROR
      - The transfer failed due to the reason other than timeout, The error status is returned in Status.
    * - EFI_UNSUPPORTED
-     - The implementation doesn’t support an Isochronous transfer function.
+     - The implementation doesn't support an Isochronous transfer function.
 
 
 .. _efi-usb-io-protocol-usbasyncisochronoustransfer:
@@ -2279,7 +2279,7 @@ This is an asynchronous type of USB isochronous transfer. If the caller submits 
    * - EFI_OUT_OF_RESOURCES
      - The request could not be submitted due to a lack of resources.
    * - EFI_UNSUPPORTED
-     - The implementation doesn’t support an asynchronous Isochronous transfer function.
+     - The implementation doesn't support an asynchronous Isochronous transfer function.
 
 
 .. _efi-usb-io-protocol-usbgetdevicedescriptor:
@@ -3194,7 +3194,7 @@ Buffer
 
 **Description**
 
-Returns device specific information based on the supplied identifier as a Unicode string. If the supplied *Buffer* isn’t large enough, or is **NULL**, the method fails with *EFI_BUFFER_TOO_SMALL* and the required size is returned through *BufferSize*. All returned strings are in Unicode format.
+Returns device specific information based on the supplied identifier as a Unicode string. If the supplied *Buffer* isn't large enough, or is **NULL**, the method fails with *EFI_BUFFER_TOO_SMALL* and the required size is returned through *BufferSize*. All returned strings are in Unicode format.
 
 An *Id* of *EfiUsbDeviceInfoUnknown* is treated as an invalid parameter.
 
@@ -3292,7 +3292,7 @@ Returns vendor-id and product-id of the device.
 
 **Related Definitions**
 
-Vendor IDs (VIDs) are 16-bit numbers that represent the device’s vendor company and are assigned and maintained by the USB-IF. Product IDs (PIDs) are 16-bit numbers assigned by each vendor to the device.
+Vendor IDs (VIDs) are 16-bit numbers that represent the device's vendor company and are assigned and maintained by the USB-IF. Product IDs (PIDs) are 16-bit numbers assigned by each vendor to the device.
 
 
 .. _efi-usbfn-io-protocol-aborttransfer:
@@ -4151,7 +4151,7 @@ EfiUsbPolicyZeroLengthTermination
 
   Using  `EFI_USBFN_IO_PROTOCOL.SETENDPOINTPOLICY()`_   to set the EfiUsbPolicyZeroLengthTermination policy is only applicable to USB controller hardware capable of supporting automatic zero length packet termination. When this value is set to **TRUE**, the controller must be configured to handle zero length termination for the specified endpoint. When this value is set to **FALSE**, the controller must be configured to not handle zero length termination for the specified endpoint.
 
-  The USB controller’s default policy must not enable automatic zero length packet termination, even if the hardware is capable of supporting it.
+  The USB controller's default policy must not enable automatic zero length packet termination, even if the hardware is capable of supporting it.
 
 
 .. list-table::

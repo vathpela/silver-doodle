@@ -207,7 +207,7 @@ SubnetMask
  The subnet mask associated with the station address. Not used when *UseDefaultAddress* is *TRUE*.
 
 StationPort
-  The local port number to which this EFI TCPv4 Protocol instance is bound. If the instance doesn’t care the local port number, set *StationPort* to zero to use an ephemeral port.
+  The local port number to which this EFI TCPv4 Protocol instance is bound. If the instance doesn't care the local port number, set *StationPort* to zero to use an ephemeral port.
 
 RemoteAddress
  The remote IP address to which this EFI TCPv4 Protocol instance is connected. If *ActiveFlag* is **FALSE** (i.e., a passive TCPv4 instance), the instance only accepts connections from the *RemoteAddress*. If *ActiveFlag* is **TRUE** the instance is connected to the *RemoteAddress,* i.e., outgoing segments will be sent to this address and only segments from this address will be delivered to the application. When *ActiveFlag* is **FALSE** it can be set to zero and means that incoming connection request from any address will be accepted.
@@ -348,7 +348,7 @@ ControlOption
    * - EFI_SUCCESS
      - The mode data was read.
    * - EFI_NOT_STARTED
-     - No configuration data is available because this instance hasn’t been started.
+     - No configuration data is available because this instance hasn't been started.
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
 
@@ -410,13 +410,13 @@ No other TCPv4 Protocol operation can be executed by this instance until it is c
      - | One or more following conditions are TRUE:
        | • This is NULL.
        | • TcpConfigData
-       |   -\> AccessPoint.StationAddress isn’t a valid unicast IPv4 address when TcpConfigData
+       |   -\> AccessPoint.StationAddress isn't a valid unicast IPv4 address when TcpConfigData
        |   -\> AccessPoint.UseDefaultAddress is FALSE.
        | • TcpConfigData
-       |   -\> AccessPoint.SubnetMask isn’t a valid IPv4 address mask when TcpConfigData
+       |   -\> AccessPoint.SubnetMask isn't a valid IPv4 address mask when TcpConfigData
        |   -\> AccessPoint.UseDefaultAddress is FALSE. The subnet mask must be contiguous.
        | • TcpConfigData
-       |   -\> AccessPoint.RemoteAddress isn’t a valid unicast IPv4 address.
+       |   -\> AccessPoint.RemoteAddress isn't a valid unicast IPv4 address.
        | • TcpConfigData
        |   -\> AccessPoint.RemoteAddress is zero or TcpConfigData
        |   -\> AccessPoint.RemotePort is zero when  TcpConfigData
@@ -478,15 +478,15 @@ GatewayAddress
 
 **Description**
 
-The *Routes()* function adds or deletes a route from the instance’s routing table.
+The *Routes()* function adds or deletes a route from the instance's routing table.
 
-The most specific route is selected by comparing the *SubnetAddress* with the destination IP address’s arithmetical *AND* to the *SubnetMask*.
+The most specific route is selected by comparing the *SubnetAddress* with the destination IP address's arithmetical *AND* to the *SubnetMask*.
 
 The default route is added with both *SubnetAddress* and *SubnetMask* set to 0.0.0.0. The default route matches all destination IP addresses if there is no more specific route.
 
 Direct route is added with *GatewayAddress* set to 0.0.0.0. Packets are sent to the destination host if its address can be found in the Address Resolution Protocol (ARP) cache or it is on the local subnet. If the instance is configured to use default address, a direct route to the local network will be added automatically.
 
-Each TCP instance has its own independent routing table. Instance that uses the default IP address will have a copy of the *EFI_IP4_CONFIG2_PROTOCOL* ’s routing table. The copy will be updated automatically whenever the IP driver reconfigures its instance. As a result, the previous modification to the instance’s local copy will be lost.
+Each TCP instance has its own independent routing table. Instance that uses the default IP address will have a copy of the *EFI_IP4_CONFIG2_PROTOCOL* 's routing table. The copy will be updated automatically whenever the IP driver reconfigures its instance. As a result, the previous modification to the instance's local copy will be lost.
 
 The priority of checking the route table is specific with IP implementation and every IP implementation must comply with RFC 1122.
 
@@ -639,7 +639,7 @@ Status
        | • *ConnectionToken* is **NULL**.
        | • *ConnectionToken*  -> *CompletionToken*. *Event* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
-     - The driver can’t allocate enough resource to initiate the active open.
+     - The driver can't allocate enough resource to initiate the active open.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
 
@@ -703,7 +703,7 @@ NewChildHandle
 
 **Description**
 
-The *Accept()* function initiates an asynchronous accept request to wait for an incoming connection on the passive TCP instance. If a remote peer successfully establishes a connection with this instance, a new TCP instance will be created and its handle will be returned in *ListenToken->NewChildHandle*. The newly created instance is configured by inheriting the passive instance’s configuration and is ready for use upon return. The instance is in the Tcp4StateEstablished state.
+The *Accept()* function initiates an asynchronous accept request to wait for an incoming connection on the passive TCP instance. If a remote peer successfully establishes a connection with this instance, a new TCP instance will be created and its handle will be returned in *ListenToken->NewChildHandle*. The newly created instance is configured by inheriting the passive instance's configuration and is ready for use upon return. The instance is in the Tcp4StateEstablished state.
 
 The *ListenToken->CompletionToken.Event* will be signaled when a new connection is accepted, user aborts the listen or connection is reset.
 
@@ -1170,11 +1170,11 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NOT_STARTED
-     - This instance hasn’t been configured.
+     - This instance hasn't been configured.
    * - EFI_NO_MAPPING
-     - When using the default address, configuration (DHCP, BOOTP, RARP, etc.) hasn’t finished yet.
+     - When using the default address, configuration (DHCP, BOOTP, RARP, etc.) hasn't finished yet.
    * - EFI_NOT_FOUND
-     - The asynchronous I/O request isn’t found in the transmission or receive queue. It has either completed or wasn’t issued by *Transmit()* and *Receive()*.
+     - The asynchronous I/O request isn't found in the transmission or receive queue. It has either completed or wasn't issued by *Transmit()* and *Receive()*.
    * - EFI_UNSUPPORTED
      - The implementation does not support this function.
 
@@ -1428,7 +1428,7 @@ StationAddress
  The local IP address assigned to this TCP instance. The EFI TCPv6 driver will only deliver incoming packets whose destination addresses exactly match the IP address. Set to zero to let the underlying IPv6 driver choose a source address. If not zero it must be one of the configured IP addresses in the underlying IPv6 driver.
 
 StationPort
- The local port number to which this EFI TCPv6 Protocol instance is bound. If the instance doesn’t care the local port number, set StationPort to zero to use an ephemeral port.
+ The local port number to which this EFI TCPv6 Protocol instance is bound. If the instance doesn't care the local port number, set StationPort to zero to use an ephemeral port.
 
 RemoteAddress
  The remote IP address to which this EFI TCPv6 Protocol instance is connected. If *ActiveFlag* is **FALSE** (i.e., a passive TCPv6 instance), the instance only accepts connections from the *RemoteAddress*. If *ActiveFlag* is **TRUE** the instance will connect to the *RemoteAddress,* i.e., outgoing segments will be sent to this address and only segments from this address will be delivered to the application. When *ActiveFlag* is *FALSE,* it can be set to zero and means that incoming connection requests from any address will be accepted.
@@ -1568,7 +1568,7 @@ ControlOption
    * - EFI_SUCCESS
      - The mode data was read.
    * - EFI_NOT_STARTED
-     - No configuration data is available because this instance hasn’t been started.
+     - No configuration data is available because this instance hasn't been started.
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
 
@@ -1630,7 +1630,7 @@ No other TCPv6 Protocol operation except *Poll()* can be executed by this instan
      - | One or more of the following conditions are **TRUE**:
        | • *This* is **NULL**.
        | • *Tcp6Config Data->AccessPoint.StationAddress* is neither zero nor one of the configured IP addresses in the underlying IPv6 driver.
-       | • *Tcp6Confi gData->AccessPoint.RemoteAddress* isn’t a valid unicast IPv6 address.
+       | • *Tcp6Confi gData->AccessPoint.RemoteAddress* isn't a valid unicast IPv6 address.
        | • *Tcp6Confi gData->AccessPoint.RemoteAddress* is zero or *Tcp6Co nfigData->AccessPoint.RemotePort* is zero when *Tcp6Co nfigData->AccessPoint.ActiveFlag* is **TRUE**.
        | • A same access point has been configured in other TCP instance properly.
    * - EFI_ACCESS_DENIED
@@ -1717,7 +1717,7 @@ various asynchronous tokens.
 Status
   The *Status* in the *CompletionToken* will be set to one of the following values if the active open succeeds or an unexpected error happens:
 
-  | **EFI_SUCCESS**: The active open succeeds and the instance’s state is Tcp6StateEstablished.
+  | **EFI_SUCCESS**: The active open succeeds and the instance's state is Tcp6StateEstablished.
 
   | **EFI_CONNECTION_RESET**: The connect fails because the connection is reset either by instance itself or the communication peer.
 
@@ -1761,7 +1761,7 @@ Status
        | • *ConnectionToken* is **NULL**.
        | • *ConnectionToken->CompletionToken.Event* is **NULL**.
    * - EFI_OUT_OF_RESOURCES
-     - The driver can’t allocate enough resource to initiate the active open.
+     - The driver can't allocate enough resource to initiate the active open.
    * - EFI_DEVICE_ERROR
      - An unexpected system or network error occurred.
 
@@ -1828,7 +1828,7 @@ NewChildHandle
 
 **Description**
 
-The *Accept()* function initiates an asynchronous accept request to wait for an incoming connection on the passive TCP instance. If a remote peer successfully establishes a connection with this instance, a new TCP instance will be created and its handle will be returned in *ListenToken->NewChildHandle*. The newly created instance is configured by inheriting the passive instance’s configuration and is ready for use upon return. The new instance is in the *Tcp6StateEstablished* state.
+The *Accept()* function initiates an asynchronous accept request to wait for an incoming connection on the passive TCP instance. If a remote peer successfully establishes a connection with this instance, a new TCP instance will be created and its handle will be returned in *ListenToken->NewChildHandle*. The newly created instance is configured by inheriting the passive instance's configuration and is ready for use upon return. The new instance is in the *Tcp6StateEstablished* state.
 
 The *ListenToken->CompletionToken.Event* will be signaled when a new connection is accepted, user aborts the listen or connection is reset.
 
@@ -2277,9 +2277,9 @@ The *Cancel()* function aborts a pending connection, listen, transmit or receive
    * - EFI_INVALID_PARAMETER
      - *This* is **NULL**.
    * - EFI_NOT_STARTED
-     - This instance hasn’t been configured.
+     - This instance hasn't been configured.
    * - EFI_NOT_FOUND
-     - The asynchronous I/O request isn’t found in the transmission or receive queue. It has either completed or wasn’t issued by *Transmit()* and *Receive()*.
+     - The asynchronous I/O request isn't found in the transmission or receive queue. It has either completed or wasn't issued by *Transmit()* and *Receive()*.
    * - EFI_UNSUPPORTED
      - The implementation does not support this function.
 
@@ -3575,7 +3575,7 @@ IfType
  The interface type of the network interface. See RFC 1700, section "Number Hardware Type".
 
 HwAddressSize
- The size, in bytes, of the network interface’s hardware address.
+ The size, in bytes, of the network interface's hardware address.
 
 HwAddress
  The hardware address for the network interface.
@@ -4065,37 +4065,37 @@ AddressCount
  Number of configured IPv6 addresses on this interface.
 
 AddressList
- List of currently configured IPv6 addresses and corresponding prefix lengths assigned to this interface. It is caller’s responsibility to free this buffer. Type *EFI_IP6_ADDRESS_INFO* is defined below.
+ List of currently configured IPv6 addresses and corresponding prefix lengths assigned to this interface. It is caller's responsibility to free this buffer. Type *EFI_IP6_ADDRESS_INFO* is defined below.
 
 GroupCount
  Number of joined multicast groups. Undefined until *IsConfigured* is **TRUE**.
 
 GroupTable
- List of joined multicast group addresses. It is caller’s responsibility to free this buffer. Undefined until *IsConfigured* is **TRUE**.
+ List of joined multicast group addresses. It is caller's responsibility to free this buffer. Undefined until *IsConfigured* is **TRUE**.
 
 RouteCount
  Number of entries in the routing table. Undefined until *IsConfigured* is **TRUE**.
 
 RouteTable
- Routing table entries. It is caller’s responsibility to free this buffer. Type *EFI_IP6_ROUTE_TABLE* is defined below.
+ Routing table entries. It is caller's responsibility to free this buffer. Type *EFI_IP6_ROUTE_TABLE* is defined below.
 
 NeighborCount
  Number of entries in the neighbor cache. Undefined until *IsConfigured* is **TRUE**.
 
 NeighborCache
- Neighbor cache entries. It is caller’s responsibility to free this buffer. Undefined until *IsConfigured* is **TRUE**. Type *EFI_IP6_NEIGHBOR_CACHE* is defined below.
+ Neighbor cache entries. It is caller's responsibility to free this buffer. Undefined until *IsConfigured* is **TRUE**. Type *EFI_IP6_NEIGHBOR_CACHE* is defined below.
 
 PrefixCount
  Number of entries in the prefix table. Undefined until *IsConfigured* is **TRUE**.
 
 PrefixTable
- On-link Prefix table entries. It is caller’s responsibility to free this buffer. Undefined until *IsConfigured* is **TRUE**. Type *EFI_IP6_ADDRESS_INFO* is defined below.
+ On-link Prefix table entries. It is caller's responsibility to free this buffer. Undefined until *IsConfigured* is **TRUE**. Type *EFI_IP6_ADDRESS_INFO* is defined below.
 
 IcmpTypeCount
  Number of entries in the supported ICMP types list.
 
 IcmpTypeList
- Array of ICMP types and codes that are supported by this EFI IPv6 Protocol driver. It is caller’s responsibility to free this buffer. Type *EFI_IP6_ICMP_TYPE* is defined below.
+ Array of ICMP types and codes that are supported by this EFI IPv6 Protocol driver. It is caller's responsibility to free this buffer. Type *EFI_IP6_ICMP_TYPE* is defined below.
 
 
 .. code-block::
@@ -4119,7 +4119,7 @@ IcmpTypeList
 
 
 DefaultProtocol
- For the IPv6 packet to send and receive, this is the default value of the ‘Next Header’ field in the last IPv6 extension header or in the IPv6 header if there are no extension headers. Ignored when *AcceptPromiscuous* is **TRUE**. An updated list of protocol numbers can be found at "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "IANA Assigned Internet Protocol Numbers". The following values are illegal: 0 (IPv6 Hop-by-Hop Option), 1(ICMP), 2(IGMP), 41(IPv6), 43(Routing Header for IPv6), 44(Fragment Header for IPv6), 59(No Next Header for IPv6), 60(Destination Options for IPv6), 124(ISIS over IPv4).
+ For the IPv6 packet to send and receive, this is the default value of the 'Next Header' field in the last IPv6 extension header or in the IPv6 header if there are no extension headers. Ignored when *AcceptPromiscuous* is **TRUE**. An updated list of protocol numbers can be found at "Links to UEFI-Related Documents" ( *http://uefi.org/uefi)* under the heading "IANA Assigned Internet Protocol Numbers". The following values are illegal: 0 (IPv6 Hop-by-Hop Option), 1(ICMP), 2(IGMP), 41(IPv6), 43(Routing Header for IPv6), 44(Fragment Header for IPv6), 59(No Next Header for IPv6), 60(Destination Options for IPv6), 124(ISIS over IPv4).
 
 AcceptAnyProtocol
  Set to **TRUE** to receive all IPv6 packets that get through the receive filters. Set to **FALSE** to receive only the *DefaultProtocol* IPv6 packets that get through the receive filters. Ignored when *AcceptPromiscuous* is **TRUE**.
@@ -4415,7 +4415,7 @@ If operational parameters are reset or changed, any pending transmit and receive
      - An unexpected system or network error occurred. The EFI IPv6 Protocol driver instance is not opened.
    * - EFI_UNSUPPORTED
      - | Default protocol specified through
-       | *Ip6ConfigData.DefaulProtocol* isn’t supported.
+       | *Ip6ConfigData.DefaulProtocol* isn't supported.
 
 
 .. _efi-ip6-protocol-groups:
@@ -4456,7 +4456,7 @@ GroupAddress
 
 **Description**
 
-The *Groups()* function is used to join and leave multicast group sessions. Joining a group will enable reception of matching multicast packets. Leaving a group will disable reception of matching multicast packets. Source-Specific Multicast isn’t required to be supported.
+The *Groups()* function is used to join and leave multicast group sessions. Joining a group will enable reception of matching multicast packets. Leaving a group will disable reception of matching multicast packets. Source-Specific Multicast isn't required to be supported.
 
 If *JoinFlag* is **FALSE** and *GroupAddress* is **NULL,** all joined groups will be left.
 
@@ -5285,7 +5285,7 @@ IfType
  The interface type of the network interface. See RFC 3232, section "Number Hardware Type".
 
 HwAddressSize
- The size, in bytes, of the network interface’s hardware address.
+ The size, in bytes, of the network interface's hardware address.
 
 HwAddress
  The hardware address for the network interface.
@@ -6116,7 +6116,7 @@ SpdSelector
  Link to one SPD entry.
 
 ManualSet
- Indication of whether it’s manually set or negotiated automatically. If *ManualSet* is *FALSE,* the corresponding SA entry is inserted through IKE protocol negotiation.
+ Indication of whether it's manually set or negotiated automatically. If *ManualSet* is *FALSE,* the corresponding SA entry is inserted through IKE protocol negotiation.
 
  .. code-block::
 
@@ -6851,7 +6851,7 @@ OptionsBuffer
 
  #. in tunnel mode and the traffic direction is outbound, it will be set to *NULL,* and that means this contents was wrapped after inner header and should not be concatenated after tunnel header again;
  #. in transport mode and the traffic direction is inbound, if there are IP options (extension headers) protected by IPsec, IPsec will concatenate the those options after the input options (extension headers);
- #. on other situations, the output of contents of *OptionsBuffer* might be same with input’s. The caller should take the responsibility to free the buffer both on input and on output.
+ #. on other situations, the output of contents of *OptionsBuffer* might be same with input's. The caller should take the responsibility to free the buffer both on input and on output.
 
 OptionsLength
  On input, the input length of the options buffer. On output, the output length of the options buffer.
@@ -7976,7 +7976,7 @@ TLS connection end is to define TLS session as client or as server.
    #define EFI_TLS_VERIFY_CLIENT_ONCE           0x4
 
 
-The consumer needs to use either *EFI_TLS_VERIFY_NONE* or *EFI_TLS_VERIFY_PEER*. *EFI_TLS_VERIFY_FAIL_IF_NO_PEER_CERT* and *EFI_TLS_VERIFY_CLIENT_ONCE* can be ORed with *EFI_TLS_VERIFY_PEER*. *EFI_TLS_VERIFY_FAIL_IF_NO_PEER_CERT* is only meaningful in the server mode, which means the TLS session will fail if the client certificate is absent. *EFI_TLS_VERIFY_CLIENT_ONCE* means the TLS session only verifies the client once, and doesn’t request a certificate during re-negotiation.
+The consumer needs to use either *EFI_TLS_VERIFY_NONE* or *EFI_TLS_VERIFY_PEER*. *EFI_TLS_VERIFY_FAIL_IF_NO_PEER_CERT* and *EFI_TLS_VERIFY_CLIENT_ONCE* can be ORed with *EFI_TLS_VERIFY_PEER*. *EFI_TLS_VERIFY_FAIL_IF_NO_PEER_CERT* is only meaningful in the server mode, which means the TLS session will fail if the client certificate is absent. *EFI_TLS_VERIFY_CLIENT_ONCE* means the TLS session only verifies the client once, and doesn't request a certificate during re-negotiation.
 
 
 .. code-block::

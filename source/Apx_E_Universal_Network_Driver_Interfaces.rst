@@ -267,7 +267,7 @@ The !PXE structure for S/W UNDI can be loaded into system memory from one of thr
      - **Description**
    * - **Signature**
      - **"!PXE"**
-     - !PXE structure signature. This field is used to locate an UNDI hardware or software interface in system memory (or I/O) space. ‘!’ is in the first (lowest address) byte, ‘P’ is in the second byte, ‘X’ in the third and ‘E’ in the last. This field must be aligned on a 16-byte boundary (the last address byte must be zero).
+     - !PXE structure signature. This field is used to locate an UNDI hardware or software interface in system memory (or I/O) space. '!' is in the first (lowest address) byte, 'P' is in the second byte, 'X' in the third and 'E' in the last. This field must be aligned on a 16-byte boundary (the last address byte must be zero).
    * - **Len**
      - **Varies**
      - | Number of !PXE structure bytes to checksum.
@@ -426,7 +426,7 @@ will return an error. The StatCode and StatFlags fields must
 always be initialized to zero or the UNDI will return an error.
 All reserved fields (and bit fields) must be initialized to zero
 or the UNDI will return an error.
-Basically, the rule is: Do it right, or don’t do it at all.
+Basically, the rule is: Do it right, or don't do it at all.
 
 
 .. figure:: Images/Universal_Network_Driver_Interfaces-5.png

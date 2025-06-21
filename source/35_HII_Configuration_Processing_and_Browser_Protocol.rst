@@ -9,7 +9,7 @@ HII Configuration Processing and Browser Protocol
 Introduction
 ------------
 
-This section describes the data and APIs used to manage the system’s configuration: the actual data that describes the knobs and settings.
+This section describes the data and APIs used to manage the system's configuration: the actual data that describes the knobs and settings.
 
 
 .. _common-configuration-data-format-hii-configuration-processing-and-browser-protocol:
@@ -17,7 +17,7 @@ This section describes the data and APIs used to manage the system’s configura
 Common Configuration Data Format
 ################################
 
-The configuration data is stored as name / value string pairs. As in e.g. HTML, the name and value are separated by ‘=’ and the pairs are separated one from the next by ‘&’. The configuration data structures are thus variable length UNICODE (UCS-2) strings.
+The configuration data is stored as name / value string pairs. As in e.g. HTML, the name and value are separated by '=' and the pairs are separated one from the next by '&'. The configuration data structures are thus variable length UNICODE (UCS-2) strings.
 
 Certain names and values have limitations on their syntax to manage routing and to enable extended support for common storage mechanisms.
 
@@ -40,10 +40,10 @@ Configuration Strings
 ---------------------
 
 The configuration strings follow the same general format as HTTP
-argument strings, which is to say ‘&’ separated name / value
-pairs. The name and value are separated by ‘=’. The strings are a
+argument strings, which is to say '&' separated name / value
+pairs. The name and value are separated by '='. The strings are a
 subset of full HTML argument strings and do not require quoting,
-the ‘%’ character sequences used to insert spaces, ampersands,
+the '%' character sequences used to insert spaces, ampersands,
 equal signs, and the like into HTTP argument strings.
 
 .. _string-syntax-hii-configuration-processing-and-browser-protocol:
@@ -53,9 +53,9 @@ String Syntax
 
 Assumptions are typical for BNF with the following extensions
 
-Characters in single quotes, e.g. ‘a’, indicate terminals.
+Characters in single quotes, e.g. 'a', indicate terminals.
 
-Square brackets immediately followed by a number n indicate that the contents are to be repeated n times, so [‘a’]4 would be "aaaa".
+Square brackets immediately followed by a number n indicate that the contents are to be repeated n times, so ['a']4 would be "aaaa".
 
 An italicized non-terminal, e. g. <All Printable ASCII Characters> is used to indicate a set of terminals whose definition is outside the scope of this document.
 
@@ -69,13 +69,13 @@ $$$$$$$$$$$
 
 .. code-block::
 
-   <Dec19> ::= ‘1’ | ‘2’ |... | ‘9’
-   <DecCh> ::= ‘0’ | <Dec19>
-   <HexAf> ::= ‘a’ | ‘b’ | ‘c’ | ‘d’ | ‘e’ | ‘f’
+   <Dec19> ::= '1' | '2' |... | '9'
+   <DecCh> ::= '0' | <Dec19>
+   <HexAf> ::= 'a' | 'b' | 'c' | 'd' | 'e' | 'f'
    <Hex1f> ::= <Dec19> | <HexAf>
    <HexCh> ::= <DecCh> | <HexAf>
    <Number> ::= <HexCh>+
-   <Alpha> ::= ‘a’ |... | ‘z’ | ‘A’ |... | ‘Z’
+   <Alpha> ::= 'a' |... | 'z' | 'A' |... | 'Z'
 
 
 .. _types:
@@ -101,13 +101,13 @@ $$$$$$$$$$$$$$$$
 
 .. code-block::
 
-   <GuidHdr> ::= ‘GUID=’<Guid>
-   <NameHdr> ::= ‘NAME=’<String>
-   <PathHdr> ::= ‘PATH=’<UEFI binary Device Path represented as
+   <GuidHdr> ::= 'GUID='<Guid>
+   <NameHdr> ::= 'NAME='<String>
+   <PathHdr> ::= 'PATH='<UEFI binary Device Path represented as
    hex number>
-   <DescHdr> ::= ‘ALTCFG=’<AltCfgId>
-   <ConfigHdr> ::= <GuidHdr>’&’<NameHdr>’&’<PathHdr>
-   <AltConfigHdr> ::= <ConfigHdr> ‘&’<DescHdr>
+   <DescHdr> ::= 'ALTCFG='<AltCfgId>
+   <ConfigHdr> ::= <GuidHdr>'&'<NameHdr>'&'<PathHdr>
+   <AltConfigHdr> ::= <ConfigHdr> '&'<DescHdr>
 
 .. _body-elements:
 
@@ -117,11 +117,11 @@ $$$$$$$$$$$$$
 .. code-block::
 
    <ConfigBody> ::= <ConfigElement>*
-   <ConfigElement> ::= ‘&’<BlockConfig> | ‘&’<NvConfig>
-   <BlockName> ::= ‘OFFSET=’<Number>’&WIDTH=’<Number>
-   <BlockConfig> ::= <BlockName>’&VALUE=’<Number>
-   <RequestElement> ::= ‘&’<BlockName> | ‘&’<Label>
-   <NvConfig> ::= <Label>’=’<String> | <Label>’=’<Number>
+   <ConfigElement> ::= '&'<BlockConfig> | '&'<NvConfig>
+   <BlockName> ::= 'OFFSET='<Number>'&WIDTH='<Number>
+   <BlockConfig> ::= <BlockName>'&VALUE='<Number>
+   <RequestElement> ::= '&'<BlockName> | '&'<Label>
+   <NvConfig> ::= <Label>'='<String> | <Label>'='<Number>
 
 .. _configuration-strings-1:
 
@@ -131,12 +131,12 @@ $$$$$$$$$$$$$$$$$$$$$
 .. code-block::
 
    <ConfigRequest> ::= <ConfigHdr><RequestElement>*
-   <MultiConfigRequest> ::= <ConfigRequest>[‘&’ <ConfigRequest>]*
+   <MultiConfigRequest> ::= <ConfigRequest>['&' <ConfigRequest>]*
    <ConfigResp> ::= <ConfigHdr><ConfigBody>
    <AltResp> ::= <AltConfigHdr><ConfigBody>
-   <ConfigAltResp> ::= <ConfigResp> [‘&’ <AltResp>]*
-   <MultiConfigAltResp> ::= <ConfigAltResp> [‘&’ <ConfigAltResp>]*
-   <MultiConfigResp> ::= <ConfigResp> [‘&’<ConfigResp>]*
+   <ConfigAltResp> ::= <ConfigResp> ['&' <AltResp>]*
+   <MultiConfigAltResp> ::= <ConfigAltResp> ['&' <ConfigAltResp>]*
+   <MultiConfigResp> ::= <ConfigResp> ['&'<ConfigResp>]*
 
 
 **Notes:**
@@ -157,7 +157,7 @@ The *<ConfigRequest>* provides a mechanism to request the current configuration 
 
 The *<AltCfgId>* is the identifier of a configuration declared in the corresponding IFR.
 
-The name ‘GUID’ is also used to separate *<String>* or *<ConfigRequest>* elements in the equivalent *Multi* version. That is:
+The name 'GUID' is also used to separate *<String>* or *<ConfigRequest>* elements in the equivalent *Multi* version. That is:
 
 .. code-block::
 
@@ -185,33 +185,33 @@ $$$$$$$$$$$$$$$
 
 .. code-block::
 
-   <NameSpaceId>        ::=‘NAMESPACE=’<String>’&’
-   <Keyword>            ::=‘KEYWORD=’<String>[‘:’<DecCh>(1/4)]
-   <DataFilter>         ::=‘Buffer’|‘Numeric’[‘:1’|‘:2’|‘:4’|‘:8’]
-                            |‘String’|‘Boolean’|‘Date’|’Time’
-   <UsageFilter>        ::=‘ReadOnly’|‘ReadWrite’
+   <NameSpaceId>        ::='NAMESPACE='<String>'&'
+   <Keyword>            ::='KEYWORD='<String>[':'<DecCh>(1/4)]
+   <DataFilter>         ::='Buffer'|'Numeric'[':1'|':2'|':4'|':8']
+                            |'String'|'Boolean'|'Date'|'Time'
+   <UsageFilter>        ::='ReadOnly'|'ReadWrite'
    <Filter>             ::=<UsageFilter>|<DataFilter>|<UsageFilter>
-                           ’&’<DataFilter>
-   <ValueRange>         ::=‘&MAX=’<Number>‘&MIN=’<Number>[’&STEP=’<Number>]
-   <ValueOption>        ::=‘&OPTIONVALUE=’<Number>’&OPTIONSTRING=’<String>
-                            [‘&VALUETYPE=‘Numeric’[':1’|‘:2’|‘:4’|‘:8’]]
+                           '&'<DataFilter>
+   <ValueRange>         ::='&MAX='<Number>'&MIN='<Number>['&STEP='<Number>]
+   <ValueOption>        ::='&OPTIONVALUE='<Number>'&OPTIONSTRING='<String>
+                            ['&VALUETYPE='Numeric'[':1'|':2'|':4'|':8']]
    <ValueAttribute>      ::=[<ValueRange>][<ValueOption>*]
-   <Default>             ::=[‘&STANDARDDEFAULT=’<Number>]
-                            [‘&MFGDEFAULT=’<Number>]
-                            [‘&SAFEDEFAULT=’<Number>]
-   <Display>             ::=’&DISPLAYNAME=’<String>
-   <DataType>            ::=‘&DATATYPE=’<DataFilter>
-   <KeywordInfoFilter>   ::=‘All’|[‘DataType’][‘ValueAttribute’][‘Default’]
-                            [’DisplayName’]
-   <Boolean>             ::=’True’|’False’
-   <KeywordInfoRequest>  ::=’KEYWORDINFO=’<KeywordInfoFilter>
+   <Default>             ::=['&STANDARDDEFAULT='<Number>]
+                            ['&MFGDEFAULT='<Number>]
+                            ['&SAFEDEFAULT='<Number>]
+   <Display>             ::='&DISPLAYNAME='<String>
+   <DataType>            ::='&DATATYPE='<DataFilter>
+   <KeywordInfoFilter>   ::='All'|['DataType']['ValueAttribute']['Default']
+                            ['DisplayName']
+   <Boolean>             ::='True'|'False'
+   <KeywordInfoRequest>  ::='KEYWORDINFO='<KeywordInfoFilter>
    <KeywordInfoResp>     ::=[<DataType>][<ValueAttribute>][<Default>][<Display>]
-   <KeywordRequest>      ::=[<PathHdr>’&’]<Keyword>
-                            [’&’<KeywordInfoRequest>][’&’<Filter>]
-   <KeywordResp>         ::=<NameSpaceId><PathHdr>’&’<Keyword>’&VALUE=’<Number>
-                            [‘&READONLY’][<KeywordInfoResp>]
-   <MultiKeywordRequest> ::=<KeywordRequest>[‘&’<KeywordRequest>] *
-   <MultiKeywordResp>    ::=<KeywordResp>[‘&’<KeywordResp>] *
+   <KeywordRequest>      ::=[<PathHdr>'&']<Keyword>
+                            ['&'<KeywordInfoRequest>]['&'<Filter>]
+   <KeywordResp>         ::=<NameSpaceId><PathHdr>'&'<Keyword>'&VALUE='<Number>
+                            ['&READONLY'][<KeywordInfoResp>]
+   <MultiKeywordRequest> ::=<KeywordRequest>['&'<KeywordRequest>] *
+   <MultiKeywordResp>    ::=<KeywordResp>['&'<KeywordResp>] *
 
 **NOTE**: *For Keyword definitions, see the UEFI Configuration Namespace Registry document on* http://uefi.org/uefi.
 
@@ -248,7 +248,7 @@ $$$$$$$$$$$$$$$
 
 The  *<NameSpaceId>* element is equivalent to the platform configuration language being used for the keyword definition*.
 
-The *<Keyword>* element uses the ‘KEYWORD=’ name to designate that immediately following the reserved name is a string value associated with a configuration namespace keyword as defined in the Configuration NameSpace Registry document ( *http://uefi.org/uefi* ).
+The *<Keyword>* element uses the 'KEYWORD=' name to designate that immediately following the reserved name is a string value associated with a configuration namespace keyword as defined in the Configuration NameSpace Registry document ( *http://uefi.org/uefi* ).
 
 Typically, when a Keyword is defined, the value is a solitary string such as "BIOSVendor". However, when certain Keywords are intended to represent a setting that may have multiple instances (e.g. ChipsetSATAPortEnable), that is when a ":<DecCh>(1/4)" suffix will be appended to the keyword definition. In that case, we might see something like: "ChipsetSATAPortEnable:5" if a particular platform had at least five SATA ports and one of the questions was represented by the aforementioned string. It would also be reasonable to expect that there might also be a "ChipsetSATAPortEnable:1" and a ":2", ":3" etc.
 
@@ -256,11 +256,11 @@ If the *<PathHdr>* element within *<KeywordRequest>* is omitted, then all instan
 
 If the Keyboard Handler protocol knows or detects that a particular Keyword is read-only, then the *<KeywordResp>* must include the "&READONLY" tag.
 
-The *<DataFilter>* element specifies the optional filter based on data type to use when a request is made. If no filtering is desired, then this element must be omitted from the *<KeywordRequest>*. Filtering is not guaranteed to work on any platform configuration language that isn’t defined in the UEFI Configuration Namespace Document.
+The *<DataFilter>* element specifies the optional filter based on data type to use when a request is made. If no filtering is desired, then this element must be omitted from the *<KeywordRequest>*. Filtering is not guaranteed to work on any platform configuration language that isn't defined in the UEFI Configuration Namespace Document.
 
 **DataFilter.Buffer**
 
-HII questions with *EFI_IFR_TYPE_BUFFER* type are treated as this type. This is most commonly represented in ‘C’ as a VOID type, or as a more complex type. Other than the *EFI_IFR_TYPE_BOOLEAN* and *EFI_IFR_TYPE_NUM_x* data types, all of the HII configuration data types are treated as a sequence of data.
+HII questions with *EFI_IFR_TYPE_BUFFER* type are treated as this type. This is most commonly represented in 'C' as a VOID type, or as a more complex type. Other than the *EFI_IFR_TYPE_BOOLEAN* and *EFI_IFR_TYPE_NUM_x* data types, all of the HII configuration data types are treated as a sequence of data.
 
 **DataFilter.Numeric**
 
@@ -292,9 +292,9 @@ The data for the keyword cannot be changed. It is intended solely for informatio
 
 The data for the keyword can be changed.
 
-The *<KeywordInfoRequest>* element allows the callers to request some additional information of the keyword to be returned. *<KeywordInfoRequest>* element is used when user doesn’t know the information about the keyword and wants to get more information about this keyword. When <KeywordInfoRequest> element is specified with *<KeywordRequest>,* the *<KeywordInfoResp>* element will be specified with *<KeywordResp>* to return the info requested by *<KeywordInfoRequest>*.
+The *<KeywordInfoRequest>* element allows the callers to request some additional information of the keyword to be returned. *<KeywordInfoRequest>* element is used when user doesn't know the information about the keyword and wants to get more information about this keyword. When <KeywordInfoRequest> element is specified with *<KeywordRequest>,* the *<KeywordInfoResp>* element will be specified with *<KeywordResp>* to return the info requested by *<KeywordInfoRequest>*.
 
-The *<KeywordInfoFilter>* element is used to specify the additional information that caller wants to know about the keyword. Caller can specify any type of additional information he/she wants to know. When ‘All’ is specified, means all the supported information need to be returned.
+The *<KeywordInfoFilter>* element is used to specify the additional information that caller wants to know about the keyword. Caller can specify any type of additional information he/she wants to know. When 'All' is specified, means all the supported information need to be returned.
 
 The *<DataType>* element specifies the data type of a keyword, can refer to <DataFilter> for the detailed info the data types.
 
@@ -306,7 +306,7 @@ The *<ValueAttribute>* element specifies the value attribute of a keyword. Such 
 
 For *EFI_IFR_ORDERED_LIST_OP,* it specifies all values and the string representation of the values. The keyword value can be the permutation and combination of these values. And for *EFI_IFR_ORDERED_LIST_OP,* its data type is Buffer, so can return the value type in a <ValueOption> to indicate the data stored in the Buffer is numeric as a one, two, four, or eight-byte wide.
 
-The *<Default>* element specifies the default value of a keyword. Only the three standard defaults stores are supported including the standard defaults, the manufacturing defaults and the Safe defaults. If the keyword doesn’t have any type of defaults, then there is no default info returned. And if the keyword only has the standard default, then only the standard default information will be returned.
+The *<Default>* element specifies the default value of a keyword. Only the three standard defaults stores are supported including the standard defaults, the manufacturing defaults and the Safe defaults. If the keyword doesn't have any type of defaults, then there is no default info returned. And if the keyword only has the standard default, then only the standard default information will be returned.
 
 The *<Display>* element specifies the displayed prompt string of this keyword in the UI page.
 
@@ -372,13 +372,13 @@ There are six string types. As can be seen from the BNF, the syntax of all is qu
 
 *<ConfigAltResp>* : A string in this format is returned by the driver in response to a request to fill in a *<ConfigRequest>* string. The string consists of the current configuration followed by possibly several alternative configurations. The alternative configurations have the *ALTCFG* name / value pair in addition to the usual *GUID,* *NAME,* and *PATH* entries in the routing prefix. The *ALTCFG* value is a Default ID which is used to describe the alternative default configuration.
 
-*<ConfigResp>* : A sting in this format is handed by the HII to the driver to cause the driver to change its configuration. It consists of routing information and name / value pairs which correspond to the questions in the driver’s IFR. Only *<ConfigResp>* strings which refer to a driver in question may be handed to that driver. The driver shall reject all others.
+*<ConfigResp>* : A sting in this format is handed by the HII to the driver to cause the driver to change its configuration. It consists of routing information and name / value pairs which correspond to the questions in the driver's IFR. Only *<ConfigResp>* strings which refer to a driver in question may be handed to that driver. The driver shall reject all others.
 
-*<MultiConfigRequest>* : A string in this format is handed to HII by an external application in order to request the current an alternate configurations of the system’s drivers. The format of this string is a series of *<ConfigRequest>* strings separated by ampersands. The HII's job is to separate the requests and hand them off to the appropriate drivers (as indicated by the routing headers).
+*<MultiConfigRequest>* : A string in this format is handed to HII by an external application in order to request the current an alternate configurations of the system's drivers. The format of this string is a series of *<ConfigRequest>* strings separated by ampersands. The HII's job is to separate the requests and hand them off to the appropriate drivers (as indicated by the routing headers).
 
-*<MultiConfigAltResp>* : A string in this format is handed back to an external application which has requested the current and alternate configurations of the system’s drivers. The format of this string is a series of *<ConfigAltResp>* strings separated by ampersands. The HII creates this string by concatenating the current and alternate configuration strings provided by each driver.
+*<MultiConfigAltResp>* : A string in this format is handed back to an external application which has requested the current and alternate configurations of the system's drivers. The format of this string is a series of *<ConfigAltResp>* strings separated by ampersands. The HII creates this string by concatenating the current and alternate configuration strings provided by each driver.
 
-*<MultiConfigResp>* : A string in this format is handed to the HII in order to update the system’s configuration. Analogous to the other "Multi" string formats, its syntax is a series of ampersand separated *<ConfigResp>* strings. Upon receipt, the HII routes the *<ConfigResp>* strings to the corresponding drivers.
+*<MultiConfigResp>* : A string in this format is handed to the HII in order to update the system's configuration. Analogous to the other "Multi" string formats, its syntax is a series of ampersand separated *<ConfigResp>* strings. Upon receipt, the HII routes the *<ConfigResp>* strings to the corresponding drivers.
 
 
 .. _efi-configuration-keyword-handler-protocol-hii-configuration-processing-and-browser-protocol:
@@ -470,7 +470,7 @@ KeywordString
   A null-terminated string in *<MultiKeywordResp>* format.
 
 Progress
-  On return, points to a character in the *KeywordString*. Points to the string’s NULL terminator if the request was successful. Points to the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful.
+  On return, points to a character in the *KeywordString*. Points to the string's NULL terminator if the request was successful. Points to the most recent '&' before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful.
 
 ProgressErr
   If during the processing of the *KeywordString* there was a failure, this parameter gives additional information about the possible source of the problem. The various errors are defined in "Related Definitions" below.
@@ -579,7 +579,7 @@ KeywordString
   A null-terminated string in *<MultiKeywordRequest>* format. If a NULL is passed in the *KeywordString* field, all of the known keywords in the system for the *NameSpaceId* specified are returned in the Results field.
 
 Progress
-  On return, points to a character in the *KeywordString*. Points to the string’s NULL terminator if the request was successful. Points to the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful.
+  On return, points to a character in the *KeywordString*. Points to the string's NULL terminator if the request was successful. Points to the most recent '&' before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful.
 
 ProgressErr
   If during the processing of the *KeywordString* there was a failure, this parameter gives additional information about the possible source of the problem. See the definitions in *SetData()* for valid value definitions.
@@ -708,7 +708,7 @@ Request
   A null-terminated string in *<MultiConfigRequest>* format.
 
 Progress
-  On return, points to a character in the Request string. Points to the string’s null terminator if request was successful. Points to the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful
+  On return, points to a character in the Request string. Points to the string's null terminator if request was successful. Points to the most recent '&' before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful
 
 Results
   A null-terminated string in *<MultiConfigAltResp>* format which has all values filled in for the names in the *Request* string.
@@ -750,7 +750,7 @@ A result might be:
    * - EFI_OUT_OF_RESOURCES
      - Not enough memory to store the parts of the results that must be stored awaiting possible future protocols.
    * - EFI_NOT_FOUND
-     - Routing data doesn’t match any known driver. Progress set to the "G" in "GUID" of the routing header that doesn’t match. Note: There is no requirement that all routing data be validated before any configuration extraction.
+     - Routing data doesn't match any known driver. Progress set to the "G" in "GUID" of the routing header that doesn't match. Note: There is no requirement that all routing data be validated before any configuration extraction.
    * - EFI_INVALID_PARAMETER
      - Illegal syntax. Progress set to most recent "&" before the error or the beginning of the string.
    * - EFI_INVALID_PARAMETER
@@ -844,7 +844,7 @@ Configuration
   A null-terminated string in *<MultiConfigResp>* format.
 
 Progress
-  A pointer to a string filled in with the offset of the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) or the terminating NULL if all was successful.
+  A pointer to a string filled in with the offset of the most recent '&' before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) or the terminating NULL if all was successful.
 
 
 **Description**
@@ -908,7 +908,7 @@ ConfigRequest
   A null-terminated string in *<ConfigRequest>* format.
 
 Block
-  Array of bytes defining the block’s configuration.
+  Array of bytes defining the block's configuration.
 
 BlockSize
   Length in bytes of *Block*.
@@ -917,7 +917,7 @@ Config
   Filled-in configuration string. String allocated by the function. Returned only if call is successful. The null-terminated string will be in *<ConfigResp>* format
 
 Progress
-  A pointer to a string filled in with the offset of the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) or the terminating NULL if all was successful.
+  A pointer to a string filled in with the offset of the most recent '&' before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) or the terminating NULL if all was successful.
 
 
 **Description**
@@ -944,7 +944,7 @@ The call fails if, for any (offset, width) pair in *ConfigRequest,* offset+value
    * - EFI_DEVICE_ERROR
      - Block not large enough. *Progress* undefined.
    * - EFI_INVALID_PARAMETER
-     - Encountered non <BlockName> formatted string. Block is left updated and Progress points at the ‘&’ preceding the first non-<BlockName>.
+     - Encountered non <BlockName> formatted string. Block is left updated and Progress points at the '&' preceding the first non-<BlockName>.
 
 
 .. _efi-hii-config-routing-protocol-configtoblock-hii-configuration-processing-and-browser-protocol:
@@ -988,7 +988,7 @@ BlockSize
  The length of the *Block* in units of UINT8. On input, this is the size of the *Block*. On output, if successful, contains the largest index of the modified byte in the *Block,* or the required buffer size if the *Block* is not large enough.
 
 Progress
-  On return, points to an element of the *ConfigResp* string filled in with the offset of the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) or the terminating NULL if all was successful.
+  On return, points to an element of the *ConfigResp* string filled in with the offset of the most recent '&' before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) or the terminating NULL if all was successful.
 
 
 **Description**
@@ -1033,7 +1033,7 @@ The results are
    * - EFI_BUFFER_TOO_SMALL
      - Block not large enough. *Progress* undefined. *BlockSize* is updated with the required buffer size.
    * - EFI_INVALID_PARAMETER
-     - Encountered non <BlockName> formatted name / value pair. *Block* is left updated and *Progress* points at the ‘&’ preceding the first non-<BlockName>.
+     - Encountered non <BlockName> formatted name / value pair. *Block* is left updated and *Progress* points at the '&' preceding the first non-<BlockName>.
 
 
 .. _efi-hii-config-routing-protocol-getaltcfg-hii-configuration-processing-and-browser-protocol:
@@ -1218,7 +1218,7 @@ Request
   If a **NULL** is passed in for the *Request* field, all of the settings being abstracted by this function will be returned in the *Results* field. In addition, if a *ConfigHdr* is passed in with no request elements, all of the settings being abstracted for that particular *ConfigHdr* reference will be returned in the *Results* Field.
 
 Progress
-  On return, points to a character in the *Request* string. Points to the string’s null terminator if request was successful. Points to the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful
+  On return, points to a character in the *Request* string. Points to the string's null terminator if request was successful. Points to the most recent '&' before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) if the request was not successful
 
 Results
   A null-terminated string in *<MultiConfigAltResp>* format which has all values filled in for the names in the *Request* string. String to be allocated by the called function.
@@ -1334,7 +1334,7 @@ Configuration
   A null-terminated string in *<ConfigResp>* format.
 
 Progress
-  A pointer to a string filled in with the offset of the most recent ‘&’ before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) or the terminating NULL if all was successful.
+  A pointer to a string filled in with the offset of the most recent '&' before the first failing name / value pair (or the beginning of the string if the failure is in the first name / value pair) or the terminating NULL if all was successful.
 
 
 **Description**
@@ -1846,7 +1846,7 @@ EFI_HII_POPUP_PROTOCOL
 
 This protocol provides services to display a popup window.
 
-The protocol is typically produced by the forms browser and consumed by a driver’s callback handler.
+The protocol is typically produced by the forms browser and consumed by a driver's callback handler.
 
 
 **GUID**

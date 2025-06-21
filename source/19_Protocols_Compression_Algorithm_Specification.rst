@@ -328,7 +328,7 @@ The String Info Log is implemented as a set of search trees. These search trees 
    String Info Log Search Tree
 
 
-There are three types of nodes in a search tree: the root node, internal nodes, and leaves. The root node has a "character" attribute, which represents the starting character of a string. Each edge also has a "character" attribute, which represents the next character in the string. Each internal node has a "level" attribute, which indicates the character on any edge that leads to its child nodes is the "level + 1"th character in the string. Each internal node or leaf has a "position" attribute that indicates the string’s starting position in the source data.
+There are three types of nodes in a search tree: the root node, internal nodes, and leaves. The root node has a "character" attribute, which represents the starting character of a string. Each edge also has a "character" attribute, which represents the next character in the string. Each internal node has a "level" attribute, which indicates the character on any edge that leads to its child nodes is the "level + 1"th character in the string. Each internal node or leaf has a "position" attribute that indicates the string's starting position in the source data.
 
 To speed up the tree searching, a hash function is used. Given the parent node and the edge-character, the hash function will quickly find the expected child node.
 
@@ -390,7 +390,7 @@ String info needs to be added to the String Info Log for each position in the so
 Deleting String Info
 $$$$$$$$$$$$$$$$$$$$
 
-The String Info Log will grow as more and more string information is logged. The size of the String Info Log must be limited, so outdated information must be removed on a regular basis. A sliding window is maintained behind the current position, and the searches are always limited within the range of the sliding window. Each time the current position is advanced, outdated string information that falls outside the sliding window should be removed from the tree. The search for outdated string information is simplified by always updating the nodes’ "position" attribute when searching for matching strings.
+The String Info Log will grow as more and more string information is logged. The size of the String Info Log must be limited, so outdated information must be removed on a regular basis. A sliding window is maintained behind the current position, and the searches are always limited within the range of the sliding window. Each time the current position is advanced, outdated string information that falls outside the sliding window should be removed from the tree. The search for outdated string information is simplified by always updating the nodes' "position" attribute when searching for matching strings.
 
 
 .. _huffman-code-generation:
@@ -414,7 +414,7 @@ The Huffman code generation process can be divided into three steps. These are t
 Huffman Tree Generation
 $$$$$$$$$$$$$$$$$$$$$$$
 
-This process generates a typical Huffman tree. First, the frequency of each symbol is counted, and a list of nodes is generated with each node containing a symbol and the symbol’s frequency. The two nodes with the lowest frequency values are merged into a single node. This new node becomes the parent node of the two nodes that are merged. The frequency value of this new parent node is the sum of the two child nodes’ frequency values. The node list is updated to include the new parent node but exclude the two child nodes that are merged. This process is repeated until there is a single node remaining that is the root of the generated tree.
+This process generates a typical Huffman tree. First, the frequency of each symbol is counted, and a list of nodes is generated with each node containing a symbol and the symbol's frequency. The two nodes with the lowest frequency values are merged into a single node. This new node becomes the parent node of the two nodes that are merged. The frequency value of this new parent node is the sum of the two child nodes' frequency values. The node list is updated to include the new parent node but exclude the two child nodes that are merged. This process is repeated until there is a single node remaining that is the root of the generated tree.
 
 
 .. _code-length-adjustment:
@@ -552,10 +552,10 @@ Provides a decompression service.
 **Parameters**
 
 GetInfo
-  Given the compressed source buffer, this function retrieves the size of the uncompressed destination buffer and the size of the scratch buffer required to perform the decompression. It is the caller’s responsibility to allocate the destination buffer and the scratch buffer prior to calling  `EFI_DECOMPRESS_PROTOCOL.Decompress()`_ . See the `EFI_DECOMPRESS_PROTOCOL.GetInfo()`_  function description.
+  Given the compressed source buffer, this function retrieves the size of the uncompressed destination buffer and the size of the scratch buffer required to perform the decompression. It is the caller's responsibility to allocate the destination buffer and the scratch buffer prior to calling  `EFI_DECOMPRESS_PROTOCOL.Decompress()`_ . See the `EFI_DECOMPRESS_PROTOCOL.GetInfo()`_  function description.
 
 Decompress
-  Decompresses a compressed source buffer into an uncompressed destination buffer. It is the caller’s responsibility to allocate the destination buffer and a scratch buffer prior to making this call. See the *Decompress()* function description.
+  Decompresses a compressed source buffer into an uncompressed destination buffer. It is the caller's responsibility to allocate the destination buffer and a scratch buffer prior to making this call. See the *Decompress()* function description.
 
 
 **Description**
@@ -683,7 +683,7 @@ ScratchSize
 
 The *Decompress()* function extracts decompressed data to its original form.
 
-This protocol is designed so that the decompression algorithm can be implemented without using any memory services. As a result, the Decompress() function is not allowed to call  :ref:`efi-boot-services-allocatepool`  or :ref:`efi-boot-services-allocatepages` in its implementation. It is the caller’s responsibility to allocate and free the Destination and Scratch buffers.
+This protocol is designed so that the decompression algorithm can be implemented without using any memory services. As a result, the Decompress() function is not allowed to call  :ref:`efi-boot-services-allocatepool`  or :ref:`efi-boot-services-allocatepages` in its implementation. It is the caller's responsibility to allocate and free the Destination and Scratch buffers.
 
 If the compressed source data specified by *Source* and *SourceSize* is successfully decompressed into *Destination*, then *EFI_SUCCESS* is returned. If the compressed source data specified by *Source* and *SourceSize* is not in a valid compressed data format, then *EFI_INVALID_PARAMETER* is returned.
 

@@ -222,7 +222,7 @@ The first algorithm is a simple device driver that does not create any additiona
 
 **Bus Driver that creates all of its child handles on the first call to Start():**
 
-#. Check the contents of the first Device Path Node of *RemainingDevicePath* to make sure it is the End of Device Path Node or a legal Device Path Node for this bus driver’s children. If it is not, then return *EFI_UNSUPPORTED* .
+#. Check the contents of the first Device Path Node of *RemainingDevicePath* to make sure it is the End of Device Path Node or a legal Device Path Node for this bus driver's children. If it is not, then return *EFI_UNSUPPORTED* .
 
 #. Open all required protocols with  :ref:`efi-boot-services-openprotocol` . A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needs exclusive access to a protocol interface, and it requires any drivers that may be using the protocol interface to disconnect, then the driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE*.
 
@@ -234,7 +234,7 @@ The first algorithm is a simple device driver that does not create any additiona
 
 **Bus Driver that is able to create all or one of its child handles on each call to Start():**
 
-#. Check the contents of the first Device Path Node of *RemainingDevicePath* to make sure it is the End of Device Path Node or a legal Device Path Node for this bus driver’s children. If it is not, then return *EFI_UNSUPPORTED* .
+#. Check the contents of the first Device Path Node of *RemainingDevicePath* to make sure it is the End of Device Path Node or a legal Device Path Node for this bus driver's children. If it is not, then return *EFI_UNSUPPORTED* .
 
 #. Open all required protocols with *OpenProtocol()* . A standard driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER* . If this driver needs exclusive access to a protocol interface, and it requires any drivers that may be using the protocol interface to disconnect, then the driver should use an *Attribute* of *EFI_OPEN_PROTOCOL_BY_DRIVER \| EFI_OPEN_PROTOCOL_EXCLUSIVE* .
 
@@ -246,7 +246,7 @@ The first algorithm is a simple device driver that does not create any additiona
 
 #. Return *EFI_SUCCESS* .
 
-Listed below is sample code of the :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` function of device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . Just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. The *gBS* variable is initialized in this driver’s entry point.:ref:`efi-system-table` .
+Listed below is sample code of the :ref:`efi-driver-binding-protocol-supported-protocols-uefi-driver-model` function of device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . Just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. The *gBS* variable is initialized in this driver's entry point.:ref:`efi-system-table` .
 
 .. code-block::
 
@@ -527,7 +527,7 @@ The first algorithm is a simple device driver that does not create any additiona
 7. Return *EFI_SUCCESS* .
 
 
-Listed below is sample code of the  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ function of a device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . This driver does allow the *EFI_XYZ_IO_PROTOCOL* to be shared with other drivers, and just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. This driver installs the *EFI_ABC_IO_PROTOCOL* on ControllerHandle. The *gBS* variable is initialized in this driver’s entry point as shown in the UEFI Driver Model examples in :ref:`introduction-uefi-driver-model`.
+Listed below is sample code of the  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ function of a device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . This driver does allow the *EFI_XYZ_IO_PROTOCOL* to be shared with other drivers, and just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. This driver installs the *EFI_ABC_IO_PROTOCOL* on ControllerHandle. The *gBS* variable is initialized in this driver's entry point as shown in the UEFI Driver Model examples in :ref:`introduction-uefi-driver-model`.
 
 .. code-block::
 
@@ -675,9 +675,9 @@ If ControllerHandle cannot be stopped, then *EFI_DEVICE_ERROR* is returned. If, 
 
 The *Stop()* function is designed to be invoked from the EFI boot service  :ref:`efi-boot-services-disconnectcontroller` . As a result, much of the error checking on the parameters to *Stop()* has been moved into this common boot service. It is legal to call *Stop()* from other locations, but the following calling restrictions must be followed or the system behavior will not be deterministic.
 
--  *ControllerHandle* must be a valid *EFI_HANDLE* that was used on a previous call to this same driver’s  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ function.
+-  *ControllerHandle* must be a valid *EFI_HANDLE* that was used on a previous call to this same driver's  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ function.
 
--  The first *NumberOfChildren* handles of *ChildHandleBuffer* must all be a valid *EFI_HANDLE* . In addition, all of these handles must have been created in this driver’s *Start()* function, and the *Start()* function must have called  :ref:`efi-boot-services-openprotocol`  on *ControllerHandle* with an *Attribute* of *EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER* .
+-  The first *NumberOfChildren* handles of *ChildHandleBuffer* must all be a valid *EFI_HANDLE* . In addition, all of these handles must have been created in this driver's *Start()* function, and the *Start()* function must have called  :ref:`efi-boot-services-openprotocol`  on *ControllerHandle* with an *Attribute* of *EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER* .
 
 **Status Codes Returned**
 
@@ -761,7 +761,7 @@ The *Stop()* function is designed to be invoked from the EFI boot service  :ref:
 #. END IF
 #. Return *EFI_SUCCESS.*
 
-Listed below is sample code of the  `EFI_DRIVER_BINDING_PROTOCOL.Stop()`_ function of a device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . This driver does allow the *EFI_XYZ_IO_PROTOCOL* to be shared with other drivers, and just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. This driver installs the *EFI_ABC_IO_PROTOCOL* on ControllerHandle in  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ . The *gBS* variable is initialized in this driver’s entry point.:ref:`efi-system-table_efi_system_table` . extern EFI_GUID
+Listed below is sample code of the  `EFI_DRIVER_BINDING_PROTOCOL.Stop()`_ function of a device driver for a device on the XYZ bus. The XYZ bus is abstracted with the *EFI_XYZ_IO_PROTOCOL* . This driver does allow the *EFI_XYZ_IO_PROTOCOL* to be shared with other drivers, and just the presence of the *EFI_XYZ_IO_PROTOCOL* on ControllerHandle is enough to determine if this driver supports ControllerHandle. This driver installs the *EFI_ABC_IO_PROTOCOL* on ControllerHandle in  `EFI_DRIVER_BINDING_PROTOCOL.Start()`_ . The *gBS* variable is initialized in this driver's entry point.:ref:`efi-system-table_efi_system_table` . extern EFI_GUID
 
 .. code-block::
 
@@ -1250,7 +1250,7 @@ BufferSize
   The size, in bytes, of the data returned in Buffer.
 
 Buffer
-  A buffer that contains a Null-terminated string plus some additional data whose format is defined by ErrorType. Buffer is allocated by this function with  :ref:`efi-boot-services-allocatepool` , and it is the caller’s responsibility to free it with a call to :ref:`efi-boot-services-freepool` .
+  A buffer that contains a Null-terminated string plus some additional data whose format is defined by ErrorType. Buffer is allocated by this function with  :ref:`efi-boot-services-allocatepool` , and it is the caller's responsibility to free it with a call to :ref:`efi-boot-services-freepool` .
 
 **Description**
 
@@ -1980,7 +1980,7 @@ Response
 
 The EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL is used by the UEFI driver to query the platform for configuration information. The UEFI driver calls  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Query()`_ multiple times to get configuration information from the platform. For every call to Query() there must be a matching call to  `EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL.Response()`_ so the UEFI driver can inform the platform how it used the information passed in from Query().
 
-It’s legal for a UEFI driver to use Response() to inform the platform it does not understand the data returned via Query() and thus no action was taken.
+It's legal for a UEFI driver to use Response() to inform the platform it does not understand the data returned via Query() and thus no action was taken.
 
 
 .. _efi-platform-to-driver-configuration-protocol-query-protocols-uefi-driver-model:
@@ -2139,7 +2139,7 @@ The platform is responsible for freeing ParameterBlock and the UEFI driver must 
 
 *EfiPlatformConfigurationActionNone*
 
-The controller specified by *ControllerHandle* is still in a usable state, it’s configuration has been updated via parsing the *ParameterBlock* . If required by the parameter block and  the module supports an NVRAM store the configuration information from *ParameterBlock* was successfully saved to the NVRAM. No actions are required before this controller can be used again with the updated configuration settings.
+The controller specified by *ControllerHandle* is still in a usable state, it's configuration has been updated via parsing the *ParameterBlock* . If required by the parameter block and  the module supports an NVRAM store the configuration information from *ParameterBlock* was successfully saved to the NVRAM. No actions are required before this controller can be used again with the updated configuration settings.
 
 *EfiPlatformConfigurationStopController*
 
@@ -2155,7 +2155,7 @@ A configuration change has been made that requires the platform to be restarted 
 
 *EfiPlatformConfigurationActionNvramFailed*
 
-The controller specified by *ControllerHandle* is still in a usable state; its configuration has been updated via parsing the *ParameterBlock* . The driver tried to update the driver’s private NVRAM store with information from *ParameterBlock* and failed. No actions are required before this controller can be used again with the updated configuration settings, but these configuration settings are not guaranteed to persist after *ControllerHandle* is stopped.
+The controller specified by *ControllerHandle* is still in a usable state; its configuration has been updated via parsing the *ParameterBlock* . The driver tried to update the driver's private NVRAM store with information from *ParameterBlock* and failed. No actions are required before this controller can be used again with the updated configuration settings, but these configuration settings are not guaranteed to persist after *ControllerHandle* is stopped.
 
 *EfiPlatformConfigurationActionUnsupportedGuid*
 
@@ -2219,7 +2219,7 @@ CLPCommandLength
   The length of the CLP Command in bytes.
 
 CLPReturnString
-  A pointer to the null-terminated UTF-8 string that indicates the CLP return status that the driver is required to provide to the calling agent. The calling agent may parse and/or pass this for processing and user feedback. The SM CLP Command Response string buffer is filled in by the UEFI driver in the "keyword=value" format described in the SM CLP Specification (see section 3.table 101, "Output Data"), unless otherwise requested via the SM CLP -output option in the Command Line string buffer. UEFI driver’s support for this default "keyword=value" output format is required if the UEFI driver supports this protocol, while support for other SM CLP output formats is optional. (The UEFI Driver should set CLPCmdStatus=2 (COMMAND PROCESSING FAILED) and CLPErrorValue=249 (OUTPUT FORMAT NOT SUPPORTED) if the SM CLP -output option requested by the caller is not supported by the UEFI Driver.).
+  A pointer to the null-terminated UTF-8 string that indicates the CLP return status that the driver is required to provide to the calling agent. The calling agent may parse and/or pass this for processing and user feedback. The SM CLP Command Response string buffer is filled in by the UEFI driver in the "keyword=value" format described in the SM CLP Specification (see section 3.table 101, "Output Data"), unless otherwise requested via the SM CLP -output option in the Command Line string buffer. UEFI driver's support for this default "keyword=value" output format is required if the UEFI driver supports this protocol, while support for other SM CLP output formats is optional. (The UEFI Driver should set CLPCmdStatus=2 (COMMAND PROCESSING FAILED) and CLPErrorValue=249 (OUTPUT FORMAT NOT SUPPORTED) if the SM CLP -output option requested by the caller is not supported by the UEFI Driver.).
 
   CLPReturnString* buffer is allocated by the consumer of the  EFI_PLATFORM_TO_DRIVER_CONFIGURATION_PROTOCOL and undefined prior to the call to *Response* ().
 
@@ -2282,7 +2282,7 @@ FirmwareVersion
 
 **Description**
 
-The *EFI_DRIVER_SUPPORTED_EFI_VERSION_PROTOCOL* provides a mechanism for an EFI driver to publish the version of the EFI specification it conforms to. This protocol must be placed on the drivers image handle when the driver’s entry point is called.
+The *EFI_DRIVER_SUPPORTED_EFI_VERSION_PROTOCOL* provides a mechanism for an EFI driver to publish the version of the EFI specification it conforms to. This protocol must be placed on the drivers image handle when the driver's entry point is called.
 
 
 .. _efi-driver-family-override-protocol:
@@ -2485,7 +2485,7 @@ HealthStatus
   A pointer to the health status that is returned by this function. The health status for the controller specified by *ControllerHandle* and *ChildHandle* is returned.
 
 MessageList
-  A pointer to an array of warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* . This is an optional parameter that may be *NULL* . *MessageList* is allocated by this function with the EFI Boot Service *AllocatePool()* , and it is the caller’s responsibility to free *MessageList* with the EFI Boot Service *FreePool()* . Each message is specified by tuple of an *EFI_HII_HANDLE* and an *EFI_STRING_ID* . The array of messages is terminated by tuple containing a EFI_HII_HANDLE with a value of *NULL* . The *EFI_HII_STRING_PROTOCOL.GetString()* function can be used to retrieve the warning or error message as a Null-terminated string in a specific language. Messages may be returned for any of the *HealthStatus* values except *EfiDriverHealthStatusReconnectRequired* and *EfiDriverHealthStatusRebootRequired* .
+  A pointer to an array of warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* . This is an optional parameter that may be *NULL* . *MessageList* is allocated by this function with the EFI Boot Service *AllocatePool()* , and it is the caller's responsibility to free *MessageList* with the EFI Boot Service *FreePool()* . Each message is specified by tuple of an *EFI_HII_HANDLE* and an *EFI_STRING_ID* . The array of messages is terminated by tuple containing a EFI_HII_HANDLE with a value of *NULL* . The *EFI_HII_STRING_PROTOCOL.GetString()* function can be used to retrieve the warning or error message as a Null-terminated string in a specific language. Messages may be returned for any of the *HealthStatus* values except *EfiDriverHealthStatusReconnectRequired* and *EfiDriverHealthStatusRebootRequired* .
 
 FormHiiHandle
   A pointer to the HII handle containing the HII form used when configuration is required. The HII handle is associated with the controller specified by *ControllerHandle* and *ChildHandle* . If this is *NULL* , then no HII form is available. An HII handle will only be returned with a *HealthStatus* value of E *fiDriverHealthStatusConfigurationRequired* .
@@ -2507,7 +2507,7 @@ If *MessageList* is not *NULL* , and *HealthStatus* is *EfiDriverHealthStatusRec
 
 If *MessageList* is not *NULL* , and there are no warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* , then *\*MessageList* must be set to *NULL* .
 
-If *MessageList* is not *NULL* , and there are one or more warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* , then *\*MessageList* must point to a buffer allocated with the EFI Boot Service *AllocatePool()* . The number of *EFI_DRIVER_HEALTH_HII_MESSAGE* structures allocated in the buffer must be one more than the total number of warning or error messages, and the *HiiHandle* field of the last *EFI_DRIVER_HEALTH_HII_MESSAGE* structure must be set to *NULL* to terminate the list of messages. It is the caller’s responsibility to free the buffer returned in *\*MessageList* using the EFI Boot Service *FreePool()* . Each message is specified by an *EFI_HII_HANDLE* and an *EFI_STRING_ID* . The caller may use the *EFI_HII_STRING_PROTOCOL.GetString()* function to convert each message into a Null-terminated string that can may be displayed on a console device.
+If *MessageList* is not *NULL* , and there are one or more warning or error messages associated with the controller specified by *ControllerHandle* and *ChildHandle* , then *\*MessageList* must point to a buffer allocated with the EFI Boot Service *AllocatePool()* . The number of *EFI_DRIVER_HEALTH_HII_MESSAGE* structures allocated in the buffer must be one more than the total number of warning or error messages, and the *HiiHandle* field of the last *EFI_DRIVER_HEALTH_HII_MESSAGE* structure must be set to *NULL* to terminate the list of messages. It is the caller's responsibility to free the buffer returned in *\*MessageList* using the EFI Boot Service *FreePool()* . Each message is specified by an *EFI_HII_HANDLE* and an *EFI_STRING_ID* . The caller may use the *EFI_HII_STRING_PROTOCOL.GetString()* function to convert each message into a Null-terminated string that can may be displayed on a console device.
 
 If *FormHiiHandle* is *NULL* , then no forms are returned from this function.
 
@@ -3255,7 +3255,7 @@ MediaState
 Network Boot
 ############
 
-For iSCSI and FCoE HBA adapters, the *EFI_ADAPTER_INFORMATION_PROTOCOL* must be installed on the same handle as the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* . When the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* cannot be installed because the adapter was not adequately configured, or if the relevant SCSI bus handles cannot be produced, this information must be installed on the controller handle that has been passed to the adapter Pass Thru Driver’s *EFI_DRIVER_BINDING_PROTOCOL.Start() function* . This will typically be a handle with the *EFI_PCI_IO_PROTOCOL* and *EFI_DEVICE_PATH_PROTOCOL* . If the handle with the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* is produced at a later time, the information on the controller handle must be uninstalled so as to avoid duplicate information.
+For iSCSI and FCoE HBA adapters, the *EFI_ADAPTER_INFORMATION_PROTOCOL* must be installed on the same handle as the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* . When the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* cannot be installed because the adapter was not adequately configured, or if the relevant SCSI bus handles cannot be produced, this information must be installed on the controller handle that has been passed to the adapter Pass Thru Driver's *EFI_DRIVER_BINDING_PROTOCOL.Start() function* . This will typically be a handle with the *EFI_PCI_IO_PROTOCOL* and *EFI_DEVICE_PATH_PROTOCOL* . If the handle with the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* is produced at a later time, the information on the controller handle must be uninstalled so as to avoid duplicate information.
 
 **InformationType**
 

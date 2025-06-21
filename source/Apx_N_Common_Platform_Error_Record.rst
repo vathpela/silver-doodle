@@ -95,7 +95,7 @@ The record header includes information which uniquely identifies a hardware erro
    * - Platform ID
      - 32
      - 16
-     - This field uniquely identifies the platform with a GUID. The platform’s SMBIOS UUID should be used to populate this field. Error analysis software may use this value to uniquely identify a platform.
+     - This field uniquely identifies the platform with a GUID. The platform's SMBIOS UUID should be used to populate this field. Error analysis software may use this value to uniquely identify a platform.
    * - Partition ID
      - 48
      - 16
@@ -168,7 +168,7 @@ The record header includes information which uniquely identifies a hardware erro
 
 **Error Record Header Flags**
 
-The following table lists flags that can be used to qualify an error record in the Error Record Header’s Flags field.
+The following table lists flags that can be used to qualify an error record in the Error Record Header's Flags field.
 
 .. list-table:: Error Record Header Flags
    :name: error-record-header-flags
@@ -422,7 +422,7 @@ Section Descriptor
 Non-standard Section Body
 #########################
 
-Information that does not conform to one the standard formats (i.e., those defined in sections 2.4 through 2.9 of this document) may be recorded in the error record in a non-standard section. The type (e.g. format) of a non-standard section is identified by the GUID populated in the Section Descriptor’s Section Type field. This allows the information to be decoded by consumers if the format is externally documented. Examples of information that might be placed in a non-standard section include the IPF raw SAL error record, Error information recorded in implementation-specific PCI configuration space, and IPMI error information recorded in an IPMI SEL.
+Information that does not conform to one the standard formats (i.e., those defined in sections 2.4 through 2.9 of this document) may be recorded in the error record in a non-standard section. The type (e.g. format) of a non-standard section is identified by the GUID populated in the Section Descriptor's Section Type field. This allows the information to be decoded by consumers if the format is externally documented. Examples of information that might be placed in a non-standard section include the IPF raw SAL error record, Error information recorded in implementation-specific PCI configuration space, and IPMI error information recorded in an IPMI SEL.
 
 .. _processor-error-sections:
 
@@ -1287,7 +1287,7 @@ It is optional for vendors to capture processor context information. The specifi
    * - MPIDR_EL1
      - 16
      - 8
-     - This field is valid for "attributable errors" that can be attributed to a specific CPU, cache, or cluster. This is the processor’s unique ID in the system.
+     - This field is valid for "attributable errors" that can be attributed to a specific CPU, cache, or cluster. This is the processor's unique ID in the system.
    * - MIDR_EL1
      - 24
      - 8
@@ -2592,15 +2592,15 @@ Type: {0x5B51FEF7, 0xC79D, 0x4434, {0x8F, 0x1B, 0xAA, 0x62, 0xDE, 0x3E, 0x2C, 0x
      - 1
      - | 1h: Domain mapping table entry is not present
        | 2h: Invalid domain mapping table entry
-       | 3h: DMAr unit’s attempt to access the domain mapping table resulted in an error
+       | 3h: DMAr unit's attempt to access the domain mapping table resulted in an error
        | 4h: Reserved bit set to non-zero value in the domain mapping table
        | 5h: DMA request to access an address beyond the device address width
        | 6h: Invalid read or write access
        | 7h: Invalid device request
-       | 8h: DMAr unit’s attempt to access the address translation table resulted in an error
+       | 8h: DMAr unit's attempt to access the address translation table resulted in an error
        | 9h: Reserved bit set to non-zero value in the address translation table
        | Ah: Illegal command error
-       | Bh: DMAr unit’s attempt to access the command buffer resulted in an error
+       | Bh: DMAr unit's attempt to access the command buffer resulted in an error
        | Other values are reserved
    * - Access Type
      - 5
@@ -2635,7 +2635,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Type: {0x71761D37, 0x32B2, 0x45cd, {0xA7, 0xD0, 0xB0, 0xFE 0xDD,
 0x93, 0xE8, 0xCF}}
-All fields in this error section are specific to Intel’s VT-d
+All fields in this error section are specific to Intel's VT-d
 architecture. This error section has a fixed size.
 
 
@@ -2729,7 +2729,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Type: {0x036F84E1, 0x7F37, 0x428c, {0xA7, 0x9E, 0x57, 0x5F, 0xDF, 0xAA, 0x84, 0xEC}}
 
-All fields in this error record are specific to AMD’s IOMMU specification. This error section has a fixed size.
+All fields in this error record are specific to AMD's IOMMU specification. This error section has a fixed size.
 
 .. list-table:: IOMMU-specific DMAr Errors
    :name: iommu-specific-dmar-errors

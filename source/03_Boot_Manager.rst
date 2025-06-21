@@ -179,7 +179,7 @@ Launching Boot#### Applications
 
 The boot manager may support a separate category of *Boot####* load option for applications. The boot manager indicates that it supports this separate category by setting the *EFI_BOOT_OPTION_SUPPORT_APP* in the *BootOptionSupport* global variable.
 
-When an application’s *Boot####* option is being added to the *BootOrder* , the installer should clear *LOAD_OPTION_ACTIVE* so that the boot manager does not attempt to automatically "boot" the application. If the boot manager indicates that it supports a separate application category, as described above, the installer should set *LOAD_OPTION_CATEGORY_APP*. If not, it should set *LOAD_OPTION_CATEGORY_BOOT*.
+When an application's *Boot####* option is being added to the *BootOrder* , the installer should clear *LOAD_OPTION_ACTIVE* so that the boot manager does not attempt to automatically "boot" the application. If the boot manager indicates that it supports a separate application category, as described above, the installer should set *LOAD_OPTION_CATEGORY_APP*. If not, it should set *LOAD_OPTION_CATEGORY_BOOT*.
 
 
 .. _launching-boot-load-options-using-hot-keys:
@@ -189,7 +189,7 @@ Launching Boot#### Load Options Using Hot Keys
 
 The boot manager may support launching a Boot#### load option using a special key press. If so, the boot manager reports this capability by setting EFI_BOOT_OPTION_SUPPORT_KEY in the BootOptionSupport global variable.
 
-A boot manager which supports key press launch reads the current key information from the console. Then, if there was a key press, it compares the key returned against zero or more *Key####* global variables. If it finds a match, it verifies that the *Boot####* load option specified is valid and, if so, attempts to launch it immediately. The #### in the *Key####* is a printable hexadecimal number (‘0’-‘9’, ‘A’-‘F’) with leading zeroes. The order which the *Key####* variables are checked is implementation-specific.
+A boot manager which supports key press launch reads the current key information from the console. Then, if there was a key press, it compares the key returned against zero or more *Key####* global variables. If it finds a match, it verifies that the *Boot####* load option specified is valid and, if so, attempts to launch it immediately. The #### in the *Key####* is a printable hexadecimal number ('0'-'9', 'A'-'F') with leading zeroes. The order which the *Key####* variables are checked is implementation-specific.
 
 The boot manager may ignore *Key####* variables where the hot keys specified overlap with those used for internal boot manager functions. It is recommended that the boot manager delete these keys.
 
@@ -346,7 +346,7 @@ EFI_BOOT_MANAGER_POLICY_PROTOCOL.ConnectDevicePath()
 
 **Summary**
 
-Connect a device path following the platform’s EFI Boot Manager policy.
+Connect a device path following the platform's EFI Boot Manager policy.
 
 .. code-block::
 
@@ -365,7 +365,7 @@ This
   A pointer to the EFI_BOOT_MANAGER_POLICY_PROTOCOL instance. Type EFI_BOOT_MANAGER_POLICY_PROTOCOL  defined above.
 
 DevicePath
-  Points to the start of the EFI device path to connect. If *DevicePath* is NULL then all the  controllers in the system will be connected using  the platform’s EFI Boot Manager policy.
+  Points to the start of the EFI device path to connect. If *DevicePath* is NULL then all the  controllers in the system will be connected using  the platform's EFI Boot Manager policy.
 
 Recursive
   If **TRUE**, then ConnectController() is called  recursively until the entire tree of controllers  below the controller specified by DevicePath have  been created. If **FALSE**, then the tree of controllers  is only expanded one level. If DevicePath is NULL  then Recursive is ignored.
@@ -420,7 +420,7 @@ This
   A pointer to the EFI_BOOT_MANAGER_POLICY_PROTOCOL instance. Type EFI_BOOT_MANAGER_POLICY_PROTOCOL is defined above.
 
 Class
-  A pointer to an *EFI_GUID* that represents a class of devices that will be connected using the Boot Manager’s platform policy.
+  A pointer to an *EFI_GUID* that represents a class of devices that will be connected using the Boot Manager's platform policy.
 
 **Description**
 
@@ -608,7 +608,7 @@ To prevent name collisions with possible future globally defined variables, othe
      - The ordered System Prep Application load option list.
    * - Timeout
      - NV, BS, RT
-     - The firmware’s boot managers timeout, in seconds, before initiating the default boot selection.
+     - The firmware's boot managers timeout, in seconds, before initiating the default boot selection.
    * - VendorKeys
      - BS, RT
      - Whether the system is configured to use only vendor-provided keys or not. Should be treated as read-only.
@@ -629,7 +629,7 @@ The *OsRecoveryOrder* variable contains an array of *EFI_GUID* structures. Each 
 
 *PlatformRecovery####* variables share the same structure as Boot#### variables. These variables are processed when the system is performing recovery of boot options.
 
-The *BootOrder* variable contains an array of *UINT16* ’s that make up an ordered list of the *Boot####* options. The first element in the array is the value for the first logical boot option, the second element is the value for the second logical boot option, etc. The *BootOrder* order list is used by the firmware’s boot manager as the default boot order.
+The *BootOrder* variable contains an array of *UINT16* 's that make up an ordered list of the *Boot####* options. The first element in the array is the value for the first logical boot option, the second element is the value for the second logical boot option, etc. The *BootOrder* order list is used by the firmware's boot manager as the default boot order.
 
 The *BootNext* variable is a single *UINT16* that defines the *Boot####* option that is to be tried first on the next boot. After the *BootNext* boot option is tried the normal *BootOrder* list is used. To prevent loops, the boot manager deletes this variable before transferring control to the preselected boot option.
 
@@ -639,7 +639,7 @@ The *BootOptionSupport* variable is a *UINT32* that defines the types of boot op
 
 Each *Driver####* variable contains an *EFI_LOAD_OPTION*. Each load option variable is appended with a unique number, for example Driver0001, Driver0002, etc.
 
-The *DriverOrder* variable contains an array of *UINT16* ’s that make up an ordered list of the *Driver####* variable. The first element in the array is the value for the first logical driver load option, the second element is the value for the second logical driver load option, etc. The *DriverOrder* list is used by the firmware’s boot manager as the default load order for UEFI drivers that it should explicitly load.
+The *DriverOrder* variable contains an array of *UINT16* 's that make up an ordered list of the *Driver####* variable. The first element in the array is the value for the first logical driver load option, the second element is the value for the second logical driver load option, etc. The *DriverOrder* list is used by the firmware's boot manager as the default load order for UEFI drivers that it should explicitly load.
 
 The *Key####* variable associates a key press with a single boot option. Each *Key####* variable is the name "Key" appended with a unique four digit hexadecimal number. For example, Key0001, Key0002, Key00A0, etc.
 

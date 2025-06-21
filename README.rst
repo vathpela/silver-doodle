@@ -66,7 +66,7 @@ For Intel Employees: In any of the installation steps below, if you are receivin
 
    - Open a command-line interface window (e.g. DOS or PowerShell).
    - Change your working directory to the folder you created when cloning this repository.
-   - Type "make html" and run that command.
+   - Type `make html` and run that command.
    - After a brief pause, you should see Sphinx run and generate a browser-viewable version of the spec in your local subfolder build/html. Open the index.html file to view this content.
    - If you can successfully run the HTML build, try also running "make latexpdf" to generate a PDF version of the spec. Note that running this build may trigger the installation of several required packages, and generate a long list of non-fatal formatting errors. If the PDF build succeeds, the PDF output will be in your local repository subfolder build/latex.
 

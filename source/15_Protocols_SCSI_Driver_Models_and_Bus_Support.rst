@@ -632,7 +632,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
    * - 0x04
      - 0x04
      - 0x41D0,  0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -730,7 +730,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
    * - 0x04
      - 0x04
      - 0x41D0,  0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -798,7 +798,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
 Fibre Channel Device Path Example
 #################################
 
-:numref:`fibre-channel-device-path` shows an example device path for a SCSI device that is connected to a Fibre Channel Port on a desktop platform. The Fibre Channel Port is a PCI device that is located at PCI device number 0x08 and PCI function 0x00, and is directly attached to a PCI root bridge. The Fibre Channel Port is addressed by the World Wide Number, and is assigned as X (X is a 64bit value); the SCSI device’s Logical Unit Number is 0.
+:numref:`fibre-channel-device-path` shows an example device path for a SCSI device that is connected to a Fibre Channel Port on a desktop platform. The Fibre Channel Port is a PCI device that is located at PCI device number 0x08 and PCI function 0x00, and is directly attached to a PCI root bridge. The Fibre Channel Port is addressed by the World Wide Number, and is assigned as X (X is a 64bit value); the SCSI device's Logical Unit Number is 0.
 
 This sample device path consists of an ACPI Device Path Node, a PCI Device Path Node, a Fibre Channel Device Path Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is::
 
@@ -829,7 +829,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
    * - 0x04
      - 0x04
      - 0x41D0,  0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -931,7 +931,7 @@ This sample device path consists of an ACPI Device Path Node, a PCI Device Path 
    * - 0x04
      - 0x04
      - 0x41D0,  0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -1005,7 +1005,7 @@ SCSI Pass Thru Device Paths
 
 An `EFI_EXT_SCSI_PASS_THRU_PROTOCOL`_  must be installed on a handle for its services to be available to UEFI drivers and applications. In addition to the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* , :ref:`efi-device-path-protocol`  must also be installed on the same handle. See :ref:`Protocols-Device-path-protocol`  for a detailed description of the *EFI_DEVICE_PATH_PROTOCOL* .
 
-A device path describes the location of a hardware component in a system from the processor’s point of view. This includes the list of busses that lie between the processor and the SCSI controller. The EFI Specification takes advantage of the ACPI Specification to name system components. For the following set of examples, a PCI SCSI controller is assumed. The examples will show a SCSI controller on the root PCI bus, and a SCSI controller behind a PCI-PCI bridge. In addition, an example of a multichannel SCSI controller will be shown.
+A device path describes the location of a hardware component in a system from the processor's point of view. This includes the list of busses that lie between the processor and the SCSI controller. The EFI Specification takes advantage of the ACPI Specification to name system components. For the following set of examples, a PCI SCSI controller is assumed. The examples will show a SCSI controller on the root PCI bus, and a SCSI controller behind a PCI-PCI bridge. In addition, an example of a multichannel SCSI controller will be shown.
 
 See :ref:`single-channel-pci-scsi-controller`  shows an example device path for a single channel PCI SCSI controller that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node, a PCI Device Path Node, and a Device Path End Structure. The _HID and _UID must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is::
 
@@ -1036,7 +1036,7 @@ See :ref:`single-channel-pci-scsi-controller`  shows an example device path for 
    * - 0x04
      - 0x04
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -1104,7 +1104,7 @@ The Table below, :ref:`single-channel-pci-scsi-controller-behind-a-pci-bridge` ,
    * - 0x04
      - 0x04
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -1197,7 +1197,7 @@ The following table shows the last device path listed.
    * - 0x04
      - 0x04
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -1633,7 +1633,7 @@ This
   A pointer to the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* instance. Type *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* is defined in  :ref:`extended-scsi-pass-thru-protocol` .
 
 Target
-  On input, a pointer to a legal Target ID (an array of size *TARGET_MAX_BYTES)* for a SCSI device present on the SCSI channel. On output, a pointer to the next legal Target ID (an array of *TARGET_MAX_BYTES* ) of a SCSI device on a SCSI channel. An input value of *0xFF* ’s (all bytes in the array are *0xFF* ) in the Target array retrieves the first legal Target ID for a SCSI device present on a SCSI channel.
+  On input, a pointer to a legal Target ID (an array of size *TARGET_MAX_BYTES)* for a SCSI device present on the SCSI channel. On output, a pointer to the next legal Target ID (an array of *TARGET_MAX_BYTES* ) of a SCSI device on a SCSI channel. An input value of *0xFF* 's (all bytes in the array are *0xFF* ) in the Target array retrieves the first legal Target ID for a SCSI device present on a SCSI channel.
 
 Lun
   On input, a pointer to the LUN of a SCSI device present on the SCSI channel. On output, a pointer to the LUN of the next SCSI device ID on a SCSI channel.
@@ -1661,7 +1661,7 @@ If *Target* and *Lun* are the Target ID and LUN of the last SCSI device on the S
    * - EFI_NOT_FOUND
      - There are no more SCSI devices on this SCSI channel.
    * - EFI_INVALID_PARAMETER
-     - *Target array* is not all *0xFF* ’s, and *Target* and *Lun* were not returned on a previous call to *GetNextTargetLun()* .
+     - *Target array* is not all *0xFF* 's, and *Target* and *Lun* were not returned on a previous call to *GetNextTargetLun()* .
 
 
 .. _efi-ext-scsi-pass-thru-protocol-builddevicepath:
@@ -1702,7 +1702,7 @@ Lun
   The LUN of the SCSI device for which a device path node is to be allocated and built.
 
 DevicePath
-  A pointer to a single device path node that describes the SCSI device specified by *Target* and *Lun*. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*. It is the caller’s responsibility to free *DevicePath* when the caller is finished with *DevicePath* .
+  A pointer to a single device path node that describes the SCSI device specified by *Target* and *Lun*. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*. It is the caller's responsibility to free *DevicePath* when the caller is finished with *DevicePath* .
 
 
 **Description**
@@ -1946,7 +1946,7 @@ This
   A pointer to the *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* instance. Type *EFI_EXT_SCSI_PASS_THRU_PROTOCOL* is defined in  :ref:`extended-scsi-pass-thru-protocol` .
 
 Target
-  On input, a pointer to the Target ID (an array of size *TARGET_MAX_BYTES* ) of a SCSI device present on the SCSI channel. On output, a pointer to the Target ID (an array of *TARGET_MAX_BYTES* ) of the next SCSI device present on a SCSI channel. An input value of *0xFF* ’s (all bytes in the array are *0xFF* ) in the Target array retrieves the Target ID of the first SCSI device present on a SCSI channel.
+  On input, a pointer to the Target ID (an array of size *TARGET_MAX_BYTES* ) of a SCSI device present on the SCSI channel. On output, a pointer to the Target ID (an array of *TARGET_MAX_BYTES* ) of the next SCSI device present on a SCSI channel. An input value of *0xFF* 's (all bytes in the array are *0xFF* ) in the Target array retrieves the Target ID of the first SCSI device present on a SCSI channel.
 
 
 **Description**

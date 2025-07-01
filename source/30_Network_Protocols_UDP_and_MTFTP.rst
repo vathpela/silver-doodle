@@ -1424,10 +1424,10 @@ SourcePort
   Port from which this packet is sent. It is in host byte order. This filed should not be used when sending packets.
 
 DestinationAddress
-  Address to which this packet is sent. When sending packet, it’ll be ignored if it is zero.
+  Address to which this packet is sent. When sending packet, it will be ignored if it is zero.
 
 DestinationPort
-  Port to which this packet is sent. When sending packet, it’ll be ignored if it is zero.
+  Port to which this packet is sent. When sending packet, it will be ignored if it is zero.
 
 The *EFI_UDP6_SESSION_DATA* is used to retrieve the settings when receiving packets or to override the existing settings (only DestinationAddress and DestinationPort can be overridden) of this EFI UDPv6 Protocol instance when sending packets.
 
@@ -1500,7 +1500,7 @@ The EFI UDPv6 Protocol client must fill this data structure before sending a pac
        | One or more of the *Token.Packet.TxDat a.FragmentTable[].FragmentLength* fields is zero.
        | One or more of the *Token.Packet.TxDat a.FragmentTable[].FragmentBuffer* fields is **NULL**.
        | Token.Packet.TxData.UdpSessionData. DestinationAddress is not zero and is not valid unicast Ipv6 address if UdpSessionData is not **NULL**.
-       | Token.Packet.TxData.UdpSessionData is **NULL** and this instance’s UdpConfigData. RemoteAddress is unspecified.
+       | Token.Packet.TxData.UdpSessionData is **NULL** and this instance's UdpConfigData. RemoteAddress is unspecified.
        |
        | Token.Packet.TxData. UdpSessionData.DestinationAddress is non-zero when DestinationAddress is configured as non-zero when doing Configure() for this EFI Udp6 protocol instance.
        | Token.Packet.TxData.UdpSesionData.DestinationAddress is zero when DestinationAddress is unspecified when doing Configure() for this EFI Udp6 protocol instance

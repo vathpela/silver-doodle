@@ -316,7 +316,7 @@ GUID Partition Table (GPT) Disk Layout
 GPT overview
 ############
 
-The GPT partitioning scheme is depicted in the Figure  :ref:`GUID-Partition-Table-GPT-example` . The GPT Header ( :ref:`gpt-header` ) includes a signature and a revision number that specifies the format of the data bytes in the partition header. The GUID Partition Table Header contains a header size field that is used in calculating the CRC32 that confirms the integrity of the GPT Header. While the GPT Header’s size may increase in the future it cannot span more than one logical block on the device.
+The GPT partitioning scheme is depicted in the Figure  :ref:`GUID-Partition-Table-GPT-example` . The GPT Header ( :ref:`gpt-header` ) includes a signature and a revision number that specifies the format of the data bytes in the partition header. The GUID Partition Table Header contains a header size field that is used in calculating the CRC32 that confirms the integrity of the GPT Header. While the GPT Header's size may increase in the future it cannot span more than one logical block on the device.
 
 LBA 0 (i.e., the first logical block) contains a protective MBR (  See :ref:`protective-mbr` ).
 

@@ -26,7 +26,7 @@ Downloading and Editing Content
    - gh repo clone UEFI/ACPI_spec
 
 6. Edit spec content source files using any text editor:
-   - You will find the files to be edited in the “source” folder and subfolders, in files ending with the ".rst" extension.
+   - You will find the files to be edited in the "source" folder and subfolders, in files ending with the ".rst" extension.
    - For more information about editing reStructuredText, see the Style Guide notes below and detailed rST info at https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html.
 
 At this point you could submit changes to the GitHub repository without any further tools, but see the next section for how to run a local build first to check your work.
@@ -39,7 +39,7 @@ For Intel Employees: In any of the installation steps below, if you are receivin
 
 7. Get Python 3 from https://www.python.org/downloads/.
 
-   - If you are installing on Windows, be sure to check the box for “Add Python to environment variables”, or you’ll have to manually edit your Windows   Environment Variables (PATH settings) to include your Python application directory.
+   - If you are installing on Windows, be sure to check the box for "Add Python to environment variables", or you will have to manually edit your Windows   Environment Variables (PATH settings) to include your Python application directory.
 
       - If you do not want to manually go in and change the PATH variable, you can run the Python installer again (the .exe file) and click on "Modify" then the "Next" button and that will get you to the Advanced Option page. Check the box that says "Add Python to environment variables" next to it and click "Install" to add Python to the PATH env variable
 
@@ -66,9 +66,9 @@ For Intel Employees: In any of the installation steps below, if you are receivin
 
    - Open a command-line interface window (e.g. DOS or PowerShell).
    - Change your working directory to the folder you created when cloning this repository.
-   - Type “make html” and run that command.
+   - Type `make html` and run that command.
    - After a brief pause, you should see Sphinx run and generate a browser-viewable version of the spec in your local subfolder build/html. Open the index.html file to view this content.
-   - If you can successfully run the HTML build, try also running “make latexpdf” to generate a PDF version of the spec. Note that running this build may trigger the installation of several required packages, and generate a long list of non-fatal formatting errors. If the PDF build succeeds, the PDF output will be in your local repository subfolder build/latex.
+   - If you can successfully run the HTML build, try also running "make latexpdf" to generate a PDF version of the spec. Note that running this build may trigger the installation of several required packages, and generate a long list of non-fatal formatting errors. If the PDF build succeeds, the PDF output will be in your local repository subfolder build/latex.
 
 Submitting Changes
 ==================
@@ -156,11 +156,11 @@ EXAMPLE::
 
    *                                     {new row marker}
      - First column text                 {each line in source file is one cell in table}
-     - Second column text. A single line of the source file can contain large amounts of text, so don’t put line breaks in paragraphs.
+     - Second column text. A single line of the source file can contain large amounts of text, so don't put line breaks in paragraphs.
      - Third column text.                {note: no blank line after the last cell in a row.}
    *                                     {new row marker}
      - First column text                 {each line in source file is one cell in table}
-     - Second column text. A single line of the source file can contain large amounts of text, so don’t put line breaks in paragraphs.
+     - Second column text. A single line of the source file can contain large amounts of text, so don't put line breaks in paragraphs.
      - Third column text.                {note: one blank line after the last cell in a table.}
 
 Any text following a table needs to be preceded by a blank line and left-aligned to indicate a return to normal text.

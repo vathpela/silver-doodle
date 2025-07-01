@@ -160,10 +160,10 @@ State
   Reports the current state of the network interface (see EFI_SIMPLE_NETWORK_STATE WORK_STATE below). When an EFI_SIMPLE_NETWORK_PROTOCOL driver initializes a network interface, the network interface is left in the EfiSimpleNetworkStopped state.
 
 HwAddressSize
-  The size, in bytes, of the network interface’s HW address.
+  The size, in bytes, of the network interface's HW address.
 
 MediaHeaderSize
-  The size, in bytes, of the network interface’s media header.
+  The size, in bytes, of the network interface's media header.
 
 MaxPacketSize
   The maximum size, in bytes, of the packets supported by the network interface.
@@ -656,7 +656,7 @@ This
   A pointer to the `EFI_SIMPLE_NETWORK_PROTOCOL`_  instance.
 
 Reset
-  Flag used to reset the station address to the network interface’s permanent address.
+  Flag used to reset the station address to the network interface's permanent address.
 
 New
   New station address to be used for the network interface.
@@ -664,7 +664,7 @@ New
 
 **Description**
 
-This function modifies or resets the current station address of a network interface, if supported. If *Reset* is **TRUE**, then the current station address is set to the network interface’s permanent address. If *Reset* is **FALSE**, and the network interface allows its station address to be modified, then the current station address is changed to the address specified by *New*. If the network interface does not allow its station address to be modified, then EFI_INVALID_PARAMETER will be returned. If the station address is successfully updated on the network interface, EFI_SUCCESS will be returned. If the driver has not been initialized, EFI_DEVICE_ERROR will be returned.
+This function modifies or resets the current station address of a network interface, if supported. If *Reset* is **TRUE**, then the current station address is set to the network interface's permanent address. If *Reset* is **FALSE**, and the network interface allows its station address to be modified, then the current station address is changed to the address specified by *New*. If the network interface does not allow its station address to be modified, then EFI_INVALID_PARAMETER will be returned. If the station address is successfully updated on the network interface, EFI_SUCCESS will be returned. If the driver has not been initialized, EFI_DEVICE_ERROR will be returned.
 
 
 **Status Codes Returned**
@@ -674,7 +674,7 @@ This function modifies or resets the current station address of a network interf
    :class: longtable
 
    * - EFI_SUCCESS
-     - The network interface’s station address was updated.
+     - The network interface's station address was updated.
    * - EFI_NOT_STARTED
      - The Simple Network  Protocol interface has not been started by calling *Start()*.
    * - EFI_INVALID_PARAMETER
@@ -686,7 +686,7 @@ This function modifies or resets the current station address of a network interf
    * - EFI_DEVICE_ERROR
      - An error occurred attempting to set the new station address.
    * - EFI_UNSUPPORTED
-     - The NIC does not support changing the network interface’s station address.
+     - The NIC does not support changing the network interface's station address.
 
 
 .. _efi-simple-network-statistics:
@@ -1636,10 +1636,10 @@ ToS
   The type of service field of the IP header. This field is initialized to DEFAULT_ToS (See "Related Definitions") by `EFI_PXE_BASE_CODE_PROTOCOL.Start()`_ , and can be modified with the `EFI_PXE_BASE_CODE_PROTOCOL.SetParameters()`_ function.
 
 StationIp
-  The device’s current IP address. This field is initialized to a zero address by *Start()*. This field is set when the `EFI_PXE_BASE_CODE_PROTOCOL.Dhcp()`_ function completes successfully. This field can also be set by the `EFI_PXE_BASE_CODE_PROTOCOL.SetStationIp()`_ function. This field must be set to a valid IP address by either Dhcp() or SetStationIp() before the `EFI_PXE_BASE_CODE_PROTOCOL.Discover()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.Mtftp()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.UdpRead()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.UdpWrite()`_ and `EFI_PXE_BASE_CODE_PROTOCOL.Arp()`_ functions are called.
+  The device's current IP address. This field is initialized to a zero address by *Start()*. This field is set when the `EFI_PXE_BASE_CODE_PROTOCOL.Dhcp()`_ function completes successfully. This field can also be set by the `EFI_PXE_BASE_CODE_PROTOCOL.SetStationIp()`_ function. This field must be set to a valid IP address by either Dhcp() or SetStationIp() before the `EFI_PXE_BASE_CODE_PROTOCOL.Discover()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.Mtftp()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.UdpRead()`_ , `EFI_PXE_BASE_CODE_PROTOCOL.UdpWrite()`_ and `EFI_PXE_BASE_CODE_PROTOCOL.Arp()`_ functions are called.
 
 SubnetMask
-  The device’s current subnet mask. This field is initialized to a zero address by the *Start()* function. This field is set when the *Dhcp()* function completes successfully. This field can also be set by the *SetStationIp()* function. This field must be set to a valid subnet mask by either *Dhcp()* or *SetStationIp()* before the *Discover(),* *Mtftp(),* *UdpRead(),* *UdpWrite(),* or *Arp()* functions are called.
+  The device's current subnet mask. This field is initialized to a zero address by the *Start()* function. This field is set when the *Dhcp()* function completes successfully. This field can also be set by the *SetStationIp()* function. This field must be set to a valid subnet mask by either *Dhcp()* or *SetStationIp()* before the *Discover(),* *Mtftp(),* *UdpRead(),* *UdpWrite(),* or *Arp()* functions are called.
 
 DhcpDiscover
   Cached DHCP Discover packet. This field is zero-filled by the *Start()* function, and is set when the *Dhcp()* function completes successfully. The contents of this field can replaced by the `EFI_PXE_BASE_CODE_PROTOCOL.SetPackets()`_ function.
@@ -1918,7 +1918,7 @@ The DHCP Option for the Client System Architecture is used to inform the DHCP se
 
 The DHCP Option for Client Network Interface Identifier is used to inform the DHCP server of the client underlying network interface information. If the NII protocol is present, such information will be acquired by this protocol. Otherwise, Type = 0x01, MajorVer=0x03, MinorVer=0x00 will be the default value.
 
-A handle that supports `EFI_PXE_BASE_CODE_PROTOCOL`_  is required to support  :ref:`efi-load-file-protocol`  . The *EFI_LOAD_FILE_PROTOCOL* function is used by the firmware to load files from devices that do not support file system type accesses. Specifically, the firmware’s boot manager invokes LoadFile() with *BootPolicy* being **TRUE** when attempting to boot from the device. The firmware then loads and transfers control to the downloaded PXE boot image. Once the remote image is successfully loaded, it may utilize the EFI_PXE_BASE_CODE_PROTOCOL interfaces, or even the `EFI_SIMPLE_NETWORK_PROTOCOL`_  interfaces, to continue the remote process.
+A handle that supports `EFI_PXE_BASE_CODE_PROTOCOL`_  is required to support  :ref:`efi-load-file-protocol`  . The *EFI_LOAD_FILE_PROTOCOL* function is used by the firmware to load files from devices that do not support file system type accesses. Specifically, the firmware's boot manager invokes LoadFile() with *BootPolicy* being **TRUE** when attempting to boot from the device. The firmware then loads and transfers control to the downloaded PXE boot image. Once the remote image is successfully loaded, it may utilize the EFI_PXE_BASE_CODE_PROTOCOL interfaces, or even the `EFI_SIMPLE_NETWORK_PROTOCOL`_  interfaces, to continue the remote process.
 
 
 .. _efi-pxe-base-code-protocol-start:
@@ -2789,7 +2789,7 @@ NewFilter
 
 **Description**
 
-The *NewFilter* field is used to modify the network device’s current IP receive filter settings and to enable a software filter. This function updates the *IpFilter* field of the EFI_PXE_BASE_CODE_MODE  in :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure with the contents of *NewIpFilter*. The software filter is used when the USE_FILTER in *OpFlags* is set to  `EFI_PXE_BASE_CODE_PROTOCOL.UdpRead()`_ . The current hardware filter remains in effect no matter what the settings of *OpFlags* are, so that the meaning of ANY_DEST_IP set in *OpFlags* to UdpRead() is from those packets whose reception is enabled in hardware - physical NIC address (unicast), broadcast address, logical address or addresses (multicast), or all (promiscuous). UdpRead() does not modify the IP filter settings.
+The *NewFilter* field is used to modify the network device's current IP receive filter settings and to enable a software filter. This function updates the *IpFilter* field of the EFI_PXE_BASE_CODE_MODE  in :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure with the contents of *NewIpFilter*. The software filter is used when the USE_FILTER in *OpFlags* is set to  `EFI_PXE_BASE_CODE_PROTOCOL.UdpRead()`_ . The current hardware filter remains in effect no matter what the settings of *OpFlags* are, so that the meaning of ANY_DEST_IP set in *OpFlags* to UdpRead() is from those packets whose reception is enabled in hardware - physical NIC address (unicast), broadcast address, logical address or addresses (multicast), or all (promiscuous). UdpRead() does not modify the IP filter settings.
 
 
 `EFI_PXE_BASE_CODE_PROTOCOL.Dhcp()`_ ,  `EFI_PXE_BASE_CODE_PROTOCOL.Discover()`_ , and  `EFI_PXE_BASE_CODE_PROTOCOL.Mtftp()`_ set the IP filter, and return with the IP receive filter list emptied and the filter set to EFI_PXE_BASE_CODE_IP_FILTER_STATION_IP. If an application or driver wishes to preserve the IP receive filter settings, it will have to preserve the IP receive filter settings before these calls, and use  `EFI_PXE_BASE_CODE_PROTOCOL.SetIpFilter()`_ to restore them after the calls. If incompatible filtering is requested (for example, PROMISCUOUS with anything else) or if the device does not support a requested filter setting and it cannot be accommodated in software (for example, PROMISCUOUS not supported), EFI_INVALID_PARAMETER will be returned. The IPlist field is used to enable IPs other than the StationIP. They may be multicast or unicast. If IPcnt is set as well as EFI_PXE_BASE_CODE_IP_FILTER_STATION_IP, then both the StationIP and the IPs from the IPlist will be used.
@@ -2998,10 +2998,10 @@ NewSubnetMask
 
 This function updates the station IP address and/or subnet mask values of a network device.
 
-The *NewStationIp* field is used to modify the network device’s current IP address. If *NewStationIP* is NULL, then the current IP address will not be modified. Otherwise, this function updates the *StationIp* field of the EFI_PXE_BASE_CODE_MODE in  :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure with *NewStationIp*.
+The *NewStationIp* field is used to modify the network device's current IP address. If *NewStationIP* is NULL, then the current IP address will not be modified. Otherwise, this function updates the *StationIp* field of the EFI_PXE_BASE_CODE_MODE in  :ref:`network-protocols-snp-pxe-bis-and-http-boot` structure with *NewStationIp*.
 
 
-The *NewSubnetMask* field is used to modify the network device’s current subnet mask. If *NewSubnetMask* is NULL, then the current subnet mask will not be modified. Otherwise, this function updates the *SubnetMask* field of the EFI_PXE_BASE_CODE_MODE structure with *NewSubnetMask*.
+The *NewSubnetMask* field is used to modify the network device's current subnet mask. If *NewSubnetMask* is NULL, then the current subnet mask will not be modified. Otherwise, this function updates the *SubnetMask* field of the EFI_PXE_BASE_CODE_MODE structure with *NewSubnetMask*.
 
 
 **Status Codes Returned**
@@ -3153,7 +3153,7 @@ In IPv4-based PXE, as defined by the rfc2131, rfc2132 and rfc4578, and described
 -  ClientNetworkInterface Identifier option (94)
 -  – client network interface identifier.
 
-In IPv6-based PXE, or ‘netboot6’, there are the following PXE related options in the DHCPv6 packet:
+In IPv6-based PXE, or 'netboot6', there are the following PXE related options in the DHCPv6 packet:
 
 -  BootFileURL option - OPT_BOOTFILE_URL (59) — next server address and NBP (Network Bootable Program) file name.
 -  BootFileParameters option
@@ -3259,7 +3259,7 @@ The client requests the NBP file using TFTP (port 69).
 Step 8.
 %%%%%%%
 
-The NBP file, dependent on the client’s CPU architecture, is downloaded into client’s memory.
+The NBP file, dependent on the client's CPU architecture, is downloaded into client's memory.
 
 
 .. _proxy-dhcp6:
@@ -3620,7 +3620,7 @@ This type defines a structure that describes a buffer. BIS uses this type to pas
 
 **Description**
 
-This function must be the first BIS function invoked by an application. It passes back a BIS_APPLICATION_HANDLE value that must be used in subsequent BIS functions. The handle must be eventually destroyed by a call to the  `EFI_BIS_PROTOCOL.Shutdown()`_ function, thus ending that handle’s lifetime. After the handle is destroyed, BIS functions may no longer be called with that handle value. Thus all other BIS functions may only be called between a pair of  `EFI_BIS_PROTOCOL.Initialize()`_ and *Shutdown()* functions.
+This function must be the first BIS function invoked by an application. It passes back a BIS_APPLICATION_HANDLE value that must be used in subsequent BIS functions. The handle must be eventually destroyed by a call to the  `EFI_BIS_PROTOCOL.Shutdown()`_ function, thus ending that handle's lifetime. After the handle is destroyed, BIS functions may no longer be called with that handle value. Thus all other BIS functions may only be called between a pair of  `EFI_BIS_PROTOCOL.Initialize()`_ and *Shutdown()* functions.
 
 
 There is no penalty for calling *Initialize()* multiple times. Each call passes back a distinct handle value. Each distinct handle must be destroyed by a distinct call to *Shutdown()*. The lifetimes of handles created and destroyed with these functions may be overlapped in any way.
@@ -3660,7 +3660,7 @@ EFI_BIS_PROTOCOL.Shutdown()
 
 **Summary**
 
-Shuts down an application’s instance of the BIS service, invalidating the application handle. After this call, other BIS functions may no longer be invoked using the application handle value.
+Shuts down an application's instance of the BIS service, invalidating the application handle. After this call, other BIS functions may no longer be invoked using the application handle value.
 
 
 **Prototype**
@@ -3677,12 +3677,12 @@ Shuts down an application’s instance of the BIS service, invalidating the appl
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 
 **Description**
 
-This function shuts down an application’s instance of the BIS service, invalidating the application handle. After this call, other BIS functions may no longer be invoked using the application handle value.
+This function shuts down an application's instance of the BIS service, invalidating the application handle. After this call, other BIS functions may no longer be invoked using the application handle value.
 
 This function must be paired with a preceding successful call to the *Initialize()* function. The lifetime of an application handle extends from the time the handle was returned from *Initialize()* until the time the handle is passed to *Shutdown()*. If there are other remaining handles whose lifetime is still active, they may still be used in calling BIS functions.
 
@@ -3732,7 +3732,7 @@ Frees memory structures allocated and returned by other functions in the *EFI_BI
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 
 ToFree
@@ -3788,7 +3788,7 @@ Retrieves the certificate that has been configured as the identity of the organi
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 
 Certificate
@@ -3843,7 +3843,7 @@ Retrieves the current status of the Boot Authorization Check Flag.
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 
 CheckIsRequired
@@ -3897,7 +3897,7 @@ Retrieves a unique token value to be included in the request credential for the 
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 UpdateToken
   The function writes an allocated *EFI_BIS_DATA** containing the new unique update token value. The caller must eventually free the memory allocated by this function using the function  `EFI_BIS_PROTOCOL.Free()`_ . Type EFI_BIS_DATA is defined in the *Initialize()* function description.
@@ -3952,7 +3952,7 @@ Retrieves a list of digital certificate identifier, digital signature algorithm,
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 SignatureInfo
   The function writes an allocated *EFI_BIS_DATA** containing the array of *EFI_BIS_SIGNATURE_INFO* structures representing the supported digital certificate identifier, algorithm, and key length combinations. The caller must eventually free the memory allocated by this function using the function  `EFI_BIS_PROTOCOL.Free()`_ . Type EFI_BIS_DATA  is defined in the *Initialize()* function description. Type *EFI_BIS_SIGNATURE_INFO* is defined in "Related Definitions" below.
@@ -3972,7 +3972,7 @@ SignatureInfo
    }   EFI_BIS_SIGNATURE_INFO;
 
 CertificateID
-  A shortened value identifying the platform’s currently configured Boot Object Authorization Certificate, if one is currently configured. The shortened value is derived from the certificate as defined in the Related Definition for *BIS_CERT_ID* below. If there is no certificate currently configured, the value is one of the reserved *BIS_CERT_ID_XXX* values defined below. Type *BIS_CERT_ID* and its predefined reserved values are defined in "Related Definitions" below.
+  A shortened value identifying the platform's currently configured Boot Object Authorization Certificate, if one is currently configured. The shortened value is derived from the certificate as defined in the Related Definition for *BIS_CERT_ID* below. If there is no certificate currently configured, the value is one of the reserved *BIS_CERT_ID_XXX* values defined below. Type *BIS_CERT_ID* and its predefined reserved values are defined in "Related Definitions" below.
 
 AlgorithmID
   A predefined constant representing a particular digital signature algorithm. Often this represents a combination of hash algorithm and encryption algorithm, however, it may also represent a standalone digital signature algorithm. Type *BIS_ALG_ID* and its permitted values are defined in "Related Definitions" below.
@@ -4029,7 +4029,7 @@ This macro returns a pointer to the *EFI_BIS_SIGNATURE_INFO* array contained in 
    typedef UINT32      BIS_CERT_ID;
 
 
-This type represents a shortened value that identifies the platform’s currently configured Boot Object Authorization Certificate. The value is the first four bytes, in "little-endian" order, of the SHA-1 hash of the certificate, except that the most-significant bits of the second and third bytes are reserved, and must be set to zero regardless of the outcome of the hash function. This type is included in the array of values returned from the *GetSignatureInfo()* function to indicate the required source of a signature for a boot object or a configuration update request. There are a few predefined reserved values with special meanings as described below.
+This type represents a shortened value that identifies the platform's currently configured Boot Object Authorization Certificate. The value is the first four bytes, in "little-endian" order, of the SHA-1 hash of the certificate, except that the most-significant bits of the second and third bytes are reserved, and must be set to zero regardless of the outcome of the hash function. This type is included in the array of values returned from the *GetSignatureInfo()* function to indicate the required source of a signature for a boot object or a configuration update request. There are a few predefined reserved values with special meanings as described below.
 
 
 .. code-block::
@@ -4090,7 +4090,7 @@ interoperable values to use.
 
 **Description**
 
-This function retrieves a list of digital certificate identifier, digital signature algorithm, hash algorithm, and key-length combinations that the platform supports. The list is an array of (certificate id, algorithm id, key length) triples, where the certificate id is derived from the platform’s Boot Object Authorization Certificate as described in the Related Definition for *BIS_CERT_ID* above, the algorithm id represents the combination of signature algorithm and hash algorithm, and the key length is expressed in bits. The number of array elements can be computed using the *Length* field of the retrieved *EFI_BIS_DATA**.
+This function retrieves a list of digital certificate identifier, digital signature algorithm, hash algorithm, and key-length combinations that the platform supports. The list is an array of (certificate id, algorithm id, key length) triples, where the certificate id is derived from the platform's Boot Object Authorization Certificate as described in the Related Definition for *BIS_CERT_ID* above, the algorithm id represents the combination of signature algorithm and hash algorithm, and the key length is expressed in bits. The number of array elements can be computed using the *Length* field of the retrieved *EFI_BIS_DATA**.
 
 The retrieved list is in order of preference. A digital signature algorithm for which the platform has a currently configured Boot Object Authorization Certificate is preferred over any digital signature algorithm for which there is not a currently configured Boot Object Authorization Certificate. Thus the first element in the list has a *CertificateID* representing a Boot Object Authorization Certificate if the platform has one configured. Otherwise, the *CertificateID* of the first element in the list is one of the reserved values representing a digital signature algorithm.
 
@@ -4141,10 +4141,10 @@ Updates one of the configurable parameters of the Boot Object Authorization set 
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 RequestCredential
-  This is a Signed Manifest with embedded attributes that carry the details of the requested update. The required syntax of the Signed Manifest is described in the Related Definition for Manifest Syntax below. The key used to sign the request credential must be the private key corresponding to the public key in the platform’s configured Boot Object Authorization Certificate. Authority to update parameters in the Boot Object Authorization set cannot be delegated.
+  This is a Signed Manifest with embedded attributes that carry the details of the requested update. The required syntax of the Signed Manifest is described in the Related Definition for Manifest Syntax below. The key used to sign the request credential must be the private key corresponding to the public key in the platform's configured Boot Object Authorization Certificate. Authority to update parameters in the Boot Object Authorization set cannot be delegated.
 
   If there is no Boot Object Authorization Certificate, the request credential may be signed with any private key. In this case, this function interacts with the user in a platform-specific way to determine whether the operation should succeed. Type EFI_BIS_DATA is defined in the *Initialize()* function description.
 
@@ -4163,9 +4163,9 @@ NewUpdateToken
    //**********************************************************
 
 
-The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts, along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
+The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer's information file, and a signature block file. These three parts, along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer's information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
 
-Note that the manifest file and signer’s information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
+Note that the manifest file and signer's information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
 
 
 .. code-block::
@@ -4267,10 +4267,10 @@ A named attribute value that indicates the new value to be set for the indicated
 .. code-block::
 
    //**********************************************************
-   // Signer’s Information File Example
+   // Signer's Information File Example
    //**********************************************************
 
-The signer’s information file must include a section whose name matches the reserved data object section name of the section in the Manifest file. This section in the signer’s information file carries the integrity data for the attributes in the corresponding section in the manifest file. An example signer’s information file is shown below.
+The signer's information file must include a section whose name matches the reserved data object section name of the section in the Manifest file. This section in the signer's information file carries the integrity data for the attributes in the corresponding section in the manifest file. An example signer's information file is shown below.
 
 
 .. code-block::
@@ -4285,7 +4285,7 @@ The signer’s information file must include a section whose name matches the re
    corresponding manifest section)
 
 
-A line-by-line description of this signer’s information file is
+A line-by-line description of this signer's information file is
 as follows.
 
 .. code-block::
@@ -4300,7 +4300,7 @@ This is a standard header line that all signed manifests have. It must appear ex
    SignerInformationPersistentId: (base-64 representation of a unique GUID)
 
 
-The left-hand string must appear exactly as shown. The right-hand string must be a unique GUID for every signer’s information file created. The Win32 function UuidCreate() can be used for this on Win32 systems. The GUID is a binary value that must be base-64 encoded. Base-64 is a simple encoding scheme for representing binary values that uses only printing characters. Base-64 encoding is described in [BASE-64].
+The left-hand string must appear exactly as shown. The right-hand string must be a unique GUID for every signer's information file created. The Win32 function UuidCreate() can be used for this on Win32 systems. The GUID is a binary value that must be base-64 encoded. Base-64 is a simple encoding scheme for representing binary values that uses only printing characters. Base-64 encoding is described in [BASE-64].
 
 
 .. code-block::
@@ -4315,7 +4315,7 @@ The left-hand string must appear exactly as shown. The right-hand string must ap
 
    Name: memory:UpdateRequestParameters
 
-This identifies the section in the signer’s information file corresponding to the section with the same name in the manifest file described earlier. The string " *memory:UpdateRequestParameters* " must appear exactly as shown.
+This identifies the section in the signer's information file corresponding to the section with the same name in the manifest file described earlier. The string " *memory:UpdateRequestParameters* " must appear exactly as shown.
 
 
 .. code-block::
@@ -4330,7 +4330,7 @@ This enumerates the digest algorithms for which integrity data is included for t
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the corresponding manifest section)
 
 
-Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section’s " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
+Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section's " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
 
 
 .. code-block::
@@ -4340,12 +4340,12 @@ Gives the corresponding digest value for the corresponding manifest section. The
   //**********************************************************
 
 
-A signature block file is a raw binary file (not base-64 encoded) that is a PKCS#7 defined format signature block. The signature block covers exactly the contents of the signer’s information file. There must be a correspondence between the name of the signer’s information file and the signature block file. The base name matches, and the three-character extension is modified to reflect the signature algorithm used according to the following rules:
+A signature block file is a raw binary file (not base-64 encoded) that is a PKCS#7 defined format signature block. The signature block covers exactly the contents of the signer's information file. There must be a correspondence between the name of the signer's information file and the signature block file. The base name matches, and the three-character extension is modified to reflect the signature algorithm used according to the following rules:
 
 -  DSA signature algorithm (which uses SHA-1 hash): extension is DSA.
 -  RSA signature algorithm with MD5 hash: extension is RSA.
 
-So for example with a signer’s information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
+So for example with a signer's information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
 
 The format of a signature block file is defined in [PKCS].
 
@@ -4387,10 +4387,10 @@ This function updates one of the configurable parameters of the Boot Object Auth
      - The function encountered an unexpected internal error in a cryptographic software module.
    * - EFI_SECURITY_VIOLATION
      - | The signed manifest supplied as the *RequestCredential* parameter was invalid (could not be parsed), or
-       | The signed manifest supplied as the *RequestCredential* parameter failed to verify using the installed Boot Object Authorization Certificate or the signer’s Certificate in *RequestCredential,* or Platform-specific authorization failed, or  The signed manifest supplied as the *RequestCredential* parameter did not include the *X-Intel-BIS-ParameterSet* attribute value, or
+       | The signed manifest supplied as the *RequestCredential* parameter failed to verify using the installed Boot Object Authorization Certificate or the signer's Certificate in *RequestCredential,* or Platform-specific authorization failed, or  The signed manifest supplied as the *RequestCredential* parameter did not include the *X-Intel-BIS-ParameterSet* attribute value, or
        | The *X-Intel-BIS-ParameterSet* attribute value supplied did not match the required GUID value, or
        | The signed manifest supplied as the *RequestCredential* parameter did not include the *X-Intel-BIS-ParameterSetToken* attribute value, or
-       | The *X-Intel-BIS-ParameterSetToken* attribute value supplied did not match the platform’s current update-token value, or
+       | The *X-Intel-BIS-ParameterSetToken* attribute value supplied did not match the platform's current update-token value, or
        | The signed manifest supplied as the *RequestCredential* parameter did not include the *X-Intel-BIS-ParameterId* attribute value, or
        | The *X-Intel-BIS-ParameterId* attribute value supplied did not match one of the permitted values, or
        | The signed manifest supplied as the *RequestCredential* parameter did not include the *X-Intel-BIS-ParameterValue* attribute value, or
@@ -4403,16 +4403,16 @@ This function updates one of the configurable parameters of the Boot Object Auth
        | The signed manifest supplied as the *RequestCredential* parameter did not include the manifest section named "  *memory:UpdateRequestParameters,*" or
        | The signed manifest supplied as the *RequestCredential* parameter had a signing certificate with an unsupported public-key algorithm, or
        | The manifest section named
-       | "*memory:UpdateRequestParameters* " did not include a digest with a digest algorithm corresponding to the signing certificate’s public key algorithm, or
+       | "*memory:UpdateRequestParameters* " did not include a digest with a digest algorithm corresponding to the signing certificate's public key algorithm, or
        | The zero-length data object referenced by the manifest section named
        | "*memory:UpdateRequestParameters*" did not verify with the digest supplied in that manifest section, or
-       | The signed manifest supplied as the *RequestCredential* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value " * BIS_UpdateManifestSignerInfoName,*" or
-       | There were no signers associated with the identified signer’s information file, or
-       | There was more than one signer associated with the identified signer’s information file, or
+       | The signed manifest supplied as the *RequestCredential* parameter did not include a signer's information file with the *SignerInformationName* identifying attribute value " * BIS_UpdateManifestSignerInfoName,*" or
+       | There were no signers associated with the identified signer's information file, or
+       | There was more than one signer associated with the identified signer's information file, or
        | Any other unspecified security violation occurred.
    * - EFI_DEVICE_ERROR
-     - | An unexpected internal error occurred while analyzing the new certificate’s key algorithm, or
-       | An unexpected internal error occurred while attempting to retrieve the public key algorithm of the manifest’s signer’s certificate, or
+     - | An unexpected internal error occurred while analyzing the new certificate's key algorithm, or
+       | An unexpected internal error occurred while attempting to retrieve the public key algorithm of the manifest's signer's certificate, or
        | An unexpected internal error occurred in a cryptographic software module.
    * - EFI_INVALID_PARAMETER
      - | The *RequestCredential* parameter supplied by the caller is *NULL* or an invalid memory reference, or
@@ -4448,7 +4448,7 @@ Verifies the integrity and authorization of the indicated data object according 
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 Credentials
   A Signed Manifest containing verification information for the indicated data object. The Manifest signature itself must meet the requirements described below. This parameter is optional if a Boot Authorization Check is currently not required on this platform ( *Credentials.Data* may be *NULL* ), otherwise this parameter is required. The required syntax of the Signed Manifest is described in the Related Definition for Manifest Syntax below. Type EFI_BIS_DATA is defined in the *Initialize()* function description.
@@ -4470,9 +4470,9 @@ IsVerified
    //**********************************************************
 
 
-The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
+The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer's information file, and a signature block file. These three parts along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer's information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
 
-Note that the manifest file and signer’s information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
+Note that the manifest file and signer's information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
 
 
 .. code-block::
@@ -4536,11 +4536,11 @@ Gives the corresponding digest value for the data object. The value is base-64 e
 .. code-block::
 
    //**********************************************************
-   // Signer’s Information File Example
+   // Signer's Information File Example
    //**********************************************************
 
 
-The signer’s information file must include a section whose name matches the reserved data object section name of the section in the Manifest file. This section in the signer’s information file carries the integrity data for the corresponding section in the manifest file. An example signer’s information file is
+The signer's information file must include a section whose name matches the reserved data object section name of the section in the Manifest file. This section in the signer's information file carries the integrity data for the corresponding section in the manifest file. An example signer's information file is
 shown below.
 
 .. code-block::
@@ -4554,7 +4554,7 @@ shown below.
    Digest-Algorithms: SHA-1
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the corresponding manifest section)
 
-A line-by-line description of this signer’s information file is as follows.
+A line-by-line description of this signer's information file is as follows.
 
 
 .. code-block::
@@ -4568,7 +4568,7 @@ This is a standard header line that all signed manifests have. It must appear ex
 
    SignerInformationPersistentId: (base-64 representation of a unique GUID)
 
-The left-hand string must appear exactly as shown. The right-hand string must be a unique GUID for every signer’s information file created. The Win32 function UuidCreate() can be used for this on Win32 systems. The GUID is a binary value that must be base-64 encoded. Base-64 is a simple encoding scheme for representing binary values that uses only printing characters. Base-64 encoding is described in [BASE-64].
+The left-hand string must appear exactly as shown. The right-hand string must be a unique GUID for every signer's information file created. The Win32 function UuidCreate() can be used for this on Win32 systems. The GUID is a binary value that must be base-64 encoded. Base-64 is a simple encoding scheme for representing binary values that uses only printing characters. Base-64 encoding is described in [BASE-64].
 
 
 .. code-block::
@@ -4582,7 +4582,7 @@ The left-hand string must appear exactly as shown. The right-hand string must ap
 
    Name: memory:BootObject
 
-This identifies the section in the signer’s information file corresponding to the section with the same name in the manifest file described earlier. The string " *memory:BootObject* " must appear exactly as shown.
+This identifies the section in the signer's information file corresponding to the section with the same name in the manifest file described earlier. The string " *memory:BootObject* " must appear exactly as shown.
 
 
 .. code-block::
@@ -4597,7 +4597,7 @@ This enumerates the digest algorithms for which integrity data is included for t
   SHA-1-Digest: (base-64 representation of a SHA-1 digest of the corresponding manifest section)
 
 
-Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section’s " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
+Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section's " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
 
 
 .. code-block::
@@ -4606,12 +4606,12 @@ Gives the corresponding digest value for the corresponding manifest section. The
    // Signature Block File Example
    //**********************************************************
 
-A signature block file is a raw binary file (not base-64 encoded) that is a PKCS#7 defined format signature block. The signature block covers exactly the contents of the signer’s information file. There must be a correspondence between the name of the signer’s information file and the signature block file. The base name matches, and the three-character extension is modified to reflect the signature algorithm used according to the following rules:
+A signature block file is a raw binary file (not base-64 encoded) that is a PKCS#7 defined format signature block. The signature block covers exactly the contents of the signer's information file. There must be a correspondence between the name of the signer's information file and the signature block file. The base name matches, and the three-character extension is modified to reflect the signature algorithm used according to the following rules:
 
 -  DSA signature algorithm (which uses SHA-1 hash): extension   is DSA.
 -  RSA signature algorithm with MD5 hash: extension is RSA.
 
-So for example with a signer’s information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
+So for example with a signer's information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
 
 The format of a signature block file is defined in [PKCS].
 
@@ -4625,7 +4625,7 @@ If a Boot Authorization Check is not currently required on this platform, no aut
 -  In this case, the credentials are optional. If they are not supplied ( *Credentials.Data* is *NULL* ), no integrity check is performed, and the function returns immediately with a "success" indication and *IsVerified* is *TRUE*.
 -  If the credentials are supplied ( *Credentials.Data* is other than *NULL* ), integrity checks are performed as follows:
 
-   —  Verify the credentials - The credentials parameter is a valid signed Manifest, with a single signer. The signer’s identity is included in the credential as a certificate.
+   —  Verify the credentials - The credentials parameter is a valid signed Manifest, with a single signer. The signer's identity is included in the credential as a certificate.
 
    — Verify the data object - The Manifest must contain a section named " *memory:BootObject,*" with associated verification information (in other words, hash value). The hash value from this Manifest section must match the hash value computed over the specified *DataObject* data.
 
@@ -4633,17 +4633,17 @@ If a Boot Authorization Check is not currently required on this platform, no aut
 
 If a Boot Authorization Check is currently required on this platform, authorization and integrity checks are performed. The integrity check is the same as in the case above, except that it is required. The following rules are applied:
 
--  Verify the credentials - The credentials parameter is required in this case ( *Credentials.Data* must be other than *NULL* ). The credentials parameter is a valid Signed Manifest, with a single signer. The signer’s identity is included in the credential as a certificate.
+-  Verify the credentials - The credentials parameter is required in this case ( *Credentials.Data* must be other than *NULL* ). The credentials parameter is a valid Signed Manifest, with a single signer. The signer's identity is included in the credential as a certificate.
 -  Verify the data object - The Manifest must contain a section named " *memory:BootObject,*" with associated verification information (in other words, hash value). The hash value from this Manifest section must match the hash value computed over the specified *DataObject* data.
 -  Do Authorization check — This happens one of two ways depending on whether or not the platform currently has a Boot Object Authorization Certificate configured.
 
    — If a Boot Object Authorization Certificate is not currently configured, this function interacts with the user in a platform-specific way to determine whether the operation should succeed.
 
-   — If a Boot Object Authorization Certificate is currently configured, this function uses the Boot Object Authorization Certificate to determine whether the operation should succeed. The public key certified by the signer’s certificate must match the public key in the Boot Object Authorization Certificate configured for this platform. The match must be direct, that is, the signature authority cannot be delegated along a certificate chain.
+   — If a Boot Object Authorization Certificate is currently configured, this function uses the Boot Object Authorization Certificate to determine whether the operation should succeed. The public key certified by the signer's certificate must match the public key in the Boot Object Authorization Certificate configured for this platform. The match must be direct, that is, the signature authority cannot be delegated along a certificate chain.
 
    — If these checks succeed, the function returns with a "success" indication and *IsVerified* is *TRUE*. Otherwise, *IsVerified* is *FALSE* and the function returns with a "security violation" indication.
 
-Note that if a Boot Authorization Check is currently required on this platform this function always performs an authorization check, either through platform-specific user interaction or through a signature generated with the private key corresponding to the public key in the platform’s Boot Object Authorization Certificate.
+Note that if a Boot Authorization Check is currently required on this platform this function always performs an authorization check, either through platform-specific user interaction or through a signature generated with the private key corresponding to the public key in the platform's Boot Object Authorization Certificate.
 
 
 **Status Codes Returned**
@@ -4671,7 +4671,7 @@ Note that if a Boot Authorization Check is currently required on this platform t
    * - EFI_SECURITY_VIOLATION
      - | The signed manifest supplied as the *Credentials* parameter was invalid (could not be parsed),
        | or
-       | The signed manifest supplied as the *Credentials* parameter failed to verify using the installed Boot Object Authorization Certificate or the signer’s Certificate in *Credentials,*
+       | The signed manifest supplied as the *Credentials* parameter failed to verify using the installed Boot Object Authorization Certificate or the signer's Certificate in *Credentials,*
        | or
        | Platform-specific authorization failed,
        | or
@@ -4683,20 +4683,20 @@ Note that if a Boot Authorization Check is currently required on this platform t
        | or
        | The signed manifest supplied as the *Credentials* parameter had a signing certificate with an unsupported public-key algorithm,
        | or
-       | The manifest section named " *memory:BootObject* " did not include a digest with a digest algorithm corresponding to the signing certificate’s public key algorithm,
+       | The manifest section named " *memory:BootObject* " did not include a digest with a digest algorithm corresponding to the signing certificate's public key algorithm,
        | or
        | The data object supplied as the *DataObject* parameter and referenced by the manifest section named " *memory:BootObject* " did not verify with the digest supplied in that manifest section,
        | or
-       | The signed manifest supplied as the *Credentials* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value " *BI S_VerifiableObjectSignerInfoName,*" or
-       | There were no signers associated with the identified signer’s information file,
+       | The signed manifest supplied as the *Credentials* parameter did not include a signer's information file with the *SignerInformationName* identifying attribute value " *BI S_VerifiableObjectSignerInfoName,*" or
+       | There were no signers associated with the identified signer's information file,
        | or
-       | There was more than one signer associated with the identified signer’s information file,
+       | There was more than one signer associated with the identified signer's information file,
        | or
-       | The platform’s check flag is "on" (requiring authorization checks) but the *Credentials.Data* supplied by the caller is *NULL,*
+       | The platform's check flag is "on" (requiring authorization checks) but the *Credentials.Data* supplied by the caller is *NULL,*
        | or
        | Any other unspecified security violation occurred.
    * - EFI_DEVICE_ERROR
-     - | An unexpected internal error occurred while attempting to retrieve the public key algorithm of the manifest’s signer’s certificate,
+     - | An unexpected internal error occurred while attempting to retrieve the public key algorithm of the manifest's signer's certificate,
        | or
        | An unexpected internal error occurred in a cryptographic software module.
 
@@ -4731,7 +4731,7 @@ Verifies the integrity and authorization of the indicated data object according 
 **Parameters**
 
 AppHandle
-  An opaque handle that identifies the caller’s instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  An opaque handle that identifies the caller's instance of initialization of the BIS service. Type BIS_APPLICATION_HANDLE is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 
 Credentials
@@ -4744,7 +4744,7 @@ SectionName
   An ASCII string giving the section name in the manifest holding the verification information (in other words, hash value) that corresponds to *DataObject*. Type EFI_BIS_DATA is defined in the *Initialize()* function description.
 
 AuthorityCertificate
-  A digital certificate whose public key must match the signer’s public key which is found in the credentials. This parameter is optional ( *AuthorityCertificate.Data* may be *NULL* ). Type EFI_BIS_DATA is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
+  A digital certificate whose public key must match the signer's public key which is found in the credentials. This parameter is optional ( *AuthorityCertificate.Data* may be *NULL* ). Type EFI_BIS_DATA is defined in the  `EFI_BIS_PROTOCOL.Initialize()`_ function description.
 
 
 IsVerified
@@ -4759,9 +4759,9 @@ IsVerified
   // Manifest Syntax
   //**********************************************************
 
-The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer’s information file, and a signature block file. These three parts along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer’s information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
+The Signed Manifest consists of three parts grouped together into an Electronic Shrink Wrap archive as described in [SM spec]: a manifest file, a signer's information file, and a signature block file. These three parts along with examples are described in the following sections. In these examples, text in parentheses is a description of the text that would appear in the signed manifest. Text outside of parentheses must appear exactly as shown. Also note that manifest files and signer's information files must conform to a 72-byte line-length limit. Continuation lines (lines beginning with a single "space" character) are used for lines longer than 72 bytes. The examples given here follow this rule for continuation lines.
 
-Note that the manifest file and signer’s information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
+Note that the manifest file and signer's information file parts of a Signed Manifest are ASCII text files. In cases where these files contain a base-64 encoded string, the string is an ASCII string before base-64 encoding.
 
 
 .. code-block::
@@ -4802,7 +4802,7 @@ The left-hand string must appear exactly as shown. The right-hand string must be
 
    Name: (a memory-type data object name)
 
-This identifies the section that carries the integrity data for the target Data Object. The right-hand string must obey the syntax for memory-type references, that is, it is of the form " *memory:SomeUniqueName*." The " *memory:* " part of this string must appear exactly. The " *SomeUniqueName* " part is chosen by the caller. It must be unique within the section names in this manifest file. The entire " *memory:SomeUniqueName* " string must match exactly the corresponding string in the signer’s information file described below. Furthermore, this entire string must match the value given for the *SectionName* parameter to this function. Note that the target Data Object cannot be found directly from this manifest. A caller verifying the Data Object integrity must load the Data Object into memory and specify its memory location explicitly to this verification function through the *DataObject* parameter.
+This identifies the section that carries the integrity data for the target Data Object. The right-hand string must obey the syntax for memory-type references, that is, it is of the form " *memory:SomeUniqueName*." The " *memory:* " part of this string must appear exactly. The " *SomeUniqueName* " part is chosen by the caller. It must be unique within the section names in this manifest file. The entire " *memory:SomeUniqueName* " string must match exactly the corresponding string in the signer's information file described below. Furthermore, this entire string must match the value given for the *SectionName* parameter to this function. Note that the target Data Object cannot be found directly from this manifest. A caller verifying the Data Object integrity must load the Data Object into memory and specify its memory location explicitly to this verification function through the *DataObject* parameter.
 
 
 .. code-block::
@@ -4821,10 +4821,10 @@ Gives the corresponding digest value for the data object. The value is base-64 e
 .. code-block::
 
    //**********************************************************
-   // Signer’s Information File Example
+   // Signer's Information File Example
    //**********************************************************
 
-The signer’s information file must include a section whose name matches the reserved data object section name of the section in the Manifest file. This section in the signer’s information file carries the integrity data for the corresponding section in the manifest file. An example signer’s information file is shown below.
+The signer's information file must include a section whose name matches the reserved data object section name of the section in the Manifest file. This section in the signer's information file carries the integrity data for the corresponding section in the manifest file. An example signer's information file is shown below.
 
 
 .. code-block::
@@ -4837,7 +4837,7 @@ The signer’s information file must include a section whose name matches the re
    Digest-Algorithms: SHA-1
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the corresponding manifest section)
 
-A line-by-line description of this signer’s information file is as follows.
+A line-by-line description of this signer's information file is as follows.
 
 
 .. code-block::
@@ -4851,7 +4851,7 @@ This is a standard header line that all signed manifests have. It must appear ex
 
    SignerInformationPersistentId: (base-64 representation of a unique GUID)
 
-The left-hand string must appear exactly as shown. The right-hand string must be a unique GUID for every signer’s information file created. The Win32 function UuidCreate() can be used for this on Win32 systems. The GUID is a binary value that must be base-64 encoded. Base-64 is a simple encoding scheme for representing binary values that uses only printing characters. Base-64 encoding is described in [BASE-64].
+The left-hand string must appear exactly as shown. The right-hand string must be a unique GUID for every signer's information file created. The Win32 function UuidCreate() can be used for this on Win32 systems. The GUID is a binary value that must be base-64 encoded. Base-64 is a simple encoding scheme for representing binary values that uses only printing characters. Base-64 encoding is described in [BASE-64].
 
 
 .. code-block::
@@ -4864,7 +4864,7 @@ The left-hand string must appear exactly as shown. The right-hand string must ap
 
    Name: (a memory-type data object name)
 
-This identifies the section in the signer’s information file corresponding to the section with the same name in the manifest file described earlier. The right-hand string must match exactly the corresponding string in the manifest file described above.
+This identifies the section in the signer's information file corresponding to the section with the same name in the manifest file described earlier. The right-hand string must match exactly the corresponding string in the manifest file described above.
 
 
 .. code-block::
@@ -4878,7 +4878,7 @@ This enumerates the digest algorithms for which integrity data is included for t
 
    SHA-1-Digest: (base-64 representation of a SHA-1 digest of the corresponding manifest section)
 
-Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section’s " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
+Gives the corresponding digest value for the corresponding manifest section. The value is base-64 encoded. Note that for the purpose of computing the hash of the manifest section, the manifest section starts at the beginning of the opening " *Name:* " keyword and continues up to, but not including, the next section's " *Name:* " keyword or the end-of-file. Thus the hash includes the blank line(s) at the end of a section and any newline(s) preceding the next " *Name:* " keyword or end-of-file.
 
 
 .. code-block::
@@ -4887,12 +4887,12 @@ Gives the corresponding digest value for the corresponding manifest section. The
    // Signature Block File Example
    //**********************************************************
 
-A signature block file is a raw binary file (not base-64 encoded) that is a PKCS#7 defined format signature block. The signature block covers exactly the contents of the signer’s information file. There must be a correspondence between the name of the signer’s information file and the signature block file. The base name matches, and the three-character extension is modified to reflect the signature algorithm used according to the following rules:
+A signature block file is a raw binary file (not base-64 encoded) that is a PKCS#7 defined format signature block. The signature block covers exactly the contents of the signer's information file. There must be a correspondence between the name of the signer's information file and the signature block file. The base name matches, and the three-character extension is modified to reflect the signature algorithm used according to the following rules:
 
 -  DSA signature algorithm (which uses SHA-1 hash): extension is DSA.
 -  RSA signature algorithm with MD5 hash: extension is RSA.
 
-So for example with a signer’s information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
+So for example with a signer's information file name of "myinfo.SF," the corresponding DSA signature block file name would be "myinfo.DSA."
 
 The format of a signature block file is defined in [PKCS].
 
@@ -4901,13 +4901,13 @@ The format of a signature block file is defined in [PKCS].
 
 This function verifies the integrity and authorization of the indicated data object according to the indicated credentials and authority certificate. Both an integrity check and an authorization check are performed. The rules for a successful integrity check are:
 
--  Verify the credentials - The credentials parameter is a valid Signed Manifest, with a single signer. The signer’s identity is included in the credential as a certificate.
+-  Verify the credentials - The credentials parameter is a valid Signed Manifest, with a single signer. The signer's identity is included in the credential as a certificate.
 -  Verify the data object - The Manifest must contain a section with the name as specified by the *SectionName* parameter, with associated verification information (in other words, hash value). The hash value from this Manifest section must match the hash value computed over the data specified by the *DataObject* parameter of this function.
 
 The authorization check is optional. It is performed only if the *AuthorityCertificate.Data* parameter is other than *NULL* . If it is other than *NULL,* the rules for a successful authorization check are:
 
 -  The *AuthorityCertificate* parameter is a valid digital certificate. There is no requirement regarding the signer (issuer) of this certificate.
--  The public key certified by the signer’s certificate must match the public key in the *AuthorityCertificate*. The match must be direct, that is, the signature authority cannot be delegated along a certificate chain.
+-  The public key certified by the signer's certificate must match the public key in the *AuthorityCertificate*. The match must be direct, that is, the signature authority cannot be delegated along a certificate chain.
 
 If all of the integrity and authorization check rules are met, the function returns with a "success" indication and *IsVerified* is *TRUE*. Otherwise, it returns with a nonzero
 specific error code and *IsVerified* is *FALSE*.
@@ -4939,20 +4939,20 @@ specific error code and *IsVerified* is *FALSE*.
    * - EFI_SECURITY_VIOLATION
      - | The *Credentials.Data* supplied by the caller is *NULL,* or
        | The *AuthorityCertificate* supplied by the caller was invalid (could not be parsed), or
-       | The signed manifest supplied as *Credentials* failed to verify using the *AuthorityCertificate* supplied by the caller or the manifest’s signer’s certificate, or
+       | The signed manifest supplied as *Credentials* failed to verify using the *AuthorityCertificate* supplied by the caller or the manifest's signer's certificate, or
        | Any other required attribute value was missing, or
        | The signed manifest supplied as the *Credentials* parameter did not include a signer certificate, or
        | The signed manifest supplied as the *Credentials* parameter did not include the manifest section named according to *SectionName,* or
        | The signed manifest supplied as the *Credentials* parameter had a signing certificate with an unsupported public-key algorithm, or
-       | The manifest section named according to *SectionName* did not include a digest with a digest algorithm corresponding to the signing certificate’s public key algorithm, or
+       | The manifest section named according to *SectionName* did not include a digest with a digest algorithm corresponding to the signing certificate's public key algorithm, or
        | The data object supplied as the *DataObject* parameter and referenced by the manifest section named according to *SectionName* did not verify with the digest supplied in that manifest section, or
    * - EFI_SECURITY_VIOLATION
-     - | The signed manifest supplied as the *Credentials* parameter did not include a signer’s information file with the *SignerInformationName* identifying attribute value " *BI S_VerifiableObjectSignerInfoName,*" or
-       | There were no signers associated with the identified signer’s information file, or
-       | There was more than one signer associated with the identified signer’s information file, or
+     - | The signed manifest supplied as the *Credentials* parameter did not include a signer's information file with the *SignerInformationName* identifying attribute value " *BI S_VerifiableObjectSignerInfoName,*" or
+       | There were no signers associated with the identified signer's information file, or
+       | There was more than one signer associated with the identified signer's information file, or
        | Any other unspecified security violation occurred.
    * - EFI_DEVICE_ERROR
-     - | An unexpected internal error occurred while attempting to retrieve the public key algorithm of the manifest’s signer’s certificate, or
+     - | An unexpected internal error occurred while attempting to retrieve the public key algorithm of the manifest's signer's certificate, or
        | An unexpected internal error occurred in a cryptographic software module.
 
 
@@ -4987,14 +4987,14 @@ Elsewhere in this specification there is defined a discoverable network boot usi
 
 This section defines a related method indicated by other codes in the DHCP options, in which the name and path of the NBP are specified as a URI string in one of several formats specifying protocol and unique name identifying the NBP for the specified protocol. In this method the NBP will be downloaded via IPV4 or IPV6 HTTP protocol if the tag indicates x64 UEFI HTTP Boot (type code 0x0f for x86 and 0x10 for x64).
 
-In the future other protocols such as FTP or NFS could be encoded with both new tag types and corresponding URIs (e.g., ‘ftp://nbp.efi or nfs://nbp.efi, respectively). However, assignment of these type codes has not yet occurred.
+In the future other protocols such as FTP or NFS could be encoded with both new tag types and corresponding URIs (e.g., 'ftp://nbp.efi or nfs://nbp.efi, respectively). However, assignment of these type codes has not yet occurred.
 
-The rest of this section will describe ‘HTTP Boot’ as one example of ‘boot from URI’. It is expected that the procedure can be extended as additional protocol type codes
+The rest of this section will describe 'HTTP Boot' as one example of 'boot from URI'. It is expected that the procedure can be extended as additional protocol type codes
 are defined.
 
 Please reference the definitions of *EFI_DNS4_PROTOCOL* and *EFI_DNS6_PROTOCOL* elsewhere in this document. In systems that also support one of both of these protocols, the target URI can be specified using Internet domain name format understood by DNS servers supporting the appropriate RFC specifications.
 
-Also, elsewhere in this document, the PXE2.1 and UEFI2.4 netboot6 sections talk about the ‘boot from TFTP’ method of ‘boot from URI.’
+Also, elsewhere in this document, the PXE2.1 and UEFI2.4 netboot6 sections talk about the 'boot from TFTP' method of 'boot from URI.'
 
 The following RFC documents should be consulted for network message details related to the processes described in this chapter:
 
@@ -5238,7 +5238,7 @@ Each message contains standard DHCP parameters: an IP address for the client and
 From the received DHCPOFFER(s), the client records the information as follows:
 
 -  Client IP address (and other parameters) offered by a standard DHCP/BOOTP services.
--  If Boot URI information is provided thru ‘file’ field in DHCP Header or option 67, then the client will record the information as well.
+-  If Boot URI information is provided thru 'file' field in DHCP Header or option 67, then the client will record the information as well.
 -  Optional Name-server information if URI is displayed using domain-name
 
    - **Timeout**: After Client sent out the DHCP Discover packet, the Client will wait for a timeout to collect enough DHCP Offers. If failed to retrieve all the required information, the DHCP Discover will be retried, at most four times. The four timeout mechanisms is 4, 8, 16 and 32 seconds respectively,
@@ -5295,7 +5295,7 @@ Priority4
 
 If failed to retrieve <Boot URI / IP address / (on-demand) Name-server> information through all received DHCPOFFERs, this is deemed as FAILED-CONFIGURATION
 
-Assuming the boot image is in the boot subdirectory of the web server root, the supported URI could be one of below formats. [RFC3986] where ‘/boot/’ is replaced by administrator-created directory, and ‘image’ is the file name of the NBP.
+Assuming the boot image is in the boot subdirectory of the web server root, the supported URI could be one of below formats. [RFC3986] where '/boot/' is replaced by administrator-created directory, and 'image' is the file name of the NBP.
 
 *http://reg-name:port/boot/image*
 
@@ -5342,7 +5342,7 @@ In the case of a home environment without a DHCP server, the above message excha
 Message in DNS Query/Reply
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The DNS Query/Reply is a standard process defined in DNS Protocol [RFC 1034, RFC 1035]. Multiple IP address might be retrieved from the DNS process. It’s the HTTP Boot Client driver’s responsibility to select proper IP address automatically or expose user interface for customer to decide proper IP address.
+The DNS Query/Reply is a standard process defined in DNS Protocol [RFC 1034, RFC 1035]. Multiple IP address might be retrieved from the DNS process. It is the HTTP Boot Client driver's responsibility to select proper IP address automatically or expose user interface for customer to decide proper IP address.
 
 
 .. _message-in-http-download-1:

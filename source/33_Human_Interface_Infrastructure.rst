@@ -200,7 +200,7 @@ The ability to have the forms processing engine render content when directly con
 Disconnected Forms Browser/Processor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-By enabling the ability to import and export a platform’s settings, this infrastructure can also enable the ability for offline configuration. In this instance, a forms processor can interpret a given platform’s form data and enable (either through user interaction or through automated scripting) the changing of configuration settings. These settings can then be applied to the target platform when a connection is established.
+By enabling the ability to import and export a platform's settings, this infrastructure can also enable the ability for offline configuration. In this instance, a forms processor can interpret a given platform's form data and enable (either through user interaction or through automated scripting) the changing of configuration settings. These settings can then be applied to the target platform when a connection is established.
 
 
 .. figure:: Images/HII-10.png
@@ -298,7 +298,7 @@ Input from other devices, such as limited keys on a front panel, can be handled 
 
 -  Programmatically make the limited keys mimic a keyboard or mouse-like pointing device.
 
-Pointing devices require no localization. They are universally understood by the subset of the world population addressed in this specification. For example, if a person does not know how to use a mouse or other pointing device, it is probably not a good idea to allow that person to change a system’s configuration.
+Pointing devices require no localization. They are universally understood by the subset of the world population addressed in this specification. For example, if a person does not know how to use a mouse or other pointing device, it is probably not a good idea to allow that person to change a system's configuration.
 
 On the other hand, keyboards are localized at the keycaps but not in the electronics. In other words, a French keyboard and a German keyboard might have very different keys but the software inside the keyboard--let alone the software in the system at the other end of the wire--cannot know which set of keycaps are installed.
 
@@ -363,12 +363,12 @@ assigned to it.
 -  Under normal circumstances, a key that has any Unicode character code definitions generally has a modifier key value of *EFI_NULL_MODIFIER.* This value means the key has no special function other than the printing of a character. An exception to the rule is if any of the Unicode character codes have a value of 0xFFFF. Although rarely used, this value is the one case in which a key might have both a printable character and an active control key value.
 
 
-An example of this exception would be the numeric keypad’s insert key. The definition for this key on a standard US keyboard is as follows:
+An example of this exception would be the numeric keypad's insert key. The definition for this key on a standard US keyboard is as follows:
 
 .. code-block::
 
    Key = EfiKeyZero
-   Unicode = 0x0030 (basically a ‘0’)
+   Unicode = 0x0030 (basically a '0')
    ShiftedUnicode = 0xFFFF (the exception to the rule)
    AltGrUnicode = 0x0000
    ShiftedAltGrUnicode = 0x0000
@@ -382,7 +382,7 @@ This key is one of the few keys that, under normal circumstances, prints somethi
 Modifier Keys
 $$$$$$$$$$$$$
 
-The definitions of the modifier keys allow for special functionality that is not necessarily accomplished by a printable character. Many of these modifier keys are flags to toggle certain state bits on and off inside of a keyboard driver. An example is **EFI_CAPS_LOCK_MODIFIER**. This state being active could alter what the typing of a particular key produces. Other control keys, such as **EFI_LEFT_ARROW_MODIFIER** and **EFI_END_MODIFIER**, affect the position of the cursor. One modifier key is likely unfamiliar to most people who exclusively use US keyboards, and that key is the **EFI_ALT_GR_MODIFIER** key. This key’s primary purpose is to activate a secondary type of shift modifier that exposes additional printable characters on certain keys. In some keyboard layouts, this key does not exist and is normally the **EFI_RIGHT_ALT_MODIFIER** key. None of the other modifier key functions should be a mystery to someone familiar with the usage of a standard computer keyboard.
+The definitions of the modifier keys allow for special functionality that is not necessarily accomplished by a printable character. Many of these modifier keys are flags to toggle certain state bits on and off inside of a keyboard driver. An example is **EFI_CAPS_LOCK_MODIFIER**. This state being active could alter what the typing of a particular key produces. Other control keys, such as **EFI_LEFT_ARROW_MODIFIER** and **EFI_END_MODIFIER**, affect the position of the cursor. One modifier key is likely unfamiliar to most people who exclusively use US keyboards, and that key is the **EFI_ALT_GR_MODIFIER** key. This key's primary purpose is to activate a secondary type of shift modifier that exposes additional printable characters on certain keys. In some keyboard layouts, this key does not exist and is normally the **EFI_RIGHT_ALT_MODIFIER** key. None of the other modifier key functions should be a mystery to someone familiar with the usage of a standard computer keyboard.
 
 An example of a few descriptor entries would be as follows:
 
@@ -415,7 +415,7 @@ An example of a few descriptor entries would be as follows:
 .. code-block::
 
    //
-   // If it’s a dead key, we need to pass a list of physical key
+   // If it is a dead key, we need to pass a list of physical key
    // names, each with a unicode, shifted, altgr, shiftedaltgr
    // character code. Each key name will have a Modifier value of
    // EFI_NS_KEY_MODIFIER for the first entry, and then the list of
@@ -823,7 +823,7 @@ Questions have the following attributes (in addition to those of statements):
 
 **Value** —  Each question has a current value. See `Values`_ for more information.
 
-**Value Format** —  The format used to store a question’s value.
+**Value Format** —  The format used to store a question's value.
 
 **Value Storage** —  The means by which values are stored. See `Storage Requirements`_ for more information.
 
@@ -833,7 +833,7 @@ Questions have the following attributes (in addition to those of statements):
 
 **Validation** —  New values assigned to questions can be validated, using validation expressions, or, if connected, using a callback. See `Validation`_ for more information.
 
-**Callback** —  If set, the callback will be called when the question’s value is changed. In some cases, the presence of these callbacks prevents the question’s value from being edited while disconnected. The question can control whether a particular option can be displayed by nesting it inside of an *EFI_IFR_SUPPRESS_IF* expression. Form Browsers do not display Suppressed Options, but Suppressed Options may still be examined by Form Processors.
+**Callback** —  If set, the callback will be called when the question's value is changed. In some cases, the presence of these callbacks prevents the question's value from being edited while disconnected. The question can control whether a particular option can be displayed by nesting it inside of an *EFI_IFR_SUPPRESS_IF* expression. Form Browsers do not display Suppressed Options, but Suppressed Options may still be examined by Form Processors.
 
 
 **Syntax**
@@ -870,7 +870,7 @@ Other unknown opcodes are permitted but are ignored.
 Values
 %%%%%%
 
-Question values are a data type listed in `Data Types`_. During initialization of the Forms Processor or Forms Browser, the values of all enabled questions are retrieved. If the value cannot be retrieved, then the question’s value is *Undefined.*
+Question values are a data type listed in `Data Types`_. During initialization of the Forms Processor or Forms Browser, the values of all enabled questions are retrieved. If the value cannot be retrieved, then the question's value is *Undefined.*
 
 A question with the value of type *Undefined* will be suppressed. This suppression will be reevaluated based on Value Refresh or when any question value on the selected form is changed.
 
@@ -878,9 +878,9 @@ When the form is submitted, the modified values are written to Value Storage. Wh
 
 When a question value is retrieved, the following process is used:
 
-#. Set the this internal constant to have the same value as the one read from the question’s storage.**
+#. Set the this internal constant to have the same value as the one read from the question's storage.**
 
-#. If present, change the current question value to the value returned by a question’s nested *EFI_IFR_READ* operator.
+#. If present, change the current question value to the value returned by a question's nested *EFI_IFR_READ* operator.
 
 
 .. figure:: Images/HII-16.png
@@ -894,9 +894,9 @@ When a question value is changed, the following process is used:
 
 #. Set the this internal constant to have the same value as the current question value.
 
-#. If present, evaluate the question’s nested *EFI_IFR_WRITE* ( `EFI_IFR_WRITE`_ ) operator.
+#. If present, evaluate the question's nested *EFI_IFR_WRITE* ( `EFI_IFR_WRITE`_ ) operator.
 
-#. Write the value to the question’s storage
+#. Write the value to the question's storage
 
 
 .. figure:: Images/HII-17.png
@@ -911,7 +911,7 @@ When a question value is changed, the following process is used:
 Storage Requirements
 %%%%%%%%%%%%%%%%%%%%
 
-Question storage requirements describe the type and size of storage for the value. These storage requirements describe whether the question’s value will be stored as an EFI global variable or using driver local storage. It also describes whether the value is packed together with other values in a buffer, or passed as a name-value pair. See `Storage`_ for more information.
+Question storage requirements describe the type and size of storage for the value. These storage requirements describe whether the question's value will be stored as an EFI global variable or using driver local storage. It also describes whether the value is packed together with other values in a buffer, or passed as a name-value pair. See `Storage`_ for more information.
 
 
 .. _display-1:
@@ -950,7 +950,7 @@ Action buttons have no additional attributes other than the common question attr
 Boolean
 %%%%%%%
 
-Boolean questions are those that allow a choice between **TRUE** and **FALSE**. The question’s value is Boolean. In general, construct questions so that the prompt text asks questions resulting in ‘yes/enabled/on’ is ‘true’ and ‘no/disabled/off’ is ‘false’.
+Boolean questions are those that allow a choice between **TRUE** and **FALSE**. The question's value is Boolean. In general, construct questions so that the prompt text asks questions resulting in 'yes/enabled/on' is 'true' and 'no/disabled/off' is 'false'.
 
 Boolean questions may be displayed as a check box, two radio buttons, a selection list, a list box, or a drop list box.
 
@@ -1020,7 +1020,7 @@ Number questions allow modification of an integer value up to 64-bits. Number qu
 
 Number questions have the following attributes:
 
-**Radix** —  Hint describes the output radix of numbers. The possible values are unsigned decimal, signed decimal or hexadecimal. Numbers displayed in hexadecimal will be prefixed by ‘0x’
+**Radix** —  Hint describes the output radix of numbers. The possible values are unsigned decimal, signed decimal or hexadecimal. Numbers displayed in hexadecimal will be prefixed by '0x'
 
 **Minimum Value** —  The minimum unsigned value which can be accepted for this question.
 
@@ -1210,9 +1210,9 @@ Options have the following attributes:
 
 **Value** —   The value for the option.
 
-**Default** —   If set, this is the option selected when the user asks for the defaults. Only one visible option can have this bit set within a question’s scope.
+**Default** —   If set, this is the option selected when the user asks for the defaults. Only one visible option can have this bit set within a question's scope.
 
-**Manufacturing Default** —   If set, this is the option selected when manufacturing defaults are set. Only one visible option can have this bit set within a question’s scope.
+**Manufacturing Default** —   If set, this is the option selected when manufacturing defaults are set. Only one visible option can have this bit set within a question's scope.
 
 **Syntax**
 
@@ -1369,7 +1369,7 @@ After evaluating an expression, there should be only one value left on the expre
 Rules
 %%%%%
 
-Rules are pre-defined expressions attached to the form. These rules may be used in any expression within the form’s scope. Each rule is given a unique identifier (0-255) when it is created by `EFI_IFR_RULE`_. This same identifier is used when the rule is referred to in an expression with  `EFI_IFR_RULE_REF`_.
+Rules are pre-defined expressions attached to the form. These rules may be used in any expression within the form's scope. Each rule is given a unique identifier (0-255) when it is created by `EFI_IFR_RULE`_. This same identifier is used when the rule is referred to in an expression with  `EFI_IFR_RULE_REF`_.
 
 To save space, rules are intended to allow manual or automatic extraction of common sub-expressions from form expressions.
 
@@ -1610,7 +1610,7 @@ The Forms Processor may encounter problems in interpreting the IFR. This section
 
 **Extended Opcodes.** —  Extended objects have a length longer than that expected by the Forms Processor. In this case, the Forms Processor interprets the object normally and ignores the extra data.
 
-**Malformed Forms Sets** —  Malformed forms sets occur when an object’s length would cause it extend beyond the end of the forms set, or when the end of the forms set occurs while a scope is still open. In this case, the entire forms set is ignored.
+**Malformed Forms Sets** —  Malformed forms sets occur when an object's length would cause it extend beyond the end of the forms set, or when the end of the forms set occurs while a scope is still open. In this case, the entire forms set is ignored.
 
 **Reserved Bits Set.** — The Forms Processor should ignore all set reserved bits.
 
@@ -1966,7 +1966,7 @@ Fonts
 
 This section describes how fonts are used within the UEFI environment.
 
-UEFI describes a standard font, which is required for all systems which support text display on bitmapped output devices. The standard font (named ‘system’) is a fixed pitch font, where all characters are either narrow (8x19) or wide (16x19). UEFI also allows for display of other fonts, both fixed-pitch and variable-pitch. Platform support for these fonts is optional.
+UEFI describes a standard font, which is required for all systems which support text display on bitmapped output devices. The standard font (named 'system') is a fixed pitch font, where all characters are either narrow (8x19) or wide (16x19). UEFI also allows for display of other fonts, both fixed-pitch and variable-pitch. Platform support for these fonts is optional.
 
 UEFI fonts are described using either the Simplified Font Package ( `Simplified Font Package`_ ) or the normal Font Package ( `Font Package`_ ).
 
@@ -2026,11 +2026,11 @@ Fonts can vary in width, style, baseline, height, size, and so on. The fixed fon
 
 **cap_height** —  The distance from the base of the Caps to the top of the Caps
 
-**x_height** —  The distance from the baseline to the top of the lower case ‘x’
+**x_height** —  The distance from the baseline to the top of the lower case 'x'
 
 **descender** —  The distance some characters extended below the baseline (g, j, p, q, y)
 
-**ascender** —  The distance from the top of the lower case ‘x’ to the tall lower case characters (b, d, f, h, k, l)
+**ascender** —  The distance from the top of the lower case 'x' to the tall lower case characters (b, d, f, h, k, l)
 
 
 The following figure illustrates the font description terms:
@@ -2110,7 +2110,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Unlike the fixed fonts, proportional fonts do not have a predefined character cell; instead the character cell is created based on the characters that are being displayed in the current line. In a proportional font only the glyph data is defined, no whitespace. Instead, the proportional font defines five parameters (Width, Height, Offset_X, Offset_Y, & Advance), which allow the glyph data to be position in the character cell and calculate the origin of the next character.
 
-In the figure below, you can see these parameters (in ‘[...]’) for the characters shown, in addition, you can see the actual byte storage (the padding to the nearest byte is shown shaded).
+In the figure below, you can see these parameters (in '[...]') for the characters shown, in addition, you can see the actual byte storage (the padding to the nearest byte is shown shaded).
 
 
 .. figure:: Images/HII-23.png
@@ -2166,9 +2166,9 @@ Images
 
 The format of the images to be stored in the Human Interface Infrastructure (HII) database have been created to conform to the industry standard 1-bit, 4-bit, 8-bit, and 24-bit video memory layouts. The 24-bit and 32-bit display systems have the exact same display capabilities and the exact same pixel definition. The difference is that the 32-bit pixels are DWORD aligned for improve CPU efficiency when accessing video memory. The extra byte that is inserted from the 24-bit and the 32-bit layout has no bearing on the actual screen.
 
-Video memory is arranged left-to-right, and then top-to-bottom. In a 1-bit or monochrome display, the most significant bit of the first byte defines the screen’s upper left most pixel. In a 4-bit or 16 color, display the most significant nibble of the first byte defines the screen’s upper left most pixel. In a 8-bit or 256 color display, the first byte defines the screen’s upper left most pixel.
+Video memory is arranged left-to-right, and then top-to-bottom. In a 1-bit or monochrome display, the most significant bit of the first byte defines the screen's upper left most pixel. In a 4-bit or 16 color, display the most significant nibble of the first byte defines the screen's upper left most pixel. In a 8-bit or 256 color display, the first byte defines the screen's upper left most pixel.
 
-In both the 24-bit and 32-bit TrueColor displays, the first three bytes defines the screen’s upper left most pixel. The first byte is the pixel’s blue component value, the next byte is the pixel’s green component value, and the third byte is the pixel’s red component value (B,G,R). Each color component value can vary from 0x00 (color off) to 0xFF (color full on), allowing 16.8 million colors that can be specified. In the 32-bit TrueColor display modes, the fourth byte is a don’t care.
+In both the 24-bit and 32-bit TrueColor displays, the first three bytes defines the screen's upper left most pixel. The first byte is the pixel's blue component value, the next byte is the pixel's green component value, and the third byte is the pixel's red component value (B,G,R). Each color component value can vary from 0x00 (color off) to 0xFF (color full on), allowing 16.8 million colors that can be specified. In the 32-bit TrueColor display modes, the fourth byte is a don't care.
 
 
 .. _converting-to-a-32-bit-display:
@@ -2268,7 +2268,7 @@ When a form is made active, the forms browser sends the *EFI_BROWSER_ACTION_FORM
 
 The forms browser maintains a current question value for each question on active forms. The current question value is the last value that the forms browser read from storage/callback (`Values`_ ) or the last value committed by the user. The form is considered modified if any of the current question values are modified (see Questions, below). The forms browser refreshes the current question values of at least questions on the selected with a non-zero refresh interval.
 
-The forms browser maintains a selected question on the selected form. The selected question is the primary focus of the user’s interaction. When a form is selected, the forms browser must choose a selectable question (   `Evaluation of Selectable Statements`_ , "Evaluation of Selectable Statements") as the selected question, if one is present on the form.
+The forms browser maintains a selected question on the selected form. The selected question is the primary focus of the user's interaction. When a form is selected, the forms browser must choose a selectable question (   `Evaluation of Selectable Statements`_ , "Evaluation of Selectable Statements") as the selected question, if one is present on the form.
 
 The standard active form behaviors are:
 
@@ -2312,7 +2312,7 @@ With some question types and user interface styles, this behavior is hidden from
 
 This behavior corresponds to the CHANGING browser action request for questions that support callback.
 
-**Commit** —   When the user chooses this required behavior, the forms browser validates the specified question value (see *EFI_IPF_INCONSISTENT_IF* , `EFI_IFR_INCONSISTENT_IF`_ ) and, if successful, places the selected question in the static state and updates the current question value to that specified while in the changing state. If the selected question’s current question value is different than the selected question’s original question value, the selected question is considered modified. The form browser must then re-evaluate the modifiability, selectability and visibility of other questions in the selected form.
+**Commit** —   When the user chooses this required behavior, the forms browser validates the specified question value (see *EFI_IPF_INCONSISTENT_IF* , `EFI_IFR_INCONSISTENT_IF`_ ) and, if successful, places the selected question in the static state and updates the current question value to that specified while in the changing state. If the selected question's current question value is different than the selected question's original question value, the selected question is considered modified. The form browser must then re-evaluate the modifiability, selectability and visibility of other questions in the selected form.
 
 This behavior corresponds to the CHANGED browser action request for questions that support callback.
 
@@ -2328,7 +2328,7 @@ In order to save user changes to configuration settings after the system reset o
 
 In general, settings are not saved to non-volatile storage until the user specifically directs the Forms Browser to do so. There are exceptions, such as when operating in a batch or script mode, setting a system password, and updating the system date and time. The underlying platform support dictates whether or not hardware configuration changes are committed immediately.
 
-As shown in the figure below, when a system reset occurs, the firmware’s initialization routines will launch the UEFI drivers (e.g. option ROMs). Drivers enabled to take direction from a non-volatile setting read the updated settings during their initialization.
+As shown in the figure below, when a system reset occurs, the firmware's initialization routines will launch the UEFI drivers (e.g. option ROMs). Drivers enabled to take direction from a non-volatile setting read the updated settings during their initialization.
 
 
 .. figure:: Images/HII-27.png
@@ -2366,13 +2366,13 @@ Drivers/applications in the system register user interface data into the HII Dat
 
 When the platform transitions from pre-boot to runtime phases of operation, the HII *ExportPackageLists()* is called to export the contents of the HII Database into a runtime buffer.
 
-This runtime buffer is advertised in the UEFI Configuration Table using the HII Database Protocol’s GUID so that an OS application can find the data.
+This runtime buffer is advertised in the UEFI Configuration Table using the HII Database Protocol's GUID so that an OS application can find the data.
 
 The HII *ExportConfig()* is called to export the current configuration into a runtime buffer.
 
-This runtime buffer is advertised in the UEFI Configuration Table using the HII Configuration Routing Protocol’s GUID so that an OS application can find the data.
+This runtime buffer is advertised in the UEFI Configuration Table using the HII Configuration Routing Protocol's GUID so that an OS application can find the data.
 
-When an O/S application wants to display pre-boot configuration content, it searches the UEFI Configuration Table for the HII Database Protocol’s GUID entry and renders the contents from the runtime buffer which it points to.
+When an O/S application wants to display pre-boot configuration content, it searches the UEFI Configuration Table for the HII Database Protocol's GUID entry and renders the contents from the runtime buffer which it points to.
 
 If the OS application needs to update the system configuration, the configuration information can be updated.
 
@@ -2386,7 +2386,7 @@ For those configuration settings which are not stored in UEFI variables, the OS 
 Working with a UEFI Configuration Language
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-By defining the concept of a language that may provide hints to a consumer that the string payload may contain pre-defined standard keyword content, the user of this solution can export their configuration data for evaluation. This evaluation enables the consumer to determine if a particular platform supports a given configuration language, and in-turn be able to adjust known settings that are stored in a platform-specific manner. An example of this is illustrated below which uses various component described in this and the other HII chapters of this specification. In the example, a fictional technology called XYZ exists, and this particular platform supports it. The question is, how does a standard application which is not privy to the platform’s construction know how this setting is stored? To-date, this is not a reasonably solvable problem, but in the illustration below, this example shows how one might go about solving this issue.
+By defining the concept of a language that may provide hints to a consumer that the string payload may contain pre-defined standard keyword content, the user of this solution can export their configuration data for evaluation. This evaluation enables the consumer to determine if a particular platform supports a given configuration language, and in-turn be able to adjust known settings that are stored in a platform-specific manner. An example of this is illustrated below which uses various component described in this and the other HII chapters of this specification. In the example, a fictional technology called XYZ exists, and this particular platform supports it. The question is, how does a standard application which is not privy to the platform's construction know how this setting is stored? To-date, this is not a reasonably solvable problem, but in the illustration below, this example shows how one might go about solving this issue.
 
 
 .. figure:: Images/HII-29.png
@@ -2434,7 +2434,7 @@ Driver Model Interaction
 
 The ability for a UEFI driver to interact with a target controller is abstracted through the Configuration Access Protocol. If a particular piece of hardware managed by a controller needs configuration services, it is the responsibility of that controller to provide this configuration abstraction for the given device. Regardless of whether a device driver or bus driver is abstracting the hardware configuration, the interaction with a configured device is identical.
 
-Note that the ability for a driver to provide these access protocols might be done fairly early in the initialization process. Depending on the hardware capabilities, one might be advantaged in providing configuration access very early so that being able to determine a given device’s current settings can be done without a full enumeration of certain bus devices. Also note that the same recommendations that are made in the DriverBinding sections should still be maintained. These cover the Supported, Started, and Stopped functions.
+Note that the ability for a driver to provide these access protocols might be done fairly early in the initialization process. Depending on the hardware capabilities, one might be advantaged in providing configuration access very early so that being able to determine a given device's current settings can be done without a full enumeration of certain bus devices. Also note that the same recommendations that are made in the DriverBinding sections should still be maintained. These cover the Supported, Started, and Stopped functions.
 
 
 .. figure:: Images/HII-33.png
@@ -2494,7 +2494,7 @@ But in the configuration method, the serial port is controlled by three separate
 
 Changing the configuration method question #1 to a value of 0 requires that the configuration setting be set to 0. In this case, there is the possibly of data loss. After changing the configuration setting to 0, the information about the I/O port and IRQ are not preserved.
 
-So, in order to change the configuration setting to the value of 1 would require three of the configuration method’s questions to change value: Question #1=1, Question #2=0x3F8, Question #3=IRQ 4.
+So, in order to change the configuration setting to the value of 1 would require three of the configuration method's questions to change value: Question #1=1, Question #2=0x3F8, Question #3=IRQ 4.
 
 
 .. figure:: Images/HII-35.png
@@ -2536,14 +2536,14 @@ So, in order to change the configuration method to the value of 1 would require 
 
 Some configuration settings may involve more than one of these mappings.
 
-Standards map forms describe the questions exposed by these other configuration methods and how they map back to the configuration settings exposed by the UEFI drivers. Each standards map form describes the mapping for a single configuration method, along with that configuration method’s name and version.
+Standards map forms describe the questions exposed by these other configuration methods and how they map back to the configuration settings exposed by the UEFI drivers. Each standards map form describes the mapping for a single configuration method, along with that configuration method's name and version.
 
 The questions within standards map forms are encoded using IFR in the same fashion as those within other UEFI forms. The prompt strings for these questions are tied back to the names for those questions within the configuration method (e.g., DMTF CLP).
 
 
 .. _create-a-questions-value-by-combing-multiple-configuration-settings:
 
-Create A Question’s Value By Combing MultipleConfiguration Settings
+Create A Question's Value By Combing MultipleConfiguration Settings
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Rather than reading directly from storage, these standards map questions retrieve their value using the *EFI_IFR_READ* (  `EFI_IFR_Read`_ ) operator. This operator can aggregate a value from more than one configuration settings using *EFI_IFR_GET* ( `EFI_IFR_Get`_ ). This operator can also change the type (integer, string, Boolean) of the value so that, say, a configuration setting with a type of integer can be represented in a standards map form as a string.
@@ -2597,7 +2597,7 @@ These become the following equations:
 
 .. _changing-multiple-configuration-settings-from-one-questions-value:
 
-Changing Multiple Configuration Settings From One Question’s Value
+Changing Multiple Configuration Settings From One Question's Value
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Rather than writing directly to storage, these standards map questions change their value using the *EFI_IFR_WRITE* ( `EFI_IFR_Write`_ ) operator. This operator can, in turn, use the *EFI_IFR_SET* ( `EFI_IFR_Set`_ ) operator to change one or more configuration settings. This operator can also change the type (integer, string, Boolean, etc.) of the value written so that, say, a configuration setting with a type of integer can be represented in a standards map form as a string question.
@@ -2950,7 +2950,7 @@ Glyphs are represented by two structures, one each for the two sizes of glyphs. 
 Following is a description of the fields in the above definition:
 
 EFI_GLYPH_NON_SPACING
-  This symbol is to be printed "on top of" ( *OR* ’d with) the previous glyph beforedisplay.
+  This symbol is to be printed "on top of" ( *OR* 'd with) the previous glyph beforedisplay.
 
 EFI_GLYPH_WIDE
   This symbol uses 16x19 formats rather than 8x19.
@@ -3724,7 +3724,7 @@ Language
 String Information
 $$$$$$$$$$$$$$$$$$
 
-For each string identifier, the string information gives the string’s text and font. The string information is encoded as a series of blocks, each with a single byte header. The blocks must be processed in order, using the current string identifier ( *StringIdCurrent* ), which is set initially to one (1). Processing continues until an *EFI_SIBT_END* block is found.
+For each string identifier, the string information gives the string's text and font. The string information is encoded as a series of blocks, each with a single byte header. The blocks must be processed in order, using the current string identifier ( *StringIdCurrent* ), which is set initially to one (1). Processing continues until an *EFI_SIBT_END* block is found.
 
 The types of blocks are: string blocks, duplicate blocks, font blocks, and skip blocks. String blocks specify the text and font for the current string identifier and increment to the next string identifier. Duplicate blocks copy the text of a previous string identifier and increment to the next string identifier. Skip bocks skip string identifiers, leaving them blank.
 
@@ -4687,7 +4687,7 @@ PaletteIndex
 
 **Description**
 
-This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the most significant bit of the first bitmap byte. An example of a *EFI_HII_IIBT_IMAGE_1BIT* structure is shown below:
+This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The image's upper left hand corner pixel is the most significant bit of the first bitmap byte. An example of a *EFI_HII_IIBT_IMAGE_1BIT* structure is shown below:
 
 
 .. code-block::
@@ -4757,7 +4757,7 @@ Bitmap
 
 This record assigns the 1-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IIBT_IMAGE_1BIT_TRANS* structure is exactly the same as the *EFI_HII_IIBT_IMAGE_1BIT* structure, the difference is how the data is treated.
 
-The bitmap pixel value 0 is the ‘transparency’ value and will not be written to the screen. The bitmap pixel value 1 will be translated to the color specified by Palette.
+The bitmap pixel value 0 is the 'transparency' value and will not be written to the screen. The bitmap pixel value 1 will be translated to the color specified by Palette.
 
 
 .. _efi-hii-iibt-image-24bit:
@@ -4807,7 +4807,7 @@ Bitmap
 
 **Description**
 
-This record assigns the 24-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is composed of the first three bitmap bytes. The first byte is the pixel’s blue component value, the next byte is the pixel’s green component value, and the third byte is the pixel’s red component value (B,G,R). Each color component value can vary from 0x00 (color off) to 0xFF (color full on), allowing 16.8 million colors that can be specified.
+This record assigns the 24-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The image's upper left hand corner pixel is composed of the first three bitmap bytes. The first byte is the pixel's blue component value, the next byte is the pixel's green component value, and the third byte is the pixel's red component value (B,G,R). Each color component value can vary from 0x00 (color off) to 0xFF (color full on), allowing 16.8 million colors that can be specified.
 
 
 **Related Definitions**
@@ -4822,13 +4822,13 @@ This record assigns the 24-bit-per-pixel bitmap data to the *ImageIdCurrent* ide
 
 
 b
-  The relative intensity of blue in the pixel’s color, from off (0x00) to full-on (0xFF).
+  The relative intensity of blue in the pixel's color, from off (0x00) to full-on (0xFF).
 
 g
-The relative intensity of green in the pixel’s color, from off (0x00) to full-on (0xFF).
+The relative intensity of green in the pixel's color, from off (0x00) to full-on (0xFF).
 
 r
-The relative intensity of red in the pixel’s color, from off (0x00) to full-on (0xFF).
+The relative intensity of red in the pixel's color, from off (0x00) to full-on (0xFF).
 
 
 .. _efi-hii-iibt-image-24bit-trans:
@@ -4872,7 +4872,7 @@ Height
 
 This record assigns the 24-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IMAGE_24BIT_TRANS* structure is exactly the same as the *EFI_HII_IMAGE_24BIT* structure, the difference is how the data is treated.
 
-The bitmap pixel value 0x00, 0x00, 0x00 is the ‘transparency’ value and will not be written to the screen. All other bitmap pixel values will be written as defined to the screen. Since the ‘transparency’ value replaces true black, for image to display black they should use the color 0x00, 0x00, 0x01 (very dark red)
+The bitmap pixel value 0x00, 0x00, 0x00 is the 'transparency' value and will not be written to the screen. All other bitmap pixel values will be written as defined to the screen. Since the 'transparency' value replaces true black, for image to display black they should use the color 0x00, 0x00, 0x01 (very dark red)
 
 
 .. _efi-iibt-image-4bit:
@@ -4923,7 +4923,7 @@ Bitmap
 
 **Description**
 
-This record assigns the 4-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the most significant nibble of the first bitmap byte.
+This record assigns the 4-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The image's upper left hand corner pixel is the most significant nibble of the first bitmap byte.
 
 
 .. _efi-hii-iibt-image-4bit-trans:
@@ -4966,7 +4966,7 @@ Bitmap
 
 This record assigns the 4-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The data in the *EFI_HII-IMAGE_4BIT_TRANS* structure is exactly the same as the *EFI_HII-IMAGE_4BIT* structure, the difference is how the data is treated.
 
-The bitmap pixel value 0 is the ‘transparency’ value and will not be written to the screen. All the other bitmap pixel values will be translated to the color specified by Palette.
+The bitmap pixel value 0 is the 'transparency' value and will not be written to the screen. All the other bitmap pixel values will be translated to the color specified by Palette.
 
 
 .. _efi-hii-iibt-image-8bit:
@@ -5019,7 +5019,7 @@ Bitmap
 
 **Description**
 
-This record assigns the 8-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The image’s upper left hand corner pixel is the first bitmap byte.
+This record assigns the 8-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The image's upper left hand corner pixel is the first bitmap byte.
 
 
 .. _efi-hii-iibt-image-8bit-trans:
@@ -5062,7 +5062,7 @@ Bitmap
 
 This record assigns the 8-bit-per-pixel bitmap data to the *ImageIdCurrent* identifier using the specified palette and increment *ImageIdCurrent* by one. The data in the *EFI_HII_IMAGE_8BIT_TRANS* structure is exactly the same as the *EFI_HII_IMAGE_8BIT* structure, the difference is how the data is treated.
 
-The bitmap pixel value 0 is the ‘transparency’ value and will not be written to the screen. All the other bitmap pixel values will be translated to the color specified by Palette.
+The bitmap pixel value 0 is the 'transparency' value and will not be written to the screen. All the other bitmap pixel values will be translated to the color specified by Palette.
 
 
 .. _efi-hii-iibt-duplicate:
@@ -5134,7 +5134,7 @@ Size
   Specifies the size of the JPEG encoded data.
 
 Data
-  JPEG encoded data with ‘JFIF’ signature at offset 6 in the data block. The JPEG encoded data, specifies type of encoding and final size of true-color image.
+  JPEG encoded data with 'JFIF' signature at offset 6 in the data block. The JPEG encoded data, specifies type of encoding and final size of true-color image.
 
 
 **Description**
@@ -5511,7 +5511,7 @@ Flags
   A bit-mask that determines which unique settings are active for this question. See "Related Definitions" below for the meanings of the individual bits.
 
 VarStoreId
-  Specifies the identifier of a previously declared variable store to use when storing the question’s value. A value of zero indicates no associated variable store.
+  Specifies the identifier of a previously declared variable store to use when storing the question's value. A value of zero indicates no associated variable store.
 
 VarStoreInfo
   If *VarStoreId* refers to Buffer Storage ( *EFI_IFR_VARSTORE* or *EFI_IFR_VARSTORE_EFI* ), then *VarStoreInfo* contains a 16-bit Buffer Storage offset ( *VarOffset* ). If *VarStoreId* refers to Name/Value Storage ( *EFI_IFR_VARSTORE_NAME_VALUE* ), then *VarStoreInfo* contains the String ID of the name ( *VarName* ) for this name/value pair.
@@ -5798,10 +5798,10 @@ This section describes each of the IFR opcode encodings in detail. The table bel
      - Evaluate a rule
    * - *EFI_ IFR_QUESTION_REF1_OP*
      - 0x40
-     - Push a question’s value
+     - Push a question's value
    * - *EFI_ IFR_QUESTION_REF2_OP*
      - 0x41
-     - Push a question’s value
+     - Push a question's value
    * - *EFI_IFR_UINT8_OP*
      - 0x42
      - Push an 8-bit unsigned integer
@@ -5849,7 +5849,7 @@ This section describes each of the IFR opcode encodings in detail. The table bel
      - Duplicate one of two expressions depending on result of the first expression.
    * - *EFI_IFR_QUESTION_REF3_OP*
      - 0x51
-     - Push a question’s value from a different form.
+     - Push a question's value from a different form.
    * - *EFI_IFR_ZERO_OP*
      - 0x52
      - Push a zero
@@ -5870,7 +5870,7 @@ This section describes each of the IFR opcode encodings in detail. The table bel
      - Duplicate top of expression stack
    * - *EFI_IFR_THIS_OP*
      - 0x58
-     - Push the current question’s value
+     - Push the current question's value
    * - *EFI_IFR_SPAN_OP*
      - 0x59
      - Return first matching/non-matching character in a string
@@ -5911,7 +5911,7 @@ This section describes each of the IFR opcode encodings in detail. The table bel
 
 **Code Definitions**
 
-Each of the following sections gives a detailed description of the opcodes’ behavior.
+Each of the following sections gives a detailed description of the opcodes' behavior.
 
 
 .. _efi-ifr-action:
@@ -6715,7 +6715,7 @@ EFI_IFR_EQ_ID_VAL_LIST
 
 **Summary**
 
-Push *TRUE* if the question’s value appears in a list of unsigned integers.
+Push *TRUE* if the question's value appears in a list of unsigned integers.
 
 
 **Prototype**
@@ -6759,7 +6759,7 @@ EFI_IFR_EQ_ID_VAL
 
 **Summary**
 
-Push **TRUE** if a question’s value is equal to a 16-bit unsigned integer, otherwise **FALSE**.
+Push **TRUE** if a question's value is equal to a 16-bit unsigned integer, otherwise **FALSE**.
 
 
 **Prototype**
@@ -6873,7 +6873,7 @@ This opcode performs the following actions:
 
 #. If the string is found, push the zero-based index of the found string.
 
-#. Otherwise, if the string is not found or the right-hand value specifies a value which is greater-than or equal to the length of the left-hand value’s string, push 0xFFFFFFFFFFFFFFFF.
+#. Otherwise, if the string is not found or the right-hand value specifies a value which is greater-than or equal to the length of the left-hand value's string, push 0xFFFFFFFFFFFFFFFF.
 
 
 .. _efi-ifr-form:
@@ -6953,7 +6953,7 @@ FormId
   The unique identifier for this particular form.
 
 Methods
-  One or more configuration method’s name and unique identifier.
+  One or more configuration method's name and unique identifier.
 
 MethodTitle
   The string identifier which provides the human-readable name of the configuration method for this standards map form.
@@ -7613,9 +7613,9 @@ Header
 
 #. If the left value cannot be evaluated as a string or a buffer, push Undefined. If the middle or right value cannot be evaluated as unsigned integers, push Undefined.
 
-#. If the left value is a string, then the middle value is the 0-based index of the first character in the string to extract and the right value is the length of the string to extract. If the right value is zero or the middle value is greater than or equal the string’s length, then push an Empty string. Push the extracted string on the expression stack. If the right value would cause extraction to extend beyond the end of the string, then only the characters up to and include the last character of the string are in the pushed result.
+#. If the left value is a string, then the middle value is the 0-based index of the first character in the string to extract and the right value is the length of the string to extract. If the right value is zero or the middle value is greater than or equal the string's length, then push an Empty string. Push the extracted string on the expression stack. If the right value would cause extraction to extend beyond the end of the string, then only the characters up to and include the last character of the string are in the pushed result.
 
-#. If the left value is a buffer, then the middle value is the 0-based index of the first byte in the buffer to extract and the right value is the length of the buffer to extract. If the right value is zero or the middle value is greater than the buffer’s length, then push an empty buffer. Push the extracted buffer on the expression stack. If the right value would cause extraction to extend beyond the end of the buffer, then only the bytes up to and include the last byte of the buffer are in the pushed result.
+#. If the left value is a buffer, then the middle value is the 0-based index of the first byte in the buffer to extract and the right value is the length of the buffer to extract. If the right value is zero or the middle value is greater than the buffer's length, then push an empty buffer. Push the extracted buffer on the expression stack. If the right value would cause extraction to extend beyond the end of the buffer, then only the bytes up to and include the last byte of the buffer are in the pushed result.
 
 
 .. _efi-ifr-modal-tag:
@@ -8144,7 +8144,7 @@ Flags
   Specifies the flags associated with the current option. See *EFI_IFR_OPTION_x.*
 
 Type
-  Specifies the type of the option’s value. See *EFI_IFR_TYPE.*
+  Specifies the type of the option's value. See *EFI_IFR_TYPE.*
 
 Value
   The union of all of the different possible values. The actual contents (and size) of the field depends on *Type.*
@@ -8287,7 +8287,7 @@ Question
   The standard question header. See `EFI_IFR_QUESTION_HEADER`_  for more information.
 
 MaxContainers
-  The maximum number of entries for which this tag will maintain an order. This value also identifies the size of the storage associated with this tag’s ordering array.
+  The maximum number of entries for which this tag will maintain an order. This value also identifies the size of the storage associated with this tag's ordering array.
 
 Flags
   A bit-mask that determines which unique settings are active for this opcode.
@@ -8381,7 +8381,7 @@ EFI_IFR_QUESTION_REF1
 
 **Summary**
 
-Push a question’s value on the expression stack.
+Push a question's value on the expression stack.
 
 
 **Prototype**
@@ -8401,12 +8401,12 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_QUESTION_REF1_OP.*
 
 QuestionId
-  The question’s identifier, which must be unique within the form set.
+  The question's identifier, which must be unique within the form set.
 
 
 **Description**
 
-Push the value of the question specified by *QuestionId* on to the expression stack. If the question’s value cannot be determined or the question does not exist, then push Undefined.
+Push the value of the question specified by *QuestionId* on to the expression stack. If the question's value cannot be determined or the question does not exist, then push Undefined.
 
 
 .. _efi-ifr-question-ref2:
@@ -8611,7 +8611,7 @@ FormSetId
   The form set to which this link is referring. If it is all zeroes or not present, and *DevicePath* is not present, then the link is to the current form set. If it is all zeroes (or not present) and the *DevicePath* is present, then the link is to the first form set associated with the *DevicePath.*
 
 DevicePath
-  The string identifier that specifies the string containing the text representation of the device path to which the form set containing the form specified by *FormId* . If this field is not present (determined by the opcode’s length) or the value is zero, then the link refers to the current page. The format of the device path string that this field references is compatible with the Text format that is specified in the Text Device Node Reference ( :ref:`text-device-node-reference` )
+  The string identifier that specifies the string containing the text representation of the device path to which the form set containing the form specified by *FormId* . If this field is not present (determined by the opcode's length) or the value is zero, then the link refers to the current page. The format of the device path string that this field references is compatible with the Text format that is specified in the Text Device Node Reference ( :ref:`text-device-node-reference` )
 
 
 **Description**
@@ -8652,7 +8652,7 @@ RefreshInterval
 
 **Description**
 
-When placed within the scope of a question, it will force the question’s value to be refreshed at least every *RefreshInterval* seconds. The value may be refreshed less often, depending on browser policy or capabilities.
+When placed within the scope of a question, it will force the question's value to be refreshed at least every *RefreshInterval* seconds. The value may be refreshed less often, depending on browser policy or capabilities.
 
 
 .. _efi-ifr-refresh-id:
@@ -8690,7 +8690,7 @@ RefreshEventGroupId
 
 This tag op-code must be placed within the scope of a question or a form. If within the scope of a question and the event is signaled which belongs to the *RefreshEventGroupId,* the question will be refreshed. More than one question may share the same Event Group.
 
-If the tag op-code is placed within the scope of an *EFI_IFR_FORM* op-code and the event is signaled which belongs to the *RefreshEventGroupId,* the entire form’s contents will be refreshed.
+If the tag op-code is placed within the scope of an *EFI_IFR_FORM* op-code and the event is signaled which belongs to the *RefreshEventGroupId,* the entire form's contents will be refreshed.
 
 -  If the contents within a form had an *EFI_IFR_REFRESH_ID* tag op-code placed within the scope of the form, and an event is signalled, all questions associated with the *RefreshEventGroupId* are marked for refresh. The Forms Browser will update the question value from storage, reparse the forms from the HII database and, at some time later, reflect that change if the question is displayed.
 
@@ -8810,7 +8810,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_RULE_REF_OP.*
 
 RuleId
-  The rule’s identifier, which must be unique within the form.
+  The rule's identifier, which must be unique within the form.
 
 
 **Description**
@@ -8891,7 +8891,7 @@ Header
   The sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_SET_OP.*
 
 VarStoreId
-  Specifies the identifier of a previously declared variable store to use when storing the question’s value.
+  Specifies the identifier of a previously declared variable store to use when storing the question's value.
 
 VarStoreInfo
   Depending on the type of variable store selected, this contains either a 16-bit Buffer Storage offset ( *VarOffset* ) or a Name/Value or EFI Variable name ( *VarName* ).
@@ -9127,7 +9127,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. *Header.OpCode =* *EFI_IFR_STRING_REF1_OP.*
 
 StringId
-  The string’s identifier, which must be unique within the package list.
+  The string's identifier, which must be unique within the package list.
 
 
 **Description**
@@ -9349,7 +9349,7 @@ EFI_IFR_THIS
 
 **Summary**
 
-Push current question’s value.
+Push current question's value.
 
 
 **Prototype**
@@ -9370,7 +9370,7 @@ Header
 
 **Description**
 
-Push the current question’s value.
+Push the current question's value.
 
 
 .. _efi-ifr-time:
@@ -9630,7 +9630,7 @@ Header
 
 #. If the value is Undefined or cannot be evaluated as an unsigned integer, push Undefined.
 
-#. Convert the value to an unsigned integer. When converting from a boolean, if **TRUE**, push 1 and if **FALSE**, push 0. When converting from a string, whitespace is skipped. The prefix ‘0x’ or ‘0X’ indicates to convert from a hexadecimal string while the prefix ‘-‘ indicates conversion from a signed integer string. When converting from a buffer, if the buffer is greater than 8 bytes in length, push Undefined. Otherwise, zero-extend the contents of the buffer to 64-bits.
+#. Convert the value to an unsigned integer. When converting from a boolean, if **TRUE**, push 1 and if **FALSE**, push 0. When converting from a string, whitespace is skipped. The prefix '0x' or '0X' indicates to convert from a hexadecimal string while the prefix '-' indicates conversion from a signed integer string. When converting from a buffer, if the buffer is greater than 8 bytes in length, push Undefined. Otherwise, zero-extend the contents of the buffer to 64-bits.
 
 #. Push the result.
 
@@ -9851,7 +9851,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode* = *EFI_IFR_VARSTORE_OP.*
 
 Guid
-  The variable’s GUID definition. This field comprises one half of the variable name, with the other half being the human-readable aspect of the name, which is represented by the string immediately following the Size field. Type *EFI_GUID* is defined in *InstallProtocolInterface()* in this specification.
+  The variable's GUID definition. This field comprises one half of the variable name, with the other half being the human-readable aspect of the name, which is represented by the string immediately following the Size field. Type *EFI_GUID* is defined in *InstallProtocolInterface()* in this specification.
 
 VarStoreId
   The variable store identifier, which is unique within the current form set. This field is the value that uniquely identify this instance from others. Question headers refer to this value to designate which is the active variable that is being used. A value of zero is invalid.
@@ -9899,7 +9899,7 @@ Header
   The byte sequence that defines the type of opcode as well as the length of the opcode being defined. For this tag, *Header.OpCode* = *EFI_IFR_VARSTORE_NAME_VALUE_OP.*
 
 Guid
-  The variable’s GUID definition. This field comprises one half of the variable name, with the other half being the human-readable aspect of the name, which is specified in the *VariableName* field in the question’s header (see *EFI_IFR_QUESTION_HEADER* ). Type *EFI_GUID* is defined in *InstallProtocolInterface()* in the UEFI Specification.
+  The variable's GUID definition. This field comprises one half of the variable name, with the other half being the human-readable aspect of the name, which is specified in the *VariableName* field in the question's header (see *EFI_IFR_QUESTION_HEADER* ). Type *EFI_GUID* is defined in *InstallProtocolInterface()* in the UEFI Specification.
 
 VarStoreId
   The variable store identifier, which is unique within the current form set. This field is the value that uniquely identifies this variable store definition instance from others. Question headers refer to this value to designate which is the active variable that is being used. A value of zero is invalid.
@@ -9947,7 +9947,7 @@ VarStoreId
   The variable store identifier, which is unique within the current form set. This field is the value that uniquely identifies this variable store definition instance from others. Question headers refer to this value to designate which is the active variable that is being used. A value of zero is invalid.
 
 Guid
-  The EFI variable’s GUID definition. This field comprises one half of the EFI variable name, with the other half being the human-readable aspect of the name, which is specified in the *Name* field below. Type *EFI_GUID* is defined in *InstallProtocolInterface()* in this specification.
+  The EFI variable's GUID definition. This field comprises one half of the EFI variable name, with the other half being the human-readable aspect of the name, which is specified in the *Name* field below. Type *EFI_GUID* is defined in *InstallProtocolInterface()* in this specification.
 
 Attributes
   Specifies the flags to use for the variable.

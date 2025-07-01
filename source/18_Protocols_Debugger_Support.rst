@@ -17,7 +17,7 @@ The debug agent design is subdivided further into two parts, which are the proce
 
 The processor/platform abstraction is presented as a pair of protocol interfaces, which are the Debug Support protocol and the Debug Port protocol.
 
-The Debug Support protocol abstracts the processor’s debugging facilities, namely a mechanism to manage the processor’s context via caller-installable exception handlers.
+The Debug Support protocol abstracts the processor's debugging facilities, namely a mechanism to manage the processor's context via caller-installable exception handlers.
 
 The Debug Port protocol abstracts the device that is used for communication between the host and target. Typically, this will be a 16550 serial port, 1394 device, or other device that is nominally a serial stream.
 
@@ -134,7 +134,7 @@ Refer to the Microsoft PE/COFF Specification revision 6.2 or later for *IMAGE_FI
 
 **Description**
 
-The EFI Debug Support protocol provides the interfaces required to register debug agent callback functions and to manage the processor’s instruction stream as required. Registered callback functions are invoked in interrupt context when the specified event occurs.
+The EFI Debug Support protocol provides the interfaces required to register debug agent callback functions and to manage the processor's instruction stream as required. Registered callback functions are invoked in interrupt context when the specified event occurs.
 
 The driver that produces the EFI Debug Support protocol is also responsible for saving the machine context prior to invoking a registered callback function and restoring it after the callback function returns prior to returning to the code under debug. If the debug agent has modified the context record, the modified context must be used in the restore operation.
 
@@ -608,11 +608,11 @@ field are unused and ignored*.
 
 **Description**
 
-The *RegisterPeriodicCallback()* function registers and enables the on-target debug agent’s periodic entry point. To unregister and disable calling the debug agent’s periodic entry point, call *RegisterPeriodicCallback()* passing a **NULL** *PeriodicCallback* parameter.
+The *RegisterPeriodicCallback()* function registers and enables the on-target debug agent's periodic entry point. To unregister and disable calling the debug agent's periodic entry point, call *RegisterPeriodicCallback()* passing a **NULL** *PeriodicCallback* parameter.
 
 The implementation must handle saving and restoring the processor context to/from the system context record around calls to the registered callback function.
 
-If the interrupt is also used by the firmware for the EFI time base or some other use, two rules must be observed. First, the registered callback function must be called before any EFI processing takes place. Second, the Debug Support implementation must perform the necessary steps to pass control to the firmware’s corresponding interrupt handler in a transparent manner.
+If the interrupt is also used by the firmware for the EFI time base or some other use, two rules must be observed. First, the registered callback function must be called before any EFI processing takes place. Second, the Debug Support implementation must perform the necessary steps to pass control to the firmware's corresponding interrupt handler in a transparent manner.
 
 There is no quality-of-service requirement or specification regarding the frequency of calls to the registered *PeriodicCallback* function. This allows the implementation to mitigate a potential adverse impact to EFI timer based services due to the latency induced by the context save/restore and the associated callback function.
 
@@ -955,20 +955,20 @@ This
   A pointer to the  `EFI_DEBUG_SUPPORT_PROTOCOL`_  instance. Type EFI_DEBUG_SUPPORT_PROTOCOL is defined in  `EFI_DEBUG_SUPPORT_PROTOCOL`_ .
 
 ProcessorIndex
-  Specifies which processor’s instruction cache is to be invalidated.
+  Specifies which processor's instruction cache is to be invalidated.
 
 Start
   Specifies the physical base of the memory range to be invalidated.
 
 Length
-  Specifies the minimum number of bytes in the processor’s instruction cache to invalidate.
+  Specifies the minimum number of bytes in the processor's instruction cache to invalidate.
 
 
 **Description**
 
 Typical operation of a debugger may require modifying the code image that is under debug. This can occur for many reasons, but is typically done to insert/remove software break instructions. Some processor architectures do not have coherent instruction and data caches so modifications to the code image require that the instruction cache be explicitly invalidated in that memory region.
 
-The *InvalidateInstructionCache()* function abstracts this operation from the debug agent and provides a general purpose capability to invalidate the processor’s instruction cache.
+The *InvalidateInstructionCache()* function abstracts this operation from the debug agent and provides a general purpose capability to invalidate the processor's instruction cache.
 
 It is the responsibility of the caller to ensure all parameters are correct. There is no provision for parameter checking by  `EFI_DEBUG_SUPPORT_PROTOCOL.REGISTEREXCEPTIONCALLBACK()`_ . The implementation behavior when an invalid parameter is passed is not defined by this specification.
 
@@ -998,7 +998,7 @@ Historically, remote debugging has typically been done using a standard UART ser
 
 The interface is minimal with only reset, read, write, and poll abstractions. Since these functions are called in interrupt context, none of them may call any EFI services or other protocol interfaces.
 
-Debugport selection and configuration is handled by setting defaults via an environment variable which contains a full device path to the debug port. This environment variable is used during the debugport driver’s initialization to configure the debugport correctly. The variable contains a full device path to the debugport, with the last node (prior to the terminal node) being a debugport messaging node. See  `Debugport Device Path`_ for details.
+Debugport selection and configuration is handled by setting defaults via an environment variable which contains a full device path to the debug port. This environment variable is used during the debugport driver's initialization to configure the debugport correctly. The variable contains a full device path to the debugport, with the last node (prior to the terminal node) being a debugport messaging node. See  `Debugport Device Path`_ for details.
 
 The driver must also produce an instance of the EFI Device Path protocol to indicate what hardware is being used for the debugport. This may be used by the OS to maintain the debugport across a call to  :ref:`efi-boot-services-exitbootservices` .
 

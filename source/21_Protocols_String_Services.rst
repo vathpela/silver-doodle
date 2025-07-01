@@ -54,7 +54,7 @@ StriColl
   Performs a case-insensitive comparison of two Null-terminated strings. See the  `EFI_UNICODE_COLLATION_PROTOCOL.StriColl()`_ function description.
 
 MetaiMatch
-  Performs a case-insensitive comparison between a Null-terminated pattern string and a Null-terminated string. The pattern string can use the ‘?’ wildcard to match any character, and the ‘*’ wildcard to match any substring. See the  `EFI_UNICODE_COLLATION_PROTOCOL.MetaiMatch()`_ function description.
+  Performs a case-insensitive comparison between a Null-terminated pattern string and a Null-terminated string. The pattern string can use the '?' wildcard to match any character, and the '*' wildcard to match any substring. See the  `EFI_UNICODE_COLLATION_PROTOCOL.MetaiMatch()`_ function description.
 
 StrLwr
   Converts all the characters in a Null-terminated string to lowercase characters. See the  `EFI_UNICODE_COLLATION_PROTOCOL.StrLwr()`_ function description.
@@ -376,7 +376,7 @@ Fat
 
 **Description**
 
-This function converts the characters from *String* into legal FAT characters in an OEM character set and stores then in the string *Fat* . This conversion continues until either *FatSize* bytes are stored in *Fat,* or the end of *String* is reached. The characters ‘.’ (period) and ‘ ’ (space) are ignored for this conversion. Characters that map to an illegal FAT character are substituted with an ‘_’. If no valid mapping from a character to an OEM character is available, then it is also substituted with an ‘_’. If any of the character conversions are substituted with a ‘_’, then **TRUE** is returned. Otherwise **FALSE** is returned.
+This function converts the characters from *String* into legal FAT characters in an OEM character set and stores then in the string *Fat* . This conversion continues until either *FatSize* bytes are stored in *Fat,* or the end of *String* is reached. The characters '.' (period) and ' ' (space) are ignored for this conversion. Characters that map to an illegal FAT character are substituted with an '_'. If no valid mapping from a character to an OEM character is available, then it is also substituted with an '_'. If any of the character conversions are substituted with a '_', then **TRUE** is returned. Otherwise **FALSE** is returned.
 
 
 **Status Codes Returned**
@@ -385,7 +385,7 @@ This function converts the characters from *String* into legal FAT characters in
    :widths: 35 70
 
    * - **TRUE**
-     - One or more conversions failed and were substituted with ‘_’.
+     - One or more conversions failed and were substituted with '_'.
    * - **FALSE**
      - None of the conversions failed.
 
@@ -481,7 +481,7 @@ Result
   On return, points to TRUE if String fully matches against the regular expression Pattern using the regular expression SyntaxType . Otherwise, points to FALSE .
 
 Captures
-  A Pointer to an array of EFI_REGEX_CAPTURE objects to receive the captured groups in the event of a match. The full sub-string match is put in Captures [0], and the results of N capturing groups are put in Captures [1:N]. If Captures is NULL, then this function doesn’t allocate the memory for the array and does not build up the elements. It only returns the number of matching patterns in CapturesCount . If Captures is not NULL, this function returns a pointer to an array and builds up the elements in the array. CapturesCount is also updated to the number of matching patterns found. It is the caller’s responsibility to free the memory pool in Captures and in each CapturePtr in the array elements.
+  A Pointer to an array of EFI_REGEX_CAPTURE objects to receive the captured groups in the event of a match. The full sub-string match is put in Captures [0], and the results of N capturing groups are put in Captures [1:N]. If Captures is NULL, then this function doesn't allocate the memory for the array and does not build up the elements. It only returns the number of matching patterns in CapturesCount . If Captures is not NULL, this function returns a pointer to an array and builds up the elements in the array. CapturesCount is also updated to the number of matching patterns found. It is the caller's responsibility to free the memory pool in Captures and in each CapturePtr in the array elements.
 
 CapturesCount
   On output, CapturesCount is the number of matching patterns found in String. Zero means no matching patterns were found in the string.

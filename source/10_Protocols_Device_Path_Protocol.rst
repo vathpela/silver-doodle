@@ -386,7 +386,7 @@ The Device Path for a Baseboard Management Controller (BMC) host interface.
 ACPI Device Path
 ################
 
-This Device Path contains ACPI Device IDs that represent a device’s Plug and Play Hardware ID and its corresponding unique persistent ID. The ACPI IDs are stored in the ACPI _HID, _CID, and _UID device identification objects that are associated with a device. The ACPI Device Path contains values that must match exactly the ACPI name space that is provided by the platform firmware to the operating system. Refer to the ACPI specification for a complete description of the _HID, _CID, and _UID device identification objects.
+This Device Path contains ACPI Device IDs that represent a device's Plug and Play Hardware ID and its corresponding unique persistent ID. The ACPI IDs are stored in the ACPI _HID, _CID, and _UID device identification objects that are associated with a device. The ACPI Device Path contains values that must match exactly the ACPI name space that is provided by the platform firmware to the operating system. Refer to the ACPI specification for a complete description of the _HID, _CID, and _UID device identification objects.
 
 The _HID and _CID values are optional device identification objects that appear in the ACPI name space. If only _HID is present, the _HID must be used to describe any device that will be enumerated by the ACPI driver. The _CID, if present, contains information that is important for the OS to attach generic driver (e.g., PCI Bus Driver), while the _HID contains information important for the OS to attach device-specific driver. The ACPI bus driver only enumerates a device when no standard bus enumerator exists for a device.
 
@@ -428,7 +428,7 @@ The _HID and _CID fields in the ACPI Device Path node and Expanded ACPI Device P
    * - _HID
      - 4
      - 4
-     - Device’s PnP hardware ID stored in a numeric 32-bit compressed EISA-type ID. This value must match the corresponding _HID in the ACPI name space.
+     - Device's PnP hardware ID stored in a numeric 32-bit compressed EISA-type ID. This value must match the corresponding _HID in the ACPI name space.
    * - _UID
      - 8
      - 4
@@ -459,7 +459,7 @@ The _HID and _CID fields in the ACPI Device Path node and Expanded ACPI Device P
    * - _HID
      - 4
      - 4
-     - Device’s PnP hardware ID stored in a numeric 32-bit compressed EISA-type ID. This value must match the corresponding _HID in the ACPI name space.
+     - Device's PnP hardware ID stored in a numeric 32-bit compressed EISA-type ID. This value must match the corresponding _HID in the ACPI name space.
    * - _UID
      - 8
      - 4
@@ -467,11 +467,11 @@ The _HID and _CID fields in the ACPI Device Path node and Expanded ACPI Device P
    * - _CID
      - 12
      - 4
-     - Device’s compatible PnP hardware ID stored in a numeric 32-bit compressed EISA-type ID. This value must match at least one of the compatible device IDs returned by the corresponding _CID in the ACPI name space.
+     - Device's compatible PnP hardware ID stored in a numeric 32-bit compressed EISA-type ID. This value must match at least one of the compatible device IDs returned by the corresponding _CID in the ACPI name space.
    * - _HIDSTR
      - 16
      - >=1
-     - Device’s PnP hardware ID stored as a null-terminated ASCII string. This value must match the corresponding _HID in the ACPI name space. If the length of this string not including the null-terminator is 0, then the _HID field is used. If the length of this null-terminated string is greater than 0, then this field supersedes the _HID field.
+     - Device's PnP hardware ID stored as a null-terminated ASCII string. This value must match the corresponding _HID in the ACPI name space. If the length of this string not including the null-terminator is 0, then the _HID field is used. If the length of this null-terminated string is greater than 0, then this field supersedes the _HID field.
    * - _UIDSTR
      - Varies
      - >=1
@@ -479,7 +479,7 @@ The _HID and _CID fields in the ACPI Device Path node and Expanded ACPI Device P
    * - _CIDSTR
      - Varies
      - >=1
-     - Device’s compatible PnP hardware ID stored as a null-terminated ASCII string. This value must match at least one of the compatible device IDs returned by the corresponding _CID in the ACPI name space. If the length of this string not including the null-terminator is 0, then the _CID field is used. If the length of this null-terminated string is greater than 0, then this field supersedes the _CID field. The Byte Offset of this field can be computed by adding 16 to the sum of the sizes of the _HIDSTR and _UIDSTR fields.
+     - Device's compatible PnP hardware ID stored as a null-terminated ASCII string. This value must match at least one of the compatible device IDs returned by the corresponding _CID in the ACPI name space. If the length of this string not including the null-terminator is 0, then the _CID field is used. If the length of this null-terminated string is greater than 0, then this field supersedes the _CID field. The Byte Offset of this field can be computed by adding 16 to the sum of the sizes of the _HIDSTR and _UIDSTR fields.
 
 
 .. _acpi-adr-device-path:
@@ -755,7 +755,7 @@ PciRoot(0)/PCI(31,0)/FibreEx(0x0001020304050607, 0x0001020304050607)
    * - 4
      - 4
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 8
      - 4
      - 0x0000
@@ -979,7 +979,7 @@ PciRoot(0)/PCI(31,2)/USB(0,0).
    * - 0x04
      - 0x04
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -1070,7 +1070,7 @@ See table (below) showing the device path for this USB Controller.
    * - 0x04
      - 0x04
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -1195,7 +1195,7 @@ $$$$$$$$$$$$$$$$$$$$$$$
 
 This device path describes a USB device using its serial number.
 
-Specifications, such as the USB Mass Storage class, bulk-only transport subclass, require that some portion of the suffix of the device’s serial number be unique with respect to the vendor and product id for the device. So, in order to avoid confusion and overlap of WWID's, the interface’s class, subclass, and protocol are included.
+Specifications, such as the USB Mass Storage class, bulk-only transport subclass, require that some portion of the suffix of the device's serial number be unique with respect to the vendor and product id for the device. So, in order to avoid confusion and overlap of WWID's, the interface's class, subclass, and protocol are included.
 
 .. _usb-wwid-device-path:
 
@@ -2141,7 +2141,7 @@ Some examples for the Device Path for the case the boot device connected to iSCS
      - 4
      - | 0x41D0,
        | 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 4
      - 0x0000
@@ -2396,7 +2396,7 @@ Some examples for the Device Path for the case the boot device connected to iSCS
    * - 0x04
      - 4
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 4
      - 0x0000
@@ -3196,7 +3196,7 @@ Device path example of NVMe-oF connection to a NVM Subsystem with IPv4 configura
    * - 0x04
      - 4
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 – 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 – 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 4
      - 0x0000
@@ -3375,7 +3375,7 @@ The Hard Drive Media Device Path is used to represent a partition on a hard driv
 
 The partition format is stored in the Device Path to allow new partition formats to be supported in the future. The Hard Drive Device Path also contains a Disk Signature and a Disk Signature Type. The disk signature is maintained by the OS and only used by EFI to partition Device Path nodes. The disk signature enables the OS to find disks even after they have been physically moved in a system.
 
-:ref:`load-option-processing` defines special rules for processing the Hard Drive Media Device Path. These special rules enable a disk’s location to change and still have the system boot from the disk.
+:ref:`load-option-processing` defines special rules for processing the Hard Drive Media Device Path. These special rules enable a disk's location to change and still have the system boot from the disk.
 
 
 .. list-table:: Hard Drive Media Device Path
@@ -4387,7 +4387,7 @@ The following subsections describe the design considerations for conversion to a
 Standardized Display Format
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Before the UEFI 2.0, there was no standardized format for the conversion from the EFI Device Path protocol and text. Some de-facto standards arose, either as part of the standard implementation or in descriptive text in the EFI Device Driver Writer’s Guide, although they didn’t agree. The standardized format attempts to maintain at least the spirit of these earlier ideas.
+Before the UEFI 2.0, there was no standardized format for the conversion from the EFI Device Path protocol and text. Some de-facto standards arose, either as part of the standard implementation or in descriptive text in the EFI Device Driver Writer's Guide, although they did not agree. The standardized format attempts to maintain at least the spirit of these earlier ideas.
 
 .. _readability:
 
@@ -4475,7 +4475,7 @@ Spaces are not allowed at any point within the device path, except when containe
   /device-path device-node
 
 
-There are two types of text device nodes : file-name/directory or canonical. Canonical text device nodes are prefixed by an option name consisting of only alphanumerical characters, followed by a parenthesis, followed by option-specific parameters separated by a ‘,’ (comma). File names and directories have no prefixes.
+There are two types of text device nodes : file-name/directory or canonical. Canonical text device nodes are prefixed by an option name consisting of only alphanumerical characters, followed by a parenthesis, followed by option-specific parameters separated by a ',' (comma). File names and directories have no prefixes.
 
 **Text Device Node Names**
 
@@ -4545,11 +4545,11 @@ This section describes the various types of option parameter values.
    * - EISAID
      - A seven character text identifier in the format used by the ACPI specification. The first three characters must be alphabetic, either upper or lower case. The second four characters are hexadecimal digits, either numeric, upper case or lower case. Optionally, it can be the number 0.
    * - String
-     - Series of alphabetic, numeric and punctuation characters not including a right parenthesis ‘)’, bar ‘
+     - Series of alphabetic, numeric and punctuation characters not including a right parenthesis ')', bar '
    * - HexDump
      - Series of bytes, represented by two hexadecimal characters per byte. Unless otherwise indicated, the size is only limited by the length of the device node.
    * - IPv4 Address
-     - Series of four integer values (each between 0-255), separated by a ‘.’ Optionally, followed by a ‘:’ and an integer value between 0-65555. If the ‘:’ is not present, then the port value is zero.
+     - Series of four integer values (each between 0-255), separated by a '.' Optionally, followed by a ':' and an integer value between 0-65555. If the ':' is not present, then the port value is zero.
    * - IPv6 Address
      - IPv6 Address is expressed in the format [address]:port. The 'address' is expressed in the way defined in RFC4291 Section 2.2. The ':port' after the [address] is optional. If present, the 'port' is an integer value between 0-65535 to represent the port number, or else, port number is zero.
 

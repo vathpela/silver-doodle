@@ -47,7 +47,7 @@ SystemTable
 
 This function is the entry point to an EFI image. An EFI image is loaded and relocated in system memory by the EFI Boot Service :ref:`efi_boot_services-loadimage` . An EFI image is invoked through the EFI Boot Service  :ref:`efi-boot-services-startimage`.
 
-The first argument is the image’s image handle. The second argument is a pointer to the image’s system table. The system table contains the standard output and input handles, plus pointers to the   :ref:`efi-boot-services`  and   :ref:`efi-runtime-services` tables. The service tables contain the entry points in the firmware for accessing the core EFI system functionality. The handles in the system table are used to obtain basic access to the console. In addition, the System Table contains pointers to other standard tables that a loaded image may use if the associated pointers are initialized to nonzero values. Examples of such tables are ACPI, SMBIOS, SAL System Table, etc.
+The first argument is the image's image handle. The second argument is a pointer to the image's system table. The system table contains the standard output and input handles, plus pointers to the   :ref:`efi-boot-services`  and   :ref:`efi-runtime-services` tables. The service tables contain the entry points in the firmware for accessing the core EFI system functionality. The handles in the system table are used to obtain basic access to the console. In addition, the System Table contains pointers to other standard tables that a loaded image may use if the associated pointers are initialized to nonzero values. Examples of such tables are ACPI, SMBIOS, SAL System Table, etc.
 
 The *ImageHandle* is a firmware-allocated handle that is used to identify the image on various functions. The handle also supports one or more protocols that the image can use. All images support the *EFI_LOADED_IMAGE_PROTOCOL* and the *EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL* that returns the source location of the image, the memory location of the image, the load options for the image, etc. The exact *EFI_LOADED_IMAGE_PROTOCOL* and *EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL* structures are defined in   :ref:`efi-loaded-image-protocol-unload` .
 
@@ -127,7 +127,7 @@ CRC32
 Reserved
   Reserved field that must be set to 0.
 
-**NOTE:** The capabilities found in the EFI system table, runtime table and boot services table may change over time. The first field in each of these tables is an EFI_TABLE_HEADER. This header’s Revision field is incremented when new capabilities and functions are added to the functions in the table. When checking for capabilities, code should verify that Revision is greater than or equal to the revision level of the table at the point when the capabilities were added to the UEFI specification.
+**NOTE:** The capabilities found in the EFI system table, runtime table and boot services table may change over time. The first field in each of these tables is an EFI_TABLE_HEADER. This header's Revision field is incremented when new capabilities and functions are added to the functions in the table. When checking for capabilities, code should verify that Revision is greater than or equal to the revision level of the table at the point when the capabilities were added to the UEFI specification.
 
 **NOTE:** Unless otherwise specified, UEFI uses a standard CCITT32 CRC algorithm with a seed polynomial value of 0x04c11db7 for its CRC calculations.
 
@@ -423,10 +423,10 @@ LoadImag
   Loads an EFI image into memory.
 
 StartImage
-  Transfers control to a loaded image’s entry point.
+  Transfers control to a loaded image's entry point.
 
 Exit
-  Exits the image’s entry point.
+  Exits the image's entry point.
 
 UnloadImage
   Unloads an image.
@@ -588,7 +588,7 @@ SetVariable
   Sets the value of a variable.
 
 GetNextHighMonotonicCount
-  Returns the next high 32 bits of the platform’s monotonic counter.
+  Returns the next high 32 bits of the platform's monotonic counter.
 
 ResetSyste
   Resets the entire platform.
@@ -1056,7 +1056,7 @@ The following example shows the UEFI image entry point for a driver that also do
 UEFI Driver Model Example
 #########################
 
-The following is an UEFI Driver Model example that shows the driver initialization routine for the ABC device controller that is on the XYZ bus. The EFI_DRIVER_BINDING_PROTOCOL and the function prototypes for AbcSupported(), AbcStart(), and AbcStop() are defined in :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`  This function saves the driver’s image handle and a pointer to the EFI boot services table in global variables, so the other functions in the same driver can have access to these values. It then creates an instance of the EFI_DRIVER_BINDING_PROTOCOL and installs it onto the driver's image handle.
+The following is an UEFI Driver Model example that shows the driver initialization routine for the ABC device controller that is on the XYZ bus. The EFI_DRIVER_BINDING_PROTOCOL and the function prototypes for AbcSupported(), AbcStart(), and AbcStop() are defined in :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model`  This function saves the driver's image handle and a pointer to the EFI boot services table in global variables, so the other functions in the same driver can have access to these values. It then creates an instance of the EFI_DRIVER_BINDING_PROTOCOL and installs it onto the driver's image handle.
 
 .. code-block::
 
@@ -1178,7 +1178,7 @@ The following is the same UEFI Driver Model example as above, except it also inc
 EFI Driver Model Example (Multiple Instances)
 #############################################
 
-The following is the same as the first UEFI *Driver Model* example, except it produces three   :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` instances. The first one is installed onto the driver’s image handle. The other two are installed onto newly created handles.
+The following is the same as the first UEFI *Driver Model* example, except it produces three   :ref:`efi-driver-binding-protocol-protocols-uefi-driver-model` instances. The first one is installed onto the driver's image handle. The other two are installed onto newly created handles.
 
 .. code-block::
 

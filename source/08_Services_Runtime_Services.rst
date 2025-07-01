@@ -13,7 +13,7 @@ Two types of services are described here:
 
 During boot, system resources are owned by the firmware and are controlled through boot services interface functions. These functions can be characterized as "global" or "handle-based." The term "global" simply means that a function accesses system services and is available on all platforms (since all platforms support all system services). The term "handle-based" means that the function accesses a specific device or device functionality and may not be available on some platforms (since some devices are not available on some platforms). Protocols are created dynamically. This section discusses the "global" functions and runtime functions; subsequent sections discuss the "handle-based."
 
-UEFI applications (including UEFI OS loaders) must use boot services functions to access devices and allocate memory. On entry, an image is provided a pointer to a system table which contains the Boot Services dispatch table and the default handles for accessing the console. All boot services functionality is available until a UEFI OS loader loads enough of its own environment to take control of the system’s continued operation and then terminates boot services with a call to ExitBootServices().
+UEFI applications (including UEFI OS loaders) must use boot services functions to access devices and allocate memory. On entry, an image is provided a pointer to a system table which contains the Boot Services dispatch table and the default handles for accessing the console. All boot services functionality is available until a UEFI OS loader loads enough of its own environment to take control of the system's continued operation and then terminates boot services with a call to ExitBootServices().
 
 In principle, the ExitBootServices() call is intended for use by the operating system to indicate that its loader is ready to assume control of the platform and all platform resource management. Thus, boot services are available up to this point to assist the UEFI OS loader in preparing to boot the operating system. Once the UEFI OS loader takes control of the system and completes the operating system boot process, only runtime services may be called. Code other than the UEFI OS loader, however, may or may not choose to call ExitBootServices(). This choice may in part depend upon whether or not such code is designed to make continued use of EFI boot services or the boot services environment.
 
@@ -43,7 +43,7 @@ All callers of Runtime Services are restricted from calling the same or certain 
 
 -  Runtime Services that are active on another processor.
 
-Callers are prohibited from using certain other services from another processor or on the same processor following an interrupt as specified in  :ref:`rules-for-reentry-into-runtime-services`. For this table ‘Busy’ is defined as the state when a Runtime Service has been entered and has not returned to the caller.
+Callers are prohibited from using certain other services from another processor or on the same processor following an interrupt as specified in  :ref:`rules-for-reentry-into-runtime-services`. For this table 'Busy' is defined as the state when a Runtime Service has been entered and has not returned to the caller.
 
 The consequence of a caller violating these restrictions is undefined except for certain special cases described below.
 
@@ -196,7 +196,7 @@ Returns the value of a variable.
 **Parameters**
 
 VariableName
-  A Null-terminated string that is the name of the vendor’s variable.
+  A Null-terminated string that is the name of the vendor's variable.
 
 VendorGuid
   A unique identifier for the vendor. Type EFI_GUID is defined in the  :ref:`efi-boot-services-installprotocolinterface` function description.
@@ -415,7 +415,7 @@ Sets the value of a variable. This service can be used to create a new variable,
 **Parameters**
 
 VariableName
-  A Null-terminated string that is the name of the vendor’s variable. Each *VariableName* is unique for each *VendorGuid*. *VariableName* must contain 1 or more characters. If *VariableName* is an empty string, then EFI_INVALID_PARAMETER is returned.
+  A Null-terminated string that is the name of the vendor's variable. Each *VariableName* is unique for each *VendorGuid*. *VariableName* must contain 1 or more characters. If *VariableName* is an empty string, then EFI_INVALID_PARAMETER is returned.
 
 VendorGuid
   A unique identifier for the vendor. Type EFI_GUID is defined in the :ref:`efi-boot-services-installprotocolinterface` function description.
@@ -504,14 +504,14 @@ NonceSize
   Indicates the size of the Nonce buffer that follows this field in the structure. Must not be 0.
 
 Nonce (Not a formal structure member)
-  Unique, random value that guarantees a signed payload cannot be shared between multiple machines or machine families. On SetVariable(), if the Nonce field is all 0’s, the host machine will try to use an internally generated random number. Will return *EFI_UNSUPPORTED* if not possible. Also, on SetVariable() if the variable already exists and the nonce is identical to the current nonce, will return EFI_INVALID_PARAMETER.
+  Unique, random value that guarantees a signed payload cannot be shared between multiple machines or machine families. On SetVariable(), if the Nonce field is all 0's, the host machine will try to use an internally generated random number. Will return *EFI_UNSUPPORTED* if not possible. Also, on SetVariable() if the variable already exists and the nonce is identical to the current nonce, will return EFI_INVALID_PARAMETER.
 
 
 **Description**
 
 Variables are stored by the firmware and may maintain their values across power cycles. Each vendor may create and manage its own variables without the risk of name conflicts by using a unique *VendorGuid*.
 
-Each variable has Attributes that define how the firmware stores and maintains the data value. If the EFI_VARIABLE_NON_VOLATILE attribute is not set, the firmware stores the variable in normal memory and it is not maintained across a power cycle. Such variables are used to pass information from one component to another. An example of this is the firmware’s language code support variable. It is created at firmware initialization time for access by EFI components that may need the information, but does not need to be backed up to nonvolatile storage.
+Each variable has Attributes that define how the firmware stores and maintains the data value. If the EFI_VARIABLE_NON_VOLATILE attribute is not set, the firmware stores the variable in normal memory and it is not maintained across a power cycle. Such variables are used to pass information from one component to another. An example of this is the firmware's language code support variable. It is created at firmware initialization time for access by EFI components that may need the information, but does not need to be backed up to nonvolatile storage.
 
 EFI_VARIABLE_NON_VOLATILE variables are stored in fixed hardware that has a limited storage capacity; sometimes a severely limited capacity. Software should only use a nonvolatile variable when absolutely necessary. In addition, if software uses a nonvolatile variable it should use a variable that is only accessible at boot services time if possible.
 
@@ -688,7 +688,7 @@ The NewCert element must have a CertType of EFI_CERT_TYPE_PKCS7_GUID, and the Ce
 
    d - SignedData.contentInfo.content shall be the tbsCertificate data  that was signed for the new x509 cert.
 
-   e - SignedData.certificates shall contain, at a minimum, the signer’s DER-encoded X.509 certificate.
+   e - SignedData.certificates shall contain, at a minimum, the signer's DER-encoded X.509 certificate.
 
    f - SignedData.crls is optional.
 
@@ -696,7 +696,7 @@ The NewCert element must have a CertType of EFI_CERT_TYPE_PKCS7_GUID, and the Ce
 
    - SignerInfo.version shall be set to 1.
 
-   - SignerInfo.issuerAndSerial shall be present and as in the signer’s certificate.
+   - SignerInfo.issuerAndSerial shall be present and as in the signer's certificate.
 
    - SignerInfo.authenticatedAttributes shall not be present.
 
@@ -734,7 +734,7 @@ A caller to SetVariable() attempting to create, update, or delete a variable wit
 
    a - VariableName, VendorGuid, Attributes, and the Secondary Descriptor if it exists for this Type.
 
-   b - Variable’s new value (i.e., the Data parameter’s new variable content).
+   b - Variable's new value (i.e., the Data parameter's new variable content).
 
    c - If this is an update to or deletion of a variable with type EFI_VARIABLE_AUTHENTICATION_3_NONCE, serialize the current nonce. The current nonce is the one currently associated with this variable, not the one in the Secondary Descriptor. Serialize only the nonce buffer contents, not the size or any additional data. If this is an attempt to create a new variable (i.e., there is no current nonce), skip this step.
 
@@ -783,7 +783,7 @@ Firmware that implements the SetVariable() services and supports the EFI_VARIABL
 
    b - Using descriptor contents (and, if necessary, metadata from existing variable) to construct the serialization described previously in this section (step 3 of the SetVariable() instructions).
 
-   c - Compute the digest and compare with the result of applying the SigningCert’s public key to the signature.
+   c - Compute the digest and compare with the result of applying the SigningCert's public key to the signature.
 
 #. If the variable already exists, verify that the SigningCert authority is the same as the authority already associated with the variable.
 
@@ -791,7 +791,7 @@ Firmware that implements the SetVariable() services and supports the EFI_VARIABL
 
    a - Parsing entire payload according to descriptors.
 
-   b - Compute a digest of the tbsCertificate of x509 certificate in NewCert and compare with the result of applying NewCert’s public key to the signature.
+   b - Compute a digest of the tbsCertificate of x509 certificate in NewCert and compare with the result of applying NewCert's public key to the signature.
 
    c - If this fails, return EFI_SECURITY_VIOLATION.
 
@@ -818,7 +818,7 @@ A caller that invokes the SetVariable() service with the EFI_VARIABLE_TIME_BASED
    |
    | • AuthInfo.CertType is set to EFI_CERT_TYPE_PKCS7_GUID.
 
-#. Hash the serialization of the values of the VariableName,    VendorGuid and Attributes parameters of the SetVariable() call and the TimeStamp component of the EFI_VARIABLE_AUTHENTICATION_2 descriptor followed by the variable’s new value (i.e. the Data parameter’s new    variable content). That is, digest = hash (VariableName, VendorGuid, Attributes, TimeStamp, DataNew_variable_content). The NULL character terminating the VariableName value shall not be included in the hash    computation.
+#. Hash the serialization of the values of the VariableName,    VendorGuid and Attributes parameters of the SetVariable() call and the TimeStamp component of the EFI_VARIABLE_AUTHENTICATION_2 descriptor followed by the variable's new value (i.e. the Data parameter's new    variable content). That is, digest = hash (VariableName, VendorGuid, Attributes, TimeStamp, DataNew_variable_content). The NULL character terminating the VariableName value shall not be included in the hash    computation.
 
 #. Sign the resulting digest using a selected signature scheme (e.g. PKCS #1 v1.5)
 
@@ -832,7 +832,7 @@ A caller that invokes the SetVariable() service with the EFI_VARIABLE_TIME_BASED
 
    d - SignedData.contentInfo.content shall be absent (the content is provided in the Data parameter to the SetVariable() call)
 
-   e - SignedData.certificates shall contain, at a minimum, the signer’s DER-encoded X.509 certificate.
+   e - SignedData.certificates shall contain, at a minimum, the signer's DER-encoded X.509 certificate.
 
    f - SignedData.crls is optional.
 
@@ -840,7 +840,7 @@ A caller that invokes the SetVariable() service with the EFI_VARIABLE_TIME_BASED
 
    — SignerInfo.version shall be set to 1
 
-   — SignerInfo.issuerAndSerial shall be present and as in the signer’s certificate — SignerInfo.authenticatedAttributes shall not be present.
+   — SignerInfo.issuerAndSerial shall be present and as in the signer's certificate — SignerInfo.authenticatedAttributes shall not be present.
 
    — SignerInfo.digestEncryptionAlgorithm shall be set to the algorithm used to sign the data.
 
@@ -850,7 +850,7 @@ A caller that invokes the SetVariable() service with the EFI_VARIABLE_TIME_BASED
 
 5. Set AuthInfo.CertData to the DER-encoded PKCS #7 SignedData value.
 
-6. Construct Data parameter: Construct the SetVariable()’s Data parameter by concatenating the complete, serialized EFI_VARIABLE_AUTHENTICATION_2 descriptor with the new value of the variable (DataNew_variable_content).
+6. Construct Data parameter: Construct the SetVariable()'s Data parameter by concatenating the complete, serialized EFI_VARIABLE_AUTHENTICATION_2 descriptor with the new value of the variable (DataNew_variable_content).
 
 Firmware that implements the SetVariable() service and supports the EFI_VARIABLE_TIME_BASED _AUTHENTICATED_WRITE_ACCESS attribute shall do the following in response to being called:
 
@@ -864,11 +864,11 @@ Firmware that implements the SetVariable() service and supports the EFI_VARIABLE
 
    — extracting the EFI_VARIABLE_AUTHENTICATION_2 descriptor from the Data buffer;
 
-   — using the descriptor contents and other parameters to (a) construct the input to the digest algorithm; (b) computing the digest; and (c) comparing the digest with the result of applying the signer’s public key to the signature.
+   — using the descriptor contents and other parameters to (a) construct the input to the digest algorithm; (b) computing the digest; and (c) comparing the digest with the result of applying the signer's public key to the signature.
 
 5. If the variable is the global PK variable or the global KEK variable, verify that the signature has been made with the current Platform Key.
 
-   - If the variable is the "db", "dbt", "dbr", or "dbx" variable mentioned in step 3, verify that the signer’s certificate chains to a certificate in the Key Exchange Key database (or that the signature was made with the current Platform Key).
+   - If the variable is the "db", "dbt", "dbr", or "dbx" variable mentioned in step 3, verify that the signer's certificate chains to a certificate in the Key Exchange Key database (or that the signature was made with the current Platform Key).
 
    - If the variable is the "OsRecoveryOrder" or "OsRecovery####" variable mentioned in step 3, verify that the signer's certificate chains to a certificate in the "dbr" database or the Key Exchange Key database, or that the signature was made with the current Platform Key.
 
@@ -996,7 +996,7 @@ Time
   A pointer to storage to receive a snapshot of the current time. Type EFI_TIME is defined in "Related Definitions."
 
 Capabilities
-  An optional pointer to a buffer to receive the real time clock device’s capabilities. Type EFI_TIME_CAPABILITIES is defined in "Related Definitions."
+  An optional pointer to a buffer to receive the real time clock device's capabilities. Type EFI_TIME_CAPABILITIES is defined in "Related Definitions."
 
 
 **Related Definitions**
@@ -1095,7 +1095,7 @@ Accuracy
   Provides the timekeeping accuracy of the real-time clock in an error rate of 1E-6 parts per million. For a clock with an accuracy of 50 parts per million, the value in this field would be 50,000,000.
 
 SetsToZero
-  A **TRUE** indicates that a time set operation clears the device’s time below the Resolution reporting level. A **FALSE** indicates that the state below the Resolution level of the device is not cleared when the time is set. Normal PC-AT CMOS RTC devices set this value to **FALSE**.
+  A **TRUE** indicates that a time set operation clears the device's time below the Resolution reporting level. A **FALSE** indicates that the state below the Resolution level of the device is not cleared when the time is set. Normal PC-AT CMOS RTC devices set this value to **FALSE**.
 
 **Description**
 
@@ -1355,7 +1355,7 @@ VirtualMap
 
 **Description**
 
-The SetVirtualAddressMap() function is used by the OS loader. The function can only be called at runtime, and is called by the owner of the system’s memory map: i.e., the component which called :ref:`efi-boot-services-exitbootservices`. All events of type EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE must be signaled before SetVirtualAddressMap() returns.
+The SetVirtualAddressMap() function is used by the OS loader. The function can only be called at runtime, and is called by the owner of the system's memory map: i.e., the component which called :ref:`efi-boot-services-exitbootservices`. All events of type EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE must be signaled before SetVirtualAddressMap() returns.
 
 This call changes the addresses of the runtime components of the EFI firmware to the new virtual addresses supplied in the VirtualMap. The supplied VirtualMap must provide a new virtual address for every entry in the memory map at ExitBootServices() that is marked as being needed for runtime usage. All of the virtual address fields in the VirtualMap must be aligned on 4 KiB boundaries.
 
@@ -1477,7 +1477,7 @@ This section contains the remaining function definitions for runtime services no
      - Description
    * - GetNextHighMonotonicCount
      - Runtime
-     - Returns the next high 32 bits of the platform’s monotonic counter.
+     - Returns the next high 32 bits of the platform's monotonic counter.
    * - ResetSystem
      - Runtime
      - Resets the entire platform.
@@ -1584,7 +1584,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Summary**
 
-Returns the next high 32 bits of the platform’s monotonic counter.
+Returns the next high 32 bits of the platform's monotonic counter.
 
 
 **Prototype**
@@ -1607,15 +1607,15 @@ HighCount
 
 **Description**
 
-The GetNextHighMonotonicCount() function returns the next high 32 bits of the platform’s monotonic counter.
+The GetNextHighMonotonicCount() function returns the next high 32 bits of the platform's monotonic counter.
 
-The platform’s monotonic counter is comprised of two 32-bit quantities: the high 32 bits and the low 32 bits. During boot service time the low 32-bit value is volatile: it is reset to zero on every system reset and is increased by 1 on every call to GetNextMonotonicCount(). The high 32-bit value is nonvolatile and is increased by 1 whenever the system resets, whenever GetNextHighMonotonicCount() is called, or whenever the low 32-bit count (returned by GetNextMonoticCount()) overflows.
+The platform's monotonic counter is comprised of two 32-bit quantities: the high 32 bits and the low 32 bits. During boot service time the low 32-bit value is volatile: it is reset to zero on every system reset and is increased by 1 on every call to GetNextMonotonicCount(). The high 32-bit value is nonvolatile and is increased by 1 whenever the system resets, whenever GetNextHighMonotonicCount() is called, or whenever the low 32-bit count (returned by GetNextMonoticCount()) overflows.
 
 The :ref:`efi-boot-services-getnextmonotoniccount` function is only available at boot services time. If the operating system wishes to extend the platform monotonic counter to runtime, it may do so by utilizing GetNextHighMonotonicCount(). To do this, before calling :ref:`efi-boot-services-exitbootservices`  the operating system would call GetNextMonotonicCount() to obtain the current platform monotonic count. The operating system would then provide an interface that returns the next count by:
 
 -  Adding 1 to the last count.
 
--  Before the lower 32 bits of the count overflows, call GetNextHighMonotonicCount(). This will increase the high 32 bits of the platform’s nonvolatile portion of the monotonic count by 1.
+-  Before the lower 32 bits of the count overflows, call GetNextHighMonotonicCount(). This will increase the high 32 bits of the platform's nonvolatile portion of the monotonic count by 1.
 
 This function may only be called at Runtime.
 
@@ -1756,7 +1756,7 @@ The UpdateCapsule() function allows the operating system to pass information to 
 
 If a capsule has the CAPSULE_FLAGS_PERSIST_ACROSS_RESET Flag set in its header, the firmware will process the capsules after system reset. The caller must ensure to reset the system using the required reset value obtained from QueryCapsuleCapabilities. If this flag is not set, the  firmware will process the capsules immediately.
 
-A capsule which has the CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE *Flag* must have CAPSULE_FLAGS_PERSIST_ACROSS_RESET set in its header as well. Firmware that processes a capsule that has the CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE Flag set in its header will coalesce the contents of the capsule from the ScatterGatherList into a contiguous buffer and must then place a pointer to this coalesced capsule in the EFI System Table after the system has been reset. Agents searching for this capsule will look in the EFI_CONFIGURATION_TABLE and search for the capsule’s GUID and associated pointer to retrieve the data after the reset.
+A capsule which has the CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE *Flag* must have CAPSULE_FLAGS_PERSIST_ACROSS_RESET set in its header as well. Firmware that processes a capsule that has the CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE Flag set in its header will coalesce the contents of the capsule from the ScatterGatherList into a contiguous buffer and must then place a pointer to this coalesced capsule in the EFI System Table after the system has been reset. Agents searching for this capsule will look in the EFI_CONFIGURATION_TABLE and search for the capsule's GUID and associated pointer to retrieve the data after the reset.
 
 
 **Flag Firmware Behavior**
@@ -1787,7 +1787,7 @@ The EFI System Table entry must use the GUID from the CapsuleGuid field of the E
 
 The set of capsules is pointed to by ScatterGatherList and CapsuleHeaderArray so the firmware will know both the physical and virtual addresses of the operating system allocated buffers. The scatter-gather list supports the situation where the virtual address range of a capsule is contiguous, but the physical addresses are not.
 
-On architectures where the processor’s view of main memory is incoherent with the caches when the memory management unit is disabled, callers to *UpdateCapsule()* must perform cache maintenance to main memory on each ScatterGatherList element before calling *UpdateCapsule()*. This requirement only applies after the OS has called *ExitBootServices()*.
+On architectures where the processor's view of main memory is incoherent with the caches when the memory management unit is disabled, callers to *UpdateCapsule()* must perform cache maintenance to main memory on each ScatterGatherList element before calling *UpdateCapsule()*. This requirement only applies after the OS has called *ExitBootServices()*.
 
 If any of the capsules that are passed into this function encounter an error, the entire set of capsules will not be processed and the error encountered will be returned to the caller.
 

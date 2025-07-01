@@ -703,7 +703,7 @@ TestString
   Tests to see if the ConsoleOut device supports this string. See TestString() :ref:`efi-simple-text-output-protocol-TestString` .
 
 QueryMode
-  Queries information concerning the output device’s supported text mode. See QueryMode() :ref:`efi-simple-text-output-protocol-QueryMode` .
+  Queries information concerning the output device's supported text mode. See QueryMode() :ref:`efi-simple-text-output-protocol-QueryMode` .
 
 SetMode
   Sets the current mode of the output device. :ref:`efi-simple-text-output-protocol-SetMode`  .
@@ -736,10 +736,10 @@ Attribute
   The current character output attribute.
 
 CursorColumn
-  The cursor’s column.
+  The cursor's column.
 
 CursorRow
-  The cursor’s row.
+  The cursor's row.
 
 CursorVisible
   The cursor is currently visible or not.
@@ -963,7 +963,7 @@ The OutputString() :ref:`efi-simple-text-output-protocol-outputstring` function 
      - Print the character at the current cursor position and move the cursor right one column. If this moves the cursor past the right edge of the display, then the line should wrap to the beginning of the next line. This is equivalent to inserting a CR and an LF. Note that if the cursor is at the bottom of the display, and the line wraps, then the display will be scrolled one line.
 
 
-**Note**: *If desired, the system’s NVRAM environment variables may be used at install time to determine the configured locale of the system or the installation procedure can query the user for the proper language support. This is then used to either install the proper EFI image/loader or to configure the installed image’s strings to use the proper text for the selected locale*.
+**Note**: *If desired, the system's NVRAM environment variables may be used at install time to determine the configured locale of the system or the installation procedure can query the user for the proper language support. This is then used to either install the proper EFI image/loader or to configure the installed image's strings to use the proper text for the selected locale*.
 
 
 **Status Codes Returned**
@@ -977,7 +977,7 @@ The OutputString() :ref:`efi-simple-text-output-protocol-outputstring` function 
    * - EFI_DEVICE_ERROR
      - The device reported an error while attempting to output the text.
    * - EFI_UNSUPPORTED
-     - The output device’s mode is not currently in a defined text mode.
+     - The output device's mode is not currently in a defined text mode.
    * - EFI_WARN_UNKNOWN_GLYPH
      - This warning code indicates that some of the characters in the string could not be rendered and were skipped.
 
@@ -1224,7 +1224,7 @@ The SetAttribute() function sets the background and foreground colors for the Ou
 
 The color mask can be set even when the device is in an invalid text mode.
 
-Devices supporting a different number of text colors are required to emulate the above colors to the best of the device’s capabilities.
+Devices supporting a different number of text colors are required to emulate the above colors to the best of the device's capabilities.
 
 
 **Status Codes Returned**
@@ -1619,7 +1619,7 @@ EFI Simple Pointer Device Paths
 
 An :ref:`efi-simple-pointer-device-paths`  must be installed on a handle for its services to be available to drivers and applications written to this specification. In addition to the EFI_SIMPLE_POINTER_PROTOCOL, an :ref:`efi-device-path-protocol` must also be installed on the same handle. :ref:`efi-device-path-protocol`  for a detailed description of the EFI_DEVICE_PATH_PROTOCOL.
 
-A device path describes the location of a hardware component in a system from the processor’s point of view. This includes the list of busses that lie between the processor and the pointer controller. The UEFI Specification takes advantage of the ACPI Specification to name system components. The following set of examples efi-device-path-protocolshows sample device paths for a PS/2\* mouse, a serial mouse, and a USB mouse.
+A device path describes the location of a hardware component in a system from the processor's point of view. This includes the list of busses that lie between the processor and the pointer controller. The UEFI Specification takes advantage of the ACPI Specification to name system components. The following set of examples efi-device-path-protocolshows sample device paths for a PS/2\* mouse, a serial mouse, and a USB mouse.
 
 The Table below shows an example device path for a PS/2 mouse that is located behind a PCI to ISA bridge that is located at PCI device number 0x07 and PCI function 0x00, and is directly attached to a PCI root bridge. This device path consists of an ACPI Device Path Node for the PCI Root Bridge, a PCI Device Path Node for the PCI to ISA bridge, an ACPI Device Path Node for the PS/2 mouse, and a Device Path End Structure. The \_HID and \_UID of the first ACPI Device Path Node must match the ACPI table description of the PCI Root Bridge. The shorthand notation for this device path is::
 
@@ -1650,7 +1650,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
    * - 0x04
      - 0x04
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents a compressed string ‘PNP’ and is in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents a compressed string 'PNP' and is in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -1690,7 +1690,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
    * - 0x16
      - 0x04
      - 0x41D0, 0x0F03
-     - \_HID PNP0A03 - 0x41D0 represents a compressed string ‘PNP’ and is in the low order bytes. The compression method is described in the ACPI Specification.
+     - \_HID PNP0A03 - 0x41D0 represents a compressed string 'PNP' and is in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x1A
      - 0x04
      - 0x0000
@@ -1742,7 +1742,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
      - 0x04
      - 0x41D0,
        | 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0A03 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x08
      - 0x04
      - 0x0000
@@ -1782,7 +1782,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
    * - 0x16
      - 0x04
      - 0x41D0, 0x0501
-     - _HID PNP0501 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0501 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x1A
      - 0x04
      - 0x0000
@@ -1834,7 +1834,7 @@ The Table below shows an example device path for a PS/2 mouse that is located be
    * - 0x35
      - 0x04
      - 0x41D0, 0x0F01
-     - _HID PNP0F01 - 0x41D0 represents the compressed string ‘PNP’ and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
+     - _HID PNP0F01 - 0x41D0 represents the compressed string 'PNP' and is encoded in the low order bytes. The compression method is described in the ACPI Specification.
    * - 0x39
      - 0x04
      - 0x0000
@@ -1885,7 +1885,7 @@ See :ref:`usb-mouse-device-path` shows an example device path for a USB mouse th
    * - 0x04
      - 0x04
      - 0x41D0, 0x0A03
-     - _HID PNP0A03 - 0x41D0 represents a compressed string ‘PNP’ and is in the low order bytes.
+     - _HID PNP0A03 - 0x41D0 represents a compressed string 'PNP' and is in the low order bytes.
    * - 0x08
      - 0x04
      - 0x0000
@@ -2321,7 +2321,7 @@ Timeout
   If applicable, the number of microseconds to wait before timing out a Read or Write operation.
 
 BaudRate
-  If applicable, the current baud rate setting of the device; otherwise, baud rate has the value of zero to indicate that device runs at the device’s designed speed.
+  If applicable, the current baud rate setting of the device; otherwise, baud rate has the value of zero to indicate that device runs at the device's designed speed.
 
 ReceiveFifoDepth
   The number of characters the device will buffer on input.
@@ -2382,7 +2382,7 @@ Serial Device Identification
 
 Serial device identification is accomplished through the interaction of three distinct drivers. The serial port driver binds to the serial port hardware and produces the EFI_SERIAL_IO_PROTOCOL. At the time the protocol is produced the DeviceTypeGuid field is NULL.
 
-During the UEFI Driver Binding process a platform driver, with a EFI_DRIVER_BINDING_PROTOCOL Version field in the range of 0xfffffff0 to 0xffffffff can check for the presence of the EFI_SERIAL_IO_PROTOCOL and any other necessary information in Supported() to check if the serial port instance is recognized for the purposes of provide serial device identification information. If the port instance is recognized then EFI_SUCCESS will be returned from Supported(). Since the driver binding Version field is higher than any device driver the platform’s serial device identification driver binding instance will have Start() called. This function will write the DeviceTypeGuid with a value that identifies the attached serial device.
+During the UEFI Driver Binding process a platform driver, with a EFI_DRIVER_BINDING_PROTOCOL Version field in the range of 0xfffffff0 to 0xffffffff can check for the presence of the EFI_SERIAL_IO_PROTOCOL and any other necessary information in Supported() to check if the serial port instance is recognized for the purposes of provide serial device identification information. If the port instance is recognized then EFI_SUCCESS will be returned from Supported(). Since the driver binding Version field is higher than any device driver the platform's serial device identification driver binding instance will have Start() called. This function will write the DeviceTypeGuid with a value that identifies the attached serial device.
 
 When the driver binding process continues the serial device driver can use the DeviceTypeGuid field to determine the serial device connected to the port is supported.
 
@@ -2486,22 +2486,22 @@ This
   A pointer to the EFI_SERIAL_IO_PROTOCOL instance. Type EFI_SERIAL_IO_PROTOCOL is defined in :ref:`serial-io-protocol`.
 
 BaudRate
-  The requested baud rate. A BaudRate value of 0 will use the device’s default interface speed.
+  The requested baud rate. A BaudRate value of 0 will use the device's default interface speed.
 
 ReceiveFifoDepth
-  The requested depth of the FIFO on the receive side of the serial interface. A ReceiveFifoDepth value of 0 will use the device’s default FIFO depth.
+  The requested depth of the FIFO on the receive side of the serial interface. A ReceiveFifoDepth value of 0 will use the device's default FIFO depth.
 
 Timeout
-  The requested time out for a single character in microseconds. This timeout applies to both the transmit and receive side of the interface. A Timeout value of 0 will use the device’s default time out value.
+  The requested time out for a single character in microseconds. This timeout applies to both the transmit and receive side of the interface. A Timeout value of 0 will use the device's default time out value.
 
 Parity
-  The type of parity to use on this serial device. A Parity value of DefaultParity will use the device’s default parity value. Type EFI_PARITY_TYPE is defined in "Related Definitions" in :ref:`serial-io-protocol`
+  The type of parity to use on this serial device. A Parity value of DefaultParity will use the device's default parity value. Type EFI_PARITY_TYPE is defined in "Related Definitions" in :ref:`serial-io-protocol`
 
 DataBits
-  The number of data bits to use on this serial device. A DataBits value of 0 will use the device’s default data bit setting.
+  The number of data bits to use on this serial device. A DataBits value of 0 will use the device's default data bit setting.
 
 StopBits
-  The number of stop bits to use on this serial device. A StopBits value of DefaultStopBits will use the device’s default number of stop bits. Type EFI_STOP_BITS_TYPE is defined in "Related Definitions" in :ref:`Serial-IO-Protocol` .
+  The number of stop bits to use on this serial device. A StopBits value of DefaultStopBits will use the device's default number of stop bits. Type EFI_STOP_BITS_TYPE is defined in "Related Definitions" in :ref:`Serial-IO-Protocol` .
 
 
 **Description**
@@ -2804,7 +2804,7 @@ The interface structure for the Graphics Output protocol is defined in this sect
 Blt Buffer
 ##########
 
-The basic graphics operation in the EFI_GRAPHICS_OUTPUT_PROTOCOL is the Block Transfer or Blt. The Blt operation allows data to be read or written to the video adapter’s video memory. The Blt operation abstracts the video adapters hardware implementation by introducing the concept of a software Blt buffer.
+The basic graphics operation in the EFI_GRAPHICS_OUTPUT_PROTOCOL is the Block Transfer or Blt. The Blt operation allows data to be read or written to the video adapter's video memory. The Blt operation abstracts the video adapters hardware implementation by introducing the concept of a software Blt buffer.
 
 The frame buffer abstracts the video display as an array of pixels. Each pixels location on the video display is defined by its X and Y coordinates. The X coordinate represents a scan line. A scan line is a horizontal line of pixels on the display. The Y coordinate represents a vertical line on the display. The upper left hand corner of the video display is defined as (0, 0) where the notation (X, Y) represents the X and Y coordinate of the pixel. The lower right corner of the video display is represented by (Width -1, Height -1).
 
@@ -2828,7 +2828,7 @@ EFI_GRAPHICS_OUTPUT_PROTOCOL
 
 **Summary**
 
-Provides a basic abstraction to set video modes and copy pixels to and from the graphics controller’s frame buffer. The linear address of the hardware frame buffer is also exposed so software can write directly to the video hardware.
+Provides a basic abstraction to set video modes and copy pixels to and from the graphics controller's frame buffer. The linear address of the hardware frame buffer is also exposed so software can write directly to the video hardware.
 
 
 **GUID**
@@ -2861,7 +2861,7 @@ SetMode
   Set the video device into the specified mode and clears the visible portions of the output display to black.
 
 Blt
-  Software abstraction to draw on the video device’s frame buffer.
+  Software abstraction to draw on the video device's frame buffer.
 
 Mode
   Pointer to EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE data. Type EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE is defined in "Related Definitions" below.
@@ -3528,7 +3528,7 @@ Summary of Initialization Steps:
 
 -  The EFI Driver must provide EFI_COMPONENT_NAME2_PROTOCOL GetControllerName() support for ControllerHandle and all the ChildHandles created by this driver. The name returned for ControllerHandle must return the name of the graphics device. The name returned for each of the ChildHandles allow the user to pick output display settings and should be constructed with this in mind.
 
--  The EFI Driver’s Stop() function must cleanly undo what the Start() function created.
+-  The EFI Driver's Stop() function must cleanly undo what the Start() function created.
 
 -  An EFI_GRAPHICS_OUTPUT_PROTOCOL must be implemented for every video frame buffer that exists on a video adapter. In most cases there will be a single EFI_GRAPHICS_OUTPUT_PROTOCOL placed on one of the a children of the ControllerHandle passed into the EFI_DRIVER_BINDING.Start() function.
 

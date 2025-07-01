@@ -15,7 +15,7 @@ The following publications and sources of information may be useful to you or ar
 
 -  "802.1X-2004, *IEEE Standard for Local and Metropolitan Area Networks Port-Based Network Access Control* " at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "AMD64 Architecture Programmer’s Manual" at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-  "AMD64 Architecture Programmer's Manual" at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
 -  "Advanced Configuration and Power Interface Specification, 3.0". at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* under the heading
 
@@ -59,17 +59,17 @@ The following publications and sources of information may be useful to you or ar
 
 -  " *Information Technology -- BIOS Enhanced Disk Drive Services (EDD)* , working draft T13/ 1386D, Revision 5a" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  " *Intel 64 and IA=32 Architecture Software Developer’s Manual* " heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-  " *Intel 64 and IA=32 Architecture Software Developer's Manual* " heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
 -  "iSCSI Boot Firmware Table (iBFT) as defined in *ACPI 3.0b Specification* , Version 1.01," heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
 -  "ISO Standard 9995, Keyboard layouts for text and office systems" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "Itanium® Architecture Software Developer’s Manual, Volume 1: Application Architecture, Rev. 2.2," heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-  "Itanium® Architecture Software Developer's Manual, Volume 1: Application Architecture, Rev. 2.2," heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "Itanium® Architecture Software Developer’s Manual, Volume 2: System Architecture, Rev. 2.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-  "Itanium® Architecture Software Developer's Manual, Volume 2: System Architecture, Rev. 2.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "Itanium® Architecture Software Developer’s Manual, Volume 3: Instruction Set Reference, Rev. 2.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-  "Itanium® Architecture Software Developer's Manual, Volume 3: Instruction Set Reference, Rev. 2.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
 -  "Itanium® Software Conventions and Runtime Architecture Guide" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
@@ -115,7 +115,7 @@ The following publications and sources of information may be useful to you or ar
 
 -  [PUI] *Programming the User Interface: Principles and Examples* , Judith R. Brown, Steve Cunningham, John Wiley & Sons, 1989, ISBN: 0-471-63843-9.
 
--   "Microsoft’s PEAP version 0" at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-   "Microsoft's PEAP version 0" at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
 -  [PKCS] The Public-Key Cryptography Standards, RSA Laboratories, Redwood City, CA: RSA Data Security, Inc.
 
@@ -270,14 +270,14 @@ The interface defined by the Advanced Configuration and Power Interface (ACPI) S
 Additional Considerations for Itanium-BasedPlatforms
 ####################################################
 
-Any information or service that is available in Itanium architecture firmware specifications supercedes any requirement in the common supported 32-bit and Itanium architecture specifications listed above. The Itanium architecture firmware specifications (currently the Itanium® System Abstraction Layer Specification and portions of the Intel® Itanium® Architecture Software Developer’s Manual, volumes 1-3) define the baseline functionality required for all Itanium architecture platforms. The major addition that UEFI makes to these Itanium architecture firmware specifications is that it defines a boot infrastructure and a set of services that constitute a common platform definition for high-volume Itanium architecture-based systems to implement based on the more generalized Itanium architecture firmware specifications.
+Any information or service that is available in Itanium architecture firmware specifications supercedes any requirement in the common supported 32-bit and Itanium architecture specifications listed above. The Itanium architecture firmware specifications (currently the Itanium® System Abstraction Layer Specification and portions of the Intel® Itanium® Architecture Software Developer's Manual, volumes 1-3) define the baseline functionality required for all Itanium architecture platforms. The major addition that UEFI makes to these Itanium architecture firmware specifications is that it defines a boot infrastructure and a set of services that constitute a common platform definition for high-volume Itanium architecture-based systems to implement based on the more generalized Itanium architecture firmware specifications.
 
 The following specifications are the required Intel Itanium architecture specifications for all Itanium architecture-based platforms:
 
 -  "Itanium® System Abstraction Layer Specification" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "Itanium® Architecture Software Developer’s Manual, Volume 1: Application Architecture, Rev. 2.2," heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-  "Itanium® Architecture Software Developer's Manual, Volume 1: Application Architecture, Rev. 2.2," heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "Itanium® Architecture Software Developer’s Manual, Volume 2: System Architecture, Rev. 2.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-  "Itanium® Architecture Software Developer's Manual, Volume 2: System Architecture, Rev. 2.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
 
--  "Itanium® Architecture Software Developer’s Manual, Volume 3: Instruction Set Reference, Rev. 2.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .
+-  "Itanium® Architecture Software Developer's Manual, Volume 3: Instruction Set Reference, Rev. 2.2" heading at "Links to UEFI-Related Documents" (*http://uefi.org/uefi)* .

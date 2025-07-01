@@ -439,7 +439,7 @@ For those instructions that adhere to this form, the binary encoding for the ins
 Instruction Opcode Byte Encoding
 ################################
 
-The first byte of an instruction is the opcode byte, and an instruction’s actual opcode value consumes 6 bits of this byte. The remaining two bits will typically be used to indicate operand sizes and/or presence or absence of index or immediate data.  The Table, below, :ref:`opcode-byte-encoding-efi-byte-code-virtual-machine`  defines the bits in the opcode byte for most instructions, and their usage.
+The first byte of an instruction is the opcode byte, and an instruction's actual opcode value consumes 6 bits of this byte. The remaining two bits will typically be used to indicate operand sizes and/or presence or absence of index or immediate data.  The Table, below, :ref:`opcode-byte-encoding-efi-byte-code-virtual-machine`  defines the bits in the opcode byte for most instructions, and their usage.
 
 
 .. list-table:: Opcode Byte Encoding
@@ -497,7 +497,7 @@ The second byte of most encoded instructions is an operand byte, which encodes t
 Index/Immediate Data Encoding
 #############################
 
-Following the operand bytes for most instructions is the instruction’s immediate data. The immediate data is, depending on the instruction and instruction encoding, either an unsigned or signed literal value, or an index encoded using natural encoding. In either case, the size of the immediate data is specified in the instruction encoding.
+Following the operand bytes for most instructions is the instruction's immediate data. The immediate data is, depending on the instruction and instruction encoding, either an unsigned or signed literal value, or an index encoded using natural encoding. In either case, the size of the immediate data is specified in the instruction encoding.
 
 For most instructions, the index/immediate value in the instruction stream is interpreted as a signed immediate value if the register operand is direct. This immediate value is then added to the contents of the register to compute the instruction operand. If the register is indirect, then the data is usually interpreted as a natural index (`NATURAL INDEXING`_ ) and the computed index value is added to the contents of the register to get the address of the operand.
 
@@ -3658,7 +3658,7 @@ CreateThunk
   Creates a thunk for an EBC image entry point or protocol service, and returns a pointer to the thunk. See the  `EFI_EBC_PROTOCOL.CreateThunk()`_ function description.
 
 UnloadImage
-  Called when an EBC image is unloaded to allow the interpreter to perform any cleanup associated with the image’s execution. See the  `EFI_EBC_PROTOCOL.UnloadImage()`_ function description.
+  Called when an EBC image is unloaded to allow the interpreter to perform any cleanup associated with the image's execution. See the  `EFI_EBC_PROTOCOL.UnloadImage()`_ function description.
 
 RegisterICacheFlush
   Called to register a callback function that the EBC interpreter can call to flush the processor instruction cache after creating thunks. See the  `EFI_EBC_PROTOCOL.RegisterICacheFlush()`_ function description.
@@ -3669,7 +3669,7 @@ GetVersion
 
 **Description**
 
-The EFI EBC protocol provides services to load and execute EBC images, which will typically be loaded into option ROMs. The image loader will load the EBC image, perform standard relocations, and invoke the  `EFI_EBC_PROTOCOL.CreateThunk()`_ service to create a thunk for the EBC image’s entry point. The image can then be run using the standard EFI start image services.
+The EFI EBC protocol provides services to load and execute EBC images, which will typically be loaded into option ROMs. The image loader will load the EBC image, perform standard relocations, and invoke the  `EFI_EBC_PROTOCOL.CreateThunk()`_ service to create a thunk for the EBC image's entry point. The image can then be run using the standard EFI start image services.
 
 
 .. _efi-ebc-protocol-createthunk-efi-byte-code-virtual-machine:
@@ -3824,17 +3824,17 @@ Flush
      );
 
 Start
-  The beginning physical address to flush from the processor’s instruction cache.
+  The beginning physical address to flush from the processor's instruction cache.
 
 Length
-  The number of bytes to flush from the processor’s instruction cache.
+  The number of bytes to flush from the processor's instruction cache.
 
 This is the prototype for the Flush callback routine. A pointer to a routine of this type is passed to the EBC EFI_EBC_REGISTER_ICACHE_FLUSH protocol service.
 
 
 **Description**
 
-An EBC image’s original PE32+ entry point is not directly executable by the native processor. Therefore to execute an EBC image, a thunk (which invokes the EBC interpreter for the image’s original entry point) must be created for the entry point, and the thunk is executed when the EBC image is started. Since the thunks may be created on-the-fly in memory, the processor’s instruction cache may require to be flushed after thunks are created. The caller to this EBC service can provide a pointer to a function to flush the instruction cache for any thunks created after the  `EFI_EBC_PROTOCOL.CreateThunk()`_ service has been called. If an instruction-cache flush callback is not provided to the interpreter, then the interpreter assumes the system has no instruction cache, or that flushing the cache is not required following creation of thunks.
+An EBC image's original PE32+ entry point is not directly executable by the native processor. Therefore to execute an EBC image, a thunk (which invokes the EBC interpreter for the image's original entry point) must be created for the entry point, and the thunk is executed when the EBC image is started. Since the thunks may be created on-the-fly in memory, the processor's instruction cache may require to be flushed after thunks are created. The caller to this EBC service can provide a pointer to a function to flush the instruction cache for any thunks created after the  `EFI_EBC_PROTOCOL.CreateThunk()`_ service has been called. If an instruction-cache flush callback is not provided to the interpreter, then the interpreter assumes the system has no instruction cache, or that flushing the cache is not required following creation of thunks.
 
 
 **Status Codes Returned**
@@ -4057,7 +4057,7 @@ To support thunking native code to EBC, the EBC compiler resolves all EBC functi
 -  EBC initialization code that is executed before the image entry point that will execute EBC `BREAK`_  5 instructions to create thunks for each function pointer data object
 -  Associated relocations for the above
 
-So for the above code sample, the compiler must generate EBC initialization code similar to the following. This code is executed prior to execution of the actual EBC driver’s entry point.
+So for the above code sample, the compiler must generate EBC initialization code similar to the following. This code is executed prior to execution of the actual EBC driver's entry point.
 
 .. code-block::
 
@@ -4188,7 +4188,7 @@ An invalid opcode exception will occur if the interpreter encounters a reserved 
 Stack Fault Exception
 #####################
 
-A stack fault exception can occur if the interpreter detects that function nesting within the interpreter or system interrupts was sufficient to potentially corrupt the EBC image’s stack contents. This exception could also occur if the EBC driver attempts to adjust the stack pointer outside the range allocated to the driver.
+A stack fault exception can occur if the interpreter detects that function nesting within the interpreter or system interrupts was sufficient to potentially corrupt the EBC image's stack contents. This exception could also occur if the EBC driver attempts to adjust the stack pointer outside the range allocated to the driver.
 
 
 .. _alignment-exception-efi-byte-code-virtual-machine:

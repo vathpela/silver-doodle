@@ -51,7 +51,7 @@ LoadFile
 
 The EFI_LOAD_FILE_PROTOCOL is a simple protocol used to obtain files from arbitrary devices.
 
-When the firmware is attempting to load a file, it first attempts to use the device’s Simple File System protocol to read the file. If the file system protocol is found, the firmware implements the policy of interpreting the File Path value of the file being loaded. If the device does not support the file system protocol, the firmware then attempts to read the file via the EFI_LOAD_FILE_PROTOCOL and the LoadFile() function. In this case the LoadFile() function implements the policy of interpreting the File Path value.
+When the firmware is attempting to load a file, it first attempts to use the device's Simple File System protocol to read the file. If the file system protocol is found, the firmware implements the policy of interpreting the File Path value of the file being loaded. If the device does not support the file system protocol, the firmware then attempts to read the file via the EFI_LOAD_FILE_PROTOCOL and the LoadFile() function. In this case the LoadFile() function implements the policy of interpreting the File Path value.
 
 
 .. _efi-load_file_protocol.loadfine:
@@ -103,7 +103,7 @@ The LoadFile() function interprets the device-specific FilePath parameter, retur
 
 If BootPolicy is **FALSE** the FilePath must match an exact file to be loaded. If no such file exists, EFI_NOT_FOUND is returned. If BootPolicy is **FALSE**, and an attempt is being made to perform a network boot through the PXE Base Code protocol, EFI_UNSUPPORTED is returned.
 
-If BootPolicy is **TRUE** the firmware’s boot manager is attempting to load an EFI image that is a boot selection. In this case, FilePath contains the file path value in the boot selection option. Normally the firmware would implement the policy on how to handle an inexact boot file path; however, since in this case the firmware cannot interpret the file path, the LoadFile() function is responsible for implementing the policy. For example, in the case of a network boot through the PXE Base Code protocol, FilePath merely points to the root of the device, and the firmware interprets this as wanting to boot from the first valid loader. The following is a list of events that LoadFile() will implement for a PXE boot:
+If BootPolicy is **TRUE** the firmware's boot manager is attempting to load an EFI image that is a boot selection. In this case, FilePath contains the file path value in the boot selection option. Normally the firmware would implement the policy on how to handle an inexact boot file path; however, since in this case the firmware cannot interpret the file path, the LoadFile() function is responsible for implementing the policy. For example, in the case of a network boot through the PXE Base Code protocol, FilePath merely points to the root of the device, and the firmware interprets this as wanting to boot from the first valid loader. The following is a list of events that LoadFile() will implement for a PXE boot:
 
 -  Perform DHCP.
 -  Optionally prompt the user with a menu of boot selections.
@@ -316,7 +316,7 @@ FAT 8.3 file names are always stored as uppercase ASCII characters. LFN can eith
 Directory Structure
 $$$$$$$$$$$$$$$$$$$
 
-An EFI system partition that is present on a hard disk must contain an EFI defined directory in the root directory. This directory is named EFI. All OS loaders and applications will be stored in subdirectories below EFI. Applications that are loaded by other applications or drivers are not required to be stored in any specific location in the EFI system partition. The choice of the subdirectory name is up to the vendor, but all vendors must pick names that do not collide with any other vendor’s subdirectory name. This applies to system manufacturers, operating system vendors, BIOS vendors, and third-party tool vendors, or any other vendor that wishes to install files on an EFI system partition. There must also only be one executable EFI image for each supported processor architecture in each vendor subdirectory. This guarantees that there is only one image that can be loaded from a vendor subdirectory by the EFI Boot Manager. If more than one executable EFI image is present, then the boot behavior for the system will not be deterministic. There may also be an optional vendor subdirectory called BOOT.
+An EFI system partition that is present on a hard disk must contain an EFI defined directory in the root directory. This directory is named EFI. All OS loaders and applications will be stored in subdirectories below EFI. Applications that are loaded by other applications or drivers are not required to be stored in any specific location in the EFI system partition. The choice of the subdirectory name is up to the vendor, but all vendors must pick names that do not collide with any other vendor's subdirectory name. This applies to system manufacturers, operating system vendors, BIOS vendors, and third-party tool vendors, or any other vendor that wishes to install files on an EFI system partition. There must also only be one executable EFI image for each supported processor architecture in each vendor subdirectory. This guarantees that there is only one image that can be loaded from a vendor subdirectory by the EFI Boot Manager. If more than one executable EFI image is present, then the boot behavior for the system will not be deterministic. There may also be an optional vendor subdirectory called BOOT.
 
 This directory contains EFI images that aide in recovery if the boot selections for the software installed on the EFI system partition are ever lost. Any additional UEFI-compliant executables must be in subdirectories below the vendor subdirectory. The following is a sample directory structure for an EFI system partition present on a hard disk.
 
@@ -421,7 +421,7 @@ Software installation may choose to create and locate an ESP on each target OS b
 Media Formats
 #############
 
-This section describes how booting from different types of removable media is handled. In general the rules are consistent regardless of a media’s physical type and whether it is removable or not.
+This section describes how booting from different types of removable media is handled. In general the rules are consistent regardless of a media's physical type and whether it is removable or not.
 
 
 .. _removable-media:
@@ -541,7 +541,7 @@ OpenVolume
 
 The EFI_SIMPLE_FILE_SYSTEM_PROTOCOL provides a minimal interface for file-type access to a device. This protocol is only supported on some devices.
 
-Devices that support the Simple File System protocol return an EFI_FILE_PROTOCOL. The only function of this interface is to open a handle to the root directory of the file system on the volume. Once opened, all accesses to the volume are performed through the volume’s file handles, using the :ref:`efi-file-protocol`  protocol. The volume is closed by closing all the open file handles.
+Devices that support the Simple File System protocol return an EFI_FILE_PROTOCOL. The only function of this interface is to open a handle to the root directory of the file system on the volume. Once opened, all accesses to the volume are performed through the volume's file handles, using the :ref:`efi-file-protocol`  protocol. The volume is closed by closing all the open file handles.
 
 The firmware automatically creates handles for any block device that supports the following file system formats:
 
@@ -584,7 +584,7 @@ Root
 
 **Description**
 
-The OpenVolume() function opens a volume, and returns a file handle to the volume’s root directory. This handle is used to perform all other file I/O operations. The volume remains open until all the file handles to it are closed.
+The OpenVolume() function opens a volume, and returns a file handle to the volume's root directory. This handle is used to perform all other file I/O operations. The volume remains open until all the file handles to it are closed.
 
 If the medium is changed while there are open file handles to the volume, all file handles to the volume will return EFI_MEDIA_CHANGED. To access the files on the new medium, the volume must be reopened with OpenVolume(). If the new medium is a different file system than the one supplied in the EFI_HANDLE's DevicePath for the EFI_SIMPLE_SYSTEM_PROTOCOL, OpenVolume() will return EFI_UNSUPPORTED.
 
@@ -699,7 +699,7 @@ Flush
  Flushes all modified data associated with the file to the device. See the  `EFI_FILE_PROTOCOL.Flush()`_ function description.
 
 OpenEx
- Opens a new file relative to the source directory’s location.
+ Opens a new file relative to the source directory's location.
 
 ReadEx
  Reads data from a file.
@@ -715,7 +715,7 @@ FlushEx
 
 The EFI_FILE_PROTOCOL provides file IO access to supported file systems.
 
-An EFI_FILE_PROTOCOL provides access to a file’s or directory’s contents, and is also a reference to a location in the directory tree of the file system in which the file resides. With any given file handle that references a directory, other files may be opened relative to that directory, yielding new file handles.
+An EFI_FILE_PROTOCOL provides access to a file's or directory's contents, and is also a reference to a location in the directory tree of the file system in which the file resides. With any given file handle that references a directory, other files may be opened relative to that directory, yielding new file handles.
 
 On requesting the file system protocol on a device, the caller gets the *EFI_FILE_PROTOCOL* to the volume. This interface is used to open the root directory of the file system when needed. The caller must  `EFI_FILE_PROTOCOL.Close()`_ the file handle to the root directory, and any other opened file handles before exiting. While there are open files on the device, usage of underlying device protocol(s) that the file system is abstracting must be avoided. For example, when a file system that is layered on a `EFI_DISK_IO_PROTOCOL`_   `EFI_BLOCK_IO_PROTOCOL`_ , direct block access to the device for the blocks that comprise the file system must be avoided while there are open file handles to the same device.
 
@@ -732,7 +732,7 @@ EFI_FILE_PROTOCOL.Open()
 
 **Summary**
 
-Opens a new file relative to the source directory’s location.
+Opens a new file relative to the source directory's location.
 
 
 **Prototype**
@@ -968,10 +968,10 @@ Buffer
 
 The Read() function reads data from a file.
 
-If This is not a directory, the function reads the requested number of bytes from the file at the file’s current position and returns them in Buffer. If the read goes beyond the end of the file, the read length is truncated to the end of the file. The file’s current position is increased by the number of bytes returned.
+If This is not a directory, the function reads the requested number of bytes from the file at the file's current position and returns them in Buffer. If the read goes beyond the end of the file, the read length is truncated to the end of the file. The file's current position is increased by the number of bytes returned.
 
 If This is a directory, the function reads the directory entry at the
-file’s current position and returns the entry in Buffer. If the Buffer is not large enough to hold the current directory entry, then EFI_BUFFER_TOO_SMALL is returned and the current file position is not updated. BufferSize is set to be the size of the buffer needed to read the entry. On success, the current position is updated to the next directory entry. If there are no more directory entries, the read returns a zero-length buffer.  :ref:`efi-file-info` is the structure returned as the directory entry.
+file's current position and returns the entry in Buffer. If the Buffer is not large enough to hold the current directory entry, then EFI_BUFFER_TOO_SMALL is returned and the current file position is not updated. BufferSize is set to be the size of the buffer needed to read the entry. On success, the current position is updated to the next directory entry. If there are no more directory entries, the read returns a zero-length buffer.  :ref:`efi-file-info` is the structure returned as the directory entry.
 
 
 **Status Codes Returned**
@@ -1073,7 +1073,7 @@ EFI_FILE_PROTOCOL.OpenEx()
 
 **Summary**
 
-Opens a new file relative to the source directory’s location.
+Opens a new file relative to the source directory's location.
 
 
 **Prototype**
@@ -1223,9 +1223,9 @@ Token
 
 The *ReadEx()* function reads data from a file.
 
-If This is not a directory, the function reads the requested number of bytes from the file at the file’s current position and returns them in *Buffer* . If the read goes beyond the end of the file, the read length is truncated to the end of the file. The file’s current position is increased by the number of bytes returned.
+If This is not a directory, the function reads the requested number of bytes from the file at the file's current position and returns them in *Buffer* . If the read goes beyond the end of the file, the read length is truncated to the end of the file. The file's current position is increased by the number of bytes returned.
 
-If This is a directory, the function reads the directory entry at the file’s current position and returns the entry in* *Buffer*. If the *Buffer* is not large enough to hold the current directory entry, then *EFI_BUFFER_TOO_SMALL* is returned and the current file position is not updated. *BufferSize* is set to be the size of the buffer needed to read the entry. On success, the current position is updated to the next directory entry. If there are no more directory entries, the read returns a zero-length buffer. *EFI_FILE_INFO* is the structure returned as the directory entry.
+If This is a directory, the function reads the directory entry at the file's current position and returns the entry in* *Buffer*. If the *Buffer* is not large enough to hold the current directory entry, then *EFI_BUFFER_TOO_SMALL* is returned and the current file position is not updated. *BufferSize* is set to be the size of the buffer needed to read the entry. On success, the current position is updated to the next directory entry. If there are no more directory entries, the read returns a zero-length buffer. *EFI_FILE_INFO* is the structure returned as the directory entry.
 
 If non-blocking I/O is used the file pointer will be advanced based on the order that read requests were submitted.
 
@@ -1417,7 +1417,7 @@ EFI_FILE_PROTOCOL.SetPosition()
 
 **Summary**
 
-Sets a file’s current position.
+Sets a file's current position.
 
 
 **Prototype**
@@ -1470,7 +1470,7 @@ EFI_FILE_PROTOCOL.GetPosition()
 
 **Summary**
 
-Returns a file’s current position.
+Returns a file's current position.
 
 
 **Prototype**
@@ -1491,7 +1491,7 @@ This
  A pointer to the :ref:`efi-file-protocol`  instance that is the file handle to get the current position on. See the type EFI_FILE_PROTOCOL description.
 
 Position
- The address to return the file’s current position value.
+ The address to return the file's current position value.
 
 
 **Description**
@@ -1552,7 +1552,7 @@ BufferSize
  On input, the size of Buffer. On output, the amount of data returned in Buffer. In both cases, the size is measured in bytes.
 
 Buffer
- A pointer to the data buffer to return. The buffer’s type is indicated by InformationType.
+ A pointer to the data buffer to return. The buffer's type is indicated by InformationType.
 
 
 **Description**
@@ -1622,7 +1622,7 @@ BufferSize
  The size, in bytes, of Buffer
 
 Buffer
- A pointer to the data buffer to write. The buffer’s type is indicated by InformationType.
+ A pointer to the data buffer to write. The buffer's type is indicated by InformationType.
 
 
 **Description**
@@ -1787,7 +1787,7 @@ LastAccessTime
  The time when the file was last accessed.
 
 ModificationTime
- The time when the file’s contents were last modified.
+ The time when the file's contents were last modified.
 
 Attribute
  The attribute bits for the file. See "Related Definitions" above.
@@ -1804,7 +1804,7 @@ The EFI_FILE_INFO data structure supports  `EFI_FILE_PROTOCOL.GetInfo()`_ and  `
 
 -  The PhysicalSize is determined by the FileSize and cannot be changed. This value is ignored during a SetInfo() request.
 
--  The EFI_FILE_DIRECTORY attribute bit cannot be changed. It must match the file’s actual type.
+-  The EFI_FILE_DIRECTORY attribute bit cannot be changed. It must match the file's actual type.
 
 -  A value of zero in CreateTime, LastAccess, or ModificationTime causes the fields to be ignored (and not updated).
 
@@ -1816,7 +1816,7 @@ EFI_FILE_SYSTEM_INFO
 
 **Summary**
 
-Provides a GUID and a data structure that can be used with :ref:`efi-file-protocol-getinfo`  to get information about the system volume,  and `EFI_FILE_PROTOCOL.SetInfo()`_  to set the system volume’s volume label.
+Provides a GUID and a data structure that can be used with :ref:`efi-file-protocol-getinfo`  to get information about the system volume,  and `EFI_FILE_PROTOCOL.SetInfo()`_  to set the system volume's volume label.
 
 **GUID**
 
@@ -1858,12 +1858,12 @@ BlockSize
   The nominal block size by which files are typically grown.
 
 VolumeLabel
-  The Null-terminated string that is the volume’s label.
+  The Null-terminated string that is the volume's label.
 
 
 **Description**
 
-The EFI_FILE_SYSTEM_INFO data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the :ref:`efi-boot-services-handleprotocol`  function to open the file system interface. All of the fields are read-only except for VolumeLabel. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
+The EFI_FILE_SYSTEM_INFO data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the :ref:`efi-boot-services-handleprotocol`  function to open the file system interface. All of the fields are read-only except for VolumeLabel. The system volume's VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
 
 
 .. _efi-file-system-volume-label:
@@ -1874,7 +1874,7 @@ EFI_FILE_SYSTEM_VOLUME_LABEL
 
 **Summary**
 
-Provides a GUID and a data structure that can be used with :ref:`efi-file-protocol-getinfo`  or  :ref:`efi-file-protocol-setinfo`  to get or set information about the system’s volume label.
+Provides a GUID and a data structure that can be used with :ref:`efi-file-protocol-getinfo`  or  :ref:`efi-file-protocol-setinfo`  to get or set information about the system's volume label.
 
 **GUID**
 
@@ -1895,11 +1895,11 @@ Provides a GUID and a data structure that can be used with :ref:`efi-file-protoc
 **Parameters**
 
 VolumeLabel
- The Null-terminated string that is the volume’s label.
+ The Null-terminated string that is the volume's label.
 
 **Description**
 
-The EFI_FILE_SYSTEM_VOLUME_LABEL data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the :ref:`efi-boot-services-handleprotocol` function to open the file system interface. The system volume’s VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
+The EFI_FILE_SYSTEM_VOLUME_LABEL data structure is an information structure that can be obtained on the root directory file handle. The root directory file handle is the file handle first obtained on the initial call to the :ref:`efi-boot-services-handleprotocol` function to open the file system interface. The system volume's VolumeLabel can be created or modified by calling EFI_FILE_PROTOCOL.SetInfo() with an updated VolumeLabel field.
 
 
 .. _tape-boot-support:
@@ -2026,7 +2026,7 @@ This function will read up to *BufferSize* bytes from media into the buffer poin
 
 Each read operation for a device that operates in variable block size mode reads one media data block. Unread bytes which do not fit in the buffer will be skipped by the next read operation. The number of bytes transferred will be limited by the actual media block size. Best practice is for the buffer size to match the media data block size. When a filemark is encountered in variable block size mode the read operation will indicate that 0 bytes were transferred and the function will return an *EFI_END_OF_FILE* error condition.
 
-In fixed block mode the buffer is expected to be a multiple of the data block size. Each read operation for a device that operates in fixed block size mode may read multiple media data blocks. The number of bytes transferred will be limited to an integral number of complete media data blocks. *BufferSize* should be evenly divisible by the device’s fixed block size. When a filemark is encountered in fixed block size mode the read operation will indicate that the number of bytes transferred is less than the number of blocks that would fit in the provided buffer (possibly 0 bytes transferred) and the function will return an *EFI_END_OF_FILE* error condition.
+In fixed block mode the buffer is expected to be a multiple of the data block size. Each read operation for a device that operates in fixed block size mode may read multiple media data blocks. The number of bytes transferred will be limited to an integral number of complete media data blocks. *BufferSize* should be evenly divisible by the device's fixed block size. When a filemark is encountered in fixed block size mode the read operation will indicate that the number of bytes transferred is less than the number of blocks that would fit in the provided buffer (possibly 0 bytes transferred) and the function will return an *EFI_END_OF_FILE* error condition.
 
 Two consecutive filemarks are normally used to indicate the end of the last file on the media.
 
@@ -2052,7 +2052,7 @@ Specifying a *BufferSize* of 0 is valid but requests the function to provide rea
    * - EFI_DEVICE_ERROR
      - A device error occurred while attempting to transfer data from the media.
    * - EFI_INVALID_PARAMETER
-     - A *NULL* *Buffer* was specified with a non-zero *BufferSize* or the device is operating in fixed block size mode and the *BufferSize* was not a multiple of device’s fixed block size
+     - A *NULL* *Buffer* was specified with a non-zero *BufferSize* or the device is operating in fixed block size mode and the *BufferSize* was not a multiple of device's fixed block size
    * - EFI_NOT_READY
      - The transfer failed since the device was not ready (e.g. not online). The transfer may be retried at a later time.
    * - EFI_UNSUPPORTED
@@ -2102,7 +2102,7 @@ This function will write *BufferSize* bytes from the buffer pointed to by *Buffe
 
 Each write operation for a device that operates in variable block size mode writes one media data block of *BufferSize* bytes.
 
-Each write operation for a device that operates in fixed block size mode writes one or more media data blocks of the device’s fixed block size. *BufferSize* must be evenly divisible by the device’s fixed block size.
+Each write operation for a device that operates in fixed block size mode writes one or more media data blocks of the device's fixed block size. *BufferSize* must be evenly divisible by the device's fixed block size.
 
 Although sequential devices in variable block size mode support a wide variety of block sizes, many issues may be avoided in I/O software, adapters, hardware and firmware if common block sizes are used such as: 32768, 16384, 8192, 4096, 2048, 1024, 512, and 80.
 
@@ -2132,7 +2132,7 @@ Specifying a *BufferSize* of 0 is valid but requests the function to provide wri
    * - EFI_DEVICE_ERROR
      - A device error occurred while attempting to transfer data from the media.
    * - EFI_INVALID_PARAMETER
-     - A *NULL* *Buffer* was specified with a non-zero *BufferSize* or the device is operating in fixed block size mode and *BufferSize* was not a multiple of device’s fixed block size.
+     - A *NULL* *Buffer* was specified with a non-zero *BufferSize* or the device is operating in fixed block size mode and *BufferSize* was not a multiple of device's fixed block size.
    * - EFI_NOT_READY
      - The transfer failed since the device was not ready (e.g. not online). The transfer may be retried at a later time.
    * - EFI_UNSUPPORTED
@@ -2415,7 +2415,7 @@ The boot tape will contain a Boot Tape Header to indicate it is a valid boot tap
      - Purpose
    * - 0-7
      - 0x544f4f4220494645
-     - Signature (‘EFI BOOT’ in ASCII)
+     - Signature ('EFI BOOT' in ASCII)
    * - 8-11
      - 1
      - Revision
@@ -2552,7 +2552,7 @@ WriteDisk
 
 The EFI_DISK_IO_PROTOCOL is used to control block I/O interfaces.
 
-The disk I/O functions allow I/O operations that need not be on the underlying device’s block boundaries or alignment requirements. This is done by copying the data to/from internal buffers as needed to provide the proper requests to the block I/O device. Outstanding write buffer data is flushed by using the  :ref:`efi-block-io-protocol-flushblocks`  function of the `EFI_BLOCK_IO_PROTOCOL`_ on the device handle.
+The disk I/O functions allow I/O operations that need not be on the underlying device's block boundaries or alignment requirements. This is done by copying the data to/from internal buffers as needed to provide the proper requests to the block I/O device. Outstanding write buffer data is flushed by using the  :ref:`efi-block-io-protocol-flushblocks`  function of the `EFI_BLOCK_IO_PROTOCOL`_ on the device handle.
 
 The firmware automatically adds an EFI_DISK_IO_PROTOCOL interface to any EFI_BLOCK_IO_PROTOCOL interface that is produced. It also adds file system, or logical block I/O, interfaces to any `EFI_DISK_IO_PROTOCOL`_  interface that contains any recognized file system or logical block I/O devices. The firmware must automatically support the following required formats:
 
@@ -2770,7 +2770,7 @@ FlushDiskEx
 
 The *EFI_DISK_IO2_PROTOCOL* is used to control block I/O interfaces.
 
-The disk I/O functions allow I/O operations that need not be on the underlying device’s block boundaries or alignment requirements. This is done by copying the data to/from internal buffers as needed to provide the proper requests to the block I/O device. Outstanding write buffer data is flushed by using the *FlushBlocksEx()* function of the *EFI_BLOCK_IO2_PROTOCOL* on the device handle.
+The disk I/O functions allow I/O operations that need not be on the underlying device's block boundaries or alignment requirements. This is done by copying the data to/from internal buffers as needed to provide the proper requests to the block I/O device. Outstanding write buffer data is flushed by using the *FlushBlocksEx()* function of the *EFI_BLOCK_IO2_PROTOCOL* on the device handle.
 
 The firmware automatically adds an *EFI_DISK_IO2_PROTOCOL* interface to any *EFI_BLOCK_IO2_PROTOCOL* interface that is produced. It also adds file system, or logical block I/O, interfaces to any *EFI_DISK_IO2_PROTOCOL* interface that contains any recognized file system or logical block I/O devices.
 
@@ -5080,7 +5080,7 @@ This function will determine if data transfer is necessary based on the *Acb->Pr
      - This command will only return the contents of the ATA status block.
 
 
-The ATA host and the ATA device should already be configured for the PIO, DMA, and UDMA transfer rates that are supported by the ATA controller and the ATA device. The results of changing the device’s timings using this function are undefined.
+The ATA host and the ATA device should already be configured for the PIO, DMA, and UDMA transfer rates that are supported by the ATA controller and the ATA device. The results of changing the device's timings using this function are undefined.
 
 If *Packet->Length* is not set to *EFI_ATA_PASS_THRU_LENGTH_NO_DATA_TRANSFER,* then if *EFI_ATA_PASS_THRU_LENGTH_BYTES* is set in *Packet->Length,* then *Packet->InTransferLength* and *Packet->OutTransferLength* are interpreted as bytes.
 
@@ -5277,7 +5277,7 @@ PortMultiplierPort
   The port multiplier port number of the ATA device for which a device path node is to be allocated and built. If there is no port multiplier, then specify 0xFFFF.
 
 DevicePath
-  A pointer to a single device path node that describes the ATA device specified by *Port* and *PortMultiplierPort*. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*. It is the caller’s responsibility to free *DevicePath* when the caller is finished with *DevicePath*.
+  A pointer to a single device path node that describes the ATA device specified by *Port* and *PortMultiplierPort*. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*. It is the caller's responsibility to free *DevicePath* when the caller is finished with *DevicePath*.
 
 
 **Description**
@@ -5905,7 +5905,7 @@ This
   A pointer to the *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* instance. Type *EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL* is defined in  See :ref:`nvm-express-pass-through-protocol`, above.
 
 NamespaceId
-  A 32 bit namespace ID as defined in the NVM Express® Base Specification to which the NVM Express Command Packet will be sent. A value of 0 denotes the NVM Express controller, a value of all *0xFF* ’s (all bytes are *0xFF*) in the namespace ID specifies that the command packet should be sent to all valid namespaces.
+  A 32 bit namespace ID as defined in the NVM Express® Base Specification to which the NVM Express Command Packet will be sent. A value of 0 denotes the NVM Express controller, a value of all *0xFF* 's (all bytes are *0xFF*) in the namespace ID specifies that the command packet should be sent to all valid namespaces.
 
 Packet
   A pointer to the NVM Express Command Packet. See "Related Definitions" below for a description of *EFI_NVM_EXPRESS_PASS_THRU_COMMAND_PACKET* .
@@ -6146,7 +6146,7 @@ NamespaceId
   The NVM Express namespace ID for which a devicepath node is to be allocated and built.
 
 DevicePath
-  A pointer to a single device path node that describes the NVM Express namespace specified by *NamespaceId*. This function is responsible for allocating the buffer*DevicePath* with the boot service *AllocatePool()*. It is the caller’s responsibility to free *DevicePath* when the caller isfinished with *DevicePath*.
+  A pointer to a single device path node that describes the NVM Express namespace specified by *NamespaceId*. This function is responsible for allocating the buffer*DevicePath* with the boot service *AllocatePool()*. It is the caller's responsibility to free *DevicePath* when the caller isfinished with *DevicePath*.
 
 
 **Description**
@@ -6524,7 +6524,7 @@ Slot
   Specifies the slot number of the SD card for which a device path node is to be allocated and built.
 
 DevicePath
-  A pointer to a single device path node that describes the SD card specified by *Slot*. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*. It is the caller’s responsibility to free *DevicePath* when the caller is finished with *DevicePath*.
+  A pointer to a single device path node that describes the SD card specified by *Slot*. This function is responsible for allocating the buffer *DevicePath* with the boot service *AllocatePool()*. It is the caller's responsibility to free *DevicePath* when the caller is finished with *DevicePath*.
 
 
 **Description**
@@ -6814,7 +6814,7 @@ DevicePath
 
 **Description**
 
-The *Unregister* function is used to unregister a specified RAM Disk. The producer of this protocol is responsible for uninstalling the RAM disk device path and block I/O related protocols and freeing the RAM disk device handle. It is the consumer of this protocol’s responsibility to free the memory used by this RAM disk.
+The *Unregister* function is used to unregister a specified RAM Disk. The producer of this protocol is responsible for uninstalling the RAM disk device path and block I/O related protocols and freeing the RAM disk device handle. It is the consumer of this protocol's responsibility to free the memory used by this RAM disk.
 
 
 **Status Codes Returned**
@@ -6830,7 +6830,7 @@ The *Unregister* function is used to unregister a specified RAM Disk. The produc
    * - EFI_UNSUPPORTED
      - The device specified by *DevicePath* is not a valid ramdisk device path and not supported by the driver.
    * - EFI_NOT_FOUND
-     - The RAM disk pointed by *DevicePath* doesn’t exist.
+     - The RAM disk pointed by *DevicePath* doesn't exist.
 
 
 .. _partition-information-protocol:
@@ -7195,7 +7195,7 @@ Seq
 
 Each time an Index Block is written, the sequence number of the current Index Block is "incremented" by moving to the next value clockwise as shown.
 
-Since there are two Index Blocks, written alternatively with successive sequence numbers, the older Index Block’s sequence number will be immediately behind (counter-clockwise to) the current Index Block’s sequence number. This property is used during software initialization to identify the current Index Block.
+Since there are two Index Blocks, written alternatively with successive sequence numbers, the older Index Block's sequence number will be immediately behind (counter-clockwise to) the current Index Block's sequence number. This property is used during software initialization to identify the current Index Block.
 
 The sequence number 00 is used to indicate an uninitialized or invalid Index Block. Software never writes the sequence number 00, so a correctly check-summed Index Block with this sequence number probably indicates a critical error. When software discovers this case it treats it as an invalid Index Block indication. If two Index Blocks with identical sequence numbers are found, software shall treat the Index Block at the higher offset as the valid Index Block.
 
@@ -7291,7 +7291,7 @@ Position
   Position of this label in list of labels for this namespace. See NLabel description above. In the non-local case, each label is numbered as to its position in the list of labels using the Position field. For example, the common case where a namespace requires exactly one label, NLabel will be 1 and Position will be 0. If a namespace is built on an Interleave Set that spans multiple Label Storage Areas, each Label Storage Area will contain a label with increasing Position values to show each labels position in the set. For Local Namespaces, NLabel is valid only for the first label (lowest DPA) and position shall be 0 for that label. As part of organizing and validating the labels, SW shall have organized the labels from lowest to highest DPA so the first label in that ordered list of labels will have the lowest DPA. Position and NLabel for all subsequent labels in that namespace shall be set to 0xFF. See the Local Namespace description in the Validating Labels Description section for details.
 
 SetCookie
-  Interleave Sets and the NVDIMMs they contain are defined in the NFIT and the Uuid in the label is used to uniquely identify each interleave set. The SetCookie is utilized by SW to perform consistency checks on the Interleave Set to verify the current physical device configuration matches the original physical configuration when the labels were created for the set. The label is considered invalid if the actual label set cookie doesn’t match the cookie stored here. The SetCookie field in each label for that namespace is derived from data in the NVDIMM's Serial Presence Detect (SPD). See the SetCookie Description section below for SetCookie details. For references to the JEDEC SPD annex see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "JEDEC SPD Annex"
+  Interleave Sets and the NVDIMMs they contain are defined in the NFIT and the Uuid in the label is used to uniquely identify each interleave set. The SetCookie is utilized by SW to perform consistency checks on the Interleave Set to verify the current physical device configuration matches the original physical configuration when the labels were created for the set. The label is considered invalid if the actual label set cookie doesn't match the cookie stored here. The SetCookie field in each label for that namespace is derived from data in the NVDIMM's Serial Presence Detect (SPD). See the SetCookie Description section below for SetCookie details. For references to the JEDEC SPD annex see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "JEDEC SPD Annex"
 
 LbaSize
   This is the default logical block size in bytes and may be superseded by a block size that is specified in the AbstractionGuid.
@@ -7351,7 +7351,7 @@ NumberOfNvdimmsInInterleaveSet
   The number of NVDIMMs in the interleave set. This is 1 if *EFI_NVDIMM_LABEL_FLAGS_LOCAL* Flags is set indicating a Local Namespaces.
 
 RegionOffset
-  The Region Offset field from the ACPI NFIT NVDIMM Region Mapping Structure for a given entry. This determines the entry’s position in the set. Region offset is 0 for Local Namespaces.
+  The Region Offset field from the ACPI NFIT NVDIMM Region Mapping Structure for a given entry. This determines the entry's position in the set. Region offset is 0 for Local Namespaces.
 
 SerialNumber
   The serial number of the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM Serial Presence Detect (SPD) Module Serial Number field defined by JEDEC with byte 0 set to SPD byte 325, byte 1 set to SPD byte 326, byte 2 set to SPD byte 327, and byte 3 set to SPD byte 328. For references to the JEDEC SPD annex see "Links to UEFI-Related Documents" (http://uefi.org/uefi) under the heading "JEDEC SPD Annex"
@@ -7536,7 +7536,7 @@ The recovery action for the case where software finds incomplete namespaces is i
 Updating an existing label in the Label Storage Area requires the software to follow these steps:
 
 #. Pre-conditions: the software has an updated label constructed to be written to a specific NVDIMM's Label Storage Area. There is at least 1 free slot in the Label Storage Area Free bitmask.
-#. The software chooses a free slot from the Index Block, fills in that slot number in the label’s Slot field
+#. The software chooses a free slot from the Index Block, fills in that slot number in the label's Slot field
 #. The software writes the updated label to that slot in the Label Storage Area
 #. The software updates the Index Block by taking the current Index Block, setting the appropriate bit in the Free field to make the old version of the label inactive and clearing the appropriate bit in the Free field to make the new version active, incrementing the sequence number as shown in Figure Z: Cyclic Sequence Numbers in Label Index Block in the Seq description, and then writing the Index Block over the inactive Index Block location (making this location the new active Index Block if the write succeeds)
 
@@ -7552,7 +7552,7 @@ Namespace creation procedures are different for Local vs non-Local namespaces. A
 
 Transitioning a label slot from free to active shall follow this sequence:
 
-#. Pre-conditions: the software has a new label constructed to be written to a specific NVDIMM's Label Storage Area. Because of the free Label rules outlined in Label Storage Area Description and Label Description, there are at least 2 free slots in the Label Storage Area as described in the Label Rules Description and Label Description sections. Choose a free slot from the Index Block, fills in that slot number in the label’s Slot field
+#. Pre-conditions: the software has a new label constructed to be written to a specific NVDIMM's Label Storage Area. Because of the free Label rules outlined in Label Storage Area Description and Label Description, there are at least 2 free slots in the Label Storage Area as described in the Label Rules Description and Label Description sections. Choose a free slot from the Index Block, fills in that slot number in the label's Slot field
 #. Write the new label to that slot in the Label Storage Area
 #. Update the Index Block by taking the current Index Block, clearing the appropriate bit in the Free field, incrementing the sequence number as shown in Figure Z: Cyclic Sequence Numbers in Label Index Block in the Seq description, and then writing the Index Block over the inactive Index Block location (making this location the new active Index Block if the write succeeds)
 
@@ -7767,7 +7767,7 @@ Flag
 
 **Description**
 
-The RwUfsFlag function is used to read/write UFS flag descriptors. The consumer of this API is responsible for allocating the buffer pointed by Flag. The buffer size is 1 byte as UFS flag descriptor is just a single Boolean value that represents a **TRUE** or **FALSE**, ‘0’ or ‘1’, ON or OFF type of value.
+The RwUfsFlag function is used to read/write UFS flag descriptors. The consumer of this API is responsible for allocating the buffer pointed by Flag. The buffer size is 1 byte as UFS flag descriptor is just a single Boolean value that represents a **TRUE** or **FALSE**, '0' or '1', ON or OFF type of value.
 
 
 **Status Codes Returned**

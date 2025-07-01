@@ -109,13 +109,13 @@ StringInfo
   Points to the string output information, including the color and font. If NULL, then the string will be output in the default system font and color.
 
 Blt
-  If this points to a non-NULL on entry, this points to the image, which is *Blt.Width* pixels wide and *Blt.Height* pixels high. The string will be drawn onto this image and *EFI_HII_OUT_FLAG_CLIP* is implied. If this points to a NULL on entry, then a buffer will be allocated to hold the generated image and the pointer updated on exit. It is the caller’s responsibility to free this buffer.
+  If this points to a non-NULL on entry, this points to the image, which is *Blt.Width* pixels wide and *Blt.Height* pixels high. The string will be drawn onto this image and *EFI_HII_OUT_FLAG_CLIP* is implied. If this points to a NULL on entry, then a buffer will be allocated to hold the generated image and the pointer updated on exit. It is the caller's responsibility to free this buffer.
 
 BltX, BltY
   Specifies the offset from the left and top edge of the image of the first character cell in the image.
 
 RowInfoArray
- If this is non-NULL on entry, then on exit, this will point to an allocated buffer containing row information and *RowInfoArraySize* will be updated to contain the number of elements. This array describes the characters which were at least partially drawn and the heights of the rows. It is the caller’s responsibility to free this buffer.
+ If this is non-NULL on entry, then on exit, this will point to an allocated buffer containing row information and *RowInfoArraySize* will be updated to contain the number of elements. This array describes the characters which were at least partially drawn and the heights of the rows. It is the caller's responsibility to free this buffer.
 
 RowInfoArraySize
  If this is non-NULL on entry, then on exit it contains the number of elements in *RowInfoArray.*
@@ -130,13 +130,13 @@ This function renders a string to a bitmap or the screen using the specified fon
 
 If *EFI_HII_OUT_FLAG_CLIP* is set, then text will be formatted only based on explicit line breaks and all pixels which would lie outside the bounding box specified by *Blt.Width* and *Blt.Height* are ignored. The information in the *RowInfoArray* only describes characters which are at least partially displayed. For the final row, the *RowInfoArray.LineHeight* and *RowInfoArray.BaseLine* may describe pixels which are outside the limit specified by *Blt.* *Height* (unless *EFI_HII_OUT_FLAG_CLIP_CLEAN_Y* is specified) even though those pixels were not drawn. The *LineWidth* may describe pixels which are outside the limit specified by *Blt.Width* (unless *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is specified) even though those pixels were not drawn.
 
-If *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set, then it modifies the behavior of *EFI_HII_OUT_FLAG_CLIP* so that if a character’s right-most on pixel cannot fit, then it will not be drawn at all. This flag requires that *EFI_HII_OUT_FLAG_CLIP* be set.
+If *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set, then it modifies the behavior of *EFI_HII_OUT_FLAG_CLIP* so that if a character's right-most on pixel cannot fit, then it will not be drawn at all. This flag requires that *EFI_HII_OUT_FLAG_CLIP* be set.
 
-If *EFI_HII_OUT_FLAG_CLIP_CLEAN_Y* is set, then it modifies the behavior of *EFI_HII_OUT_FLAG_CLIP* so that if a row’s bottom-most pixel cannot fit, then it will not be drawn at all. This flag requires that *EFI_HII_OUT_FLAG_CLIP* be set.
+If *EFI_HII_OUT_FLAG_CLIP_CLEAN_Y* is set, then it modifies the behavior of *EFI_HII_OUT_FLAG_CLIP* so that if a row's bottom-most pixel cannot fit, then it will not be drawn at all. This flag requires that *EFI_HII_OUT_FLAG_CLIP* be set.
 
 If *EFI_HII_OUT_FLAG_WRAP* is set, then text will be wrapped at the right-most line-break opportunity prior to a character whose right-most extent would exceed *Blt.Width.* If no line-break opportunity can be found, then the text will behave as if *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set. This flag cannot be used with *EFI_HII_OUT_FLAG_CLIP_CLEAN_X.*
 
-If *EFI_HII_OUT_FLAG_TRANSPARENT* is set, then *StringInfo.BackgroundColor* is ignored and all "off" pixels in the character’s drawn will use the pixel value from *Blt.* This flag cannot be used if *Blt* is NULL upon entry.
+If *EFI_HII_OUT_FLAG_TRANSPARENT* is set, then *StringInfo.BackgroundColor* is ignored and all "off" pixels in the character's drawn will use the pixel value from *Blt.* This flag cannot be used if *Blt* is NULL upon entry.
 
 If *EFI_HII_IGNORE_IF_NO_GLYPH* is set, then characters which have no glyphs are not drawn. Otherwise, they are replaced with Unicode character code 0xFFFD (REPLACEMENT CHARACTER).
 
@@ -248,7 +248,7 @@ PackageList
   The package list in the HII database to search for the specified string.
 
 StringId
-  The string’s id, which is unique within *PackageList.*
+  The string's id, which is unique within *PackageList.*
 
 Language
   Points to the language for the retrieved string. If NULL, then the current system language is used.
@@ -257,13 +257,13 @@ StringInfo
   Points to the string output information, including the color and font. If NULL, then the string will be output in the default system font and color.
 
 Blt
-  If this points to a non-NULL on entry, this points to the image, which is *Blt.Width* pixels wide and *Height* pixels high. The string will be drawn onto this image and *EFI_HII_OUT_FLAG_CLIP* is implied. If this points to a NULL on entry, then a buffer will be allocated to hold the generated image and the pointer updated on exit. It is the caller’s responsibility to free this buffer.
+  If this points to a non-NULL on entry, this points to the image, which is *Blt.Width* pixels wide and *Height* pixels high. The string will be drawn onto this image and *EFI_HII_OUT_FLAG_CLIP* is implied. If this points to a NULL on entry, then a buffer will be allocated to hold the generated image and the pointer updated on exit. It is the caller's responsibility to free this buffer.
 
 BltX, BltY
   Specifies the offset from the left and top edge of the output image of the first character cell in the image.
 
 RowInfoArray
-  If this is non-NULL on entry, then on exit, this will point to an allocated buffer containing row information and *RowInfoArraySize* will be updated to contain the number of elements. This array describes the characters which were at least partially drawn and the heights of the rows. It is the caller’s responsibility to free this buffer.
+  If this is non-NULL on entry, then on exit, this will point to an allocated buffer containing row information and *RowInfoArraySize* will be updated to contain the number of elements. This array describes the characters which were at least partially drawn and the heights of the rows. It is the caller's responsibility to free this buffer.
 
 RowInfoArraySize
   If this is non-NULL on entry, then on exit it contains the number of elements in *RowInfoArray.*
@@ -274,15 +274,15 @@ ColumnInfoArray
 
 **Description**
 
-This function renders a string as a bitmap or to the screen and can clip or wrap the string. The bitmap is either supplied by the caller or else is allocated by the function. The strings are drawn with the font, size and style specified and can be drawn transparently or opaquely. The function can also return information about each row and each character’s position on the row.
+This function renders a string as a bitmap or to the screen and can clip or wrap the string. The bitmap is either supplied by the caller or else is allocated by the function. The strings are drawn with the font, size and style specified and can be drawn transparently or opaquely. The function can also return information about each row and each character's position on the row.
 
 If *EFI_HII_OUT_FLAG_CLIP* is set, then text will be formatted only based on explicit line breaks and all pixels which would lie outside the bounding box specified by *Width* and *Height* are ignored. The information in the *RowInfoArray* only describes characters which are at least partially displayed. For the final row, the LineHeight and BaseLine may describe pixels which are outside the limit specified by *Height* (unless *EFI_HII_OUT_FLAG_CLIP_CLEAN_Y* is specified) even though those pixels were not drawn.
 
-If *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set, then it modifies the behavior of *EFI_HII_OUT_FLAG_CLIP* so that if a character’s right-most on pixel cannot fit, then it will not be drawn at all. This flag requires that *EFI_HII_OUT_FLAG_CLIP* be set. If *EFI_HII_OUT_FLAG_CLIP_CLEAN_Y* is set, then it modifies the behavior of *EFI_HII_OUT_FLAG_CLIP* so that if a row’s bottom most pixel cannot fit, then it will not be drawn at all. This flag requires that *EFI_HII_OUT_FLAG_CLIP* be set.
+If *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set, then it modifies the behavior of *EFI_HII_OUT_FLAG_CLIP* so that if a character's right-most on pixel cannot fit, then it will not be drawn at all. This flag requires that *EFI_HII_OUT_FLAG_CLIP* be set. If *EFI_HII_OUT_FLAG_CLIP_CLEAN_Y* is set, then it modifies the behavior of *EFI_HII_OUT_FLAG_CLIP* so that if a row's bottom most pixel cannot fit, then it will not be drawn at all. This flag requires that *EFI_HII_OUT_FLAG_CLIP* be set.
 
 If *EFI_HII_OUT_FLAG_WRAP* is set, then text will be wrapped at the right-most line-break opportunity prior to a character whose right-most extent would exceed *Width.* If no line-break opportunity can be found, then the text will behave as if *EFI_HII_OUT_FLAG_CLIP_CLEAN_X* is set. This flag cannot be used with *EFI_HII_OUT_FLAG_CLIP_CLEAN_X*.
 
-If *EFI_HII_OUT_FLAG_TRANSPARENT* is set, then *BackgroundColor* is ignored and all "off" pixels in the character’s glyph will use the pixel value from *Blt.* This flag cannot be used if *Blt* is NULL upon entry.
+If *EFI_HII_OUT_FLAG_TRANSPARENT* is set, then *BackgroundColor* is ignored and all "off" pixels in the character's glyph will use the pixel value from *Blt.* This flag cannot be used if *Blt* is NULL upon entry.
 
 If *EFI_HII_IGNORE_IF_NO_GLYPH* is set, then characters which have no glyphs are not drawn. Otherwise, they are replaced with Unicode character code 0xFFFD (REPLACEMENT CHARACTER).
 
@@ -347,7 +347,7 @@ StringInfo
   Points to the string font and color information or NULL if the string should use the default system font and color.
 
 Blt
-  Thus must point to a NULL on entry. A buffer will be allocated to hold the output and the pointer updated on exit. It is the caller’s responsibility to free this buffer. On return, only *Blt.Width,* *Blt.Height,* and *Blt.Image.Bitmap* are valid.
+  Thus must point to a NULL on entry. A buffer will be allocated to hold the output and the pointer updated on exit. It is the caller's responsibility to free this buffer. On return, only *Blt.Width,* *Blt.Height,* and *Blt.Image.Bitmap* are valid.
 
 Baseline
   Number of pixels from the bottom of the bitmap to the baseline.
@@ -414,7 +414,7 @@ StringInfoIn
   Upon entry, points to the font to return information about. If NULL, then the information about the system default font will be returned.
 
 StringInfoOut
-  Upon return, contains the matching font’s information. If NULL, then no information is returned. This buffer is allocated with a call to the *Boot Service AllocatePool().* It is the caller's responsibility to call the *Boot Service FreePool()* when the caller no longer requires the contents of *StringInfoOut.*
+  Upon return, contains the matching font's information. If NULL, then no information is returned. This buffer is allocated with a call to the *Boot Service AllocatePool().* It is the caller's responsibility to call the *Boot Service FreePool()* when the caller no longer requires the contents of *StringInfoOut.*
 
 String
   Points to the string which will be tested to determine if all characters are available. If **NULL**, then any font is acceptable.
@@ -483,10 +483,10 @@ Interfaces which retrieve the font information.
 **Members**
 
 StringToImageEx, StringIdToImageEx
-  Render a string to a bitmap or to the display. This function will try to use the external font glyph generator for generating the glyph if it can’t find the glyph in the font database.
+  Render a string to a bitmap or to the display. This function will try to use the external font glyph generator for generating the glyph if it cannot find the glyph in the font database.
 
 GetGlphyEx
-  Return a specific glyph in a specific font. This function will try to use the external font glyph generator for generating the glyph if it can’t find the glyph in the font database.
+  Return a specific glyph in a specific font. This function will try to use the external font glyph generator for generating the glyph if it cannot find the glyph in the font database.
 
 GetFontInfoEx
   Return the font information for a specific font, this protocol invokes original *EFI_HII_FONT_PROTOCOL.GetFontInfo()* implicitly.
@@ -702,7 +702,7 @@ GlyphInfo
 
 **Description**
 
-This function returns the glyph information of character in the specific font family. This function will locate all *EFI_HII_FONT_GLYPH_GENERATOR* protocol instances that are installed in the system, and attempt to use them if it can’t find the glyph information in the font database. It returns *EFI_UNSUPPORTED* if neither the font database nor any instances of the *EFI_HII_FONT_GLYPH_GENERATOR* protocols support the font glyph in the specific font family. Otherwise, the *EFI_HII_GLYPH_INFO* is returned in *GlyphInfo.* This function only returns the glyph geometry information instead of allocating the buffer for *EFI_IMAGE_OUTPUT* and drawing the glyph in the buffer.
+This function returns the glyph information of character in the specific font family. This function will locate all *EFI_HII_FONT_GLYPH_GENERATOR* protocol instances that are installed in the system, and attempt to use them if it cannot find the glyph information in the font database. It returns *EFI_UNSUPPORTED* if neither the font database nor any instances of the *EFI_HII_FONT_GLYPH_GENERATOR* protocols support the font glyph in the specific font family. Otherwise, the *EFI_HII_GLYPH_INFO* is returned in *GlyphInfo.* This function only returns the glyph geometry information instead of allocating the buffer for *EFI_IMAGE_OUTPUT* and drawing the glyph in the buffer.
 
 
 .. figure:: Images/HII_Protocols-2.png
@@ -960,7 +960,7 @@ String
   Points to the new null-terminated string.
 
 StringFontInfo
-  Points to the new string’s font information or NULL if the string should have the default system font, size and style.
+  Points to the new string's font information or NULL if the string should have the default system font, size and style.
 
 StringId
   On return, contains the new strings id, which is unique within *PackageList.* Type *EFI_STRING_ID* is defined in :ref:`efi-ifr-op-header` .
@@ -1048,7 +1048,7 @@ Language
   Points to the language for the retrieved string. Callers of interfaces that require RFC 4646 language codes to retrieve a Unicode string must use the RFC 4647 algorithm to lookup the Unicode string with the closest matching RFC 4646 language code.
 
 StringId
-  The string’s id, which is unique within *PackageList.*
+  The string's id, which is unique within *PackageList.*
 
 String
   Points to the new null-terminated string.
@@ -1137,7 +1137,7 @@ String
   Points to the new null-terminated string.
 
 StringFontInfo
-  Points to the string’s font information or **NULL** if the string font information is not changed.
+  Points to the string's font information or **NULL** if the string font information is not changed.
 
 
 **Description**
@@ -1471,7 +1471,7 @@ PackageList
   The package list in the HII database to search for the specified image.
 
 ImageId
-  The image’s id, which is unique within *PackageList.*
+  The image's id, which is unique within *PackageList.*
 
 Image
   Points to the new image.
@@ -1599,7 +1599,7 @@ Image
   Points to the image to be displayed.
 
 Blt
-  If this points to a non-NULL on entry, this points to the image, which is *Width* pixels wide and *Height* pixels high. The image will be drawn onto this image and *EFI_HII_DRAW_FLAG_CLIP* is implied. If this points to a NULL on entry, then a buffer will be allocated to hold the generated image and the pointer updated on exit. It is the caller’s responsibility to free this buffer.
+  If this points to a non-NULL on entry, this points to the image, which is *Width* pixels wide and *Height* pixels high. The image will be drawn onto this image and *EFI_HII_DRAW_FLAG_CLIP* is implied. If this points to a NULL on entry, then a buffer will be allocated to hold the generated image and the pointer updated on exit. It is the caller's responsibility to free this buffer.
 
 BltX, BltY
   Specifies the offset from the left and top edge of the image of the first pixel in the image.
@@ -1611,7 +1611,7 @@ This function renders an image to a bitmap or the screen using the specified col
 
 If *EFI_HII_DRAW_FLAG_CLIP* is set, then all pixels drawn outside the bounding box specified by *Width* and *Height* are ignored.
 
-The *EFI_HII_DRAW_FLAG_TRANSPARENT* flag determines whether the image will be drawn transparent or opaque. If *EFI_HII_DRAW_FLAG_FORCE_TRANS* is set then the image’s pixels will be drawn so that all "off" pixels in the image will be drawn using the pixel value from *BLT* and all other pixels will be copied. If *EFI_HII_DRAW_FLAG_FORCE_OPAQUE* is set, then the image’s pixels will be copied directly to the destination. If *EFI_HII_DRAW_FLAG_DEFAULT* is set, then the image will be drawn transparently or opaque, depending on the image’s transparency setting (see EFI_IMAGE_TRANSPARENT). Images cannot be drawn transparently if *Blt* is NULL.
+The *EFI_HII_DRAW_FLAG_TRANSPARENT* flag determines whether the image will be drawn transparent or opaque. If *EFI_HII_DRAW_FLAG_FORCE_TRANS* is set then the image's pixels will be drawn so that all "off" pixels in the image will be drawn using the pixel value from *BLT* and all other pixels will be copied. If *EFI_HII_DRAW_FLAG_FORCE_OPAQUE* is set, then the image's pixels will be copied directly to the destination. If *EFI_HII_DRAW_FLAG_DEFAULT* is set, then the image will be drawn transparently or opaque, depending on the image's transparency setting (see EFI_IMAGE_TRANSPARENT). Images cannot be drawn transparently if *Blt* is NULL.
 
 If *EFI_HII_DIRECT_TO_SCREEN* is set, then the image will be written directly to the output device specified by *Screen.* Otherwise the image will be rendered to the bitmap specified by *Bitmap.*
 
@@ -1670,10 +1670,10 @@ PackageList
   The package list in the HII database to search for the specified image.
 
 ImageId
-  The image’s id, which is unique within *PackageList.*
+  The image's id, which is unique within *PackageList.*
 
 Blt
-  If this points to a non-NULL on entry, this points to the image, which is *Width* pixels wide and *Height* pixels high. The image will be drawn onto this image and *EFI_HII_DRAW_FLAG_CLIP* is implied. If this points to a NULL on entry, then a buffer will be allocated to hold the generated image and the pointer updated on exit. It is the caller’s responsibility to free this buffer.
+  If this points to a non-NULL on entry, this points to the image, which is *Width* pixels wide and *Height* pixels high. The image will be drawn onto this image and *EFI_HII_DRAW_FLAG_CLIP* is implied. If this points to a NULL on entry, then a buffer will be allocated to hold the generated image and the pointer updated on exit. It is the caller's responsibility to free this buffer.
 
 BltX, BltY
   Specifies the offset from the left and top edge of the output image of the first pixel in the image.
@@ -1685,7 +1685,7 @@ This function renders an image to a bitmap or the screen using the specified col
 
 If EFI_HII_DRAW_FLAG_CLIP is set, then all pixels drawn outside the bounding box specified by *Width* and *Height* are ignored.
 
-The EFI_HII_DRAW_FLAG_TRANSPARENT flag determines whether the image will be drawn transparent or opaque. If EFI_HII_DRAW_FLAG_FORCE_TRANS is set, then the image will be drawn so that all "off" pixels in the image will be drawn using the pixel value from Blt and all other pixels will be copied. If EFI_HII_DRAW_FLAG_FORCE_OPAQUE is set, then the image’s pixels will be copied directly to the destination. If EFI_HII_DRAW_FLAG_DEFAULT is set, then the image will be drawn transparently or opaque, depending on the image’s transparency setting ( EFI_IMAGE_TRANSPARENT ). Images cannot be drawn transparently if Blt is NULL.
+The EFI_HII_DRAW_FLAG_TRANSPARENT flag determines whether the image will be drawn transparent or opaque. If EFI_HII_DRAW_FLAG_FORCE_TRANS is set, then the image will be drawn so that all "off" pixels in the image will be drawn using the pixel value from Blt and all other pixels will be copied. If EFI_HII_DRAW_FLAG_FORCE_OPAQUE is set, then the image's pixels will be copied directly to the destination. If EFI_HII_DRAW_FLAG_DEFAULT is set, then the image will be drawn transparently or opaque, depending on the image's transparency setting ( EFI_IMAGE_TRANSPARENT ). Images cannot be drawn transparently if Blt is NULL.
 
 If EFI_HII_DIRECT_TO_SCREEN is set, then the image will be written directly to the output device specified by *Screen.* Otherwise the image will be rendered to the bitmap specified by *Bitmap.*
 
@@ -2040,7 +2040,7 @@ Image
 EFI HII Image Decoder Protocol
 ------------------------------
 
-For those HII image block types which don’t have the corresponding image decoder supported in EFI HII image EX protocol, *EFI_HII_IMAGE_DECODER_PROTOCOL* can be used to provide the proper image decoder. There may be more than one *EFI_HII_IMAGE_DECODER_PROTOCOL* instance installed in the system. Each image decoder can decode more than on HII image block types. Whether or not the HII image block type of image is supported by the certain image decoder is reported through the *EFI_HII_IMAGE_DECODER_PROTOCOL.* *GetImageDecoderName()* . Caller can invoke this function to verify the image is supported by the image decoder before sending the image raw data to the image decoder. There are two image decoder names defined in this specification: *EFI_HII_IMAGE_DECODER_NAME_JPEG* and *EFI_HII_IMAGE_DECODER_NAME_PNG.*
+For those HII image block types which don't have the corresponding image decoder supported in EFI HII image EX protocol, *EFI_HII_IMAGE_DECODER_PROTOCOL* can be used to provide the proper image decoder. There may be more than one *EFI_HII_IMAGE_DECODER_PROTOCOL* instance installed in the system. Each image decoder can decode more than on HII image block types. Whether or not the HII image block type of image is supported by the certain image decoder is reported through the *EFI_HII_IMAGE_DECODER_PROTOCOL.* *GetImageDecoderName()* . Caller can invoke this function to verify the image is supported by the image decoder before sending the image raw data to the image decoder. There are two image decoder names defined in this specification: *EFI_HII_IMAGE_DECODER_NAME_JPEG* and *EFI_HII_IMAGE_DECODER_NAME_PNG.*
 
 The image decoder protocol can publish the support for additional image decoder names other than the ones defined in this specification. This allows the image decoder to support additional image formats that are not defined by the HII image block types. In that case, callers can send the image raw data to the image decoder protocol instance to retrieve the image information or decode the image. Since the HII image block type of such images is not defined, the image may or may not be decoded by that decoder. The decoder can use the signature or data structures in the image raw data is check the format before it processes the image.
 
@@ -2106,7 +2106,7 @@ DecodeImage
    * - EFI_SUCCESS
      - The image information was returned to *Bitmap*.
    * - EFI_UNSUPPORTED
-     - The image decoder can’t decode this image.
+     - The image decoder cannot decode this image.
    * - EFI_OUT_OF_RESOURCE
      - Not enough memory to decode this image.
    * - EFI_INVALID_PARAMETER
@@ -2226,7 +2226,7 @@ ImageInfo
 
 **Description**
 
-This function returns the image information of the given image raw data. This function first checks whether the image raw data is supported by this decoder or not. This function may go through the first few bytes in the image raw data for the specific data structure or the image signature. If the image is not supported by this image decoder, this function returns *EFI_UNSUPPORTED* to the caller. Otherwise, this function returns the proper image information to the caller. It is the caller’s responsibility to free the *ImageInfo*.
+This function returns the image information of the given image raw data. This function first checks whether the image raw data is supported by this decoder or not. This function may go through the first few bytes in the image raw data for the specific data structure or the image signature. If the image is not supported by this image decoder, this function returns *EFI_UNSUPPORTED* to the caller. Otherwise, this function returns the proper image information to the caller. It is the caller's responsibility to free the *ImageInfo*.
 
 
 **Status Codes Returned**
@@ -2238,7 +2238,7 @@ This function returns the image information of the given image raw data. This fu
    * - EFI_SUCCESS
      - The image information was returned to ImageInfo.
    * - EFI_UNSUPPORTED
-     - No image decoder for the given Image or the image decoder can’t decode this image.
+     - No image decoder for the given Image or the image decoder cannot decode this image.
    * - EFI_OUT_OF_RESOURCE
      - Not enough memory to decode this image for getting the image information.
    * - EFI_INVALID_PARAMETER
@@ -2405,7 +2405,7 @@ Transparent
 
 This function decodes the image which the image type of this image is supported by this *EFI_HII_IMAGE_DECODER_PROTOCOL.* If *Bitmap* is not **NULL**, the caller intends to put the image in the given image buffer. That allows the caller to put an image overlap on the original image. The transparency is handled by the image decoder because the transparency capability depends on the image format. Callers can set *Transparent* to **FALSE** to force disabling the transparency process on the image. Forcing *Transparent* to **FALSE** may also improve the performance of the image decoding because the image decoder can skip the transparency processing.
 
-If *Bitmap* is **NULL**, the image decoder allocates the memory buffer for the *EFI_IMAGE_OUTPUT* and decodes the image to the image buffer. It is the caller’s responsibility to free the memory for *EFI_IMAGE_OUTPUT.*  Image decoder doesn’t have to handle the transparency in this case because there is no background image given by the caller. The background color in this case is all black (#00000000).
+If *Bitmap* is **NULL**, the image decoder allocates the memory buffer for the *EFI_IMAGE_OUTPUT* and decodes the image to the image buffer. It is the caller's responsibility to free the memory for *EFI_IMAGE_OUTPUT.*  Image decoder doesn't have to handle the transparency in this case because there is no background image given by the caller. The background color in this case is all black (#00000000).
 
 
 .. _font-glyph-generator-protocol:
@@ -2413,7 +2413,7 @@ If *Bitmap* is **NULL**, the image decoder allocates the memory buffer for the *
 Font Glyph Generator Protocol
 -----------------------------
 
-The EFI HII Font glyph generator protocol generates font glyphs of the requested characters according to the given font information. This protocol is utilized by the *EFI_HII_FONT_EX_PROTOCOL* when the character can’t be found in the existing glyph database. That is when glyph is not found in any HII font package, *EFI_HII_FONT_EX_PROTOCOL* locates *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* to generate glyph block and insert glyph block into HII font package. The HII font package can be an existing HII font package or a new HII font package. This protocol can be provided by any driver that knows how to generate the glyph for a specific font family. For example, EFI application or driver may provide "Times new roman" font glyph generator driver. With this driver, platform can have "Times new roman" font supported on system.*
+The EFI HII Font glyph generator protocol generates font glyphs of the requested characters according to the given font information. This protocol is utilized by the *EFI_HII_FONT_EX_PROTOCOL* when the character cannot be found in the existing glyph database. That is when glyph is not found in any HII font package, *EFI_HII_FONT_EX_PROTOCOL* locates *EFI_HII_FONT_GLYPH_GENERATOR_PROTOCOL* to generate glyph block and insert glyph block into HII font package. The HII font package can be an existing HII font package or a new HII font package. This protocol can be provided by any driver that knows how to generate the glyph for a specific font family. For example, EFI application or driver may provide "Times new roman" font glyph generator driver. With this driver, platform can have "Times new roman" font supported on system.*
 
 
 .. _efi-hii-font-glyph-generator-protocol:
@@ -2513,7 +2513,7 @@ This function generates the glyph information of the character in the specific f
    * - EFI_OUT_OF_RESOURCE
      - Not enough memory to generate the glyph information.
    * - EFI_UNSUPPORTED
-     - The font glyph generator can’t generate the glyph for the given *Char*. This may caused by the unsupported character, font name font style or font size.
+     - The font glyph generator cannot generate the glyph for the given *Char*. This may caused by the unsupported character, font name font style or font size.
 
 
 .. _efi-hii-font-glyp-generator-protocol-generateglyphimage:
@@ -2588,7 +2588,7 @@ This function generates the glyph image of the character in the specific font fa
    * - EFI_OUT_OF_RESOURCE
      - Not enough memory to generate image of the given glyph.
    * - EFI_UNSUPPORTED
-     - The font glyph generator can’t generate the glyph for the given FontInfo. This may caused by the unsupported font name, font style or font size.
+     - The font glyph generator cannot generate the glyph for the given FontInfo. This may caused by the unsupported font name, font style or font size.
    * - EFI_INVALID_PARAMETER
      - One or more parameters of Cell, GlyphBuffe, FontInfo, Image, BltX or BltY was **NULL**.
 
@@ -2837,7 +2837,7 @@ This function updates the existing package list (which has the specified *Handle
 
 Collect all the package types in the package list specified by *PackageList.* A package type consists of the *Type* field of *EFI_HII_PACKAGE_HEADER* and, if the *Type* is *EFI_HII_PACKAGE_TYPE_GUID,* the *Guid* field, as defined in *EFI_HII_GUID_PACKAGE_HDR.*
 
-Iterate through the packages within the existing package list in the HII database specified by *Handle.* If a package’s type matches one of the types collected in step 1, then perform the following steps:
+Iterate through the packages within the existing package list in the HII database specified by *Handle.* If a package's type matches one of the types collected in step 1, then perform the following steps:
 
 -  Call any functions registered with the notification type *REMOVE_PACK.*
 

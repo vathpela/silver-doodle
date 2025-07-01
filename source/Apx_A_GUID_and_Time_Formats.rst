@@ -56,7 +56,7 @@ This specification also defines a standard text representation of the GUID. This
    aabbccdd-eeff-gghh-iijj-kkllmmnnoopp:
 
 
-The pairs *aa* - *pp* are two characters in the range ‘0’-‘9’, ‘a’-‘f’ or ‘A’-F’, with each pair representing a single byte hexadecimal value.
+The pairs *aa* - *pp* are two characters in the range '0'-'9', 'a'-'f' or 'A'-F', with each pair representing a single byte hexadecimal value.
 
 The following table describes the relationship between the text representation and a 16-byte buffer, the structure defined in :ref:`efi-guid-format-apxA-guid-and-time-formats` and the EFI_GUID structure.
 

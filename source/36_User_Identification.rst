@@ -11,15 +11,15 @@ User Identification Overview
 
 This section describes services which describe the current user of the platform. A user is the entity which is controlling the behavior of the machine. The user may be an individual, a class or group of individuals or another machine.
 
-Each user has a user profile. There is always at least one user profile for a machine. This profile governs the behavior of the user identification process until another user has been selected. The nature and definition of these privileges are beyond the scope of this section. One user profile is always active and describes the platform’s *current user*.
+Each user has a user profile. There is always at least one user profile for a machine. This profile governs the behavior of the user identification process until another user has been selected. The nature and definition of these privileges are beyond the scope of this section. One user profile is always active and describes the platform's *current user*.
 
-New user profiles are introduced into the system through enrollment. During enrollment, information about a new user is gathered. Some of this information identifies the user for specific purposes, such as a user’s name or a user’s network domain. Other information is gathered in the form of credentials, which is information which can be used at a later time to verify the identity of a user. Credentials are generally divided into three categories: something you know (password), something you have (smart card, smart token, RFID), something you are (fingerprint). The means by which a platform determines the user’s identity based on credentials is user *identification*.
+New user profiles are introduced into the system through enrollment. During enrollment, information about a new user is gathered. Some of this information identifies the user for specific purposes, such as a user's name or a user's network domain. Other information is gathered in the form of credentials, which is information which can be used at a later time to verify the identity of a user. Credentials are generally divided into three categories: something you know (password), something you have (smart card, smart token, RFID), something you are (fingerprint). The means by which a platform determines the user's identity based on credentials is user *identification*.
 
-In the simplest case, a single set of credentials are required to establish a user’s identity. This is called single-factor authentication. In more rigorous cases, multiple credentials might be required to establish a user’s identity or different privilege levels given if only a single factor is available. This is called *multi-factor* authentication.
+In the simplest case, a single set of credentials are required to establish a user's identity. This is called single-factor authentication. In more rigorous cases, multiple credentials might be required to establish a user's identity or different privilege levels given if only a single factor is available. This is called *multi-factor* authentication.
 
-If the credentials are checked only once, this is called static authentication. For example, a sign-on box where the user enters a password and provides a fingerprint would be examples of static authentication. However, if credentials (and thus the user’s identity) can be changed during system execution, this is called *dynamic* authentication. For example, a smart token which can be hot-removed from the system or an RFID tag which is moved in and out of range would be examples of dynamic authentication.
+If the credentials are checked only once, this is called static authentication. For example, a sign-on box where the user enters a password and provides a fingerprint would be examples of static authentication. However, if credentials (and thus the user's identity) can be changed during system execution, this is called *dynamic* authentication. For example, a smart token which can be hot-removed from the system or an RFID tag which is moved in and out of range would be examples of dynamic authentication.
 
-The user *identity manager* is the optional UEFI driver which manages the process of determining the user’s identity and storing information about the user.
+The user *identity manager* is the optional UEFI driver which manages the process of determining the user's identity and storing information about the user.
 
 The user *enrollment manager* is the optional application which adds or enrolls new users, gathering the necessary information to ascertain their identity in the future.
 
@@ -37,7 +37,7 @@ The process of identifying the user occurs after platform initialization has mad
 -  A default user profile, based on a User Credential Provider where Default() returns AutoLogon = **TRUE**.
 -  A specific user profile, established using the Identify() function of the User Manager.
 
-Every time the user profile is modified, the User Identity Manager will signal the EFI_EVENT_GROUP_USER_PROFILE_CHANGED event. The current user profile can only be changed by calling the User Identity Manager’s Identify() function or as the result of a credential provider calling the Notify() function (when dynamic authentication is supported). The Identify() function changes the current user profile after examining the credentials provided by the various credential providers and comparing these against those found in the user profile database.
+Every time the user profile is modified, the User Identity Manager will signal the EFI_EVENT_GROUP_USER_PROFILE_CHANGED event. The current user profile can only be changed by calling the User Identity Manager's Identify() function or as the result of a credential provider calling the Notify() function (when dynamic authentication is supported). The Identify() function changes the current user profile after examining the credentials provided by the various credential providers and comparing these against those found in the user profile database.
 
 
 .. figure:: Images/User_Identification-2.png
@@ -73,7 +73,7 @@ User identifiers are unique to a particular user profile. The    uniqueness of t
 
 **§ User Identification Policy**
 
-The user identification policy determines which credentials must    be presented in order to establish the user’s identity and set the    user profile as the current user profile. The policy consists of a    boolean expression consisting of credential handles and the    operators AND, OR and NOT. This allows the user profile to be    selected, for example, depending on a password credential OR a    fingerprint credential. Or the profile might be selected depending    on a password credential AND a fingerprint credential.
+The user identification policy determines which credentials must    be presented in order to establish the user's identity and set the    user profile as the current user profile. The policy consists of a    boolean expression consisting of credential handles and the    operators AND, OR and NOT. This allows the user profile to be    selected, for example, depending on a password credential OR a    fingerprint credential. Or the profile might be selected depending    on a password credential AND a fingerprint credential.
 
 **§ User Privileges**
 
@@ -111,7 +111,7 @@ The user profile database is considered "open" if the user profile database can 
 User Identification Policy
 $$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The user identification policy is a boolean expression which determines which class of credential or which credential providers must assert the user’s identity in order to a user profile to be eligible for selection as the current user profile.
+The user identification policy is a boolean expression which determines which class of credential or which credential providers must assert the user's identity in order to a user profile to be eligible for selection as the current user profile.
 
 For example, assume that you want a password:
 
@@ -135,7 +135,7 @@ This expression would require the user to present both a fingerprint AND a passw
 
 This expression, on the other hand, allows the user to present a fingerprint OR a password in order to select this user profile.
 
-Let’s say you only want the Phoenix password provider:
+Let's say you only want the Phoenix password provider:
 
 .. code-block::
 
@@ -194,7 +194,7 @@ In many cases, the User Identity Manager, the User Credential drivers and the on
 
 However, other drivers may be loaded from unprotected location or may be loaded from devices (such as PCI cards) or a hard drive which are easily replaced. Therefore, all drivers loaded prior to the User Identity Manager should be verified. No unverified drivers or applications should be allowed to execute while decisions based on the current user policy are still being made.
 
-For example, either the default platform policy must successfully be able to verify drivers listed in the *Driver####* load options, or else the user must be identified prior to processing these drivers. Otherwise, the drivers’ execution should be deferred. If the user profile is changed through a subsequent call to *Identify()* or through dynamic authentication, the *Driver####* options may not be processed again.
+For example, either the default platform policy must successfully be able to verify drivers listed in the *Driver####* load options, or else the user must be identified prior to processing these drivers. Otherwise, the drivers' execution should be deferred. If the user profile is changed through a subsequent call to *Identify()* or through dynamic authentication, the *Driver####* options may not be processed again.
 
 In systems where the user profile database and current user profile can be protected from corruption, the user profile database is closed when the system signals the event *EFI EXIT_BOOT_SERVICES_EVENT_GUID*. In systems where the user profile database and current user profile cannot be protected from corruption, the user profile database is closed when the system signals the event *EFI_READY_TO_BOOT_EVENT_GUID*.
 
@@ -206,7 +206,7 @@ Deferred Execution
 
 The platform may need to defer the execution of an image because of security considerations. For example, see LoadImage(). Information about the images which are not executed because of security considerations may be recorded and then reported by installing an instance of the EFI_DEFERRED_IMAGE_LOAD_PROTOCOL (see :ref:`deferred-image-load-protocol` ). There may be more than one producer of the protocol.
 
-The firmware’s boot manager may use the instances of this protocol in order to automatically load drivers whose execution was deferred because of inadequate privileges once the current user profile contains adequate security privileges.
+The firmware's boot manager may use the instances of this protocol in order to automatically load drivers whose execution was deferred because of inadequate privileges once the current user profile contains adequate security privileges.
 
 This boot manager can reevaluate the deferred images each time that the event EFI_EVENT_GROUP_USER_IDENTITY_CHANGED is signaled
 
@@ -230,7 +230,7 @@ User Identification Process
 
 #. Each credential provider driver registers their user-interface related forms and installs an instance of the EFI_USER_CREDENTIAL2_PROTOCOL.
 
-#. The User Identity Manager’s Identify() function is called to select the current user.
+#. The User Identity Manager's Identify() function is called to select the current user.
 
 #. The User Identity Manager enumerates all of the User Credential Providers required by the User Identification Policy.
 
@@ -771,7 +771,7 @@ Changed
 
 This function allows the credential provider to notify the User Identity Manager when user status has changed.
 
-If the User Identity Manager doesn’t support asynchronous changes in credentials, then this function should return *EFI_UNSUPPORTED*.
+If the User Identity Manager doesn't support asynchronous changes in credentials, then this function should return *EFI_UNSUPPORTED*.
 
 If current user does not exist, and the credential provider can identify a user, then make the user to be current user and signal the *EFI_EVENT_GROUP_USER_PROFILE_CHANGED* event.
 
@@ -791,7 +791,7 @@ If current user was identified by this credential provider and now the credentia
    * - EFI_NOT_READY
      - The function was called while the specified credential provider was not selected.
    * - EFI_UNSUPPORTED
-     - The User Identity Manager doesn’t support asynchronous notifications.
+     - The User Identity Manager doesn't support asynchronous notifications.
 
 
 .. _efi-user-manager-protocol-getinfo:
@@ -1563,7 +1563,7 @@ This
   Points to this instance of the *EFI_USER_CREDENTIAL2_PROTOCOL* .
 
 AutoLogon
-  On return, points to the credential provider’s capabilities after the credential provider has been selected by the user. Type *EFI_CREDENTIAL_LOGON_FLAGS* is defined in "Related Definitions" below.
+  On return, points to the credential provider's capabilities after the credential provider has been selected by the user. Type *EFI_CREDENTIAL_LOGON_FLAGS* is defined in "Related Definitions" below.
 
 
 **Description**
@@ -1990,7 +1990,7 @@ This section describes the different user information and the format of the data
      - No information.
    * - *EFI_USER_INFO_NAME_RECORD*
      - 0x01
-     - User’s name
+     - User's name
    * - *EFI_US ER_INFO_CREATE_DATE_RECORD*
      - 0x02
      - Date which the user profile was created.
@@ -2002,7 +2002,7 @@ This section describes the different user information and the format of the data
      - Number of times the credential has been used.
    * - *EFI_U SER_INFO_IDENTIFIER_RECORD*
      - 0x05
-     - User’s unique identifier *
+     - User's unique identifier *
    * - *EFI_USER_I NFO_CREDENTIAL_TYPE_RECORD*
      - 0x06
      - Credential type.
@@ -2046,7 +2046,7 @@ EFI_USER_INFO_ACCESS_POLICY_RECORD
 
 **Summary**
 
-Provides the user’s pre-OS access rights.
+Provides the user's pre-OS access rights.
 
 
 **Prototype**
@@ -2158,7 +2158,7 @@ Presence of this record indicates that a user can update enrollment information.
 
 **Description**
 
-If this record is present, then the pre-OS environment will allow the user to initiate an update of authentication information for his/her own profile, but not other user information or other user’s information. This would allow, for example, fingerprint update or password change.
+If this record is present, then the pre-OS environment will allow the user to initiate an update of authentication information for his/her own profile, but not other user information or other user's information. This would allow, for example, fingerprint update or password change.
 
 There is no data for this record.
 
@@ -2426,7 +2426,7 @@ Specifies the credential provider.
 
 **Description**
 
-This record specifies the credential provider via a unique GUID. The credential’s handle is found in the *EFI_USER_INFO* structure associated with this user information record.
+This record specifies the credential provider via a unique GUID. The credential's handle is found in the *EFI_USER_INFO* structure associated with this user information record.
 
 
 .. _efi-user-info-credential-provider-name-record:
@@ -2437,7 +2437,7 @@ EFI_USER_INFO_CREDENTIAL_PROVIDER_NAME_RECORD
 
 **Summary**
 
-Specifies the user-readable name of a particular credential’s provider.
+Specifies the user-readable name of a particular credential's provider.
 
 
 **Prototype**
@@ -2450,7 +2450,7 @@ Specifies the user-readable name of a particular credential’s provider.
 
 **Description**
 
-This record specifies the null-terminated name of a particular credential provider. The credential’s handle is found in the *EFI_USER_INFO* structure associated with this user information record.
+This record specifies the null-terminated name of a particular credential provider. The credential's handle is found in the *EFI_USER_INFO* structure associated with this user information record.
 
 
 .. _efi-user-info-credential-type-record:
@@ -2474,7 +2474,7 @@ Specifies the type of a particular credential associated with the user profile.
 
 **Description**
 
-This record specifies the type of a particular credential. The credential’s identifier is found in the *Credential* field of the *EFI_USER_INFO* structure. The credential types are listed with the *EFI_USER_CREDENTIAL2_PROTOCOL*.
+This record specifies the type of a particular credential. The credential's identifier is found in the *Credential* field of the *EFI_USER_INFO* structure. The credential types are listed with the *EFI_USER_CREDENTIAL2_PROTOCOL*.
 
 
 .. _efi-user-info-credential-type-name-record:
@@ -2498,7 +2498,7 @@ Specifies the user-readable name of a particular credential type.
 
 **Description**
 
-This record specifies the null-terminated name of a particular credential type. The credential’ handle is found in the *EFI_USER_INFO* structure associated with this user information record
+This record specifies the null-terminated name of a particular credential type. The credential' handle is found in the *EFI_USER_INFO* structure associated with this user information record
 
 
 .. _efi-user-info-guid-record:
@@ -2665,9 +2665,9 @@ Visibility: Public.
    * - *EFI_USER_INFO_IDENTITY_TRUE*
      - Push **TRUE** on to the expression stack.
    * - *EFI_USER_INFO_IDENTITY_CREDENTIAL_TYPE*
-     - If a credential provider with the specified class asserts the user’s identity, push **TRUE**. Otherwise push **FALSE**. The *EFI_USER_INFO_IDENTITY_POLICY* structure is followed immediately by a GUID.
+     - If a credential provider with the specified class asserts the user's identity, push **TRUE**. Otherwise push **FALSE**. The *EFI_USER_INFO_IDENTITY_POLICY* structure is followed immediately by a GUID.
    * - *EFI_USER_INFO_IDENTITY_CREDENTIAL_PROVIDER*
-     - If a credential provider with the specified provider identifier asserts the user’s identity, push **TRUE**. Otherwise, push **FALSE**. The *EFI_USER_INFO_IDENTITY_POLICY* structure is followed immediately by a GUID.
+     - If a credential provider with the specified provider identifier asserts the user's identity, push **TRUE**. Otherwise, push **FALSE**. The *EFI_USER_INFO_IDENTITY_POLICY* structure is followed immediately by a GUID.
    * - *EFI_USER_INFO_IDENTITY_NOT*
      - Pop a boolean off the stack. If **TRUE,** then push **FALSE**. If **FALSE,** then push **TRUE**.
    * - *EFI_USER_INFO_IDENTITY_AND*
@@ -2684,7 +2684,7 @@ EFI_USER_INFO_NAME_RECORD
 
 **Summary**
 
-Provide the user’s name for the enrolled user.
+Provide the user's name for the enrolled user.
 
 
 **Prototype**
@@ -2697,7 +2697,7 @@ Provide the user’s name for the enrolled user.
 
 **Description**
 
-The user’s name is a **NULL**-terminated string.
+The user's name is a **NULL**-terminated string.
 
 
 **Access**

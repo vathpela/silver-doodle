@@ -145,7 +145,7 @@ HashAlgorithm
   Points to the *EFI_GUID* which identifies the algorithm to use.   See `EFI Hash Algorithms`_ .
 
 HashSize
-  Holds the returned size of the algorithm’s hash.
+  Holds the returned size of the algorithm's hash.
 
 
 **Description**
@@ -227,7 +227,7 @@ This function creates the hash of the specified message text based on the specif
 
 -  The *EFI_HASH_PROTOCOL.Hash()* function does not perform padding of message data for these algorithms. Hence, *MessageSize* shall always be an integer multiple of the *HashAlgorithm* block size, and the final supplied *Message* in a sequence of invocations shall contain caller-provided padding. This will ensure that the final *Hash* output will be the correct hash of the provided message(s).
 
--  The result of a *Hash()* call for one of these algorithms when the caller does not supply message data whose length is an integer multiple of the algorithm’s block size is a returned error.
+-  The result of a *Hash()* call for one of these algorithms when the caller does not supply message data whose length is an integer multiple of the algorithm's block size is a returned error.
 
 -  The *EFI_HASH_OUTPUT* options for these two algorithms shall be *EFI_SHA1_HASH* and EFI_SHA256_HASH, respectively.
 
@@ -254,7 +254,7 @@ EFI_HASH_OUTPUT
    * - EFI_UNSUPPORTED
      - The algorithm specified by *HashAlgorithm* is not supported by this driver. Includes *HashAlgorithm* being passed as a null error.
    * - EFI_UNSUPPORTED
-     - *Extend* is **TRUE** and the algorithm doesn’t support extending the hash.
+     - *Extend* is **TRUE** and the algorithm doesn't support extending the hash.
 
 
 .. _other-code-definitions:
@@ -331,7 +331,7 @@ The following table gives the *EFI_GUID* for standard hash algorithms and the co
 
 -  The *EFI_HASH_PROTOCOL.Hash()* function does not perform padding of message data for these algorithms. Hence, *MessageSize* shall always be an integer multiple of the *HashAlgorithm* block size, and the final supplied *Message* in a sequence of invocations shall contain caller-provided padding. This will ensure that the final *Hash* output will be the correct hash of the provided message(s).
 
--  The result of a *Hash()* call for one of these algorithms when the caller does not supply message data whose length is an integer multiple of the algorithm’s block size is undefined.
+-  The result of a *Hash()* call for one of these algorithms when the caller does not supply message data whose length is an integer multiple of the algorithm's block size is undefined.
 
 -  The *EFI_HASH_OUTPUT* options for these two algorithms shall be *EFI_SHA1_HASH* and *EFI_SHA256_HASH,* respectively.
 
@@ -537,7 +537,7 @@ HashAlgorithm
 .. TODO check reference above, two almost exactly the same except for -1 in the  bookmark
 
 HashSize
-  Holds the returned size of the algorithm’s hash.
+  Holds the returned size of the algorithm's hash.
 
 
 **Description**
@@ -929,7 +929,7 @@ Authentication and access control is not addressed by this protocol. It is assum
    #define EFI_KMS_DATA_TYPE_UNICODE   4
    #define EFI_KMS_DATA_TYPE_UTF8      8
 
-Where appropriate, *EFI_KMS_DATA_TYPE* values may be combined using a bitwise ‘ *OR* ’ operation to indicate support for multiple data types.
+Where appropriate, *EFI_KMS_DATA_TYPE* values may be combined using a bitwise ' *OR* ' operation to indicate support for multiple data types.
 
 .. code-block::
 
@@ -1032,7 +1032,7 @@ ClientIdMaxSize
   The maximum size in bytes for the client identifier.
 
 ClientNameStringTypes
-  The client name string type(s) supported by the KMS service. If client names are not supported, this field will be set to EFI_KMS_DATA_TYPE_NONE. Otherwise, it will be set to the inclusive ‘OR’ of all client name formats supported. Client names may be used for auditing, access control or any other purpose specific to the implementation.
+  The client name string type(s) supported by the KMS service. If client names are not supported, this field will be set to EFI_KMS_DATA_TYPE_NONE. Otherwise, it will be set to the inclusive 'OR' of all client name formats supported. Client names may be used for auditing, access control or any other purpose specific to the implementation.
 
 ClientNameRequired
   **TRUE** if and only if the KMS service requires a client name to be supplied to the service.
@@ -1074,7 +1074,7 @@ KeyAttributesSupported
   **FALSE** if key attributes are not supported.
 
 KeyAttributeIdStringTypes
-  The key attribute identifier string type(s) supported by the KMS service. If key attributes are not supported, this field will be set to *EFI_KMS_DATA_TYPE_NONE.* Otherwise, it will be set to the inclusive ‘OR’ of all key attribute identifier string types supported. *EFI_KMS_DATA_TYPE_BINARY* is not valid for this field.
+  The key attribute identifier string type(s) supported by the KMS service. If key attributes are not supported, this field will be set to *EFI_KMS_DATA_TYPE_NONE.* Otherwise, it will be set to the inclusive 'OR' of all key attribute identifier string types supported. *EFI_KMS_DATA_TYPE_BINARY* is not valid for this field.
 
 KeyAttributeIdMaxCount
   The maximum number of characters allowed for the *EFI_KMS_KEY_ATTRIBUTE.KeyAttributeIdentifierCount*.
@@ -1344,7 +1344,7 @@ KeyStatus
    * - EFI_SUCCESS
      - Successfully processed this key.
    * - EFI_WARN_STALE_DATA
-     - Successfully processed this key, however, the key’s parameters exceed internal policies/limits and should be replaced.
+     - Successfully processed this key, however, the key's parameters exceed internal policies/limits and should be replaced.
    * - EFI_COMPROMISED_DATA
      - Successfully processed this key, but the key may have been compromised and must be replaced.
    * - EFI_UNSUPPORTED
@@ -1435,7 +1435,7 @@ KeyAttributeIdentifier
   Pointer to an array of *KeyAttributeIdentifierType* elements. For string types, there must not be a null-termination element at the end of the array.
 
 KeyAttributeInstance
-  The instance number of this attribute. If there is only one instance, the value is set to one. If this value is set to 0xFFFF (all binary 1’s) then this field should be ignored if an output or treated as a wild card matching any value if it is an input. If the attribute is stored with this field, it will match any attribute request regardless of the setting of the field in the request. If set to 0xFFFF in the request, it will match any attribute with the same *KeyAttributeIdentifier.*
+  The instance number of this attribute. If there is only one instance, the value is set to one. If this value is set to 0xFFFF (all binary 1's) then this field should be ignored if an output or treated as a wild card matching any value if it is an input. If the attribute is stored with this field, it will match any attribute request regardless of the setting of the field in the request. If set to 0xFFFF in the request, it will match any attribute with the same *KeyAttributeIdentifier.*
 
 KeyAttributeType
   The data type of the *KeyAttributeValue* (e.g. struct, bool, etc.). See the list of *KeyAttributeType* definitions.
@@ -1459,7 +1459,7 @@ KeyAttributeStatus
    * - EFI_SUCCESS
      - Successfully processed this request.
    * - EFI_WARN_STALE_DATA
-     - Successfully processed this request, however, the key’s parameters exceed internal policies/limits and should be replaced.
+     - Successfully processed this request, however, the key's parameters exceed internal policies/limits and should be replaced.
    * - EFI_COMPROMISED_DATA
      - Successfully processed this request, but the key may have been compromised and must be replaced.
    * - EFI_UNSUPPORTED
@@ -1488,7 +1488,7 @@ Each client using the KMS protocol may identify itself to the protocol implement
 
 While this protocol is intended to abstract the functions associated with storing and managing keys so that the protocol user does not have to be aware of the specific KMS providing the service, it can also be used by callers which must interact directly with a specific KMS. For these users, the protocol manages the connection to the KMS while the user controls the operational interface via a client data pass thru function.
 
-The *EFI_KMS_SERVICE_PROTOCOL* provides the capability for the caller to pass arbitrary data to the KMS or to receive such data back from the KMS via parameters on most functions. The use of such data is at the discretion of the caller, but it should only be used sparingly as it reduces the interoperability of the caller’s software.
+The *EFI_KMS_SERVICE_PROTOCOL* provides the capability for the caller to pass arbitrary data to the KMS or to receive such data back from the KMS via parameters on most functions. The use of such data is at the discretion of the caller, but it should only be used sparingly as it reduces the interoperability of the caller's software.
 
 
 .. _efi-kms-protocol-getservicestatus:
@@ -2326,7 +2326,7 @@ ClientData
 
 **Description**
 
-The *GetKeyByAttributes()* function returns the keys found by searches for matching key attribute(s). This function must be supported by every KMS protocol instance that supports the use of key attributes as indicated in the protocol’s *KeyAttributesSupported* field.
+The *GetKeyByAttributes()* function returns the keys found by searches for matching key attribute(s). This function must be supported by every KMS protocol instance that supports the use of key attributes as indicated in the protocol's *KeyAttributesSupported* field.
 
 The *Client* parameter identifies the caller to the key management service. It may be used for auditing or access control. The use of this parameter is optional unless the KMS requires it in order to perform the requested action.
 
@@ -2429,7 +2429,7 @@ The *EFI_PKCS7_VERIFY_PROTOCOL* is used to verify data signed using PKCS7 struct
    * - ASN.1 root of Detached Signature
      - *SignedData* or  ContentInfo with *SignedData* content type
    * - Embedded Data Type
-     - Typically ‘Data’ (1.2.840.113549.1.7.1) or other defined OID type (however caller should not depend upon specialized OID processing during PKCS validation.)
+     - Typically 'Data' (1.2.840.113549.1.7.1) or other defined OID type (however caller should not depend upon specialized OID processing during PKCS validation.)
    * - Digest (Hash) Algorithm ( *VerifyBuffer* function)
      - See [RFC2315] and OID definition by different standard bodies.
    * - Digest Encryption
@@ -2515,7 +2515,7 @@ ContentSize
 
 **Description**
 
-This function processes the buffer *SignedData* for PCKS7 verification. The data that was signed using PKCS is referred to as the ‘Message’. In the process of creating a signature of the message, a SHA256 or other hash of the message bytes, called the ‘Message Digest’, is encrypted using a private key held in secret by the signer. The encrypted hash and the X.509 public key certificate of the signer are formatted according to the ASN.1 PKCS#7 Schema (See References). For the buffer type with the embedded data, the ASN.1 syntax is also used to wrap the data and combine the message data with the signature structure.
+This function processes the buffer *SignedData* for PCKS7 verification. The data that was signed using PKCS is referred to as the 'Message'. In the process of creating a signature of the message, a SHA256 or other hash of the message bytes, called the 'Message Digest', is encrypted using a private key held in secret by the signer. The encrypted hash and the X.509 public key certificate of the signer are formatted according to the ASN.1 PKCS#7 Schema (See References). For the buffer type with the embedded data, the ASN.1 syntax is also used to wrap the data and combine the message data with the signature structure.
 
 The *SignedData* buffer must be ASN.1 DER-encoded format with structure according to the subset defined in the introduction to this protocol. Both embedded content and detached signature formats are supported. In case of embedded content, *SignedData* contains both the PKCS7 signature structure and the message content that was signed. In the case of detached signature, *SignedData* contains only the signature data and *InData* is used to supply the data to be verified. To pass verification the X.509 public certificate of the signer of the file must be found in *AllowedDb* and not be present in *RevokedDb.* Additionally if *RevokedDb* contains a specific Hash signature that matches the hash calculated for the content, the file will also fail verification. The message content will be copied to the caller-supplied buffer *Content* (when present) with *ContentSize* updated to reflect the total size in bytes of the extracted content.
 
@@ -2546,7 +2546,7 @@ None
    :class: longtable
 
    * - EFI_SUCCESS
-     - Content signature was verified against hash of content, the signer’s certificate was not found in *RevokedDb,* and was found in *AllowedDb* or if in signer is found in both *AllowedDb* and *RevokedDb,* the signing was allowed by reference to *TimeStampDb* as described above, and no hash matching content hash was found in *RevokedDb.*
+     - Content signature was verified against hash of content, the signer's certificate was not found in *RevokedDb,* and was found in *AllowedDb* or if in signer is found in both *AllowedDb* and *RevokedDb,* the signing was allowed by reference to *TimeStampDb* as described above, and no hash matching content hash was found in *RevokedDb.*
    * - EFI_SECURITY_VIOLATION
      - The *SignedData* buffer was correctly formatted but signer was in *RevokedDb* or not in *AllowedDb.* Also returned if matching content hash found in *RevokedDb.*
    * - EFI_COMPROMISED_DATA
@@ -2629,7 +2629,7 @@ TimeStampDb
 
 **Description**
 
-This function processes the buffer *Signature* for PCKS7 verification using hash of the data calculated and pass by caller in the *InHash* buffer. The data that was signed using PKCS is referred to as the ‘Message’. In the process of creating a signature of the message, a hash of the message bytes, called the ‘Message Digest’, is encrypted using a private key held in secret by the signer. The encrypted hash and the X.509 public key certificate of the signer are formatted according to the ASN.1 PKCS#7 Schema (See References). Any data embedded within the PKCS structure is ignored by the function. This function does not support extraction of signature from executable file formats. The address of the PKCS Signature block must be located and passed by the called.
+This function processes the buffer *Signature* for PCKS7 verification using hash of the data calculated and pass by caller in the *InHash* buffer. The data that was signed using PKCS is referred to as the 'Message'. In the process of creating a signature of the message, a hash of the message bytes, called the 'Message Digest', is encrypted using a private key held in secret by the signer. The encrypted hash and the X.509 public key certificate of the signer are formatted according to the ASN.1 PKCS#7 Schema (See References). Any data embedded within the PKCS structure is ignored by the function. This function does not support extraction of signature from executable file formats. The address of the PKCS Signature block must be located and passed by the called.
 
 The hash size passed in *InHashSize* must match the size of the signed hash embedded within the PKCS signature structure or an error is returned.
 
@@ -2656,7 +2656,7 @@ None
    :class: longtable
 
    * - EFI_SUCCESS
-     - Signed hash was verified against caller-provided hash of content, the signer’s certificate was not found in *RevokedDb,* and was found in *AllowedDb* or if in signer is found in both *AllowedDb* and *RevokedDb,* the signing was allowed by reference to *TimeStampDb* as described above, and no hash matching content hash was found in *RevokedDb.*
+     - Signed hash was verified against caller-provided hash of content, the signer's certificate was not found in *RevokedDb,* and was found in *AllowedDb* or if in signer is found in both *AllowedDb* and *RevokedDb,* the signing was allowed by reference to *TimeStampDb* as described above, and no hash matching content hash was found in *RevokedDb.*
    * - EFI_SECURITY_VIOLATION
      - The *SignedData* buffer was correctly formatted but signer was in *RevokedDb* or not in *AllowedDb.* Also returned if matching content hash found in *RevokedDb.*
    * - EFI_COMPROMISED_DATA
@@ -2832,7 +2832,7 @@ RNGValue
 
 **Description**
 
-This function fills the RNGValue buffer with random bytes from the specified RNG algorithm. The driver must not reuse random bytes across calls to this function. It is the caller’s responsibility to allocate the *RNGValue* buffer.
+This function fills the RNGValue buffer with random bytes from the specified RNG algorithm. The driver must not reuse random bytes across calls to this function. It is the caller's responsibility to allocate the *RNGValue* buffer.
 
 
 **Status Codes Returned**
@@ -3063,7 +3063,7 @@ ActiveProtocol
    //
    // Codes for card action
    //
-   #define SCARD_CA_NORESET 0x0000 // Don’t reset card
+   #define SCARD_CA_NORESET 0x0000 // Don't reset card
    #define SCARD_CA_COLDRESET 0x0001 // Perform a cold reset
    #define SCARD_CA_WARMRESET 0x0002 // Perform a warm reset
    #define SCARD_CA_UNPOWER 0x0003 // Power off the card
@@ -4071,7 +4071,7 @@ If Smart Card found the PIN code correct the user is considered authenticated to
 
 Negative or null *PinSize* value rejected if *PinCode* is not **NULL**
 
-A **NULL** *PinCode* buffer means the application didn’t know the PIN, in that case:
+A **NULL** *PinCode* buffer means the application did not know the PIN, in that case:
 
 -   If *PinSize* value is negative the caller only wants to know if the current chain of the elements Smart Card Edge protocol, Smart Card Reader protocol and Smart Card Reader supports the Secure Pin Entry PCSC V2 functionality.
 

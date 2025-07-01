@@ -10,7 +10,7 @@ _CRS
     A reserved name in ACPI name space. It refers to the current resource setting of a device. A _CRS is required for devices that are not enumerated in a standard fashion. _CRS is how ACPI converts nonstandard devices into Plug and Play devices.
 
 _HID
-    A reserved name in ACPI name space. It represents a device’s plug and play hardware ID and is stored as a 32-bit compressed EISA ID. _HID objects are optional in ACPI. However, a _HID object must be used to describe any device that will be enumerated by the ACPI driver in the OS. This is how ACPI deals with non–Plug and Play devices.
+    A reserved name in ACPI name space. It represents a device's plug and play hardware ID and is stored as a 32-bit compressed EISA ID. _HID objects are optional in ACPI. However, a _HID object must be used to describe any device that will be enumerated by the ACPI driver in the OS. This is how ACPI deals with non–Plug and Play devices.
 
 _UID
     A reserved name in ACPI name space. It is a serial number style ID that does not change across reboots. If a system contains more than one device that reports the same _HID, each device must have a unique _UID. The _UID only needs to be unique for device that have the exact same _HID value.
@@ -73,7 +73,7 @@ BTT
     Block Translation Table: A software mechanism for adding single block write atomicity to any Block Mode ranges or byte-addressable Persistent Memory ranges.
 
 Callback
-    Target function which augments the Forms Processor’s ability to evaluate or process configuration settings. Callbacks are not available when the Forms Processor is operating in a Disconnected state.
+    Target function which augments the Forms Processor's ability to evaluate or process configuration settings. Callbacks are not available when the Forms Processor is operating in a Disconnected state.
 
 CIM
     See Common Information Model (CIM).
@@ -134,7 +134,7 @@ DHCP
     See Dynamic Host Configuration Protocol (DHCP).
 
 Disconnected
-    The state when a Forms Processor is manipulating a form set without being connected to the Target’s pre-OS environment. For example, after booting an OS, a Forms Processor cannot execute call-backs or read the configuration settings. For example, when running a Forms Browser while on a remote machine that is not connected to the Target. In these cases, the Forms Processor has limited knowledge of the Target’s current configuration settings and limited or no ability to use call-backs.
+    The state when a Forms Processor is manipulating a form set without being connected to the Target's pre-OS environment. For example, after booting an OS, a Forms Processor cannot execute call-backs or read the configuration settings. For example, when running a Forms Browser while on a remote machine that is not connected to the Target. In these cases, the Forms Processor has limited knowledge of the Target's current configuration settings and limited or no ability to use call-backs.
 
 Disk I/O Protocol
     A protocol that is used during boot services to abstract Block I/O devices to allow non-block-sized I/O operations. Also called the EFI Disk I/O Protocol.
@@ -191,7 +191,7 @@ Event Services
     The set of functions used to manage events. Includes EFI_BOOT_SERVICES.CheckEvent(), EFI_BOOT_SERVICES.CreateEvent(), EFI_BOOT_SERVICES.CloseEvent(), EFI_BOOT_SERVICES.SignalEvent(), and EFI_BOOT_SERVICES.WaitForEvent().
 
 Event
-    An EFI data structure that describes an “event”—for example, the expiration of a timer.
+    An EFI data structure that describes an "event"—for example, the expiration of a timer.
 
 Event Services
     The set of functions used to manage events.Includes EFI_BOOT_SERVICES.CheckEvent(), EFI_BOOT_SERVICES.CreateEvent(), EFI_BOOT_SERVICES.CloseEvent(), EFI_BOOT_SERVICES.SignalEvent(), and EFI_BOOT_SERVICES.WaitForEvent().
@@ -287,10 +287,10 @@ Image Handle
     A handle for a loaded image; image handles support the loaded image protocol.
 
 Image Handoff State
-    The information handed off to a loaded image as it begins execution; it consists of the image’s handle and a pointer to the image’s system table.
+    The information handed off to a loaded image as it begins execution; it consists of the image's handle and a pointer to the image's system table.
 
 Image Header
-    The initial set of bytes in a loaded image. They define the image’s encoding.
+    The initial set of bytes in a loaded image. They define the image's encoding.
 
 Image Services
     The set of functions used to manage EFI images. Includes EFI_BOOT_SERVICES.LoadImage(), EFI_BOOT_SERVICES.StartImage(), EFI_BOOT_SERVICES.UnloadImage(), EFI_BOOT_SERVICES.Exit(), EFI_BOOT_SERVICES.ExitBootServices(), and EFI_IMAGE_ENTRY_POINT.
@@ -303,10 +303,10 @@ IME
     Input Method Editor. A program or subprogram that is used to map keystrokes to logographic characters. For example, IMEs are used (possibly with user intervention) to map the Kana (Hirigana or Katakana) characters on Japanese keyboards to Kanji.
 
 Intel® Architecture-32 (IA-32)
-    The 32-bit and 16-bit architecture described in the Intel Architecture Software Developer’s Manual. IA-32 is the architecture of the Intel® P6 family of processors, which includes the Intel® Pentium® Pro, Pentium II, Pentium III, and Pentium 4 processors.
+    The 32-bit and 16-bit architecture described in the Intel Architecture Software Developer's Manual. IA-32 is the architecture of the Intel® P6 family of processors, which includes the Intel® Pentium® Pro, Pentium II, Pentium III, and Pentium 4 processors.
 
 Intel® Itanium® Architecture
-    The Intel architecture that has 64-bit instruction capabilities, new performance-enhancing features, and support for the IA-32 instruction set. This architecture is described in the Itanium™ Architecture Software Developer’s Manual.
+    The Intel architecture that has 64-bit instruction capabilities, new performance-enhancing features, and support for the IA-32 instruction set. This architecture is described in the Itanium™ Architecture Software Developer's Manual.
 
 internationalization
     In this context, is the process of making a system usable across languages and cultures by using universally understood symbols. Internationalization is difficult due to the differences in cultures and the difficulty of creating obvious symbols; for example, why does a red octagon mean "Stop"?
@@ -315,7 +315,7 @@ Interpreter
     The software implementation that decodes EBC binary instructions and executes them on a VM. Also called EBC interpreter.
 
 Keyboard layout
-    The physical representation of a user’s keyboard. The usage of this is in conjunction to a structure that equates the physical key(s) and the associated action it represents. For instance, key C1 is equated to the letter a and its Unicode value in the typical U.K. keyboard is a non-shifted value of 0x0061.
+    The physical representation of a user's keyboard. The usage of this is in conjunction to a structure that equates the physical key(s) and the associated action it represents. For instance, key C1 is equated to the letter a and its Unicode value in the typical U.K. keyboard is a non-shifted value of 0x0061.
 
 LAN On Motherboard (LOM)
     This is a network device that is built onto the motherboard (or baseboard) of the machine.
@@ -477,7 +477,7 @@ PCI I/O Protocol
     A software interface that provides access to PCI Memory, PCI I/O, and PCI Configuration spaces for a PCI Controller. It also provides an abstraction for PCI Bus Master DMA.
 
 PCI Option ROM
-    A ROM device that is accessed through a PCI Controller, and is described in the PCI Controller’s Configuration Header. It may contain one or more PCI Device Drivers that are used to manage the PCI Controller.
+    A ROM device that is accessed through a PCI Controller, and is described in the PCI Controller's Configuration Header. It may contain one or more PCI Device Drivers that are used to manage the PCI Controller.
 
 PCI Root Bridge I/O Protocol
     A software abstraction that provides access to the PCI I/O, PCI Memory, and PCI Prefetchable Memory regions in a single Coherency Domain.
@@ -489,7 +489,7 @@ PCI Segment
     A collection of up to 256 PCI Buses that share the same PCI Configuration Space. PCI Segment is defined in the ACPI Specification as the _SEG object. The SAL_PCI_CONFIG_READ and SAL_PCI_CONFIG_WRITE procedures defined in chapter 9 of the SAL Specification define how to access the PCI Configuration Space in a system that supports multiple PCI Segments. If a system only supports a single PCI Segment the PCI Segment number is defined to be zero. The existence of PCI Segments enables the construction of systems with greater than 256 PCI buses.
 
 Pool Memory
-    A set of contiguous bytes. A pool begins on, but need not end on, an “8-byte” boundary. Pool memory is allocated in pages—that is, firmware allocates enough contiguous pages to contain the number of bytes specified in the allocation request. Hence, a pool can be contained within a single page or extend across multiple pages. Pool memory is allocated by EFI_BOOT_SERVICES.AllocatePool() and returned by EFI_BOOT_SERVICES.FreePool().
+    A set of contiguous bytes. A pool begins on, but need not end on, an "8-byte" boundary. Pool memory is allocated in pages—that is, firmware allocates enough contiguous pages to contain the number of bytes specified in the allocation request. Hence, a pool can be contained within a single page or extend across multiple pages. Pool memory is allocated by EFI_BOOT_SERVICES.AllocatePool() and returned by EFI_BOOT_SERVICES.FreePool().
 
 Preboot Execution Environment (PXE)
     | A means by which agents can be loaded remotely onto systems to perform management tasks in the absence of a running OS. To enable the interoperability of clients and downloaded bootstrap programs, the client preboot code must provide a set of services for use by a downloaded bootstrap. It also must ensure certain aspects of the client state at the point in time when the bootstrap begins executing.
@@ -501,7 +501,7 @@ Preboot Execution Environment (PXE)
     |
     | **Network**
     | - Uses existing technology: DHCP, TFTP, etc.
-    | - Adds “vendor-specific” tags to DHCP to define PXE-specific operation within DHCP.
+    | - Adds "vendor-specific" tags to DHCP to define PXE-specific operation within DHCP.
     | - Adds multicast TFTP for high bandwidth remote boot applications.
     | - Defines Bootserver discovery based on DHCP packet format.
     |
@@ -523,10 +523,10 @@ Protocol Revision Number
     The revision number associated with a protocol. See Protocol.
 
 Protocol
-    The information that defines how to access a certain type of device during boot services. A protocol consists of a Globally Unique Identifier (GUID), a protocol revision number, and a protocol interface structure. The interface structure contains data definitions and a set of functions for accessing the device. A device can have multiple protocols. Each protocol is accessible through the device’s handle.
+    The information that defines how to access a certain type of device during boot services. A protocol consists of a Globally Unique Identifier (GUID), a protocol revision number, and a protocol interface structure. The interface structure contains data definitions and a set of functions for accessing the device. A device can have multiple protocols. Each protocol is accessible through the device's handle.
 
 PXE Base Code Protocol
-    A protocol that is used to control PXE-compatible devices. It may be used by the firmware’s boot manager to support booting from remote locations.    Also called the EFI PXE Base Code Protocol.
+    A protocol that is used to control PXE-compatible devices. It may be used by the firmware's boot manager to support booting from remote locations.    Also called the EFI PXE Base Code Protocol.
 
 PXE
     See Preboot Execution Environment (PXE).
@@ -579,7 +579,7 @@ Simple Text Output Protocol
     A protocol that is used to control text-based output devices. It is one of two protocols that make up the Console I/O Protocol.
 
 SKU
-    Stock keeping unit. An acronym commonly used to reference a “version” of a particular platform. An example might be “We have three different SKUs of this platform.”
+    Stock keeping unit. An acronym commonly used to reference a "version" of a particular platform. An example might be "We have three different SKUs of this platform."
 
 SMBIOS
     See System Management BIOS (SMBIOS).
@@ -618,7 +618,7 @@ Target
     The system being configured.
 
 Task Priority Level (TPL)
-    The boot services environment exposes three task priority levels: “normal,” “callback,” and “notify.”
+    The boot services environment exposes three task priority levels: "normal," "callback," and "notify."
 
 Task Priority Services
     The set of functions used to manipulate task priority levels. Includes EFI_BOOT_SERVICES.RaiseTPL() and EFI_BOOT_SERVICES.RestoreTPL().

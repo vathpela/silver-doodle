@@ -133,7 +133,7 @@ PackageVersion
   A version number that represents all the firmware images in the device. The format is vendor specific and new version must have a greater value than the old version. If *PackageVersion* is not supported, the value is 0xFFFFFFFF. A value of 0xFFFFFFFE indicates that package version comparison is to be performed using *PackageVersionName*. A value of 0xFFFFFFFD indicates that package version update is in progress.
 
 PackageVersionName
-  A pointer to a pointer to a null-terminated string representing the package version name. The buffer is allocated by this function with *AllocatePool(),* and it is the caller’s responsibility to free it with a call to *FreePool()*.
+  A pointer to a pointer to a null-terminated string representing the package version name. The buffer is allocated by this function with *AllocatePool(),* and it is the caller's responsibility to free it with a call to *FreePool()*.
 
 
 **Related Definitions**
@@ -488,7 +488,7 @@ Progress
   A function used by the driver to report the progress of the firmware update.
 
 AbortReason
-  A pointer to a pointer to a null-terminated string providing more details for the aborted operation. The buffer is allocated by this function with *AllocatePool(),* and it is the caller’s responsibility to free it with a call to *FreePool()*.
+  A pointer to a pointer to a null-terminated string providing more details for the aborted operation. The buffer is allocated by this function with *AllocatePool(),* and it is the caller's responsibility to free it with a call to *FreePool()*.
 
 
 **Related Definitions**
@@ -669,7 +669,7 @@ PackageVersion
   A version number that represents all the firmware images in the device. The format is vendor specific and new version must have a greater value than the old version. If *PackageVersion* is not supported, the value is 0xFFFFFFFF. A value of 0xFFFFFFFE indicates that package version comparison is to be performed using *PackageVersionName*. A value of 0xFFFFFFFD indicates that package version update is in progress.
 
 PackageVersionName
-  A pointer to a pointer to a null-terminated string representing the package version name. The buffer is allocated by this function with *AllocatePool(),* and it is the caller’s responsibility to free it with a call to *FreePool()*.
+  A pointer to a pointer to a null-terminated string representing the package version name. The buffer is allocated by this function with *AllocatePool(),* and it is the caller's responsibility to free it with a call to *FreePool()*.
 
 PackageVersionNameMaxLen
   The maximum length of package version name if device supports update of package version name. A value of 0 indicates the device does not support update of package version name. Length is the number of Unicode characters, including the terminating null character.
@@ -874,7 +874,7 @@ Pushes the GUID value onto the stack. This GUID should be exposed by an *EFI_FIR
 
    a - In each instance, use the *GetImageInfo()* function to retrieve the ImageInfo->ImageTypeId value and ensure it matches the GUID specified in the op-code.
 
-   b - If it doesn’t match the GUID and no other instances match either, POP all values from the stack and PUSH **FALSE** onto the stack when evaluating a conditional operation involving the missing GUID.
+   b - If it doesn't match the GUID and no other instances match either, POP all values from the stack and PUSH **FALSE** onto the stack when evaluating a conditional operation involving the missing GUID.
 
 #. Having found the matching *EFI_FIRMWARE_MANAGEMENT_PROTOCOL* instance, use the GetImageInfo() function and push the ImageInfo->Version value onto the stack.
 
@@ -1620,7 +1620,7 @@ Firmware Processing of the Capsule Identified by EFI_FIRMWARE_MANAGEMENT_CAPSULE
 
 #. All scatter-gather fragmentation is removed by the platform firmware and the capsule is processed as a contiguous buffer.
 
-#. Examining *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER,* if *EmbeddedDriverCount* is non-zero, for each of the included drivers up to indicated count, the portion of the capsule body starting at the offset indicated by *ItemOffsetList[n]* and continuing for a size encompassing all bytes up to the next element’s offset stored in *ItemOffsetList[n+1]* or the end of the capsule, will be copied to a buffer. The driver contained within the capsule body may not be naturally aligned and the exact driver size in bytes should be respected to ensure successful security validation. In the case where a driver is last element in the *ItemOffsetList* array, the driver size may be calculated by reference to body size as calculated from *CapsuleImageSize* in *EFI_CAPSULE_HEADER*
+#. Examining *EFI_FIRMWARE_MANAGEMENT_CAPSULE_HEADER,* if *EmbeddedDriverCount* is non-zero, for each of the included drivers up to indicated count, the portion of the capsule body starting at the offset indicated by *ItemOffsetList[n]* and continuing for a size encompassing all bytes up to the next element's offset stored in *ItemOffsetList[n+1]* or the end of the capsule, will be copied to a buffer. The driver contained within the capsule body may not be naturally aligned and the exact driver size in bytes should be respected to ensure successful security validation. In the case where a driver is last element in the *ItemOffsetList* array, the driver size may be calculated by reference to body size as calculated from *CapsuleImageSize* in *EFI_CAPSULE_HEADER*
 
 #. Each extracted driver is placed into a buffer and passed to *LoadImage()*. The driver image passed to *LoadImage()* must successfully pass all image format, platform type, and security checks including those related to UEFI secure boot, if enabled on the platform. After *LoadImage()* returns the processing of the capsule is continued with next driver if present until all drivers have been passed to *LoadImage()*. The driver being installed must check for matching hardware and instantiate any required protocols during call to *EFI_IMAGE_ENTRY_POINT*. In case where matching hardware is not found the driver should exit with error. In case where capsule creator has preference as to which of several included drivers to be made resident, later drivers in the capsule should confirm earlier driver successfully loaded and then exit with load error.
 
